@@ -21,9 +21,10 @@
 
 | Artifact | Measured Count | Scope |
 | :--- | :---: | :--- |
-| `who-atc-ddi.triples.ttl` | `16,001` Turtle statements (`13,605` subjects) | All `7,536` WHO ATC codes (`6,996` canonical nodes across Levels 1–5), `12,234` undirected severe Level-5 drug pairs, `3,517` undirected severe Level-4 class pairs, `1,607` reified pathology pairs |
-| `who-atc-ddi.canonicalmappings.json` | `6,998` canonical entries | Multilingual (EN/DE) brand, generic, and ATC code normalization |
-| `who-atc-ddi.decompositions.json` | `6` decompositions | `Thomapyrin Classic` (`250/200/50 mg`), `Thomapyrin Intensiv` (`250/250/50 mg`), `Wick MediNait` (`600 mg` Paracetamol + DXM + Doxylamine + `8 mg` Ephedrine), and beta-lactam R1 moieties (`Amoxicillin`, `Cefalexin`, `Cefepime`) |
+| `who-atc-clinical-drug-interaction-safety.triples.ypipe` | `34,658` RDF triples (`13,605` subjects) | All `7,536` WHO ATC codes (`6,996` canonical nodes across Levels 1–5), `12,234` undirected severe Level-5 drug pairs, `3,517` undirected severe Level-4 class pairs, `1,607` reified pathology pairs |
+| `who-atc-clinical-drug-interaction-safety.canonicalmappings.ypipe` | `6,999` canonical entries | Multilingual (EN/DE) brand, generic, and ATC code normalization (`Thomapyrin Classic` and `Thomapyrin INTENSIV` disambiguated) |
+| `who-atc-clinical-drug-interaction-safety.decompositions.ypipe` | `6` decompositions | `Thomapyrin Classic` (`250/200/50 mg`), `Thomapyrin Intensiv` (`250/250/50 mg`), `Wick MediNait` (`600 mg` Paracetamol + DXM + Doxylamine + `8 mg` Ephedrine), and beta-lactam R1 moieties (`Amoxicillin`, `Cefalexin`, `Cefepime`) |
+| `who-atc-clinical-drug-interaction-safety.extraction.ypipe` | `6` entity roles, `9` relations, `5` sub-intents | Model-agnostic `KnowledgeModuleExtraction` perception facet (zero hardcoded runtime `modelRef`) |
 | `who-atc-clinical-drug-interaction-safety.rules.ypipe` | `51` rules | Role normalization, transitive ATC closure, multi-source DDI alerts, duplicate therapy, cumulative Paracetamol hepatotoxicity, R1 cross-allergy, renal `eGFR` DOAC–macrolide kinetics, safe alternatives |
 
 ## Half-Open Parameter Thresholds
