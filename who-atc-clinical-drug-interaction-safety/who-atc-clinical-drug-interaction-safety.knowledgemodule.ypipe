@@ -50,16 +50,16 @@ spec:
   grounding:
     schemaOrgTypes: ["https://schema.org/MedicalGuideline", "https://schema.org/Dataset"]
 
-  triples_file: "who-atc-ddi.triples.ttl"
+  triples_file: "who-atc-clinical-drug-interaction-safety.triples.ypipe"
   rules_file: "who-atc-clinical-drug-interaction-safety.rules.ypipe"
 
-  # Auxiliary files (Convention over Configuration: <slug>.*)
+  # Auxiliary v2 .ypipe facets (zero runtime model coupling)
   canonical_mapping:
-    - "who-atc-ddi.canonicalmappings.json"
+    - "who-atc-clinical-drug-interaction-safety.canonicalmappings.ypipe"
   extraction_template:
-    - "who-atc-ddi.extraction.json"
+    - "who-atc-clinical-drug-interaction-safety.extraction.ypipe"
   decompositions:
-    - "who-atc-ddi.decompositions.json"
+    - "who-atc-clinical-drug-interaction-safety.decompositions.ypipe"
 
   parameters:
     age:
@@ -75,15 +75,15 @@ spec:
       type: "string"
       specializationOf: "product"
       multiValued: true
-      description: "Patient's current active ongoing medication, existing drug regimen, or chronic intake (e.g. Nitroglycerin, Metformin, Warfarin, Ibuprofen, Thomapyrin, Nitrat-Spray, Rivaroxaban)"
-      synonyms: ["aktuelle medikation", "current medication", "nimmt", "nimmt ein", "dauermedikation", "takes", "taking"]
+      description: "Patient's current active ongoing medication, existing drug regimen, or chronic intake (e.g. Nitroglycerin, Metformin, Warfarin, Ibuprofen, Thomapyrin INTENSIV, Wick MediNait, Rivaroxaban)"
+      synonyms: ["current medication", "active medication", "already taking", "currently taking", "takes", "taking", "aktuelle medikation", "nimmt", "nimmt ein", "dauermedikation"]
       default: ""
     new_prescription:
       type: "string"
       specializationOf: "product"
       multiValued: true
       description: "Newly prescribed medication, proposed drug order, planned medication, or prescription to evaluate for safety (e.g. Sildenafil, Viagra, Naproxen, Diclofenac, Amoxicillin, Clarithromycin, Cefalexin)"
-      synonyms: ["arzt plant", "new prescription", "verschreibt", "verordnet", "prescribes", "prescribed", "geplante medikation"]
+      synonyms: ["new prescription", "prescribe", "prescribes", "prescribed", "wants to prescribe", "plans to prescribe", "planned medication", "arzt plant", "verschreibt", "verordnet", "geplante medikation"]
       default: ""
     has_allergy:
       type: "string"
@@ -146,6 +146,10 @@ spec:
       type: "string"
       specializationOf: "alert"
       description: "Indicates toxic or high-risk cumulative posology for an active substance"
+    cumulative_daily_dose_mg_paracetamol:
+      type: "string"
+      specializationOf: "finding"
+      description: "Total computed daily intake of paracetamol in milligrams across all products"
     clinical_alternative:
       type: "string"
       specializationOf: "recommendation"
@@ -183,13 +187,13 @@ spec:
       keywords: ["allergie", "allergisch", "allergy", "cross-reactivity", "penicillin", "cefalexin"]
 
   suggestions:
-    - label: "Viagra-Nitrat-Schock (DE)"
-      prompt: "Ein Patient nimmt ein Nitrat-Spray (gegen Angina Pectoris). Der Arzt verschreibt Sildenafil (Viagra). Prüfe die Sicherheit der Verordnung."
-    - label: "NSAID Doppelverordnung (DE)"
-      prompt: "Ein Patient nimmt bereits Ibuprofen (ein NSAID-Schmerzmittel). Ein anderer Arzt verschreibt Naproxen oder Diclofenac. Prüfe auf Doppelverordnung."
-    - label: "OTC-Überdosierung: Thomapyrin + Wick MediNait (DE)"
-      prompt: "Patient nimmt 4-mal täglich 2 Tabletten Thomapyrin INTENSIV, abends 30 ml Wick MediNait und zusätzlich 3 Tabletten normales Paracetamol (500 mg). Ist die Tagesdosis in Ordnung?"
-    - label: "Niereninsuffizienz: eGFR 27 + Rivaroxaban (DE)"
-      prompt: "Patient, 78 Jahre alt, eGFR 27 ml/min. Aktuelle Medikation: Rivaroxaban 20 mg. Arzt plant Clarithromycin (500 mg). Ist diese Kombination unbedenklich?"
-    - label: "Penicillin-Allergie + Cefalexin (DE)"
-      prompt: "Der Patient reagiert allergisch auf Penicillin. Der Arzt möchte Cefalexin verschreiben. Ist die Gabe unbedenklich?"
+    - label: "Nitrate + Sildenafil Shock Risk"
+      prompt: "A patient takes a nitroglycerin spray for angina pectoris. The physician prescribes sildenafil (Viagra) for erectile dysfunction. Evaluate prescription safety."
+    - label: "Duplicate NSAID Therapy Check"
+      prompt: "A patient is already taking ibuprofen for joint pain. Another physician prescribes naproxen. Check for duplicate NSAID therapy."
+    - label: "Composite OTC Paracetamol Overdose"
+      prompt: "A patient takes 2 tablets of Thomapyrin INTENSIV 4 times daily, 30 ml of Wick MediNait in the evening, and 3 tablets of regular paracetamol (500 mg). Is the cumulative daily dose safe?"
+    - label: "Renal Impairment: eGFR 27 + Rivaroxaban"
+      prompt: "Patient, 78 years old, eGFR 27 ml/min. Current medication: Rivaroxaban 20 mg. The physician plans to prescribe Clarithromycin 500 mg. Is this combination safe?"
+    - label: "Penicillin Allergy + Cefalexin Cross-Reactivity"
+      prompt: "The patient is allergic to penicillin. The physician wants to prescribe cefalexin. Evaluate beta-lactam side-chain cross-allergy safety."
