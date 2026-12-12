@@ -1,0 +1,195 @@
+# Risk & Liability: Automated neuro-symbolic symbolization provided "AS IS" FOR USE AT YOUR OWN RISK without warranty; not medical, legal, financial, or professional advice.
+# KnowledgeModuleID: 3f2a1d84-7c4e-4b9a-8e52-91c3a6d4b201
+# SPDX-FileCopyrightText: WHO Collaborating Centre for Drug Statistics Methodology / ONC / EPha / ANSM & YPipe KnowledgeModules Contributors
+# SPDX-License-Identifier: CC-BY-4.0
+# License Details: Module: ./LICENSE, ./NOTICE, ./who-atc-clinical-drug-interaction-safety.provenance.ypipe
+
+apiVersion: "ypipe.com/v2"
+kind: "KnowledgeModule"
+
+metadata:
+  name: "who-atc-clinical-drug-interaction-safety"
+  namespace: "default"
+
+spec:
+  schemaVersion: 2
+  knowledgeModuleId: "3f2a1d84-7c4e-4b9a-8e52-91c3a6d4b201"
+  documentType: "reference_dataset"
+  primarySubject: "patient"
+  label: "WHO ATC Clinical Drug-Drug Interaction Safety Engine"
+  description: "Neuro-symbolic Clinical Pharmacology KnowledgeModule covering all 7,536 WHO ATC codes (Levels 1-5), multi-source contraindication matrices (ONC/NLM, EPha Level 1, ANSM CI), duplicate therapy detection, cumulative OTC posology overdose limits, renal eGFR CYP3A4 kinetics, and beta-lactam R1 side-chain cross-allergy screening."
+  domain: "clinical_pharmacology"
+  areas:
+    - "pharmacology/drug-interactions"
+
+  governance:
+    status: "approved"
+    reviewedBy: "ypipe-clinical-migration"
+    reviewedAt: "2026-11-25"
+    disclaimer: "Clinical pharmacological decision support based on WHO ATC/DDD, ONC/NLM High-Priority PDDI, EPha Level 1, and French ANSM CI registries. Not a substitute for licensed pharmacist or physician judgment."
+
+  applicability:
+    status: "active"
+    supersedes: []
+    supersededBy: ""
+    effectiveFrom: "2026-04-25"
+    validUntil: ""
+    jurisdiction: "global"
+    softwareVersions: []
+    populationScope: "general_clinical_pharmacotherapy"
+
+  citation:
+    studyId: "WHO-ATC-DDD-2026"
+    url: "https://www.whocc.no/atc_ddd_index/"
+    title: "WHO Anatomical Therapeutic Chemical (ATC) Classification & Multi-Source Clinical DDI Registry"
+    journal: "WHO Collaborating Centre for Drug Statistics Methodology / ONC / EPha / ANSM"
+    year: 2026
+    authors:
+      - name: "WHO Collaborating Centre for Drug Statistics Methodology"
+
+  grounding:
+    schemaOrgTypes: ["https://schema.org/MedicalGuideline", "https://schema.org/Dataset"]
+
+  triples_file: "who-atc-ddi.triples.ttl"
+  rules_file: "who-atc-clinical-drug-interaction-safety.rules.ypipe"
+
+  # Auxiliary files (Convention over Configuration: <slug>.*)
+  canonical_mapping:
+    - "who-atc-ddi.canonicalmappings.json"
+  extraction_template:
+    - "who-atc-ddi.extraction.json"
+  decompositions:
+    - "who-atc-ddi.decompositions.json"
+
+  parameters:
+    age:
+      type: "number"
+      description: "Patient age in years"
+      unit: "years"
+      default: ""
+      ranges:
+        pediatric: [0, 18]
+        adult: [18, 65]
+        geriatric_over_75: [75, 150]
+    active_medication:
+      type: "string"
+      specializationOf: "product"
+      multiValued: true
+      description: "Patient's current active ongoing medication, existing drug regimen, or chronic intake (e.g. Nitroglycerin, Metformin, Warfarin, Ibuprofen, Thomapyrin, Nitrat-Spray, Rivaroxaban)"
+      synonyms: ["aktuelle medikation", "current medication", "nimmt", "nimmt ein", "dauermedikation", "takes", "taking"]
+      default: ""
+    new_prescription:
+      type: "string"
+      specializationOf: "product"
+      multiValued: true
+      description: "Newly prescribed medication, proposed drug order, planned medication, or prescription to evaluate for safety (e.g. Sildenafil, Viagra, Naproxen, Diclofenac, Amoxicillin, Clarithromycin, Cefalexin)"
+      synonyms: ["arzt plant", "new prescription", "verschreibt", "verordnet", "prescribes", "prescribed", "geplante medikation"]
+      default: ""
+    has_allergy:
+      type: "string"
+      specializationOf: "product"
+      multiValued: true
+      description: "Patient's known drug allergies, hypersensitivities, or allergic reactions (e.g. Penicillin, Amoxicillin, Cephalosporine, Aspirin)"
+      synonyms: ["allergy", "allergie", "allergisch", "allergisch auf", "allergic to", "reagiert allergisch", "reagiert allergisch auf", "arzneimittelallergie", "patient reagiert allergisch"]
+      default: ""
+    egfr:
+      type: "number"
+      description: "Estimated glomerular filtration rate in ml/min"
+      unit: "ml/min"
+      default: ""
+      ranges:
+        under_15: [0, 15]
+        under_30: [0, 30]
+        under_50: [0, 50]
+        under_60: [0, 60]
+    cumulative_daily_dose_mg_paracetamol:
+      type: "number"
+      description: "Total computed daily intake of paracetamol in milligrams across all products"
+      unit: "mg"
+      default: ""
+      ranges:
+        normal: [0, 3000]
+        exceeds_threshold: [3000, 4000]
+        toxic_overdose: [4000, 100000]
+
+  outputs:
+    in_active_atc_class:
+      type: "string"
+      description: "Resolved WHO ATC hierarchy classes (Levels 1-5) for patient's active medications"
+    in_new_atc_class:
+      type: "string"
+      description: "Resolved WHO ATC hierarchy classes (Levels 1-5) for proposed new prescriptions"
+    in_allergy_atc_class:
+      type: "string"
+      description: "Resolved WHO ATC hierarchy classes for patient's reported drug allergies"
+    has_allergy_moiety:
+      type: "string"
+      specializationOf: "finding"
+      description: "Derived allergenic chemical side-chain moiety (e.g. r1_aminobenzyl_sidechain)"
+    renal_function:
+      type: "string"
+      specializationOf: "finding"
+      description: "Derived renal impairment status from eGFR boundaries"
+    prescription_verdict:
+      type: "string"
+      specializationOf: "verdict"
+      description: "Symbolic clinical safety judgment ('blocked_unsafe' or 'verified_safe')"
+    contraindication_pathology:
+      type: "string"
+      specializationOf: "finding"
+      description: "Pathophysiological risk mechanism token (e.g. 'severe_hypotension_shock', 'fatal_hemorrhage_renal_cyp3a4_accumulation')"
+    prescription_alert:
+      type: "string"
+      specializationOf: "alert"
+      description: "Specific alert code emitted by safety rules (e.g. 'severe_contraindication', 'duplicate_nsaid_ulceration_risk', 'beta_lactam_sidechain_cross_allergy_risk')"
+    daily_dose_exceeds_threshold:
+      type: "string"
+      specializationOf: "alert"
+      description: "Indicates toxic or high-risk cumulative posology for an active substance"
+    clinical_alternative:
+      type: "string"
+      specializationOf: "recommendation"
+      description: "Verified non-colliding clinical or therapeutic alternative"
+    requires_assessment:
+      type: "string"
+      specializationOf: "goal_trigger"
+      description: "Triggers clinical memo synthesis or alternative recommendation"
+
+  sub_intents:
+    - name: "prescription_safety_check"
+      description: "Perform clinical contraindication screening and safety clearance on new drug orders."
+      specializationOf: "reasoning_assess"
+      keywords: ["sicherheit", "verordnung", "verschreibt", "prescribes", "contraindication", "interaction", "unbedenklich", "freigabeprüfung"]
+    - name: "recommend_clinical_alternatives"
+      description: "Derive safe non-colliding clinical alternatives when a prescription is blocked or when alternatives for an ongoing medication class are requested."
+      specializationOf: "reasoning_assess"
+      keywords: ["alternativen", "alternatives", "ersatz", "schmerzmittel-alternativen"]
+      triggerConditions:
+        intent: "recommend_clinical_alternatives"
+        prescription_verdict: "blocked_unsafe"
+    - name: "otc_posology_toxicity_check"
+      description: "Evaluates multi-ingredient OTC medications and cumulative daily dosage limits."
+      specializationOf: "reasoning_assess"
+      keywords: ["tagesdosis", "überdosierung", "dosage", "paracetamol", "thomapyrin", "medinait"]
+    - name: "renal_clearance_adjustment_check"
+      description: "Evaluates drug elimination contraindications against renal function (eGFR) and CYP kinetics."
+      specializationOf: "reasoning_assess"
+      keywords: ["egfr", "niereninsuffizienz", "renal", "clearance"]
+      triggerConditions:
+        egfr_range: "under_60"
+    - name: "allergy_cross_reactivity_check"
+      description: "Screens for immuno-chemical cross-hypersensitivity (e.g. Penicillin and Cephalosporin)."
+      specializationOf: "reasoning_assess"
+      keywords: ["allergie", "allergisch", "allergy", "cross-reactivity", "penicillin", "cefalexin"]
+
+  suggestions:
+    - label: "Viagra-Nitrat-Schock (DE)"
+      prompt: "Ein Patient nimmt ein Nitrat-Spray (gegen Angina Pectoris). Der Arzt verschreibt Sildenafil (Viagra). Prüfe die Sicherheit der Verordnung."
+    - label: "NSAID Doppelverordnung (DE)"
+      prompt: "Ein Patient nimmt bereits Ibuprofen (ein NSAID-Schmerzmittel). Ein anderer Arzt verschreibt Naproxen oder Diclofenac. Prüfe auf Doppelverordnung."
+    - label: "OTC-Überdosierung: Thomapyrin + Wick MediNait (DE)"
+      prompt: "Patient nimmt 4-mal täglich 2 Tabletten Thomapyrin INTENSIV, abends 30 ml Wick MediNait und zusätzlich 3 Tabletten normales Paracetamol (500 mg). Ist die Tagesdosis in Ordnung?"
+    - label: "Niereninsuffizienz: eGFR 27 + Rivaroxaban (DE)"
+      prompt: "Patient, 78 Jahre alt, eGFR 27 ml/min. Aktuelle Medikation: Rivaroxaban 20 mg. Arzt plant Clarithromycin (500 mg). Ist diese Kombination unbedenklich?"
+    - label: "Penicillin-Allergie + Cefalexin (DE)"
+      prompt: "Der Patient reagiert allergisch auf Penicillin. Der Arzt möchte Cefalexin verschreiben. Ist die Gabe unbedenklich?"
