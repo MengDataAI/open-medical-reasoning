@@ -2,7 +2,7 @@
 
 # Open Medical Reasoning — Deterministic Neuro-Symbolic AI KnowledgeModules
 
-[![Download YPipe AI for macOS, Windows, and Linux](https://img.shields.io/badge/Download_YPipe-macOS_%C2%B7_Win_%C2%B7_Linux-0F62FE?style=for-the-badge&logo=rocket&logoColor=white)](https://ypipe.com) [![Explore Open Medical Reasoning on ypipe.com](https://img.shields.io/badge/YPipe_Reasoning_Hub-Browse_Studies-1F2937?style=for-the-badge&logo=bookstack&logoColor=white)](https://ypipe.com/reasoning/) [![Read Frey arXiv:2612.11826 Paper](https://img.shields.io/badge/arXiv-2612.11826-B31B1B?style=for-the-badge&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2612.11826)
+[![Download YPipe AI for macOS, Windows, and Linux](https://img.shields.io/badge/Download_YPipe-macOS_%C2%B7_Win_%C2%B7_Linux-0F62FE?style=for-the-badge&logo=rocket&logoColor=white)](https://ypipe.com/download) [![Explore Open Medical Reasoning on ypipe.com](https://img.shields.io/badge/YPipe_Reasoning_Hub-Browse_Studies-1F2937?style=for-the-badge&logo=bookstack&logoColor=white)](https://ypipe.com/reasoning/) [![Connect AI Agents via YPipe MCP Server](https://img.shields.io/badge/MCP_Server-ypipe.com%2Fmcp-0D9488?style=for-the-badge&logo=plug&logoColor=white)](https://ypipe.com/mcp/) [![Read Frey arXiv:2612.11826 Paper](https://img.shields.io/badge/arXiv-2612.11826-B31B1B?style=for-the-badge&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2612.11826)
 
 Declarative, machine-verifiable **deterministic neuro-symbolic AI** clinical KnowledgeModules (`.knowledgemodule.ypipe`, `.rules.ypipe`, `.triples.ypipe`) pairing local **0.8B–32B** models with deterministic symbolic rules, half-open clinical ranges, exact scoring formulas, and RDF/SKOS ontologies in **[YPipe — The Sovereign AI Platform](https://ypipe.com)**.
 
@@ -20,9 +20,16 @@ Declarative, machine-verifiable **deterministic neuro-symbolic AI** clinical Kno
 
 ## Quickstart: Run a Study Locally in 3 Steps
 
-1. **Install YPipe AI:** Download and install **[YPipe](https://ypipe.com)** locally (macOS, Windows, or Linux).
+1. **Install YPipe AI (Free):** Download and install **[YPipe](https://ypipe.com/download)** locally (macOS, Windows, or Linux).
 2. **Open any study with 1 click:** Pick a module below and click **Run Locally in YPipe** — the KnowledgeModule pre-loads directly in your local YPipe app.
 3. **Run & verify offline:** Execute clinical prompts on local hardware with deterministic rule firing and full verbatim provenance traces.
+
+### Connect Claude, ChatGPT, Cursor & AI Coding Agents via MCP
+
+Stop AI assistants from guessing clinical thresholds in prose — connect them to the **[YPipe Neuro-Symbolic MCP Server](https://ypipe.com/mcp/)** (pre-configured in [`.mcp.json`](./.mcp.json), [`AGENTS.md`](./AGENTS.md), and [`SKILL.md`](./SKILL.md)):
+
+- **Zero-Install Discovery (`https://ypipe.com/mcp`):** List all published studies or inspect exact parameters, units, `[min, max)` ranges, and DOI/PMID citations via `ypipe_inspect_module` (`knowledgemodule: "<slug>"`).
+- **100% Local Deterministic Execution (`http://127.0.0.1:12000/mcp`):** Once YPipe is running locally, update your `"ypipe"` MCP server URL in-place to `http://127.0.0.1:12000/mcp` to unlock deterministic `ypipe_evaluate` verdicts with automatic ONNX symbol/unit extraction and zero cloud patient-data egress.
 
 <!-- MODULES-TABLE:START -->
 ## Modules (1)
