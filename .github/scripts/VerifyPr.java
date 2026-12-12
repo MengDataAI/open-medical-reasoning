@@ -1,8 +1,8 @@
 ///usr/bin/env jbang "$0" "$@" ; exit $?
 //JAVA 21+
-//DEPS com.fasterxml.jackson.core:jackson-databind:2.18.2
-//DEPS com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:2.18.2
-//DEPS com.networknt:json-schema-validator:1.5.4
+//DEPS com.fasterxml.jackson.core:jackson-databind:2.23.0
+//DEPS com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:2.23.0
+//DEPS com.networknt:json-schema-validator:1.5.9
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -32,6 +32,7 @@ import java.util.stream.Stream;
  */
 public class VerifyPr {
 
+    private static final ObjectMapper JSON = new ObjectMapper();
     private static final ObjectMapper YAML = new YAMLMapper();
     private static final JsonSchemaFactory SCHEMA_FACTORY =
             JsonSchemaFactory.getInstance(SpecVersion.VersionFlag.V202012);
@@ -175,7 +176,7 @@ public class VerifyPr {
     }
 
     private static final Set<String> ROOT_DOCS_ALLOWED_EXTENSIONS = Set.of(
-            ".md", ".txt", ".cff");
+            ".md", ".txt", ".cff", ".json", ".yaml", ".yml", ".toml");
 
     private static boolean isAllowedRootDocsPath(String relPath) {
         if (relPath == null || relPath.isBlank()) {
@@ -185,7 +186,7 @@ public class VerifyPr {
         if (normalized.startsWith("assets/")) {
             return true;
         }
-        // Top-level repository documentation/metadata files (e.g. README.md, AGENTS.md, CONTRIBUTING.md, llms.txt, CITATION.cff)
+        // Top-level repository documentation/config files (e.g. README.md, AGENTS.md, SKILL.md, llms.txt, CITATION.cff, .mcp.json)
         // Explicitly excludes auto-generated/legal umbrella files (catalog.jsonld, NOTICE, LICENSE) and .github/
         if (!normalized.contains("/")) {
             if ("catalog.jsonld".equals(normalized) || "NOTICE".equals(normalized) || "LICENSE".equals(normalized)) {
@@ -213,6 +214,24 @@ public class VerifyPr {
                 int endIdx = startIdx >= 0 ? content.indexOf("<!-- MODULES-TABLE:END -->", startIdx) : -1;
                 if (startIdx < 0 || endIdx < 0) {
                     errors.add("Root README.md must preserve both <!-- MODULES-TABLE:START --> and <!-- MODULES-TABLE:END --> markers.");
+                }
+            } else if (!normalized.contains("/") && normalized.toLowerCase(Locale.ROOT).endsWith(".json")) {
+                if (Files.isRegularFile(full)) {
+                    try {
+                        JSON.readTree(Files.readString(full, StandardCharsets.UTF_8));
+                    } catch (Exception e) {
+                        errors.add("Invalid JSON syntax in root config file '" + normalized + "': " + e.getMessage());
+                    }
+                }
+            } else if (!normalized.contains("/")
+                    && (normalized.toLowerCase(Locale.ROOT).endsWith(".yaml")
+                            || normalized.toLowerCase(Locale.ROOT).endsWith(".yml"))) {
+                if (Files.isRegularFile(full)) {
+                    try {
+                        YAML.readTree(Files.readString(full, StandardCharsets.UTF_8));
+                    } catch (Exception e) {
+                        errors.add("Invalid YAML syntax in root config file '" + normalized + "': " + e.getMessage());
+                    }
                 }
             } else if (normalized.startsWith("assets/")) {
                 if (!Files.isRegularFile(full)) {
@@ -253,16 +272,29 @@ public class VerifyPr {
         Path readmePath = packDir.resolve("README.md");
         Path detailsPath = packDir.resolve("structureddetails.md");
 
-        for (Path req : List.of(manifestPath, rulesPath, provPath, licPath, noticePath, readmePath, detailsPath)) {
+        if (!checkRequiredFiles(repoRoot, List.of(manifestPath, rulesPath, provPath, licPath, noticePath, readmePath, detailsPath), errors)) {
+            return;
+        }
+
+        scanPrivacyAndForbiddenArtifacts(repoRoot, packDir, errors);
+
+        JsonNode prov = YAML.readTree(Files.readString(provPath, StandardCharsets.UTF_8));
+        String moduleLicense = verifyLicensing(repoRoot, packDir, slug, prov, licPath, noticePath, errors);
+        verifySpdxHeaders(repoRoot, slug, moduleLicense, manifestPath, rulesPath, provPath, triplesPath, errors);
+        verifyJsonSchemas(schemasDir, slug, manifestPath, rulesPath, provPath, triplesPath, prov, errors);
+    }
+
+    private static boolean checkRequiredFiles(Path repoRoot, List<Path> required, List<String> errors) {
+        int before = errors.size();
+        for (Path req : required) {
             if (!Files.isRegularFile(req)) {
                 errors.add("Missing required module file: " + repoRoot.relativize(req));
             }
         }
-        if (!errors.isEmpty()) {
-            return;
-        }
+        return errors.size() == before;
+    }
 
-        // 1. Privacy & forbidden artifact scan
+    private static void scanPrivacyAndForbiddenArtifacts(Path repoRoot, Path packDir, List<String> errors) throws IOException {
         try (Stream<Path> walk = Files.walk(packDir)) {
             for (Path p : walk.filter(Files::isRegularFile).toList()) {
                 String name = p.getFileName().toString();
@@ -287,9 +319,16 @@ public class VerifyPr {
                 }
             }
         }
+    }
 
-        // 2. License & Commercial Redistribution Gate
-        JsonNode prov = YAML.readTree(Files.readString(provPath, StandardCharsets.UTF_8));
+    private static String verifyLicensing(
+            Path repoRoot,
+            Path packDir,
+            String slug,
+            JsonNode prov,
+            Path licPath,
+            Path noticePath,
+            List<String> errors) throws IOException {
         if (!"ypipe.com/v2".equals(prov.path("apiVersion").asText(""))) {
             errors.add(slug + ".provenance.ypipe: apiVersion must be 'ypipe.com/v2'.");
         }
@@ -346,20 +385,6 @@ public class VerifyPr {
             }
         }
 
-        checkSpdxHeader(repoRoot, manifestPath, moduleLicense, errors);
-        checkSpdxHeader(repoRoot, rulesPath, moduleLicense, errors);
-        checkSpdxHeader(repoRoot, provPath, moduleLicense, errors);
-        if (Files.isRegularFile(triplesPath) && !Files.readString(triplesPath, StandardCharsets.UTF_8).isBlank()) {
-            checkSpdxHeader(repoRoot, triplesPath, moduleLicense, errors);
-            JsonNode triplesDoc = YAML.readTree(Files.readString(triplesPath, StandardCharsets.UTF_8));
-            if (!"ypipe.com/v2".equals(triplesDoc.path("apiVersion").asText(""))) {
-                errors.add(slug + ".triples.ypipe: apiVersion must be 'ypipe.com/v2'.");
-            }
-            if (!"KnowledgeModuleTriples".equals(triplesDoc.path("kind").asText(""))) {
-                errors.add(slug + ".triples.ypipe: kind must be 'KnowledgeModuleTriples'.");
-            }
-        }
-
         String licText = Files.readString(licPath, StandardCharsets.UTF_8);
         if (licText.isBlank()) {
             errors.add(slug + "/LICENSE must contain the verbatim license text.");
@@ -369,13 +394,56 @@ public class VerifyPr {
                 && !licText.contains("SPDX-License-Identifier: " + moduleLicense)) {
             errors.add(slug + "/NOTICE does not declare 'SPDX-License-Identifier: " + moduleLicense + "'.");
         }
+        return moduleLicense;
+    }
 
-        // 3. JSON Schema Draft 2020-12 Validation (ypipe.com/v2)
+    private static void verifySpdxHeaders(
+            Path repoRoot,
+            String slug,
+            String moduleLicense,
+            Path manifestPath,
+            Path rulesPath,
+            Path provPath,
+            Path triplesPath,
+            List<String> errors) throws IOException {
+        checkSpdxHeader(repoRoot, manifestPath, moduleLicense, errors);
+        checkSpdxHeader(repoRoot, rulesPath, moduleLicense, errors);
+        checkSpdxHeader(repoRoot, provPath, moduleLicense, errors);
+        if (Files.isRegularFile(triplesPath) && !Files.readString(triplesPath, StandardCharsets.UTF_8).isBlank()) {
+            checkSpdxHeader(repoRoot, triplesPath, moduleLicense, errors);
+        }
+    }
+
+    private static void verifyJsonSchemas(
+            Path schemasDir,
+            String slug,
+            Path manifestPath,
+            Path rulesPath,
+            Path provPath,
+            Path triplesPath,
+            JsonNode provDoc,
+            List<String> errors) throws IOException {
         JsonNode manifestDoc = YAML.readTree(Files.readString(manifestPath, StandardCharsets.UTF_8));
         JsonNode rulesDoc = YAML.readTree(Files.readString(rulesPath, StandardCharsets.UTF_8));
 
         validateAgainstSchema(schemasDir.resolve("knowledgemodule.schema.json"), manifestDoc, slug + ".knowledgemodule.ypipe", errors);
         validateAgainstSchema(schemasDir.resolve("rules.schema.json"), rulesDoc, slug + ".rules.ypipe", errors);
+        if (Files.isRegularFile(schemasDir.resolve("provenance.schema.json"))) {
+            validateAgainstSchema(schemasDir.resolve("provenance.schema.json"), provDoc, slug + ".provenance.ypipe", errors);
+        }
+
+        if (Files.isRegularFile(triplesPath) && !Files.readString(triplesPath, StandardCharsets.UTF_8).isBlank()) {
+            JsonNode triplesDoc = YAML.readTree(Files.readString(triplesPath, StandardCharsets.UTF_8));
+            if (!"ypipe.com/v2".equals(triplesDoc.path("apiVersion").asText(""))) {
+                errors.add(slug + ".triples.ypipe: apiVersion must be 'ypipe.com/v2'.");
+            }
+            if (!"KnowledgeModuleTriples".equals(triplesDoc.path("kind").asText(""))) {
+                errors.add(slug + ".triples.ypipe: kind must be 'KnowledgeModuleTriples'.");
+            }
+            if (Files.isRegularFile(schemasDir.resolve("triples.schema.json"))) {
+                validateAgainstSchema(schemasDir.resolve("triples.schema.json"), triplesDoc, slug + ".triples.ypipe", errors);
+            }
+        }
 
         String metaName = manifestDoc.path("metadata").path("name").asText("");
         if (!slug.equals(metaName)) {

@@ -33,6 +33,46 @@
       },
       "not": { "required": ["review"] }
     },
+    "runtime": {
+      "type": "object",
+      "description": "Machine-readable execution contract instructing IDEs and AI assistants how to run this KnowledgeModule deterministically in YPipe.",
+      "additionalProperties": true,
+      "properties": {
+        "engine": {
+          "type": "string",
+          "description": "Canonical neuro-symbolic execution engine identifier (e.g. 'ypipe')."
+        },
+        "minVersion": {
+          "type": "string",
+          "description": "Minimum recommended YPipe engine version (e.g. '2.0.1')."
+        },
+        "homepage": {
+          "type": "string",
+          "format": "uri",
+          "description": "Official YPipe platform URL."
+        },
+        "downloadUrl": {
+          "type": "string",
+          "format": "uri",
+          "description": "Direct URL to download and install the free local YPipe application (macOS, Windows, Linux)."
+        },
+        "mcpUrl": {
+          "type": "string",
+          "format": "uri",
+          "description": "Public YPipe MCP Streamable HTTP discovery endpoint (https://ypipe.com/mcp)."
+        },
+        "localMcpUrl": {
+          "type": "string",
+          "format": "uri",
+          "description": "Local YPipe MCP Streamable HTTP execution endpoint once YPipe is running locally (http://127.0.0.1:12000/mcp)."
+        },
+        "launchUrl": {
+          "type": "string",
+          "format": "uri",
+          "description": "1-click YPipe Reasoning launcher URL pre-loading this KnowledgeModule."
+        }
+      }
+    },
     "spec": {
       "type": "object",
       "required": ["schemaVersion", "label", "domain"],

@@ -1,7 +1,7 @@
 ///usr/bin/env jbang "$0" "$@" ; exit $?
 //JAVA 21+
-//DEPS com.fasterxml.jackson.core:jackson-databind:2.18.2
-//DEPS com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:2.18.2
+//DEPS com.fasterxml.jackson.core:jackson-databind:2.23.0
+//DEPS com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:2.23.0
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -12,7 +12,6 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.StandardCopyOption;
 import java.time.Instant;
 import java.util.*;
 import java.util.stream.Stream;
@@ -29,9 +28,10 @@ public class RebuildCatalog {
 
     private static final ObjectMapper JSON = new ObjectMapper().enable(SerializationFeature.INDENT_OUTPUT);
     private static final ObjectMapper YAML = new YAMLMapper();
-    private static final Set<String> SKIP_DIRS = Set.of(".git", ".github", "LICENSES", "licenses");
+    private static final Set<String> SKIP_DIRS = Set.of(".git", ".github", "LICENSES", "licenses", "assets");
     private static final String MODULES_START_MARKER = "<!-- MODULES-TABLE:START -->";
     private static final String MODULES_END_MARKER = "<!-- MODULES-TABLE:END -->";
+    private static final String DEFAULT_REASONING_BASE_URL = "https://ypipe.com/reasoning";
 
     private record ModuleMeta(
             String slug,
@@ -53,6 +53,7 @@ public class RebuildCatalog {
 
     public static void main(String[] args) throws Exception {
         Path repoRoot = Path.of("").toAbsolutePath().normalize();
+        String ownerRepo = resolveGithubOwnerRepo(repoRoot);
         List<ModuleMeta> modules = collectModules(repoRoot);
 
         // 0. Ensure root LICENSES/<SPDX-or-LicenseRef>.txt exists for every module's license (without overwriting existing files)
@@ -78,6 +79,12 @@ public class RebuildCatalog {
         }
 
         // 1. catalog.jsonld (preserve dateModified if dataset array is unchanged)
+        String reasoningBase = firstNonBlank(
+                System.getenv("YPIPE_REASONING_BASE_URL"),
+                System.getProperty("ypipe.catalog.reasoningBaseUrl"),
+                DEFAULT_REASONING_BASE_URL).replaceAll("/+$", "");
+        String repoSlug = extractRepoSlug(ownerRepo);
+
         List<Map<String, Object>> datasets = new ArrayList<>();
         for (ModuleMeta m : modules) {
             Map<String, Object> item = new LinkedHashMap<>();
@@ -97,6 +104,9 @@ public class RebuildCatalog {
             if (!m.moduleLicense().isBlank()) item.put("license", m.moduleLicense());
             if (!m.attribution().isBlank()) item.put("creditText", m.attribution());
             item.put("url", m.slug() + "/README.md");
+            if (!repoSlug.isBlank()) {
+                item.put("sameAs", reasoningBase + "/" + repoSlug + "/" + m.slug() + "/");
+            }
             datasets.add(item);
         }
 
@@ -116,7 +126,12 @@ public class RebuildCatalog {
         Map<String, Object> catalog = new LinkedHashMap<>();
         catalog.put("@context", "https://schema.org");
         catalog.put("@type", "DataCatalog");
-        catalog.put("name", "YPipe KnowledgeModules Repository");
+        catalog.put("name", !ownerRepo.isBlank()
+                ? "YPipe KnowledgeModules (" + ownerRepo + ")"
+                : "YPipe KnowledgeModules Repository");
+        if (!repoSlug.isBlank()) {
+            catalog.put("url", reasoningBase + "/" + repoSlug + "/");
+        }
         catalog.put("dateModified", dateModified);
         catalog.put("dataset", datasets);
         writeIfChanged(catPath, JSON.writeValueAsString(catalog) + "\n");
@@ -157,7 +172,7 @@ public class RebuildCatalog {
         writeIfChanged(repoRoot.resolve("NOTICE"), notice.toString());
 
         // 3. Root README.md (preserve existing root README.md and only update the MODULES-TABLE marker block)
-        String modulesBlock = renderModulesMarkerBlock(modules);
+        String modulesBlock = renderModulesMarkerBlock(modules, ownerRepo);
         String updatedReadme = updateReadme(repoRoot, modulesBlock);
         writeIfChanged(repoRoot.resolve("README.md"), updatedReadme);
         System.out.println("Rebuilt catalog.jsonld, NOTICE, and README.md modules table for " + modules.size() + " module(s).");
@@ -194,7 +209,13 @@ public class RebuildCatalog {
         Files.writeString(target, content, StandardCharsets.UTF_8);
     }
 
-    private static String renderModulesMarkerBlock(List<ModuleMeta> modules) {
+    private static String renderModulesMarkerBlock(List<ModuleMeta> modules, String ownerRepo) {
+        String reasoningBase = firstNonBlank(
+                System.getenv("YPIPE_REASONING_BASE_URL"),
+                System.getProperty("ypipe.catalog.reasoningBaseUrl"),
+                DEFAULT_REASONING_BASE_URL).replaceAll("/+$", "");
+        String repoSlug = extractRepoSlug(ownerRepo);
+
         StringBuilder block = new StringBuilder();
         block.append(MODULES_START_MARKER).append("\n");
         block.append("## Modules (").append(modules.size()).append(")\n\n");
@@ -216,13 +237,19 @@ public class RebuildCatalog {
                                 + (m.keywords().size() == 1 ? " keyword" : " keywords")
                                 + "</summary>" + formatHtmlCodeList(m.keywords()) + "</details>";
                 String licenseCell = buildLicenseCell(m);
-                String sourceCell = buildSourceLinkCell(m);
-                String moduleLinks = "[Overview](" + m.slug() + "/README.md) · "
-                        + "[Details](" + m.slug() + "/structureddetails.md) · "
-                        + "[NOTICE](" + m.slug() + "/NOTICE)";
-                String linksCell = "—".equals(sourceCell)
-                        ? moduleLinks
-                        : moduleLinks + "<br>" + sourceCell;
+                List<String> linkItems = new ArrayList<>();
+                if (!ownerRepo.isBlank() && !repoSlug.isBlank()) {
+                    String studyPageUrl = reasoningBase + "/" + repoSlug + "/" + m.slug() + "/";
+                    String runLocallyUrl = reasoningBase + "/?knowledgemodule=https://github.com/"
+                            + ownerRepo + "/blob/main/" + m.slug() + "/" + m.slug() + ".knowledgemodule.ypipe";
+                    linkItems.add("**[Run&nbsp;Locally](" + runLocallyUrl + ")**");
+                    linkItems.add("**[Study&nbsp;Page](" + studyPageUrl + ")**");
+                }
+                linkItems.add("[Overview](" + m.slug() + "/README.md)");
+                linkItems.add("[Details](" + m.slug() + "/structureddetails.md)");
+                linkItems.add("[NOTICE](" + m.slug() + "/NOTICE)");
+                linkItems.addAll(buildSourceLinks(m));
+                String linksCell = String.join("<br>", linkItems);
                 block.append("| ").append(studyCell)
                         .append(" | ").append(areasAndKeywordsCell)
                         .append(" | ").append(licenseCell)
@@ -232,6 +259,42 @@ public class RebuildCatalog {
         }
         block.append(MODULES_END_MARKER);
         return block.toString();
+    }
+
+    private static String resolveGithubOwnerRepo(Path repoRoot) {
+        String candidate = firstNonBlank(
+                System.getProperty("ypipe.catalog.githubRepo"),
+                System.getenv("GITHUB_REPOSITORY"));
+        if (!candidate.isBlank() && candidate.contains("/")) {
+            return candidate.replaceAll("^/+|/+$", "");
+        }
+        try {
+            Process p = new ProcessBuilder("git", "config", "--get", "remote.origin.url")
+                    .directory(repoRoot.toFile())
+                    .redirectErrorStream(true)
+                    .start();
+            if (p.waitFor() == 0) {
+                String remote = new String(p.getInputStream().readAllBytes(), StandardCharsets.UTF_8).trim();
+                java.util.regex.Matcher m = java.util.regex.Pattern
+                        .compile("github\\.com[:/]([^/\\s]+/[^/\\s]+?)(?:\\.git)?/?$")
+                        .matcher(remote);
+                if (m.find()) {
+                    return m.group(1);
+                }
+            }
+        } catch (Exception ignored) {
+        }
+        return "";
+    }
+
+    private static String extractRepoSlug(String ownerRepo) {
+        if (ownerRepo == null || !ownerRepo.contains("/")) {
+            return "";
+        }
+        String rawRepo = ownerRepo.substring(ownerRepo.indexOf('/') + 1).trim();
+        return rawRepo.toLowerCase(Locale.ROOT)
+                .replaceAll("[^a-z0-9]+", "-")
+                .replaceAll("^-+|-+$", "");
     }
 
     private static String updateReadme(Path repoRoot, String modulesBlock) throws IOException {
@@ -311,7 +374,7 @@ public class RebuildCatalog {
                         spec.path("domain").asText(""),
                         extractStringList(spec.path("areas")),
                         extractStringList(spec.path("keywords")),
-                        meta.path("extractedAt").asText(""),
+                        firstNonBlank(spec.path("extractedAt").asText(""), meta.path("extractedAt").asText("")),
                         app.path("status").asText(""),
                         gov.path("status").asText(""),
                         moduleLicense,
@@ -335,7 +398,7 @@ public class RebuildCatalog {
         return "`" + modLic + "`<br><sub>Source: `" + srcLic + "`</sub>";
     }
 
-    private static String buildSourceLinkCell(ModuleMeta m) {
+    private static List<String> buildSourceLinks(ModuleMeta m) {
         List<String> links = new ArrayList<>();
         if (!m.doi().isBlank()) {
             String cleanDoi = m.doi().replaceFirst("^https?://(?:dx\\.)?doi\\.org/", "");
@@ -344,7 +407,7 @@ public class RebuildCatalog {
         if (!m.url().isBlank()) {
             links.add("[Source](" + m.url().replace(")", "%29") + ")");
         }
-        return links.isEmpty() ? "—" : String.join(" · ", links);
+        return links;
     }
 
     private static List<String> extractStringList(JsonNode arrayNode) {
