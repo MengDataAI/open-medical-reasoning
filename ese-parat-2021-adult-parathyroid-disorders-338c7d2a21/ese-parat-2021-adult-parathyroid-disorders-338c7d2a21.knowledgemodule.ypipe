@@ -556,18 +556,27 @@ spec:
           description: "Below laboratory reference range"
           synonyms:
           - "low calcium"
+          - "low serum calcium"
           - "hypocalcemia"
+          - "hypocalcemic"
+          - "persistent hypocalcemia"
         normocalcemic:
           description: "Within laboratory reference range"
           synonyms:
           - "normal calcium"
+          - "normal serum calcium"
+          - "consistently normal serum calcium"
           - "normocalcemia"
+          - "normocalcemic"
         hypercalcemic:
           description: "Above laboratory reference range"
           synonyms:
           - "high calcium"
+          - "high serum calcium"
           - "hypercalcemia"
+          - "hypercalcemic"
           - "elevated calcium"
+          - "elevated serum calcium"
     serum_calcium_mmol_l:
       type: "number"
       unit: "mmol/L"
@@ -579,6 +588,8 @@ spec:
       synonyms:
       - "total calcium"
       - "albumin-adjusted calcium"
+      - "albumin-adjusted serum calcium"
+      - "albumin-adjusted total calcium"
       - "serum calcium"
       - "corrected calcium"
       - "total serum calcium"
@@ -603,7 +614,10 @@ spec:
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
+      - "ionized calcium"
+      - "serum ionized calcium"
       - "free ionized calcium"
+      - "free-ionized calcium"
       - "iCa"
       - "free calcium"
       multiValued: false
@@ -632,11 +646,14 @@ spec:
           synonyms:
           - "suppressed PTH"
           - "low PTH"
+          - "low serum PTH"
+          - "undetectable PTH"
         inappropriately_normal:
           description: "Within normal range despite concurrent hypocalcemia or hypercalcemia"
           synonyms:
           - "unsuppressed PTH"
           - "non-suppressed PTH"
+          - "inappropriately normal PTH"
         normal:
           description: "Within normal reference range appropriately"
           synonyms:
@@ -646,12 +663,18 @@ spec:
           synonyms:
           - "high PTH"
           - "raised PTH"
+          - "elevated PTH"
+          - "persistently elevated PTH"
+          - "increased PTH"
         markedly_elevated_gt_2x_uln:
           description: "Greater than 2-fold above the assay upper limit of normal\
             \ (favors PHPT over FHH)"
           synonyms:
           - "PTH >2x ULN"
+          - "PTH > 2x ULN"
+          - "PTH >2-fold ULN"
           - "markedly raised PTH"
+          - "markedly elevated PTH"
     pth_uln_ratio:
       type: "number"
       unit: "ratio"
@@ -662,6 +685,10 @@ spec:
       synonyms:
       - "PTH fold ULN"
       - "PTH to ULN ratio"
+      - "PTH-to-ULN ratio"
+      - "PTH ULN ratio"
+      - "PTH ratio to ULN"
+      - "PTH fold above ULN"
       multiValued: false
       dimension: "ratio"
     cccr:
@@ -672,7 +699,12 @@ spec:
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
+      - "CCCR"
+      - "24-h CCCR"
+      - "24-hour CCCR"
+      - "24-hour urine CCCR"
       - "calcium creatinine clearance ratio"
+      - "calcium-to-creatinine clearance ratio"
       - "fractional excretion of calcium"
       - "FECa"
       multiValued: false
@@ -694,6 +726,12 @@ spec:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
       - "thiazide washout days"
+      - "thiazide washout"
+      - "withholding thiazides"
+      - "withholding thiazide diuretics"
+      - "thiazides withheld"
+      - "thiazide diuretics withheld"
+      - "thiazide diuretics were only withheld"
       multiValued: false
       rangeArchetype: "quantitative_boundary"
       dimension: "time"
@@ -713,6 +751,9 @@ spec:
       synonyms:
       - "familial hypercalcemia"
       - "hypercalcemic relatives"
+      - "family history of hypercalcemia"
+      - "positive family history of hypercalcemia"
+      - "first-degree relatives with hypercalcemia"
       multiValued: false
     lifelong_non_progressive_hypercalcemia:
       type: "boolean"
@@ -723,6 +764,8 @@ spec:
       synonyms:
       - "lifelong hypercalcemia"
       - "chronic stable hypercalcemia"
+      - "non-progressive hypercalcemia"
+      - "lifelong non-progressive hypercalcemia"
       multiValued: false
     fhh_genetic_test_result:
       type: "string"
@@ -733,6 +776,7 @@ spec:
       synonyms:
       - "CASR genetic test"
       - "FHH genetics"
+      - "FHH genetic testing"
       multiValued: false
       enum:
         not_performed:
@@ -740,24 +784,32 @@ spec:
           synonyms:
           - "not done"
           - "pending"
+          - "no FHH genetic testing"
+          - "no FHH genetic testing performed"
+          - "genetic testing not performed"
         pathogenic_casr_gna11_ap2s1:
           description: "Pathogenic or likely pathogenic mutation identified in CASR,\
             \ GNA11, or AP2S1"
           synonyms:
           - "positive FHH genetics"
           - "CASR mutation"
+          - "pathogenic CASR mutation"
+          - "pathogenic GNA11 mutation"
+          - "pathogenic AP2S1 mutation"
         vus:
           description: "Variant of uncertain significance requiring family co-segregation\
             \ analysis"
           synonyms:
           - "VUS"
           - "uncertain variant"
+          - "variant of uncertain significance"
         negative:
           description: "No germline CASR, GNA11, or AP2S1 mutation detected (does\
             \ not exclude FHH in >25% of clinical cases)"
           synonyms:
           - "mutation negative"
           - "negative genetics"
+          - "negative FHH genetic testing"
     pth_elevation_duration_months:
       type: "number"
       unit: "months"
@@ -767,6 +819,10 @@ spec:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
       - "duration of elevated PTH"
+      - "persistently elevated PTH"
+      - "elevated PTH persisting"
+      - "elevated PTH for"
+      - "persistent PTH elevation"
       multiValued: false
       dimension: "time"
     serum_25_oh_d_ng_ml:
@@ -778,6 +834,10 @@ spec:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
       - "25(OH)D"
+      - "serum 25(OH)D"
+      - "25-hydroxyvitamin D"
+      - "serum 25-hydroxyvitamin D"
+      - "25-OH vitamin D"
       - "vitamin D level"
       - "calcidiol"
       - "vitamin D"
@@ -806,6 +866,10 @@ spec:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
       - "eGFR"
+      - "estimated GFR"
+      - "glomerular filtration rate"
+      - "estimated glomerular filtration rate"
+      - "GFR"
       - "renal function"
       - "kidney function"
       multiValued: false
@@ -832,11 +896,15 @@ spec:
         female:
           description: "Female patient"
           synonyms:
+          - "female"
           - "woman"
           - "F"
+          - "pregnant woman"
+          - "mother"
         male:
           description: "Male patient"
           synonyms:
+          - "male"
           - "man"
           - "M"
     patient_age_years:
@@ -848,6 +916,8 @@ spec:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
       - "age"
+      - "patient age"
+      - "current age"
       multiValued: false
       dimension: "time"
     urine_calcium_24h_mg:
@@ -859,6 +929,12 @@ spec:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
       - "24-h urine calcium"
+      - "24-hour urine calcium"
+      - "24-hour urinary calcium"
+      - "24-hour urinary calcium excretion"
+      - "24-h urinary calcium"
+      - "urine calcium"
+      - "urinary calcium"
       - "calciuria"
       multiValued: false
       dimension: "mass_rate"
@@ -871,6 +947,10 @@ spec:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
       - "weight-adjusted calciuria"
+      - "weight-adjusted 24-hour urine calcium"
+      - "weight-adjusted urinary calcium"
+      - "weight-adjusted urine calcium"
+      - "urine calcium per kg"
       multiValued: false
       dimension: "mass_rate"
     dietary_calcium_intake_mg_day:
@@ -882,6 +962,10 @@ spec:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
       - "calcium intake"
+      - "dietary calcium intake"
+      - "daily calcium intake"
+      - "daily dietary calcium"
+      - "dietary calcium"
       multiValued: false
       dimension: "mass_rate"
     has_gi_malabsorption:
@@ -892,9 +976,13 @@ spec:
         schemaOrg: "https://schema.org/PropertyValue"
       synonyms:
       - "malabsorption"
+      - "GI malabsorption"
+      - "gastrointestinal malabsorption"
       - "celiac disease"
+      - "inflammatory bowel disease"
       - "IBD"
       - "bariatric surgery"
+      - "prior bariatric surgery"
       multiValued: false
     on_pth_elevating_medication:
       type: "boolean"
@@ -904,10 +992,17 @@ spec:
       grounding:
         schemaOrg: "https://schema.org/Drug"
       synonyms:
+      - "PTH-elevating medications"
+      - "PTH-elevating drugs"
+      - "non-thiazide diuretics"
+      - "loop diuretics"
       - "lithium"
+      - "anticonvulsants"
       - "denosumab"
       - "bisphosphonates"
       - "SGLT2 inhibitor"
+      - "SGLT2 inhibitors"
+      - "proton pump inhibitors"
       - "PPI"
       multiValued: false
     has_phosphate_disorder:
@@ -918,7 +1013,10 @@ spec:
         schemaOrg: "https://schema.org/PropertyValue"
       synonyms:
       - "phosphate metabolism disorder"
+      - "phosphate disorder"
+      - "phosphate disorders"
       - "FGF-23 hypophosphatemia"
+      - "FGF-23-mediated hypophosphatemia"
       multiValued: false
     months_post_surgery:
       type: "number"
@@ -931,6 +1029,12 @@ spec:
       synonyms:
       - "time since surgery"
       - "months post-PTX"
+      - "months post-surgery"
+      - "months after parathyroidectomy"
+      - "months after total thyroidectomy"
+      - "months after thyroidectomy"
+      - "months after anterior neck surgery"
+      - "months after surgery"
       multiValued: false
       rangeArchetype: "quantitative_boundary"
       dimension: "time"
@@ -950,6 +1054,9 @@ spec:
       synonyms:
       - "prior cure"
       - "documented postoperative normocalcemia"
+      - "previously documented postoperative normocalcemia"
+      - "previously documented normocalcemia"
+      - "initial postoperative normocalcemia"
       multiValued: false
     multiglandular_disease:
       type: "boolean"
@@ -959,6 +1066,9 @@ spec:
         schemaOrg: "https://schema.org/MedicalCondition"
       synonyms:
       - "MGD"
+      - "multiglandular parathyroid disease"
+      - "multiglandular disease"
+      - "multiple gland disease"
       - "parathyroid hyperplasia"
       multiValued: false
     pod1_pth_pg_ml:
@@ -971,7 +1081,10 @@ spec:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
       - "POD1 PTH"
+      - "postoperative day 1 PTH"
+      - "day 1 postoperative PTH"
       - "first postoperative day PTH"
+      - "first post-surgical day PTH"
       multiValued: false
       rangeArchetype: "quantitative_boundary"
       dimension: "concentration"
@@ -995,6 +1108,9 @@ spec:
       synonyms:
       - "baseline PTH"
       - "preoperative PTH"
+      - "preoperative baseline PTH"
+      - "pre-surgical PTH"
+      - "preoperative serum PTH"
       multiValued: false
       dimension: "concentration"
     pth_drop_percent:
@@ -1007,6 +1123,9 @@ spec:
       synonyms:
       - "PTH decline percent"
       - "perioperative PTH drop"
+      - "perioperative PTH decrease"
+      - "PTH percentage drop"
+      - "PTH drop"
       multiValued: false
       formula: "preop_pth_pg_ml > 0 ? ((preop_pth_pg_ml - pod1_pth_pg_ml) / preop_pth_pg_ml)\
         \ * 100 : 0"
@@ -1020,6 +1139,8 @@ spec:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
       - "POD"
+      - "postoperative day"
+      - "post-op day"
       - "days after parathyroidectomy"
       multiValued: false
       dimension: "time"
@@ -1037,15 +1158,22 @@ spec:
           description: "Hypophosphatemia"
           synonyms:
           - "low phosphate"
+          - "low serum phosphate"
+          - "hypophosphatemia"
         normal:
           description: "Normophosphatemia"
           synonyms:
           - "normal phosphate"
+          - "normal serum phosphate"
+          - "normophosphatemia"
         high:
           description: "Hyperphosphatemia"
           synonyms:
           - "high phosphate"
+          - "high serum phosphate"
           - "elevated phosphate"
+          - "elevated serum phosphate"
+          - "hyperphosphatemia"
     serum_magnesium_status:
       type: "string"
       description: "Qualitative serum magnesium level relative to reference range\
@@ -1060,14 +1188,20 @@ spec:
           description: "Hypomagnesemia"
           synonyms:
           - "low magnesium"
+          - "low serum magnesium"
+          - "hypomagnesemia"
         normal:
           description: "Normomagnesemia"
           synonyms:
           - "normal magnesium"
+          - "normal serum magnesium"
+          - "normomagnesemia"
         high:
           description: "Hypermagnesemia"
           synonyms:
           - "high magnesium"
+          - "high serum magnesium"
+          - "hypermagnesemia"
     urine_calcium_24h_status:
       type: "string"
       description: "Qualitative 24-hour urinary calcium excretion status (low in HBS\
@@ -1083,17 +1217,28 @@ spec:
           synonyms:
           - "hypocalciuria"
           - "low urine calcium"
+          - "low urinary calcium"
+          - "low urinary calcium excretion"
+          - "low 24-h urine calcium"
+          - "low 24-hour urine calcium"
+          - "low 24-hour urinary calcium"
         normal:
           description: "Normal urinary calcium excretion"
           synonyms:
           - "normocalciuria"
           - "normal urine calcium"
+          - "normal urinary calcium"
+          - "normal 24-h urine calcium"
+          - "normal 24-hour urine calcium"
         elevated:
           description: "Elevated urinary calcium excretion"
           synonyms:
           - "hypercalciuria"
           - "elevated urine calcium"
           - "high urine calcium"
+          - "high urinary calcium"
+          - "elevated 24-h urine calcium"
+          - "elevated 24-hour urinary calcium"
     acute_hypocalcemic_symptoms_or_ecg:
       type: "boolean"
       description: "Presence of acute severe hypocalcemic clinical symptoms (carpal\
@@ -1104,7 +1249,14 @@ spec:
       - "tetany"
       - "laryngospasm"
       - "carpopedal spasm"
+      - "carpal spasm"
+      - "pedal spasm"
+      - "seizures"
+      - "hypocalcemic seizures"
+      - "ECG changes"
+      - "QTc prolongation"
       - "hypocalcemic ECG signs"
+      - "acute symptomatic hypocalcemia"
       multiValued: false
     requires_active_vitamin_d:
       type: "boolean"
@@ -1115,6 +1267,11 @@ spec:
       synonyms:
       - "on alfacalcidol"
       - "on calcitriol"
+      - "requires alfacalcidol"
+      - "requires calcitriol"
+      - "requires active vitamin D"
+      - "requiring active vitamin D"
+      - "active vitamin D analogs required"
       - "active vitamin D dependent"
       multiValued: false
     daily_elemental_calcium_g:
@@ -1125,6 +1282,9 @@ spec:
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
+      - "elemental calcium"
+      - "daily elemental calcium"
+      - "oral elemental calcium"
       - "oral calcium dose"
       - "elemental calcium per day"
       multiValued: false
@@ -1139,8 +1299,10 @@ spec:
       - "nephrocalcinosis"
       - "kidney stones"
       - "renal decline"
+      - "declining renal function"
       - "nephrolithiasis"
       - "renal impairment"
+      - "renal complications of HypoPT"
       multiValued: false
     inadequate_calcium_control_or_poor_qol:
       type: "boolean"
@@ -1150,9 +1312,13 @@ spec:
       grounding:
         schemaOrg: "https://schema.org/PropertyValue"
       synonyms:
+      - "inadequate calcium control"
+      - "high active vitamin D requirement"
+      - "elevated calcium-phosphate product"
       - "poorly controlled HypoPT"
       - "reduced QoL"
       - "poor QoL"
+      - "significantly reduced quality of life"
       - "refractory hypocalcemia"
       multiValued: false
     parathyroid_disorder_type:
@@ -1166,12 +1332,18 @@ spec:
           description: "Primary hyperparathyroidism"
           synonyms:
           - "PHPT"
+          - "primary hyperparathyroidism"
+          - "hypercalcemic PHPT"
+          - "gestational PHPT"
+          - "mother with PHPT"
           - "hyperparathyroidism"
         chronic_hypopt:
           description: "Chronic hypoparathyroidism"
           synonyms:
           - "HypoPT"
           - "chronic HypoPT"
+          - "chronic hypoparathyroidism"
+          - "chronic post-surgical hypoparathyroidism"
           - "hypoparathyroidism"
         none_or_screening:
           description: "General screening or no established parathyroid disorder"
@@ -1191,43 +1363,59 @@ spec:
           synonyms:
           - "adult"
           - "non-pregnant"
+          - "non-pregnant adult"
         preconception:
           description: "Preconception planning phase"
           synonyms:
+          - "preconception"
           - "planning pregnancy"
           - "before pregnancy"
         pregnancy_first_trimester:
           description: "First trimester of pregnancy (weeks 1-12)"
           synonyms:
           - "1st trimester"
+          - "first trimester"
+          - "first trimester of pregnancy"
           - "early pregnancy"
         pregnancy_second_trimester:
           description: "Second trimester of pregnancy (weeks 13-27)"
           synonyms:
           - "2nd trimester"
+          - "second trimester"
+          - "second trimester of pregnancy"
+          - "in her second trimester"
           - "mid-pregnancy"
         pregnancy_third_trimester:
           description: "Third trimester of pregnancy prior to the final month"
           synonyms:
           - "3rd trimester"
+          - "third trimester"
+          - "third trimester of pregnancy"
           - "late pregnancy"
         pregnancy_last_month:
           description: "Last month of pregnancy (within 1 month before delivery)"
           synonyms:
           - "final month of pregnancy"
+          - "last month of pregnancy"
+          - "within 1 month before delivery"
           - "term pregnancy"
         postpartum_lactation:
           description: "Postpartum and breastfeeding/lactation period"
           synonyms:
           - "postpartum"
           - "lactating"
+          - "lactating mother"
+          - "lactation"
           - "breastfeeding"
+          - "breastfeeding postpartum"
         newborn_of_affected_mother:
           description: "Newborn infant of a mother with PHPT or chronic HypoPT"
           synonyms:
           - "neonate"
           - "infant"
           - "newborn"
+          - "2-day-old newborn"
+          - "newborn of a mother"
     serum_calcium_above_uln_mmol_l:
       type: "number"
       unit: "mmol/L"
@@ -1238,6 +1426,9 @@ spec:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
       - "calcium above ULN"
+      - "serum calcium above ULN"
+      - "above ULN"
+      - "above the upper limit of normal"
       - "delta calcium above upper limit of normal"
       multiValued: false
       dimension: "concentration"
@@ -1253,13 +1444,19 @@ spec:
           description: "Sporadic single-gland PHPT"
           synonyms:
           - "sporadic PHPT"
+          - "sporadic etiology"
+          - "sporadic single-gland"
           - "solitary adenoma"
         hereditary_or_hyperplasia:
           description: "Hereditary PHPT (MEN1, MEN2A, MEN4, HPT-JT, FIHP) or parathyroid\
             \ hyperplasia (e.g., lithium-induced)"
           synonyms:
+          - "hereditary PHPT"
           - "MEN1"
+          - "MEN1-associated PHPT"
           - "MEN2A"
+          - "MEN4"
+          - "HPT-JT"
           - "familial PHPT"
           - "parathyroid hyperplasia"
           - "lithium-induced PHPT"
@@ -1275,7 +1472,10 @@ spec:
         schemaOrg: "https://schema.org/MedicalSignOrSymptom"
       synonyms:
       - "prior kidney stones"
+      - "history of kidney stones"
       - "symptomatic renal stones"
+      - "symptomatic kidney stones"
+      - "symptomatic nephrolithiasis"
       - "renal colic"
       multiValued: false
     has_neurologic_symptoms:
@@ -1286,8 +1486,11 @@ spec:
       grounding:
         schemaOrg: "https://schema.org/MedicalSignOrSymptom"
       synonyms:
+      - "neurologic symptoms"
+      - "neurological symptoms"
       - "seizures"
       - "movement disorders"
+      - "movement disorder"
       - "neuropsychiatric symptoms"
       - "CNS symptoms"
       multiValued: false
@@ -1299,8 +1502,11 @@ spec:
       grounding:
         schemaOrg: "https://schema.org/MedicalCondition"
       synonyms:
+      - "preexisting bone disease"
       - "osteoporosis"
+      - "hyperthyroidism bone disease"
       - "increased bone turnover markers"
+      - "elevated bone turnover markers"
       - "prior PHPT bone disease"
       multiValued: false
     is_non_surgical_hypopt:
@@ -1311,6 +1517,9 @@ spec:
       grounding:
         schemaOrg: "https://schema.org/PropertyValue"
       synonyms:
+      - "non-surgical HypoPT"
+      - "non-surgical chronic hypoparathyroidism"
+      - "nonsurgical hypoparathyroidism"
       - "genetic HypoPT"
       - "autoimmune HypoPT"
       - "idiopathic HypoPT"
@@ -1325,6 +1534,9 @@ spec:
       - "rhPTH(1-84)"
       - "rhPTH(1-34)"
       - "teriparatide"
+      - "recombinant PTH analog"
+      - "taking PTH analog"
+      - "on rhPTH"
       - "PTH replacement"
       multiValued: false
     on_hydrochlorothiazide:
@@ -1333,8 +1545,11 @@ spec:
       grounding:
         schemaOrg: "https://schema.org/PropertyValue"
       synonyms:
+      - "hydrochlorothiazide"
+      - "taking hydrochlorothiazide"
+      - "on hydrochlorothiazide"
       - "HCTZ"
-      - "thiazide diuretic"
+      - "on HCTZ"
       multiValued: false
     on_cinacalcet:
       type: "boolean"
@@ -1342,6 +1557,9 @@ spec:
       grounding:
         schemaOrg: "https://schema.org/PropertyValue"
       synonyms:
+      - "cinacalcet"
+      - "taking cinacalcet"
+      - "on cinacalcet"
       - "calcimimetic"
       - "Mimpara"
       - "Sensipar"
@@ -1354,8 +1572,11 @@ spec:
       grounding:
         schemaOrg: "https://schema.org/PropertyValue"
       synonyms:
+      - "recent dose change"
+      - "medication dose change"
       - "dose adjustment"
       - "intercurrent illness"
+      - "acute intercurrent illness"
       multiValued: false
     abrupt_breastfeeding_cessation:
       type: "boolean"
@@ -1365,6 +1586,9 @@ spec:
         schemaOrg: "https://schema.org/PropertyValue"
       synonyms:
       - "abrupt weaning"
+      - "abruptly stops breastfeeding"
+      - "abruptly stopped breastfeeding"
+      - "abrupt cessation of breastfeeding"
       - "stopped breastfeeding suddenly"
       multiValued: false
     newborn_hypocalcemia_detected:
@@ -1375,6 +1599,8 @@ spec:
         schemaOrg: "https://schema.org/PropertyValue"
       synonyms:
       - "neonatal hypocalcemia"
+      - "neonatal hypocalcemia detected"
+      - "newborn hypocalcemia"
       - "low newborn ionized calcium"
       multiValued: false
   outputs:
@@ -1422,25 +1648,29 @@ spec:
       specializationOf: "alert"
   suggestions:
   - label: "FHH vs PHPT Differentiation"
-    prompt: "A hypercalcemic patient with a positive family history of hypercalcemia\
-      \ has PTH 1.3x ULN and a 24-h CCCR of 0.006 after withholding thiazides for\
+    prompt: "A hypercalcemic adult with a positive family history of hypercalcemia\
+      \ has elevated PTH (PTH-to-ULN ratio 1.3), serum 25(OH)D 36 ng/mL, eGFR 85 mL/min/1.73m2,\
+      \ and a 24-hour urine CCCR of 0.006 after withholding thiazide diuretics for\
       \ 10 days. Does this favor FHH or PHPT and what is the next step?"
   - label: "Normocalcemic PHPT Work-up"
     prompt: "A 62-year-old female has persistently elevated PTH for 6 months with\
-      \ normal serum calcium, 25(OH)D of 22 ng/mL, eGFR 78 mL/min/1.73m2, and 24-h\
-      \ urine calcium of 210 mg. Can normocalcemic PHPT be diagnosed yet?"
+      \ normal serum calcium (2.35 mmol/L), serum 25-hydroxyvitamin D of 22 ng/mL,\
+      \ eGFR 78 mL/min/1.73m2, and 24-hour urine calcium of 210 mg/24h. Can normocalcemic\
+      \ PHPT be diagnosed yet?"
   - label: "Post-PTX Hungry Bone vs HypoPT"
     prompt: "On postoperative day 4 after parathyroidectomy, a patient develops hypocalcemia\
-      \ with high PTH, low serum phosphate, low magnesium, and low 24-h urine calcium.\
-      \ What is the diagnosis?"
+      \ with high PTH, low serum phosphate, low serum magnesium, and low urinary calcium\
+      \ excretion (35 mg/24h). What is the diagnosis?"
   - label: "Post-Surgical HypoPT Prediction & Refractory Criteria"
-    prompt: "A patient 8 months after total thyroidectomy still requires alfacalcidol\
-      \ and 3.0 g/day elemental calcium, with hypercalciuria and nephrocalcinosis.\
-      \ Do they meet criteria for chronic HypoPT and second-line rhPTH therapy?"
+    prompt: "A non-pregnant adult 8 months after total thyroidectomy has persistent\
+      \ hypocalcemia with low PTH and still requires alfacalcidol and 3.0 g/day elemental\
+      \ calcium, complicated by hypercalciuria and nephrocalcinosis. Do they meet\
+      \ criteria for chronic HypoPT and second-line rhPTH therapy?"
   - label: "PHPT in 2nd Trimester Above Surgical Cutoff"
-    prompt: "A pregnant woman in her second trimester with sporadic PHPT has albumin-adjusted\
-      \ serum calcium of 2.95 mmol/L and ionized calcium of 1.50 mmol/L. What are\
-      \ the recommended surgical timing, localization imaging, and monitoring plan?"
+    prompt: "A pregnant woman in her second trimester of pregnancy with primary hyperparathyroidism\
+      \ (sporadic PHPT) has hypercalcemia with albumin-adjusted serum calcium of 2.95\
+      \ mmol/L and ionized calcium of 1.50 mmol/L. What are the recommended surgical\
+      \ timing, localization imaging, and monitoring plan?"
   faqs:
   - question: "What CCCR and PTH thresholds help differentiate FHH from PHPT?"
     answer: "A 24-hour urine calcium/creatinine clearance ratio (CCCR) <0.01 (<1%)\
