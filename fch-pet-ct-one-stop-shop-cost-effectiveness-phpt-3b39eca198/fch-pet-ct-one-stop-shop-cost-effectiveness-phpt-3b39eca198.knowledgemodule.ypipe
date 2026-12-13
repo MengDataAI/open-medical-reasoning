@@ -232,8 +232,13 @@ spec:
         schemaOrg: "https://schema.org/PropertyValue"
       synonyms:
       - "PHPT confirmed"
+      - "biochemically confirmed PHPT"
+      - "biochemically confirmed primary hyperparathyroidism"
       - "biochemically diagnosed PHPT"
+      - "biochemically diagnosed primary hyperparathyroidism"
+      - "confirmed primary hyperparathyroidism"
       - "primary hyperparathyroidism diagnosis"
+      - "inappropriate PTH secretion"
       multiValued: false
     treatment_setting:
       type: "string"
@@ -256,17 +261,28 @@ spec:
             \ Base case lifetime cost €3,841 (one-stop-shop) vs €3,822 (current best\
             \ practice); 12.65 QALYs."
           synonyms:
+          - "ioPTH-monitored"
+          - "ioPTH-monitored setting"
+          - "ioPTH-monitored surgical setting"
+          - "ioPTH-monitored hospital"
+          - "ioPTH-monitored center"
           - "ioPTH-monitored treatment setting"
           - "ioPTH setting"
           - "intraoperative PTH monitored"
+          - "intraoperative PTH monitoring"
         traditional:
           description: "MIP without ioPTH monitoring for positive imaging and pharmacotherapy\
             \ for negative or inconclusive imaging. Base case lifetime cost €4,535\
             \ (one-stop-shop) vs €4,514 (current best practice); 12.64 QALYs."
           synonyms:
           - "traditional treatment setting"
+          - "traditional setting"
+          - "traditional surgical setting"
+          - "traditional (non-ioPTH)"
+          - "non-ioPTH"
           - "non-ioPTH setting"
           - "without ioPTH monitoring"
+          - "without ioPTH"
     fch_pet_ct_tariff_eur:
       type: "number"
       unit: "EUR"
@@ -276,7 +292,12 @@ spec:
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
+      - "FCH-PET/CT tariff"
+      - "FCH PET/CT tariff"
+      - "partial-body FCH-PET/CT tariff"
       - "[18F]FCH PET/CT tariff"
+      - "[18F]Fluorocholine PET/CT tariff"
+      - "fluorocholine PET/CT tariff"
       - "fluorocholine PET/CT cost"
       - "PET/CT scan price"
       multiValued: false
@@ -291,6 +312,10 @@ spec:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
       - "MIBI SPECT/CT sensitivity"
+      - "[99mTc]Tc-MIBI SPECT/CT sensitivity"
+      - "Tc-MIBI SPECT/CT sensitivity"
+      - "sestamibi SPECT/CT sensitivity"
+      - "MIBI sensitivity"
       - "sestamibi sensitivity"
       - "scintigraphy sensitivity"
       multiValued: false
@@ -312,7 +337,12 @@ spec:
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
+      - "WTP"
       - "WTP threshold"
+      - "willingness-to-pay"
+      - "willingness-to-pay threshold"
+      - "willingness to pay"
+      - "willingness to pay threshold"
       - "willingness to pay per QALY"
       - "cost-effectiveness threshold"
       multiValued: false
@@ -336,12 +366,18 @@ spec:
           synonyms:
           - "base case"
           - "no disutility"
+          - "no imaging disutility"
+          - "no disutility applied"
+          - "without disutility"
         radiation_burden:
           description: "Fixed disutility of 0.005 assigned to patients receiving both\
             \ MIBI SPECT/CT and [18F]FCH PET/CT due to radiation burden (ICER €48,092/QALY;\
             \ 52% probability cost-effective at €50,000/QALY WTP)."
           synonyms:
+          - "radiation burden"
           - "radiation burden disutility"
+          - "radiation burden disutility scenario"
+          - "disutility for radiation burden"
           - "0.005 disutility"
         challenging_logistics:
           description: "Fixed disutility of 0.01 assigned to patients receiving three\
@@ -349,7 +385,10 @@ spec:
             \ logistics and waiting lists (ICER €24,046/QALY; 66% probability cost-effective\
             \ at €50,000/QALY WTP)."
           synonyms:
+          - "challenging logistics"
           - "challenging logistics disutility"
+          - "challenging logistics disutility scenario"
+          - "disutility for challenging logistics"
           - "0.01 disutility"
           - "multi-scan logistics"
     include_preoperative_ultrasound:
@@ -361,8 +400,14 @@ spec:
         schemaOrg: "https://schema.org/PropertyValue"
       synonyms:
       - "retain cervical US"
+      - "retaining preoperative cervical ultrasonography"
+      - "retain preoperative cervical ultrasonography"
+      - "include preoperative ultrasound"
+      - "preoperative cervical ultrasound"
       - "preoperative thyroid ultrasound"
       - "neck ultrasound included"
+      - "evaluate coexisting thyroid nodules"
+      - "coexisting goitre"
       multiValued: false
     fch_pet_ct_scanner_available:
       type: "boolean"
@@ -373,8 +418,15 @@ spec:
         schemaOrg: "https://schema.org/PropertyValue"
       synonyms:
       - "PET/CT availability"
+      - "available FCH-PET/CT scanners"
+      - "available [18F]FCH PET/CT scanners"
+      - "FCH-PET/CT scanners available"
+      - "PET/CT scanners available"
       - "local scanner capacity"
+      - "FCH-PET/CT scanner capacity"
       - "[18F]FCH radiopharmaceutical availability"
+      - "radiopharmaceutical supply"
+      - "nuclear medicine personnel"
       multiValued: false
     imaging_localisation_result:
       type: "string"
@@ -384,6 +436,9 @@ spec:
         schemaOrg: "https://schema.org/MedicalProcedure"
       synonyms:
       - "localisation result"
+      - "localization result"
+      - "preoperative localisation imaging"
+      - "preoperative localization imaging"
       - "parathyroid imaging outcome"
       - "scan result"
       multiValued: false
@@ -393,7 +448,12 @@ spec:
             \ minimally invasive parathyroidectomy (MIP)."
           synonyms:
           - "positive imaging"
+          - "positive single adenoma"
+          - "positive single parathyroid adenoma"
+          - "positive single-adenoma localisation"
+          - "positive single-adenoma localization"
           - "localised single adenoma"
+          - "solitary parathyroid adenoma localised"
           - "concordant positive scan"
         negative_or_inconclusive:
           description: "Negative or inconclusive preoperative localisation imaging,\
@@ -403,6 +463,10 @@ spec:
           synonyms:
           - "negative imaging"
           - "inconclusive imaging"
+          - "negative or inconclusive"
+          - "negative/inconclusive"
+          - "negative or inconclusive imaging"
+          - "negative or inconclusive preoperative localisation imaging"
           - "non-localised adenoma"
     iopth_drop_adequate:
       type: "boolean"
@@ -414,8 +478,10 @@ spec:
         schemaOrg: "https://schema.org/PropertyValue"
       synonyms:
       - "adequate ioPTH decline"
+      - "adequate ioPTH drop"
+      - "adequate intraoperative PTH drop"
+      - "adequate PTH drop"
       - "ioPTH criteria met"
-      - "intraoperative PTH drop"
       multiValued: false
     one_stop_shop_total_cost_eur:
       type: "number"
@@ -427,6 +493,10 @@ spec:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
       - "one-stop-shop cost"
+      - "one-stop-shop total cost"
+      - "one-stop-shop lifetime cost"
+      - "lifetime cost for one-stop-shop"
+      - "one-stop-shop pathway cost"
       - "OSS lifetime cost"
       multiValued: false
       dimension: "currency"
@@ -440,6 +510,10 @@ spec:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
       - "current best practice cost"
+      - "current best practice total cost"
+      - "current best practice lifetime cost"
+      - "lifetime cost for current best practice"
+      - "current best practice pathway cost"
       - "CBP lifetime cost"
       multiValued: false
       dimension: "currency"
@@ -452,7 +526,9 @@ spec:
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
+      - "one-stop-shop QALY"
       - "one-stop-shop QALYs"
+      - "one-stop-shop lifetime QALYs"
       - "OSS QALY"
       multiValued: false
       dimension: "ratio"
@@ -465,7 +541,9 @@ spec:
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
+      - "current best practice QALY"
       - "current best practice QALYs"
+      - "current best practice lifetime QALYs"
       - "CBP QALY"
       multiValued: false
       dimension: "ratio"
@@ -479,6 +557,7 @@ spec:
       synonyms:
       - "INMB"
       - "incremental NMB"
+      - "incremental net monetary benefit"
       multiValued: false
       formula: "((one_stop_shop_qaly - current_best_practice_qaly) * willingness_to_pay_eur_per_qaly)\
         \ - (one_stop_shop_total_cost_eur - current_best_practice_total_cost_eur)"
@@ -519,20 +598,20 @@ spec:
         \ cervical US is retained, or patient radiation and logistics trade-offs."
       specializationOf: "alert"
   suggestions:
-  - label: "Evaluate [18F]FCH PET/CT Tariff Threshold"
-    prompt: "In an ioPTH-monitored hospital setting with available [18F]FCH PET/CT\
-      \ scanners, our partial-body [18F]FCH PET/CT tariff is €850 and MIBI SPECT/CT\
-      \ sensitivity is 79.6%. Is the one-stop-shop strategy cost-effective compared\
-      \ to current best practice?"
+  - label: "Evaluate FCH-PET/CT Tariff Threshold"
+    prompt: "In an ioPTH-monitored hospital setting with available FCH-PET/CT scanners,\
+      \ our partial-body FCH-PET/CT tariff is 850 EUR and MIBI SPECT/CT sensitivity\
+      \ is 79.6% with no imaging disutility. Is the one-stop-shop strategy cost-effective\
+      \ compared to current best practice?"
   - label: "Assess Low MIBI Sensitivity & Logistics Disutility"
-    prompt: "Evaluate one-stop-shop [18F]FCH PET/CT in a traditional treatment setting\
-      \ where local MIBI SPECT/CT sensitivity is 75% and we incorporate the challenging\
-      \ logistics disutility (0.01) at a €50,000/QALY willingness-to-pay threshold."
+    prompt: "Evaluate one-stop-shop FCH-PET/CT in a traditional treatment setting\
+      \ with available FCH-PET/CT scanners, where FCH-PET/CT tariff is 965 EUR, local\
+      \ MIBI SPECT/CT sensitivity is 75%, and we incorporate the challenging logistics\
+      \ disutility scenario at a willingness-to-pay threshold of 50000 EUR/QALY."
   - label: "Select PHPT Surgical Pathway After Negative Imaging"
-    prompt: "A 62-year-old patient has biochemically confirmed primary hyperparathyroidism\
-      \ with negative/inconclusive preoperative localisation imaging. What is the\
-      \ recommended treatment pathway in an ioPTH-monitored setting versus a traditional\
-      \ setting?"
+    prompt: "An adult patient has biochemically confirmed primary hyperparathyroidism\
+      \ (PHPT) with negative or inconclusive preoperative localisation imaging in\
+      \ an ioPTH-monitored surgical setting. What is the recommended treatment pathway?"
   faqs:
   - question: "What [18F]Fluorocholine PET/CT tariff threshold makes the one-stop-shop\
       \ strategy cost-effective?"
