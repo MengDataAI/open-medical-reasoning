@@ -65,19 +65,19 @@ Use these example prompts in **[YPipe](https://ypipe.com)** (`YAgent` or `SmartP
 ### 1. CaOx Stone with Severe Hypercalciuria & Hypomagnesuria
 
 ```text
-A patient with a second calcium oxalate stone episode has 24-hour urinary calcium of 9.2 mmol/day, urinary magnesium of 60 mg/24h, urine volume 1.7 L/day, and hypertension. What EAU 2023 workup, metaphylaxis, and monitoring are recommended?
+A hypertensive patient with 2 prior calcium oxalate stone episodes has 24-hour urinary calcium of 9.2 mmol/day, urinary magnesium of 60 mg/24h, urine volume 1.7 L/day, daily table salt intake 6.5 g/day, and normal serum calcium while starting a thiazide diuretic. What EAU 2023 workup, metaphylaxis, and safety monitoring are recommended?
 ```
 
 ### 2. Uric Acid Stone with Acidic Urine & Hyperuricemia
 
 ```text
-A patient with BMI 32 kg/m2 and radiolucent uric acid stones has urine pH 5.3, 24-hour urinary uric acid 4.6 mmol/day, and serum uric acid 420 umol/L. What treatment and urine pH target apply?
+A patient with BMI 32 kg/m2 and 2 prior radiolucent uric acid stone episodes underwent a plain abdominal X-ray and has urine pH 5.3, 24-hour urinary uric acid 4.6 mmol/day, and serum uric acid 420 umol/L while starting allopurinol. What imaging alert, treatment, urine pH target, and safety monitoring apply?
 ```
 
 ### 3. Cystine Stone Prevention After Multiple Recurrences
 
 ```text
-A patient with cystine stones and 3 prior symptomatic episodes has 24-hour urine volume 2.1 L/day, urine pH 6.4, and daily sodium intake 3.5 g/day. What is their 5-year recurrence risk and prevention plan?
+A patient with cystine stones and 3 prior symptomatic stone episodes has 24-hour urine volume 2.1 L/day, urine pH 6.4, and daily sodium intake 3.5 g/day. What is their 5-year recurrence risk and cystine-specific prevention plan?
 ```
 
 ## Diagnoses & Clinical Classifications
