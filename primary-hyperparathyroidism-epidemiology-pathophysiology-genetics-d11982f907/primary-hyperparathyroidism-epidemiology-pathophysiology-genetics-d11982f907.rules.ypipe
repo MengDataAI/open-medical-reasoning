@@ -134,9 +134,13 @@ rules:
     - op: "lt"
       param: "patient_age_years"
       value: 1
+    any:
     - op: "contains"
       param: "associated_syndromic_features"
       value: "neonatal_fractures_or_respiratory_distress"
+    - op: "eq"
+      param: "germline_gene_variant"
+      value: "casr_biallelic"
 - evidence:
     quote: "There are three genetic types of FHH (FHH1–FHH3), which are caused by\
       \ heterozygous loss‐of‐function mutations of the CASR gene, G‐protein subunit\
@@ -586,9 +590,6 @@ rules:
     - op: "eq"
       param: "family_history_phpt_or_endocrine_neoplasia"
       value: true
-    - op: "contains"
-      param: "associated_syndromic_features"
-      value: "none"
     none:
     - op: "eq"
       param: "lifelong_hypercalcemia"
@@ -597,11 +598,23 @@ rules:
       param: "urinary_calcium_cccr_status"
       value: "low"
     - op: "eq"
+      param: "casr_autoantibodies_positive"
+      value: true
+    - op: "lt"
+      param: "patient_age_years"
+      value: 1
+    - op: "eq"
+      param: "parathyroid_gland_involvement"
+      value: "parathyroid_carcinoma"
+    - op: "eq"
       param: "germline_gene_variant"
       value: "men1"
     - op: "eq"
       param: "germline_gene_variant"
       value: "cdkn1b"
+    - op: "eq"
+      param: "germline_gene_variant"
+      value: "cdkn1a_2b_2c"
     - op: "eq"
       param: "germline_gene_variant"
       value: "ret"
@@ -611,6 +624,48 @@ rules:
     - op: "eq"
       param: "germline_gene_variant"
       value: "casr_biallelic"
+    - op: "eq"
+      param: "germline_gene_variant"
+      value: "gna11"
+    - op: "eq"
+      param: "germline_gene_variant"
+      value: "ap2s1"
+    - op: "eq"
+      param: "germline_gene_variant"
+      value: "max"
+    - op: "contains"
+      param: "associated_syndromic_features"
+      value: "enteropancreatic_net"
+    - op: "contains"
+      param: "associated_syndromic_features"
+      value: "pituitary_tumor"
+    - op: "contains"
+      param: "associated_syndromic_features"
+      value: "adrenocortical_tumor"
+    - op: "contains"
+      param: "associated_syndromic_features"
+      value: "bronchial_or_thymic_carcinoid"
+    - op: "contains"
+      param: "associated_syndromic_features"
+      value: "medullary_thyroid_carcinoma"
+    - op: "contains"
+      param: "associated_syndromic_features"
+      value: "pheochromocytoma_or_paraganglioma"
+    - op: "contains"
+      param: "associated_syndromic_features"
+      value: "jaw_ossifying_fibroma"
+    - op: "contains"
+      param: "associated_syndromic_features"
+      value: "renal_cysts_or_tumors"
+    - op: "contains"
+      param: "associated_syndromic_features"
+      value: "uterine_tumors"
+    - op: "contains"
+      param: "associated_syndromic_features"
+      value: "neonatal_fractures_or_respiratory_distress"
+    - op: "contains"
+      param: "associated_syndromic_features"
+      value: "autoimmune_disease_history"
 - evidence:
     quote: "Loss‐of‐function CASR mutations, either heterozygous or homozygous, are\
       \ occasionally also reported in patients presenting in adulthood with features\
@@ -696,6 +751,9 @@ rules:
       param: "patient_age_years"
       value: 1
     - op: "eq"
+      param: "parathyroid_gland_involvement"
+      value: "parathyroid_carcinoma"
+    - op: "eq"
       param: "germline_gene_variant"
       value: "men1"
     - op: "eq"
@@ -722,6 +780,12 @@ rules:
     - op: "eq"
       param: "germline_gene_variant"
       value: "ap2s1"
+    - op: "eq"
+      param: "germline_gene_variant"
+      value: "max"
+    - op: "eq"
+      param: "germline_gene_variant"
+      value: "slc12a1"
     - op: "contains"
       param: "associated_syndromic_features"
       value: "enteropancreatic_net"
@@ -749,6 +813,9 @@ rules:
     - op: "contains"
       param: "associated_syndromic_features"
       value: "uterine_tumors"
+    - op: "contains"
+      param: "associated_syndromic_features"
+      value: "neonatal_fractures_or_respiratory_distress"
 - evidence:
     quote: "the effects of genetic testing in altering management/treatment/outcomes\
       \ in different groups of PHPT patients, eg, young (<35 years of age) and/or\
@@ -804,7 +871,7 @@ rules:
     line: "133"
   id: "recommend_hyperparathyroid_gene_panel"
   intent: "assess_hereditary_phpt_and_genetic_testing"
-  modality: "PROCEDURAL"
+  modality: "NORMATIVE"
   priority: 10
   then:
     confidence: 0.95
@@ -840,7 +907,7 @@ rules:
     line: "93"
   id: "recommend_cdc73_testing_for_carcinoma_or_hpt_jt"
   intent: "assess_hereditary_phpt_and_genetic_testing"
-  modality: "PROCEDURAL"
+  modality: "NORMATIVE"
   priority: 10
   then:
     confidence: 1
@@ -863,7 +930,7 @@ rules:
     line: "106"
   id: "recommend_fhh_gene_panel"
   intent: "differentiate_phpt_vs_fhh"
-  modality: "PROCEDURAL"
+  modality: "NORMATIVE"
   priority: 10
   then:
     confidence: 1
@@ -890,7 +957,7 @@ rules:
     line: "112"
   id: "recommend_casr_autoantibody_testing"
   intent: "differentiate_phpt_vs_fhh"
-  modality: "PROCEDURAL"
+  modality: "NORMATIVE"
   priority: 10
   then:
     confidence: 1
@@ -902,9 +969,13 @@ rules:
     - op: "eq"
       param: "urinary_calcium_cccr_status"
       value: "low"
+    any:
     - op: "contains"
       param: "associated_syndromic_features"
       value: "autoimmune_disease_history"
+    - op: "eq"
+      param: "casr_autoantibodies_positive"
+      value: true
     none:
     - op: "eq"
       param: "lifelong_hypercalcemia"
@@ -920,7 +991,7 @@ rules:
     line: "203"
   id: "guide_men1_men4_surgical_management"
   intent: "guide_surgical_and_surveillance_management"
-  modality: "PROCEDURAL"
+  modality: "NORMATIVE"
   priority: 10
   then:
     confidence: 1
@@ -946,7 +1017,7 @@ rules:
     line: "206"
   id: "guide_hpt_jt_cdc73_surgical_management"
   intent: "guide_surgical_and_surveillance_management"
-  modality: "PROCEDURAL"
+  modality: "NORMATIVE"
   priority: 10
   then:
     confidence: 1
@@ -965,7 +1036,7 @@ rules:
     line: "205"
   id: "guide_men2a_ret_prophylactic_thyroidectomy"
   intent: "guide_surgical_and_surveillance_management"
-  modality: "PROCEDURAL"
+  modality: "NORMATIVE"
   priority: 10
   then:
     confidence: 1
@@ -985,7 +1056,7 @@ rules:
     line: "206"
   id: "guide_cdc73_normocalcemic_carrier_surveillance"
   intent: "guide_surgical_and_surveillance_management"
-  modality: "PROCEDURAL"
+  modality: "NORMATIVE"
   priority: 10
   then:
     confidence: 1
@@ -1006,7 +1077,7 @@ rules:
     line: "87"
   id: "guide_men1_family_surveillance_and_phenocopy_exclusion"
   intent: "guide_surgical_and_surveillance_management"
-  modality: "PROCEDURAL"
+  modality: "NORMATIVE"
   priority: 10
   then:
     confidence: 1
@@ -1032,7 +1103,7 @@ rules:
     line: "110"
   id: "guide_mutation_negative_continued_surveillance"
   intent: "guide_surgical_and_surveillance_management"
-  modality: "PROCEDURAL"
+  modality: "NORMATIVE"
   priority: 10
   then:
     confidence: 1
@@ -1060,7 +1131,7 @@ rules:
     line: "110"
   id: "guide_vus_phenotyping_and_family_testing"
   intent: "guide_surgical_and_surveillance_management"
-  modality: "PROCEDURAL"
+  modality: "NORMATIVE"
   priority: 10
   then:
     confidence: 1
@@ -1080,7 +1151,7 @@ rules:
     line: "201"
   id: "guide_casr_adult_phpt_ptx_benefit"
   intent: "guide_surgical_and_surveillance_management"
-  modality: "PROCEDURAL"
+  modality: "NORMATIVE"
   priority: 10
   then:
     confidence: 0.95
