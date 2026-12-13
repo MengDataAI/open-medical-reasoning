@@ -348,7 +348,9 @@ spec:
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
+      - "adjusted calcium"
       - "albumin-adjusted calcium"
+      - "albumin-adjusted serum calcium"
       - "corrected calcium"
       - "serum calcium"
       - "adj ca"
@@ -363,7 +365,9 @@ spec:
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
+      - "PTH"
       - "intact PTH"
+      - "intact parathyroid hormone"
       - "parathyroid hormone"
       - "serum PTH"
       multiValued: false
@@ -377,8 +381,11 @@ spec:
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
+      - "MD^2"
       - "MD2"
+      - "squared Mahalanobis distance"
       - "Mahalanobis distance squared"
+      - "Mahalanobis distance"
       - "bivariate outlier score"
       multiValued: false
       dimension: "ratio"
@@ -393,7 +400,10 @@ spec:
       synonyms:
       - "25(OH)D"
       - "25-hydroxyvitamin D"
+      - "serum 25(OH)D"
+      - "serum 25-hydroxyvitamin D"
       - "vitamin D"
+      - "calcidiol"
       multiValued: false
       rangeArchetype: "quantitative_boundary"
       dimension: "concentration"
@@ -417,7 +427,11 @@ spec:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
       - "eGFR"
+      - "estimated GFR"
+      - "estimated glomerular filtration rate"
       - "glomerular filtration rate"
+      - "CKD-EPI eGFR"
+      - "MDRD eGFR"
       - "renal function"
       multiValued: false
       rangeArchetype: "quantitative_boundary"
@@ -438,9 +452,13 @@ spec:
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
+      - "consecutive occasions"
+      - "consecutive abnormal occasions"
       - "consecutive measurements"
       - "persistence count"
       - "repeat occasions"
+      - "repeated occasions"
+      - "abnormal occasions"
       multiValued: false
       rangeArchetype: "quantitative_boundary"
       dimension: "count"
@@ -466,12 +484,18 @@ spec:
         female:
           description: "Female patient (hypercalciuria threshold >= 6.25 mmol/24h)."
           synonyms:
+          - "female"
           - "woman"
+          - "women"
+          - "female patient"
           - "F"
         male:
           description: "Male patient (hypercalciuria threshold >= 7.5 mmol/24h)."
           synonyms:
+          - "male"
           - "man"
+          - "men"
+          - "male patient"
           - "M"
     urine_calcium_24h:
       type: "number"
@@ -483,7 +507,11 @@ spec:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
       - "24-hour urine calcium"
+      - "24-hour urinary calcium"
+      - "24h urine calcium"
+      - "urine calcium"
       - "urinary calcium"
+      - "urinary calcium excretion"
       - "uCa 24h"
       multiValued: false
       dimension: "rate"
@@ -496,8 +524,11 @@ spec:
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
-      - "urine calcium per kg"
+      - "weight-adjusted urine calcium"
       - "weight-adjusted urinary calcium"
+      - "weight-adjusted 24-hour urine calcium"
+      - "urine calcium per kg"
+      - "urinary calcium per kg"
       multiValued: false
       rangeArchetype: "quantitative_boundary"
       dimension: "rate"
@@ -518,6 +549,9 @@ spec:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
       - "fractional excretion of calcium"
+      - "calcium-creatinine clearance ratio"
+      - "calcium to creatinine clearance ratio"
+      - "Ca/Cr clearance ratio"
       - "CCCR"
       - "FECa"
       multiValued: false
@@ -530,10 +564,18 @@ spec:
       grounding:
         schemaOrg: "https://schema.org/Drug"
       synonyms:
+      - "confounding medications"
       - "bisphosphonates"
+      - "oral bisphosphonates"
+      - "bisphosphonate"
       - "anticonvulsants"
+      - "anticonvulsant"
+      - "phenytoin"
       - "furosemide"
       - "loop diuretics"
+      - "loop diuretic"
+      - "thiazides"
+      - "thiazide diuretics"
       - "lithium"
       multiValued: false
     secondary_cause_medical_history:
@@ -544,10 +586,19 @@ spec:
       grounding:
         schemaOrg: "https://schema.org/PropertyValue"
       synonyms:
+      - "secondary causes"
+      - "secondary medical causes"
+      - "secondary cause of hyperparathyroidism"
       - "renal transplant"
+      - "renal transplant recipient"
+      - "kidney transplant"
       - "tertiary hyperparathyroidism"
       - "pseudohypoparathyroidism"
+      - "treated pseudohypoparathyroidism"
       - "Crohn disease"
+      - "Crohn's disease"
+      - "GI malabsorption"
+      - "gastrointestinal malabsorption"
       - "malabsorption"
       multiValued: false
     post_parathyroid_surgery:
@@ -559,6 +610,9 @@ spec:
       synonyms:
       - "post-parathyroidectomy"
       - "after parathyroid surgery"
+      - "prior parathyroid surgery"
+      - "previous parathyroidectomy"
+      - "status post parathyroidectomy"
       multiValued: false
     surgically_proven_phpt:
       type: "boolean"
@@ -567,6 +621,9 @@ spec:
       grounding:
         schemaOrg: "https://schema.org/PropertyValue"
       synonyms:
+      - "surgically proven PHPT"
+      - "surgically confirmed PHPT"
+      - "surgical confirmation of PHPT"
       - "surgical cure of PHPT"
       - "parathyroidectomy confirmed PHPT"
       multiValued: false
@@ -579,7 +636,11 @@ spec:
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
+      - "mean adjusted calcium"
+      - "mean follow-up adjusted calcium"
+      - "mean follow-up calcium"
       - "average adjusted calcium"
+      - "average calcium"
       - "follow-up mean calcium"
       multiValued: false
       dimension: "concentration"
@@ -598,18 +659,27 @@ spec:
           description: "All follow-up adjusted calcium measurements remain within\
             \ the normal reference interval (2.20-2.60 mmol/L)."
           synonyms:
+          - "persistent normocalcemia"
+          - "persistently normal calcium"
           - "consistently normal calcium"
+          - "sustained normocalcemia"
         intermittent_hypercalcemia:
           description: "Adjusted calcium fluctuates between normal (<= 2.60 mmol/L)\
             \ and elevated (> 2.60 mmol/L) across follow-up measurements."
           synonyms:
+          - "intermittent hypercalcemia"
+          - "intermittently elevated calcium"
           - "episodic hypercalcemia"
           - "fluctuating calcium"
         persistent_hypercalcemia:
           description: "Adjusted calcium remains consistently elevated (> 2.60 mmol/L)\
             \ across follow-up measurements."
           synonyms:
+          - "persistent hypercalcemia"
+          - "persistently high calcium"
+          - "persistently elevated calcium"
           - "consistently high calcium"
+          - "sustained hypercalcemia"
     bmd_z_score:
       type: "number"
       unit: "SD"
@@ -619,9 +689,14 @@ spec:
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
+      - "BMD Z-score"
       - "DXA Z-score"
+      - "lumbar spine Z-score"
       - "spine Z-score"
       - "femoral neck Z-score"
+      - "hip Z-score"
+      - "Z-score"
+      - "Z score"
       multiValued: false
       dimension: "ratio"
     vertebral_fracture:
@@ -631,6 +706,7 @@ spec:
       grounding:
         schemaOrg: "https://schema.org/PropertyValue"
       synonyms:
+      - "vertebral fracture"
       - "spinal fracture"
       - "vertebral compression fracture"
       multiValued: false
@@ -642,7 +718,10 @@ spec:
       grounding:
         schemaOrg: "https://schema.org/PropertyValue"
       synonyms:
+      - "unexplained bone loss"
+      - "unexplained BMD loss"
       - "BMD loss exceeding LSC"
+      - "bone loss exceeding 4.5% LSC"
       - "progressive bone loss"
       multiValued: false
     serum_phosphate:
@@ -654,8 +733,11 @@ spec:
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
+      - "serum phosphate"
       - "phosphate"
+      - "inorganic phosphate"
       - "serum phosphorus"
+      - "phosphorus"
       multiValued: false
       dimension: "concentration"
   outputs:
@@ -700,20 +782,23 @@ spec:
       specializationOf: "recommendation"
   suggestions:
   - label: "Evaluate Suspected NPHPT with Normal Calcium and High PTH"
-    prompt: "A 68-year-old woman referred for DXA has adjusted calcium 2.55 mmol/L,\
-      \ PTH 108 ng/L on 2 consecutive occasions, 25(OH)D 64 nmol/L, eGFR 78 mL/min/1.73m2,\
-      \ 24-hour urine calcium 4.2 mmol/24h, and no confounding medications. Does she\
-      \ meet NPHPT criteria and how should she be monitored?"
+    prompt: "A 68-year-old woman referred for DXA has squared Mahalanobis distance\
+      \ (MD^2) 9.8, adjusted calcium 2.55 mmol/L, intact PTH 108 ng/L with a persistence\
+      \ count of 2 occasions, 25(OH)D 64 nmol/L, eGFR 78 mL/min/1.73m2, 24-hour urine\
+      \ calcium 4.2 mmol/24h, and no confounding medications or secondary medical\
+      \ causes. Does she meet NPHPT criteria and how should she be monitored?"
   - label: "Exclude Secondary Hyperparathyroidism Due to Hypercalciuria or Vitamin\
       \ D Deficiency"
-    prompt: "A 70-year-old woman has adjusted calcium 2.48 mmol/L, PTH 95 ng/L, 25(OH)D\
-      \ 42 nmol/L, eGFR 68 mL/min/1.73m2, and 24-hour urine calcium 6.8 mmol/24h.\
+    prompt: "A 70-year-old woman has squared Mahalanobis distance (MD^2) 9.4, adjusted\
+      \ calcium 2.48 mmol/L, intact PTH 95 ng/L with a persistence count of 2 occasions,\
+      \ 25(OH)D 42 nmol/L, eGFR 68 mL/min/1.73m2, and 24-hour urine calcium 6.8 mmol/24h.\
       \ How is she classified?"
   - label: "Differentiate PHPT from FHH in Hyperparathyroid Hypercalcemia"
-    prompt: "A 67-year-old woman has adjusted calcium 2.75 mmol/L and PTH 104 ng/L\
-      \ on 2 consecutive occasions, 25(OH)D 72 nmol/L, eGFR 80 mL/min/1.73m2, and\
-      \ 24-hour urine calcium 7.4 mmol/24h. Is FHH excluded and does she meet PHPT\
-      \ criteria?"
+    prompt: "A 67-year-old woman has squared Mahalanobis distance (MD^2) 14.8, adjusted\
+      \ calcium 2.75 mmol/L, intact PTH 104 ng/L with a persistence count of 2 occasions,\
+      \ 25(OH)D 72 nmol/L, eGFR 80 mL/min/1.73m2, 24-hour urine calcium 7.4 mmol/24h,\
+      \ and no renal transplant or prior parathyroid surgery. Is FHH excluded and\
+      \ does she meet PHPT criteria?"
   faqs:
   - question: "What biochemical thresholds define normocalcemic hyperparathyroidism\
       \ (NPHPT) in this study?"
