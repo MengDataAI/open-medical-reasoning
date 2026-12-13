@@ -88,16 +88,16 @@ rules:
     - op: "eq"
       param: "serum_calcium_status"
       value: "elevated"
+    - op: "ne"
+      param: "serum_pth_status"
+      value: "suppressed"
+    any:
     - op: "eq"
       param: "history_of_ckd_or_shpt"
       value: true
-    any:
     - op: "eq"
-      param: "serum_pth_status"
-      value: "elevated"
-    - op: "eq"
-      param: "serum_pth_status"
-      value: "non_suppressed_normal"
+      param: "post_kidney_transplant"
+      value: true
     none:
     - predicate: "hpt_classification"
       subject: "patient"

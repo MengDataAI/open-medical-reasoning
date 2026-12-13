@@ -323,6 +323,9 @@ spec:
           description: "Serum calcium above the upper limit of normal (hypercalcemia)."
           synonyms:
           - "hypercalcemia"
+          - "persistent hypercalcemia"
+          - "confirmed hypercalcemia"
+          - "elevated serum calcium"
           - "high calcium"
           - "elevated calcium"
     hypercalcemia_confirmed_measurements:
@@ -335,6 +338,10 @@ spec:
       synonyms:
       - "hypercalcemia measurements"
       - "separate calcium measurements"
+      - "separate measurements"
+      - "persistent hypercalcemia on"
+      - "confirmed hypercalcemia on"
+      - "hypercalcemia on"
       multiValued: false
       dimension: "count"
       ranges:
@@ -365,12 +372,17 @@ spec:
             \ hypercalcemia (non-suppressed)."
           synonyms:
           - "non-suppressed PTH"
+          - "non-suppressed normal PTH"
+          - "non-suppressed normal serum PTH"
           - "inappropriately normal PTH"
         elevated:
           description: "Serum PTH elevated above the upper limit of normal."
           synonyms:
           - "high PTH"
           - "elevated PTH"
+          - "elevated serum PTH"
+          - "persistently elevated PTH"
+          - "markedly elevated PTH"
           - "hyperparathyroid PTH"
     cccr_status:
       type: "string"
@@ -394,6 +406,7 @@ spec:
           synonyms:
           - "normal CCCR"
           - "elevated CCCR"
+          - "normal or elevated CCCR"
     history_of_ckd_or_shpt:
       type: "boolean"
       description: "Whether the patient has a history of chronic kidney disease, end-stage\
@@ -402,8 +415,14 @@ spec:
         schemaOrg: "https://schema.org/PropertyValue"
       synonyms:
       - "chronic kidney disease history"
+      - "chronic kidney disease"
       - "CKD history"
+      - "CKD"
+      - "end-stage renal disease"
+      - "ESRD"
+      - "prolonged malabsorption"
       - "long-standing SHPT"
+      - "secondary hyperparathyroidism"
       multiValued: false
     post_kidney_transplant:
       type: "boolean"
@@ -412,6 +431,9 @@ spec:
         schemaOrg: "https://schema.org/PropertyValue"
       synonyms:
       - "renal transplant recipient"
+      - "kidney transplant"
+      - "kidney transplantation"
+      - "post-kidney transplant"
       - "post-transplant"
       multiValued: false
     months_post_kidney_transplant:
@@ -425,6 +447,10 @@ spec:
       synonyms:
       - "time since kidney transplant"
       - "post-transplant duration"
+      - "post-kidney transplant"
+      - "post-transplant"
+      - "after kidney transplantation"
+      - "after successful kidney transplantation"
       multiValued: false
       dimension: "time"
       ranges:
@@ -443,6 +469,8 @@ spec:
         schemaOrg: "https://schema.org/PropertyValue"
       synonyms:
       - "secondary HPT excluded"
+      - "excluding secondary causes"
+      - "secondary causes ruled out"
       - "vitamin D replete and CKD excluded"
       multiValued: false
     symptomatic_phpt:
@@ -454,8 +482,15 @@ spec:
         schemaOrg: "https://schema.org/MedicalSignOrSymptom"
       synonyms:
       - "symptomatic hyperparathyroidism"
+      - "symptomatic PHPT"
       - "stones bones groans"
       - "end-organ manifestations"
+      - "nephrolithiasis"
+      - "kidney stones"
+      - "nephrocalcinosis"
+      - "osteitis fibrosa cystica"
+      - "overt bone disease"
+      - "neurocognitive dysfunction"
       multiValued: false
     serum_calcium_above_uln_mg_dl:
       type: "number"
@@ -468,6 +503,10 @@ spec:
       synonyms:
       - "calcium above upper limit of normal"
       - "calcium elevation above normal"
+      - "calcium above ULN"
+      - "above ULN"
+      - "above normal"
+      - "above upper limit of normal"
       multiValued: false
       dimension: "concentration"
     egfr_ml_min:
@@ -479,6 +518,8 @@ spec:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
       - "eGFR"
+      - "estimated GFR"
+      - "estimated glomerular filtration rate"
       - "glomerular filtration rate"
       - "GFR"
       multiValued: false
@@ -501,6 +542,9 @@ spec:
       synonyms:
       - "T-score"
       - "DXA T-score"
+      - "DEXA T-score"
+      - "BMD T-score"
+      - "lowest T-score"
       - "bone mineral density T-score"
       multiValued: false
       dimension: "ratio"
@@ -554,6 +598,9 @@ spec:
       - "calciphylaxis"
       - "renal osteodystrophy complications"
       - "severe bone pain"
+      - "progressive severe bone pain"
+      - "extensive vascular calcification"
+      - "significant glandular enlargement"
       multiValued: false
     thpt_clinical_or_metabolic_features:
       type: "boolean"
@@ -565,6 +612,15 @@ spec:
       synonyms:
       - "THPT symptoms"
       - "post-transplant metabolic derangements"
+      - "hypophosphatemia"
+      - "osteopenia"
+      - "severe osteopenia"
+      - "low bone mineral density"
+      - "fatigue"
+      - "bone pain"
+      - "pruritus"
+      - "peptic ulcer disease"
+      - "nephrocalcinosis"
       multiValued: false
     surgical_eligibility:
       type: "string"
@@ -580,14 +636,23 @@ spec:
           description: "Medically eligible for and consents to parathyroidectomy."
           synonyms:
           - "surgical candidate"
+          - "surgically eligible"
           - "eligible for surgery"
+          - "medically eligible for surgery"
+          - "fit for surgery"
+          - "operative candidate"
+          - "consents to surgery"
         ineligible_or_declined:
           description: "Medically ineligible for surgery (e.g., elderly or severe\
             \ multimorbidity) or declines parathyroidectomy."
           synonyms:
           - "non-surgical candidate"
+          - "not a surgical candidate"
+          - "surgically ineligible"
           - "declines surgery"
+          - "declines parathyroidectomy"
           - "ineligible for surgery"
+          - "ineligible for parathyroidectomy"
     preoperative_imaging_localization:
       type: "string"
       description: "Preoperative localization result from first-line cervical ultrasound\
@@ -605,6 +670,9 @@ spec:
             \ parathyroid adenoma."
           synonyms:
           - "single localized adenoma"
+          - "localized single adenoma"
+          - "concordant single adenoma"
+          - "concordant single-adenoma localization"
           - "concordant ultrasound and sestamibi"
         negative_or_discordant:
           description: "Negative or discordant first-line ultrasound and 99mTc-sestamibi\
@@ -636,7 +704,10 @@ spec:
         schemaOrg: "https://schema.org/PropertyValue"
       synonyms:
       - "scarless surgery preference"
+      - "scarless cosmetic priority"
       - "cosmetic priority"
+      - "avoiding a visible cervical scar"
+      - "no visible neck scar"
       multiValued: false
     ectopic_or_reoperative_adenoma:
       type: "boolean"
@@ -659,6 +730,8 @@ spec:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
       - "baseline IOPTH"
+      - "pre-incision baseline IOPTH"
+      - "baseline intraoperative PTH"
       - "pre-incision PTH"
       multiValued: false
       dimension: "concentration"
@@ -671,6 +744,9 @@ spec:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
       - "10-minute IOPTH"
+      - "10-minute post-excision IOPTH"
+      - "post-excision IOPTH"
+      - "10-minute post-excision PTH"
       - "post-excision PTH"
       multiValued: false
       dimension: "concentration"
@@ -704,6 +780,7 @@ spec:
         schemaOrg: "https://schema.org/PropertyValue"
       synonyms:
       - "normal range IOPTH"
+      - "within the normal range"
       - "PTH normalized intraoperatively"
       multiValued: false
     postop_hypocalcemia_present:
@@ -715,6 +792,12 @@ spec:
       synonyms:
       - "postoperative hypocalcemia"
       - "low postop calcium"
+      - "hypocalcemia"
+      - "symptomatic hypocalcemia"
+      - "paresthesia"
+      - "muscle cramping"
+      - "Chvostek's sign"
+      - "Trousseau's sign"
       multiValued: false
     postop_hypocalcemia_severe_or_symptomatic:
       type: "boolean"
@@ -726,6 +809,15 @@ spec:
       synonyms:
       - "symptomatic hypocalcemia"
       - "profound hypocalcemia"
+      - "severe postoperative hypocalcemia"
+      - "paresthesia"
+      - "muscle cramping"
+      - "cramping"
+      - "Chvostek's sign"
+      - "Chvostek sign"
+      - "Trousseau's sign"
+      - "Trousseau sign"
+      - "tetany"
       multiValued: false
     postop_hypophosphatemia_present:
       type: "boolean"
@@ -747,7 +839,16 @@ spec:
         schemaOrg: "https://schema.org/PropertyValue"
       synonyms:
       - "hungry bone syndrome risk factors"
+      - "preoperative HBS risk factors"
+      - "HBS risk factors"
+      - "severe long-standing HPT"
+      - "severe long-standing PHPT"
+      - "markedly elevated alkaline phosphatase"
+      - "high preoperative alkaline phosphatase"
       - "high alkaline phosphatase"
+      - "extensive skeletal disease"
+      - "large adenoma"
+      - "large parathyroid adenoma"
       multiValued: false
     rapidly_expanding_cervical_hematoma:
       type: "boolean"
@@ -824,13 +925,9 @@ spec:
       specializationOf: "remedy"
   suggestions:
   - label: "Asymptomatic PHPT Surgical Assessment"
-    prompt: "A 47-year-old asymptomatic patient has persistent hypercalcemia on 2\
-      \ measurements (0.8 mg/dL above normal), elevated PTH, normal CCCR, eGFR 72\
-      \ mL/min, and DXA T-score -1.8. Is parathyroidectomy indicated?"
+    prompt: "A 47-year-old asymptomatic patient has persistent hypercalcemia on 2 measurements (0.8 mg/dL above normal), elevated PTH, normal CCCR, no history of CKD, eGFR 72 mL/min, and DXA T-score -1.8. Is parathyroidectomy indicated?"
   - label: "Post-Transplant Tertiary HPT Evaluation"
-    prompt: "A patient 15 months post-kidney transplant has persistent hypercalcemia,\
-      \ elevated PTH, hypophosphatemia, and osteopenia. How should this be classified\
-      \ and managed?"
+    prompt: "A patient 15 months post-kidney transplant has persistent hypercalcemia on 2 measurements, elevated PTH, hypophosphatemia, and osteopenia. How should this be classified and managed?"
   - label: "IOPTH Monitoring Decision"
     prompt: "During minimally invasive parathyroidectomy for a localized single adenoma,\
       \ baseline IOPTH was 180 pg/mL and 10-minute post-excision IOPTH is 75 pg/mL\
