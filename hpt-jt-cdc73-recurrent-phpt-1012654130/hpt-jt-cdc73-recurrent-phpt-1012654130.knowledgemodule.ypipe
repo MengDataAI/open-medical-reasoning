@@ -298,6 +298,7 @@ spec:
       synonyms:
       - "age"
       - "current age"
+      - "patient age"
       multiValued: false
       rangeArchetype: "quantitative_boundary"
       dimension: "time"
@@ -321,6 +322,11 @@ spec:
       synonyms:
       - "age at diagnosis"
       - "onset age"
+      - "age at onset"
+      - "age of onset"
+      - "initial onset at age"
+      - "HPT onset at age"
+      - "PHPT onset at age"
       multiValued: false
       rangeArchetype: "quantitative_boundary"
       dimension: "time"
@@ -346,12 +352,16 @@ spec:
         male:
           description: "Male patient"
           synonyms:
+          - "male"
           - "man"
+          - "male patient"
           - "M"
         female:
           description: "Female patient"
           synonyms:
+          - "female"
           - "woman"
+          - "female patient"
           - "F"
     serum_pth:
       type: "number"
@@ -362,8 +372,12 @@ spec:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
       - "PTH"
+      - "serum PTH"
+      - "repeat PTH"
       - "intact PTH"
+      - "iPTH"
       - "parathyroid hormone"
+      - "intact parathyroid hormone"
       multiValued: false
       dimension: "concentration"
     serum_calcium:
@@ -374,8 +388,10 @@ spec:
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
+      - "serum calcium"
       - "calcium"
       - "total serum calcium"
+      - "total calcium"
       multiValued: false
       dimension: "concentration"
     serum_calcium_uln:
@@ -386,8 +402,10 @@ spec:
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
+      - "ULN"
       - "calcium ULN"
       - "upper limit of normal calcium"
+      - "calcium upper limit of normal"
       multiValued: false
       default: 10.2
       dimension: "concentration"
@@ -413,7 +431,9 @@ spec:
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
+      - "GFR"
       - "eGFR"
+      - "estimated GFR"
       - "glomerular filtration rate"
       multiValued: false
       rangeArchetype: "quantitative_boundary"
@@ -435,7 +455,11 @@ spec:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
       - "25-(OH) vitamin D"
+      - "serum 25-(OH) vitamin D"
       - "25-hydroxyvitamin D"
+      - "25(OH)D"
+      - "25-OH vitamin D"
+      - "serum vitamin D"
       - "vitamin D"
       multiValued: false
       dimension: "concentration"
@@ -448,6 +472,9 @@ spec:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
       - "24-hour urine calcium"
+      - "24-hr urine calcium"
+      - "24-hour urinary calcium"
+      - "urine calcium"
       - "urinary calcium"
       multiValued: false
       dimension: "mass_rate"
@@ -461,7 +488,10 @@ spec:
       synonyms:
       - "osteoporosis"
       - "vertebral fracture"
+      - "vertebral compression fracture"
+      - "compression fracture"
       - "decreased bone mineral density"
+      - "low bone mineral density"
       multiValued: false
     nephrolithiasis_or_nephrocalcinosis:
       type: "boolean"
@@ -471,6 +501,7 @@ spec:
         schemaOrg: "https://schema.org/PropertyValue"
       synonyms:
       - "kidney stones"
+      - "renal stones"
       - "nephrolithiasis"
       - "nephrocalcinosis"
       multiValued: false
@@ -482,6 +513,9 @@ spec:
         schemaOrg: "https://schema.org/PropertyValue"
       synonyms:
       - "contraindication to surgery"
+      - "surgical contraindications"
+      - "medical contraindications to surgery"
+      - "anesthetic contraindications"
       multiValued: false
     multiglandular_disease:
       type: "boolean"
@@ -490,6 +524,8 @@ spec:
       grounding:
         schemaOrg: "https://schema.org/MedicalCondition"
       synonyms:
+      - "multiglandular disease"
+      - "multiglandular parathyroid disease"
       - "multigland parathyroid disease"
       - "multi-gland hyperplasia"
       multiValued: false
@@ -502,7 +538,11 @@ spec:
       synonyms:
       - "familial hyperparathyroidism"
       - "family history of hypercalcemia"
+      - "family history of PHPT"
+      - "family history of primary hyperparathyroidism"
       - "familial PHPT"
+      - "brothers with PHPT"
+      - "family history of syndromic disease"
       multiValued: false
     prior_parathyroidectomy:
       type: "boolean"
@@ -511,6 +551,9 @@ spec:
       grounding:
         schemaOrg: "https://schema.org/PropertyValue"
       synonyms:
+      - "post-parathyroidectomy"
+      - "prior parathyroidectomy"
+      - "previous parathyroidectomy"
       - "history of parathyroid surgery"
       - "status post parathyroid adenoma resection"
       multiValued: false
@@ -524,6 +567,14 @@ spec:
       synonyms:
       - "atypical parathyroid adenoma"
       - "atypical histology"
+      - "atypical features"
+      - "atypical parathyroid features"
+      - "increased mitotic count"
+      - "elevated proliferative index"
+      - "focal perineural involvement"
+      - "perineural involvement"
+      - "macronucleoli"
+      - "intralesional fibrosis"
       multiValued: false
     vascular_invasion_or_metastasis:
       type: "boolean"
@@ -532,8 +583,10 @@ spec:
       grounding:
         schemaOrg: "https://schema.org/PropertyValue"
       synonyms:
-      - "metastasis"
+      - "vascular invasion"
       - "definitive vascular invasion"
+      - "metastasis"
+      - "distant metastasis"
       multiValued: false
     cdc73_mutation_status:
       type: "string"
@@ -552,17 +605,26 @@ spec:
           - "positive"
           - "pathogenic variant"
           - "CDC73 positive"
+          - "pathogenic CDC73 mutation"
+          - "tested positive for a pathogenic CDC73 mutation"
+          - "CDC73 mutation positive"
         negative:
           description: "No pathogenic CDC73 mutation detected on genetic testing."
           synonyms:
           - "negative"
           - "wild type"
+          - "CDC73 negative"
+          - "negative CDC73 genetic testing"
+          - "no CDC73 mutation"
         not_tested:
           description: "CDC73 genetic testing has not yet been performed."
           synonyms:
           - "unknown"
           - "pending"
           - "untested"
+          - "not yet tested"
+          - "no prior CDC73 genetic testing"
+          - "no CDC73 genetic testing yet"
     renal_cysts_or_tumors:
       type: "boolean"
       description: "Presence of unilateral or bilateral renal cysts or renal tumors\
@@ -571,7 +633,10 @@ spec:
         schemaOrg: "https://schema.org/PropertyValue"
       synonyms:
       - "bilateral renal cysts"
+      - "renal cysts"
+      - "kidney cysts"
       - "renal tumor"
+      - "mixed epithelial and stromal tumor"
       multiValued: false
     jaw_tumor_present:
       type: "boolean"
@@ -636,11 +701,7 @@ spec:
       specializationOf: "alert"
   suggestions:
   - label: "Recurrent Normocalcemic PHPT & CDC73 Screening"
-    prompt: "A 60-year-old male 10 years post-parathyroidectomy for an atypical parathyroid\
-      \ adenoma has repeat PTH 118.6 pg/mL, serum calcium 8.9 mg/dL, GFR 77 mL/min,\
-      \ vitamin D 78.5 ng/mL, 24-hour urine calcium 179 mg/24 hr, bilateral renal\
-      \ cysts, and brothers with PHPT. Does he meet surgical criteria or need CDC73\
-      \ genetic testing?"
+    prompt: "A 60-year-old male 10 years post-parathyroidectomy for an atypical parathyroid adenoma without vascular invasion or metastasis has repeat PTH 118.6 pg/mL, serum calcium 8.9 mg/dL (ULN 10.2 mg/dL), GFR 77 mL/min, vitamin D 78.5 ng/mL, 24-hour urine calcium 179 mg/24 hr, bilateral renal cysts, no osteoporosis, no kidney stones, brothers with PHPT, and no prior CDC73 genetic testing. Does he meet surgical criteria or need CDC73 genetic testing?"
   - label: "Confirmed HPT-JT Multi-Organ Surveillance Plan"
     prompt: "A 35-year-old female tested positive for a pathogenic CDC73 mutation\
       \ after presenting with hyperparathyroidism and bilateral renal cysts. What\
