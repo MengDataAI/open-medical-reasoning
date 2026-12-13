@@ -295,6 +295,7 @@ spec:
         elevated:
           description: "PTH concentration above the upper limit of normal."
           synonyms:
+          - "elevated PTH"
           - "high PTH"
           - "increased PTH"
           - "hyperparathyroidism"
@@ -306,6 +307,9 @@ spec:
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
+      - "occasions"
+      - "separate occasions"
+      - "elevated PTH occasions"
       - "PTH measurement count"
       - "repeated PTH measurements"
       multiValued: false
@@ -326,8 +330,10 @@ spec:
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
+      - "months apart"
       - "interval between PTH measurements"
       - "repeat measurement interval"
+      - "follow-up interval"
       multiValued: false
       rangeArchetype: "quantitative_boundary"
       dimension: "time"
@@ -362,6 +368,9 @@ spec:
           synonyms:
           - "normocalcemia"
           - "normal serum calcium"
+          - "normal total calcium"
+          - "normal total serum calcium"
+          - "normal albumin-adjusted total serum calcium"
         elevated:
           description: "Albumin-adjusted total serum calcium above the upper limit\
             \ of normal on any occasion."
@@ -384,6 +393,8 @@ spec:
         not_measured:
           description: "Ionized calcium has not yet been measured."
           synonyms:
+          - "not measured"
+          - "not yet measured"
           - "unknown"
           - "pending"
         low:
@@ -612,6 +623,8 @@ spec:
         osteoporosis:
           description: "Osteoporosis on DXA bone mineral density testing."
           synonyms:
+          - "osteoporosis"
+          - "DXA-confirmed osteoporosis"
           - "osteoporotic BMD"
         worsening_bmd:
           description: "Documented worsening bone mineral density over time."
@@ -629,6 +642,8 @@ spec:
       grounding:
         schemaOrg: "https://schema.org/PropertyValue"
       synonyms:
+      - "nephrolithiasis"
+      - "recurrent nephrolithiasis"
       - "kidney stones"
       - "renal calculi"
       - "urolithiasis"
@@ -643,6 +658,15 @@ spec:
       synonyms:
       - "progressive disease"
       - "clinical progression"
+      - "disease progression"
+      - "transition to hypercalcemia"
+      - "overt hypercalcemia"
+      - "new hypercalciuria"
+      - "new kidney stone"
+      - "new fracture"
+      - "new fragility fracture"
+      - "worsening BMD"
+      - "declining bone mineral density"
       multiValued: false
     localization_target_identified:
       type: "boolean"
@@ -652,8 +676,15 @@ spec:
         schemaOrg: "https://schema.org/PropertyValue"
       synonyms:
       - "positive localization"
+      - "clear surgical target"
       - "surgical target"
+      - "parathyroid surgical target"
       - "parathyroid localization"
+      - "neck ultrasound localization"
+      - "99mTc-sestamibi localization"
+      - "SPECT-CT localization"
+      - "4D-CT localization"
+      - "18F-FCH PET/CT localization"
       multiValued: false
     concordant_single_gland_imaging:
       type: "boolean"
@@ -663,6 +694,8 @@ spec:
         schemaOrg: "https://schema.org/MedicalProcedure"
       synonyms:
       - "concordant imaging"
+      - "concordant single-gland localization"
+      - "concordant single-gland imaging"
       - "single-gland localization"
       multiValued: false
     iopth_cure_achieved:
@@ -673,6 +706,7 @@ spec:
         schemaOrg: "https://schema.org/PropertyValue"
       synonyms:
       - "ioPTH decline"
+      - "ioPTH biochemical cure"
       - "intraoperative PTH cure"
       multiValued: false
     experienced_endocrine_review:
@@ -682,6 +716,8 @@ spec:
       grounding:
         schemaOrg: "https://schema.org/PropertyValue"
       synonyms:
+      - "experienced endocrine review"
+      - "experienced multidisciplinary endocrine review"
       - "multidisciplinary endocrine review"
       - "experienced surgeon referral"
       multiValued: false
@@ -725,20 +761,25 @@ spec:
       specializationOf: "alert"
   suggestions:
   - label: "Confirmed Normocalcemic PHPT with Osteoporosis"
-    prompt: "A 62-year-old woman has elevated PTH on 3 occasions over 9 months, persistently\
-      \ normal albumin-adjusted total and ionized calcium, 25(OH)D 34 ng/mL, eGFR\
-      \ 78 mL/min, 24-hour urine calcium 190 mg, no offending medications or malabsorption,\
-      \ and DXA-confirmed osteoporosis. Does she meet criteria for normocalcemic PHPT\
-      \ and what medical or surgical management is recommended?"
+    prompt: "A 62-year-old woman has elevated PTH on 3 separate occasions over 9 months,\
+      \ persistently normal albumin-adjusted total serum calcium and normal ionized\
+      \ calcium, 25(OH)D 34 ng/mL, eGFR 78 mL/min, 24-hour urine calcium 190 mg/24h,\
+      \ no offending medications or malabsorption, and DXA-confirmed osteoporosis.\
+      \ Does she meet criteria for normocalcemic PHPT and what medical or surgical\
+      \ management is recommended?"
   - label: "Suspected Normocalcemic PHPT Without Ionized Calcium or Vitamin D Repletion"
-    prompt: "A 55-year-old man has one elevated PTH result with normal total calcium,\
-      \ ionized calcium not measured, 25(OH)D 17 ng/mL, and eGFR 82 mL/min. Can normocalcemic\
-      \ PHPT be diagnosed?"
+    prompt: "A 55-year-old man has 1 isolated elevated PTH measurement (0 months follow-up\
+      \ interval) with normal total serum calcium, ionized calcium not measured, 25(OH)D\
+      \ 17 ng/mL, and eGFR 82 mL/min. Can normocalcemic PHPT be diagnosed and what\
+      \ workup is recommended?"
   - label: "Surgical Planning for Symptomatic Normocalcemic PHPT"
-    prompt: "A patient with confirmed normocalcemic PHPT has recurrent nephrolithiasis,\
-      \ experienced endocrine review, and concordant single-gland localization on\
-      \ neck ultrasound and 4D-CT. Is parathyroidectomy indicated and what operative\
-      \ approach is recommended?"
+    prompt: "A 57-year-old man has elevated PTH on 4 separate occasions over 12 months,\
+      \ persistently normal albumin-adjusted total serum calcium and normal ionized\
+      \ calcium, 25(OH)D 38 ng/mL, eGFR 85 mL/min, 24-hour urine calcium 220 mg/24h,\
+      \ no offending medications or malabsorption, recurrent nephrolithiasis (kidney\
+      \ stones), experienced multidisciplinary endocrine review, and a clear parathyroid\
+      \ surgical target with concordant single-gland localization on neck ultrasound\
+      \ and 4D-CT. Is parathyroidectomy indicated and what operative approach is recommended?"
   faqs:
   - question: "What biochemical criteria are required to diagnose normocalcemic primary\
       \ hyperparathyroidism?"

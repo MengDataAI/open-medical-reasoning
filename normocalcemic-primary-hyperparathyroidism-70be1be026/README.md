@@ -65,19 +65,19 @@ Use these example prompts in **[YPipe](https://ypipe.com)** (`YAgent` or `SmartP
 ### 1. Confirmed Normocalcemic PHPT with Osteoporosis
 
 ```text
-A 62-year-old woman has elevated PTH on 3 occasions over 9 months, persistently normal albumin-adjusted total and ionized calcium, 25(OH)D 34 ng/mL, eGFR 78 mL/min, 24-hour urine calcium 190 mg, no offending medications or malabsorption, and DXA-confirmed osteoporosis. Does she meet criteria for normocalcemic PHPT and what medical or surgical management is recommended?
+A 62-year-old woman has elevated PTH on 3 separate occasions over 9 months, persistently normal albumin-adjusted total serum calcium and normal ionized calcium, 25(OH)D 34 ng/mL, eGFR 78 mL/min, 24-hour urine calcium 190 mg/24h, no offending medications or malabsorption, and DXA-confirmed osteoporosis. Does she meet criteria for normocalcemic PHPT and what medical or surgical management is recommended?
 ```
 
 ### 2. Suspected Normocalcemic PHPT Without Ionized Calcium or Vitamin D Repletion
 
 ```text
-A 55-year-old man has one elevated PTH result with normal total calcium, ionized calcium not measured, 25(OH)D 17 ng/mL, and eGFR 82 mL/min. Can normocalcemic PHPT be diagnosed?
+A 55-year-old man has 1 isolated elevated PTH measurement (0 months follow-up interval) with normal total serum calcium, ionized calcium not measured, 25(OH)D 17 ng/mL, and eGFR 82 mL/min. Can normocalcemic PHPT be diagnosed and what workup is recommended?
 ```
 
 ### 3. Surgical Planning for Symptomatic Normocalcemic PHPT
 
 ```text
-A patient with confirmed normocalcemic PHPT has recurrent nephrolithiasis, experienced endocrine review, and concordant single-gland localization on neck ultrasound and 4D-CT. Is parathyroidectomy indicated and what operative approach is recommended?
+A 57-year-old man has elevated PTH on 4 separate occasions over 12 months, persistently normal albumin-adjusted total serum calcium and normal ionized calcium, 25(OH)D 38 ng/mL, eGFR 85 mL/min, 24-hour urine calcium 220 mg/24h, no offending medications or malabsorption, recurrent nephrolithiasis (kidney stones), experienced multidisciplinary endocrine review, and a clear parathyroid surgical target with concordant single-gland localization on neck ultrasound and 4D-CT. Is parathyroidectomy indicated and what operative approach is recommended?
 ```
 
 ## Diagnoses & Clinical Classifications
