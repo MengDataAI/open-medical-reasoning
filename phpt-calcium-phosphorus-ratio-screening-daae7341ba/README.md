@@ -65,19 +65,19 @@ Use these example prompts in **[YPipe](https://ypipe.com)** (`YAgent` or `SmartP
 ### 1. Primary Care PHPT Screening
 
 ```text
-A 55-year-old adult has serum calcium 2.85 mmol/L, serum phosphorus 0.82 mmol/L, and albumin 4.5 g/dL, with no PTH assay available. Does the Ca/P ratio screen positive for PHPT?
+A 55-year-old adult with eGFR 88 mL/min and no interfering medications has serum calcium 2.85 mmol/L, serum phosphorus 0.82 mmol/L, and serum albumin 4.5 g/dL, with no PTH assay available. Does the Ca/P ratio screen positive for PHPT?
 ```
 
 ### 2. Normocalcemic PHPT with Low Vitamin D
 
 ```text
-A 54-year-old woman has serum calcium 2.58 mmol/L, phosphorus 0.90 mmol/L, albumin 4.6 g/dL, intact PTH 97 pg/mL, and 25-hydroxyvitamin D 18.8 ug/L. How should she be classified and managed?
+A 54-year-old woman with eGFR 84 mL/min and no confounding conditions has serum calcium 2.58 mmol/L, serum phosphorus 0.90 mmol/L, serum albumin 4.6 g/dL, intact PTH 97 pg/mL, and 25-hydroxyvitamin D 18.8 ug/L. How should she be classified and managed?
 ```
 
 ### 3. Screening with Renal and Drug Confounders
 
 ```text
-A 62-year-old patient on thiazide diuretics with eGFR 25 mL/min has serum calcium 2.70 mmol/L and phosphorus 0.85 mmol/L. Can the Ca/P ratio be used to screen for PHPT?
+A 62-year-old patient taking thiazide diuretics with eGFR 25 mL/min has serum calcium 2.70 mmol/L, serum phosphorus 0.85 mmol/L, and serum albumin 4.2 g/dL. Can the Ca/P ratio be used to screen for PHPT?
 ```
 
 ## Diagnoses & Clinical Classifications

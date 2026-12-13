@@ -243,7 +243,10 @@ spec:
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
+      - "serum calcium"
+      - "serum total calcium"
       - "total calcium"
+      - "calcium"
       - "serum Ca"
       - "Ca"
       multiValued: false
@@ -257,9 +260,12 @@ spec:
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
-      - "serum P"
+      - "serum phosphorus"
+      - "phosphorus"
+      - "serum phosphate"
       - "phosphate"
       - "inorganic phosphorus"
+      - "serum P"
       multiValued: false
       dimension: "concentration"
     serum_albumin:
@@ -270,6 +276,7 @@ spec:
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
+      - "serum albumin"
       - "albumin"
       - "Alb"
       multiValued: false
@@ -284,7 +291,9 @@ spec:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
       - "albumin-corrected calcium"
+      - "albumin-adjusted calcium"
       - "adjusted calcium"
+      - "corrected calcium"
       - "corrected Ca"
       multiValued: false
       formula: "serum_calcium + 0.2 * (4.0 - serum_albumin)"
@@ -299,6 +308,8 @@ spec:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
       - "calcium/phosphorus ratio"
+      - "calcium-to-phosphorus ratio"
+      - "Ca/P ratio"
       - "Ca/P"
       - "Ca:P ratio"
       multiValued: false
@@ -313,8 +324,10 @@ spec:
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
+      - "corrected Ca/P ratio"
       - "corrected Ca/P"
       - "albumin-corrected Ca/P ratio"
+      - "adjusted Ca/P ratio"
       multiValued: false
       formula: "corrected_calcium / serum_phosphorus"
       dimension: "ratio"
@@ -330,6 +343,8 @@ spec:
       - "intact PTH"
       - "PTH"
       - "parathyroid hormone"
+      - "serum PTH"
+      - "plasma intact PTH"
       multiValued: false
       dimension: "concentration"
     vitamin_d_25oh:
@@ -343,8 +358,11 @@ spec:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
       - "25-hydroxyvitamin D"
+      - "25-hydroxyvitamin D3"
       - "25(OH)D"
+      - "vitamin D"
       - "vitamin D3"
+      - "calcidiol"
       multiValued: false
       rangeArchetype: "quantitative_boundary"
       dimension: "concentration"
@@ -369,6 +387,7 @@ spec:
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
+      - "serum creatinine"
       - "creatinine"
       - "Cr"
       multiValued: false
@@ -382,8 +401,10 @@ spec:
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
+      - "eGFR"
       - "GFR"
       - "glomerular filtration rate"
+      - "estimated GFR"
       multiValued: false
       rangeArchetype: "quantitative_boundary"
       dimension: "rate"
@@ -403,6 +424,9 @@ spec:
         schemaOrg: "https://schema.org/QuantitativeValue"
       synonyms:
       - "patient age"
+      - "age"
+      - "years old"
+      - "year-old"
       multiValued: false
       rangeArchetype: "quantitative_boundary"
       dimension: "time"
@@ -423,7 +447,10 @@ spec:
         schemaOrg: "https://schema.org/PropertyValue"
       synonyms:
       - "confirmed on two occasions"
+      - "two separate occasions"
       - "persistent PTH elevation"
+      - "persistently elevated PTH"
+      - "persists after vitamin D replacement"
       multiValued: false
     has_exclusion_condition:
       type: "boolean"
@@ -439,6 +466,31 @@ spec:
       - "confounding condition"
       - "exclusion criteria"
       - "interfering drugs"
+      - "hepatic failure"
+      - "liver failure"
+      - "secondary hyperparathyroidism"
+      - "tertiary hyperparathyroidism"
+      - "Paget's disease"
+      - "osteomalacia"
+      - "metabolic bone disease"
+      - "malignancy"
+      - "PTHrP"
+      - "familial hypocalciuric hypercalcemia"
+      - "FHH"
+      - "HHRH"
+      - "HIV"
+      - "HAART"
+      - "steroids"
+      - "corticosteroids"
+      - "calcitriol"
+      - "thiazides"
+      - "thiazide diuretics"
+      - "hydrochlorothiazide"
+      - "phosphate binders"
+      - "lithium"
+      - "cinacalcet"
+      - "bisphosphonates"
+      - "denosumab"
       multiValued: false
     dexa_t_score:
       type: "number"
@@ -449,6 +501,8 @@ spec:
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
+      - "DEXA T-score"
+      - "DXA T-score"
       - "BMD T-score"
       - "T-score"
       - "DEXA score"
@@ -461,6 +515,8 @@ spec:
       grounding:
         schemaOrg: "https://schema.org/PropertyValue"
       synonyms:
+      - "nephrolithiasis"
+      - "urolithiasis"
       - "kidney stones"
       - "renal calculi"
       multiValued: false
@@ -497,17 +553,19 @@ spec:
       specializationOf: "finding"
   suggestions:
   - label: "Primary Care PHPT Screening"
-    prompt: "A 55-year-old adult has serum calcium 2.85 mmol/L, serum phosphorus 0.82\
-      \ mmol/L, and albumin 4.5 g/dL, with no PTH assay available. Does the Ca/P ratio\
-      \ screen positive for PHPT?"
+    prompt: "A 55-year-old adult with eGFR 88 mL/min and no interfering medications\
+      \ has serum calcium 2.85 mmol/L, serum phosphorus 0.82 mmol/L, and serum albumin\
+      \ 4.5 g/dL, with no PTH assay available. Does the Ca/P ratio screen positive\
+      \ for PHPT?"
   - label: "Normocalcemic PHPT with Low Vitamin D"
-    prompt: "A 54-year-old woman has serum calcium 2.58 mmol/L, phosphorus 0.90 mmol/L,\
-      \ albumin 4.6 g/dL, intact PTH 97 pg/mL, and 25-hydroxyvitamin D 18.8 ug/L.\
-      \ How should she be classified and managed?"
+    prompt: "A 54-year-old woman with eGFR 84 mL/min and no confounding conditions\
+      \ has serum calcium 2.58 mmol/L, serum phosphorus 0.90 mmol/L, serum albumin\
+      \ 4.6 g/dL, intact PTH 97 pg/mL, and 25-hydroxyvitamin D 18.8 ug/L. How should\
+      \ she be classified and managed?"
   - label: "Screening with Renal and Drug Confounders"
-    prompt: "A 62-year-old patient on thiazide diuretics with eGFR 25 mL/min has serum\
-      \ calcium 2.70 mmol/L and phosphorus 0.85 mmol/L. Can the Ca/P ratio be used\
-      \ to screen for PHPT?"
+    prompt: "A 62-year-old patient taking thiazide diuretics with eGFR 25 mL/min has\
+      \ serum calcium 2.70 mmol/L, serum phosphorus 0.85 mmol/L, and serum albumin\
+      \ 4.2 g/dL. Can the Ca/P ratio be used to screen for PHPT?"
   faqs:
   - question: "What is the optimal serum Ca/P ratio cutoff for primary hyperparathyroidism\
       \ screening?"

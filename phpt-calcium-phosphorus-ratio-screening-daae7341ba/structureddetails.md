@@ -68,4 +68,3 @@
 | `assess_osteopenia_complication` | `INFERENCE` | `20` | dexa_t_score > -2.5 AND dexa_t_score <= -1 ; NOT (nephrolithiasis_present == true) | `complication_status = osteopenia` | RESULTS | [`./phpt-calcium-phosphorus-ratio-screening-daae7341ba.rules.ypipe`](./phpt-calcium-phosphorus-ratio-screening-daae7341ba.rules.ypipe) |
 | `assess_nephrolithiasis_complication` | `INFERENCE` | `20` | nephrolithiasis_present == true ; NOT (dexa_t_score <= -1) | `complication_status = nephrolithiasis` | RESULTS | [`./phpt-calcium-phosphorus-ratio-screening-daae7341ba.rules.ypipe`](./phpt-calcium-phosphorus-ratio-screening-daae7341ba.rules.ypipe) |
 | `assess_no_complications_reported` | `INFERENCE` | `10` | dexa_t_score > -1 AND nephrolithiasis_present == false | `complication_status = none_reported` | RESULTS | [`./phpt-calcium-phosphorus-ratio-screening-daae7341ba.rules.ypipe`](./phpt-calcium-phosphorus-ratio-screening-daae7341ba.rules.ypipe) |
-
