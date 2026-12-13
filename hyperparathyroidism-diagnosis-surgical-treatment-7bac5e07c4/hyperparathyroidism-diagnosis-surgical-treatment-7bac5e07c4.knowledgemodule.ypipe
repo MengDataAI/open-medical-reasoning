@@ -307,6 +307,9 @@ spec:
           description: "Serum calcium above the normal reference range (hypercalcemia)."
           synonyms:
           - "hypercalcemia"
+          - "persistent hypercalcemia"
+          - "confirmed hypercalcemia"
+          - "elevated serum calcium"
           - "hypercalcemic"
           - "high calcium"
     hypercalcemia_measurement_count:
@@ -319,6 +322,11 @@ spec:
       synonyms:
       - "hypercalcemia readings"
       - "elevated calcium measurements"
+      - "hypercalcemia measurements"
+      - "separate measurements"
+      - "persistent hypercalcemia on"
+      - "confirmed on"
+      - "hypercalcemia on"
       multiValued: false
       rangeArchetype: "quantitative_boundary"
       dimension: "count"
@@ -353,11 +361,16 @@ spec:
             \ despite concurrent hypercalcemia."
           synonyms:
           - "unsuppressed PTH"
+          - "non-suppressed PTH"
+          - "inappropriately non-suppressed PTH"
           - "inappropriately normal PTH"
         elevated:
           description: "Serum PTH elevated above the upper limit of normal."
           synonyms:
           - "high PTH"
+          - "elevated PTH"
+          - "persistently elevated PTH"
+          - "markedly elevated PTH"
           - "elevated intact PTH"
     cccr_status:
       type: "string"
@@ -383,6 +396,8 @@ spec:
           synonyms:
           - "normal CCCR"
           - "elevated CCCR"
+          - "normal/elevated CCCR"
+          - "normal or elevated CCCR"
     secondary_hpt_cause_present:
       type: "boolean"
       description: "Whether an underlying secondary cause of PTH elevation is present\
@@ -392,7 +407,15 @@ spec:
         schemaOrg: "https://schema.org/PropertyValue"
       synonyms:
       - "secondary cause of hyperparathyroidism"
+      - "secondary causes of hyperparathyroidism"
+      - "secondary causes"
       - "chronic hypocalcemic trigger"
+      - "chronic kidney disease"
+      - "CKD"
+      - "vitamin D deficiency"
+      - "hyperphosphatemia"
+      - "malabsorption"
+      - "interfering medications"
       multiValued: false
     prior_ckd_or_kidney_transplant:
       type: "boolean"
@@ -402,8 +425,14 @@ spec:
         schemaOrg: "https://schema.org/PropertyValue"
       synonyms:
       - "history of CKD"
+      - "chronic kidney disease"
+      - "end-stage renal disease"
       - "ESRD history"
+      - "long-standing SHPT"
       - "kidney transplant history"
+      - "kidney transplantation"
+      - "after successful kidney transplantation"
+      - "post-kidney transplantation"
       multiValued: false
     vitamin_d_deficiency_corrected:
       type: "boolean"
@@ -413,7 +442,10 @@ spec:
         schemaOrg: "https://schema.org/PropertyValue"
       synonyms:
       - "25-hydroxyvitamin D replete"
+      - "vitamin D replete"
       - "vitamin D corrected"
+      - "vitamin D deficiency corrected"
+      - "correcting vitamin D deficiency"
       multiValued: false
     hpt_classification:
       type: "string"
@@ -430,26 +462,32 @@ spec:
           synonyms:
           - "PHPT"
           - "primary HPT"
+          - "primary hyperparathyroidism"
+          - "confirmed PHPT"
         normocalcemic_phpt:
           description: "Normocalcemic primary hyperparathyroidism variant."
           synonyms:
           - "NPHPT"
           - "normocalcemic PHPT"
+          - "normocalcemic primary hyperparathyroidism"
         secondary_hpt:
           description: "Secondary hyperparathyroidism."
           synonyms:
           - "SHPT"
           - "secondary HPT"
+          - "secondary hyperparathyroidism"
         tertiary_hpt:
           description: "Tertiary hyperparathyroidism."
           synonyms:
           - "THPT"
           - "tertiary HPT"
+          - "tertiary hyperparathyroidism"
         fhh:
           description: "Familial hypocalciuric hypercalcemia (benign mimic, not surgical\
             \ HPT)."
           synonyms:
           - "FHH"
+          - "familial hypocalciuric hypercalcemia"
     symptomatic_hpt:
       type: "boolean"
       description: "Presence of overt HPT symptoms or end-organ manifestations (nephrolithiasis,\
@@ -460,6 +498,15 @@ spec:
       synonyms:
       - "symptomatic hyperparathyroidism"
       - "end-organ manifestations"
+      - "nephrolithiasis"
+      - "kidney stones"
+      - "nephrocalcinosis"
+      - "osteitis fibrosa cystica"
+      - "osteoporosis"
+      - "bone pain"
+      - "peptic ulcer disease"
+      - "pancreatitis"
+      - "neurocognitive dysfunction"
       multiValued: false
     serum_calcium_above_uln:
       type: "number"
@@ -472,6 +519,10 @@ spec:
       synonyms:
       - "calcium above upper limit of normal"
       - "serum calcium excess"
+      - "calcium above ULN"
+      - "above ULN"
+      - "above normal"
+      - "above upper limit of normal"
       multiValued: false
       dimension: "concentration"
     egfr:
@@ -482,6 +533,8 @@ spec:
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
+      - "eGFR"
+      - "estimated GFR"
       - "estimated glomerular filtration rate"
       - "GFR"
       - "creatinine clearance"
@@ -504,8 +557,12 @@ spec:
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
+      - "T-score"
+      - "BMD T-score"
       - "DXA T-score"
+      - "DEXA T-score"
       - "bone density T-score"
+      - "bone mineral density T-score"
       multiValued: false
       dimension: "ratio"
     vertebral_fragility_fracture:
@@ -547,7 +604,11 @@ spec:
         schemaOrg: "https://schema.org/Drug"
       synonyms:
       - "failed medical management"
+      - "refractory to optimal medical therapy"
       - "calciphylaxis"
+      - "severe bone pain"
+      - "extensive vascular calcification"
+      - "significant glandular enlargement"
       - "severe refractory HPT"
       multiValued: false
     months_post_kidney_transplant:
@@ -561,6 +622,11 @@ spec:
       synonyms:
       - "post-transplant duration"
       - "time since renal transplant"
+      - "after successful kidney transplantation"
+      - "after kidney transplantation"
+      - "post-kidney transplantation"
+      - "post-kidney transplant"
+      - "post-transplant"
       multiValued: false
       rangeArchetype: "quantitative_boundary"
       dimension: "time"
@@ -581,6 +647,16 @@ spec:
       synonyms:
       - "THPT symptoms"
       - "post-transplant metabolic derangements"
+      - "hypophosphatemia"
+      - "low BMD"
+      - "low bone mineral density"
+      - "severe osteopenia"
+      - "osteopenia"
+      - "fatigue"
+      - "pruritus"
+      - "bone pain"
+      - "peptic ulcer disease"
+      - "nephrocalcinosis"
       multiValued: false
     surgical_candidate:
       type: "boolean"
@@ -590,8 +666,13 @@ spec:
       grounding:
         schemaOrg: "https://schema.org/PropertyValue"
       synonyms:
+      - "surgical candidate"
+      - "surgically eligible"
       - "eligible for surgery"
+      - "eligible for parathyroidectomy"
+      - "fit for surgery"
       - "operative candidate"
+      - "consents to surgery"
       multiValued: false
     preop_localization_status:
       type: "string"
@@ -609,6 +690,8 @@ spec:
             \ parathyroid adenoma."
           synonyms:
           - "single adenoma localized"
+          - "concordant single adenoma"
+          - "concordant single parathyroid adenoma"
           - "concordant imaging"
         negative_or_discordant:
           description: "Negative or discordant first-line ultrasound and 99mTc-sestamibi\
@@ -627,6 +710,8 @@ spec:
             \ HPT requiring reoperative neck surgery."
           synonyms:
           - "ectopic gland"
+          - "ectopic mediastinal gland"
+          - "ectopic adenoma"
           - "reoperative neck"
           - "persistent or recurrent HPT"
     cosmetic_priority:
@@ -637,7 +722,10 @@ spec:
         schemaOrg: "https://schema.org/PropertyValue"
       synonyms:
       - "scarless preference"
+      - "scarless cosmetic priority"
+      - "cosmetic priority"
       - "cosmetic outcome priority"
+      - "no visible neck scar"
       multiValued: false
     iopth_baseline:
       type: "number"
@@ -660,6 +748,9 @@ spec:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
       - "10-minute IOPTH"
+      - "10-minute post-excision IOPTH"
+      - "post-excision IOPTH"
+      - "10-minute post-excision PTH"
       - "post-excision PTH"
       multiValued: false
       dimension: "concentration"
@@ -674,7 +765,7 @@ spec:
       - "IOPTH decrease percent"
       - "PTH drop at 10 minutes"
       multiValued: false
-      formula: "((iopth_baseline - iopth_10min) / iopth_baseline) * 100"
+      formula: "iopth_baseline > 0 ? ((iopth_baseline - iopth_10min) / iopth_baseline) * 100 : 0"
       rangeArchetype: "quantitative_boundary"
       dimension: "ratio"
       ranges:
@@ -692,6 +783,8 @@ spec:
         schemaOrg: "https://schema.org/PropertyValue"
       synonyms:
       - "IOPTH in normal range"
+      - "within the normal range"
+      - "normalized"
       multiValued: false
     expanding_cervical_hematoma:
       type: "boolean"
@@ -700,6 +793,8 @@ spec:
         schemaOrg: "https://schema.org/PropertyValue"
       synonyms:
       - "neck hematoma"
+      - "rapidly expanding cervical hematoma"
+      - "cervical hematoma"
       - "postop hematoma"
       multiValued: false
     postop_hypocalcemia_symptoms:
@@ -710,7 +805,17 @@ spec:
         schemaOrg: "https://schema.org/MedicalSignOrSymptom"
       synonyms:
       - "symptomatic hypocalcemia"
+      - "profound postoperative hypocalcemia"
+      - "postoperative hypocalcemia"
       - "paresthesia or tetany"
+      - "paresthesia"
+      - "tetany"
+      - "muscle cramping"
+      - "cramping"
+      - "Chvostek's sign"
+      - "Chvostek sign"
+      - "Trousseau's sign"
+      - "Trousseau sign"
       multiValued: false
     postop_hypophosphatemia:
       type: "boolean"
@@ -732,7 +837,16 @@ spec:
         schemaOrg: "https://schema.org/PropertyValue"
       synonyms:
       - "hungry bone risk factors"
+      - "hungry bone syndrome risk factors"
+      - "HBS risk factors"
+      - "severe long-standing HPT"
+      - "severe long-standing PHPT"
+      - "markedly elevated alkaline phosphatase"
+      - "elevated preoperative alkaline phosphatase"
       - "elevated alkaline phosphatase"
+      - "extensive skeletal disease"
+      - "large adenoma"
+      - "large parathyroid adenoma"
       multiValued: false
     months_postop_normocalcemia:
       type: "number"
@@ -800,21 +914,13 @@ spec:
       specializationOf: "alert"
   suggestions:
   - label: "Asymptomatic PHPT Surgical Criteria"
-    prompt: "A 47-year-old asymptomatic patient has persistent hypercalcemia (1.2\
-      \ mg/dL above ULN) with elevated PTH, normal CCCR, eGFR 68 mL/min, and BMD T-score\
-      \ -2.1. Does this patient meet criteria for parathyroidectomy?"
+    prompt: "A 47-year-old asymptomatic patient with primary hyperparathyroidism has persistent hypercalcemia on 2 measurements (1.2 mg/dL above ULN), elevated PTH, normal CCCR, no history of CKD, eGFR 68 mL/min, and BMD T-score -2.1. Does this patient meet criteria for parathyroidectomy?"
   - label: "IOPTH Monitoring During MIP"
-    prompt: "During minimally invasive parathyroidectomy for a concordant single parathyroid\
-      \ adenoma, baseline IOPTH was 190 pg/mL and 10-minute post-excision IOPTH is\
-      \ 72 pg/mL within the normal range. Can surgery be concluded?"
+    prompt: "During minimally invasive parathyroidectomy for a concordant single parathyroid adenoma, baseline IOPTH was 190 pg/mL and 10-minute post-excision IOPTH is 72 pg/mL within the normal range. Can surgery be concluded?"
   - label: "Post-Transplant Tertiary HPT Evaluation"
-    prompt: "A patient 15 months after successful kidney transplantation has persistent\
-      \ hypercalcemia, elevated PTH, hypophosphatemia, and severe osteopenia. What\
-      \ is the diagnosis and surgical recommendation?"
+    prompt: "A patient 15 months after successful kidney transplantation has persistent hypercalcemia on 2 measurements, elevated PTH, normal CCCR, hypophosphatemia, and severe osteopenia. What is the diagnosis and surgical recommendation?"
   - label: "Postoperative Hungry Bone Syndrome"
-    prompt: "After parathyroidectomy for severe long-standing PHPT with elevated preoperative\
-      \ alkaline phosphatase, a patient develops paresthesia, hypocalcemia, and concurrent\
-      \ hypophosphatemia. How should this be managed?"
+    prompt: "After parathyroidectomy for severe long-standing PHPT with elevated preoperative alkaline phosphatase, a patient develops paresthesia, symptomatic hypocalcemia, and concurrent hypophosphatemia. How should this be managed?"
   faqs:
   - question: "What objective thresholds indicate parathyroidectomy in asymptomatic\
       \ primary hyperparathyroidism?"

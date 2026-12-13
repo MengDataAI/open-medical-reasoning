@@ -263,10 +263,14 @@ rules:
     subject: "patient"
     value: "surgery_contraindicated_benign_fhh"
   when:
-    all:
+    any:
     - op: "eq"
       param: "hpt_classification"
       value: "fhh"
+    - op: "eq"
+      predicate: "hpt_diagnosis"
+      subject: "patient"
+      value: "familial_hypocalciuric_hypercalcemia"
 - evidence:
     quote: "In addition to definitive surgical intervention, contemporary management\
       \ of hyperparathyroidism encompasses standardized conservative and medical treatment\
@@ -295,6 +299,10 @@ rules:
     - op: "eq"
       param: "hpt_classification"
       value: "fhh"
+    - op: "eq"
+      predicate: "hpt_diagnosis"
+      subject: "patient"
+      value: "familial_hypocalciuric_hypercalcemia"
 - evidence:
     quote: "For primary hyperparathyroidism (PHPT), surgical intervention is unequivocally\
       \ recommended for all symptomatic patients addressing manifestations such as\
@@ -313,11 +321,16 @@ rules:
   when:
     all:
     - op: "eq"
+      param: "symptomatic_hpt"
+      value: true
+    any:
+    - op: "eq"
       param: "hpt_classification"
       value: "primary_hpt"
     - op: "eq"
-      param: "symptomatic_hpt"
-      value: true
+      predicate: "hpt_diagnosis"
+      subject: "patient"
+      value: "primary_hyperparathyroidism"
     none:
     - op: "eq"
       param: "surgical_candidate"
@@ -366,6 +379,50 @@ rules:
       param: "surgical_candidate"
       value: false
 - evidence:
+    quote: "In the prevalent asymptomatic cohort, operative criteria are defined by\
+      \ objective parameters including a serum calcium elevation >1.0 mg/dL above\
+      \ the normal range, a glomerular filtration rate reduced below 60 mL/min, a\
+      \ bone mineral density T-score of -2.5 or lower, the occurrence of a vertebral\
+      \ fragility fracture, or age younger than 50 years (5, 35–38)."
+    section: "Surgical management: indications and operative strategies"
+    line: "21"
+  id: "indicate_surgery_asymptomatic_phpt_from_derived_diagnosis"
+  intent: "assess_surgical_indication"
+  modality: "NORMATIVE"
+  priority: 20
+  then:
+    confidence: 0.95
+    predicate: "surgical_indication"
+    subject: "patient"
+    value: "parathyroidectomy_indicated"
+  when:
+    all:
+    - op: "eq"
+      predicate: "hpt_diagnosis"
+      subject: "patient"
+      value: "primary_hyperparathyroidism"
+    - op: "eq"
+      param: "symptomatic_hpt"
+      value: false
+    any:
+    - op: "gt"
+      param: "serum_calcium_above_uln"
+      value: 1
+    - inRange: "reduced"
+      param: "egfr"
+    - op: "lte"
+      param: "bmd_t_score"
+      value: -2.5
+    - op: "eq"
+      param: "vertebral_fragility_fracture"
+      value: true
+    - inRange: "under_50"
+      param: "patient_age"
+    none:
+    - op: "eq"
+      param: "surgical_candidate"
+      value: false
+- evidence:
     quote: "Pharmacological therapy in this setting primarily focuses on skeletal\
       \ protection, bone mineral density preservation and improvement, and normalization\
       \ of abnormal calcium and parathyroid hormone levels to mitigate long-term skeletal\
@@ -384,9 +441,6 @@ rules:
   when:
     all:
     - op: "eq"
-      param: "hpt_classification"
-      value: "primary_hpt"
-    - op: "eq"
       param: "symptomatic_hpt"
       value: false
     - op: "lte"
@@ -402,6 +456,14 @@ rules:
       value: false
     - inRange: "age_50_or_older"
       param: "patient_age"
+    any:
+    - op: "eq"
+      param: "hpt_classification"
+      value: "primary_hpt"
+    - op: "eq"
+      predicate: "hpt_diagnosis"
+      subject: "patient"
+      value: "primary_hyperparathyroidism"
     none:
     - op: "eq"
       param: "surgical_candidate"
@@ -441,6 +503,41 @@ rules:
       param: "surgical_candidate"
       value: false
 - evidence:
+    quote: "Parathyroidectomy is generally recommended for patients with NPHPT who\
+      \ demonstrate end-organ manifestations, including osteoporosis, nephrolithiasis,\
+      \ or progressive disease."
+    section: "Surgical management: indications and operative strategies"
+    line: "23"
+  id: "indicate_surgery_nphpt_from_derived_diagnosis"
+  intent: "assess_surgical_indication"
+  modality: "NORMATIVE"
+  priority: 20
+  then:
+    confidence: 0.85
+    predicate: "surgical_indication"
+    subject: "patient"
+    value: "parathyroidectomy_indicated"
+  when:
+    all:
+    - op: "eq"
+      predicate: "hpt_diagnosis"
+      subject: "patient"
+      value: "normocalcemic_primary_hyperparathyroidism"
+    any:
+    - op: "eq"
+      param: "symptomatic_hpt"
+      value: true
+    - op: "lte"
+      param: "bmd_t_score"
+      value: -2.5
+    - op: "eq"
+      param: "vertebral_fragility_fracture"
+      value: true
+    none:
+    - op: "eq"
+      param: "surgical_candidate"
+      value: false
+- evidence:
     quote: "SHPT is a compensatory response to persistent hypocalcemia, hyperphosphatemia,\
       \ and vitamin D deficiency in patients with CKD, and operative intervention\
       \ is generally indicated when medical management fails to control severe biochemical\
@@ -461,11 +558,16 @@ rules:
   when:
     all:
     - op: "eq"
+      param: "refractory_to_medical_therapy"
+      value: true
+    any:
+    - op: "eq"
       param: "hpt_classification"
       value: "secondary_hpt"
     - op: "eq"
-      param: "refractory_to_medical_therapy"
-      value: true
+      predicate: "hpt_diagnosis"
+      subject: "patient"
+      value: "secondary_hyperparathyroidism"
     none:
     - op: "eq"
       param: "surgical_candidate"
@@ -488,14 +590,19 @@ rules:
     value: "parathyroidectomy_indicated"
   when:
     all:
-    - op: "eq"
-      param: "hpt_classification"
-      value: "tertiary_hpt"
     - inRange: "one_year_or_more"
       param: "months_post_kidney_transplant"
     - op: "eq"
       param: "thpt_clinical_or_metabolic_features"
       value: true
+    any:
+    - op: "eq"
+      param: "hpt_classification"
+      value: "tertiary_hpt"
+    - op: "eq"
+      predicate: "hpt_diagnosis"
+      subject: "patient"
+      value: "tertiary_hyperparathyroidism"
     none:
     - op: "eq"
       param: "surgical_candidate"
@@ -518,11 +625,16 @@ rules:
     value: "observe_for_spontaneous_resolution_first_year"
   when:
     all:
+    - inRange: "under_1_year"
+      param: "months_post_kidney_transplant"
+    any:
     - op: "eq"
       param: "hpt_classification"
       value: "tertiary_hpt"
-    - inRange: "under_1_year"
-      param: "months_post_kidney_transplant"
+    - op: "eq"
+      predicate: "hpt_diagnosis"
+      subject: "patient"
+      value: "tertiary_hyperparathyroidism"
     none:
     - op: "eq"
       param: "refractory_to_medical_therapy"
