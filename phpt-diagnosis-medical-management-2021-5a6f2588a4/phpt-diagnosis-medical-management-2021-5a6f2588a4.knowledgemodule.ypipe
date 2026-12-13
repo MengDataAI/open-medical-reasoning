@@ -264,6 +264,8 @@ spec:
     - "egfr"
     - "nephrolithiasis_or_nephrocalcinosis"
     - "osteoporosis_or_low_bmd"
+    - "fhh_excluded"
+    - "taking_lithium_or_thiazide"
   - name: "select_medical_management"
     description: "Select targeted medical management for PHPT patients not undergoing\
       \ parathyroidectomy, including calcium/vitamin D optimization, antiresorptive\
@@ -289,6 +291,8 @@ spec:
     - "osteoporosis_or_low_bmd"
     - "postmenopausal_female"
     - "high_fracture_risk"
+    - "symptomatic_phpt"
+    - "fhh_excluded"
     - "serum_25_oh_vitamin_d"
     - "daily_dietary_calcium_intake"
     - "taking_lithium_or_thiazide"
@@ -300,6 +304,8 @@ spec:
       grounding:
         schemaOrg: "https://schema.org/PropertyValue"
       synonyms:
+      - "confirmed hypercalcemia"
+      - "true hypercalcemia"
       - "elevated corrected calcium"
       - "elevated ionized calcium"
       - "hypercalcemia"
@@ -313,9 +319,11 @@ spec:
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
-      - "serum calcium"
+      - "corrected serum calcium"
+      - "albumin-corrected serum calcium"
       - "albumin-corrected calcium"
       - "corrected calcium"
+      - "serum calcium"
       multiValued: false
       rangeArchetype: "quantitative_boundary"
       dimension: "concentration"
@@ -344,18 +352,23 @@ spec:
           description: "PTH is appropriately suppressed below the lower limit of normal,\
             \ arguing against PTH-mediated hypercalcemia."
           synonyms:
+          - "suppressed PTH"
+          - "suppressed PTH level"
           - "low pth"
           - "decreased pth"
         inappropriately_normal:
           description: "PTH falls within the normal reference range despite hypercalcemia,\
             \ consistent with PHPT or FHH."
           synonyms:
+          - "inappropriately normal PTH"
           - "normal pth"
           - "unsuppressed pth"
         elevated:
           description: "PTH is above the upper limit of normal, consistent with PHPT\
             \ or FHH."
           synonyms:
+          - "elevated PTH"
+          - "elevated parathyroid hormone"
           - "high pth"
           - "increased pth"
     taking_lithium_or_thiazide:
@@ -366,9 +379,15 @@ spec:
       grounding:
         schemaOrg: "https://schema.org/PropertyValue"
       synonyms:
+      - "lithium"
       - "lithium use"
+      - "hydrochlorothiazide"
       - "hydrochlorothiazide use"
+      - "thiazide"
       - "thiazide diuretic"
+      - "thiazide diuretics"
+      - "lithium or thiazide"
+      - "lithium or thiazide use"
       multiValued: false
     cccr:
       type: "number"
@@ -379,7 +398,11 @@ spec:
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
+      - "CCCR"
+      - "24-hour CCCR"
       - "calcium to creatinine clearance ratio"
+      - "calcium-creatinine clearance ratio"
+      - "24-hour urinary calcium to creatinine clearance ratio"
       - "urinary calcium clearance ratio"
       multiValued: false
       rangeArchetype: "ratio_fraction"
@@ -404,6 +427,13 @@ spec:
       synonyms:
       - "family history of asymptomatic hypercalcemia"
       - "failed neck exploration"
+      - "personal history of failed neck exploration"
+      - "family history of failed neck exploration"
+      - "hypercalcemia in childhood"
+      - "hypercalcemia in young adulthood"
+      - "childhood hypercalcemia"
+      - "clinical risk factors for FHH"
+      - "FHH risk factors"
       multiValued: false
     fhh_excluded:
       type: "boolean"
@@ -412,8 +442,11 @@ spec:
       grounding:
         schemaOrg: "https://schema.org/PropertyValue"
       synonyms:
+      - "FHH excluded"
+      - "familial hypocalciuric hypercalcemia excluded"
       - "fhh ruled out"
       - "negative fhh genetic test"
+      - "negative CaSR GNA11 AP2S1 test"
       multiValued: false
     genetic_testing_risk_factors:
       type: "boolean"
@@ -424,10 +457,21 @@ spec:
       grounding:
         schemaOrg: "https://schema.org/PropertyValue"
       synonyms:
+      - "family history of MEN1"
+      - "MEN1"
       - "men1 features"
+      - "MEN2"
+      - "MEN4"
+      - "multiple endocrine neoplasia"
+      - "HPT-JT"
       - "hpt-jt syndrome"
+      - "hyperparathyroidism-jaw tumor syndrome"
+      - "young age at diagnosis"
+      - "multiglandular disease"
       - "multiglandular hyperplasia"
       - "parathyroid carcinoma"
+      - "atypical parathyroid adenoma"
+      - "genetic risk factors"
       multiValued: false
     age:
       type: "number"
@@ -438,7 +482,7 @@ spec:
         schemaOrg: "https://schema.org/QuantitativeValue"
       synonyms:
       - "patient age"
-      - "age in years"
+      - "years old"
       multiValued: false
       rangeArchetype: "quantitative_boundary"
       dimension: "time"
@@ -456,9 +500,13 @@ spec:
       grounding:
         schemaOrg: "https://schema.org/MedicalSignOrSymptom"
       synonyms:
+      - "symptomatic PHPT"
       - "symptomatic hypercalcemia"
       - "overt phpt"
       - "fragility fracture"
+      - "fragility fractures"
+      - "osteitis fibrosa cystica"
+      - "overt target organ manifestations"
       multiValued: false
     significant_hypercalcemia:
       type: "boolean"
@@ -467,6 +515,8 @@ spec:
       grounding:
         schemaOrg: "https://schema.org/MedicalSignOrSymptom"
       synonyms:
+      - "significant hypercalcemia"
+      - "severe hypercalcemia"
       - "marked hypercalcemia"
       - "moderate to severe hypercalcemia"
       multiValued: false
@@ -479,6 +529,8 @@ spec:
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
+      - "eGFR"
+      - "estimated GFR"
       - "estimated glomerular filtration rate"
       - "renal function"
       - "gfr"
@@ -504,6 +556,9 @@ spec:
       synonyms:
       - "kidney stones"
       - "renal stones"
+      - "stones"
+      - "renal calculi"
+      - "urolithiasis"
       - "nephrolithiasis"
       - "nephrocalcinosis"
       multiValued: false
@@ -515,9 +570,12 @@ spec:
         schemaOrg: "https://schema.org/PropertyValue"
       synonyms:
       - "osteoporosis"
+      - "osteoporosis on DXA"
       - "low bmd"
+      - "low bone mineral density"
       - "reduced bone mineral density"
       - "progressive bmd loss"
+      - "progressive BMD decline"
       multiValued: false
     surgical_candidate_status:
       type: "string"
@@ -533,23 +591,34 @@ spec:
           description: "Patient is medically suitable for parathyroidectomy and willing\
             \ to proceed with surgery."
           synonyms:
+          - "suitable and willing for surgery"
+          - "medically suitable and willing for surgery"
           - "surgical candidate"
           - "willing for surgery"
         contraindicated_or_comorbid:
           description: "Patient has medical comorbidities or contraindications precluding\
             \ parathyroidectomy."
           synonyms:
+          - "comorbidities precluding parathyroidectomy"
+          - "severe comorbidities precluding parathyroidectomy"
+          - "contraindications to surgery"
           - "not a surgical candidate"
           - "surgical contraindication"
         declines_surgery:
           description: "Patient does not wish to proceed with parathyroidectomy."
           synonyms:
+          - "declines surgery"
+          - "declines parathyroidectomy"
+          - "does not wish to proceed with surgery"
           - "refuses surgery"
           - "declined parathyroidectomy"
         failed_previous_surgery:
           description: "Patient has persistent or recurrent PHPT after failed previous\
             \ parathyroid surgery."
           synonyms:
+          - "failed previous parathyroid surgery"
+          - "failed previous surgery"
+          - "persistent PHPT after surgery"
           - "failed parathyroidectomy"
           - "recurrent phpt after surgery"
     serum_25_oh_vitamin_d:
@@ -560,6 +629,10 @@ spec:
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
+      - "25(OH)D"
+      - "serum 25(OH)D"
+      - "25-hydroxyvitamin D"
+      - "vitamin D"
       - "25(oh)d"
       - "vitamin d level"
       - "25-hydroxyvitamin d"
@@ -585,6 +658,8 @@ spec:
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
+      - "daily dietary calcium intake"
+      - "dietary calcium intake"
       - "dietary calcium"
       - "calcium intake"
       multiValued: false
@@ -605,7 +680,9 @@ spec:
       grounding:
         schemaOrg: "https://schema.org/PropertyValue"
       synonyms:
+      - "postmenopausal woman"
       - "post-menopausal woman"
+      - "postmenopausal female"
       - "postmenopausal"
       multiValued: false
     high_fracture_risk:
@@ -616,6 +693,9 @@ spec:
       grounding:
         schemaOrg: "https://schema.org/PropertyValue"
       synonyms:
+      - "high fracture risk"
+      - "high risk of fragility fracture"
+      - "high risk of fracture"
       - "elevated fracture risk"
       - "severe osteoporosis"
       multiValued: false
@@ -660,19 +740,23 @@ spec:
       specializationOf: "recommendation"
   suggestions:
   - label: "Differentiate PHPT from FHH in CCCR Overlap Zone"
-    prompt: "A 38-year-old patient has confirmed hypercalcemia with corrected serum\
-      \ calcium of 2.74 mmol/L, elevated PTH, no lithium or thiazide use, a CCCR of\
-      \ 0.014, and a family history of asymptomatic hypercalcemia. How should we classify\
-      \ this and what testing is warranted?"
+    prompt: "A 38-year-old patient (patient age 38 years) has confirmed hypercalcemia\
+      \ with corrected serum calcium of 2.74 mmol/L, elevated PTH, no lithium or thiazide\
+      \ use, a CCCR of 0.014, and a family history of asymptomatic hypercalcemia with\
+      \ FHH not yet excluded. How should we classify this and what testing is warranted?"
   - label: "Evaluate Surgical Candidacy in Asymptomatic PHPT"
-    prompt: "A 46-year-old patient with confirmed asymptomatic PHPT has an eGFR of\
-      \ 55 mL/min, osteoporosis on DXA, no kidney stones, and is medically suitable\
-      \ and willing for surgery. Is parathyroidectomy indicated?"
+    prompt: "A 46-year-old patient (patient age 46 years) has confirmed hypercalcemia\
+      \ (corrected serum calcium 2.72 mmol/L), elevated PTH, FHH excluded, no lithium\
+      \ or thiazide use, asymptomatic PHPT, eGFR of 55 mL/min, osteoporosis on DXA,\
+      \ no kidney stones, and is medically suitable and willing for surgery. Is parathyroidectomy\
+      \ indicated?"
   - label: "Medical Management of Nonsurgical PHPT with Osteoporosis and Hypercalcemia"
-    prompt: "A 74-year-old postmenopausal woman with confirmed PHPT has severe comorbidities\
-      \ precluding parathyroidectomy, corrected serum calcium of 3.12 mmol/L, osteoporosis\
-      \ with high fracture risk, and a serum 25(OH)D of 36 nmol/L. What medical regimen\
-      \ and vitamin D guidance should be recommended?"
+    prompt: "A 74-year-old postmenopausal woman (patient age 74 years) has confirmed\
+      \ hypercalcemia (corrected serum calcium 3.12 mmol/L with significant hypercalcemia),\
+      \ elevated PTH, FHH excluded, no lithium or thiazide use, severe comorbidities\
+      \ precluding parathyroidectomy, osteoporosis with high fracture risk, serum\
+      \ 25(OH)D of 36 nmol/L, and daily dietary calcium intake of 800 mg/day. What\
+      \ medical regimen and vitamin D guidance should be recommended?"
   faqs:
   - question: "How is familial hypocalciuric hypercalcemia (FHH) distinguished from\
       \ primary hyperparathyroidism using CCCR?"
