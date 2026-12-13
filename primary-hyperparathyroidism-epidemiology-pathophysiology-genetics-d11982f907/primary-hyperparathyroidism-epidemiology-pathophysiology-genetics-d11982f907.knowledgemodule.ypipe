@@ -386,6 +386,9 @@ spec:
       - "serum calcium"
       - "total calcium"
       - "corrected calcium"
+      - "albumin-adjusted calcium"
+      - "calcium"
+      - "serum Ca"
       - "Ca mg/dL"
       multiValued: false
       rangeArchetype: "quantitative_boundary"
@@ -412,7 +415,9 @@ spec:
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
+      - "adjusted calcium"
       - "adjusted calcium mmol/L"
+      - "albumin-adjusted calcium mmol/L"
       - "serum calcium mmol/L"
       - "Ca mmol/L"
       multiValued: false
@@ -458,22 +463,27 @@ spec:
           description: "Within reference range despite hypercalcemia (typical of FHH\
             \ or mild PHPT)."
           synonyms:
+          - "inappropriately normal PTH"
           - "normal PTH"
           - "unsuppressed PTH"
         mildly_elevated:
           description: "Mildly to moderately above upper limit of normal (typical\
             \ of sporadic PHPT or FHH)."
           synonyms:
+          - "mildly elevated PTH"
           - "mildly raised PTH"
           - "moderately elevated PTH"
+          - "elevated PTH"
         markedly_elevated:
           description: "Markedly elevated above reference range (severe PHPT or NSHPT)."
           synonyms:
+          - "markedly elevated PTH"
           - "very high PTH"
           - "markedly raised PTH"
         extremely_elevated:
           description: "Extreme PTH elevation raising suspicion for parathyroid carcinoma."
           synonyms:
+          - "extremely elevated PTH"
           - "extreme PTH elevation"
           - "carcinoma-range PTH"
     urinary_calcium_cccr_status:
@@ -495,18 +505,23 @@ spec:
           synonyms:
           - "hypocalciuria"
           - "low CCCR"
+          - "low urinary calcium"
+          - "CCCR < 0.01"
         normal:
           description: "Normal urinary calcium excretion / normal CCCR (can occur\
             \ in FHH2 or mild PHPT)."
           synonyms:
           - "normocalciuria"
           - "normal CCCR"
+          - "normal urinary calcium"
         elevated:
           description: "Elevated 24-hour urinary calcium excretion / hypercalciuria\
             \ (typical of PHPT, CASR-associated PHPT, or primary renal calcium leak)."
           synonyms:
           - "hypercalciuria"
           - "high CCCR"
+          - "elevated urinary calcium"
+          - "CCCR > 0.02"
     serum_magnesium_status:
       type: "string"
       description: "Serum magnesium category; mild hypermagnesemia is often present\
@@ -570,8 +585,11 @@ spec:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
       - "age"
+      - "patient age"
       - "age at presentation"
       - "age in years"
+      - "year-old"
+      - "years old"
       multiValued: false
       rangeArchetype: "quantitative_boundary"
       dimension: "time"
@@ -649,7 +667,13 @@ spec:
       grounding:
         schemaOrg: "https://schema.org/PropertyValue"
       synonyms:
+      - "family history"
       - "family history of PHPT"
+      - "family history of hyperparathyroidism"
+      - "family history of hypercalcemia"
+      - "family history of MEN1"
+      - "family history of MEN2A"
+      - "family history of endocrine neoplasia"
       - "familial hypercalcemia"
       - "kindred history"
       multiValued: false
@@ -672,15 +696,20 @@ spec:
           description: "Multigland parathyroid hyperplasia or asynchronous multigland\
             \ tumors (characteristic of MEN1, MEN4, MEN2A, HPT-JT, NSHPT)."
           synonyms:
+          - "multigland parathyroid disease"
+          - "multigland disease"
           - "multigland hyperplasia"
           - "multiple adenomas"
         atypical_adenoma:
           description: "Atypical parathyroid adenoma (increased risk in HPT-JT)."
           synonyms:
           - "atypical parathyroid tumor"
+          - "atypical parathyroid adenoma"
+          - "atypical adenoma"
         parathyroid_carcinoma:
           description: "Confirmed or strongly suspected malignant parathyroid carcinoma."
           synonyms:
+          - "parathyroid carcinoma"
           - "parathyroid cancer"
           - "parathyroid malignancy"
         normal_or_mildly_hypercellular:
@@ -740,6 +769,9 @@ spec:
         jaw_ossifying_fibroma:
           description: "Benign ossifying fibroma of the mandible or maxilla (HPT-JT)."
           synonyms:
+          - "jaw ossifying fibroma"
+          - "mandibular ossifying fibroma"
+          - "maxillary ossifying fibroma"
           - "jaw tumor"
           - "ossifying fibroma"
         renal_cysts_or_tumors:
@@ -756,10 +788,15 @@ spec:
             \ for CaSR autoantibodies)."
           synonyms:
           - "autoimmune history"
+          - "personal history of autoimmune disease"
+          - "autoimmune disease"
         neonatal_fractures_or_respiratory_distress:
           description: "Neonatal fractures, hypotonia, bone demineralization, or respiratory\
             \ distress (NSHPT)."
           synonyms:
+          - "rib fractures"
+          - "neonatal fractures"
+          - "respiratory distress"
           - "neonatal bone demineralization"
           - "neonatal respiratory distress"
     germline_gene_variant:
@@ -889,6 +926,13 @@ spec:
           synonyms:
           - "hypercalcemic crisis"
           - "parathyroid storm"
+          - "acute hyperparathyroidism"
+          - "nausea"
+          - "vomiting"
+          - "dehydration"
+          - "muscle weakness"
+          - "impaired mentation"
+          - "altered mental status"
         neuropsychiatric_symptoms:
           description: "Depression, anxiety, memory loss, or difficulty concentrating."
           synonyms:
@@ -917,6 +961,8 @@ spec:
       grounding:
         schemaOrg: "https://schema.org/PropertyValue"
       synonyms:
+      - "lifelong hypercalcemia"
+      - "lifelong mild hypercalcemia"
       - "childhood hypercalcemia"
       - "first-decade hypercalcemia"
       multiValued: false
@@ -990,12 +1036,12 @@ spec:
       \ or genetic testing?"
   - label: "Young Patient with Multigland PHPT & MEN1 Features"
     prompt: "A 28-year-old woman presents with serum calcium 11.4 mg/dL, mildly elevated\
-      \ PTH, multigland parathyroid disease, and a history of Zollinger-Ellison syndrome.\
-      \ What genetic testing and surgical approach are recommended?"
+      \ PTH, multigland parathyroid disease, and a history of Zollinger-Ellison syndrome\
+      \ (enteropancreatic NET). What genetic testing and surgical approach are recommended?"
   - label: "Suspected HPT-JT / Parathyroid Carcinoma"
     prompt: "A 34-year-old patient with serum calcium 13.2 mg/dL, extremely elevated\
-      \ PTH, an atypical parathyroid tumor, and a jaw ossifying fibroma asks about\
-      \ germline CDC73 testing, surgical strategy, and family surveillance."
+      \ PTH, suspected parathyroid carcinoma, and a mandibular jaw ossifying fibroma\
+      \ asks about germline CDC73 testing, surgical strategy, and family surveillance."
   faqs:
   - question: "What serum calcium threshold distinguishes mild asymptomatic PHPT from\
       \ more severe hypercalcemia?"

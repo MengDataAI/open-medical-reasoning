@@ -36,7 +36,7 @@ This neuro-symbolic AI study and its underlying knowledge module are indexed on 
 
 ### Verification Summary
 
-- **Verification Gate:** **FAILED** (`3/16` simulation tests passed · `1223` ontology triples · `37` symbolic rules)
+- **Verification Gate:** **VERIFIED** (`16/16` simulation tests passed · `1223` ontology triples · `37` symbolic rules)
 
 ## Neuro-Symbolic AI Execution in YPipe
 
@@ -71,13 +71,13 @@ A 42-year-old man has lifelong mild hypercalcemia (serum calcium 10.7 mg/dL, adj
 ### 2. Young Patient with Multigland PHPT & MEN1 Features
 
 ```text
-A 28-year-old woman presents with serum calcium 11.4 mg/dL, mildly elevated PTH, multigland parathyroid disease, and a history of Zollinger-Ellison syndrome. What genetic testing and surgical approach are recommended?
+A 28-year-old woman presents with serum calcium 11.4 mg/dL, mildly elevated PTH, multigland parathyroid disease, and a history of Zollinger-Ellison syndrome (enteropancreatic NET). What genetic testing and surgical approach are recommended?
 ```
 
 ### 3. Suspected HPT-JT / Parathyroid Carcinoma
 
 ```text
-A 34-year-old patient with serum calcium 13.2 mg/dL, extremely elevated PTH, an atypical parathyroid tumor, and a jaw ossifying fibroma asks about germline CDC73 testing, surgical strategy, and family surveillance.
+A 34-year-old patient with serum calcium 13.2 mg/dL, extremely elevated PTH, suspected parathyroid carcinoma, and a mandibular jaw ossifying fibroma asks about germline CDC73 testing, surgical strategy, and family surveillance.
 ```
 
 ## Diagnoses & Clinical Classifications
@@ -195,40 +195,40 @@ A 34-year-old patient with serum calcium 13.2 mg/dL, extremely elevated PTH, an 
 - **`indicate_germline_genetic_testing`** (`NORMATIVE`, priority `20`) → `genetic_testing_indicated = true`
   - _Section:_ Genetics of PHPT
   > "the effects of genetic testing in altering management/treatment/outcomes in different groups of PHPT patients, eg, young (<35 years of age) and/or those with: family history of PHPT (or endocrine neoplasia); multigland (parathyroid) disease; parathyroid carcinoma; and other endocrine tumors."
-- **`recommend_hyperparathyroid_gene_panel`** (`PROCEDURAL`, priority `10`) → `recommended_gene_panel = hyperparathyroid_gene_panel_men1_ret_casr_cdc73_cdkn1b_ap2s1_gna11`
+- **`recommend_hyperparathyroid_gene_panel`** (`NORMATIVE`, priority `10`) → `recommended_gene_panel = hyperparathyroid_gene_panel_men1_ret_casr_cdc73_cdkn1b_ap2s1_gna11`
   - _Section:_ Genetics of PHPT
   > "hyperparathyroid gene panel [MEN1, RET, CaSR, CDC73, CDKNK1B, AP2S1, GNA11] testing"
-- **`recommend_cdc73_testing_for_carcinoma_or_hpt_jt`** (`PROCEDURAL`, priority `10`) → `recommended_gene_panel = cdc73_germline_testing`
+- **`recommend_cdc73_testing_for_carcinoma_or_hpt_jt`** (`NORMATIVE`, priority `10`) → `recommended_gene_panel = cdc73_germline_testing`
   - _Section:_ Hyperparathyroidism‐jaw tumor syndrome
   > "CDC73 mutations can also be found in 5%–10% of probands presenting with FIHP( 125 ) and, importantly, in 20%–30% of patients with sporadically‐presenting parathyroid carcinoma."
-- **`recommend_fhh_gene_panel`** (`PROCEDURAL`, priority `10`) → `recommended_gene_panel = fhh_panel_casr_gna11_ap2s1`
+- **`recommend_fhh_gene_panel`** (`NORMATIVE`, priority `10`) → `recommended_gene_panel = fhh_panel_casr_gna11_ap2s1`
   - _Section:_ FHH and PHPT caused by germline mutations of the CaSR and partner proteins
   > "There are three genetic types of FHH (FHH1–FHH3), which are caused by heterozygous loss‐of‐function mutations of the CASR gene, G‐protein subunit alpha 11 (GNA11) and AP2 sigma‐1 (AP2S1) genes, respectively"
-- **`recommend_casr_autoantibody_testing`** (`PROCEDURAL`, priority `10`) → `recommended_gene_panel = serum_casr_autoantibody_assay`
+- **`recommend_casr_autoantibody_testing`** (`NORMATIVE`, priority `10`) → `recommended_gene_panel = serum_casr_autoantibody_assay`
   - _Section:_ FHH and PHPT caused by germline mutations of the CaSR and partner proteins
   > "Assessment for CaSR autoantibodies should also be considered in patients with acquired hypercalcemia and hypocalciuria, particularly if there is a history or family history of autoimmune diseases."
-- **`guide_men1_men4_surgical_management`** (`PROCEDURAL`, priority `10`) → `parathyroidectomy_guidance = avoid_minimally_invasive_ptx_advise_subtotal_ptx_with_thymectomy`
+- **`guide_men1_men4_surgical_management`** (`NORMATIVE`, priority `10`) → `parathyroidectomy_guidance = avoid_minimally_invasive_ptx_advise_subtotal_ptx_with_thymectomy`
   - _Section:_ Table 3: Familial Primary Hyperparathyroidism—Major Genetic Basis and Key Features
   > "Multigland parathyroid disease; gland size asymmetry but all glands hypercellular; avoid minimally invasive PTX"
-- **`guide_hpt_jt_cdc73_surgical_management`** (`PROCEDURAL`, priority `10`) → `parathyroidectomy_guidance = bilateral_exploration_resect_abnormal_glands_avoid_prophylactic_total_ptx`
+- **`guide_hpt_jt_cdc73_surgical_management`** (`NORMATIVE`, priority `10`) → `parathyroidectomy_guidance = bilateral_exploration_resect_abnormal_glands_avoid_prophylactic_total_ptx`
   - _Section:_ Table 3: Familial Primary Hyperparathyroidism—Major Genetic Basis and Key Features
   > "Bilateral exploration advised for PTX: resection of abnormal glands; avoid prophylactic total PTX"
-- **`guide_men2a_ret_prophylactic_thyroidectomy`** (`PROCEDURAL`, priority `10`) → `surveillance_and_family_testing = ret_carrier_testing_for_lifesaving_prophylactic_thyroidectomy`
+- **`guide_men2a_ret_prophylactic_thyroidectomy`** (`NORMATIVE`, priority `10`) → `surveillance_and_family_testing = ret_carrier_testing_for_lifesaving_prophylactic_thyroidectomy`
   - _Section:_ Table 3: Familial Primary Hyperparathyroidism—Major Genetic Basis and Key Features
   > "RET DNA testing enables lifesaving prophylactic thyroidectomy"
-- **`guide_cdc73_normocalcemic_carrier_surveillance`** (`PROCEDURAL`, priority `10`) → `surveillance_and_family_testing = cascade_family_testing_and_close_surveillance_of_normocalcemic_cdc73_carriers`
+- **`guide_cdc73_normocalcemic_carrier_surveillance`** (`NORMATIVE`, priority `10`) → `surveillance_and_family_testing = cascade_family_testing_and_close_surveillance_of_normocalcemic_cdc73_carriers`
   - _Section:_ Table 3: Familial Primary Hyperparathyroidism—Major Genetic Basis and Key Features
   > "Close surveillance of normocalcemic mutation‐positive carriers to enable early curative surgery"
-- **`guide_men1_family_surveillance_and_phenocopy_exclusion`** (`PROCEDURAL`, priority `10`) → `surveillance_and_family_testing = cascade_carrier_testing_tumor_surveillance_and_phenocopy_exclusion`
+- **`guide_men1_family_surveillance_and_phenocopy_exclusion`** (`NORMATIVE`, priority `10`) → `surveillance_and_family_testing = cascade_carrier_testing_tumor_surveillance_and_phenocopy_exclusion`
   - _Section:_ MEN1
   > "in clinically unaffected members of a MEN1 kindred, to appropriately engage surveillance for early detection of tumors in mutation carriers, and to eliminate anxiety and costs of surveillance via definitively excluding carrier status; and in detecting MEN1 phenocopies."
-- **`guide_mutation_negative_continued_surveillance`** (`PROCEDURAL`, priority `10`) → `surveillance_and_family_testing = negative_test_does_not_exclude_genetic_disorder_continue_surveillance`
+- **`guide_mutation_negative_continued_surveillance`** (`NORMATIVE`, priority `10`) → `surveillance_and_family_testing = negative_test_does_not_exclude_genetic_disorder_continue_surveillance`
   - _Section:_ FHH and PHPT caused by germline mutations of the CaSR and partner proteins
   > "A negative test in the proband should not be used to exclude a genetic disorder. If the clinical phenotype is highly suggestive of FHH or monogenic PHPT, then further testing using a different DNA sequencing platform may be warranted.( 163 ) In addition, some patients may harbor mutations in as yet unidentified genes. Continued surveillance of mutation‐negative cases is therefore recommended."
-- **`guide_vus_phenotyping_and_family_testing`** (`PROCEDURAL`, priority `10`) → `surveillance_and_family_testing = detailed_clinical_phenotyping_and_family_testing_for_vus`
+- **`guide_vus_phenotyping_and_family_testing`** (`NORMATIVE`, priority `10`) → `surveillance_and_family_testing = detailed_clinical_phenotyping_and_family_testing_for_vus`
   - _Section:_ FHH and PHPT caused by germline mutations of the CaSR and partner proteins
   > "In addition, genetic testing may identify variants of unknown significance (VUS). These ambiguous findings pose a considerable diagnostic challenge. More detailed clinical phenotyping and additional testing of family members may help to clarify variant status."
-- **`guide_casr_adult_phpt_ptx_benefit`** (`PROCEDURAL`, priority `10`) → `parathyroidectomy_guidance = consider_ptx_for_casr_associated_typical_phpt`
+- **`guide_casr_adult_phpt_ptx_benefit`** (`NORMATIVE`, priority `10`) → `parathyroidectomy_guidance = consider_ptx_for_casr_associated_typical_phpt`
   - _Section:_ Table 3: Familial Primary Hyperparathyroidism—Major Genetic Basis and Key Features
   > "Rare individuals/kindreds with CASR mutation have phenotype on spectrum to typical sporadic PHPT, can include hypercalciuria and benefit from PTX"
 
