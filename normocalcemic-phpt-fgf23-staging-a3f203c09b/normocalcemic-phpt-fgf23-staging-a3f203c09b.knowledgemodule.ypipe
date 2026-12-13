@@ -250,21 +250,35 @@ spec:
             \ NPHPT mean 9.5 +/- 0.4 mg/dL; NPTH mean 9.4 +/- 0.3 mg/dL)."
           synonyms:
           - "normocalcemic"
+          - "normocalcemia"
           - "normal calcium"
+          - "normal serum calcium"
+          - "normal corrected calcium"
+          - "normal albumin-corrected calcium"
+          - "consistently normal albumin-corrected calcium"
           - "within reference range"
         elevated:
           description: "Persistently elevated albumin-corrected serum calcium (study\
             \ HPHPT mean 10.9 +/- 0.5 mg/dL)."
           synonyms:
           - "hypercalcemic"
+          - "hypercalcemia"
+          - "elevated calcium"
+          - "elevated serum calcium"
+          - "elevated corrected calcium"
+          - "elevated albumin-corrected calcium"
           - "high calcium"
+          - "high albumin-corrected calcium"
           - "above reference range"
         low:
           description: "Below-normal albumin-corrected serum calcium (hypocalcemia,\
             \ outside classic PHPT/NPHPT groups)."
           synonyms:
           - "hypocalcemic"
+          - "hypocalcemia"
           - "low calcium"
+          - "low serum calcium"
+          - "low albumin-corrected calcium"
     pth_status:
       type: "string"
       description: "Qualitative classification of repeated intact parathyroid hormone\
@@ -281,20 +295,29 @@ spec:
             \ pg/mL)."
           synonyms:
           - "normal PTH"
+          - "normal intact PTH"
+          - "normal parathyroid hormone"
           - "NPTH"
           - "euparathyroid"
         elevated:
           description: "Persistently elevated intact PTH level (study NPHPT mean 129\
             \ +/- 55 pg/mL; HPHPT mean 164 +/- 131 pg/mL)."
           synonyms:
-          - "high PTH"
-          - "hyperparathyroid"
+          - "elevated PTH"
           - "elevated intact PTH"
+          - "persistently elevated PTH"
+          - "persistently elevated intact PTH"
+          - "elevated parathyroid hormone"
+          - "high PTH"
+          - "high intact PTH"
+          - "hyperparathyroid"
         low:
           description: "Suppressed or low intact PTH level."
           synonyms:
           - "low PTH"
+          - "low intact PTH"
           - "suppressed PTH"
+          - "suppressed intact PTH"
     egfr:
       type: "number"
       unit: "mL/min/1.73m2"
@@ -304,9 +327,12 @@ spec:
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
+      - "eGFR"
+      - "estimated GFR"
       - "GFR"
       - "estimated glomerular filtration rate"
       - "CKD-EPI eGFR"
+      - "renal function"
       multiValued: false
       rangeArchetype: "quantitative_boundary"
       dimension: "flow_rate"
@@ -329,7 +355,10 @@ spec:
       - "25(OH)D"
       - "25(OH)D3"
       - "25-hydroxyvitamin D"
+      - "serum 25(OH)D"
       - "vitamin D"
+      - "calcidiol"
+      - "calcifediol"
       multiValued: false
       rangeArchetype: "quantitative_boundary"
       dimension: "concentration"
@@ -348,8 +377,11 @@ spec:
         schemaOrg: "https://schema.org/PropertyValue"
       synonyms:
       - "malignancy"
-      - "cancer"
       - "active malignancy"
+      - "confounding malignancy"
+      - "malignant neoplasm"
+      - "cancer"
+      - "active cancer"
       multiValued: false
     fgf23:
       type: "number"
@@ -362,8 +394,12 @@ spec:
       synonyms:
       - "FGF-23"
       - "FGF23"
-      - "fibroblast growth factor 23"
+      - "FGF 23"
       - "intact FGF-23"
+      - "intact FGF23"
+      - "serum FGF-23"
+      - "fibroblast growth factor 23"
+      - "fibroblast growth factor-23"
       multiValued: false
       rangeArchetype: "quantitative_boundary"
       dimension: "concentration"
@@ -385,6 +421,9 @@ spec:
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
+      - "albumin-corrected calcium"
+      - "albumin-corrected serum calcium"
+      - "serum-corrected calcium"
       - "corrected calcium"
       - "albumin-adjusted calcium"
       - "serum calcium"
@@ -399,7 +438,10 @@ spec:
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
+      - "intact PTH"
+      - "intact parathyroid hormone"
       - "PTH"
+      - "serum PTH"
       - "parathyroid hormone"
       - "iPTH"
       multiValued: false
@@ -413,7 +455,10 @@ spec:
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
+      - "serum phosphate"
+      - "inorganic phosphate"
       - "phosphate"
+      - "serum phosphorus"
       - "phosphorus"
       - "phosphor"
       multiValued: false
@@ -426,8 +471,12 @@ spec:
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
+      - "urine calcium/creatinine ratio"
+      - "urine calcium to creatinine ratio"
+      - "spot urine calcium/creatinine ratio"
       - "urine Ca/Cr ratio"
       - "urinary calcium creatinine ratio"
+      - "uCa/Cr"
       multiValued: false
       dimension: "ratio"
     measurement_count:
@@ -438,7 +487,11 @@ spec:
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
+      - "measurement count"
+      - "number of measurements"
+      - "number of repeated measurements"
       - "repeated measurements"
+      - "repeated calcium and PTH measurements"
       - "number of PTH calcium tests"
       multiValued: false
       rangeArchetype: "quantitative_boundary"
@@ -458,8 +511,12 @@ spec:
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
+      - "monitoring duration"
+      - "monitoring period"
       - "follow-up duration"
-      - "confirmation period months"
+      - "follow-up period"
+      - "confirmation period"
+      - "observation duration"
       multiValued: false
       rangeArchetype: "quantitative_boundary"
       dimension: "time"
@@ -478,7 +535,9 @@ spec:
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
+      - "spine T-score"
       - "lumbar spine T-score"
+      - "lumbar T-score"
       - "DXA spine T-score"
       multiValued: false
       dimension: "ratio"
@@ -490,6 +549,10 @@ spec:
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
+      - "hip T-score"
+      - "total hip T-score"
+      - "femoral neck T-score"
+      - "proximal femur T-score"
       - "femoral hip T-score"
       - "DXA hip T-score"
       multiValued: false
@@ -511,22 +574,33 @@ spec:
           synonyms:
           - "untreated"
           - "no therapy"
+          - "no osteoporosis therapy"
+          - "no osteoporosis medication"
+          - "no antiresorptive therapy"
         bisphosphonate:
           description: "Oral or intravenous bisphosphonate refilled within 12 months\
             \ before index day."
           synonyms:
+          - "bisphosphonates"
+          - "oral bisphosphonate"
+          - "IV bisphosphonate"
           - "alendronate"
           - "risedronate"
           - "zoledronate"
+          - "zoledronic acid"
+          - "ibandronate"
           - "antiresorptive bisphosphonate"
         denosumab:
           description: "Denosumab refilled within 6 months before index day."
           synonyms:
+          - "denosumab"
           - "Prolia"
           - "RANKL inhibitor"
         anabolic:
           description: "Anabolic osteoporosis therapy (teriparatide or romosozumab)."
           synonyms:
+          - "anabolic therapy"
+          - "anabolic agent"
           - "teriparatide"
           - "romosozumab"
   outputs:
@@ -561,19 +635,22 @@ spec:
       specializationOf: "recommendation"
   suggestions:
   - label: "Evaluate suspected NPHPT with FGF-23"
-    prompt: "A 68-year-old woman has persistently elevated PTH (128 pg/mL) and normal\
-      \ albumin-corrected calcium (9.5 mg/dL) on 3 tests over 6 months, eGFR 79 mL/min/1.73m2,\
-      \ 25(OH)D 85 nmol/L, no malignancy, phosphate 3.4 mg/dL, and FGF-23 62 pg/mL.\
-      \ How should she be classified?"
+    prompt: "A 68-year-old woman has persistently elevated intact PTH (128 pg/mL)\
+      \ and consistently normal albumin-corrected calcium (9.5 mg/dL) with a measurement\
+      \ count of 3 over a monitoring duration of 6 months, CKD-EPI eGFR 79 mL/min/1.73m2,\
+      \ 25(OH)D 85 nmol/L, no malignancy, serum phosphate 3.4 mg/dL, and intact FGF-23\
+      \ 62 pg/mL. How should she be classified?"
   - label: "Rule out secondary hyperparathyroidism"
-    prompt: "A patient has elevated PTH (115 pg/mL) and normal calcium (9.3 mg/dL),\
-      \ but eGFR is 52 mL/min/1.73m2 and 25(OH)D is 45 nmol/L. Can normocalcemic primary\
-      \ hyperparathyroidism be diagnosed?"
+    prompt: "A patient has elevated intact PTH (115 pg/mL) and normal albumin-corrected\
+      \ calcium (9.3 mg/dL) with no malignancy, but eGFR is 52 mL/min/1.73m2, 25(OH)D\
+      \ is 45 nmol/L, and intact FGF-23 is 74 pg/mL. Can normocalcemic primary hyperparathyroidism\
+      \ be diagnosed?"
   - label: "Compare HPHPT biochemical and FGF-23 profile"
-    prompt: "A 70-year-old patient has elevated albumin-corrected calcium (11.0 mg/dL)\
-      \ and elevated PTH (168 pg/mL) over 8 months (4 measurements), eGFR 84 mL/min/1.73m2,\
-      \ 25(OH)D 89 nmol/L, phosphate 2.8 mg/dL, urine Ca/Cr ratio 0.26, and FGF-23\
-      \ 98 pg/mL. Interpret the phenotype and FGF-23 level."
+    prompt: "A 70-year-old woman has elevated albumin-corrected calcium (11.0 mg/dL)\
+      \ and elevated intact PTH (168 pg/mL) with a measurement count of 4 over a monitoring\
+      \ duration of 8 months, no malignancy, eGFR 84 mL/min/1.73m2, 25(OH)D 89 nmol/L,\
+      \ serum phosphate 2.8 mg/dL, urine calcium/creatinine ratio 0.26, and intact\
+      \ FGF-23 98 pg/mL. Interpret the phenotype and FGF-23 level."
   faqs:
   - question: "What exclusion thresholds must be met before classifying NPHPT or HPHPT\
       \ in this study?"
