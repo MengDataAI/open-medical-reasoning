@@ -264,8 +264,11 @@ spec:
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
+      - "corrected serum calcium"
+      - "corrected calcium"
       - "serum calcium"
       - "albumin-corrected calcium"
+      - "albumin-corrected serum calcium"
       - "Ca"
       multiValued: false
       dimension: "concentration"
@@ -277,6 +280,8 @@ spec:
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
+      - "intact PTH"
+      - "serum intact PTH"
       - "iPTH"
       - "PTH"
       - "parathyroid hormone"
@@ -291,7 +296,9 @@ spec:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
       - "vitamin D3"
+      - "vitamin D"
       - "25(OH)D"
+      - "serum 25(OH)D"
       - "25-hydroxyvitamin D"
       multiValued: false
       dimension: "concentration"
@@ -304,6 +311,9 @@ spec:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
       - "24-hour urine calcium"
+      - "24-hr urine calcium"
+      - "24h urine calcium"
+      - "urine calcium"
       - "urinary calcium"
       multiValued: false
       rangeArchetype: "quantitative_boundary"
@@ -328,6 +338,8 @@ spec:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
       - "24-hour urine creatinine"
+      - "24-hr urine creatinine"
+      - "urine creatinine"
       - "urinary creatinine"
       multiValued: false
       dimension: "mass_rate"
@@ -341,6 +353,8 @@ spec:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
       - "CCCR"
+      - "calcium-to-creatinine clearance ratio"
+      - "calcium to creatinine clearance ratio"
       - "Ca/Cr clearance ratio"
       - "fractional excretion of calcium"
       multiValued: false
@@ -374,7 +388,11 @@ spec:
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
+      - "T-score"
+      - "lowest T-score"
+      - "DEXA lowest T-score"
       - "DEXA T-score"
+      - "DXA T-score"
       - "BMD T-score"
       - "bone mineral density T-score"
       multiValued: false
@@ -386,6 +404,7 @@ spec:
       grounding:
         schemaOrg: "https://schema.org/PropertyValue"
       synonyms:
+      - "recurrent nephrolithiasis"
       - "kidney stones"
       - "nephrolithiasis"
       - "nephrocalcinosis"
@@ -405,22 +424,30 @@ spec:
           synonyms:
           - "untested"
           - "pending"
+          - "not yet tested"
+          - "CaSR genetic testing has not been performed"
+          - "no CaSR genetic testing yet"
         negative:
           description: "No pathogenic or inactivating CaSR gene mutation identified."
           synonyms:
           - "wild_type"
-          - "normal"
+          - "wild-type CaSR"
+          - "CaSR negative"
+          - "negative CaSR genetic testing"
         inactivating_heterozygous:
           description: "Heterozygous inactivating CaSR gene mutation detected (e.g.,\
             \ c.2777 / p.Q926R in exon 7)."
           synonyms:
           - "heterozygous CaSR mutation"
+          - "heterozygous inactivating CaSR mutation"
+          - "heterozygous CaSR p.Q926R mutation"
           - "p.Q926R"
           - "heterogeneous inactivating CaSR mutation"
         inactivating_homozygous:
           description: "Homozygous loss-of-function CaSR gene mutation detected."
           synonyms:
           - "homozygous CaSR mutation"
+          - "homozygous inactivating CaSR mutation"
           - "biallelic CaSR mutation"
     parathyroid_imaging_result:
       type: "string"
@@ -442,7 +469,8 @@ spec:
         negative:
           description: "No focal parathyroid lesion or abnormal sestamibi uptake detected."
           synonyms:
-          - "normal"
+          - "negative parathyroid imaging"
+          - "negative parathyroid ultrasound and sestamibi SPECT"
           - "non-localizing"
         single_adenoma_suspicious:
           description: "Single focal lesion on ultrasound and/or focal sestamibi SPECT\
@@ -450,6 +478,9 @@ spec:
           synonyms:
           - "single parathyroid adenoma"
           - "sestamibi-avid adenoma"
+          - "sestamibi-avid parathyroid lesion"
+          - "focal sestamibi-avid parathyroid lesion"
+          - "focal parathyroid adenoma"
           - "solitary adenoma"
         multiglandular_or_hyperplasia:
           description: "Multiglandular parathyroid enlargement or multiple foci suggestive\
@@ -492,6 +523,8 @@ spec:
             \ mutation."
           synonyms:
           - "familial"
+          - "positive family history of hypercalcemia"
+          - "family history of hypercalcemia"
           - "positive kindred"
     parathyroidectomy_performed:
       type: "boolean"
@@ -501,7 +534,10 @@ spec:
         schemaOrg: "https://schema.org/PropertyValue"
       synonyms:
       - "parathyroid surgery"
+      - "parathyroidectomy"
       - "adenoma resected"
+      - "resection of parathyroid adenoma"
+      - "after resection"
       multiValued: false
     intraop_pth_pre_resection:
       type: "number"
@@ -511,6 +547,9 @@ spec:
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
+      - "pre-resection intraoperative PTH"
+      - "intraoperative PTH pre-resection"
+      - "pre-resection PTH"
       - "baseline intraoperative PTH"
       - "pre-excision PTH"
       multiValued: false
@@ -523,6 +562,9 @@ spec:
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
+      - "post-resection intraoperative PTH"
+      - "intraoperative PTH post-resection"
+      - "post-resection PTH"
       - "post-excision PTH"
       - "final intraoperative PTH"
       multiValued: false
@@ -558,6 +600,11 @@ spec:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
       - "post-op calcium"
+      - "post-op corrected calcium"
+      - "postoperative serum calcium"
+      - "postoperative corrected serum calcium"
+      - "follow-up corrected calcium"
+      - "follow-up corrected serum calcium"
       - "follow-up calcium"
       multiValued: false
       dimension: "concentration"
@@ -570,6 +617,11 @@ spec:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
       - "post-op PTH"
+      - "post-op iPTH"
+      - "post-op intact PTH"
+      - "postoperative intact PTH"
+      - "postoperative PTH"
+      - "follow-up intact PTH"
       - "follow-up iPTH"
       multiValued: false
       dimension: "concentration"
@@ -610,21 +662,11 @@ spec:
       specializationOf: "recommendation"
   suggestions:
   - label: "Coexistent CaSR Mutation & Adenoma Workup"
-    prompt: "A 67-year-old woman with recurrent nephrolithiasis and osteoporosis (T-score\
-      \ -2.7) has corrected calcium 10.5 mg/dL, iPTH 119.4 pg/mL, vitamin D3 33.9\
-      \ ng/mL, 24-hr urine calcium 88 mg/24hr, CCCR 0.01, heterozygous CaSR p.Q926R\
-      \ mutation, and a right focal sestamibi-avid parathyroid lesion. How should\
-      \ she be classified and managed?"
+    prompt: "A 67-year-old woman with recurrent nephrolithiasis and osteoporosis (T-score -2.7) has corrected serum calcium 10.5 mg/dL, iPTH 119.4 pg/mL, vitamin D3 33.9 ng/mL, 24-hour urine calcium 88 mg/24hr, CCCR 0.01, heterozygous inactivating CaSR p.Q926R mutation, a single right focal sestamibi-avid parathyroid adenoma, and has not yet had parathyroidectomy. How should she be classified and managed?"
   - label: "Isolated FHH vs PHPT Differentiation"
-    prompt: "A 42-year-old patient has corrected serum calcium 10.4 mg/dL, intact\
-      \ PTH 78 pg/mL, 24-hr urine calcium 72 mg/24hr, CCCR 0.008, negative parathyroid\
-      \ ultrasound and sestamibi SPECT, and a positive family history of hypercalcemia.\
-      \ Is genetic testing or parathyroidectomy indicated?"
+    prompt: "A 42-year-old patient has corrected serum calcium 10.4 mg/dL, intact PTH 78 pg/mL, 24-hour urine calcium 72 mg/24hr, CCCR 0.008, negative parathyroid ultrasound and sestamibi SPECT, positive family history of hypercalcemia, and CaSR genetic testing has not been performed yet. Is genetic testing or parathyroidectomy indicated?"
   - label: "Post-Parathyroidectomy Cure with CaSR Mutation"
-    prompt: "After resection of a right superior parathyroid adenoma in a patient\
-      \ with a heterozygous inactivating CaSR mutation, intraoperative PTH fell from\
-      \ 175 to 41 pg/mL, and follow-up corrected calcium is 9.6 mg/dL with iPTH 62.3\
-      \ pg/mL. Is surgical cure achieved and what ongoing monitoring is needed?"
+    prompt: "After parathyroidectomy for a right superior parathyroid adenoma in a patient with a heterozygous inactivating CaSR mutation, pre-resection intraoperative PTH was 175 pg/mL and post-resection intraoperative PTH fell to 41 pg/mL, with follow-up post-op corrected calcium 9.6 mg/dL and post-op iPTH 62.3 pg/mL. Is surgical cure achieved and what ongoing monitoring is needed?"
   faqs:
   - question: "What serum calcium and intact PTH thresholds indicate PTH-mediated\
       \ hypercalcemia?"
