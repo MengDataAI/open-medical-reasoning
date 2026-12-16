@@ -1,6 +1,8 @@
 <!-- Risk & Liability: Automated neuro-symbolic symbolization provided "AS IS" FOR USE AT YOUR OWN RISK without warranty; may contain symbolization errors or omissions. Not medical, legal, financial, or professional advice — verify against the authoritative primary source with a qualified professional. | SPDX-FileCopyrightText: YPipe KnowledgeModules Contributors and Attributed Source Authors | SPDX-License-Identifier: CC-BY-4.0 | License Details: ./LICENSE, ./NOTICE, ./LICENSES/CC-BY-4.0.txt -->
 
 # Open Medical Reasoning — Deterministic Neuro-Symbolic AI KnowledgeModules
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-neurosymbolic-ai-open-medical-reasoning-f87023b1/badge.svg)](https://www.tensorblock.co/mcp/servers/github-neurosymbolic-ai-open-medical-reasoning-f87023b1)
+
 
 [![Download YPipe AI for macOS, Windows, and Linux](https://img.shields.io/badge/Download_YPipe-macOS_%C2%B7_Win_%C2%B7_Linux-0F62FE?style=for-the-badge&logo=rocket&logoColor=white)](https://ypipe.com/download) [![Explore Open Medical Reasoning on ypipe.com](https://img.shields.io/badge/YPipe_Reasoning_Hub-Browse_Studies-1F2937?style=for-the-badge&logo=bookstack&logoColor=white)](https://ypipe.com/reasoning/) [![Connect AI Agents via YPipe MCP Server](https://img.shields.io/badge/MCP_Server-ypipe.com%2Fmcp-0D9488?style=for-the-badge&logo=plug&logoColor=white)](https://ypipe.com/mcp/) [![Read Frey arXiv:2612.11826 Paper](https://img.shields.io/badge/arXiv-2612.11826-B31B1B?style=for-the-badge&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2612.11826)
 
