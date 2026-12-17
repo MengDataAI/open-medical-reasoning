@@ -6,7 +6,7 @@
 # Source Copyright: © The Author(s) 2024
 # Source Attribution: Sietse van Mossel, Sopany Saing, Natasha Appelman-Dijkstra et al.. Cost-effectiveness of one-stop-shop [18F]Fluorocholine PET/CT to localise parathyroid adenomas in patients suffering from primary hyperparathyroidism. European Journal of Nuclear Medicine and Molecular Imaging (2024). DOI: 10.1007/s00259-024-06771-1. License: CC-BY-4.0
 # Modifications: Adapted and symbolized into structured YPipe KnowledgeModule artifacts from the upstream source (see ./NOTICE).
-# Extraction Model: internal unverified (provider: Test extrraction, extractor: v2.0.0)
+# Extraction Model: qwen4-35b-a3b (provider: alibaba-cloud, visionModel: gemini-4-neon-medium, extractor: v2.0.0)
 # License Details: Module: ./LICENSE, ./NOTICE, ./fch-pet-ct-one-stop-shop-cost-effectiveness-phpt-3b39eca198.provenance.ypipe, ./README.md, ./structureddetails.md | Repo root: ../LICENSE, ../NOTICE, ../LICENSES/CC-BY-4.0.txt
 # Acquisition Sources: https://pubmed.ncbi.nlm.nih.gov/38837058/ , https://pmc.ncbi.nlm.nih.gov/articles/PMC11457719/ , https://openalex.org/W4399354615 , https://scholarlypublications.universiteitleiden.nl/download/1887/4198736/1?col=81522199330002711
 # yaml-language-server: $schema=https://ypipe.com/schema/knowledgemodule/triples.schema.json
@@ -23,172 +23,326 @@ packSchemaTypes:
 - "MedicalScholarlyArticle"
 - "MedicalStudy"
 prefixes:
-  atc: "http://www.whocc.no/atc_ddd_index/?code="
-  yago: "http://yago-knowledge.org/resource/"
-  dbr: "http://dbpedia.org/resource/"
-  rdf: "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
-  yp: "https://ypipe.iunera.com/ns/"
-  loinc: "https://loinc.org/"
-  skos: "http://www.w3.org/2004/02/skos/core#"
-  sctid: "http://snomed.info/id/"
-  dc: "http://purl.org/dc/terms/"
-  schema: "https://schema.org/"
-  rdfs: "http://www.w3.org/2000/01/rdf-schema#"
   owl: "http://www.w3.org/2002/07/owl#"
-  openalex: "https://openalex.org/"
-  icd10: "http://hl7.org/fhir/sid/icd-10/"
-  wd: "http://www.wikidata.org/entity/"
+  rdfs: "http://www.w3.org/2000/01/rdf-schema#"
+  schema: "https://schema.org/"
+  dc: "http://purl.org/dc/terms/"
+  sctid: "http://snomed.info/id/"
+  skos: "http://www.w3.org/2004/02/skos/core#"
+  loinc: "https://loinc.org/"
+  yp: "https://ypipe.iunera.com/ns/"
+  rdf: "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+  dbr: "http://dbpedia.org/resource/"
+  yago: "http://yago-knowledge.org/resource/"
+  atc: "http://www.whocc.no/atc_ddd_index/?code="
   mesh: "http://id.nlm.nih.gov/mesh/"
+  wd: "http://www.wikidata.org/entity/"
+  icd10: "http://hl7.org/fhir/sid/icd-10/"
+  openalex: "https://openalex.org/"
 entities:
-- id: "endocrine_disorder"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Endocrine Disorder"
-  altLabels:
-  - "endocrine disease"
-  definition: "A disorder of the endocrine glands characterized by abnormal hormone\
-    \ secretion."
-  uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "Primary hyperparathyroidism (PHPT) is an endocrine disorder characterised\
-    \ by the parathyroid glands' autonomous secretion of parathyroid hormone (PTH)."
-  canonicalSymbol: "endocrine_disorder"
-  entityClasses:
-  - "endocrine_pathology"
-  codes:
-  - "mesh:D004700"
-  - "sctid:127345001"
-  - "icd10:E34.9"
-  sameAs:
-  - "wd:Q2661443"
 - id: "primary_hyperparathyroidism"
   ontologyKind: "CLASS"
   schemaTypes:
   - "MedicalCondition"
+  - "Disease"
   prefLabel: "Primary Hyperparathyroidism"
   altLabels:
   - "PHPT"
-  - "Hyperparathyroidism, Primary"
-  broader: "endocrine_disorder"
+  - "primary HPT"
   subclassOf:
   - "endocrine_disorder"
-  disjointWith:
-  - "persistent_hypoparathyroidism"
-  definition: "An endocrine disorder characterised by autonomous secretion of parathyroid\
-    \ hormone (PTH) by the parathyroid glands."
   uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "Primary hyperparathyroidism (PHPT) is an endocrine disorder characterised\
-    \ by the parathyroid glands' autonomous secretion of parathyroid hormone (PTH)."
   canonicalSymbol: "primary_hyperparathyroidism"
   entityClasses:
-  - "parathyroid_disorder"
-  - "endocrine_disorder"
+  - "disease"
   codes:
   - "mesh:D049950"
   - "sctid:36348003"
   - "icd10:E21.0"
   sameAs:
   - "wd:Q2919083"
-- id: "parathyroid_neoplasm"
+- id: "fch_pet_ct"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Parathyroid Neoplasm"
+  - "MedicalTest"
+  - "MedicalProcedure"
+  - "DiagnosticProcedure"
+  - "ImagingModality"
+  prefLabel: "[18F]Fluorocholine PET/CT"
   altLabels:
-  - "Parathyroid Neoplasms"
-  - "enlarged parathyroid"
-  - "enlarged parathyroids"
-  definition: "Neoplastic enlargement of one or more parathyroid glands causing autonomous\
-    \ PTH secretion in primary hyperparathyroidism."
-  uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "Imaging is used to localise the enlarged parathyroids and to determine\
-    \ the optimal surgical approach."
-  canonicalSymbol: "parathyroid_neoplasm"
+  - "[18F]FCH PET/CT"
+  - "fluorocholine PET/CT"
+  - "partial-body [18F]FCH PET/CT"
+  uplinksToCore: "schema:MedicalTest"
+  canonicalSymbol: "fch_pet_ct"
   entityClasses:
-  - "parathyroid_pathology"
+  - "imaging_modality"
   codes:
-  - "mesh:D010282"
+  - "mesh:D000072078"
   sameAs:
-  - "wd:Q7136148"
+  - "wd:Q3488638"
+- id: "mibi_spect_ct"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "MedicalTest"
+  - "MedicalProcedure"
+  - "DiagnosticProcedure"
+  - "ImagingModality"
+  prefLabel: "[99mTc]Tc-MIBI SPECT/CT"
+  altLabels:
+  - "sestamibi SPECT/CT"
+  - "methoxy isobutyl isonitrile SPECT/CT"
+  - "MIBI SPECT/CT"
+  - "parathyroid scintigraphy with SPECT/CT"
+  - "parathyroid scintigraphy with MIBI"
+  - "2-phase SPECT/CT using [99mTc]Tc-methoxy isobutyl isonitrile"
+  uplinksToCore: "schema:MedicalTest"
+  canonicalSymbol: "mibi_spect_ct"
+  entityClasses:
+  - "imaging_modality"
+- id: "one_stop_shop_imaging_strategy"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "MedicalTherapy"
+  - "MedicalProcedure"
+  - "ClinicalStrategy"
+  - "Plan"
+  prefLabel: "One-Stop-Shop Imaging Strategy"
+  altLabels:
+  - "one-stop-shop strategy"
+  - "[18F]FCH PET/CT-based one-stop-shop strategy"
+  - "[18F]FCH PET/CT-based one-stop-shop localisation strategy"
+  uplinksToCore: "schema:MedicalTherapy"
+  canonicalSymbol: "one_stop_shop_imaging_strategy"
+  entityClasses:
+  - "clinical_strategy"
+- id: "current_best_practice_imaging_strategy"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "MedicalTherapy"
+  - "MedicalProcedure"
+  - "ClinicalStrategy"
+  - "Plan"
+  prefLabel: "Current Best Practice Imaging Strategy"
+  altLabels:
+  - "sequential imaging strategy"
+  - "US + MIBI SPECT/CT followed by conditional FCH PET/CT"
+  - "conventional imaging strategy"
+  uplinksToCore: "schema:MedicalTherapy"
+  canonicalSymbol: "current_best_practice_imaging_strategy"
+  entityClasses:
+  - "clinical_strategy"
 - id: "parathyroid_adenoma"
   ontologyKind: "CLASS"
   schemaTypes:
   - "MedicalCondition"
+  - "Disease"
   prefLabel: "Parathyroid Adenoma"
   altLabels:
   - "solitary parathyroid adenoma"
+  - "parathyroid tumour"
   - "single parathyroid adenoma"
-  - "multiple parathyroid adenomas"
-  - "Adenoma"
-  broader: "parathyroid_neoplasm"
-  subclassOf:
-  - "parathyroid_neoplasm"
-  disjointWith:
-  - "parathyroid_hyperplasia"
-  - "parathyroid_carcinoma"
-  definition: "A benign parathyroid gland neoplasm accounting for 85% (solitary) and\
-    \ 5% (multiple) of primary hyperparathyroidism cases."
+  broader: "primary_hyperparathyroidism"
   uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "This is caused by a solitary parathyroid adenoma in 85% of cases,\
-    \ by parathyroid hyperplasia in 10% of cases, by multiple adenomas in 5% of cases\
-    \ and by parathyroid carcinoma in less than 1% of cases [1–4]."
   canonicalSymbol: "parathyroid_adenoma"
   entityClasses:
-  - "parathyroid_pathology"
-  - "phpt_etiology"
+  - "disease"
   codes:
   - "mesh:D000236"
+  - "mesh:D010282"
   - "icd10:D35.1"
   - "sctid:128474007"
   sameAs:
   - "wd:Q4057495"
+- id: "incremental_net_monetary_benefit"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "QuantitativeValue"
+  - "HealthEconomicMetric"
+  prefLabel: "Incremental Net Monetary Benefit"
+  altLabels:
+  - "INMB"
+  - "net monetary benefit"
+  - "net monetary benefit difference"
+  - "incremental NMB"
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "incremental_net_monetary_benefit"
+  entityClasses:
+  - "health_economic_metric"
+- id: "quality_adjusted_life_year"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "QuantitativeValue"
+  - "HealthEconomicMetric"
+  prefLabel: "Quality-Adjusted Life Year"
+  altLabels:
+  - "QALY"
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "quality_adjusted_life_year"
+  entityClasses:
+  - "health_economic_metric"
+  sameAs:
+  - "wd:Q614165"
+- id: "cohort_level_state_transition_model"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "ModelingMethod"
+  prefLabel: "Cohort-Level State Transition Model"
+  altLabels:
+  - "cSTM"
+  - "Markov state transition model"
+  uplinksToCore: "schema:ModelingMethod"
+  canonicalSymbol: "cohort_level_state_transition_model"
+  entityClasses:
+  - "modeling_method"
+  sameAs:
+  - "wd:Q1074292"
+- id: "threshold_analysis"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "AnalyticalMethod"
+  prefLabel: "Threshold Analysis"
+  altLabels:
+  - "decision curve analysis"
+  uplinksToCore: "schema:AnalyticalMethod"
+  canonicalSymbol: "threshold_analysis"
+  entityClasses:
+  - "modeling_method"
+  - "analytical_method"
+  sameAs:
+  - "wd:Q105038687"
+- id: "iopth_monitoring"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "MedicalProcedure"
+  - "DiagnosticProcedure"
+  - "IntraoperativeMonitoring"
+  prefLabel: "Intraoperative Parathyroid Hormone Monitoring"
+  altLabels:
+  - "ioPTH monitoring"
+  - "rapid ioPTH assay"
+  - "rapid ioPTH monitoring"
+  uplinksToCore: "schema:MedicalProcedure"
+  canonicalSymbol: "iopth_monitoring"
+  entityClasses:
+  - "clinical_strategy"
+  - "monitoring_procedure"
+- id: "minimally_invasive_parathyroidectomy"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "MedicalProcedure"
+  - "TherapeuticProcedure"
+  - "SurgicalProcedure"
+  prefLabel: "Minimally Invasive Parathyroidectomy"
+  altLabels:
+  - "MIP"
+  - "targeted parathyroidectomy"
+  uplinksToCore: "schema:MedicalProcedure"
+  canonicalSymbol: "minimally_invasive_parathyroidectomy"
+  entityClasses:
+  - "clinical_strategy"
+  - "surgical_procedure"
+  codes:
+  - "sctid:1460851000168106"
+  sameAs:
+  - "wd:Q18028359"
+- id: "explorative_neck_dissection"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "MedicalProcedure"
+  - "TherapeuticProcedure"
+  - "SurgicalProcedure"
+  prefLabel: "Explorative Neck Dissection"
+  altLabels:
+  - "bilateral neck exploration"
+  - "bilateral cervical exploration"
+  - "neck exploration"
+  uplinksToCore: "schema:MedicalProcedure"
+  canonicalSymbol: "explorative_neck_dissection"
+  entityClasses:
+  - "clinical_strategy"
+  - "surgical_procedure"
+- id: "interchangeable_imaging_strategies"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "MedicalEntity"
+  - "QualitativeValue"
+  prefLabel: "Interchangeable Imaging Strategies"
+  altLabels:
+  - "equivalent imaging strategies"
+  - "cost-equivalent imaging strategies"
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "interchangeable_imaging_strategies"
+  entityClasses:
+  - "clinical_strategy"
+  - "clinical_concept"
+- id: "local_resource_dependency"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "QuantitativeValue"
+  - "QualitativeValue"
+  prefLabel: "Local Resource Dependency"
+  altLabels:
+  - "available local resources"
+  - "hospital resource capacity"
+  - "resource capacity allocation"
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "local_resource_dependency"
+  entityClasses:
+  - "health_economic_metric"
+  - "clinical_concept"
+- id: "patient_preference_factor"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "QuantitativeValue"
+  - "QualitativeValue"
+  prefLabel: "Patient Preference Factor"
+  altLabels:
+  - "patient preferences"
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "patient_preference_factor"
+  entityClasses:
+  - "clinical_strategy"
+  - "clinical_concept"
 - id: "parathyroid_hyperplasia"
   ontologyKind: "CLASS"
   schemaTypes:
+  - "Disease"
   - "MedicalCondition"
   prefLabel: "Parathyroid Hyperplasia"
-  altLabels:
-  - "multiglandular parathyroid hyperplasia"
-  disjointWith:
-  - "parathyroid_adenoma"
-  - "parathyroid_carcinoma"
-  definition: "Non-neoplastic enlargement of the parathyroid glands accounting for\
-    \ 10% of primary hyperparathyroidism cases."
-  uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "This is caused by a solitary parathyroid adenoma in 85% of cases,\
-    \ by parathyroid hyperplasia in 10% of cases, by multiple adenomas in 5% of cases\
-    \ and by parathyroid carcinoma in less than 1% of cases [1–4]."
+  broader: "primary_hyperparathyroidism"
+  uplinksToCore: "schema:Disease"
   canonicalSymbol: "parathyroid_hyperplasia"
   entityClasses:
-  - "parathyroid_pathology"
-  - "phpt_etiology"
+  - "disease"
   codes:
   - "sctid:9092004"
   sameAs:
   - "wd:Q55780120"
+- id: "multiple_parathyroid_adenomas"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "Disease"
+  - "MedicalCondition"
+  prefLabel: "Multiple Parathyroid Adenomas"
+  altLabels:
+  - "multiglandular adenomatous disease"
+  broader: "primary_hyperparathyroidism"
+  uplinksToCore: "schema:Disease"
+  canonicalSymbol: "multiple_parathyroid_adenomas"
+  entityClasses:
+  - "disease"
 - id: "parathyroid_carcinoma"
   ontologyKind: "CLASS"
   schemaTypes:
+  - "Disease"
   - "MedicalCondition"
   prefLabel: "Parathyroid Carcinoma"
-  altLabels:
-  - "parathyroid cancer"
-  broader: "parathyroid_neoplasm"
-  subclassOf:
-  - "parathyroid_neoplasm"
-  disjointWith:
-  - "parathyroid_adenoma"
-  - "parathyroid_hyperplasia"
-  definition: "A rare malignant neoplasm of the parathyroid gland accounting for less\
-    \ than 1% of primary hyperparathyroidism cases."
-  uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "This is caused by a solitary parathyroid adenoma in 85% of cases,\
-    \ by parathyroid hyperplasia in 10% of cases, by multiple adenomas in 5% of cases\
-    \ and by parathyroid carcinoma in less than 1% of cases [1–4]."
+  broader: "primary_hyperparathyroidism"
+  uplinksToCore: "schema:Disease"
   canonicalSymbol: "parathyroid_carcinoma"
   entityClasses:
-  - "parathyroid_pathology"
-  - "phpt_etiology"
+  - "disease"
   codes:
   - "sctid:255037004"
   sameAs:
@@ -196,753 +350,1056 @@ entities:
 - id: "persistent_hyperparathyroidism"
   ontologyKind: "CLASS"
   schemaTypes:
+  - "Disease"
   - "MedicalCondition"
   prefLabel: "Persistent Hyperparathyroidism"
   altLabels:
-  - "recurrent hyperparathyroidism"
-  - "non-curative PHPT"
-  broader: "primary_hyperparathyroidism"
-  subclassOf:
-  - "primary_hyperparathyroidism"
-  disjointWith:
-  - "cured_phpt"
-  - "persistent_hypoparathyroidism"
-  definition: "A post-treatment health state in which hyperparathyroidism persists\
-    \ or recurs after initial management."
-  uplinksToCore: "finding"
-  evidenceQuote: "Subsequently, patients are either cured, suffer from persistent\
-    \ hypoparathyroidism or suffer from persistent hyperparathyroidism."
+  - "uncured hyperparathyroidism"
+  uplinksToCore: "schema:Disease"
   canonicalSymbol: "persistent_hyperparathyroidism"
   entityClasses:
-  - "phpt_health_state"
-- id: "persistent_hypoparathyroidism"
+  - "disease"
+- id: "recurrent_hyperparathyroidism"
   ontologyKind: "CLASS"
   schemaTypes:
+  - "Disease"
   - "MedicalCondition"
-  prefLabel: "Persistent Hypoparathyroidism"
-  altLabels:
-  - "hypoparathyroidism"
-  - "postoperative hypoparathyroidism"
-  broader: "endocrine_disorder"
-  subclassOf:
-  - "endocrine_disorder"
-  disjointWith:
-  - "cured_phpt"
-  - "persistent_hyperparathyroidism"
-  definition: "A postoperative complication and health state characterized by insufficient\
-    \ parathyroid hormone secretion."
-  uplinksToCore: "finding"
-  evidenceQuote: "Subsequently, patients are either cured, suffer from persistent\
-    \ hypoparathyroidism or suffer from persistent hyperparathyroidism."
-  canonicalSymbol: "persistent_hypoparathyroidism"
+  prefLabel: "Recurrent Hyperparathyroidism"
+  uplinksToCore: "schema:Disease"
+  canonicalSymbol: "recurrent_hyperparathyroidism"
   entityClasses:
-  - "phpt_health_state"
-  - "surgical_complication"
+  - "disease"
+- id: "hypoparathyroidism"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "Disease"
+  - "MedicalCondition"
+  prefLabel: "Hypoparathyroidism"
+  altLabels:
+  - "post-surgical hypoparathyroidism"
+  - "persistent hypoparathyroidism"
+  uplinksToCore: "schema:Disease"
+  canonicalSymbol: "hypoparathyroidism"
+  entityClasses:
+  - "disease"
   codes:
   - "mesh:D007011"
   - "sctid:36976004"
   - "icd10:E20.9"
   sameAs:
   - "wd:Q1586088"
-- id: "cured_phpt"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Cured Primary Hyperparathyroidism"
-  altLabels:
-  - "full curation"
-  - "cured PHPT"
-  disjointWith:
-  - "persistent_hyperparathyroidism"
-  - "persistent_hypoparathyroidism"
-  definition: "A health state representing biochemical resolution of primary hyperparathyroidism\
-    \ associated with improved quality of life (mean EQ-5D utility 0.84)."
-  uplinksToCore: "finding"
-  evidenceQuote: "Typically, cured PHPT patients will experience a better QoL (mean\
-    \ value of 0.84) [6] than the patients suffering from neurological, cardiovascular,\
-    \ bone or renal events (mean values of 0.59–0.78) [7, 8, 33]."
-  canonicalSymbol: "cured_phpt"
-  entityClasses:
-  - "phpt_health_state"
-- id: "phpt_secondary_disorder"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "PHPT Secondary Disorder"
-  altLabels:
-  - "secondary disorders"
-  - "neurological, cardiovascular, bone and renal events"
-  - "osteoporosis with or without fractures"
-  definition: "Neurological, cardiovascular, bone (including osteoporosis with or\
-    \ without fractures), or renal events developing in non-cured PHPT patients and\
-    \ reducing quality of life."
-  uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "A subgroup of these patients will develop secondary disorders including\
-    \ neurological, cardiovascular, bone and renal events causing increased morbidity\
-    \ and decreased QoL."
-  canonicalSymbol: "phpt_secondary_disorder"
-  entityClasses:
-  - "phpt_complication"
-- id: "thyroid_nodule"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Thyroid Nodule"
-  altLabels:
-  - "thyroid disorders"
-  - "coincidental thyroid carcinoma"
-  - "goitre"
-  definition: "Coexisting thyroid lesion or suspected malignant nodule evaluated during\
-    \ preoperative cervical ultrasonography."
-  uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "As described in the 2021 European Association of Nuclear Medicine\
-    \ practice guidelines for parathyroid imaging, preoperative US provides an additional\
-    \ evaluation of the thyroid that might change patient management, especially in\
-    \ the case of coexisting (suspected) malignant nodules [9]."
-  canonicalSymbol: "thyroid_nodule"
-  entityClasses:
-  - "thyroid_pathology"
-  - "confounder"
-  codes:
-  - "sctid:237495005"
-  sameAs:
-  - "wd:Q53829"
-- id: "preoperative_imaging_modality"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "DiagnosticProcedure"
-  prefLabel: "Preoperative Imaging Modality"
-  altLabels:
-  - "parathyroid imaging"
-  - "preoperative localisation imaging"
-  definition: "Morphological or molecular diagnostic imaging procedure used to localise\
-    \ enlarged parathyroid glands before surgery."
-  uplinksToCore: "schema:DiagnosticProcedure"
-  evidenceQuote: "Imaging is used to localise the enlarged parathyroids and to determine\
-    \ the optimal surgical approach."
-  canonicalSymbol: "preoperative_imaging_modality"
-  entityClasses:
-  - "imaging_modality"
-  codes:
-  - "sctid:372081004"
-- id: "fch_pet_ct"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "DiagnosticProcedure"
-  prefLabel: "[18F]Fluorocholine PET/CT"
-  altLabels:
-  - "[18F]FCH PET/CT"
-  - "partial-body [18F]FCH PET/CT"
-  - "FCH PET/CT"
-  - "fluorocholine PET/CT"
-  - "Positron Emission Tomography Computed Tomography"
-  broader: "preoperative_imaging_modality"
-  subclassOf:
-  - "preoperative_imaging_modality"
-  definition: "Partial-body positron emission tomography and computed tomography using\
-    \ [18F]Fluorocholine to localise parathyroid adenomas."
-  uplinksToCore: "schema:DiagnosticProcedure"
-  evidenceQuote: "Currently, partial-body [18F]Fluorocholine ([18F]FCH) positron emission\
-    \ tomography and computed tomography (PET/CT) is only recommended after negative\
-    \ or inconclusive MIBI SPECT/CT [11–13]."
-  canonicalSymbol: "fch_pet_ct"
-  entityClasses:
-  - "molecular_imaging"
-  - "pet_ct_modality"
-  codes:
-  - "mesh:D000072078"
-  sameAs:
-  - "wd:Q3488638"
-- id: "fluorocholine"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "Drug"
-  prefLabel: "[18F]Fluorocholine"
-  altLabels:
-  - "[18F]FCH"
-  - "fluorocholine"
-  - "6029HGL0QP"
-  - "Choline"
-  - "N91BDP6H0X"
-  definition: "A fluorine-18 labeled choline analog radiopharmaceutical used in PET/CT\
-    \ imaging of parathyroid adenomas."
-  uplinksToCore: "schema:Drug"
-  evidenceQuote: "Currently, partial-body [18F]Fluorocholine ([18F]FCH) positron emission\
-    \ tomography and computed tomography (PET/CT) is only recommended after negative\
-    \ or inconclusive MIBI SPECT/CT [11–13]."
-  canonicalSymbol: "fluorocholine"
-  entityClasses:
-  - "radiopharmaceutical"
-  codes:
-  - "mesh:C514960"
-  - "mesh:D002794"
-- id: "mibi_spect_ct"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "DiagnosticProcedure"
-  prefLabel: "[99mTc]Tc-MIBI SPECT/CT"
-  altLabels:
-  - "MIBI SPECT/CT"
-  - "2-phase SPECT/CT"
-  - "thorax-neck MIBI SPECT/CT"
-  - "parathyroid scintigraphy"
-  - "[99mTc]Tc-methoxy isobutyl isonitrile SPECT/CT"
-  broader: "preoperative_imaging_modality"
-  subclassOf:
-  - "preoperative_imaging_modality"
-  definition: "Two-phase single-photon emission computed tomography and computed tomography\
-    \ using [99mTc]Tc-methoxy isobutyl isonitrile for parathyroid localisation."
-  uplinksToCore: "schema:DiagnosticProcedure"
-  evidenceQuote: "In current best practice guidelines, a combination of morphological\
-    \ and molecular imaging is recommended consisting of cervical ultrasonography\
-    \ (US) and parathyroid scintigraphy with 2-phase single-photon emission computed\
-    \ tomography and computed tomography (SPECT/CT) using [99mTc]Tc-methoxy isobutyl\
-    \ isonitrile (MIBI) as radiopharmaceutical [9, 10]."
-  canonicalSymbol: "mibi_spect_ct"
-  entityClasses:
-  - "molecular_imaging"
-  - "conventional_imaging"
-- id: "tc99m_mibi"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "Drug"
-  prefLabel: "[99mTc]Tc-Methoxy Isobutyl Isonitrile"
-  altLabels:
-  - "MIBI"
-  - "[99mTc]Tc-MIBI"
-  - "sestamibi"
-  definition: "Technetium-99m radiopharmaceutical used in parathyroid scintigraphy\
-    \ and SPECT/CT."
-  uplinksToCore: "schema:Drug"
-  evidenceQuote: "In current best practice guidelines, a combination of morphological\
-    \ and molecular imaging is recommended consisting of cervical ultrasonography\
-    \ (US) and parathyroid scintigraphy with 2-phase single-photon emission computed\
-    \ tomography and computed tomography (SPECT/CT) using [99mTc]Tc-methoxy isobutyl\
-    \ isonitrile (MIBI) as radiopharmaceutical [9, 10]."
-  canonicalSymbol: "tc99m_mibi"
-  entityClasses:
-  - "radiopharmaceutical"
 - id: "cervical_ultrasonography"
   ontologyKind: "CLASS"
   schemaTypes:
   - "DiagnosticProcedure"
+  - "ImagingModality"
   prefLabel: "Cervical Ultrasonography"
   altLabels:
-  - "cervical US"
-  - "preoperative US"
   - "US"
-  - "ultrasonography"
-  broader: "preoperative_imaging_modality"
-  subclassOf:
-  - "preoperative_imaging_modality"
-  definition: "Morphological neck ultrasound used in conventional parathyroid localisation\
-    \ and preoperative thyroid evaluation."
+  - "neck ultrasound"
+  - "cervical US"
   uplinksToCore: "schema:DiagnosticProcedure"
-  evidenceQuote: "As described in the 2021 European Association of Nuclear Medicine\
-    \ practice guidelines for parathyroid imaging, preoperative US provides an additional\
-    \ evaluation of the thyroid that might change patient management, especially in\
-    \ the case of coexisting (suspected) malignant nodules [9]."
   canonicalSymbol: "cervical_ultrasonography"
   entityClasses:
-  - "morphological_imaging"
-  - "conventional_imaging"
-- id: "parathyroid_hormone"
+  - "imaging_modality"
+- id: "osteoporosis_with_fractures"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "MedicalTest"
+  - "Disease"
+  - "MedicalCondition"
+  prefLabel: "Osteoporosis With Fractures"
+  altLabels:
+  - "osteoporosis with or without fractures"
+  uplinksToCore: "schema:Disease"
+  canonicalSymbol: "osteoporosis_with_fractures"
+  entityClasses:
+  - "disease"
+- id: "neurological_symptoms_phpt"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "Sign"
+  - "Symptom"
+  prefLabel: "Neurological Symptoms of PHPT"
+  uplinksToCore: "schema:Sign"
+  canonicalSymbol: "neurological_symptoms_phpt"
+  entityClasses:
+  - "symptom"
+- id: "renal_events_phpt"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "Sign"
+  - "MedicalCondition"
+  prefLabel: "Renal Events of PHPT"
+  altLabels:
+  - "renal complications"
+  uplinksToCore: "schema:Sign"
+  canonicalSymbol: "renal_events_phpt"
+  entityClasses:
+  - "disease"
+- id: "eurocrine_registry"
+  ontologyKind: "INDIVIDUAL"
+  schemaTypes:
+  - "Organization"
+  - "ResearchRegistry"
+  prefLabel: "European Endocrine Surgical Quality Registry"
+  altLabels:
+  - "EUROCRINE"
+  uplinksToCore: "schema:Organization"
+  canonicalSymbol: "eurocrine_registry"
+  entityClasses:
+  - "registry"
+- id: "cheers_reporting_standard"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "ReportingGuideline"
+  prefLabel: "Consolidated Health Economic Evaluation Reporting Standards"
+  altLabels:
+  - "CHEERS"
+  uplinksToCore: "schema:ReportingGuideline"
+  canonicalSymbol: "cheers_reporting_standard"
+  entityClasses:
+  - "reporting_standard"
+- id: "secondary_disorders_phpt"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "Disease"
+  - "MedicalCondition"
+  prefLabel: "Secondary Disorders of PHPT"
+  altLabels:
+  - "secondary disorders including neurological, cardiovascular, bone and renal events"
+  uplinksToCore: "schema:Disease"
+  canonicalSymbol: "secondary_disorders_phpt"
+  entityClasses:
+  - "disease"
+- id: "parathyroid_hormone"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "QuantitativeValue"
   prefLabel: "Parathyroid Hormone"
   altLabels:
   - "PTH"
-  - "serum PTH"
-  definition: "Hormone secreted by the parathyroid glands whose inappropriate elevation\
-    \ relative to serum calcium is the diagnostic hallmark of PHPT."
-  uplinksToCore: "schema:MedicalTest"
-  evidenceQuote: "The hallmark of diagnosing PHPT is biochemical testing indicating\
-    \ an inappropriate PTH response with respect to the serum calcium level."
+  uplinksToCore: "schema:QuantitativeValue"
   canonicalSymbol: "parathyroid_hormone"
   entityClasses:
   - "biomarker"
-  - "biochemical_test"
   codes:
   - "mesh:D010281"
   - "sctid:4076007"
   sameAs:
   - "wd:Q202476"
 - id: "serum_calcium"
-  ontologyKind: "CLASS"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
-  - "MedicalTest"
+  - "QuantitativeValue"
   prefLabel: "Serum Calcium"
   altLabels:
-  - "serum calcium level"
-  - "serum calcium concentrations"
-  definition: "Biochemical marker evaluated alongside PTH to diagnose primary hyperparathyroidism\
-    \ and monitor pharmacological management."
-  uplinksToCore: "schema:MedicalTest"
-  evidenceQuote: "The hallmark of diagnosing PHPT is biochemical testing indicating\
-    \ an inappropriate PTH response with respect to the serum calcium level."
+  - "total serum calcium"
+  - "calcium level"
+  uplinksToCore: "schema:QuantitativeValue"
   canonicalSymbol: "serum_calcium"
   entityClasses:
   - "biomarker"
-  - "biochemical_test"
   codes:
+  - "loinc:17861-6"
   - "sctid:166700005"
   sameAs:
   - "wd:Q21028902"
-- id: "iopth_monitoring"
+- id: "network_meta_analysis"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "DiagnosticProcedure"
-  prefLabel: "Intraoperative Parathyroid Hormone Monitoring"
-  altLabels:
-  - "ioPTH monitoring"
-  - "rapid intraoperative PTH monitoring"
-  - "ioPTH"
-  definition: "Rapid intraoperative measurement of serum parathyroid hormone during\
-    \ parathyroidectomy to confirm cure or trigger immediate conversion from MIP to\
-    \ explorative neck dissection."
-  uplinksToCore: "schema:DiagnosticProcedure"
-  evidenceQuote: "To minimise the risk of persistent or recurrent hyperparathyroidism,\
-    \ rapid intraoperative PTH (ioPTH) monitoring can prevent a secondary neck exploration\
-    \ at the cost of longer durations of surgery and challenging logistics [25, 26]."
-  canonicalSymbol: "iopth_monitoring"
+  - "StudyDesign"
+  prefLabel: "Network Meta-Analysis"
+  uplinksToCore: "schema:StudyDesign"
+  canonicalSymbol: "network_meta_analysis"
   entityClasses:
-  - "intraoperative_monitoring"
-  - "diagnostic_procedure"
-- id: "preoperative_imaging_strategy"
-  ontologyKind: "CLASS"
+  - "study_design"
+- id: "hospital_perspective"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
-  - "MedicalGuideline"
-  prefLabel: "Preoperative Imaging Strategy"
+  - "QualitativeValue"
+  prefLabel: "Hospital Perspective"
   altLabels:
-  - "imaging strategy"
-  - "localisation strategy"
-  definition: "A clinical diagnostic protocol defining the sequence of imaging modalities\
-    \ used to localise parathyroid adenomas in PHPT."
-  uplinksToCore: "remedy"
-  evidenceQuote: "In this study, current best practice is compared with the [18F]FCH\
-    \ PET/CT-based one-stop-shop imaging strategy."
-  canonicalSymbol: "preoperative_imaging_strategy"
+  - "healthcare perspective"
+  uplinksToCore: "schema:QualitativeValue"
+  canonicalSymbol: "hospital_perspective"
+  entityClasses:
+  - "economic_perspective"
+- id: "active_surveillance"
+  ontologyKind: "CLASS"
+  prefLabel: "Active Surveillance"
+  altLabels:
+  - "watchful waiting"
+  - "conservative management"
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "active_surveillance"
   entityClasses:
   - "clinical_strategy"
-- id: "one_stop_shop_strategy"
+  codes:
+  - "sctid:424313000"
+- id: "secondary_parathyroidectomy"
   ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalGuideline"
-  prefLabel: "[18F]FCH PET/CT One-Stop-Shop Strategy"
+  prefLabel: "Secondary Parathyroidectomy"
   altLabels:
-  - "one-stop-shop strategy"
-  - "one-stop-shop imaging strategy"
-  - "first-line [18F]FCH PET/CT"
-  broader: "preoperative_imaging_strategy"
-  subclassOf:
-  - "preoperative_imaging_strategy"
-  disjointWith:
-  - "current_best_practice_strategy"
-  definition: "A preoperative localisation strategy using first-line partial-body\
-    \ [18F]FCH PET/CT while omitting conventional US and MIBI SPECT/CT."
-  uplinksToCore: "remedy"
-  evidenceQuote: "In the one-stop-shop strategy, conventional imaging including US\
-    \ and MIBI SPECT/CT will no longer be provided (Fig. 1b) [17, 18]."
-  canonicalSymbol: "one_stop_shop_strategy"
-  entityClasses:
-  - "imaging_strategy_option"
-- id: "current_best_practice_strategy"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalGuideline"
-  prefLabel: "Current Best Practice Imaging Strategy"
-  altLabels:
-  - "current best practice"
-  - "sequential imaging strategy"
-  broader: "preoperative_imaging_strategy"
-  subclassOf:
-  - "preoperative_imaging_strategy"
-  disjointWith:
-  - "one_stop_shop_strategy"
-  definition: "A sequential localisation strategy starting with cervical US and MIBI\
-    \ SPECT/CT, reserving [18F]FCH PET/CT for negative or inconclusive results."
-  uplinksToCore: "remedy"
-  evidenceQuote: "In current best practice, [18F]FCH PET/CT is only provided after\
-    \ negative or inconclusive US and MIBI SPECT/CT (Fig. 1a) [9, 10]."
-  canonicalSymbol: "current_best_practice_strategy"
-  entityClasses:
-  - "imaging_strategy_option"
-- id: "phpt_treatment_setting"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalTherapy"
-  prefLabel: "PHPT Treatment Setting"
-  altLabels:
-  - "treatment setting"
-  - "PHPT care pathway"
-  definition: "A hospital care pathway defining surgical and pharmacological management\
-    \ following preoperative imaging in PHPT."
-  uplinksToCore: "schema:MedicalTherapy"
-  evidenceQuote: "Current best practice and the one-stop-shop strategy were both covered\
-    \ in two different treatment settings."
-  canonicalSymbol: "phpt_treatment_setting"
-  entityClasses:
-  - "clinical_pathway"
-- id: "iopth_monitored_treatment_setting"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalTherapy"
-  prefLabel: "ioPTH-Monitored Treatment Setting"
-  altLabels:
-  - "intraoperative parathyroid hormone monitored treatment setting"
-  broader: "phpt_treatment_setting"
-  subclassOf:
-  - "phpt_treatment_setting"
-  disjointWith:
-  - "traditional_treatment_setting"
-  definition: "A treatment setting offering MIP with ioPTH monitoring for positive\
-    \ imaging and explorative neck dissection with ioPTH monitoring for negative or\
-    \ inconclusive imaging."
-  uplinksToCore: "schema:MedicalTherapy"
-  evidenceQuote: "The first treatment setting consists of MIP with ioPTH monitoring\
-    \ in case of positive imaging results and explorative neck dissection with ioPTH\
-    \ monitoring in case of negative or inconclusive imaging results, referred to\
-    \ as the ioPTH-monitored treatment setting (Fig. 2a)."
-  canonicalSymbol: "iopth_monitored_treatment_setting"
-  entityClasses:
-  - "treatment_setting_option"
-- id: "traditional_treatment_setting"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalTherapy"
-  prefLabel: "Traditional Treatment Setting"
-  altLabels:
-  - "non-ioPTH treatment setting"
-  broader: "phpt_treatment_setting"
-  subclassOf:
-  - "phpt_treatment_setting"
-  disjointWith:
-  - "iopth_monitored_treatment_setting"
-  definition: "A treatment setting offering MIP without ioPTH monitoring for positive\
-    \ imaging and pharmacotherapy for negative or inconclusive imaging."
-  uplinksToCore: "schema:MedicalTherapy"
-  evidenceQuote: "The second treatment setting consists of MIP without ioPTH monitoring\
-    \ in case of positive imaging results and pharmacotherapy in case of negative\
-    \ or inconclusive imaging results, referred to as the traditional treatment setting\
-    \ (Fig. 2b)."
-  canonicalSymbol: "traditional_treatment_setting"
-  entityClasses:
-  - "treatment_setting_option"
-- id: "parathyroidectomy"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "SurgicalProcedure"
-  prefLabel: "Parathyroidectomy"
-  altLabels:
-  - "parathyroid surgery"
-  - "secondary parathyroidectomy"
-  - "Thyroid and Parathyroid Surgery"
-  definition: "Surgical resection of diseased parathyroid tissue, representing the\
-    \ only curative treatment for primary hyperparathyroidism."
-  uplinksToCore: "schema:SurgicalProcedure"
-  evidenceQuote: "PHPT can only be cured with surgery."
-  canonicalSymbol: "parathyroidectomy"
+  - "reoperation for hyperparathyroidism"
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "secondary_parathyroidectomy"
   entityClasses:
   - "surgical_procedure"
-  - "phpt_curative_therapy"
-  sameAs:
-  - "openalex:T11728"
-- id: "minimally_invasive_parathyroidectomy"
+- id: "bisphosphonate_therapy"
   ontologyKind: "CLASS"
-  schemaTypes:
-  - "SurgicalProcedure"
-  prefLabel: "Minimally Invasive Parathyroidectomy"
+  prefLabel: "Bisphosphonate Therapy"
   altLabels:
-  - "MIP"
-  - "targeted parathyroidectomy"
-  broader: "parathyroidectomy"
-  subclassOf:
-  - "parathyroidectomy"
-  disjointWith:
-  - "explorative_neck_dissection"
-  definition: "Targeted parathyroid surgery performed for a localised single parathyroid\
-    \ adenoma, associated with lower complication and hypoparathyroidism rates than\
-    \ neck exploration."
-  uplinksToCore: "schema:SurgicalProcedure"
-  evidenceQuote: "In case of localised single parathyroid adenoma, minimally invasive\
-    \ parathyroidectomy (MIP) can be performed."
-  canonicalSymbol: "minimally_invasive_parathyroidectomy"
+  - "bisphosphonates"
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "bisphosphonate_therapy"
   entityClasses:
-  - "surgical_procedure"
-  - "targeted_surgery"
-- id: "explorative_neck_dissection"
+  - "pharmacological_agent"
+  codes:
+  - "sctid:723950005"
+- id: "denosumab_therapy"
   ontologyKind: "CLASS"
-  schemaTypes:
-  - "SurgicalProcedure"
-  prefLabel: "Explorative Neck Dissection"
+  prefLabel: "Denosumab Therapy"
   altLabels:
-  - "bilateral neck exploration"
-  - "secondary neck exploration"
-  - "explorative parathyroidectomy"
-  broader: "parathyroidectomy"
-  subclassOf:
-  - "parathyroidectomy"
-  disjointWith:
-  - "minimally_invasive_parathyroidectomy"
-  definition: "Open surgical neck exploration in which all parathyroid glands are\
-    \ visually inspected when imaging is negative/inconclusive or ioPTH fails to drop\
-    \ during MIP."
-  uplinksToCore: "schema:SurgicalProcedure"
-  evidenceQuote: "Otherwise, an explorative neck dissection can be performed in which\
-    \ all parathyroid glands are visually inspected [20–24]."
-  canonicalSymbol: "explorative_neck_dissection"
+  - "denosumab"
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "denosumab_therapy"
   entityClasses:
-  - "surgical_procedure"
-  - "neck_exploration"
-- id: "phpt_pharmacotherapy"
+  - "pharmacological_agent"
+  codes:
+  - "sctid:700139004"
+- id: "calcimimetic_therapy"
   ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalTherapy"
-  prefLabel: "PHPT Pharmacotherapy"
+  prefLabel: "Calcimimetic Therapy"
   altLabels:
-  - "pharmacotherapy"
-  - "medical therapy for PHPT"
-  - "symptomatic management"
-  definition: "Non-surgical medical management of serum calcium concentrations and\
-    \ bone mineral density in persistent or unlocalised PHPT."
-  uplinksToCore: "schema:MedicalTherapy"
-  evidenceQuote: "Otherwise, patients experience persistent hyperparathyroidism treated\
-    \ pharmacologically or symptomatically including active management of serum calcium\
-    \ concentrations and bone density with routine vitamin D supplementation and medication\
-    \ such as bisphosphonates, denosumab or calcimimetics."
-  canonicalSymbol: "phpt_pharmacotherapy"
+  - "calcimimetics"
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "calcimimetic_therapy"
   entityClasses:
-  - "phpt_medical_therapy"
+  - "pharmacological_agent"
 - id: "vitamin_d_supplementation"
   ontologyKind: "CLASS"
-  schemaTypes:
-  - "Drug"
   prefLabel: "Vitamin D Supplementation"
   altLabels:
   - "routine vitamin D supplementation"
-  - "vitamin D"
-  broader: "phpt_pharmacotherapy"
-  subclassOf:
-  - "phpt_pharmacotherapy"
-  definition: "Routine supplementation used in pharmacological management of persistent\
-    \ primary hyperparathyroidism."
-  uplinksToCore: "schema:Drug"
-  evidenceQuote: "Otherwise, patients experience persistent hyperparathyroidism treated\
-    \ pharmacologically or symptomatically including active management of serum calcium\
-    \ concentrations and bone density with routine vitamin D supplementation and medication\
-    \ such as bisphosphonates, denosumab or calcimimetics."
+  uplinksToCore: "schema:MedicalEntity"
   canonicalSymbol: "vitamin_d_supplementation"
   entityClasses:
-  - "phpt_medication"
-- id: "bisphosphonate"
+  - "pharmacological_agent"
+- id: "health_state_model"
+  ontologyKind: "CLASS"
+  prefLabel: "Health State Model"
+  altLabels:
+  - "state transition health states"
+  definition: "Five health states in the cSTM representing distinct clinical conditions\
+    \ patients can occupy during their hospital journey after biochemically diagnosed\
+    \ PHPT."
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "health_state_model"
+  entityClasses:
+  - "modeling_method"
+- id: "thyroid_evaluation_us"
+  ontologyKind: "CLASS"
+  prefLabel: "Thyroid Evaluation via Ultrasonography"
+  altLabels:
+  - "preoperative thyroid US"
+  - "coexisting malignant nodule evaluation"
+  definition: "Additional evaluation of the thyroid provided by preoperative US that\
+    \ might change patient management, especially in the case of coexisting suspected\
+    \ malignant nodules."
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "thyroid_evaluation_us"
+  entityClasses:
+  - "imaging_modality"
+- id: "expert_panel_consultation"
+  ontologyKind: "CLASS"
+  prefLabel: "Expert Panel Consultation"
+  altLabels:
+  - "interdisciplinary expert panel"
+  definition: "Consultation of an expert panel consisting of medical imaging specialists,\
+    \ an endocrinologist specialised in bone and mineral diseases, and a surgeon specialised\
+    \ in endocrine neck surgery to discuss imaging strategies and treatment settings."
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "expert_panel_consultation"
+  entityClasses:
+  - "clinical_concept"
+- id: "mip_conversion_to_neck_dissection"
+  ontologyKind: "CLASS"
+  prefLabel: "Conversion from MIP to Explorative Neck Dissection"
+  altLabels:
+  - "intraoperative conversion"
+  - "MIP-to-exploration conversion"
+  definition: "Intraoperative procedure where minimally invasive parathyroidectomy\
+    \ is immediately converted to explorative neck dissection based on ioPTH monitoring\
+    \ results."
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "mip_conversion_to_neck_dissection"
+  entityClasses:
+  - "surgical_procedure"
+- id: "pharmacotherapy_management"
+  ontologyKind: "CLASS"
+  prefLabel: "Pharmacotherapy Management"
+  altLabels:
+  - "pharmacological treatment"
+  - "medical management of persistent hyperparathyroidism"
+  definition: "Treatment of persistent hyperparathyroidism using bisphosphonates,\
+    \ denosumab, calcimimetics, vitamin D supplementation, and active management of\
+    \ serum calcium concentrations and bone density."
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "pharmacotherapy_management"
+  entityClasses:
+  - "clinical_strategy"
+- id: "planar_parathyroid_scintigraphy"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "DrugClass"
-  prefLabel: "Bisphosphonate"
+  - "MedicalProcedure"
+  prefLabel: "Planar Parathyroid Scintigraphy"
   altLabels:
-  - "bisphosphonates"
-  broader: "phpt_pharmacotherapy"
-  subclassOf:
-  - "phpt_pharmacotherapy"
-  definition: "Antiresorptive drug class used to manage bone density in patients with\
-    \ persistent primary hyperparathyroidism."
-  uplinksToCore: "schema:Drug"
-  evidenceQuote: "Otherwise, patients experience persistent hyperparathyroidism treated\
-    \ pharmacologically or symptomatically including active management of serum calcium\
-    \ concentrations and bone density with routine vitamin D supplementation and medication\
-    \ such as bisphosphonates, denosumab or calcimimetics."
-  canonicalSymbol: "bisphosphonate"
+  - "planar scintigraphy"
+  broader: "mibi_spect_ct"
+  uplinksToCore: "schema:MedicalProcedure"
+  canonicalSymbol: "planar_parathyroid_scintigraphy"
   entityClasses:
-  - "phpt_medication"
-  - "bone_density_drug"
-- id: "denosumab"
+  - "imaging_modality"
+- id: "eq_5d_utility_instrument"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "Drug"
-  prefLabel: "Denosumab"
+  - "AssessmentInstrument"
+  prefLabel: "EQ-5D Utility Instrument"
   altLabels:
-  - "denosumab therapy"
-  broader: "phpt_pharmacotherapy"
-  subclassOf:
-  - "phpt_pharmacotherapy"
-  definition: "Biologic antiresorptive agent used to preserve bone mineral density\
-    \ in persistent primary hyperparathyroidism."
-  uplinksToCore: "schema:Drug"
-  evidenceQuote: "Otherwise, patients experience persistent hyperparathyroidism treated\
-    \ pharmacologically or symptomatically including active management of serum calcium\
-    \ concentrations and bone density with routine vitamin D supplementation and medication\
-    \ such as bisphosphonates, denosumab or calcimimetics."
-  canonicalSymbol: "denosumab"
+  - "EQ-5D"
+  uplinksToCore: "schema:AssessmentInstrument"
+  canonicalSymbol: "eq_5d_utility_instrument"
   entityClasses:
-  - "phpt_medication"
-  - "bone_density_drug"
-- id: "calcimimetic"
+  - "health_economic_metric"
+- id: "monte_carlo_simulation"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "DrugClass"
-  prefLabel: "Calcimimetic"
+  - "Method"
+  prefLabel: "Monte Carlo Simulation"
   altLabels:
-  - "calcimimetics"
-  broader: "phpt_pharmacotherapy"
-  subclassOf:
-  - "phpt_pharmacotherapy"
-  definition: "Drug class used to lower serum calcium concentrations in patients with\
-    \ persistent primary hyperparathyroidism."
-  uplinksToCore: "schema:Drug"
-  evidenceQuote: "Otherwise, patients experience persistent hyperparathyroidism treated\
-    \ pharmacologically or symptomatically including active management of serum calcium\
-    \ concentrations and bone density with routine vitamin D supplementation and medication\
-    \ such as bisphosphonates, denosumab or calcimimetics."
-  canonicalSymbol: "calcimimetic"
+  - "probabilistic sensitivity analysis"
+  - "probabilistic analysis"
+  uplinksToCore: "schema:Method"
+  canonicalSymbol: "monte_carlo_simulation"
   entityClasses:
-  - "phpt_medication"
-  - "calcium_lowering_drug"
-- id: "cost_effectiveness_analysis"
+  - "analytical_method"
+- id: "cost_effectiveness_plane"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "MedicalStudy"
-  prefLabel: "Cost-Effectiveness Analysis"
-  altLabels:
-  - "Cost-Benefit Analysis"
-  - "model-based cost-effectiveness analysis"
-  - "CEA"
-  definition: "Economic evaluation comparing long-term health effects (QALYs) and\
-    \ direct healthcare costs of alternative clinical strategies."
-  uplinksToCore: "schema:MedicalStudy"
-  evidenceQuote: "We conducted a model-based cost-effectiveness analysis in which\
-    \ we compared the [18F]FCH PET/CT one-stop-shop strategy to current best practice\
-    \ in which [18F]FCH PET/CT is only recommended after negative or inconclusive\
-    \ MIBI SPECT/CT."
-  canonicalSymbol: "cost_effectiveness_analysis"
+  - "InformationArtifact"
+  prefLabel: "Cost-Effectiveness Plane"
+  uplinksToCore: "schema:InformationArtifact"
+  canonicalSymbol: "cost_effectiveness_plane"
   entityClasses:
-  - "health_economic_evaluation"
-  codes:
-  - "mesh:D003362"
-- id: "cohort_state_transition_model"
+  - "analytical_method"
+- id: "cost_effectiveness_acceptability_curve"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "SoftwareApplication"
-  prefLabel: "Cohort-Level State Transition Model"
+  - "InformationArtifact"
+  prefLabel: "Cost-Effectiveness Acceptability Curve"
   altLabels:
-  - "cSTM"
-  - "state transition model"
-  broader: "cost_effectiveness_analysis"
-  subclassOf:
-  - "cost_effectiveness_analysis"
-  definition: "A discrete-time cohort simulation model with 12-month cycles and a\
-    \ lifetime horizon evaluating PHPT imaging and treatment pathways."
-  uplinksToCore: "schema:SoftwareApplication"
-  evidenceQuote: "We developed a cohort-level state transition model (cSTM) to evaluate\
-    \ the long-term health effects and costs of current best practice compared to\
-    \ the one-stop-shop imaging strategy."
-  canonicalSymbol: "cohort_state_transition_model"
+  - "CEAC"
+  uplinksToCore: "schema:InformationArtifact"
+  canonicalSymbol: "cost_effectiveness_acceptability_curve"
   entityClasses:
-  - "decision_analytic_model"
-- id: "quality_adjusted_life_year"
-  ontologyKind: "UNIT"
-  schemaTypes:
-  - "QuantitativeValue"
-  prefLabel: "Quality-Adjusted Life Year"
-  altLabels:
-  - "QALY"
-  - "QALYs"
-  definition: "A health outcome unit calculated as the discounted sum of EQ-5D health-related\
-    \ utilities over a lifetime evaluation period."
-  uplinksToCore: "dimension:utility"
-  evidenceQuote: "Using these utility values, we calculated the quality-adjusted life\
-    \ years (QALYs) by the discounted sum of utilities over the lifetime evaluation\
-    \ period."
-  canonicalSymbol: "quality_adjusted_life_year"
-  entityClasses:
-  - "health_outcome_unit"
-- id: "net_monetary_benefit"
-  ontologyKind: "ATTRIBUTE_CONCEPT"
-  schemaTypes:
-  - "QuantitativeValue"
-  prefLabel: "Net Monetary Benefit"
-  altLabels:
-  - "NMB"
-  - "incremental NMB"
-  - "incremental net monetary benefit"
-  definition: "A summary cost-effectiveness metric calculated as QALYs multiplied\
-    \ by willingness-to-pay per QALY minus total costs."
-  uplinksToCore: "verdict"
-  evidenceQuote: "The NMB was calculated by multiplying the QALYs by the willingness-to-pay\
-    \ (WTP) per QALY and subtracting the costs."
-  canonicalSymbol: "net_monetary_benefit"
-  entityClasses:
-  - "cost_effectiveness_metric"
+  - "analytical_method"
 - id: "incremental_cost_effectiveness_ratio"
-  ontologyKind: "ATTRIBUTE_CONCEPT"
+  ontologyKind: "CLASS"
   schemaTypes:
   - "QuantitativeValue"
   prefLabel: "Incremental Cost-Effectiveness Ratio"
   altLabels:
   - "ICER"
-  - "expected ICER"
-  definition: "The ratio of incremental healthcare costs to incremental QALYs comparing\
-    \ the one-stop-shop strategy against current best practice."
-  uplinksToCore: "verdict"
-  evidenceQuote: "The incremental cost-effectiveness ratio (ICER) was the difference\
-    \ in costs divided by the difference in QALYs."
+  broader: "incremental_net_monetary_benefit"
+  uplinksToCore: "schema:QuantitativeValue"
   canonicalSymbol: "incremental_cost_effectiveness_ratio"
   entityClasses:
-  - "cost_effectiveness_metric"
-- id: "willingness_to_pay"
+  - "health_economic_metric"
+- id: "net_monetary_benefit_formula"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "MathematicalFormula"
+  prefLabel: "Net Monetary Benefit Formula"
+  altLabels:
+  - "NMB formula"
+  broader: "incremental_net_monetary_benefit"
+  uplinksToCore: "schema:MathematicalFormula"
+  canonicalSymbol: "nmb_equals_qalys_times_wtp_minus_costs"
+  entityClasses:
+  - "health_economic_metric"
+- id: "icer_formula"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "MathematicalFormula"
+  prefLabel: "ICER Formula"
+  broader: "incremental_cost_effectiveness_ratio"
+  uplinksToCore: "schema:MathematicalFormula"
+  canonicalSymbol: "icer_equals_delta_costs_divided_by_delta_qalys"
+  entityClasses:
+  - "health_economic_metric"
+- id: "qaly_discount_rate"
   ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
   - "QuantitativeValue"
-  prefLabel: "Willingness-to-Pay Threshold"
+  prefLabel: "QALY Discount Rate"
   altLabels:
-  - "WTP"
-  - "WTP per QALY"
-  definition: "The maximum monetary value a healthcare payer is willing to pay per\
-    \ QALY gained (€50,000/QALY in Dutch guidelines)."
-  uplinksToCore: "dimension:cost"
-  evidenceQuote: "A WTP value of €50,000 per QALY is recommended by the Dutch healthcare\
-    \ authority for the expected disease burden [45]."
-  canonicalSymbol: "willingness_to_pay"
+  - "health outcome discount rate"
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "qaly_discount_rate"
   entityClasses:
-  - "economic_threshold"
-- id: "radiation_burden_disutility"
+  - "health_economic_metric"
+- id: "cost_discount_rate"
   ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
-  - "PropertyValue"
-  prefLabel: "Radiation Burden Disutility"
-  altLabels:
-  - "patient radiation burden"
-  - "dual-scan radiation disutility"
-  definition: "A fixed health utility decrement (0.005) modeling the radiation exposure\
-    \ of patients receiving both MIBI SPECT/CT and [18F]FCH PET/CT."
-  uplinksToCore: "alert"
-  evidenceQuote: "First, we assigned a fixed disutility of 0.005 to patients receiving\
-    \ both MIBI SPECT/CT and [18F]FCH PET/CT to account for patient radiation burden\
-    \ [51]."
-  canonicalSymbol: "radiation_burden_disutility"
+  - "QuantitativeValue"
+  prefLabel: "Cost Discount Rate"
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "cost_discount_rate"
   entityClasses:
-  - "disutility_factor"
-  - "policy_factor"
-- id: "challenging_logistics_disutility"
+  - "health_economic_metric"
+- id: "age_dependent_background_mortality"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "Concept"
+  prefLabel: "Age-Dependent Background Mortality"
+  uplinksToCore: "schema:Concept"
+  canonicalSymbol: "age_dependent_background_mortality"
+  entityClasses:
+  - "clinical_concept"
+- id: "state_residence_time_dependency"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "Concept"
+  prefLabel: "State-Residence Time Dependency"
+  uplinksToCore: "schema:Concept"
+  canonicalSymbol: "state_residence_time_dependency"
+  entityClasses:
+  - "modeling_method"
+- id: "dutch_healthcare_authority_tariffs"
+  ontologyKind: "INDIVIDUAL"
+  schemaTypes:
+  - "Organization"
+  prefLabel: "Dutch Healthcare Authority Tariffs 2023"
+  altLabels:
+  - "NZa tariffs"
+  uplinksToCore: "schema:Organization"
+  canonicalSymbol: "dutch_healthcare_authority_tariffs"
+  entityClasses:
+  - "health_economic_metric"
+- id: "diagnosis_treatment_combinations_system"
+  ontologyKind: "INDIVIDUAL"
+  schemaTypes:
+  - "Dataset"
+  prefLabel: "Dutch Diagnosis Treatment Combinations System"
+  altLabels:
+  - "DTC system"
+  - "DBC system"
+  uplinksToCore: "schema:Dataset"
+  canonicalSymbol: "diagnosis_treatment_combinations_system"
+  entityClasses:
+  - "health_economic_metric"
+- id: "utility_cured_phpt"
   ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
-  - "PropertyValue"
-  prefLabel: "Challenging Logistics Disutility"
-  altLabels:
-  - "preoperative logistics disutility"
-  - "three-scan logistics burden"
-  definition: "A fixed health utility decrement (0.01) modeling waiting lists, delayed\
-    \ localisation, and reduced patient satisfaction from receiving three preoperative\
-    \ scans."
-  uplinksToCore: "alert"
-  evidenceQuote: "Second, we assigned a fixed disutility of 0.01 to patients receiving\
-    \ three different preoperative scans to account for challenging logistics [11–\
-    13], which in turn might result in waiting lists, delayed localisation of the\
-    \ parathyroid adenomas and reduced patient satisfaction."
-  canonicalSymbol: "challenging_logistics_disutility"
+  - "QuantitativeValue"
+  prefLabel: "Utility Value for Cured PHPT Patients"
+  broader: "quality_adjusted_life_year"
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "utility_cured_phpt"
   entityClasses:
-  - "disutility_factor"
-  - "policy_factor"
+  - "health_economic_metric"
+- id: "utility_persistent_phpt_with_secondary_disorders"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "QuantitativeValue"
+  prefLabel: "Utility Value for Persistent PHPT with Secondary Disorders"
+  broader: "quality_adjusted_life_year"
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "utility_persistent_phpt_with_secondary_disorders"
+  entityClasses:
+  - "health_economic_metric"
+- id: "fch_pet_ct_scanner_utilisation"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "QuantitativeValue"
+  prefLabel: "FCH PET/CT Scanner Utilisation Level"
+  broader: "fch_pet_ct"
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "fch_pet_ct_scanner_utilisation"
+  entityClasses:
+  - "health_economic_metric"
+- id: "probability_negative_inconclusive_conventional_imaging"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "QuantitativeValue"
+  prefLabel: "Probability of Negative or Inconclusive Conventional Imaging"
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "probability_negative_inconclusive_conventional_imaging"
+  entityClasses:
+  - "clinical_concept"
+- id: "conditional_probability_full_curation"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "QuantitativeValue"
+  prefLabel: "Conditional Probability of Full Curation After Parathyroidectomy"
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "conditional_probability_full_curation"
+  entityClasses:
+  - "clinical_concept"
+- id: "conditional_probability_secondary_events_without_cure"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "QuantitativeValue"
+  prefLabel: "Conditional Probability of Secondary Events Without Cure"
+  broader: "secondary_disorders_phpt"
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "conditional_probability_secondary_events_without_cure"
+  entityClasses:
+  - "clinical_concept"
+- id: "base_case_probability_mip_conversion"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "QuantitativeValue"
+  prefLabel: "Base Case Probability of MIP Conversion to Explorative Neck Dissection"
+  broader: "mip_conversion_to_neck_dissection"
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "base_case_probability_mip_conversion"
+  entityClasses:
+  - "clinical_concept"
+- id: "leiden_university_medical_center_reference_tariffs"
+  ontologyKind: "INDIVIDUAL"
+  schemaTypes:
+  - "Organization"
+  prefLabel: "Leiden University Medical Center Specific Reference Tariffs"
+  altLabels:
+  - "LUMC reference tariffs"
+  uplinksToCore: "schema:Organization"
+  canonicalSymbol: "leiden_university_medical_center_reference_tariffs"
+  entityClasses:
+  - "health_economic_metric"
+- id: "drug_database_netherlands"
+  ontologyKind: "INDIVIDUAL"
+  schemaTypes:
+  - "Dataset"
+  prefLabel: "Dutch Drug Database"
+  altLabels:
+  - "Geneesmiddelencompendium"
+  uplinksToCore: "schema:Dataset"
+  canonicalSymbol: "drug_database_netherlands"
+  entityClasses:
+  - "health_economic_metric"
+- id: "statistics_netherlands_mortality_data"
+  ontologyKind: "INDIVIDUAL"
+  schemaTypes:
+  - "Dataset"
+  prefLabel: "Statistics Netherlands Demographic Data 2018-2022"
+  altLabels:
+  - "CBS mortality data"
+  uplinksToCore: "schema:Dataset"
+  canonicalSymbol: "statistics_netherlands_mortality_data"
+  entityClasses:
+  - "health_economic_metric"
+- id: "disutility_radiation_burden"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "QuantitativeValue"
+  - "HealthEconomicParameter"
+  prefLabel: "Disutility for Patient Radiation Burden"
+  altLabels:
+  - "radiation_disutility_fixed_value"
+  broader: "health_economic_metric"
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "disutility_radiation_burden"
+  entityClasses:
+  - "health_economic_metric"
+- id: "disutility_challenging_logistics"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "QuantitativeValue"
+  - "HealthEconomicParameter"
+  prefLabel: "Disutility for Challenging Logistics"
+  altLabels:
+  - "logistics_disutility_fixed_value"
+  broader: "health_economic_metric"
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "disutility_challenging_logistics"
+  entityClasses:
+  - "health_economic_metric"
+- id: "decision_curve_analysis"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "AnalyticalMethod"
+  prefLabel: "Decision Curve Analysis"
+  altLabels:
+  - "threshold_analysis_plot"
+  broader: "analytical_method"
+  uplinksToCore: "schema:AnalyticalMethod"
+  canonicalSymbol: "decision_curve_analysis"
+  entityClasses:
+  - "analytical_method"
+- id: "one_way_sensitivity_analysis"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "AnalyticalMethod"
+  prefLabel: "One-Way Sensitivity Analysis"
+  altLabels:
+  - "tornado_diagram_analysis"
+  broader: "analytical_method"
+  uplinksToCore: "schema:AnalyticalMethod"
+  canonicalSymbol: "one_way_sensitivity_analysis"
+  entityClasses:
+  - "analytical_method"
+- id: "base_case_total_cost_iopth_monitored_one_stop_shop"
+  ontologyKind: "INDIVIDUAL"
+  schemaTypes:
+  - "MonetaryAmount"
+  prefLabel: "Base Case Total Cost — One-Stop-Shop Strategy (ioPTH-Monitored Setting)"
+  broader: "health_economic_metric"
+  uplinksToCore: "schema:MonetaryAmount"
+  canonicalSymbol: "base_case_total_cost_iopth_monitored_one_stop_shop"
+  entityClasses:
+  - "health_economic_metric"
+- id: "base_case_total_cost_iopth_monitored_current_best_practice"
+  ontologyKind: "INDIVIDUAL"
+  schemaTypes:
+  - "MonetaryAmount"
+  prefLabel: "Base Case Total Cost — Current Best Practice (ioPTH-Monitored Setting)"
+  broader: "health_economic_metric"
+  uplinksToCore: "schema:MonetaryAmount"
+  canonicalSymbol: "base_case_total_cost_iopth_monitored_current_best_practice"
+  entityClasses:
+  - "health_economic_metric"
+- id: "base_case_total_cost_traditional_one_stop_shop"
+  ontologyKind: "INDIVIDUAL"
+  schemaTypes:
+  - "MonetaryAmount"
+  prefLabel: "Base Case Total Cost — One-Stop-Shop Strategy (Traditional Setting)"
+  broader: "health_economic_metric"
+  uplinksToCore: "schema:MonetaryAmount"
+  canonicalSymbol: "base_case_total_cost_traditional_one_stop_shop"
+  entityClasses:
+  - "health_economic_metric"
+- id: "base_case_total_cost_traditional_current_best_practice"
+  ontologyKind: "INDIVIDUAL"
+  schemaTypes:
+  - "MonetaryAmount"
+  prefLabel: "Base Case Total Cost — Current Best Practice (Traditional Setting)"
+  broader: "health_economic_metric"
+  uplinksToCore: "schema:MonetaryAmount"
+  canonicalSymbol: "base_case_total_cost_traditional_current_best_practice"
+  entityClasses:
+  - "health_economic_metric"
+- id: "base_case_mean_qaly_iopth_monitored"
+  ontologyKind: "INDIVIDUAL"
+  schemaTypes:
+  - "QuantitativeValue"
+  prefLabel: "Base Case Mean Total QALY (ioPTH-Monitored Setting)"
+  broader: "quality_adjusted_life_year"
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "base_case_mean_qaly_iopth_monitored"
+  entityClasses:
+  - "health_economic_metric"
+- id: "base_case_mean_qaly_traditional"
+  ontologyKind: "INDIVIDUAL"
+  schemaTypes:
+  - "QuantitativeValue"
+  prefLabel: "Base Case Mean Total QALY (Traditional Setting)"
+  broader: "quality_adjusted_life_year"
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "base_case_mean_qaly_traditional"
+  entityClasses:
+  - "health_economic_metric"
+- id: "tariff_cost_effectiveness_breakpoint"
+  ontologyKind: "INDIVIDUAL"
+  schemaTypes:
+  - "QuantitativeValue"
+  prefLabel: "Tariff Cost-Effectiveness Breakpoint (€885)"
+  altLabels:
+  - "fch_pet_ct_cost_effectiveness_tariff_threshold"
+  broader: "health_economic_metric"
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "tariff_cost_effectiveness_breakpoint"
+  entityClasses:
+  - "health_economic_metric"
+- id: "mibi_sensitivity_cost_effectiveness_breakpoint"
+  ontologyKind: "INDIVIDUAL"
+  schemaTypes:
+  - "QuantitativeValue"
+  prefLabel: "MIBI SPECT/CT Sensitivity Cost-Effectiveness Breakpoint (<78%)"
+  altLabels:
+  - "mibi_sensitivity_threshold"
+  broader: "health_economic_metric"
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "mibi_sensitivity_cost_effectiveness_breakpoint"
+  entityClasses:
+  - "health_economic_metric"
+- id: "incremental_nmb_base_case_zero"
+  ontologyKind: "INDIVIDUAL"
+  schemaTypes:
+  - "QuantitativeValue"
+  prefLabel: "Incremental NMB Approximately Zero (Base Case, Both Settings)"
+  broader: "incremental_net_monetary_benefit"
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "incremental_nmb_base_case_zero"
+  entityClasses:
+  - "health_economic_metric"
+- id: "degressive_pricing_system_france"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "HealthcareFinancingModel"
+  prefLabel: "Degressive Pricing System (France)"
+  altLabels:
+  - "french_degressive_tariff_model"
+  broader: "hospital_perspective"
+  uplinksToCore: "schema:HealthcareFinancingModel"
+  canonicalSymbol: "degressive_pricing_system_france"
+  entityClasses:
+  - "clinical_concept"
+- id: "dutch_hospital_tariff_range"
+  ontologyKind: "INDIVIDUAL"
+  schemaTypes:
+  - "QuantitativeValue"
+  prefLabel: "Dutch Hospital FCH PET/CT Tariff Range (€754–€1,307)"
+  broader: "dutch_healthcare_authority_tariffs"
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "dutch_hospital_tariff_range"
+  entityClasses:
+  - "health_economic_metric"
+- id: "disutility_radiation_burden_scenario"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "QuantitativeValue"
+  prefLabel: "Disutility for Radiation Burden"
+  altLabels:
+  - "radiation_disutility"
+  broader: "disutility_radiation_burden"
+  definition: "A fixed utility deduction of 0.005 applied to patients receiving both\
+    \ MIBI SPECT/CT and [18F]FCH PET/CT to account for cumulative patient radiation\
+    \ exposure, resulting in an ICER of €48,092 and 52% probability of cost-effectiveness\
+    \ at WTP threshold of €50,000/QALY."
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "disutility_radiation_burden_scenario"
+  entityClasses:
+  - "health_economic_metric"
+- id: "disutility_challenging_logistics_scenario"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "QuantitativeValue"
+  prefLabel: "Disutility for Challenging Logistics"
+  altLabels:
+  - "logistics_disutility"
+  broader: "disutility_challenging_logistics"
+  definition: "A fixed utility deduction of 0.01 applied to patients receiving three\
+    \ different preoperative scans to account for waiting lists, delayed adenoma localisation,\
+    \ and reduced patient satisfaction, resulting in an ICER of €24,046 and 66% probability\
+    \ of cost-effectiveness at WTP threshold of €50,000/QALY."
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "disutility_challenging_logistics_scenario"
+  entityClasses:
+  - "health_economic_metric"
+- id: "thyroid_cancer_negative_predictive_value_fch_pet_ct"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "QualitativeValue"
+  prefLabel: "High Negative Predictive Value of [18F]FCH PET/CT for Thyroid Cancer"
+  altLabels:
+  - "fch_pet_ct_thyroid_npv"
+  definition: "[18F]FCH PET/CT has a very high negative predictive value to rule out\
+    \ thyroid cancer, supporting omission of separate thyroid screening when using\
+    \ the one-stop-shop strategy."
+  uplinksToCore: "schema:QualitativeValue"
+  canonicalSymbol: "thyroid_cancer_negative_predictive_value_fch_pet_ct"
+  entityClasses:
+  - "clinical_concept"
+- id: "structural_uncertainty_stand_alone_vs_sequential_imaging"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "rdfs:Class"
+  prefLabel: "Structural Uncertainty from Stand-Alone vs Sequential Imaging Models"
+  altLabels:
+  - "imaging_model_structural_uncertainty"
+  definition: "When cost-effectiveness models focus on stand-alone imaging without\
+    \ consideration of sequential imaging pathways, there is a profound source of\
+    \ structural uncertainty implying that cost-effectiveness of imaging across the\
+    \ PHPT care pathway remains uncertain."
+  uplinksToCore: "schema:rdfs:Class"
+  canonicalSymbol: "structural_uncertainty_stand_alone_vs_sequential_imaging"
+  entityClasses:
+  - "modeling_method"
+- id: "cochrane_review_surgical_protocol_variability"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "rdfs:Class"
+  prefLabel: "Cochrane Review on Surgical Protocol Variability"
+  definition: "A recent Cochrane review discussed considerable uncertainty surrounding\
+    \ total PHPT care pathway cost estimates, which might be explained by differences\
+    \ in hospital charges for surgical procedures as well as differences in surgical\
+    \ protocols."
+  uplinksToCore: "schema:rdfs:Class"
+  canonicalSymbol: "cochrane_review_surgical_protocol_variability"
+  entityClasses:
+  - "study_design"
+- id: "four_dimensional_ct"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "rdfs:Class"
+  prefLabel: "4-Dimensional CT"
+  altLabels:
+  - "4d_ct"
+  definition: "Four-dimensional computed tomography used as part of conventional imaging\
+    \ in the American cost-effectiveness study comparing stand-alone imaging approaches\
+    \ for parathyroid localisation."
+  uplinksToCore: "schema:rdfs:Class"
+  canonicalSymbol: "four_dimensional_ct"
+  entityClasses:
+  - "imaging_modality"
+- id: "total_phpt_care_pathway_costs_iopth_monitored"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "QuantitativeValue"
+  prefLabel: "Total PHPT Care Pathway Costs — ioPTH-Monitored Setting"
+  definition: "Estimated total costs per simulated patient in the ioPTH-monitored\
+    \ treatment setting ranging from €3,822 (current best practice) to €3,841 (one-stop-shop\
+    \ strategy)."
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "total_phpt_care_pathway_costs_iopth_monitored"
+  entityClasses:
+  - "health_economic_metric"
+- id: "total_phpt_care_pathway_costs_traditional"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "QuantitativeValue"
+  prefLabel: "Total PHPT Care Pathway Costs — Traditional Setting"
+  definition: "Estimated total costs per simulated patient in the traditional treatment\
+    \ setting ranging from €4,514 (current best practice) to €4,535 (one-stop-shop\
+    \ strategy)."
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "total_phpt_care_pathway_costs_traditional"
+  entityClasses:
+  - "health_economic_metric"
+- id: "american_cost_effectiveness_study_parathyroid"
+  ontologyKind: "INDIVIDUAL"
+  schemaTypes:
+  - "ScholarlyArticle"
+  prefLabel: "American Cost-Effectiveness Study for Parathyroid [18F]FCH PET/CT"
+  definition: "The only prior study assessing cost-effectiveness of [18F]FCH PET/CT\
+    \ for parathyroid localisation; performed head-to-head comparison with stand-alone\
+    \ conventional imaging (4D CT, US, MIBI SPECT) in the United States, reporting\
+    \ incremental QALY benefits of 0.02–0.05 and costs approximating €10,000."
+  uplinksToCore: "schema:ScholarlyArticle"
+  canonicalSymbol: "american_cost_effectiveness_study_parathyroid"
+  entityClasses:
+  - "study_design"
+- id: "low_dose_ct_in_fch_pet_ct"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "QualitativeValue"
+  prefLabel: "Low-Dose CT Component of [18F]FCH PET/CT"
+  definition: "The low-dose CT performed during [18F]FCH PET/CT may not be suitable\
+    \ to exclude coincidental thyroid carcinoma but provides the surgeon with anatomical\
+    \ context in case of thyroid nodules or goitre."
+  uplinksToCore: "schema:QualitativeValue"
+  canonicalSymbol: "low_dose_ct_in_fch_pet_ct"
+  entityClasses:
+  - "imaging_modality"
+- id: "reduced_hospital_visits_one_stop_shop"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "QualitativeValue"
+  prefLabel: "Reduced Hospital Visits with One-Stop-Shop Strategy"
+  definition: "The one-stop-shop strategy decreases the number of hospital visits,\
+    \ which is fundamentally preferable in terms of logistics, environmental impact,\
+    \ and interference in patients' lives."
+  uplinksToCore: "schema:QualitativeValue"
+  canonicalSymbol: "reduced_hospital_visits_one_stop_shop"
+  entityClasses:
+  - "clinical_concept"
+- id: "half_radiation_burden_one_stop_shop"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "QualitativeValue"
+  prefLabel: "Approximately Half Radiation Burden with One-Stop-Shop Strategy"
+  definition: "The one-stop-shop strategy might save approximately half the radiation\
+    \ burden compared to current best practice imaging strategy."
+  uplinksToCore: "schema:QualitativeValue"
+  canonicalSymbol: "half_radiation_burden_one_stop_shop"
+  entityClasses:
+  - "clinical_concept"
+- id: "fch_pet_ct_first_line_accuracy"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "QuantitativeValue"
+  prefLabel: "[18F]FCH PET/CT First-Line Imaging Accuracy"
+  altLabels:
+  - "base case accuracy first-line fluorocholine PET/CT"
+  broader: "fch_pet_ct"
+  definition: "Base case diagnostic accuracy of partial-body [18F]Fluorocholine PET/CT\
+    \ when used as first-line imaging for parathyroid adenoma localisation, estimated\
+    \ at 96% from limited available evidence."
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "fch_pet_ct_first_line_accuracy"
+  entityClasses:
+  - "imaging_modality"
+- id: "fch_pet_ct_second_line_accuracy"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "QuantitativeValue"
+  prefLabel: "[18F]FCH PET/CT Second-Line Imaging Accuracy"
+  altLabels:
+  - "base case accuracy second-line fluorocholine PET/CT"
+  broader: "fch_pet_ct"
+  definition: "Base case diagnostic accuracy of partial-body [18F]Fluorocholine PET/CT\
+    \ when used as second-line imaging after negative or inconclusive MIBI SPECT/CT,\
+    \ estimated at 76% from abundant available evidence."
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "fch_pet_ct_second_line_accuracy"
+  entityClasses:
+  - "imaging_modality"
+- id: "constant_exponential_hazard_rate_repeat_imaging"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "QuantitativeValue"
+  prefLabel: "Constant Exponential Hazard Rate for Repeat Imaging"
+  altLabels:
+  - "time to repeat imaging hazard assumption"
+  definition: "Model assumption that the time to repeat imaging follows a constant\
+    \ exponential hazard rate, reflecting decreasing imaging frequency once previous\
+    \ results were negative; validated against published EUROCRINE registry evidence."
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "constant_exponential_hazard_rate_repeat_imaging"
+  entityClasses:
+  - "modeling_method"
+- id: "sequential_imaging_clinical_patterns"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "rdfs:Class"
+  prefLabel: "Sequential Imaging Clinical Patterns"
+  altLabels:
+  - "multiple lines of sequential imaging"
+  definition: "Clinical patterns analysing multiple lines of sequential imaging rather\
+    \ than stand-alone imaging, required for comprehensive evidence base for guideline\
+    \ improvement in parathyroid localisation."
+  uplinksToCore: "schema:rdfs:Class"
+  canonicalSymbol: "sequential_imaging_clinical_patterns"
+  entityClasses:
+  - "clinical_concept"
+- id: "supplementary_file_1"
+  ontologyKind: "INDIVIDUAL"
+  schemaTypes:
+  - "MediaObject"
+  prefLabel: "Supplementary File 1"
+  definition: "Electronic supplementary material file 1 (PDF, 209 KB) associated with\
+    \ this cost-effectiveness study."
+  uplinksToCore: "schema:MediaObject"
+  canonicalSymbol: "supplementary_file_1"
+  entityClasses:
+  - "reporting_standard"
+- id: "supplementary_file_2"
+  ontologyKind: "INDIVIDUAL"
+  schemaTypes:
+  - "MediaObject"
+  prefLabel: "Supplementary File 2"
+  definition: "Electronic supplementary material file 2 (PDF, 156 KB) associated with\
+    \ this cost-effectiveness study."
+  uplinksToCore: "schema:MediaObject"
+  canonicalSymbol: "supplementary_file_2"
+  entityClasses:
+  - "reporting_standard"
+- id: "supplementary_file_3"
+  ontologyKind: "INDIVIDUAL"
+  schemaTypes:
+  - "MediaObject"
+  prefLabel: "Supplementary File 3"
+  definition: "Electronic supplementary material file 3 (PDF, 295 KB) associated with\
+    \ this cost-effectiveness study."
+  uplinksToCore: "schema:MediaObject"
+  canonicalSymbol: "supplementary_file_3"
+  entityClasses:
+  - "reporting_standard"
+- id: "supplementary_file_4"
+  ontologyKind: "INDIVIDUAL"
+  schemaTypes:
+  - "MediaObject"
+  prefLabel: "Supplementary File 4"
+  definition: "Electronic supplementary material file 4 (PDF, 712 KB) associated with\
+    \ this cost-effectiveness study."
+  uplinksToCore: "schema:MediaObject"
+  canonicalSymbol: "supplementary_file_4"
+  entityClasses:
+  - "reporting_standard"
+- id: "supplementary_file_5"
+  ontologyKind: "INDIVIDUAL"
+  schemaTypes:
+  - "MediaObject"
+  prefLabel: "Supplementary File 5"
+  definition: "Electronic supplementary material file 5 (PDF, 786 KB) associated with\
+    \ this cost-effectiveness study."
+  uplinksToCore: "schema:MediaObject"
+  canonicalSymbol: "supplementary_file_5"
+  entityClasses:
+  - "reporting_standard"
+- id: "health_state_model_phpt"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "ModelComponent"
+  prefLabel: "PHPT Health State Model"
+  altLabels:
+  - "five health states cohort-level state transition model"
+  broader: "cohort_level_state_transition_model"
+  definition: "State-transition structure comprising five health states representing\
+    \ patients' hospital journeys after biochemically diagnosed primary hyperparathyroidism,\
+    \ with transition probabilities evaluated at each 12-month cycle length."
+  uplinksToCore: "schema:ModelComponent"
+  canonicalSymbol: "health_state_model_phpt"
+  entityClasses:
+  - "modeling_method"
+- id: "mip_conversion_pathway"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "ClinicalPathway"
+  prefLabel: "MIP Conversion Pathway"
+  altLabels:
+  - "direct conversion minimally invasive parathyroidectomy explorative neck dissection"
+  broader: "minimally_invasive_parathyroidectomy"
+  definition: "Intraoperative surgical pathway where minimally invasive parathyroidectomy\
+    \ is immediately converted to explorative neck dissection based on intraoperative\
+    \ parathyroid hormone monitoring results during surgery."
+  uplinksToCore: "schema:ClinicalPathway"
+  canonicalSymbol: "mip_conversion_pathway"
+  entityClasses:
+  - "surgical_procedure"
+  - "monitoring_procedure"
+- id: "secondary_disorders_health_states"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "HealthCondition"
+  prefLabel: "Secondary Disorders Health States"
+  altLabels:
+  - "neurological cardiovascular bone renal events phpt"
+  broader: "secondary_disorders_phpt"
+  definition: "Health states within the cohort-level state transition model capturing\
+    \ secondary disorders including neurological, cardiovascular, bone, and renal\
+    \ events causing increased morbidity and decreased quality of life in patients\
+    \ with persistent hyperparathyroidism."
+  uplinksToCore: "schema:HealthCondition"
+  canonicalSymbol: "secondary_disorders_health_states"
+  entityClasses:
+  - "clinical_concept"
+  - "symptom"
+- id: "biochemical_diagnosis_phpt"
+  uplinksToCore: "schema:MedicalEntity"
+- id: "mip"
+  uplinksToCore: "schema:MedicalEntity"
+- id: "study"
+  uplinksToCore: "schema:MedicalEntity"
+- id: "base_case_fch_pet_ct_tariff"
+  uplinksToCore: "schema:MedicalEntity"
+- id: "base_case_mibi_spect_ct_sensitivity"
+  uplinksToCore: "schema:MedicalEntity"
+- id: "icer_with_radiation_disutility"
+  uplinksToCore: "schema:MedicalEntity"
+- id: "icer_with_logistics_disutility"
+  uplinksToCore: "schema:MedicalEntity"
 - id: "humans"
   schemaTypes:
   - "MedicalEntity"
@@ -951,6 +1408,24 @@ entities:
   canonicalSymbol: "humans"
   codes:
   - "mesh:D006801"
+- id: "n91_bdp6_h0_x"
+  schemaTypes:
+  - "MedicalEntity"
+  prefLabel: "N91BDP6H0X"
+  altLabels:
+  - "Choline"
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "n91_bdp6_h0_x"
+  codes:
+  - "mesh:D002794"
+- id: "cost_benefit_analysis"
+  schemaTypes:
+  - "MedicalEntity"
+  prefLabel: "Cost-Benefit Analysis"
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "cost_benefit_analysis"
+  codes:
+  - "mesh:D003362"
 - id: "positron_emission_tomography_computed_tomography"
   schemaTypes:
   - "MedicalEntity"
@@ -959,200 +1434,631 @@ entities:
   canonicalSymbol: "positron_emission_tomography_computed_tomography"
   codes:
   - "mesh:D000072078"
+- id: "parathyroid_neoplasms"
+  schemaTypes:
+  - "MedicalEntity"
+  prefLabel: "Parathyroid Neoplasms"
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "parathyroid_neoplasms"
+  codes:
+  - "mesh:D010282"
+- id: "adenoma"
+  schemaTypes:
+  - "MedicalEntity"
+  prefLabel: "Adenoma"
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "adenoma"
+  codes:
+  - "mesh:D000236"
+- id: "thyroid_and_parathyroid_surgery"
+  schemaTypes:
+  - "MedicalEntity"
+  prefLabel: "Thyroid and Parathyroid Surgery"
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "thyroid_and_parathyroid_surgery"
+  sameAs:
+  - "openalex:T11728"
 relations:
-- id: "caused_by"
-  prefLabel: "caused_by"
-  altLabels:
-  - "etiology of"
-  mapsToCoreRelation: "PRODUCED_BY"
-  domainClass: "primary_hyperparathyroidism"
-  rangeClass: "parathyroid_neoplasm"
-  evidenceQuote: "This is caused by a solitary parathyroid adenoma in 85% of cases,\
-    \ by parathyroid hyperplasia in 10% of cases, by multiple adenomas in 5% of cases\
-    \ and by parathyroid carcinoma in less than 1% of cases [1–4]."
-- id: "localises_lesion"
-  prefLabel: "localises_lesion"
-  altLabels:
-  - "detects lesion"
-  - "localises"
+- id: "fch_pet_ct_targets_parathyroid_adenoma"
+  prefLabel: "FCH PET/CT targets parathyroid adenoma localisation"
   mapsToCoreRelation: "TARGETS"
-  domainClass: "preoperative_imaging_modality"
+  domainClass: "fch_pet_ct"
   rangeClass: "parathyroid_adenoma"
-  evidenceQuote: "Imaging is used to localise the enlarged parathyroids and to determine\
-    \ the optimal surgical approach."
-- id: "uses_radiopharmaceutical"
-  prefLabel: "uses_radiopharmaceutical"
-  altLabels:
-  - "uses tracer"
-  mapsToCoreRelation: "USES_TOOL"
-  domainClass: "preoperative_imaging_modality"
-  rangeClass: "fluorocholine"
-  functional: true
-  evidenceQuote: "parathyroid scintigraphy with 2-phase single-photon emission computed\
-    \ tomography and computed tomography (SPECT/CT) using [99mTc]Tc-methoxy isobutyl\
-    \ isonitrile (MIBI) as radiopharmaceutical [9, 10]."
-- id: "uses_imaging_modality"
-  prefLabel: "uses_imaging_modality"
-  altLabels:
-  - "includes imaging modality"
-  mapsToCoreRelation: "HAS_PART"
-  domainClass: "preoperative_imaging_strategy"
-  rangeClass: "preoperative_imaging_modality"
-  evidenceQuote: "In current best practice, [18F]FCH PET/CT is only provided after\
-    \ negative or inconclusive US and MIBI SPECT/CT (Fig. 1a) [9, 10]."
-- id: "precedes_in_pathway"
-  prefLabel: "precedes_in_pathway"
-  altLabels:
-  - "performed before"
-  mapsToCoreRelation: "PRECEDES"
-  domainClass: "preoperative_imaging_modality"
-  rangeClass: "preoperative_imaging_modality"
-  transitive: true
-  evidenceQuote: "Currently, partial-body [18F]Fluorocholine ([18F]FCH) positron emission\
-    \ tomography and computed tomography (PET/CT) is only recommended after negative\
-    \ or inconclusive MIBI SPECT/CT [11–13]."
-- id: "omits_modality"
-  prefLabel: "omits_modality"
-  altLabels:
-  - "excludes modality"
-  - "substitutes"
-  mapsToCoreRelation: "NEGATED_BY"
-  domainClass: "preoperative_imaging_strategy"
-  rangeClass: "preoperative_imaging_modality"
-  evidenceQuote: "In the one-stop-shop strategy, conventional imaging including US\
-    \ and MIBI SPECT/CT will no longer be provided (Fig. 1b) [17, 18]."
-- id: "guides_procedure"
-  prefLabel: "guides_procedure"
-  altLabels:
-  - "enables surgery"
-  mapsToCoreRelation: "PRECEDES"
-  domainClass: "preoperative_imaging_modality"
-  rangeClass: "parathyroidectomy"
-  evidenceQuote: "Most importantly, because [18F]FCH PET/CT allows for MIP, therefore,\
-    \ trauma after surgery is generally minimal and does not lead to additional risks\
-    \ if re-intervention in the neck region (for thyroid disease) would be necessary."
-- id: "monitors_procedure"
-  prefLabel: "monitors_procedure"
-  altLabels:
-  - "intraoperatively monitors"
+- id: "mibi_spect_ct_targets_parathyroid_adenoma"
+  prefLabel: "MIBI SPECT/CT targets parathyroid adenoma localisation"
   mapsToCoreRelation: "TARGETS"
-  domainClass: "iopth_monitoring"
-  rangeClass: "parathyroidectomy"
-  evidenceQuote: "The first treatment setting consists of MIP with ioPTH monitoring\
-    \ in case of positive imaging results and explorative neck dissection with ioPTH\
-    \ monitoring in case of negative or inconclusive imaging results, referred to\
-    \ as the ioPTH-monitored treatment setting (Fig. 2a)."
-- id: "converts_to_procedure"
-  prefLabel: "converts_to_procedure"
-  altLabels:
-  - "escalates to"
+  domainClass: "mibi_spect_ct"
+  rangeClass: "parathyroid_adenoma"
+- id: "one_stop_shop_strategy_is_a"
+  prefLabel: "is a type of"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "one_stop_shop_imaging_strategy"
+  rangeClass: "fch_pet_ct"
+- id: "phpt_causes_parathyroid_adenoma"
+  prefLabel: "causes parathyroid adenoma"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "primary_hyperparathyroidism"
+  rangeClass: "parathyroid_adenoma"
+- id: "cost_effectiveness_assessment_uses_qaly"
+  prefLabel: "uses QALY metric"
+  mapsToCoreRelation: "HAS_METRIC_VALUE"
+  domainClass: "incremental_net_monetary_benefit"
+  rangeClass: "quality_adjusted_life_year"
+- id: "model_evaluates_imaging_strategies"
+  prefLabel: "evaluates imaging strategies"
+  mapsToCoreRelation: "USES_TOOL"
+  domainClass: "cohort_level_state_transition_model"
+  rangeClass: "one_stop_shop_imaging_strategy"
+- id: "phpt_caused_by_parathyroid_adenoma"
+  prefLabel: "PHPT caused by parathyroid adenoma"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "primary_hyperparathyroidism"
+  rangeClass: "parathyroid_adenoma"
+- id: "one_stop_shop_uses_fch_pet_ct"
+  prefLabel: "One-stop-shop strategy uses [18F]FCH PET/CT"
+  mapsToCoreRelation: "USES_TOOL"
+  domainClass: "one_stop_shop_imaging_strategy"
+  rangeClass: "fch_pet_ct"
+- id: "current_best_practice_uses_mibi_then_fch"
+  prefLabel: "Current best practice uses MIBI SPECT/CT then conditional FCH PET/CT"
+  mapsToCoreRelation: "USES_TOOL"
+  domainClass: "current_best_practice_imaging_strategy"
+  rangeClass: "mibi_spect_ct"
+- id: "iopth_monitored_setting_includes_mip"
+  prefLabel: "ioPTH-monitored setting includes MIP"
+  mapsToCoreRelation: "CONTAINS_COMPONENT"
+  domainClass: "treatment_setting"
+  rangeClass: "minimally_invasive_parathyroidectomy"
+- id: "mip_can_convert_to_explorative"
+  prefLabel: "MIP can convert to explorative neck dissection"
   mapsToCoreRelation: "PRECEDES"
   domainClass: "minimally_invasive_parathyroidectomy"
   rangeClass: "explorative_neck_dissection"
-  evidenceQuote: "In this setting, MIP might be directly converted to explorative\
-    \ neck dissection based on ioPTH monitoring."
-- id: "treats_condition"
-  prefLabel: "treats_condition"
-  altLabels:
-  - "manages condition"
-  - "cures"
+- id: "inmb_depends_on_qaly_and_costs"
+  prefLabel: "INMB depends on QALYs and costs"
+  mapsToCoreRelation: "DEPENDS_ON"
+  domainClass: "incremental_net_monetary_benefit"
+  rangeClass: "quality_adjusted_life_year"
+- id: "cost_effectiveness_assessed_by_cstm"
+  prefLabel: "cost-effectiveness assessed by cSTM"
+  mapsToCoreRelation: "USES_TOOL"
+  domainClass: "assess_cost_effectiveness_of_imaging_strategy"
+  rangeClass: "cohort_level_state_transition_model"
+- id: "threshold_analysis_evaluates_tariff"
+  prefLabel: "Threshold analysis evaluates FCH PET/CT tariff"
+  mapsToCoreRelation: "USES_TOOL"
+  domainClass: "threshold_analysis"
+  rangeClass: "fch_pet_ct"
+- id: "threshold_analysis_evaluates_mibi_sensitivity"
+  prefLabel: "threshold analysis evaluates MIBI SPECT/CT sensitivity"
   mapsToCoreRelation: "TARGETS"
-  domainClass: "phpt_pharmacotherapy"
+  domainClass: "threshold_analysis"
+  rangeClass: "mibi_spect_ct_sensitivity"
+- id: "phpt_is_endocrine_disorder"
+  prefLabel: "PHPT is an endocrine disorder"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "primary_hyperparathyroidism"
+  rangeClass: "endocrine_disorder"
+- id: "strategy_equivalence_relation"
+  prefLabel: "strategy equivalence relation"
+  mapsToCoreRelation: "SAME_AS"
+  domainClass: "one_stop_shop_imaging_strategy"
+  rangeClass: "current_best_practice_imaging_strategy"
+  symmetric: true
+  evidenceQuote: "Both preoperative imaging strategies can be used interchangeably."
+- id: "adoption_depends_on_resources"
+  prefLabel: "adoption depends on local resources"
+  mapsToCoreRelation: "DEPENDS_ON"
+  domainClass: "one_stop_shop_imaging_strategy"
+  rangeClass: "local_resource_dependency"
+  evidenceQuote: "Daily clinical practice grounds such as available local resources\
+    \ and patient preferences should inform policy-making on whether a hospital should\
+    \ implement the one-stop-shop imaging strategy."
+- id: "adoption_depends_on_patient_preferences"
+  prefLabel: "adoption depends on patient preferences"
+  mapsToCoreRelation: "DEPENDS_ON"
+  domainClass: "one_stop_shop_imaging_strategy"
+  rangeClass: "patient_preference_factor"
+  evidenceQuote: "Daily clinical practice grounds such as available local resources\
+    \ and patient preferences should inform policy-making on whether a hospital should\
+    \ implement the one-stop-shop imaging strategy."
+- id: "phpt_caused_by_adenoma"
+  prefLabel: "PHPT caused by parathyroid adenoma"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "primary_hyperparathyroidism"
+  rangeClass: "parathyroid_adenoma"
+- id: "phpt_caused_by_hyperplasia"
+  prefLabel: "PHPT caused by parathyroid hyperplasia"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "primary_hyperparathyroidism"
+  rangeClass: "parathyroid_hyperplasia"
+- id: "phpt_caused_by_multiple_adenomas"
+  prefLabel: "PHPT caused by multiple adenomas"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "primary_hyperparathyroidism"
+  rangeClass: "multiple_parathyroid_adenomas"
+- id: "phpt_caused_by_carcinoma"
+  prefLabel: "PHPT caused by parathyroid carcinoma"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "primary_hyperparathyroidism"
+  rangeClass: "parathyroid_carcinoma"
+- id: "phpt_results_in_neurological_symptoms"
+  prefLabel: "PHPT results in neurological symptoms"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "primary_hyperparathyroidism"
+  rangeClass: "neurological_symptoms_phpt"
+- id: "phpt_results_in_renal_events"
+  prefLabel: "PHPT results in renal events"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "primary_hyperparathyroidism"
+  rangeClass: "renal_events_phpt"
+- id: "phpt_results_in_osteoporosis"
+  prefLabel: "PHPT results in osteoporosis"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "primary_hyperparathyroidism"
+  rangeClass: "osteoporosis_with_fractures"
+- id: "adenoma_is_subtype_of_phpt"
+  prefLabel: "parathyroid adenoma is subtype of PHPT etiology"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "parathyroid_adenoma"
   rangeClass: "primary_hyperparathyroidism"
-  evidenceQuote: "PHPT can only be cured with surgery."
-- id: "diagnoses_condition"
-  prefLabel: "diagnoses_condition"
-  altLabels:
-  - "biochemically diagnoses"
-  mapsToCoreRelation: "REFERS_TO"
+- id: "hyperplasia_is_subtype_of_phpt"
+  prefLabel: "parathyroid hyperplasia is subtype of PHPT etiology"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "parathyroid_hyperplasia"
+  rangeClass: "primary_hyperparathyroidism"
+- id: "carcinoma_is_differential_of_phpt"
+  prefLabel: "parathyroid carcinoma is differential exclusion of PHPT"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "parathyroid_carcinoma"
+  rangeClass: "primary_hyperparathyroidism"
+- id: "mip_targets_adenoma"
+  prefLabel: "MIP targets single parathyroid adenoma"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "minimally_invasive_parathyroidectomy"
+  rangeClass: "parathyroid_adenoma"
+- id: "neck_dissection_targets_multiglandular"
+  prefLabel: "Explorative neck dissection targets multiglandular disease"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "explorative_neck_dissection"
+  rangeClass: "multiple_parathyroid_adenomas"
+- id: "iopth_precedes_conversion_decision"
+  prefLabel: "ioPTH monitoring precedes conversion decision during surgery"
+  mapsToCoreRelation: "PRECEDES"
+  domainClass: "iopth_monitoring"
+  rangeClass: "explorative_neck_dissection"
+- id: "current_best_practice_uses_us"
+  prefLabel: "Current best practice uses cervical ultrasonography"
+  mapsToCoreRelation: "USES_TOOL"
+  domainClass: "current_best_practice_imaging_strategy"
+  rangeClass: "cervical_ultrasonography"
+- id: "fch_pet_ct_diagnoses_phpt"
+  prefLabel: "[18F]FCH PET/CT diagnoses PHPT"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "fch_pet_ct"
+  rangeClass: "primary_hyperparathyroidism"
+- id: "mibi_spect_ct_diagnoses_phpt"
+  prefLabel: "MIBI SPECT/CT diagnoses PHPT"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "mibi_spect_ct"
+  rangeClass: "primary_hyperparathyroidism"
+- id: "persistent_hpt_complication_of_surgery"
+  prefLabel: "Persistent hyperparathyroidism is complication of surgery"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "minimally_invasive_parathyroidectomy"
+  rangeClass: "persistent_hyperparathyroidism"
+- id: "hypoparathyroidism_complication_of_neck_dissection"
+  prefLabel: "Hypoparathyroidism is complication of explorative neck dissection"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "explorative_neck_dissection"
+  rangeClass: "hypoparathyroidism"
+- id: "mip_reduces_hypoparathyroidism_risk"
+  prefLabel: "MIP reduces risk of hypoparathyroidism"
+  mapsToCoreRelation: "NEGATED_BY"
+  domainClass: "hypoparathyroidism"
+  rangeClass: "minimally_invasive_parathyroidectomy"
+- id: "pth_measured_by_biochemical_testing"
+  prefLabel: "PTH measured by biochemical testing for PHPT diagnosis"
+  mapsToCoreRelation: "PARAMETER_OF"
   domainClass: "parathyroid_hormone"
   rangeClass: "primary_hyperparathyroidism"
-  evidenceQuote: "The hallmark of diagnosing PHPT is biochemical testing indicating\
-    \ an inappropriate PTH response with respect to the serum calcium level."
-- id: "may_progress_to"
-  prefLabel: "may_progress_to"
-  altLabels:
-  - "causes complication"
+- id: "serum_calcium_context_for_pth"
+  prefLabel: "Serum calcium provides context for interpreting PTH levels"
+  mapsToCoreRelation: "DEPENDS_ON"
+  domainClass: "parathyroid_hormone"
+  rangeClass: "serum_calcium"
+- id: "cost_effectiveness_assessed_by_inmb"
+  prefLabel: "Cost-effectiveness assessed by incremental net monetary benefit"
+  mapsToCoreRelation: "HAS_METRIC_VALUE"
+  domainClass: "one_stop_shop_imaging_strategy"
+  rangeClass: "incremental_net_monetary_benefit"
+- id: "qaly_used_in_cost_effectiveness"
+  prefLabel: "QALY used in cost-effectiveness evaluation"
+  mapsToCoreRelation: "HAS_METRIC_VALUE"
+  domainClass: "incremental_net_monetary_benefit"
+  rangeClass: "quality_adjusted_life_year"
+- id: "cstm_models_both_strategies"
+  prefLabel: "Cohort-level state transition model models both imaging strategies"
+  mapsToCoreRelation: "USES_TOOL"
+  domainClass: "one_stop_shop_imaging_strategy"
+  rangeClass: "cohort_level_state_transition_model"
+- id: "strategies_are_interchangeable"
+  prefLabel: "Both imaging strategies are interchangeable"
+  mapsToCoreRelation: "SAME_AS"
+  domainClass: "one_stop_shop_imaging_strategy"
+  rangeClass: "current_best_practice_imaging_strategy"
+  symmetric: true
+- id: "strategy_choice_depends_on_resources"
+  prefLabel: "Strategy choice depends on local resources"
+  mapsToCoreRelation: "DEPENDS_ON"
+  domainClass: "one_stop_shop_imaging_strategy"
+  rangeClass: "local_resource_dependency"
+- id: "strategy_choice_depends_on_preferences"
+  prefLabel: "Strategy choice depends on patient preferences"
+  mapsToCoreRelation: "DEPENDS_ON"
+  domainClass: "one_stop_shop_imaging_strategy"
+  rangeClass: "patient_preference_factor"
+- id: "secondary_disorders_part_of_persistent_hpt"
+  prefLabel: "Secondary disorders are part of persistent hyperparathyroidism"
+  mapsToCoreRelation: "PART_OF"
+  domainClass: "secondary_disorders_phpt"
+  rangeClass: "persistent_hyperparathyroidism"
+- id: "evidence_from_eurocrine"
+  prefLabel: "Clinical evidence based on EUROCRINE registry"
+  mapsToCoreRelation: "RESOURCE_LOCATOR"
+  domainClass: "cohort_level_state_transition_model"
+  rangeClass: "eurocrine_registry"
+- id: "study_follows_cheers"
+  prefLabel: "Study reported following CHEERS standards"
+  mapsToCoreRelation: "GOVERNED_BY_RULE"
+  domainClass: "cohort_level_state_transition_model"
+  rangeClass: "cheers_reporting_standard"
+- id: "hospital_perspective_governs_costs"
+  prefLabel: "Hospital perspective adopted for cost analysis"
+  mapsToCoreRelation: "GOVERNED_BY_RULE"
+  domainClass: "incremental_net_monetary_benefit"
+  rangeClass: "hospital_perspective"
+- id: "positive_imaging_enables_mip"
+  prefLabel: "positive imaging enables MIP"
   mapsToCoreRelation: "PRECEDES"
+  domainClass: "fch_pet_ct"
+  rangeClass: "minimally_invasive_parathyroidectomy"
+  evidenceQuote: "The first treatment setting consists of MIP with ioPTH monitoring\
+    \ in case of positive imaging results."
+- id: "negative_imaging_routes_to_exploration_or_pharmacotherapy"
+  prefLabel: "negative imaging routes to exploration or pharmacotherapy"
+  mapsToCoreRelation: "PRECEDES"
+  domainClass: "mibi_spect_ct"
+  rangeClass: "explorative_neck_dissection"
+  evidenceQuote: "explorative neck dissection with ioPTH monitoring in case of negative\
+    \ or inconclusive imaging results"
+- id: "iopth_triggers_conversion"
+  prefLabel: "ioPTH monitoring triggers conversion"
+  mapsToCoreRelation: "GOVERNED_BY_RULE"
+  domainClass: "mip_conversion_to_neck_dissection"
+  rangeClass: "iopth_monitoring"
+  evidenceQuote: "MIP might be directly converted to explorative neck dissection based\
+    \ on ioPTH monitoring."
+- id: "persistent_hphp_causes_secondary_disorders"
+  prefLabel: "persistent hyperparathyroidism causes secondary disorders"
+  mapsToCoreRelation: "HAS_CONDITION"
   domainClass: "persistent_hyperparathyroidism"
-  rangeClass: "phpt_secondary_disorder"
-  transitive: true
+  rangeClass: "secondary_disorders_phpt"
   evidenceQuote: "A subgroup of these patients will develop secondary disorders including\
     \ neurological, cardiovascular, bone and renal events causing increased morbidity\
     \ and decreased QoL."
-- id: "evaluates_strategy"
-  prefLabel: "evaluates_strategy"
-  altLabels:
-  - "simulates strategy"
+- id: "persistent_hphp_treated_with_pharmacotherapy"
+  prefLabel: "persistent hyperparathyroidism treated with pharmacotherapy"
   mapsToCoreRelation: "TARGETS"
-  domainClass: "cohort_state_transition_model"
-  rangeClass: "preoperative_imaging_strategy"
-  evidenceQuote: "We developed a cohort-level state transition model (cSTM) to evaluate\
-    \ the long-term health effects and costs of current best practice compared to\
-    \ the one-stop-shop imaging strategy."
-- id: "produces_metric"
-  prefLabel: "produces_metric"
-  altLabels:
-  - "outputs metric"
-  mapsToCoreRelation: "HAS_METRIC_VALUE"
-  domainClass: "cost_effectiveness_analysis"
-  rangeClass: "net_monetary_benefit"
-  evidenceQuote: "The incremental net monetary benefit and cost for each quality-adjusted\
-    \ life year were estimated."
-- id: "depends_on_parameter"
-  prefLabel: "depends_on_parameter"
-  altLabels:
-  - "calculated from"
-  mapsToCoreRelation: "DEPENDS_ON"
-  domainClass: "net_monetary_benefit"
-  rangeClass: "willingness_to_pay"
-  evidenceQuote: "The NMB was calculated by multiplying the QALYs by the willingness-to-pay\
-    \ (WTP) per QALY and subtracting the costs."
-- id: "includes_intervention"
-  prefLabel: "includes_intervention"
-  altLabels:
-  - "comprises intervention"
+  domainClass: "pharmacotherapy_management"
+  rangeClass: "persistent_hyperparathyroidism"
+  evidenceQuote: "patients experience persistent hyperparathyroidism treated pharmacologically\
+    \ or symptomatically including active management of serum calcium concentrations\
+    \ and bone density with routine vitamin D supplementation and medication such\
+    \ as bisphosphonates, denosumab or calcimimetics."
+- id: "one_stop_shop_omits_conventional_imaging"
+  prefLabel: "one-stop-shop strategy omits conventional imaging"
+  mapsToCoreRelation: "NEGATED_BY"
+  domainClass: "cervical_ultrasonography"
+  rangeClass: "one_stop_shop_imaging_strategy"
+  evidenceQuote: "In the one-stop-shop strategy, conventional imaging including US\
+    \ and MIBI SPECT/CT will no longer be provided."
+- id: "current_best_practice_sequences_fch_after_mibi"
+  prefLabel: "current best practice sequences FCH PET/CT after MIBI SPECT/CT"
+  mapsToCoreRelation: "PRECEDES"
+  domainClass: "mibi_spect_ct"
+  rangeClass: "fch_pet_ct"
+  evidenceQuote: "In current best practice, [18F]FCH PET/CT is only provided after\
+    \ negative or inconclusive US and MIBI SPECT/CT."
+- id: "traditional_setting_negative_routes_to_pharmacotherapy"
+  prefLabel: "traditional setting negative imaging routes to pharmacotherapy"
+  mapsToCoreRelation: "PRECEDES"
+  domainClass: "pharmacotherapy_management"
+  rangeClass: "negative_or_inconclusive"
+  evidenceQuote: "The second treatment setting consists of MIP without ioPTH monitoring\
+    \ in case of positive imaging results and pharmacotherapy in case of negative\
+    \ or inconclusive imaging results."
+- id: "nmb_composed_of_qalys_and_costs"
+  prefLabel: "NMB composed of QALYs and costs"
   mapsToCoreRelation: "HAS_PART"
-  domainClass: "phpt_treatment_setting"
-  rangeClass: "parathyroidectomy"
-  evidenceQuote: "Depending on the imaging result and treatment setting, patients\
-    \ receive MIP, explorative neck dissection, pharmacotherapy or active surveillance."
-- id: "associated_with_disutility"
-  prefLabel: "associated_with_disutility"
-  altLabels:
-  - "incurs disutility"
+  domainClass: "incremental_net_monetary_benefit"
+  rangeClass: "quality_adjusted_life_year"
+- id: "icer_derived_from_costs_and_qalys"
+  prefLabel: "ICER derived from costs and QALYs"
+  mapsToCoreRelation: "PRODUCED_BY"
+  domainClass: "incremental_cost_effectiveness_ratio"
+  rangeClass: "incremental_net_monetary_benefit"
+- id: "monte_carlo_produces_ceac"
+  prefLabel: "Monte Carlo simulation produces CEAC"
+  mapsToCoreRelation: "PRODUCED_BY"
+  domainClass: "cost_effectiveness_acceptability_curve"
+  rangeClass: "monte_carlo_simulation"
+- id: "monte_carlo_produces_cost_effectiveness_plane"
+  prefLabel: "Monte Carlo simulation produces cost-effectiveness plane"
+  mapsToCoreRelation: "PRODUCED_BY"
+  domainClass: "cost_effectiveness_plane"
+  rangeClass: "monte_carlo_simulation"
+- id: "scanner_utilisation_depends_on_conventional_imaging_failure"
+  prefLabel: "Scanner utilisation depends on conventional imaging failure probability"
+  mapsToCoreRelation: "DEPENDS_ON"
+  domainClass: "fch_pet_ct_scanner_utilisation"
+  rangeClass: "probability_negative_inconclusive_conventional_imaging"
+- id: "qaly_discount_rate_applied_to_utilities"
+  prefLabel: "QALY discount rate applied to utilities"
+  mapsToCoreRelation: "GOVERNED_BY_RULE"
+  domainClass: "quality_adjusted_life_year"
+  rangeClass: "qaly_discount_rate"
+- id: "cost_discount_rate_applied_to_costs"
+  prefLabel: "Cost discount rate applied to future costs"
+  mapsToCoreRelation: "GOVERNED_BY_RULE"
+  domainClass: "incremental_net_monetary_benefit"
+  rangeClass: "cost_discount_rate"
+- id: "transition_probabilities_depend_on_age_mortality"
+  prefLabel: "Transition probabilities depend on age-dependent background mortality"
+  mapsToCoreRelation: "DEPENDS_ON"
+  domainClass: "cohort_level_state_transition_model"
+  rangeClass: "age_dependent_background_mortality"
+- id: "transition_probabilities_depend_on_state_residence_time"
+  prefLabel: "Transition probabilities depend on state-residence time"
+  mapsToCoreRelation: "DEPENDS_ON"
+  domainClass: "cohort_level_state_transition_model"
+  rangeClass: "state_residence_time_dependency"
+- id: "costs_gathered_from_dutch_tariffs"
+  prefLabel: "Costs gathered from Dutch healthcare authority tariffs"
+  mapsToCoreRelation: "RESOURCE_LOCATOR"
+  domainClass: "hospital_perspective"
+  rangeClass: "dutch_healthcare_authority_tariffs"
+- id: "utilities_from_eq_5d"
+  prefLabel: "Utilities sourced from EQ-5D instrument"
+  mapsToCoreRelation: "RESOURCE_LOCATOR"
+  domainClass: "quality_adjusted_life_year"
+  rangeClass: "eq_5d_utility_instrument"
+- id: "mortality_rates_from_statistics_netherlands"
+  prefLabel: "Mortality rates retrieved from Statistics Netherlands"
+  mapsToCoreRelation: "RESOURCE_LOCATOR"
+  domainClass: "age_dependent_background_mortality"
+  rangeClass: "statistics_netherlands_mortality_data"
+- id: "planar_scintigraphy_is_part_of_current_best_practice"
+  prefLabel: "Planar parathyroid scintigraphy is part of current best practice"
+  mapsToCoreRelation: "PART_OF"
+  domainClass: "planar_parathyroid_scintigraphy"
+  rangeClass: "current_best_practice_imaging_strategy"
+- id: "cost_effectiveness_verdict_uses_nmb"
+  prefLabel: "Cost-effectiveness verdict uses NMB"
+  mapsToCoreRelation: "USES_TOOL"
+  domainClass: "cost_effectiveness_verdict"
+  rangeClass: "incremental_net_monetary_benefit"
+- id: "cost_effectiveness_verdict_uses_icer"
+  prefLabel: "Cost-effectiveness verdict uses ICER"
+  mapsToCoreRelation: "USES_TOOL"
+  domainClass: "cost_effectiveness_verdict"
+  rangeClass: "incremental_cost_effectiveness_ratio"
+- id: "ceac_visualises_cost_effectiveness_probability"
+  prefLabel: "CEAC visualises cost-effectiveness probability"
+  mapsToCoreRelation: "REFERS_TO"
+  domainClass: "cost_effectiveness_acceptability_curve"
+  rangeClass: "cost_effectiveness_verdict"
+- id: "mip_conversion_probability_parameter_of_iopth_setting"
+  prefLabel: "MIP conversion probability is parameter of ioPTH-monitored setting"
+  mapsToCoreRelation: "PARAMETER_OF"
+  domainClass: "base_case_probability_mip_conversion"
+  rangeClass: "iopth_monitoring"
+- id: "tariff_breakpoint_determines_cost_effectiveness"
+  prefLabel: "tariff breakpoint determines cost effectiveness"
+  mapsToCoreRelation: "GOVERNED_BY_RULE"
+  domainClass: "local_fch_pet_ct_tariff"
+  rangeClass: "cost_effectiveness_verdict"
+  evidenceQuote: "the one-stop-shop strategy was cost-effective when the base case\
+    \ tariff of partial-body [18F]FCH PET/CT (€965) decreased by at least €80 (8.3%)\
+    \ resulting in a suggested tariff of €885"
+- id: "mibi_sensitivity_breakpoint_determines_cost_effectiveness"
+  prefLabel: "MIBI sensitivity breakpoint determines cost effectiveness"
+  mapsToCoreRelation: "GOVERNED_BY_RULE"
+  domainClass: "mibi_spect_ct_sensitivity"
+  rangeClass: "cost_effectiveness_verdict"
+  evidenceQuote: "the one-stop-shop strategy was cost-effective when the base case\
+    \ sensitivity of MIBI SPECT/CT (79.6%) decreased to sensitivity values lower than\
+    \ 78%"
+- id: "disutility_radiation_burden_affects_icer"
+  prefLabel: "radiation burden disutility affects ICER"
+  mapsToCoreRelation: "PARAMETER_OF"
+  domainClass: "disutility_radiation_burden"
+  rangeClass: "incremental_cost_effectiveness_ratio"
+  evidenceQuote: "If incorporating a disutility for radiation burden, the expected\
+    \ ICER was €48,092 and the probability of the one-stop-shop strategy being cost-effective\
+    \ was 52% at the most accepted WTP threshold of €50,000 per QALY"
+- id: "disutility_challenging_logistics_affects_icer"
+  prefLabel: "challenging logistics disutility affects ICER"
+  mapsToCoreRelation: "PARAMETER_OF"
+  domainClass: "disutility_challenging_logistics"
+  rangeClass: "incremental_cost_effectiveness_ratio"
+  evidenceQuote: "If incorporating a disutility for challenging logistics, the expected\
+    \ ICER was €24,046 and the probability of the one-stop-shop strategy being cost-effective\
+    \ was 66% at the most accepted WTP threshold of €50,000 per QALY"
+- id: "decision_curve_depicts_tariff_threshold"
+  prefLabel: "decision curve depicts tariff threshold"
+  mapsToCoreRelation: "REFERS_TO"
+  domainClass: "decision_curve_analysis"
+  rangeClass: "tariff_cost_effectiveness_breakpoint"
+- id: "decision_curve_depicts_sensitivity_threshold"
+  prefLabel: "decision curve depicts sensitivity threshold"
+  mapsToCoreRelation: "REFERS_TO"
+  domainClass: "decision_curve_analysis"
+  rangeClass: "mibi_sensitivity_cost_effectiveness_breakpoint"
+- id: "one_way_sensitivity_analyzes_all_parameters"
+  prefLabel: "one-way sensitivity analysis evaluates all model parameters"
+  mapsToCoreRelation: "USES_TOOL"
+  domainClass: "one_way_sensitivity_analysis"
+  rangeClass: "cohort_level_state_transition_model"
+- id: "incremental_nmb_zero_supports_interchangeability"
+  prefLabel: "zero incremental NMB supports interchangeable use of imaging strategies"
+  mapsToCoreRelation: "SATISFIES_REQUIREMENT"
+  domainClass: "incremental_nmb_base_case_zero"
+  rangeClass: "interchangeable_imaging_strategies"
+- id: "tariff_breakpoint_is_part_of_decision_curve"
+  prefLabel: "tariff breakpoint is part of decision curve output"
+  mapsToCoreRelation: "HAS_PART"
+  domainClass: "decision_curve_analysis"
+  rangeClass: "tariff_cost_effectiveness_breakpoint"
+- id: "sensitivity_breakpoint_is_part_of_decision_curve"
+  prefLabel: "sensitivity breakpoint is part of decision curve output"
+  mapsToCoreRelation: "HAS_PART"
+  domainClass: "decision_curve_analysis"
+  rangeClass: "mibi_sensitivity_cost_effectiveness_breakpoint"
+- id: "disutility_reduces_qaly_current_best_practice"
+  prefLabel: "disutility reduces QALYs in current best practice"
+  mapsToCoreRelation: "PARAMETER_OF"
+  domainClass: "disutility_radiation_burden_scenario"
+  rangeClass: "quality_adjusted_life_year"
+  evidenceQuote: "If incorporating a disutility for radiation burden, the expected\
+    \ ICER was €48,092 and the probability of the one-stop-shop strategy being cost-effective\
+    \ was 52% at the most accepted WTP threshold of €50,000 per QALY."
+- id: "logistics_disutility_reduces_qaly_current_best_practice"
+  prefLabel: "logistics disutility reduces QALYs in current best practice"
+  mapsToCoreRelation: "PARAMETER_OF"
+  domainClass: "disutility_challenging_logistics_scenario"
+  rangeClass: "quality_adjusted_life_year"
+  evidenceQuote: "If incorporating a disutility for challenging logistics, the expected\
+    \ ICER was €24,046 and the probability of the one-stop-shop strategy being cost-effective\
+    \ was 66% at the most accepted WTP threshold of €50,000 per QALY."
+- id: "fch_pet_ct_rules_out_thyroid_cancer"
+  prefLabel: "[18F]FCH PET/CT rules out thyroid cancer"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "fch_pet_ct"
+  rangeClass: "thyroid_cancer_negative_predictive_value_fch_pet_ct"
+  evidenceQuote: "[18F]FCH PET/CT has a very high negative predictive value to rule\
+    \ out thyroid cancer"
+- id: "one_stop_shop_precedes_mip"
+  prefLabel: "one-stop-shop imaging precedes minimally invasive parathyroidectomy"
+  mapsToCoreRelation: "PRECEDES"
+  domainClass: "one_stop_shop_imaging_strategy"
+  rangeClass: "minimally_invasive_parathyroidectomy"
+  evidenceQuote: "because [18F]FCH PET/CT allows for MIP, therefore, trauma after\
+    \ surgery is generally minimal"
+- id: "standalone_model_introduces_structural_uncertainty"
+  prefLabel: "stand-alone imaging model introduces structural uncertainty"
+  mapsToCoreRelation: "PRODUCED_BY"
+  domainClass: "structural_uncertainty_stand_alone_vs_sequential_imaging"
+  rangeClass: "cohort_level_state_transition_model"
+  evidenceQuote: "Where models focus on stand-alone imaging without consideration\
+    \ of sequential imaging, there is a profound source of structural uncertainty\
+    \ implying that the cost-effectiveness of imaging across the PHPT care pathway\
+    \ remains uncertain"
+- id: "one_stop_shop_has_part_reduced_visits"
+  prefLabel: "one-stop-shop strategy contains reduced hospital visits"
+  mapsToCoreRelation: "HAS_PART"
+  domainClass: "one_stop_shop_imaging_strategy"
+  rangeClass: "reduced_hospital_visits_one_stop_shop"
+- id: "one_stop_shop_has_half_radiation_burden"
+  prefLabel: "one-stop-shop strategy has approximately half radiation burden"
   mapsToCoreRelation: "HAS_ATTRIBUTE"
-  domainClass: "current_best_practice_strategy"
-  rangeClass: "radiation_burden_disutility"
-  evidenceQuote: "First, we assigned a fixed disutility of 0.005 to patients receiving\
-    \ both MIBI SPECT/CT and [18F]FCH PET/CT to account for patient radiation burden\
-    \ [51]."
+  domainClass: "one_stop_shop_imaging_strategy"
+  rangeClass: "half_radiation_burden_one_stop_shop"
+- id: "low_dose_ct_provides_anatomical_context"
+  prefLabel: "low-dose CT provides anatomical context for surgeon"
+  mapsToCoreRelation: "PROPERTY_OF"
+  domainClass: "low_dose_ct_in_fch_pet_ct"
+  rangeClass: "fch_pet_ct"
+- id: "first_line_accuracy_superior_to_second_line"
+  prefLabel: "first-line accuracy superior to second-line"
+  mapsToCoreRelation: "HAS_ATTRIBUTE"
+  domainClass: "fch_pet_ct_first_line_accuracy"
+  rangeClass: "fch_pet_ct_second_line_accuracy"
+  functional: true
+  evidenceQuote: "Where there was abundant evidence available to properly estimate\
+    \ the performance of [18F]FCH PET/CT as second-line imaging (base case accuracy\
+    \ of 76% used for simulations), limited evidence was available of [18F]FCH PET/CT\
+    \ as first-line imaging (base case accuracy of 96% used for simulations)."
+- id: "repeat_imaging_validated_by_eurocrine"
+  prefLabel: "repeat imaging hazard rate validated by EUROCRINE"
+  mapsToCoreRelation: "REFERS_TO"
+  domainClass: "constant_exponential_hazard_rate_repeat_imaging"
+  rangeClass: "eurocrine_registry"
+  evidenceQuote: "The time to repeat imaging was found to be comparable with published\
+    \ EUROCRINE evidence."
+- id: "guideline_revision_requires_sequential_patterns"
+  prefLabel: "guideline revision requires sequential imaging patterns"
+  mapsToCoreRelation: "DEPENDS_ON"
+  domainClass: "sequential_imaging_clinical_patterns"
+  rangeClass: "one_stop_shop_imaging_strategy"
+  evidenceQuote: "Additional studies, preferably based on data from randomised clinical\
+    \ trials and analysing clinical patterns across multiple lines of sequential imaging\
+    \ rather than stand-alone imaging, are required to reach a comprehensive evidence\
+    \ base for guideline improvement."
+- id: "supplementary_files_part_of_study"
+  prefLabel: "supplementary files part of study"
+  mapsToCoreRelation: "PART_OF"
+  domainClass: "supplementary_file_1"
+  rangeClass: "cohort_level_state_transition_model"
+- id: "treatment_setting_contains_health_states"
+  prefLabel: "treatment setting contains health states"
+  mapsToCoreRelation: "CONTAINS"
+  domainClass: "treatment_setting"
+  rangeClass: "health_state_model_phpt"
+  evidenceQuote: "In both settings, five health states (ovals), several transition\
+    \ probabilities after each 12-month cycle length (arrows) and multiple lines of\
+    \ imaging and treatments (boxes) that patients may receive during their hospital\
+    \ journey are included."
+- id: "iopth_monitored_enables_mip_conversion"
+  prefLabel: "ioPTH-monitored enables MIP conversion"
+  mapsToCoreRelation: "PRECEDES"
+  domainClass: "iopth_monitoring"
+  rangeClass: "mip_conversion_pathway"
+  evidenceQuote: "MIP might be directly converted to explorative neck dissection based\
+    \ on ioPTH monitoring."
+- id: "persistent_hyperparathyroidism_causes_secondary_disorders"
+  prefLabel: "persistent hyperparathyroidism causes secondary disorders"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "persistent_hyperparathyroidism"
+  rangeClass: "secondary_disorders_health_states"
+  evidenceQuote: "Secondary disorders include neurological, cardiovascular, bone and\
+    \ renal events causing increased morbidity and decreased QoL."
 taxonomies:
-- domainId: "medicine"
+- domainId: "endocrinology"
   parentDomain: "medical"
   jsonLdType: "schema:MedicalSpecialty"
-  definition: "Clinical medicine encompassing diagnosis, imaging, surgical, and pharmacological\
-    \ management of human disease."
-- domainId: "medical:endocrinology"
+  definition: "Medical specialty dealing with hormonal disorders including parathyroid\
+    \ diseases such as primary hyperparathyroidism."
+- domainId: "medicine:endocrinology"
   parentDomain: "medical"
   jsonLdType: "schema:MedicalSpecialty"
-  definition: "Endocrine and metabolic disorders including parathyroid gland pathology\
-    \ and calcium-PTH homeostasis."
-- domainId: "medical:nuclear_medicine"
+  definition: "Medical specialty dealing with hormonal disorders including parathyroid\
+    \ diseases such as primary hyperparathyroidism."
+- domainId: "medicine:parathyroid_surgery"
+  parentDomain: "medicine:endocrinology"
+  jsonLdType: "schema:MedicalSpecialty"
+  definition: "Sub-specialty focused on surgical management of parathyroid disorders\
+    \ including minimally invasive parathyroidectomy and explorative neck dissection."
+- domainId: "medicine:nuclear_medicine"
   parentDomain: "medical"
   jsonLdType: "schema:MedicalSpecialty"
-  definition: "Molecular imaging using radiopharmaceuticals such as [18F]Fluorocholine\
-    \ PET/CT and [99mTc]Tc-MIBI SPECT/CT for preoperative lesion localisation."
-- domainId: "medical:endocrine_surgery"
-  parentDomain: "medical"
-  jsonLdType: "schema:MedicalSpecialty"
-  definition: "Surgical management of endocrine organs, including minimally invasive\
-    \ parathyroidectomy and explorative neck dissection."
-- domainId: "medical:health_economics"
-  parentDomain: "medical"
-  jsonLdType: "schema:MedicalEntity"
-  definition: "Model-based cost-effectiveness evaluation of clinical diagnostic and\
-    \ treatment pathways using QALYs, ICER, and net monetary benefit."
+  definition: "Medical specialty using radioactive tracers for diagnosis and treatment,\
+    \ including [99mTc]Tc-MIBI SPECT/CT and [18F]FCH PET/CT parathyroid imaging."
+- domainId: "health_economics"
+  parentDomain: "general"
+  jsonLdType: "schema:ProfessionalService"
+  definition: "Discipline evaluating cost-effectiveness of medical interventions using\
+    \ metrics such as QALYs, ICER, and net monetary benefit from a hospital perspective."
 triples:
 - subject: "yp:pack_fch-pet-ct-one-stop-shop-cost-effectiveness-phpt-3b39eca198"
   predicate: "dc:subject"
@@ -1160,181 +2066,369 @@ triples:
   literal: false
 - subject: "yp:pack_fch-pet-ct-one-stop-shop-cost-effectiveness-phpt-3b39eca198"
   predicate: "dc:subject"
+  object: "yp:entity_n91_bdp6_h0_x"
+  literal: false
+- subject: "yp:pack_fch-pet-ct-one-stop-shop-cost-effectiveness-phpt-3b39eca198"
+  predicate: "dc:subject"
+  object: "yp:entity_cost_benefit_analysis"
+  literal: false
+- subject: "yp:pack_fch-pet-ct-one-stop-shop-cost-effectiveness-phpt-3b39eca198"
+  predicate: "dc:subject"
   object: "yp:entity_positron_emission_tomography_computed_tomography"
   literal: false
-- subject: "yp:entity_primary_hyperparathyroidism"
-  predicate: "yp:pred_caused_by"
-  object: "yp:entity_parathyroid_adenoma"
+- subject: "yp:pack_fch-pet-ct-one-stop-shop-cost-effectiveness-phpt-3b39eca198"
+  predicate: "dc:subject"
+  object: "yp:entity_parathyroid_neoplasms"
+  literal: false
+- subject: "yp:pack_fch-pet-ct-one-stop-shop-cost-effectiveness-phpt-3b39eca198"
+  predicate: "dc:subject"
+  object: "yp:entity_adenoma"
+  literal: false
+- subject: "yp:pack_fch-pet-ct-one-stop-shop-cost-effectiveness-phpt-3b39eca198"
+  predicate: "dc:subject"
+  object: "yp:entity_thyroid_and_parathyroid_surgery"
   literal: false
 - subject: "yp:entity_primary_hyperparathyroidism"
-  predicate: "yp:pred_caused_by"
-  object: "yp:entity_parathyroid_hyperplasia"
+  predicate: "yp:pred_has_entry_condition_for_model"
+  object: "yp:entity_biochemically_diagnosed_phpt"
   literal: false
 - subject: "yp:entity_primary_hyperparathyroidism"
-  predicate: "yp:pred_caused_by"
-  object: "yp:entity_parathyroid_carcinoma"
+  predicate: "yp:pred_has_etiology"
+  object: "yp:entity_autonomous_secretion_of_parathyroid_hormone"
+  literal: false
+- subject: "yp:entity_fch_pet_ct"
+  predicate: "yp:pred_superior_performance_demonstrated_by"
+  object: "network meta-analysis of 8495 patients from 119 studies"
+  literal: true
+- subject: "yp:entity_fch_pet_ct"
+  predicate: "yp:pred_currently_recommended_after"
+  object: "negative or inconclusive MIBI SPECT/CT"
+  literal: true
+- subject: "yp:entity_one_stop_shop_imaging_strategy"
+  predicate: "yp:pred_compared_against"
+  object: "yp:entity_current_best_practice_imaging_strategy"
+  literal: false
+- subject: "yp:entity_one_stop_shop_imaging_strategy"
+  predicate: "schema:procedureType"
+  object: "yp:entity_fch_pet_ct"
+  literal: false
+- subject: "yp:entity_one_stop_shop_imaging_strategy"
+  predicate: "yp:pred_same_as"
+  object: "yp:entity_current_best_practice_imaging_strategy"
+  literal: false
+- subject: "yp:entity_one_stop_shop_imaging_strategy"
+  predicate: "yp:pred_depends_on"
+  object: "yp:entity_local_resource_dependency"
+  literal: false
+- subject: "yp:entity_one_stop_shop_imaging_strategy"
+  predicate: "yp:pred_depends_on"
+  object: "yp:entity_patient_preference_factor"
+  literal: false
+- subject: "yp:entity_one_stop_shop_imaging_strategy"
+  predicate: "yp:pred_substitutes"
+  object: "conventional imaging including US and MIBI SPECT/CT"
+  literal: true
+- subject: "yp:entity_one_stop_shop_imaging_strategy"
+  predicate: "yp:pred_omits"
+  object: "yp:entity_cervical_ultrasonography"
+  literal: false
+- subject: "yp:entity_one_stop_shop_imaging_strategy"
+  predicate: "yp:pred_omits"
+  object: "yp:entity_mibi_spect_ct"
+  literal: false
+- subject: "yp:entity_current_best_practice_imaging_strategy"
+  predicate: "schema:procedureType"
+  object: "yp:entity_mibi_spect_ct"
+  literal: false
+- subject: "yp:entity_current_best_practice_imaging_strategy"
+  predicate: "yp:pred_recommended_combination"
+  object: "cervical ultrasonography and MIBI SPECT/CT"
+  literal: true
+- subject: "yp:entity_current_best_practice_imaging_strategy"
+  predicate: "yp:pred_sequences"
+  object: "yp:entity_fch_pet_ct"
+  literal: false
+- subject: "yp:entity_parathyroid_adenoma"
+  predicate: "yp:pred_accounts_for_pct"
+  object: "85"
+  literal: true
+  datatype: "yp:xsd:integer"
+- subject: "yp:entity_incremental_net_monetary_benefit"
+  predicate: "schema:unitText"
+  object: "EUR"
+  literal: true
+- subject: "yp:entity_quality_adjusted_life_year"
+  predicate: "schema:unitText"
+  object: "QALY"
+  literal: true
+- subject: "yp:entity_cohort_level_state_transition_model"
+  predicate: "schema:application"
+  object: "yp:entity_cost_effectiveness_analysis"
+  literal: false
+- subject: "yp:entity_threshold_analysis"
+  predicate: "yp:pred_identified_cost_effective_tariff_eur"
+  object: "885"
+  literal: true
+- subject: "yp:entity_iopth_monitoring"
+  predicate: "yp:pred_purpose"
+  object: "prevent secondary neck exploration"
+  literal: true
+- subject: "yp:entity_iopth_monitoring"
+  predicate: "yp:pred_trade_off"
+  object: "longer durations of surgery and challenging logistics"
+  literal: true
+- subject: "yp:entity_minimally_invasive_parathyroidectomy"
+  predicate: "yp:pred_indicated_when"
+  object: "localised single parathyroid adenoma"
+  literal: true
+- subject: "yp:entity_explorative_neck_dissection"
+  predicate: "yp:pred_indicated_when"
+  object: "non-localised or multiglandular disease"
+  literal: true
+- subject: "yp:entity_parathyroid_hyperplasia"
+  predicate: "yp:pred_accounts_for_pct"
+  object: "10"
+  literal: true
+  datatype: "yp:xsd:integer"
+- subject: "yp:entity_multiple_parathyroid_adenomas"
+  predicate: "yp:pred_accounts_for_pct"
+  object: "5"
+  literal: true
+  datatype: "yp:xsd:integer"
+- subject: "yp:entity_parathyroid_carcinoma"
+  predicate: "yp:pred_accounts_for_pct"
+  object: "less_than_1"
+  literal: true
+- subject: "yp:entity_persistent_hyperparathyroidism"
+  predicate: "yp:pred_may_trigger"
+  object: "yp:entity_secondary_parathyroidectomy"
   literal: false
 - subject: "yp:entity_persistent_hyperparathyroidism"
-  predicate: "yp:pred_may_progress_to"
-  object: "yp:entity_phpt_secondary_disorder"
+  predicate: "yp:pred_managed_by"
+  object: "yp:entity_pharmacotherapy_management"
   literal: false
-- subject: "yp:entity_fch_pet_ct"
-  predicate: "yp:pred_uses_radiopharmaceutical"
-  object: "yp:entity_fluorocholine"
+- subject: "yp:entity_pharmacotherapy_management"
+  predicate: "yp:pred_includes"
+  object: "yp:entity_bisphosphonate_therapy"
   literal: false
-- subject: "yp:entity_fch_pet_ct"
-  predicate: "yp:pred_localises_lesion"
-  object: "yp:entity_parathyroid_adenoma"
+- subject: "yp:entity_pharmacotherapy_management"
+  predicate: "yp:pred_includes"
+  object: "yp:entity_denosumab_therapy"
   literal: false
-- subject: "yp:entity_fch_pet_ct"
-  predicate: "yp:pred_guides_procedure"
-  object: "yp:entity_minimally_invasive_parathyroidectomy"
+- subject: "yp:entity_pharmacotherapy_management"
+  predicate: "yp:pred_includes"
+  object: "yp:entity_calcimimetic_therapy"
   literal: false
-- subject: "yp:entity_mibi_spect_ct"
-  predicate: "yp:pred_uses_radiopharmaceutical"
-  object: "yp:entity_tc99m_mibi"
+- subject: "yp:entity_pharmacotherapy_management"
+  predicate: "yp:pred_includes"
+  object: "yp:entity_vitamin_d_supplementation"
   literal: false
-- subject: "yp:entity_mibi_spect_ct"
-  predicate: "yp:pred_localises_lesion"
-  object: "yp:entity_parathyroid_adenoma"
+- subject: "yp:entity_net_monetary_benefit_formula"
+  predicate: "schema:description"
+  object: "NMB = QALYs × WTP per QALY − costs"
+  literal: true
+- subject: "yp:entity_icer_formula"
+  predicate: "schema:description"
+  object: "ICER = difference in costs / difference in QALYs"
+  literal: true
+- subject: "yp:entity_qaly_discount_rate"
+  predicate: "schema:value"
+  object: "1.5%"
+  literal: true
+- subject: "yp:entity_cost_discount_rate"
+  predicate: "schema:value"
+  object: "3%"
+  literal: true
+- subject: "yp:entity_utility_cured_phpt"
+  predicate: "schema:value"
+  object: "0.84"
+  literal: true
+- subject: "yp:entity_utility_persistent_phpt_with_secondary_disorders"
+  predicate: "schema:value"
+  object: "0.59–0.78"
+  literal: true
+- subject: "yp:entity_probability_negative_inconclusive_conventional_imaging"
+  predicate: "schema:value"
+  object: "20.4%"
+  literal: true
+- subject: "yp:entity_conditional_probability_full_curation"
+  predicate: "schema:value"
+  object: "95.7%"
+  literal: true
+- subject: "yp:entity_conditional_probability_secondary_events_without_cure"
+  predicate: "schema:value"
+  object: "24.6%"
+  literal: true
+- subject: "yp:entity_base_case_probability_mip_conversion"
+  predicate: "schema:value"
+  object: "8.5%"
+  literal: true
+- subject: "yp:entity_disutility_radiation_burden"
+  predicate: "schema:value"
+  object: "0.005"
+  literal: true
+- subject: "yp:entity_disutility_radiation_burden"
+  predicate: "yp:pred_has_value"
+  object: "0.005"
+  literal: true
+  datatype: "yp:xsd:decimal"
+- subject: "yp:entity_disutility_challenging_logistics"
+  predicate: "schema:value"
+  object: "0.01"
+  literal: true
+- subject: "yp:entity_disutility_challenging_logistics"
+  predicate: "yp:pred_has_value"
+  object: "0.01"
+  literal: true
+  datatype: "yp:xsd:decimal"
+- subject: "yp:entity_base_case_total_cost_iopth_monitored_one_stop_shop"
+  predicate: "yp:pred_has_value"
+  object: "3841"
+  literal: true
+  datatype: "yp:xsd:decimal"
+- subject: "yp:entity_base_case_total_cost_iopth_monitored_current_best_practice"
+  predicate: "yp:pred_has_value"
+  object: "3822"
+  literal: true
+  datatype: "yp:xsd:decimal"
+- subject: "yp:entity_base_case_total_cost_traditional_one_stop_shop"
+  predicate: "yp:pred_has_value"
+  object: "4535"
+  literal: true
+  datatype: "yp:xsd:decimal"
+- subject: "yp:entity_base_case_total_cost_traditional_current_best_practice"
+  predicate: "yp:pred_has_value"
+  object: "4514"
+  literal: true
+  datatype: "yp:xsd:decimal"
+- subject: "yp:entity_base_case_mean_qaly_iopth_monitored"
+  predicate: "yp:pred_has_value"
+  object: "12.65"
+  literal: true
+  datatype: "yp:xsd:decimal"
+- subject: "yp:entity_base_case_mean_qaly_traditional"
+  predicate: "yp:pred_has_value"
+  object: "12.64"
+  literal: true
+  datatype: "yp:xsd:decimal"
+- subject: "yp:entity_tariff_cost_effectiveness_breakpoint"
+  predicate: "yp:pred_has_value"
+  object: "885"
+  literal: true
+  datatype: "yp:xsd:decimal"
+- subject: "yp:entity_mibi_sensitivity_cost_effectiveness_breakpoint"
+  predicate: "yp:pred_has_value"
+  object: "78"
+  literal: true
+  datatype: "yp:xsd:decimal"
+- subject: "yp:entity_incremental_nmb_base_case_zero"
+  predicate: "yp:pred_has_value"
+  object: "0"
+  literal: true
+  datatype: "yp:xsd:decimal"
+- subject: "yp:entity_disutility_radiation_burden_scenario"
+  predicate: "yp:pred_hasmetricvalue"
+  object: "0.005"
+  literal: true
+  datatype: "yp:xsd:decimal"
+- subject: "yp:entity_disutility_radiation_burden_scenario"
+  predicate: "yp:pred_producesicer"
+  object: "48092"
+  literal: true
+  datatype: "yp:xsd:integer"
+- subject: "yp:entity_disutility_challenging_logistics_scenario"
+  predicate: "yp:pred_hasmetricvalue"
+  object: "0.01"
+  literal: true
+  datatype: "yp:xsd:decimal"
+- subject: "yp:entity_disutility_challenging_logistics_scenario"
+  predicate: "yp:pred_producesicer"
+  object: "24046"
+  literal: true
+  datatype: "yp:xsd:integer"
+- subject: "yp:entity_total_phpt_care_pathway_costs_iopth_monitored"
+  predicate: "yp:pred_hasrange"
+  object: "EUR 3822 - EUR 3841"
+  literal: true
+- subject: "yp:entity_total_phpt_care_pathway_costs_traditional"
+  predicate: "yp:pred_hasrange"
+  object: "EUR 4514 - EUR 4535"
+  literal: true
+- subject: "yp:entity_fch_pet_ct_first_line_accuracy"
+  predicate: "yp:pred_has_value"
+  object: "96"
+  literal: true
+  datatype: "yp:xsd:percent"
+- subject: "yp:entity_fch_pet_ct_second_line_accuracy"
+  predicate: "yp:pred_has_value"
+  object: "76"
+  literal: true
+  datatype: "yp:xsd:percent"
+- subject: "yp:entity_biochemical_diagnosis_phpt"
+  predicate: "yp:pred_hallmark_criteria"
+  object: "inappropriate PTH response with respect to serum calcium level"
+  literal: true
+- subject: "yp:entity_mip"
+  predicate: "yp:pred_associated_with"
+  object: "decreased complication rates"
+  literal: true
+- subject: "yp:entity_mip"
+  predicate: "yp:pred_maintains"
+  object: "high cure and low recurrence rates"
+  literal: true
+- subject: "yp:entity_mip"
+  predicate: "yp:pred_decreases_risk_of"
+  object: "yp:entity_hypoparathyroidism"
   literal: false
-- subject: "yp:entity_mibi_spect_ct"
-  predicate: "yp:pred_precedes_in_pathway"
-  object: "yp:entity_fch_pet_ct"
-  literal: false
-- subject: "yp:entity_cervical_ultrasonography"
-  predicate: "yp:pred_localises_lesion"
-  object: "yp:entity_parathyroid_adenoma"
-  literal: false
-- subject: "yp:entity_cervical_ultrasonography"
-  predicate: "yp:pred_localises_lesion"
-  object: "yp:entity_thyroid_nodule"
-  literal: false
-- subject: "yp:entity_parathyroid_hormone"
-  predicate: "yp:pred_diagnoses_condition"
-  object: "yp:entity_primary_hyperparathyroidism"
-  literal: false
-- subject: "yp:entity_serum_calcium"
-  predicate: "yp:pred_diagnoses_condition"
-  object: "yp:entity_primary_hyperparathyroidism"
-  literal: false
-- subject: "yp:entity_iopth_monitoring"
-  predicate: "yp:pred_monitors_procedure"
-  object: "yp:entity_minimally_invasive_parathyroidectomy"
-  literal: false
-- subject: "yp:entity_iopth_monitoring"
-  predicate: "yp:pred_monitors_procedure"
-  object: "yp:entity_explorative_neck_dissection"
-  literal: false
-- subject: "yp:entity_one_stop_shop_strategy"
-  predicate: "yp:pred_uses_imaging_modality"
-  object: "yp:entity_fch_pet_ct"
-  literal: false
-- subject: "yp:entity_one_stop_shop_strategy"
-  predicate: "yp:pred_omits_modality"
-  object: "yp:entity_mibi_spect_ct"
-  literal: false
-- subject: "yp:entity_one_stop_shop_strategy"
-  predicate: "yp:pred_omits_modality"
-  object: "yp:entity_cervical_ultrasonography"
-  literal: false
-- subject: "yp:entity_current_best_practice_strategy"
-  predicate: "yp:pred_uses_imaging_modality"
-  object: "yp:entity_cervical_ultrasonography"
-  literal: false
-- subject: "yp:entity_current_best_practice_strategy"
-  predicate: "yp:pred_uses_imaging_modality"
-  object: "yp:entity_mibi_spect_ct"
-  literal: false
-- subject: "yp:entity_current_best_practice_strategy"
-  predicate: "yp:pred_uses_imaging_modality"
-  object: "yp:entity_fch_pet_ct"
-  literal: false
-- subject: "yp:entity_current_best_practice_strategy"
-  predicate: "yp:pred_associated_with_disutility"
-  object: "yp:entity_radiation_burden_disutility"
-  literal: false
-- subject: "yp:entity_current_best_practice_strategy"
-  predicate: "yp:pred_associated_with_disutility"
-  object: "yp:entity_challenging_logistics_disutility"
-  literal: false
-- subject: "yp:entity_iopth_monitored_treatment_setting"
-  predicate: "yp:pred_includes_intervention"
-  object: "yp:entity_minimally_invasive_parathyroidectomy"
-  literal: false
-- subject: "yp:entity_iopth_monitored_treatment_setting"
-  predicate: "yp:pred_includes_intervention"
-  object: "yp:entity_explorative_neck_dissection"
-  literal: false
-- subject: "yp:entity_iopth_monitored_treatment_setting"
-  predicate: "yp:pred_includes_intervention"
-  object: "yp:entity_iopth_monitoring"
-  literal: false
-- subject: "yp:entity_traditional_treatment_setting"
-  predicate: "yp:pred_includes_intervention"
-  object: "yp:entity_minimally_invasive_parathyroidectomy"
-  literal: false
-- subject: "yp:entity_traditional_treatment_setting"
-  predicate: "yp:pred_includes_intervention"
-  object: "yp:entity_phpt_pharmacotherapy"
-  literal: false
-- subject: "yp:entity_parathyroidectomy"
-  predicate: "yp:pred_treats_condition"
-  object: "yp:entity_primary_hyperparathyroidism"
-  literal: false
-- subject: "yp:entity_minimally_invasive_parathyroidectomy"
-  predicate: "yp:pred_treats_condition"
-  object: "yp:entity_parathyroid_adenoma"
-  literal: false
-- subject: "yp:entity_minimally_invasive_parathyroidectomy"
-  predicate: "yp:pred_converts_to_procedure"
-  object: "yp:entity_explorative_neck_dissection"
-  literal: false
-- subject: "yp:entity_phpt_pharmacotherapy"
-  predicate: "yp:pred_treats_condition"
-  object: "yp:entity_persistent_hyperparathyroidism"
-  literal: false
-- subject: "yp:entity_vitamin_d_supplementation"
-  predicate: "yp:pred_treats_condition"
-  object: "yp:entity_persistent_hyperparathyroidism"
-  literal: false
-- subject: "yp:entity_bisphosphonate"
-  predicate: "yp:pred_treats_condition"
-  object: "yp:entity_persistent_hyperparathyroidism"
-  literal: false
-- subject: "yp:entity_denosumab"
-  predicate: "yp:pred_treats_condition"
-  object: "yp:entity_persistent_hyperparathyroidism"
-  literal: false
-- subject: "yp:entity_calcimimetic"
-  predicate: "yp:pred_treats_condition"
-  object: "yp:entity_persistent_hyperparathyroidism"
-  literal: false
-- subject: "yp:entity_cohort_state_transition_model"
-  predicate: "yp:pred_evaluates_strategy"
-  object: "yp:entity_one_stop_shop_strategy"
-  literal: false
-- subject: "yp:entity_cohort_state_transition_model"
-  predicate: "yp:pred_evaluates_strategy"
-  object: "yp:entity_current_best_practice_strategy"
-  literal: false
-- subject: "yp:entity_cohort_state_transition_model"
-  predicate: "yp:pred_produces_metric"
-  object: "yp:entity_net_monetary_benefit"
-  literal: false
-- subject: "yp:entity_cohort_state_transition_model"
-  predicate: "yp:pred_produces_metric"
-  object: "yp:entity_incremental_cost_effectiveness_ratio"
-  literal: false
-- subject: "yp:entity_net_monetary_benefit"
-  predicate: "yp:pred_depends_on_parameter"
-  object: "yp:entity_willingness_to_pay"
-  literal: false
-- subject: "yp:entity_net_monetary_benefit"
-  predicate: "yp:pred_depends_on_parameter"
-  object: "yp:entity_quality_adjusted_life_year"
-  literal: false
-- subject: "yp:entity_incremental_cost_effectiveness_ratio"
-  predicate: "yp:pred_depends_on_parameter"
-  object: "yp:entity_quality_adjusted_life_year"
-  literal: false
+- subject: "yp:entity_mip"
+  predicate: "yp:pred_decreases"
+  object: "postinterventional hospital visits"
+  literal: true
+- subject: "yp:entity_study"
+  predicate: "yp:pred_adopted_perspective"
+  object: "hospital perspective"
+  literal: true
+- subject: "yp:entity_study"
+  predicate: "yp:pred_covered_costs"
+  object: "direct healthcare costs"
+  literal: true
+- subject: "yp:entity_study"
+  predicate: "yp:pred_covered_utilities"
+  object: "health-related utilities"
+  literal: true
+- subject: "yp:entity_study"
+  predicate: "yp:pred_software_used"
+  object: "R Statistical Software version 4.2.1"
+  literal: true
+- subject: "yp:entity_study"
+  predicate: "yp:pred_software_packages"
+  object: "dampack and darthtools"
+  literal: true
+- subject: "yp:entity_study"
+  predicate: "yp:pred_reported_following"
+  object: "Consolidated Health Economic Evaluation Reporting Standards"
+  literal: true
+- subject: "yp:entity_study"
+  predicate: "yp:pred_evidence_source"
+  object: "European Endocrine Surgical Quality Registry (EUROCRINE)"
+  literal: true
+- subject: "yp:entity_base_case_fch_pet_ct_tariff"
+  predicate: "yp:pred_has_value"
+  object: "965"
+  literal: true
+  datatype: "yp:xsd:decimal"
+- subject: "yp:entity_base_case_mibi_spect_ct_sensitivity"
+  predicate: "yp:pred_has_value"
+  object: "79.6"
+  literal: true
+  datatype: "yp:xsd:decimal"
+- subject: "yp:entity_icer_with_radiation_disutility"
+  predicate: "yp:pred_has_value"
+  object: "48092"
+  literal: true
+  datatype: "yp:xsd:decimal"
+- subject: "yp:entity_icer_with_logistics_disutility"
+  predicate: "yp:pred_has_value"
+  object: "24046"
+  literal: true
+  datatype: "yp:xsd:decimal"
