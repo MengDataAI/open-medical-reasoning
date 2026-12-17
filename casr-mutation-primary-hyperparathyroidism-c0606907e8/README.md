@@ -16,14 +16,14 @@ This repository directory contains the machine-verifiable **neuro-symbolic AI** 
 > [!NOTE]
 > **AI-Generated Content Notice:** All KnowledgeModules, symbolic rules, formulas, ontology triples, summaries, and documentation in this repository are **AI-generated** via automated symbolization of published medical studies and clinical guidelines. Always verify outputs against the authoritative primary publication.
 
-**KnowledgeModuleID:** `27d914da-a34a-46de-82fc-6fb0dcfefdf4` · **Slug:** `casr-mutation-primary-hyperparathyroidism-c0606907e8` · **Domain:** `medicine` · **Document Type:** `research_article` · **PMID:** [38021951](https://pubmed.ncbi.nlm.nih.gov/38021951/) · **DOI:** [10.7759/cureus.46980](https://doi.org/10.7759/cureus.46980) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `draft` · **Extracted:** `2026-12-12T11:24:13.037295823Z` (v2.0.0)
+**KnowledgeModuleID:** `27d914da-a34a-46de-82fc-6fb0dcfefdf4` · **Slug:** `casr-mutation-primary-hyperparathyroidism-c0606907e8` · **Domain:** `medicine` · **Document Type:** `research_article` · **PMID:** [38021951](https://pubmed.ncbi.nlm.nih.gov/38021951/) · **DOI:** [10.7759/cureus.46980](https://doi.org/10.7759/cureus.46980) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `draft` · **Extracted:** `2026-12-16T16:29:24.100923153Z` (v2.0.0)
 
-- **Classification Areas:** `endocrinology/hyperparathyroidism` · `endocrinology/calcium-metabolism` · `genetics/calcium-sensing-receptor` · `nephrology/nephrolithiasis`
-- **Keywords:** `primary hyperparathyroidism` · `familial hypocalciuric hypercalcemia` · `calcium-sensing receptor mutation` · `parathyroid adenoma` · `PTH-mediated hypercalcemia` · `hypocalciuria` · `calcium-to-creatinine clearance ratio` · `parathyroidectomy` · `technetium sestamibi SPECT` · `osteoporosis` · `nephrolithiasis` · `intact PTH`
+- **Classification Areas:** `endocrinology/hyperparathyroidism` · `endocrinology/genetic-disorders` · `nephrology/nephrolithiasis`
+- **Keywords:** `primary hyperparathyroidism` · `CaSR mutation` · `familial hypocalciuric hypercalcemia` · `parathyroid adenoma` · `calcium-to-creatinine clearance ratio` · `PTH-mediated hypercalcemia` · `nephrolithiasis` · `osteoporosis` · `parathyroidectomy` · `sestamibi scan` · `dexa t-score` · `genetic testing`
 
-> Differentiate primary hyperparathyroidism, FHH, and coexistent CaSR mutations using calcium, PTH, urine calcium, CCCR, imaging, and surgical cure rules.
+> Rare case of inactivating CaSR mutation (p.Q926R) coexisting with PHPT from single parathyroid adenoma; diagnostic thresholds include serum calcium >10.0 mg/dL, PTH >65 pg/mL, CCCR <0.01, and DEXA T-score ≤−2.5.
 
-Clinical case study and diagnostic synthesis addressing the rare coexistence of an inactivating calcium-sensing receptor (CaSR) gene mutation (p.Q926R) and primary hyperparathyroidism (PHPT) caused by a single-gland parathyroid adenoma. Defines biochemical differentiation between PHPT, normocalcemic PHPT, and familial hypocalciuric hypercalcemia (FHH) using corrected serum calcium, intact PTH, 24-hour urine calcium, calcium-to-creatinine clearance ratio, parathyroid localization imaging, and genetic testing, as well as surgical cure and long-term recurrence surveillance criteria.
+Case report documenting an exceedingly rare co-occurrence of an inactivating CaSR gene mutation (p.Q926R) and PHPT due to a single hypercellular parathyroid adenoma in a 67-year-old female. Diagnostic workup relied on elevated corrected serum calcium (>10.0 mg/dL), markedly elevated PTH (264.1 pg/mL), low 24-hour urine calcium (88 mg/24h), and a CCCR of 0.01 prompting genetic testing. Parathyroidectomy normalized calcium and resolved nephrolithiasis; two-year follow-up confirms sustained normocalcemia despite the persisting germline CaSR mutation.
 
 ## Run & Reproduce Locally
 
@@ -36,11 +36,11 @@ This neuro-symbolic AI study and its underlying knowledge module are indexed on 
 
 ### Verification Summary
 
-- **Verification Gate:** **VERIFIED** (`6/6` simulation tests passed · `733` ontology triples · `19` symbolic rules)
+- **Verification Gate:** **VERIFIED** (`34/34` simulation tests passed · `978` ontology triples · `62` symbolic rules)
 
 ## Neuro-Symbolic AI Execution in YPipe
 
-This module formalizes the differential diagnosis and surgical management of PTH-mediated hypercalcemia when an inactivating CaSR gene mutation coexists with a single-gland parathyroid adenoma. It encodes deterministic thresholds for corrected serum calcium (>10.0 mg/dL), intact PTH (>65 pg/mL), hypocalciuria (<100 mg/24hr), CCCR (<=0.01), genetic testing indications (age <45, multiglandular/atypical disease, hypocalciuria), localization imaging, and post-parathyroidectomy biochemical cure and surveillance.
+This case report documents the first detailed presentation of a patient harboring both a heterozygous inactivating CaSR gene mutation (p.Q926R) and PHPT caused by a single hypercellular parathyroid adenoma, successfully resected with normalization of serum calcium and resolution of nephrolithiasis. The diagnostic pathway leveraged corrected serum calcium, intact PTH, 24-hour urine calcium, and CCCR to distinguish overlapping PHPT/FHH phenotypes, while DEXA scoring guided antiresorptive therapy selection. Two-year post-operative surveillance confirms that parathyroidectomy is curative for the adenoma-driven component even in the presence of a germline CaSR mutation.
 
 Unlike prompt-only RAG pipelines that approximate numeric cutoffs and multi-condition exclusions with token probabilities, **[YPipe](https://ypipe.com)** (*The Sovereign AI Platform*) executes this KnowledgeModule neuro-symbolically:
 
@@ -62,162 +62,291 @@ Download **[YPipe Free (macOS, Windows, Linux)](https://ypipe.com/download)** or
 
 Use these example prompts in **[YPipe](https://ypipe.com)** (`YAgent` or `SmartPipes`) with `casr-mutation-primary-hyperparathyroidism-c0606907e8.knowledgemodule.ypipe` loaded to test deterministic rule firing and verbatim source citations:
 
-### 1. Coexistent CaSR Mutation & Adenoma Workup
+### 1. Screen Differential Exclusions
 
 ```text
-A 67-year-old woman with recurrent nephrolithiasis and osteoporosis (T-score -2.7) has corrected calcium 10.5 mg/dL, iPTH 119.4 pg/mL, vitamin D3 33.9 ng/mL, 24-hr urine calcium 88 mg/24hr, CCCR 0.01, heterozygous CaSR p.Q926R mutation, and a right focal sestamibi-avid parathyroid lesion. How should she be classified and managed?
+Evaluate patient with serum calcium 17.5 mg/dL, intact pth 75 pg/mL, ckd stage stage 1.
 ```
 
-### 2. Isolated FHH vs PHPT Differentiation
+### 2. Diagnose Primary Condition
 
 ```text
-A 42-year-old patient has corrected serum calcium 10.4 mg/dL, intact PTH 78 pg/mL, 24-hr urine calcium 72 mg/24hr, CCCR 0.008, negative parathyroid ultrasound and sestamibi SPECT, and a positive family history of hypercalcemia. Is genetic testing or parathyroidectomy indicated?
+Evaluate patient with serum calcium 17.5 mg/dL, intact pth 75 pg/mL, vitamin d3 level 40 ng/mL.
 ```
 
-### 3. Post-Parathyroidectomy Cure with CaSR Mutation
+### 3. Assess Organ Involvement
 
 ```text
-After resection of a right superior parathyroid adenoma in a patient with a heterozygous inactivating CaSR mutation, intraoperative PTH fell from 175 to 41 pg/mL, and follow-up corrected calcium is 9.6 mg/dL with iPTH 62.3 pg/mL. Is surgical cure achieved and what ongoing monitoring is needed?
+Evaluate patient with lowest bmd t score 4.5, nephrolithiasis history yes, fracture history yes.
 ```
 
-## Diagnoses & Clinical Classifications
+### 4. Route Surgical Management
 
-| Condition / Classification | Role | Criteria & Threshold Summary | Key Parameters | Verified Codes |
-| --- | --- | --- | --- | --- |
-| **Primary Hyperparathyroidism (PHPT)** (`primary_hyperparathyroidism`) | `primary` | PTH-mediated hypercalcemia with corrected serum calcium > 10.0 mg/dL (reference 8.6-10.0 mg/dL) and elevated (> 65 pg/mL) or inappropriately normal intact PTH; 80-90% caused by a single parathyroid adenoma. | `corrected_serum_calcium`, `serum_intact_pth`, `parathyroid_imaging_result` | — |
-| **Normocalcemic Primary Hyperparathyroidism** (`normocalcemic_phpt`) | `subtype` | Corrected serum calcium within normal reference range (8.6-10.0 mg/dL) accompanied by elevated serum intact PTH (> 65 pg/mL) in the absence of secondary causes such as vitamin D deficiency. | `corrected_serum_calcium`, `serum_intact_pth`, `vitamin_d_25oh` | — |
-| **Familial Hypocalciuric Hypercalcemia (FHH)** (`familial_hypocalciuric_hypercalcemia`) | `differential_exclusion` | PTH-mediated hypercalcemia caused by an inactivating CaSR gene mutation with hypocalciuria (24-hour urine calcium < 100 mg/24hr) and low calcium-to-creatinine clearance ratio (<= 0.01); not associated with parathyroid adenoma formation and typically unresponsive to parathyroidectomy. | `corrected_serum_calcium`, `serum_intact_pth`, `urine_calcium_24hr`, `calcium_creatinine_clearance_ratio`, `casr_gene_mutation_status`, `family_history_hypercalcemia_or_fhh` | — |
-| **Coexistent Inactivating CaSR Mutation and Primary Hyperparathyroidism** (`coexistent_casr_mutation_and_phpt`) | `subtype` | Overlap presentation with hypercalcemia (> 10.0 mg/dL), elevated PTH (> 65 pg/mL), hypocalciuria (< 100 mg/24hr) / CCCR <= 0.01, and a confirmed inactivating CaSR mutation alongside a localized single parathyroid adenoma on ultrasound/Tc-99m sestamibi SPECT that achieves sustained normocalcemia after parathyroidectomy. | `corrected_serum_calcium`, `serum_intact_pth`, `urine_calcium_24hr`, `calcium_creatinine_clearance_ratio`, `casr_gene_mutation_status`, `parathyroid_imaging_result`, `postop_serum_calcium` | — |
-| **PHPT Skeletal and Renal Complications** (`phpt_bone_and_renal_complications`) | `complication` | End-organ sequelae of prolonged PTH elevation including osteopenia or osteoporosis (DEXA T-score <= -2.5), fragility/vertebral fractures, and recurrent nephrolithiasis or nephrocalcinosis. | `dexa_lowest_t_score`, `history_of_nephrolithiasis`, `serum_intact_pth` | — |
+```text
+Evaluate patient with serum calcium 17.5 mg/dL, intact pth 75 pg/mL, imaging localization single focal lesion.
+```
 
 ## Parameters, Ranges & Deterministic Formulas
 
 | Parameter | Type & Unit | Ranges / Enum / Formula | Description |
 | --- | --- | --- | --- |
-| `corrected_serum_calcium` | number (mg/dL) | — | Albumin-corrected serum calcium concentration (reference range 8.6-10.0 mg/dL; e.g., 10.5 mg/dL in hypercalcemia, 9.6 mg/dL post-op normal). |
-| `serum_intact_pth` | number (pg/mL) | — | Serum intact parathyroid hormone (iPTH) concentration (reference range 15-65 pg/mL; typically > 65 pg/mL in PHPT, e.g., 119.4 or 264.1 pg/mL). |
-| `vitamin_d_25oh` | number (ng/mL) | — | Serum 25-hydroxyvitamin D (vitamin D3) level (normal > 30 ng/mL; e.g., 33.9 ng/mL). Low or deficient vitamin D can confound PTH elevation. |
-| `urine_calcium_24hr` | number (mg/24hr) | `hypocalciuria`: [0.0, 100.0), `normal`: [100.0, 300.0), `hypercalciuria`: [300.0, 1500.0) | 24-hour urinary calcium excretion (reference range 100-300 mg/24hr; < 100 mg/24hr indicates hypocalciuria, e.g., 88 mg/24hr). |
-| `urine_creatinine_24hr` | number (mg/24hr) | — | 24-hour urinary creatinine excretion (reference range 740-1570 mg/24hr; e.g., 740 mg/24hr) used to validate collection adequacy and calculate CCCR. |
-| `calcium_creatinine_clearance_ratio` | number (ratio) | — | Urinary calcium-to-creatinine clearance ratio (CCCR); values <= 0.01 (e.g., 0.01) raise strong suspicion for familial hypocalciuric hypercalcemia (FHH). |
-| `patient_age` | number (years) | `early_onset`: [0.0, 45.0), `standard_adult_onset`: [45.0, 120.0) | Patient age in years; PHPT onset before age 45 is a clinical indication for germline genetic testing. |
-| `dexa_lowest_t_score` | number (SD) | — | Lowest skeletal T-score on dual X-ray absorptiometry (DEXA) across lumbar spine, femoral neck, or distal radius (<= -2.5 indicates osteoporosis; -1.0 to -2.4 indicates osteopenia; e.g., -2.5 femoral neck, -2.7 left radius). |
-| `history_of_nephrolithiasis` | boolean | — | Whether the patient has a history of recurrent nephrolithiasis (kidney stones) or nephrocalcinosis. |
-| `casr_gene_mutation_status` | string | Enum: `not_tested`, `negative`, `inactivating_heterozygous`, `inactivating_homozygous` | Result of calcium-sensing receptor (CaSR) gene mutation analysis. |
-| `parathyroid_imaging_result` | string | Enum: `not_performed`, `negative`, `single_adenoma_suspicious`, `multiglandular_or_hyperplasia`, `atypical_or_carcinoma_suspicious` | Findings from parathyroid localization imaging (neck ultrasound and/or technetium-99m sestamibi SPECT). |
-| `family_history_hypercalcemia_or_fhh` | string | Enum: `unknown`, `negative`, `positive` | Family history of hypercalcemia, FHH, or confirmed familial CaSR mutation among tested first-degree relatives. |
-| `parathyroidectomy_performed` | boolean | — | Whether surgical parathyroidectomy (resection of parathyroid adenoma) has been performed. |
-| `intraop_pth_pre_resection` | number (pg/mL) | — | Pre-resection intraoperative PTH level prior to adenoma removal (e.g., 175 pg/mL). |
-| `intraop_pth_post_resection` | number (pg/mL) | — | Post-resection intraoperative PTH level after adenoma removal (e.g., 41 pg/mL). |
-| `intraop_pth_percent_drop` | number (%) | Formula: `intraop_pth_pre_resection > 0 ? ((intraop_pth_pre_resection - intraop_pth_post_resection) / intraop_pth_pre_resection) * 100 : 0`; `insufficient_drop`: [0.0, 50.0), `adequate_drop`: [50.0, 100.0) | Percentage drop in intraoperative PTH from pre-resection to post-resection level (>= 50% drop supports successful adenoma excision). |
-| `postop_serum_calcium` | number (mg/dL) | — | Post-parathyroidectomy albumin-corrected serum calcium concentration (normal 8.6-10.0 mg/dL; e.g., 9.6 mg/dL). |
-| `postop_intact_pth` | number (pg/mL) | — | Post-parathyroidectomy serum intact PTH concentration (normal 15-65 pg/mL; e.g., 62.3 pg/mL). |
+| `serum_calcium` | number (mg/dL) | `low`: [0.0, 8.6), `normal`: [8.6, 10.0), `elevated`: [10.0, 25.0); Enum: `low`, `normal`, `elevated` | Corrected serum calcium level adjusted for albumin, the primary biomarker for hypercalcemia assessment in PHPT. |
+| `intact_pth` | number (pg/mL) | `low`: [0.0, 15.0), `normal`: [15.0, 65.0), `elevated`: [65.0, 1000.0); Enum: `low`, `normal`, `elevated` | Serum intact parathyroid hormone concentration; normal range 15–65 pg/mL, with PHPT typically exceeding 65 pg/mL. |
+| `vitamin_d3_level` | number (ng/mL) | `deficient`: [0.0, 20.0), `insufficient`: [20.0, 30.0), `sufficient`: [30.0, 100.0); Enum: `deficient`, `insufficient`, `sufficient` | Serum 25-hydroxyvitamin D concentration; deficiency defined as <20 ng/mL, sufficiency >30 ng/mL. |
+| `serum_phosphorus` | number (mg/dL) | — | Serum inorganic phosphate level; typically low in PHPT due to PTH-mediated renal phosphate wasting. |
+| `urine_calcium_24h` | number (mg/24h) | `hypocalciuria`: [0.0, 100.0), `normal`: [100.0, 300.0), `hypercalciuria`: [300.0, 10000.0); Enum: `hypocalciuria`, `normal`, `hypercalciuria` | Total urinary calcium excretion over 24 hours; normal range 100–300 mg/24h, with values below 100 mg/24h suggesting hypocalciuria. |
+| `urine_creatinine_24h` | number (mg/24h) | `low`: [0.0, 740.0), `normal`: [740.0, 1570.0), `high`: [1570.0, 5000.0); Enum: `low`, `normal`, `high` | Total urinary creatinine excretion over 24 hours, used as denominator in CCCR calculation; normal range 740–1570 mg/24h. |
+| `urine_volume_24h` | number (cc) | — | Total 24-hour urine volume collected, used for completeness verification of timed urine specimen. |
+| `serum_creatinine` | number (mg/dL) | `low`: [0.0, 0.7), `normal`: [0.7, 1.3), `elevated`: [1.3, 20.0); Enum: `low`, `normal`, `elevated` | Serum creatinine concentration measured at the time of 24-hour urine collection, used as a component in the calcium-to-creatinine clearance ratio (CCCR) calculation. |
+| `cccr` | number | Formula: `(urine_calcium_24h * serum_creatinine) / (serum_calcium * urine_creatinine_24h)`; `fhh_consistent`: [0.0, 0.01), `intermediate`: [0.01, 0.02), `phpt_consistent`: [0.02, 1.0); Enum: `fhh_consistent`, `intermediate`, `phpt_consistent` | Calcium-to-creatinine clearance ratio; dimensionless value calculated from 24-hour urine measurements. Values below 0.01 suggest FHH; values above 0.02 are consistent with PHPT. |
+| `lowest_bmd_t_score` | number | `osteoporosis`: [-10.0, -2.5), `osteopenia`: [-2.5, -1.0), `normal`: [-1.0, 10.0); Enum: `osteoporosis`, `osteopenia`, `normal` | Lowest dual-energy X-ray absorptiometry (DEXA) T-score across all measured sites; osteoporosis defined as T-score ≤ −2.5. |
+| `nephrolithiasis_history` | string | Enum: `yes`, `no`, `unknown` | Patient-reported or radiologically confirmed history of kidney stones, a common complication of PHPT. |
+| `fracture_history` | string | Enum: `yes`, `no`, `unknown` | History of osteoporotic or fragility fractures, indicating end-organ bone damage from prolonged PTH excess. |
+| `imaging_localization` | string | Enum: `single_focal_lesion`, `multiglandular`, `negative`, `not_performed` | Pre-evaluation localization imaging finding from ultrasound, sestamibi SPECT, or 4D-CT identifying parathyroid adenoma location and gland involvement. |
+| `csr_mutation_status` | string | Enum: `heterozygous_inactivating`, `homozygous_inactivating`, `positive_other_variant`, `negative`, `not_tested` | Genetic testing result for calcium-sensing receptor gene mutations identified via sequencing analysis. |
+| `age_at_diagnosis` | number (years) | — | Patient age at time of PHPT diagnosis; onset before age 45 increases suspicion for familial or genetic forms. |
+| `symptomatic_status` | string | Enum: `symptomatic`, `asymptomatic`, `unknown` | Clinical symptom classification for PHPT-related manifestations including skeletal, renal, and neuropsychiatric symptoms. |
+| `concurrent_medications` | string | — | List of currently active medications that may confound calcium/PTH assessment or influence treatment selection. |
+| `family_history_hypercalcemia` | boolean | — | Whether any first-degree relative has documented hypercalcemia or suspected FHH/PHPT, increasing pre-test probability of familial disease. |
+| `ckd_stage` | string | Enum: `stage_1`, `stage_2`, `stage_3a`, `stage_3b`, `stage_4`, `stage_5`, `dialysis`, `none` | Chronic kidney disease staging based on eGFR, relevant for excluding secondary hyperparathyroidism as a confounder. |
+| `surgery_declined_or_contraindicated` | boolean | — | Flag indicating that surgical parathyroidectomy has been declined by the patient or is contraindicated due to comorbidities, routing to medical management. |
+| `post_op_serum_calcium` | number (mg/dL) | `low`: [0.0, 8.6), `normal`: [8.6, 10.0), `elevated`: [10.0, 25.0); Enum: `low`, `normal`, `elevated` | Corrected serum calcium measured after parathyroidectomy to confirm cure and monitor for recurrence. |
+| `post_op_intact_pth` | number (pg/mL) | — | Intact PTH level measured post-operatively to confirm surgical success and establish new baseline. |
+| `months_since_surgery` | number (months) | `early_postop`: [0.0, 6.0), `intermediate_followup`: [6.0, 24.0), `long_term_followup`: [24.0, 600.0); Enum: `early_postop`, `intermediate_followup`, `long_term_followup` | Elapsed time since parathyroidectomy, used to contextualize surveillance interval and assess durability of cure. |
+| `repeat_dexa_t_score` | number | `osteoporosis`: [-10.0, -2.5), `osteopenia`: [-2.5, -1.0), `normal`: [-1.0, 10.0); Enum: `osteoporosis`, `osteopenia`, `normal` | Follow-up DEXA T-score obtained during post-operative surveillance to assess bone density recovery or ongoing loss. |
+| `nephrolithiasis_recurrence` | boolean | — | Whether kidney stone episodes have recurred after parathyroidectomy, signaling possible residual or recurrent disease. |
 
 ## Extracted Symbolic Rules & Evidence Provenance
 
-- **`diagnose_coexistent_casr_mutation_and_phpt`** (`CONSTRAINT`, priority `30`) → `clinical_diagnosis = coexistent_casr_mutation_and_phpt`
+- **`exclude_secondary_hpt_ckd`** (`CONSTRAINT`, priority `30`) → `clinical_exclusion_alert = secondary_hpt_ckd_confirmed`
   - _Section:_ Introduction
-  > "In this paper, we present a unique case of the co-existence of an inactivating CaSR mutation and PHPT in the setting of a single adenoma."
-- **`exclude_phpt_for_isolated_fhh`** (`CONSTRAINT`, priority `30`) → `clinical_diagnosis = familial_hypocalciuric_hypercalcemia`
-  - _Section:_ Abstract
-  > "FHH is the result of an inactivating mutation of the calcium-sensing receptor (CaSR) gene."
-- **`exclude_parathyroidectomy_in_isolated_fhh`** (`CONSTRAINT`, priority `30`) → `parathyroidectomy_indicated = false`
+  > "In addition to the evaluation of serum calcium, serum phosphorous and vitamin D can help confirm the diagnosis [3]."
+- **`exclude_secondary_hpt_vitd_deficiency`** (`CONSTRAINT`, priority `30`) → `clinical_exclusion_alert = secondary_hpt_vitd_deficiency`
+  - _Section:_ Introduction
+  > "In some severe cases, patients with PHPT will also have low or deficient levels of vitamin D [5]."
+- **`exclude_phpt_by_secondary_hpt_verdict`** (`CONSTRAINT`, priority `30`) → `diagnostic_verdict = excluded_secondary_cause`
+  - _Section:_ Introduction
+  > "In addition to the evaluation of serum calcium, serum phosphorous and vitamin D can help confirm the diagnosis [3]."
+- **`exclude_confounding_medication_washout`** (`CONSTRAINT`, priority `30`) → `clinical_exclusion_alert = confounding_medication_active`
+  - _Section:_ Introduction
+  > "An elevated corrected (for serum albumin) serum calcium level that is incidentally detected on routine laboratory testing is usually the first indication of the presence of a hypercalcemic disorder and if the corresponding serum intact parathyroid hormone level (iPTH) is inappropriately normal or elevated, it points toward a parathyroid hormone (PTH)-mediated etiology of the hypercalcemia."
+- **`exclude_phpt_by_medication_verdict`** (`CONSTRAINT`, priority `30`) → `diagnostic_verdict = excluded_medication_confounder`
+  - _Section:_ Introduction
+  > "An elevated corrected (for serum albumin) serum calcium level that is incidentally detected on routine laboratory testing is usually the first indication of the presence of a hypercalcemic disorder and if the corresponding serum intact parathyroid hormone level (iPTH) is inappropriately normal or elevated, it points toward a parathyroid hormone (PTH)-mediated etiology of the hypercalcemia."
+- **`exclude_isolated_fhh_no_adenoma`** (`CONSTRAINT`, priority `30`) → `clinical_exclusion_alert = isolated_fhh_no_adenoma`
   - _Section:_ Discussion
-  > "Although it is possible that our case is one of PHPT and FHH in the setting of a CaSR mutation, FHH is not associated with adenoma formation, and it would be unexpected for our patient’s hypercalcemia to respond to parathyroidectomy if she had FHH [10]."
-- **`flag_persistent_postop_hypercalcemia`** (`CONSTRAINT`, priority `30`) → `surgical_biochemical_cure = false`
-  - _Section:_ Case presentation
-  > "It has been two years since the parathyroid surgery and the corrected serum calcium levels have remained consistently within the normal range, although increases in her calcium supplements have been required."
-- **`diagnose_primary_hyperparathyroidism`** (`INFERENCE`, priority `20`) → `clinical_diagnosis = primary_hyperparathyroidism`
+  > "Although it is possible that our case is one of PHPT and FHH in the setting of a CaSR mutation, FHH is not associated with adenoma formation, and it would be unexpected for our patient's hypercalcemia to respond to parathyroidectomy if she had FHH [10]."
+- **`exclude_fhh_blocks_surgical_routing`** (`CONSTRAINT`, priority `30`) → `management_pathway = excluded_fhh_not_surgical`
+  - _Section:_ Discussion
+  > "FHH is not associated with adenoma formation, and it would be unexpected for our patient's hypercalcemia to respond to parathyroidectomy if she had FHH [10]."
+- **`diagnose_phpt_elevated_ca_pth`** (`INFERENCE`, priority `20`) → `diagnostic_verdict = primary_hyperparathyroidism_confirmed`
   - _Section:_ Introduction
   > "In most cases of PHPT, the serum PTH levels are >65 pg/ml (normal range: 15-65 pg/ml)."
-- **`diagnose_normocalcemic_phpt`** (`INFERENCE`, priority `20`) → `clinical_diagnosis = normocalcemic_phpt`
+- **`diagnose_normocalcemic_phpt`** (`INFERENCE`, priority `20`) → `diagnostic_verdict = normocalcemic_phpt_confirmed`
   - _Section:_ Introduction
   > "However, there is another entity known as normocalcemia PHPT in which the serum calcium level is within the normal range and PTH is elevated [2]."
-- **`indicate_genetic_testing_for_hypocalciuria_or_low_cccr`** (`INFERENCE`, priority `20`) → `genetic_testing_indicated = true`
-  - _Section:_ Abstract
-  > "As a result of the patient's hypocalciuria, familial hypocalciuric hypercalcemia was suspected, and genetic testing was pursued."
-- **`indicate_genetic_testing_for_early_onset_or_atypical_phpt`** (`INFERENCE`, priority `20`) → `genetic_testing_indicated = true`
-  - _Section:_ Discussion
-  > "The clinical indication for genetic testing for patients with PHTP is usually the result of PHTP occurring before age 45, multiglandular disease, and carcinomas or atypical hyperplasia of the parathyroid [11]."
-- **`indicate_parathyroidectomy_for_coexistent_casr_adenoma`** (`INFERENCE`, priority `20`) → `parathyroidectomy_indicated = true`
-  - _Section:_ Discussion
-  > "One notable study found that in four patients with FHH/PHPT diagnostic overlap due to CaSR mutations and adenomas, all patients responded to surgery, just as ours did [12]."
-- **`indicate_parathyroidectomy_for_localized_phpt`** (`INFERENCE`, priority `20`) → `parathyroidectomy_indicated = true`
-  - _Section:_ Discussion
-  > "Management is generally curative with the removal of the affected parathyroid gland or glands."
-- **`assess_combined_osteoporosis_and_nephrolithiasis`** (`INFERENCE`, priority `20`) → `complication_status = osteoporosis_and_nephrolithiasis`
+- **`compute_cccr_fhh_consistent`** (`COMPUTE`, priority `23`) → `diagnostic_verdict = cccr_fhh_consistent`
   - _Section:_ Case presentation
-  > "Due to worsening DEXA scan findings and a history of recurrent nephrolithiasis, the patient was started on Prolia injections and underwent further evaluation, including a genetic analysis for CaSR mutations."
-- **`assess_osteoporosis_complication`** (`INFERENCE`, priority `20`) → `complication_status = osteoporosis`
+  > "Calcium to creatinine clearance ratio was 0.01."
+- **`compute_cccr_phpt_consistent`** (`COMPUTE`, priority `23`) → `diagnostic_verdict = cccr_phpt_consistent`
   - _Section:_ Case presentation
-  > "The most recent DEXA scan in August 2022 showed an improvement from osteoporosis to osteopenia at the level of the left femoral neck stable osteopenia in the lumbar spine and stable osteoporosis in the left wrist (Table 1)."
-- **`assess_nephrolithiasis_complication`** (`INFERENCE`, priority `20`) → `complication_status = nephrolithiasis`
+  > "Twenty-four-hour urine calcium was low at 88 mg/24 hour (100-300 mg/24hr) with corresponding 24-hour urine creatinine of 740 mg/24 hr (740-1570 mg/24 hr) and urine volume of 1175 cc."
+- **`assess_organ_damage_osteoporosis`** (`INFERENCE`, priority `20`) → `organ_damage_severity = osteoporosis_end_organ_damage`
+  - _Section:_ Introduction
+  > "Complications that may arise from prolonged elevations of PTH include osteoporosis, vertebral fractures, and nephrolithiasis [3]."
+- **`assess_organ_damage_nephrolithiasis`** (`INFERENCE`, priority `20`) → `organ_damage_severity = renal_end_organ_damage`
   - _Section:_ Introduction
   > "Asymptomatic hypercalcemia is the most common manifestation of PHPT, but the disease can be complicated by bone demineralization and kidney injury in the setting of nephrolithiasis and nephrocalcinosis [1]."
-- **`assess_osteopenia_complication`** (`INFERENCE`, priority `20`) → `complication_status = osteopenia`
-  - _Section:_ Discussion
-  > "Although the patient’s DEXA scan showed a progressive worsening from osteopenia to osteoporosis, there has been a good improvement with a reversal back to the osteopenic range noted on her most recent DEXA scan as mentioned above."
-- **`confirm_surgical_biochemical_cure`** (`INFERENCE`, priority `20`) → `surgical_biochemical_cure = true`
+- **`assess_organ_damage_fracture`** (`INFERENCE`, priority `20`) → `organ_damage_severity = skeletal_fracture_complication`
+  - _Section:_ Introduction
+  > "Complications that may arise from prolonged elevations of PTH include osteoporosis, vertebral fractures, and nephrolithiasis [3]."
+- **`route_surgical_indicated_osteoporosis`** (`NORMATIVE`, priority `18`) → `management_pathway = surgical_management`
   - _Section:_ Case presentation
-  > "The intra-op PTH level fell from 175 to 41 pg/ml. Final pathology revealed a 1.5 cm hypercellular parathyroid gland weighing 0.58 grams. In December 2020, repeat calcium levels were found to be corrected at 9.6 mg/dl and PTH was normal at 62.3 pg/ml."
-- **`recommend_postop_casr_surveillance_plan`** (`INFERENCE`, priority `15`) → `long_term_monitoring_plan = periodic_calcium_ipth_dexa_and_familial_genetic_counseling`
+  > "Due to worsening DEXA scan findings and a history of recurrent nephrolithiasis, the patient was started on Prolia injections and underwent further evaluation, including a genetic analysis for CaSR mutations."
+- **`route_surgical_indicated_nephrolithiasis`** (`NORMATIVE`, priority `18`) → `management_pathway = surgical_management`
+  - _Section:_ Case presentation
+  > "Due to worsening DEXA scan findings and a history of recurrent nephrolithiasis, the patient was started on Prolia injections and underwent further evaluation, including a genetic analysis for CaSR mutations."
+- **`route_surgical_indicated_symptomatic`** (`NORMATIVE`, priority `18`) → `management_pathway = surgical_management`
   - _Section:_ Discussion
-  > "However, it will be pertinent to monitor the patient’s calcium and intact PTH levels periodically to determine the clinical significance of the CaSR gene mutations."
-- **`recommend_conservative_fhh_monitoring_plan`** (`INFERENCE`, priority `15`) → `long_term_monitoring_plan = avoid_parathyroidectomy_confirm_casr_and_screen_kindred`
+  > "PHPT is most commonly caused by a single adenoma such as in the case described above. Management is generally curative with the removal of the affected parathyroid gland or glands."
+- **`route_surgical_indicated_single_adenoma`** (`NORMATIVE`, priority `18`) → `management_pathway = surgical_management`
+  - _Section:_ Introduction
+  > "In 80-90% of cases, PHPT is the result of a single parathyroid adenoma."
+- **`route_medical_if_surgery_declined`** (`NORMATIVE`, priority `18`) → `management_pathway = medical_management`
   - _Section:_ Discussion
-  > "Testing of siblings, other children, or any family members with hypercalcemia would be interesting to indicate whether our patient’s mutation variant is related to disease status and a possible genetic disease such as FHH."
-- **`plan_postop_casr_recurrence_and_dexa_surveillance`** (`PROCEDURAL`, priority `10`)
+  > "Management is generally curative with the removal of the affected parathyroid gland or glands."
+- **`no_surgical_indication_conservative_monitoring`** (`NORMATIVE`, priority `10`) → `management_pathway = conservative_monitoring`
+  - _Section:_ Introduction
+  > "Asymptomatic hypercalcemia is the most common manifestation of PHPT, but the disease can be complicated by bone demineralization and kidney injury in the setting of nephrolithiasis and nephrocalcinosis [1]."
+- **`genetic_testing_indicated_young_onset`** (`NORMATIVE`, priority `17`) → `genetic_findings_alert = genetic_testing_indicated_young_onset`
   - _Section:_ Discussion
-  > "However, it will be pertinent to monitor the patient’s calcium and intact PTH levels periodically to determine the clinical significance of the CaSR gene mutations."
-- **`plan_conservative_fhh_monitoring_and_kindred_testing`** (`PROCEDURAL`, priority `10`)
+  > "The clinical indication for genetic testing for patients with PHTP is usually the result of PHTP occurring before age 45, multiglandular disease, and carcinomas or atypical hyperplasia of the parathyroid [11]."
+- **`genetic_testing_indicated_multiglandular`** (`NORMATIVE`, priority `17`) → `genetic_findings_alert = genetic_testing_indicated_multiglandular`
   - _Section:_ Discussion
-  > "Testing of siblings, other children, or any family members with hypercalcemia would be interesting to indicate whether our patient’s mutation variant is related to disease status and a possible genetic disease such as FHH."
+  > "The clinical indication for genetic testing for patients with PHTP is usually the result of PHTP occurring before age 45, multiglandular disease, and carcinomas or atypical hyperplasia of the parathyroid [11]."
+- **`genetic_testing_indicated_hypocalciuria`** (`NORMATIVE`, priority `17`) → `genetic_findings_alert = genetic_testing_indicated_hypocalciuria`
+  - _Section:_ Abstract
+  > "As a result of the patient's hypocalciuria, familial hypocalciuric hypercalcemia was suspected, and genetic testing was pursued."
+- **`no_genetic_testing_indicated_routine`** (`NORMATIVE`, priority `10`) → `genetic_findings_alert = genetic_testing_not_indicated`
+  - _Section:_ Discussion
+  > "The clinical indication for genetic testing for patients with PHTP is usually the result of PHTP occurring before age 45, multiglandular disease, and carcinomas or atypical hyperplasia of the parathyroid [11]."
+- **`casr_mutation_detected_enhanced_surveillance`** (`REACTIVE`, priority `22`) → `surveillance_trigger = enhanced_surveillance_csr_carrier`
+  - _Section:_ Abstract
+  > "She is currently undergoing treatment for osteoporosis and is being periodically monitored for recurrence of hypercalcemia due to the presence of the inactivating CaSR gene mutation."
+- **`post_op_normocalcemia_cure_confirmed`** (`REACTIVE`, priority `22`) → `surveillance_trigger = cure_confirmed_long_term`
+  - _Section:_ Case presentation
+  > "It has been two years since the parathyroid surgery and the corrected serum calcium levels have remained consistently within the normal range, although increases in her calcium supplements have been required."
+- **`post_op_hypercalcemia_recurrence_alert`** (`REACTIVE`, priority `22`) → `surveillance_trigger = hypercalcemia_recurrence_detected`
+  - _Section:_ Discussion
+  > "Besides monitoring for hypercalcemia recurrence, her bone density will also undergo timely monitoring to assess the treatment response."
+- **`post_op_nephrolithiasis_recurrence_alert`** (`REACTIVE`, priority `22`) → `surveillance_trigger = nephrolithiasis_recurrence_detected`
+  - _Section:_ Case presentation
+  > "To date, the patient has not suffered any osteoporotic fractures and her nephrolithiasis resolved after her parathyroidectomy."
+- **`therapy_antiresorptive_osteoporosis`** (`NORMATIVE`, priority `16`) → `therapy_recommendation = antiresorptive_therapy_indicated`
+  - _Section:_ Case presentation
+  > "She continued her Prolia injections until October 2022 and then switched to oral alendronate secondary to side effects."
+- **`therapy_calcium_supplement_post_op`** (`NORMATIVE`, priority `16`) → `therapy_recommendation = calcium_vitamin_d_supplementation`
+  - _Section:_ Case presentation
+  > "It has been two years since the parathyroid surgery and the corrected serum calcium levels have remained consistently within the normal range, although increases in her calcium supplements have been required."
+- **`axiom_casr_inactivating_mechanism`** (`AXIOM`, priority `25`) → `diagnostic_verdict = casr_inactivating_mechanism_active`
+  - _Section:_ Introduction
+  > "Inactivating mutations of this gene prevent the body from sensing normal calcium levels, resulting in the release of increased PTH and increased calcium reabsorption in the kidneys [10]."
+- **`axiom_phpt_single_adenoma_majority`** (`AXIOM`, priority `25`) → `diagnostic_verdict = phpt_single_adenoma_confirmed`
+  - _Section:_ Introduction
+  > "In 80-90% of cases, PHPT is the result of a single parathyroid adenoma."
+- **`proc_biochemical_phpt_workup`** (`PROCEDURAL`, priority `15`)
+  - _Section:_ Introduction
+  > "An elevated corrected (for serum albumin) serum calcium level that is incidentally detected on routine laboratory testing is usually the first indication of the presence of a hypercalcemic disorder and if the corresponding serum intact parathyroid hormone level (iPTH) is inappropriately normal or elevated, it points toward a parathyroid hormone (PTH)-mediated etiology of the hypercalcemia. In most cases of PHPT, the serum PTH levels are >65 pg/ml (normal range: 15-65 pg/ml). However, there is another entity known as normocalcemia PHPT in which the serum calcium level is within the normal range and PTH is elevated [2]. In addition to the evaluation of serum calcium, serum phosphorous and vitamin D can help confirm the diagnosis [3]."
+- **`diagnose_phpt_vitd_sufficient_excludes_deficiency`** (`INFERENCE`, priority `20`) → `diagnostic_verdict = phpt_confirmed_vitd_sufficient`
+  - _Section:_ Case presentation
+  > "Repeat lab testing revealed high corrected serum calcium 10.5 mg/dl, high PTH 119.4 pg/ml, and normal vitamin D3 33.9 ng/ml (>30 ng/ml)."
+- **`hypocalciuria_triggers_csr_genetic_testing`** (`NORMATIVE`, priority `17`) → `genetic_findings_alert = csr_genetic_testing_indicated_hypocalciuria`
+  - _Section:_ Case presentation
+  > "Twenty-four-hour urine calcium was low at 88 mg/24 hour (100-300 mg/24hr) with corresponding 24-hour urine creatinine of 740 mg/24 hr (740-1570 mg/24 hr) and urine volume of 1175 cc. Calcium to creatinine clearance ratio was 0.01."
+- **`casr_heterozygous_mutation_detected_alert`** (`REACTIVE`, priority `22`) → `genetic_findings_alert = casr_heterozygous_mutation_enhanced_surveillance`
+  - _Section:_ Case presentation
+  > "CaSR gene analysis revealed a heterogeneous mutation of uncertain significance at nucleotide position c.2777 in Exon 7 of the CaSR gene."
+- **`family_genetic_testing_recommended_csr_carrier`** (`NORMATIVE`, priority `17`) → `genetic_findings_alert = family_genetic_testing_recommended`
+  - _Section:_ Case presentation
+  > "The patient instructed her children to undergo genetic testing for CaSR mutations. Her daughter was found to have no mutations but her son could not be reached for follow-up."
+- **`sestamibi_single_focal_lesion_localization`** (`INFERENCE`, priority `20`) → `management_pathway = surgical_management`
+  - _Section:_ Case presentation
+  > "A nuclear medicine single-photon emission computed tomography (SPECT) scan using technetium sestamibi revealed a large focus of activity on the right side of the neck suspicious for a parathyroid adenoma"
+- **`worsening_dexa_osteoporosis_triggers_antiresorptive`** (`NORMATIVE`, priority `16`) → `therapy_recommendation = denosumab_or_bisphosphonate_initiated`
+  - _Section:_ Case presentation
+  > "Due to worsening DEXA scan findings and a history of recurrent nephrolithiasis, the patient was started on Prolia injections and underwent further evaluation, including a genetic analysis for CaSR mutations."
+- **`prolia_side_effects_switch_to_alendronate`** (`REACTIVE`, priority `22`) → `therapy_recommendation = switch_to_oral_bisphosphonate`
+  - _Section:_ Case presentation
+  > "She continued her Prolia injections until October 2022 and then switched to oral alendronate secondary to side effects."
+- **`post_op_normocalcemia_normal_pth_cure_confirmed`** (`REACTIVE`, priority `22`) → `surveillance_trigger = cure_confirmed_sustained_normocalcemia`
+  - _Section:_ Case presentation
+  > "In December 2020, repeat calcium levels were found to be corrected at 9.6 mg/dl and PTH was normal at 62.3 pg/ml. It has been two years since the parathyroid surgery and the corrected serum calcium levels have remained consistently within the normal range"
+- **`post_op_calcium_supplement_increase_required`** (`NORMATIVE`, priority `16`) → `therapy_recommendation = calcium_supplement_increase_post_op`
+  - _Section:_ Case presentation
+  > "the corrected serum calcium levels have remained consistently within the normal range, although increases in her calcium supplements have been required."
+- **`post_op_bmd_improvement_osteoporosis_to_osteopenia`** (`REACTIVE`, priority `22`) → `surveillance_trigger = bmd_improvement_osteopenia_achieved`
+  - _Section:_ Case presentation
+  > "The most recent DEXA scan in August 2022 showed an improvement from osteoporosis to osteopenia at the level of the left femoral neck stable osteopenia in the lumbar spine and stable osteoporosis in the left wrist"
+- **`post_op_nephrolithiasis_resolved_surveillance_met`** (`REACTIVE`, priority `22`) → `surveillance_trigger = nephrolithiasis_resolved_post_parathyroidectomy`
+  - _Section:_ Case presentation
+  > "To date, the patient has not suffered any osteoporotic fractures and her nephrolithiasis resolved after her parathyroidectomy."
+- **`asymptomatic_with_nephrolithiasis_surgical_indication`** (`NORMATIVE`, priority `18`) → `management_pathway = surgical_management`
+  - _Section:_ Case presentation
+  > "Clinically, the patient was asymptomatic but reported a history of recurrent nephrolithiasis."
+- **`dexa_progressive_worsening_surgical_indication`** (`NORMATIVE`, priority `18`) → `management_pathway = surgical_management`
+  - _Section:_ Case presentation
+  > "A dual X-ray absorptiometry (DEXA) scan performed at our radiology center showed progressive worsening from borderline osteopenia in March 2016 to osteopenia at multiple sites in May 2018, to osteoporosis in the left femoral neck and left distal radius in August 2020."
+- **`intra_op_pth_drop_confirms_adenoma_resection_success`** (`REACTIVE`, priority `22`) → `surveillance_trigger = adenoma_resection_biochemical_success`
+  - _Section:_ Case presentation
+  > "The intra-op PTH level fell from 175 to 41 pg/ml."
+- **`stable_osteoporosis_wrist_continued_monitoring`** (`REACTIVE`, priority `22`) → `surveillance_trigger = persistent_osteoporosis_continue_antiresorptive`
+  - _Section:_ Case presentation
+  > "stable osteoporosis in the left wrist (Table 1)"
+- **`no_fracture_history_positive_prognostic`** (`INFERENCE`, priority `20`) → `organ_damage_severity = osteoporosis_no_fracture_history`
+  - _Section:_ Case presentation
+  > "To date, the patient has not suffered any osteoporotic fractures"
+- **`ergocalciferol_supplementation_2020`** (`NORMATIVE`, priority `16`) → `therapy_recommendation = ergocalciferol_supplementation_with_osteoporosis`
+  - _Section:_ Case presentation
+  > "Ergocalciferol 50000 IU/week Alendronate held"
+- **`proc_full_phpt_diagnostic_surgical_workflow`** (`PROCEDURAL`, priority `15`)
+  - _Section:_ Case presentation
+  > "A 67-year-old Caucasian female with a past medical history of post-surgical hypothyroidism, osteoporosis, and hypertension was referred to our endocrinology clinic in March 2020 for further evaluation of hypercalcemia and elevated PTH levels. As per records, the first documented hypercalcemia was 10.1 mg/dl (8.6-10.0 mg/dl) in November 2019. Her first documented PTH was 264.1 pg/ml (15-65 pg/ml), which was measured in February of 2020. Repeat lab testing revealed high corrected serum calcium 10.5 mg/dl, high PTH 119.4 pg/ml, and normal vitamin D3 33.9 ng/ml (>30 ng/ml). Clinically, the patient was asymptomatic but reported a history of recurrent nephrolithiasis. No stone analyses were ever completed. Twenty-four-hour urine calcium was low at 88 mg/24 hour (100-300 mg/24hr) with corresponding 24-hour urine creatinine of 740 mg/24 hr (740-1570 mg/24 hr) and urine volume of 1175 cc. Calcium to creatinine clearance ratio was 0.01. A dual X-ray absorptiometry (DEXA) scan performed at our radiology center showed progressive worsening from borderline osteopenia in March 2016 to osteopenia at multiple sites in May 2018, to osteoporosis in the left femoral neck and left distal radius in August 2020. Due to worsening DEXA scan findings and a history of recurrent nephrolithiasis, the patient was started on Prolia injections and underwent further evaluation, including a genetic analysis for CaSR mutations. CaSR gene analysis revealed a heterogeneous mutation of uncertain significance at nucleotide position c.2777 in Exon 7 of the CaSR gene. This nucleotide change is predicted to result in an amino acid change from glutamine to arginine at position 926 in the CaSR protein (p. Q926R). The above mutation is reported to be present at a very low frequency in the ExAC (Exome Aggregation Consortium) and gnomAD (Genome Aggregation Database) database. The patient instructed her children to undergo genetic testing for CaSR mutations. Her daughter was found to have no mutations but her son could not be reached for follow-up. As part of the patient's continued workup, a parathyroid ultrasound revealed a 1.3 x 0.5 x 1.1 cm hypoechoic lesion present outside the right thyroid lobe. A nuclear medicine single-photon emission computed tomography (SPECT) scan using technetium sestamibi revealed a large focus of activity on the right side of the neck suspicious for a parathyroid adenoma (Figures 1, 2). The patient underwent bilateral cervical neck exploration in October 2020 and was found to have an enlarged right superior parathyroid adenoma that was resected. The intra-op PTH level fell from 175 to 41 pg/ml. Final pathology revealed a 1.5 cm hypercellular parathyroid gland weighing 0.58 grams. In December 2020, repeat calcium levels were found to be corrected at 9.6 mg/dl and PTH was normal at 62.3 pg/ml. It has been two years since the parathyroid surgery and the corrected serum calcium levels have remained consistently within the normal range, although increases in her calcium supplements have been required. She continued her Prolia injections until October 2022 and then switched to oral alendronate secondary to side effects. The most recent DEXA scan in August 2022 showed an improvement from osteoporosis to osteopenia at the level of the left femoral neck stable osteopenia in the lumbar spine and stable osteoporosis in the left wrist (Table 1). To date, the patient has not suffered any osteoporotic fractures and her nephrolithiasis resolved after her parathyroidectomy."
+- **`fhh_cannot_rule_out_incomplete_family_history`** (`CONSTRAINT`, priority `30`) → `clinical_exclusion_alert = fhh_not_completely_ruled_out`
+  - _Section:_ Discussion
+  > "Although family history is usually positive in patients with FHH, our patient had only one other family member tested. As a result, a complete family history is unknown and FHH cannot be completely ruled out."
+- **`parathyroidectomy_response_confirms_phpt_fhh_overlap`** (`INFERENCE`, priority `20`) → `diagnostic_verdict = phpt_fhh_overlap_confirmed_by_surgical_response`
+  - _Section:_ Discussion
+  > "One notable study found that in four patients with FHH/PHPT diagnostic overlap due to CaSR mutations and adenomas, all patients responded to surgery, just as ours did [12]."
+- **`genetic_testing_indicated_atypical_hyperplasia_or_carcinoma`** (`NORMATIVE`, priority `17`) → `genetic_findings_alert = genetic_testing_indicated_atypical_pathology`
+  - _Section:_ Discussion
+  > "The clinical indication for genetic testing for patients with PHTP is usually the result of PHTP occurring before age 45, multiglandular disease, and carcinomas or atypical hyperplasia of the parathyroid [11]."
+- **`sporadic_germline_mutation_kindred_analysis_recommended`** (`NORMATIVE`, priority `17`) → `genetic_findings_alert = kindred_analysis_recommended_sporadic_possible`
+  - _Section:_ Discussion
+  > "It should be noted that it is possible the mutation found is a sporadic or non-familial germline mutation, which has been found to impact CaSR, MEN1, and CDC73 genes [11]. With the current genetic analysis of only one child, it cannot be determined if this case is familial or sporadic."
+- **`periodic_calcium_pth_monitoring_csr_carrier_obligation`** (`NORMATIVE`, priority `16`) → `surveillance_trigger = periodic_calcium_pth_monitoring_csr_carrier`
+  - _Section:_ Discussion
+  > "However, it will be pertinent to monitor the patient's calcium and intact PTH levels periodically to determine the clinical significance of the CaSR gene mutations."
+- **`bone_density_monitoring_alongside_hypercalcemia_surveillance`** (`NORMATIVE`, priority `16`) → `surveillance_trigger = bone_density_timely_monitoring_required`
+  - _Section:_ Discussion
+  > "Besides monitoring for hypercalcemia recurrence, her bone density will also undergo timely monitoring to assess the treatment response."
+- **`casr_decreased_maximal_response_q926r_variant`** (`AXIOM`, priority `25`) → `diagnostic_verdict = casr_decreased_maximal_response_to_calcium`
+  - _Section:_ Discussion
+  > "Our patient's mutation at Q926R has been previously reported in patients with familial hypocalciuric hypercalcemia (FHH) and has been shown to cause decreased maximal response to calcium ions [9]."
+- **`fhh_not_associated_with_adenoma_formation`** (`AXIOM`, priority `25`) → `diagnostic_verdict = adenoma_present_excludes_isolated_fhh`
+  - _Section:_ Discussion
+  > "Although it is possible that our case is one of PHPT and FHH in the setting of a CaSR mutation, FHH is not associated with adenoma formation, and it would be unexpected for our patient's hypercalcemia to respond to parathyroidectomy if she had FHH [10]."
+- **`familial_genetic_testing_siblings_children_recommended`** (`NORMATIVE`, priority `17`) → `genetic_findings_alert = siblings_children_genetic_testing_recommended`
+  - _Section:_ Discussion
+  > "Testing of siblings, other children, or any family members with hypercalcemia would be interesting to indicate whether our patient's mutation variant is related to disease status and a possible genetic disease such as FHH. Further familial genetic testing would also allow for the formation and analysis of a kindred."
+- **`proc_csr_carrier_longterm_surveillance_dag`** (`PROCEDURAL`, priority `15`)
+  - _Section:_ Discussion
+  > "However, it will be pertinent to monitor the patient's calcium and intact PTH levels periodically to determine the clinical significance of the CaSR gene mutations. Although the patient's DEXA scan showed a progressive worsening from osteopenia to osteoporosis, there has been a good improvement with a reversal back to the osteopenic range noted on her most recent DEXA scan as mentioned above. Besides monitoring for hypercalcemia recurrence, her bone density will also undergo timely monitoring to assess the treatment response."
+- **`route_surgical_indicated_normocalcemic_phpt_with_osteoporosis`** (`NORMATIVE`, priority `18`) → `management_pathway = surgical_management`
+  - _Section:_ Introduction
+  > "Complications that may arise from prolonged elevations of PTH include osteoporosis, vertebral fractures, and nephrolithiasis [3]."
 
 ## Composite Entity Decompositions
 
-- **Calcium 650 mg / Vitamin D 12.5 mcg Combination Supplement (calcium_vitamin_d_supplement)** (`1 dose`)
-  - **Calcium** (`elemental_calcium`): 650 mg
+- **Calcium 650 mg + Vitamin D 12.5 mcg supplement combination (calcium_supplement)** (`1 dose`)
+  - **Calcium** (`calcium_supplement`): 650 mg
   - **Vitamin D** (`vitamin_d_supplement`): 12.5 mcg
 
 ## Ontology, Taxonomies & Grounded Concepts
 
 ### Domain Taxonomies (`yp:DomainTaxonomy`)
 
-- **`medicine`** (parent: `medical`) · `schema:MedicalSpecialty` — Clinical medicine encompassing the diagnosis, management, and longitudinal monitoring of human diseases.
-- **`endocrinology`** (parent: `medical`) · `schema:MedicalSpecialty` — Endocrine and metabolic disorders including parathyroid gland disorders, calcium-phosphate homeostasis, and metabolic bone disease.
-- **`nephrology`** (parent: `medical`) · `schema:MedicalSpecialty` — Renal physiology and kidney disorders including nephrolithiasis, nephrocalcinosis, and renal calcium handling.
-- **`parathyroid_pathology`** (parent: `medical:pathology`) · `schema:MedicalEntity` — Histopathology of parathyroid lesions including single-gland adenomas, four-gland hyperplasia, and parathyroid carcinoma.
-- **`metabolic_bone_pharmacology`** (parent: `medical:pharmacology`) · `schema:DrugClass` — Pharmacologic agents and supplements used to manage osteoporosis and calcium/vitamin D homeostasis in parathyroid disorders.
+- **`endocrinology`** (parent: `medicine`) · `schema:MedicalSpecialty` — Medical specialty dealing with hormonal disorders including parathyroid diseases, calcium metabolism disorders, and genetic endocrine conditions.
+- **`medical:parathyroid_disorders`** (parent: `medicine:endocrinology`) · `schema:MedicalEntity` — Sub-specialty focused on parathyroid gland dysfunction including hyperparathyroidism, hypoparathyroidism, and CaSR-related disorders.
 
-### Grounded Entities (Top 25 of 49)
+### Grounded Entities (Top 25 of 71)
 
 | Entity ID | Label | Broader (`skos:broader`) | Verified External Codes / Links |
 | --- | --- | --- | --- |
-| `hypercalcemia` | Hypercalcemia | — | `mesh:D006934`, `sctid:66931009`, `icd10:E83.52`, `wd:Q1474877` |
-| `pth_mediated_hypercalcemia` | PTH-mediated hypercalcemia | `hypercalcemia` | — |
-| `hyperparathyroidism` | Hyperparathyroidism | `pth_mediated_hypercalcemia` | `mesh:D006961`, `sctid:66999008`, `icd10:E21.3`, `wd:Q1344835` |
-| `primary_hyperparathyroidism` | Primary hyperparathyroidism | `hyperparathyroidism` | `mesh:D049950`, `sctid:36348003`, `icd10:E21.0`, `wd:Q2919083` |
-| `normocalcemic_phpt` | Normocalcemic primary hyperparathyroidism | `primary_hyperparathyroidism` | `sctid:190045361000119101` |
-| `familial_hypocalciuric_hypercalcemia` | Familial hypocalciuric hypercalcemia | `pth_mediated_hypercalcemia` | `wd:Q1395332` |
-| `adenoma` | Adenoma | — | `sctid:1187375007`, `wd:Q272741` |
-| `parathyroid_adenoma` | Parathyroid adenoma | `adenoma` | `icd10:D35.1`, `sctid:128474007`, `wd:Q4057495` |
-| `four_gland_hyperplasia` | Four-gland parathyroid hyperplasia | — | `sctid:9092004`, `wd:Q55780120` |
-| `parathyroid_carcinoma` | Parathyroid carcinoma | — | `sctid:255037004`, `wd:Q40301` |
-| `hypocalciuria` | Hypocalciuria | — | `sctid:86353007`, `wd:Q12248844` |
-| `nephrolithiasis` | Nephrolithiasis | — | `mesh:D007669`, `icd10:N20`, `sctid:56491003`, `wd:Q178623` |
-| `nephrocalcinosis` | Nephrocalcinosis | — | `mesh:D009397`, `icd10:E83.5`, `sctid:48638002`, `wd:Q1527711` |
-| `bone_demineralization` | Bone demineralization | — | — |
-| `osteopenia` | Osteopenia | `bone_demineralization` | `sctid:312894000` |
-| `osteoporosis` | Osteoporosis | `bone_demineralization` | `mesh:D010024`, `sctid:64859006`, `wd:Q165328` |
-| `vertebral_fracture` | Vertebral fracture | — | `sctid:46675001` |
-| `hypophosphatemia` | Hypophosphatemia | — | `wd:Q1641384` |
-| `vitamin_d_deficiency` | Vitamin D deficiency | — | `mesh:D014808`, `icd10:E55`, `sctid:34713006`, `wd:Q4138762` |
-| `multiple_endocrine_neoplasia` | Multiple endocrine neoplasia | — | `wd:Q1553018` |
-| `neonatal_severe_hyperparathyroidism` | Neonatal severe hyperparathyroidism | `hyperparathyroidism` | — |
-| `bartter_syndrome` | Bartter syndrome | — | `sctid:707742001` |
-| `calcium_sensing_receptor` | Calcium-sensing receptor | — | `wd:Q417801` |
-| `mutation` | Mutation | — | `sctid:55446002`, `wd:Q42918` |
-| `casr_inactivating_mutation` | Inactivating CaSR gene mutation | `mutation` | — |
+| `primary_hyperparathyroidism` | Primary Hyperparathyroidism | `endocrine_disorder` | `mesh:D049950`, `sctid:36348003`, `icd10:E21.0`, `wd:Q2919083` |
+| `familial_hypocalciuric_hypercalcemia` | Familial Hypocalciuric Hypercalcemia | `genetic_disorder` | `wd:Q1395332` |
+| `calcium_sensing_receptor` | Calcium-Sensing Receptor | `g_protein_coupled_receptor` | `mesh:D044169`, `wd:Q417801` |
+| `parathyroid_adenoma` | Parathyroid Adenoma | `benign_neoplasm` | `icd10:D35.1`, `sctid:128474007`, `wd:Q4057495` |
+| `hypercellular_parathyroid_adenoma` | Hypercellular Parathyroid Adenoma | `parathyroid_adenoma` | — |
+| `parathyroid_hormone` | Parathyroid Hormone | `hormone` | `mesh:D010281`, `sctid:4076007`, `wd:Q202476` |
+| `technetium_sestamibi_scan` | Technetium Sestamibi Scan | `diagnostic_imaging` | — |
+| `dexa_scan` | Dual-Energy X-Ray Absorptiometry Scan | `diagnostic_imaging` | `wd:Q444351` |
+| `hypocalciuria` | Hypocalciuria | `urinary_abnormality` | `sctid:86353007`, `wd:Q12248844` |
+| `osteoporosis` | Osteoporosis | `bone_disorder` | `mesh:D010024`, `sctid:64859006`, `wd:Q165328` |
+| `nephrolithiasis` | Nephrolithiasis | `renal_disorder` | `mesh:D007669`, `icd10:N20`, `sctid:56491003`, `wd:Q178623` |
+| `parathyroidectomy` | Parathyroidectomy | `surgical_procedure` | `sctid:53304009`, `wd:Q7136153` |
+| `hypercalcemia` | Hypercalcemia | `electrolyte_abnormality` | `mesh:D006934`, `sctid:66931009`, `icd10:E83.52`, `wd:Q1474877` |
+| `exon_7_casr` | Exon 7 of CaSR Gene | `calcium_sensing_receptor` | — |
+| `normocalcemic_phpt` | Normocalcemic Primary Hyperparathyroidism | `primary_hyperparathyroidism` | `sctid:190045361000119101` |
+| `parathyroid_hyperplasia` | Parathyroid Hyperplasia | `endocrine_disorder` | `sctid:9092004`, `wd:Q55780120` |
+| `parathyroid_carcinoma` | Parathyroid Carcinoma | `malignant_neoplasm` | `sctid:255037004`, `wd:Q40301` |
+| `nephrocalcinosis` | Nephrocalcinosis | `renal_disorder` | `mesh:D009397`, `icd10:E83.5`, `sctid:48638002`, `wd:Q1527711` |
+| `multiple_endocrine_neoplasia_type_1` | Multiple Endocrine Neoplasia Type 1 | `genetic_disorder` | `mesh:D018761`, `sctid:30664006`, `wd:Q3347154` |
+| `multiple_endocrine_neoplasia_type_2a` | Multiple Endocrine Neoplasia Type 2A | `genetic_disorder` | `mesh:D018813`, `sctid:721188000`, `wd:Q604075` |
+| `isolated_familial_hyperparathyroidism` | Isolated Familial Hyperparathyroidism | `genetic_disorder` | — |
+| `neonatal_severe_hyperparathyroidism` | Neonatal Severe Hyperparathyroidism | `genetic_disorder` | `wd:Q15321271` |
+| `bartter_syndrome` | Bartter Syndrome | `genetic_disorder` | `sctid:707742001`, `wd:Q790971` |
+| `casr_inactivating_mutation` | CaSR Inactivating Mutation | `genetic_variant` | — |
+| `q926r_casr_variant` | Q926R CaSR Variant | `casr_gene` | — |
 
 ## Module Files
 
@@ -242,7 +371,7 @@ After resection of a right superior parathyroid adenoma in a patient with a hete
 - **No Endorsement:** Attribution is provided solely to credit the original source(s). No endorsement of [YPipe](https://ypipe.com) or this derived KnowledgeModule by the original authors, medical societies, standards bodies, or publishers is implied.
 - **Domain Disclaimer:** USE AT YOUR OWN RISK — NOT MEDICAL ADVICE: Automated neuro-symbolic clinical symbolization provided "AS IS" without warranty of any kind; may contain extraction, formula, or threshold errors. Never use for patient diagnosis or treatment without independent verification against the primary clinical guideline by a qualified, licensed clinician.
 - **Governance & Review Status:** `draft`
-- **Automated Extraction Provenance:** YPipe KnowledgeModule Extractor `v2.0.0` — model `internal unverified` (provider: `Test extrraction`)
+- **Automated Extraction Provenance:** YPipe KnowledgeModule Extractor `v2.0.0` — model `qwen4-35b-a3b` (provider: `alibaba-cloud`)
 
 ### Acquisition Sources
 
@@ -253,22 +382,22 @@ After resection of a right superior parathyroid adenoma in a patient with a hete
 
 ## Frequently Asked Questions
 
-### What serum calcium and intact PTH thresholds indicate PTH-mediated hypercalcemia?
+### What serum PTH level is typically elevated in primary hyperparathyroidism?
 
-Hypercalcemia is defined as corrected serum calcium > 10.0 mg/dL (reference 8.6-10.0 mg/dL), and elevated intact PTH is > 65 pg/mL (reference 15-65 pg/mL). An elevated or inappropriately normal iPTH in the setting of hypercalcemia indicates PTH-mediated hypercalcemia.
+In most cases of PHPT, serum PTH levels exceed 65 pg/mL (normal range 15–65 pg/mL). This patient's initial PTH was 264.1 pg/mL, well above this threshold, supporting PTH-mediated hypercalcemia.
 
-### How can coexistent CaSR mutation and PHPT be distinguished from isolated FHH?
+### How does a calcium-to-creatinine clearance ratio (CCCR) help differentiate PHPT from familial hypocalciuric hypercalcemia (FHH)?
 
-Hypocalciuria (24-hour urine calcium < 100 mg/24hr, reference 100-300 mg/24hr) and a low calcium-to-creatinine clearance ratio (CCCR <= 0.01) suggest FHH and prompt CaSR genetic testing. However, FHH is not associated with parathyroid adenoma formation, so a localized sestamibi-avid adenoma indicates coexistent PHPT that can respond curatively to parathyroidectomy.
+A CCCR below 0.01 is classically associated with FHH. This patient's CCCR was exactly 0.01, which prompted genetic testing for CaSR mutations. However, FHH alone does not explain adenoma formation or response to parathyroidectomy.
 
-### When is genetic testing indicated in patients with primary hyperparathyroidism?
+### Was parathyroidectomy curative in this patient despite the coexisting CaSR mutation?
 
-Germline genetic testing is clinically indicated for PHPT occurring before age 45, multiglandular parathyroid disease, parathyroid carcinoma or atypical hyperplasia, or when hypocalciuria (24-hour urine calcium < 100 mg/24hr) and low CCCR (<= 0.01) raise suspicion for FHH/CaSR mutation.
+The patient underwent bilateral cervical neck exploration with resection of a 1.5 cm hypercellular right superior parathyroid adenoma. Intra-operative PTH fell from 175 to 41 pg/mL, and post-operative corrected calcium normalized to 9.6 mg/dL.
 
-### What defines biochemical cure and follow-up after parathyroidectomy in a patient with a coexistent CaSR mutation?
+### When should genetic testing for CaSR mutations be pursued in patients with PHPT?
 
-In the reported case, intraoperative PTH dropped from 175 to 41 pg/mL (>50% reduction into the normal 15-65 pg/mL range), with sustained post-operative normocalcemia (9.6 mg/dL) and normal PTH (62.3 pg/mL) over two years. Because of the coexistent inactivating CaSR mutation, periodic monitoring of serum calcium, intact PTH, and DEXA bone density remains necessary to detect hypercalcemia recurrence and assess skeletal response.
+Genetic testing for CaSR mutations is indicated when PHPT presents before age 45, with multiglandular disease, carcinoma, or atypical hyperplasia. Up to 10% of PHPT patients carry a germline mutation impacting calcium levels.
 
 ## Index Terms & Topics
 
-`neuro-symbolic AI` · `neurosymbolic AI` · `YPipe` · `ypipe.com` · `Sovereign AI Platform` · `YPipe Manifold Engine` · `local-first AI` · `on-premise AI` · `deterministic AI rules` · `verifiable AI` · `knowledge graph reasoning` · `Coexistence of a Calcium-Sensing Receptor Mutation and Primary Hyperparathyroidism` · `medicine` · `research article` · `PMID 38021951` · `10.7759/cureus.46980` · `primary hyperparathyroidism` · `familial hypocalciuric hypercalcemia` · `calcium-sensing receptor mutation` · `parathyroid adenoma` · `PTH-mediated hypercalcemia` · `hypocalciuria` · `calcium-to-creatinine clearance ratio` · `parathyroidectomy` · `technetium sestamibi SPECT` · `osteoporosis` · `nephrolithiasis` · `intact PTH` · `corrected serum calcium` · `serum intact pth` · `vitamin d 25oh` · `urine calcium 24hr` · `urine creatinine 24hr` · `calcium creatinine clearance ratio` · `clinical diagnosis` · `genetic testing indicated` · `parathyroidectomy indicated` · `surgical biochemical cure`
+`neuro-symbolic AI` · `neurosymbolic AI` · `YPipe` · `ypipe.com` · `Sovereign AI Platform` · `YPipe Manifold Engine` · `local-first AI` · `on-premise AI` · `deterministic AI rules` · `verifiable AI` · `knowledge graph reasoning` · `Coexistence of a Calcium-Sensing Receptor Mutation and Primary Hyperparathyroidism` · `medicine` · `research article` · `PMID 38021951` · `10.7759/cureus.46980` · `primary hyperparathyroidism` · `CaSR mutation` · `familial hypocalciuric hypercalcemia` · `parathyroid adenoma` · `calcium-to-creatinine clearance ratio` · `PTH-mediated hypercalcemia` · `nephrolithiasis` · `osteoporosis` · `parathyroidectomy` · `sestamibi scan` · `dexa t-score` · `genetic testing` · `serum calcium` · `intact pth` · `vitamin d3 level` · `serum phosphorus` · `urine calcium 24h` · `urine creatinine 24h` · `diagnostic verdict` · `clinical exclusion alert` · `organ damage severity` · `management pathway`

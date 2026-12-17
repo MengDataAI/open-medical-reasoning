@@ -6,7 +6,7 @@
 # Source Copyright: Copyright © 2023, Russell et al.
 # Source Attribution: Peyton Russell, Mc Anto Antony. Coexistence of a Calcium-Sensing Receptor Mutation and Primary Hyperparathyroidism. Cureus (2023). DOI: 10.7759/cureus.46980. License: CC-BY-3.0
 # Modifications: Adapted and symbolized into structured YPipe KnowledgeModule artifacts from the upstream source (see ./NOTICE).
-# Extraction Model: internal unverified (provider: Test extrraction, extractor: v2.0.0)
+# Extraction Model: qwen4-35b-a3b (provider: alibaba-cloud, visionModel: gemini-4-neon-medium, extractor: v2.0.0)
 # License Details: Module: ./LICENSE, ./NOTICE, ./casr-mutation-primary-hyperparathyroidism-c0606907e8.provenance.ypipe, ./README.md, ./structureddetails.md | Repo root: ../LICENSE, ../NOTICE, ../LICENSES/CC-BY-4.0.txt
 # Acquisition Sources: https://pubmed.ncbi.nlm.nih.gov/38021951/ , https://pmc.ncbi.nlm.nih.gov/articles/PMC10640877/ , https://openalex.org/W4387614369 , https://assets.cureus.com/uploads/case_report/pdf/163810/20231013-18774-1si6vpz.pdf
 # yaml-language-server: $schema=https://ypipe.com/schema/knowledgemodule/triples.schema.json
@@ -23,294 +23,236 @@ packSchemaTypes:
 - "MedicalScholarlyArticle"
 - "MedicalStudy"
 prefixes:
-  atc: "http://www.whocc.no/atc_ddd_index/?code="
-  yago: "http://yago-knowledge.org/resource/"
-  dbr: "http://dbpedia.org/resource/"
-  rdf: "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
-  yp: "https://ypipe.iunera.com/ns/"
-  loinc: "https://loinc.org/"
-  skos: "http://www.w3.org/2004/02/skos/core#"
-  sctid: "http://snomed.info/id/"
-  dc: "http://purl.org/dc/terms/"
-  schema: "https://schema.org/"
-  rdfs: "http://www.w3.org/2000/01/rdf-schema#"
-  owl: "http://www.w3.org/2002/07/owl#"
-  openalex: "https://openalex.org/"
   icd10: "http://hl7.org/fhir/sid/icd-10/"
-  wd: "http://www.wikidata.org/entity/"
+  openalex: "https://openalex.org/"
+  owl: "http://www.w3.org/2002/07/owl#"
+  rdfs: "http://www.w3.org/2000/01/rdf-schema#"
+  schema: "https://schema.org/"
+  dc: "http://purl.org/dc/terms/"
+  sctid: "http://snomed.info/id/"
+  skos: "http://www.w3.org/2004/02/skos/core#"
+  loinc: "https://loinc.org/"
+  yp: "https://ypipe.iunera.com/ns/"
+  rdf: "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+  dbr: "http://dbpedia.org/resource/"
+  yago: "http://yago-knowledge.org/resource/"
+  atc: "http://www.whocc.no/atc_ddd_index/?code="
   mesh: "http://id.nlm.nih.gov/mesh/"
+  wd: "http://www.wikidata.org/entity/"
 entities:
-- id: "hypercalcemia"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Hypercalcemia"
-  altLabels:
-  - "elevated serum calcium"
-  - "high corrected serum calcium"
-  definition: "Abnormally elevated serum calcium concentration above the normal reference\
-    \ range."
-  uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "An elevated corrected (for serum albumin) serum calcium level that\
-    \ is incidentally detected on routine laboratory testing is usually the first\
-    \ indication of the presence of a hypercalcemic disorder"
-  canonicalSymbol: "hypercalcemia"
-  entityClasses:
-  - "clinical_finding"
-  - "metabolic_disorder"
-  codes:
-  - "mesh:D006934"
-  - "sctid:66931009"
-  - "icd10:E83.52"
-  sameAs:
-  - "wd:Q1474877"
-- id: "pth_mediated_hypercalcemia"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "PTH-mediated hypercalcemia"
-  altLabels:
-  - "parathyroid hormone-mediated hypercalcemia"
-  broader: "hypercalcemia"
-  subclassOf:
-  - "hypercalcemia"
-  definition: "Hypercalcemia accompanied by an inappropriately normal or elevated\
-    \ serum intact parathyroid hormone level."
-  uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "if the corresponding serum intact parathyroid hormone level (iPTH)\
-    \ is inappropriately normal or elevated, it points toward a parathyroid hormone\
-    \ (PTH)-mediated etiology of the hypercalcemia."
-  canonicalSymbol: "pth_mediated_hypercalcemia"
-  entityClasses:
-  - "clinical_diagnosis"
-  - "endocrine_disorder"
-- id: "hyperparathyroidism"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Hyperparathyroidism"
-  altLabels:
-  - "parathyroid hyperfunction"
-  broader: "pth_mediated_hypercalcemia"
-  subclassOf:
-  - "pth_mediated_hypercalcemia"
-  definition: "Endocrine disorder characterized by excessive secretion of parathyroid\
-    \ hormone."
-  uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "Primary hyperparathyroidism (PHPT) is the most common cause of hypercalcemia\
-    \ and is usually caused by a single-gland parathyroid adenoma."
-  canonicalSymbol: "hyperparathyroidism"
-  entityClasses:
-  - "endocrine_disorder"
-  - "parathyroid_disorder"
-  codes:
-  - "mesh:D006961"
-  - "sctid:66999008"
-  - "icd10:E21.3"
-  sameAs:
-  - "wd:Q1344835"
 - id: "primary_hyperparathyroidism"
   ontologyKind: "CLASS"
   schemaTypes:
+  - "Disease"
+  - "DiseaseOrMedicalCondition"
   - "MedicalCondition"
-  prefLabel: "Primary hyperparathyroidism"
+  prefLabel: "Primary Hyperparathyroidism"
   altLabels:
   - "PHPT"
-  - "PHTP"
-  - "PHTH"
-  broader: "hyperparathyroidism"
-  subclassOf:
-  - "hyperparathyroidism"
-  definition: "Common endocrine disorder of autonomous parathyroid hormone secretion,\
-    \ most often caused by a single-gland parathyroid adenoma, leading to hypercalcemia\
-    \ and skeletal or renal complications."
-  uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "Primary hyperparathyroidism (PHPT) is the most common cause of hypercalcemia\
-    \ and is usually caused by a single-gland parathyroid adenoma."
+  broader: "endocrine_disorder"
+  uplinksToCore: "schema:Disease"
   canonicalSymbol: "primary_hyperparathyroidism"
   entityClasses:
-  - "clinical_diagnosis"
-  - "parathyroid_disorder"
+  - "disease"
+  - "endocrine_disorder"
   codes:
   - "mesh:D049950"
   - "sctid:36348003"
   - "icd10:E21.0"
   sameAs:
   - "wd:Q2919083"
-- id: "normocalcemic_phpt"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Normocalcemic primary hyperparathyroidism"
-  altLabels:
-  - "normocalcemia PHPT"
-  - "normocalcemic PHPT"
-  broader: "primary_hyperparathyroidism"
-  subclassOf:
-  - "primary_hyperparathyroidism"
-  definition: "Variant of primary hyperparathyroidism in which serum calcium remains\
-    \ within the normal range while parathyroid hormone is elevated."
-  uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "However, there is another entity known as normocalcemia PHPT in\
-    \ which the serum calcium level is within the normal range and PTH is elevated\
-    \ [2]."
-  canonicalSymbol: "normocalcemic_phpt"
-  entityClasses:
-  - "clinical_diagnosis"
-  - "parathyroid_disorder"
-  codes:
-  - "sctid:190045361000119101"
 - id: "familial_hypocalciuric_hypercalcemia"
   ontologyKind: "CLASS"
   schemaTypes:
+  - "Disease"
+  - "DiseaseOrMedicalCondition"
   - "MedicalCondition"
-  prefLabel: "Familial hypocalciuric hypercalcemia"
+  prefLabel: "Familial Hypocalciuric Hypercalcemia"
   altLabels:
   - "FHH"
-  - "familial benign hypercalcemia"
-  broader: "pth_mediated_hypercalcemia"
-  subclassOf:
-  - "pth_mediated_hypercalcemia"
-  definition: "Genetic disorder of PTH-mediated hypercalcemia and hypocalciuria resulting\
-    \ from an inactivating mutation of the calcium-sensing receptor (CaSR) gene."
-  uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "FHH is the result of an inactivating mutation of the calcium-sensing\
-    \ receptor (CaSR) gene."
+  broader: "genetic_disorder"
+  uplinksToCore: "schema:Disease"
   canonicalSymbol: "familial_hypocalciuric_hypercalcemia"
   entityClasses:
-  - "clinical_diagnosis"
-  - "genetic_endocrine_disorder"
+  - "disease"
+  - "genetic_disorder"
+  - "endocrine_disorder"
   sameAs:
   - "wd:Q1395332"
-- id: "adenoma"
+- id: "calcium_sensing_receptor"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Adenoma"
+  - "Gene"
+  - "GeneOrGeneProduct"
+  prefLabel: "Calcium-Sensing Receptor"
   altLabels:
-  - "benign glandular tumor"
-  definition: "Benign epithelial neoplasm of glandular origin."
-  uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "In 80-90% of cases, PHPT is the result of a single parathyroid adenoma."
-  canonicalSymbol: "adenoma"
+  - "CaSR"
+  - "CASR gene"
+  - "CASR gene product"
+  broader: "g_protein_coupled_receptor"
+  uplinksToCore: "schema:Gene"
+  canonicalSymbol: "calcium_sensing_receptor"
   entityClasses:
-  - "neoplasm"
+  - "gene"
+  - "protein"
+  - "g_protein_coupled_receptor"
   codes:
-  - "sctid:1187375007"
+  - "mesh:D044169"
   sameAs:
-  - "wd:Q272741"
+  - "wd:Q417801"
 - id: "parathyroid_adenoma"
   ontologyKind: "CLASS"
   schemaTypes:
+  - "Disease"
+  - "DiseaseOrMedicalCondition"
   - "MedicalCondition"
-  prefLabel: "Parathyroid adenoma"
+  prefLabel: "Parathyroid Adenoma"
   altLabels:
+  - "parathyroid tumor"
+  - "benign parathyroid neoplasm"
   - "single-gland parathyroid adenoma"
-  - "single parathyroid adenoma"
-  - "hypercellular parathyroid adenoma"
-  - "right superior parathyroid adenoma"
-  broader: "adenoma"
-  subclassOf:
-  - "adenoma"
-  disjointWith:
-  - "four_gland_hyperplasia"
-  - "parathyroid_carcinoma"
-  definition: "Benign hypercellular tumor of a parathyroid gland that is the most\
-    \ frequent cause (80-90%) of primary hyperparathyroidism."
-  uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "PHPT is most often caused by a single-gland parathyroid adenoma"
+  broader: "benign_neoplasm"
+  uplinksToCore: "schema:Disease"
   canonicalSymbol: "parathyroid_adenoma"
   entityClasses:
-  - "parathyroid_lesion"
-  - "phpt_etiology"
+  - "disease"
+  - "tumor"
+  - "benign_neoplasm"
   codes:
   - "icd10:D35.1"
   - "sctid:128474007"
   sameAs:
   - "wd:Q4057495"
-- id: "four_gland_hyperplasia"
+- id: "hypercellular_parathyroid_adenoma"
   ontologyKind: "CLASS"
   schemaTypes:
+  - "Disease"
+  - "DiseaseOrMedicalCondition"
   - "MedicalCondition"
-  prefLabel: "Four-gland parathyroid hyperplasia"
-  altLabels:
-  - "parathyroid hyperplasia"
-  - "multiglandular hyperplasia"
-  disjointWith:
-  - "parathyroid_adenoma"
-  definition: "Multiglandular proliferation of all four parathyroid glands accounting\
-    \ for approximately 10-15% of primary hyperparathyroidism cases."
-  uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "Four-gland hyperplasia causes approximately 10-15%, multiple adenomas\
-    \ cause 5%, and parathyroid malignancies cause <1% of cases [7]."
-  canonicalSymbol: "four_gland_hyperplasia"
+  prefLabel: "Hypercellular Parathyroid Adenoma"
+  broader: "parathyroid_adenoma"
+  uplinksToCore: "schema:Disease"
+  canonicalSymbol: "hypercellular_parathyroid_adenoma"
   entityClasses:
-  - "parathyroid_lesion"
-  - "phpt_etiology"
-  codes:
-  - "sctid:9092004"
-  sameAs:
-  - "wd:Q55780120"
-- id: "parathyroid_carcinoma"
+  - "disease"
+  - "tumor"
+  - "histopathological_finding"
+  - "benign_neoplasm"
+- id: "parathyroid_hormone"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Parathyroid carcinoma"
+  - "QuantitativeValue"
+  - "GeneOrGeneProduct"
+  - "Substance"
+  prefLabel: "Parathyroid Hormone"
   altLabels:
-  - "parathyroid malignancy"
-  - "carcinoma of the parathyroid"
-  disjointWith:
-  - "parathyroid_adenoma"
-  definition: "Rare malignant neoplasm of the parathyroid gland causing less than\
-    \ 1% of primary hyperparathyroidism cases."
-  uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "parathyroid malignancies cause <1% of cases [7]."
-  canonicalSymbol: "parathyroid_carcinoma"
+  - "PTH"
+  - "iPTH"
+  - "intact PTH"
+  broader: "hormone"
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "parathyroid_hormone"
   entityClasses:
-  - "parathyroid_lesion"
-  - "phpt_etiology"
+  - "biomarker"
+  - "hormone"
   codes:
-  - "sctid:255037004"
+  - "mesh:D010281"
+  - "sctid:4076007"
   sameAs:
-  - "wd:Q40301"
+  - "wd:Q202476"
+- id: "technetium_sestamibi_scan"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "MedicalTest"
+  - "MedicalProcedure"
+  prefLabel: "Technetium Sestamibi Scan"
+  altLabels:
+  - "sestamibi scan"
+  - "nuclear medicine SPECT scan"
+  - "Tc-99m sestamibi scintigraphy"
+  - "sestamibi SPECT"
+  - "nuclear medicine sestamibi scan"
+  - "SPECT scan"
+  broader: "diagnostic_imaging"
+  uplinksToCore: "schema:MedicalTest"
+  canonicalSymbol: "technetium_sestamibi_scan"
+  entityClasses:
+  - "diagnostic_imaging"
+  - "nuclear_medicine"
+- id: "dexa_scan"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "MedicalTest"
+  - "MedicalProcedure"
+  prefLabel: "Dual-Energy X-Ray Absorptiometry Scan"
+  altLabels:
+  - "DEXA"
+  - "DXA"
+  - "bone density scan"
+  - "DEXA scan"
+  - "DXA scan"
+  broader: "diagnostic_imaging"
+  uplinksToCore: "schema:MedicalTest"
+  canonicalSymbol: "dexa_scan"
+  entityClasses:
+  - "diagnostic_imaging"
+  - "bone_density_assessment"
+  sameAs:
+  - "wd:Q444351"
 - id: "hypocalciuria"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "MedicalSignOrSymptom"
+  - "QuantitativeValue"
+  - "DiseaseOrMedicalCondition"
+  - "MedicalSign"
   prefLabel: "Hypocalciuria"
   altLabels:
-  - "low 24-hour urine calcium"
-  - "reduced urinary calcium excretion"
-  definition: "Abnormally low urinary calcium excretion, classically raising suspicion\
-    \ for familial hypocalciuric hypercalcemia in hypercalcemic patients."
-  uplinksToCore: "finding"
-  evidenceQuote: "As a result of the patient's hypocalciuria, familial hypocalciuric\
-    \ hypercalcemia was suspected, and genetic testing was pursued."
+  - "low urinary calcium"
+  - "reduced calcium excretion"
+  broader: "urinary_abnormality"
+  uplinksToCore: "schema:QuantitativeValue"
   canonicalSymbol: "hypocalciuria"
   entityClasses:
   - "clinical_finding"
-  - "renal_finding"
+  - "urinary_abnormality"
   codes:
   - "sctid:86353007"
   sameAs:
   - "wd:Q12248844"
+- id: "osteoporosis"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "Disease"
+  - "DiseaseOrMedicalCondition"
+  - "MedicalCondition"
+  prefLabel: "Osteoporosis"
+  broader: "bone_disorder"
+  uplinksToCore: "schema:Disease"
+  canonicalSymbol: "osteoporosis"
+  entityClasses:
+  - "disease"
+  - "bone_disorder"
+  codes:
+  - "mesh:D010024"
+  - "sctid:64859006"
+  sameAs:
+  - "wd:Q165328"
 - id: "nephrolithiasis"
   ontologyKind: "CLASS"
   schemaTypes:
+  - "Disease"
+  - "DiseaseOrMedicalCondition"
   - "MedicalCondition"
   prefLabel: "Nephrolithiasis"
   altLabels:
-  - "recurrent nephrolithiasis"
   - "kidney stones"
-  definition: "Formation of calculi within the kidneys, a major renal complication\
-    \ of prolonged primary hyperparathyroidism."
-  uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "Asymptomatic hypercalcemia is the most common manifestation of PHPT,\
-    \ but the disease can be complicated by bone demineralization and kidney injury\
-    \ in the setting of nephrolithiasis and nephrocalcinosis [1]."
+  - "renal calculi"
+  - "urolithiasis"
+  broader: "renal_disorder"
+  uplinksToCore: "schema:Disease"
   canonicalSymbol: "nephrolithiasis"
   entityClasses:
-  - "phpt_complication"
+  - "disease"
   - "renal_disorder"
   codes:
   - "mesh:D007669"
@@ -318,152 +260,303 @@ entities:
   - "sctid:56491003"
   sameAs:
   - "wd:Q178623"
+- id: "parathyroidectomy"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "MedicalProcedure"
+  prefLabel: "Parathyroidectomy"
+  altLabels:
+  - "parathyroid surgery"
+  - "bilateral cervical neck exploration"
+  - "surgical parathyroid gland removal"
+  broader: "surgical_procedure"
+  uplinksToCore: "schema:MedicalProcedure"
+  canonicalSymbol: "parathyroidectomy"
+  entityClasses:
+  - "surgical_procedure"
+  - "treatment"
+  codes:
+  - "sctid:53304009"
+  sameAs:
+  - "wd:Q7136153"
+- id: "hypercalcemia"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "QuantitativeValue"
+  - "DiseaseOrMedicalCondition"
+  - "MedicalCondition"
+  prefLabel: "Hypercalcemia"
+  altLabels:
+  - "elevated serum calcium"
+  broader: "electrolyte_abnormality"
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "hypercalcemia"
+  entityClasses:
+  - "clinical_finding"
+  - "electrolyte_abnormality"
+  codes:
+  - "mesh:D006934"
+  - "sctid:66931009"
+  - "icd10:E83.52"
+  sameAs:
+  - "wd:Q1474877"
+- id: "exon_7_casr"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "Gene"
+  - "GenomicRegion"
+  prefLabel: "Exon 7 of CaSR Gene"
+  altLabels:
+  - "Q926R mutation"
+  - "c.2777 nucleotide change"
+  - "CaSR Exon 7"
+  broader: "calcium_sensing_receptor"
+  uplinksToCore: "schema:Gene"
+  canonicalSymbol: "exon_7_casr"
+  entityClasses:
+  - "genetic_variant"
+  - "mutation"
+  - "gene"
+- id: "normocalcemic_phpt"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "DiseaseOrMedicalCondition"
+  - "MedicalCondition"
+  prefLabel: "Normocalcemic Primary Hyperparathyroidism"
+  altLabels:
+  - "normocalcemic PHPT"
+  broader: "primary_hyperparathyroidism"
+  uplinksToCore: "schema:DiseaseOrMedicalCondition"
+  canonicalSymbol: "normocalcemic_phpt"
+  entityClasses:
+  - "disease"
+  - "endocrine_disorder"
+  codes:
+  - "sctid:190045361000119101"
+- id: "parathyroid_hyperplasia"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "DiseaseOrMedicalCondition"
+  prefLabel: "Parathyroid Hyperplasia"
+  altLabels:
+  - "four-gland hyperplasia"
+  broader: "endocrine_disorder"
+  uplinksToCore: "schema:DiseaseOrMedicalCondition"
+  canonicalSymbol: "parathyroid_hyperplasia"
+  entityClasses:
+  - "disease"
+  - "endocrine_disorder"
+  codes:
+  - "sctid:9092004"
+  sameAs:
+  - "wd:Q55780120"
+- id: "parathyroid_carcinoma"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "DiseaseOrMedicalCondition"
+  prefLabel: "Parathyroid Carcinoma"
+  altLabels:
+  - "parathyroid malignancy"
+  broader: "malignant_neoplasm"
+  uplinksToCore: "schema:DiseaseOrMedicalCondition"
+  canonicalSymbol: "parathyroid_carcinoma"
+  entityClasses:
+  - "disease"
+  - "tumor"
+  codes:
+  - "sctid:255037004"
+  sameAs:
+  - "wd:Q40301"
 - id: "nephrocalcinosis"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "MedicalCondition"
+  - "DiseaseOrMedicalCondition"
   prefLabel: "Nephrocalcinosis"
-  altLabels:
-  - "renal calcium deposition"
-  definition: "Deposition of calcium salts within the renal parenchyma complicating\
-    \ primary hyperparathyroidism."
-  uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "the disease can be complicated by bone demineralization and kidney\
-    \ injury in the setting of nephrolithiasis and nephrocalcinosis [1]."
+  broader: "renal_disorder"
+  uplinksToCore: "schema:DiseaseOrMedicalCondition"
   canonicalSymbol: "nephrocalcinosis"
   entityClasses:
-  - "phpt_complication"
+  - "disease"
   - "renal_disorder"
+  - "clinical_finding"
   codes:
   - "mesh:D009397"
   - "icd10:E83.5"
   - "sctid:48638002"
   sameAs:
   - "wd:Q1527711"
+- id: "multiple_endocrine_neoplasia_type_1"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "DiseaseOrMedicalCondition"
+  prefLabel: "Multiple Endocrine Neoplasia Type 1"
+  altLabels:
+  - "MEN1"
+  - "MEN 1"
+  - "Werner-Morrison syndrome"
+  broader: "genetic_disorder"
+  uplinksToCore: "schema:DiseaseOrMedicalCondition"
+  canonicalSymbol: "multiple_endocrine_neoplasia_type_1"
+  entityClasses:
+  - "disease"
+  - "genetic_disorder"
+  - "endocrine_disorder"
+  codes:
+  - "mesh:D018761"
+  - "sctid:30664006"
+  sameAs:
+  - "wd:Q3347154"
+- id: "multiple_endocrine_neoplasia_type_2a"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "DiseaseOrMedicalCondition"
+  prefLabel: "Multiple Endocrine Neoplasia Type 2A"
+  altLabels:
+  - "MEN2A"
+  - "MEN 2A"
+  - "Sipple syndrome"
+  broader: "genetic_disorder"
+  uplinksToCore: "schema:DiseaseOrMedicalCondition"
+  canonicalSymbol: "multiple_endocrine_neoplasia_type_2a"
+  entityClasses:
+  - "disease"
+  - "genetic_disorder"
+  - "endocrine_disorder"
+  codes:
+  - "mesh:D018813"
+  - "sctid:721188000"
+  sameAs:
+  - "wd:Q604075"
+- id: "isolated_familial_hyperparathyroidism"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "DiseaseOrMedicalCondition"
+  prefLabel: "Isolated Familial Hyperparathyroidism"
+  broader: "genetic_disorder"
+  uplinksToCore: "schema:DiseaseOrMedicalCondition"
+  canonicalSymbol: "isolated_familial_hyperparathyroidism"
+  entityClasses:
+  - "disease"
+  - "genetic_disorder"
+  - "endocrine_disorder"
+- id: "neonatal_severe_hyperparathyroidism"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "DiseaseOrMedicalCondition"
+  prefLabel: "Neonatal Severe Hyperparathyroidism"
+  altLabels:
+  - "NSHPT"
+  broader: "genetic_disorder"
+  uplinksToCore: "schema:DiseaseOrMedicalCondition"
+  canonicalSymbol: "neonatal_severe_hyperparathyroidism"
+  entityClasses:
+  - "disease"
+  - "genetic_disorder"
+  - "endocrine_disorder"
+  sameAs:
+  - "wd:Q15321271"
+- id: "bartter_syndrome"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "DiseaseOrMedicalCondition"
+  prefLabel: "Bartter Syndrome"
+  broader: "genetic_disorder"
+  uplinksToCore: "schema:DiseaseOrMedicalCondition"
+  canonicalSymbol: "bartter_syndrome"
+  entityClasses:
+  - "disease"
+  - "genetic_disorder"
+  - "renal_disorder"
+  codes:
+  - "sctid:707742001"
+  sameAs:
+  - "wd:Q790971"
+- id: "casr_inactivating_mutation"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "GeneticVariant"
+  - "MedicalCondition"
+  prefLabel: "CaSR Inactivating Mutation"
+  altLabels:
+  - "loss-of-function CaSR mutation"
+  - "inactivating CASR mutation"
+  broader: "genetic_variant"
+  uplinksToCore: "schema:GeneticVariant"
+  canonicalSymbol: "casr_inactivating_mutation"
+  entityClasses:
+  - "genetic_variant"
+  - "mutation"
+- id: "q926r_casr_variant"
+  ontologyKind: "INDIVIDUAL"
+  schemaTypes:
+  - "GeneticVariant"
+  - "MedicalCondition"
+  prefLabel: "Q926R CaSR Variant"
+  altLabels:
+  - "Q926R"
+  - "c.2777 nucleotide change"
+  - "glutamine to arginine at position 926"
+  - "p.Q926R"
+  broader: "casr_gene"
+  uplinksToCore: "schema:GeneticVariant"
+  canonicalSymbol: "q926r_casr_variant"
+  entityClasses:
+  - "genetic_variant"
+  - "mutation"
 - id: "bone_demineralization"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Bone demineralization"
-  altLabels:
-  - "decreased bone mineral density"
-  - "skeletal demineralization"
-  definition: "Loss of bone mineral content driven by elevated parathyroid hormone-mediated\
-    \ bone resorption."
-  uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "the disease can be complicated by bone demineralization and kidney\
-    \ injury in the setting of nephrolithiasis and nephrocalcinosis [1]."
+  - "DiseaseOrMedicalCondition"
+  prefLabel: "Bone Demineralization"
+  broader: "bone_disorder"
+  uplinksToCore: "schema:DiseaseOrMedicalCondition"
   canonicalSymbol: "bone_demineralization"
   entityClasses:
-  - "phpt_complication"
-  - "metabolic_bone_disease"
-- id: "osteopenia"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Osteopenia"
-  altLabels:
-  - "borderline osteopenia"
-  - "low bone mass"
-  broader: "bone_demineralization"
-  subclassOf:
-  - "bone_demineralization"
-  disjointWith:
-  - "osteoporosis"
-  definition: "Reduced bone mineral density intermediate between normal bone mass\
-    \ and osteoporosis on DEXA scanning."
-  uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "A dual X-ray absorptiometry (DEXA) scan performed at our radiology\
-    \ center showed progressive worsening from borderline osteopenia in March 2016\
-    \ to osteopenia at multiple sites in May 2018, to osteoporosis in the left femoral\
-    \ neck and left distal radius in August 2020."
-  canonicalSymbol: "osteopenia"
-  entityClasses:
-  - "metabolic_bone_disease"
-  - "dexa_category"
-  codes:
-  - "sctid:312894000"
-- id: "osteoporosis"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Osteoporosis"
-  altLabels:
-  - "osteoporotic bone loss"
-  broader: "bone_demineralization"
-  subclassOf:
-  - "bone_demineralization"
-  disjointWith:
-  - "osteopenia"
-  definition: "Metabolic bone disease characterized by severely decreased bone mineral\
-    \ density and increased fracture risk, a skeletal complication of prolonged hyperparathyroidism."
-  uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "Complications that may arise from prolonged elevations of PTH include\
-    \ osteoporosis, vertebral fractures, and nephrolithiasis [3]."
-  canonicalSymbol: "osteoporosis"
-  entityClasses:
-  - "phpt_complication"
-  - "metabolic_bone_disease"
-  - "dexa_category"
-  codes:
-  - "mesh:D010024"
-  - "sctid:64859006"
-  sameAs:
-  - "wd:Q165328"
+  - "clinical_finding"
+  - "bone_disorder"
 - id: "vertebral_fracture"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Vertebral fracture"
+  - "DiseaseOrMedicalCondition"
+  prefLabel: "Vertebral Fracture"
   altLabels:
-  - "osteoporotic fracture"
-  - "osteoporotic fractures"
-  definition: "Fragility fracture of the spine associated with osteoporosis and prolonged\
-    \ elevations of parathyroid hormone."
-  uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "Complications that may arise from prolonged elevations of PTH include\
-    \ osteoporosis, vertebral fractures, and nephrolithiasis [3]."
+  - "spinal fracture"
+  broader: "bone_disorder"
+  uplinksToCore: "schema:DiseaseOrMedicalCondition"
   canonicalSymbol: "vertebral_fracture"
   entityClasses:
-  - "phpt_complication"
-  - "metabolic_bone_disease"
-  codes:
-  - "sctid:46675001"
+  - "clinical_finding"
+  - "bone_disorder"
+  sameAs:
+  - "wd:Q7577460"
 - id: "hypophosphatemia"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "MedicalCondition"
+  - "DiseaseOrMedicalCondition"
   prefLabel: "Hypophosphatemia"
   altLabels:
-  - "low serum phosphorus"
-  definition: "Decreased serum phosphate resulting from PTH-mediated downregulation\
-    \ of renal sodium-phosphate co-transporters and urinary phosphate loss."
-  uplinksToCore: "finding"
-  evidenceQuote: "PTH also decreases the expression of sodium-phosphate co-transporters\
-    \ in the kidney leading to urinary phosphate loss and hypophosphatemia [4]."
+  - "low serum phosphate"
+  broader: "electrolyte_abnormality"
+  uplinksToCore: "schema:DiseaseOrMedicalCondition"
   canonicalSymbol: "hypophosphatemia"
   entityClasses:
   - "clinical_finding"
-  - "metabolic_disorder"
+  - "electrolyte_abnormality"
   sameAs:
   - "wd:Q1641384"
 - id: "vitamin_d_deficiency"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Vitamin D deficiency"
+  - "DiseaseOrMedicalCondition"
+  prefLabel: "Vitamin D Deficiency"
   altLabels:
   - "low vitamin D"
-  - "deficient vitamin D"
-  definition: "Low or deficient circulating 25-hydroxyvitamin D levels observed in\
-    \ severe primary hyperparathyroidism due to enhanced renal 1-alpha hydroxylase\
-    \ conversion to 1,25-dihydroxyvitamin D."
-  uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "In some severe cases, patients with PHPT will also have low or deficient\
-    \ levels of vitamin D [5]."
+  - "deficient vitamin D levels"
+  broader: "nutritional_disorder"
+  uplinksToCore: "schema:DiseaseOrMedicalCondition"
   canonicalSymbol: "vitamin_d_deficiency"
   entityClasses:
-  - "metabolic_disorder"
+  - "disease"
   - "clinical_finding"
   codes:
   - "mesh:D014808"
@@ -471,521 +564,377 @@ entities:
   - "sctid:34713006"
   sameAs:
   - "wd:Q4138762"
-- id: "multiple_endocrine_neoplasia"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Multiple endocrine neoplasia"
-  altLabels:
-  - "MEN 1"
-  - "MEN 2A"
-  definition: "Familial endocrinopathy syndromes (such as MEN 1 and MEN 2A) that can\
-    \ present with primary hyperparathyroidism."
-  uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "They can also be present in familial endocrinopathies such as multiple\
-    \ endocrine neoplasia (MEN) 1, 2A, and isolated familial hyperparathyroidism [8]."
-  canonicalSymbol: "multiple_endocrine_neoplasia"
-  entityClasses:
-  - "genetic_endocrine_disorder"
-  sameAs:
-  - "wd:Q1553018"
-- id: "neonatal_severe_hyperparathyroidism"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Neonatal severe hyperparathyroidism"
-  altLabels:
-  - "NSHPT"
-  broader: "hyperparathyroidism"
-  subclassOf:
-  - "hyperparathyroidism"
-  definition: "Severe neonatal form of hyperparathyroidism associated with inactivating\
-    \ CaSR mutations."
-  uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "there are other reports of inactivating CaSR mutations occurring\
-    \ in the setting of familial benign hypercalcemia, neonatal severe hyperparathyroidism,\
-    \ familial hypocalciuric hypercalcemia, and Bartter syndrome [10]."
-  canonicalSymbol: "neonatal_severe_hyperparathyroidism"
-  entityClasses:
-  - "genetic_endocrine_disorder"
-  - "parathyroid_disorder"
-- id: "bartter_syndrome"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Bartter syndrome"
-  definition: "Renal tubular disorder reported in association with CaSR gene alterations."
-  uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "there are other reports of inactivating CaSR mutations occurring\
-    \ in the setting of familial benign hypercalcemia, neonatal severe hyperparathyroidism,\
-    \ familial hypocalciuric hypercalcemia, and Bartter syndrome [10]."
-  canonicalSymbol: "bartter_syndrome"
-  entityClasses:
-  - "renal_disorder"
-  - "genetic_disorder"
-  codes:
-  - "sctid:707742001"
-- id: "calcium_sensing_receptor"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "Protein"
-  - "Gene"
-  prefLabel: "Calcium-sensing receptor"
-  altLabels:
-  - "CaSR"
-  - "CaSR gene"
-  - "CaSR protein"
-  - "calcium-sensing receptor gene"
-  definition: "G-protein-coupled receptor expressed in the parathyroid glands and\
-    \ kidneys that regulates PTH secretion and renal calcium reabsorption in response\
-    \ to extracellular calcium."
-  uplinksToCore: "schema:Protein"
-  evidenceQuote: "The CaSR gene is a G-coupled-protein receptor normally expressed\
-    \ in the parathyroids and kidneys and allows for the regulation of PTH secretion\
-    \ and renal calcium reabsorption based on the detection of extracellular calcium."
-  canonicalSymbol: "calcium_sensing_receptor"
-  entityClasses:
-  - "gene_protein"
-  - "receptor"
-  sameAs:
-  - "wd:Q417801"
-- id: "mutation"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalEntity"
-  prefLabel: "Mutation"
-  altLabels:
-  - "genetic mutation"
-  - "germline mutation"
-  definition: "Permanent alteration in the nucleotide sequence of a gene."
-  uplinksToCore: "finding"
-  evidenceQuote: "Up to 10% of patients with PHPT can have a germline mutation that\
-    \ can impact calcium levels."
-  canonicalSymbol: "mutation"
-  entityClasses:
-  - "genetic_finding"
-  codes:
-  - "sctid:55446002"
-  sameAs:
-  - "wd:Q42918"
-- id: "casr_inactivating_mutation"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalEntity"
-  prefLabel: "Inactivating CaSR gene mutation"
-  altLabels:
-  - "loss-of-function CaSR mutation"
-  - "inactivating mutation of the CaSR gene"
-  - "heterogeneous inactivating mutation of the CaSR gene"
-  broader: "mutation"
-  subclassOf:
-  - "mutation"
-  definition: "Loss-of-function mutation in the CaSR gene that impairs extracellular\
-    \ calcium sensing, leading to increased PTH release and increased renal calcium\
-    \ reabsorption."
-  uplinksToCore: "finding"
-  evidenceQuote: "Inactivating mutations of this gene prevent the body from sensing\
-    \ normal calcium levels, resulting in the release of increased PTH and increased\
-    \ calcium reabsorption in the kidneys [10]."
-  canonicalSymbol: "casr_inactivating_mutation"
-  entityClasses:
-  - "genetic_finding"
-  - "casr_mutation_status"
-- id: "casr_q926r_mutation"
-  ontologyKind: "INDIVIDUAL"
-  schemaTypes:
-  - "MedicalEntity"
-  prefLabel: "CaSR p.Q926R (c.2777) mutation"
-  altLabels:
-  - "p. Q926R"
-  - "Q926R"
-  - "c.2777 Exon 7 CaSR mutation"
-  broader: "casr_inactivating_mutation"
-  subclassOf:
-  - "casr_inactivating_mutation"
-  definition: "Specific heterozygous missense variant at nucleotide c.2777 in Exon\
-    \ 7 of the CaSR gene predicting a glutamine-to-arginine substitution at codon\
-    \ 926 (p.Q926R), associated with decreased maximal response to calcium ions."
-  uplinksToCore: "finding"
-  evidenceQuote: "CaSR gene analysis revealed a heterogeneous mutation of uncertain\
-    \ significance at nucleotide position c.2777 in Exon 7 of the CaSR gene. This\
-    \ nucleotide change is predicted to result in an amino acid change from glutamine\
-    \ to arginine at position 926 in the CaSR protein (p. Q926R)."
-  canonicalSymbol: "casr_q926r_mutation"
-  entityClasses:
-  - "genetic_finding"
-  - "casr_mutation_status"
-- id: "parathyroid_hormone"
+- id: "dihydroxyvitamin_d"
   ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
-  - "ChemicalSubstance"
-  prefLabel: "Parathyroid hormone"
+  - "QuantitativeValue"
+  prefLabel: "1,25-Dihydroxyvitamin D"
   altLabels:
-  - "PTH"
-  - "iPTH"
-  - "serum intact parathyroid hormone"
-  - "intact PTH"
-  definition: "Peptide hormone secreted by the parathyroid glands that regulates serum\
-    \ calcium via bone resorption, renal calcium reabsorption, and calcitriol synthesis\
-    \ (normal range 15-65 pg/mL)."
-  uplinksToCore: "dimension:concentration"
-  evidenceQuote: "In most cases of PHPT, the serum PTH levels are >65 pg/ml (normal\
-    \ range: 15-65 pg/ml)."
-  canonicalSymbol: "parathyroid_hormone"
-  entityClasses:
-  - "biomarker"
-  - "endocrine_hormone"
-  sameAs:
-  - "wd:Q202476"
-- id: "intraoperative_pth"
-  ontologyKind: "ATTRIBUTE_CONCEPT"
-  schemaTypes:
-  - "MedicalTest"
-  prefLabel: "Intraoperative PTH"
-  altLabels:
-  - "intra-op PTH"
-  - "intraoperative parathyroid hormone"
-  broader: "parathyroid_hormone"
-  subclassOf:
-  - "parathyroid_hormone"
-  definition: "Serum parathyroid hormone concentration measured before and after parathyroid\
-    \ adenoma resection to confirm biochemical cure during surgery."
-  uplinksToCore: "dimension:concentration"
-  evidenceQuote: "The intra-op PTH level fell from 175 to 41 pg/ml."
-  canonicalSymbol: "intraoperative_pth"
-  entityClasses:
-  - "biomarker"
-  - "surgical_monitoring_parameter"
-- id: "corrected_serum_calcium"
-  ontologyKind: "ATTRIBUTE_CONCEPT"
-  schemaTypes:
-  - "MedicalTest"
-  prefLabel: "Corrected serum calcium"
-  altLabels:
-  - "albumin-corrected serum calcium"
-  - "serum calcium"
-  definition: "Serum calcium concentration corrected for serum albumin (normal range\
-    \ 8.6-10.0 mg/dL), used to detect and monitor hypercalcemic disorders."
-  uplinksToCore: "dimension:concentration"
-  evidenceQuote: "An elevated corrected (for serum albumin) serum calcium level that\
-    \ is incidentally detected on routine laboratory testing is usually the first\
-    \ indication of the presence of a hypercalcemic disorder"
-  canonicalSymbol: "corrected_serum_calcium"
-  entityClasses:
-  - "biomarker"
-  - "laboratory_parameter"
-- id: "vitamin_d_25oh"
-  ontologyKind: "ATTRIBUTE_CONCEPT"
-  schemaTypes:
-  - "ChemicalSubstance"
-  prefLabel: "25-hydroxyvitamin D"
-  altLabels:
-  - "25(OH)D"
-  - "vitamin D3"
-  definition: "Circulating storage form of vitamin D (normal >30 ng/mL) evaluated\
-    \ during hyperparathyroidism workup."
-  uplinksToCore: "dimension:concentration"
-  evidenceQuote: "Repeat lab testing revealed high corrected serum calcium 10.5 mg/dl,\
-    \ high PTH 119.4 pg/ml, and normal vitamin D3 33.9 ng/ml (>30 ng/ml)."
-  canonicalSymbol: "vitamin_d_25oh"
-  entityClasses:
-  - "biomarker"
-  - "laboratory_parameter"
-- id: "calcitriol_1_25_oh2d"
-  ontologyKind: "ATTRIBUTE_CONCEPT"
-  schemaTypes:
-  - "ChemicalSubstance"
-  prefLabel: "1,25-dihydroxyvitamin D"
-  altLabels:
-  - "1,25-dihydrocholecalciferol"
   - "1,25(OH)2D"
-  - "activated vitamin D"
-  definition: "Active metabolite of vitamin D synthesized in the kidney under PTH-stimulated\
-    \ 1-alpha hydroxylase activity that enhances intestinal calcium absorption."
-  uplinksToCore: "dimension:concentration"
-  evidenceQuote: "At the level of the distal tubule of kidneys, PTH not only causes\
-    \ increased calcium reabsorption but also enhances the increased production of\
-    \ 1,25-dihydrocholecalciferol, which subsequently acts at the level of the intestine\
-    \ to increase calcium absorption."
-  canonicalSymbol: "calcitriol_1_25_oh2d"
+  - "calcitriol"
+  - "1,25-dihydrocholecalciferol"
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "dihydroxyvitamin_d"
   entityClasses:
   - "biomarker"
-  - "endocrine_hormone"
-- id: "urine_calcium_24hr"
+  codes:
+  - "sctid:707019004"
+  sameAs:
+  - "wd:Q141504318"
+- id: "hydroxyvitamin_d"
   ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
-  - "MedicalTest"
-  prefLabel: "24-hour urine calcium"
+  - "QuantitativeValue"
+  prefLabel: "25-Hydroxyvitamin D"
   altLabels:
-  - "24-hr urine calcium"
-  - "twenty-four-hour urine calcium"
-  definition: "Total urinary calcium excreted over 24 hours (normal range 100-300\
-    \ mg/24 hr), used to identify hypocalciuria."
-  uplinksToCore: "dimension:mass_rate"
-  evidenceQuote: "Twenty-four-hour urine calcium was low at 88 mg/24 hour (100-300\
-    \ mg/24hr) with corresponding 24-hour urine creatinine of 740 mg/24 hr (740-1570\
-    \ mg/24 hr) and urine volume of 1175 cc."
-  canonicalSymbol: "urine_calcium_24hr"
+  - "25-OH-D"
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "hydroxyvitamin_d"
   entityClasses:
   - "biomarker"
-  - "laboratory_parameter"
-- id: "urine_creatinine_24hr"
-  ontologyKind: "ATTRIBUTE_CONCEPT"
-  schemaTypes:
-  - "MedicalTest"
-  prefLabel: "24-hour urine creatinine"
-  altLabels:
-  - "24-hr urine creatinine"
-  - "24-hour urinary creatinine"
-  definition: "Total urinary creatinine excreted over 24 hours (normal range 740-1570\
-    \ mg/24 hr), used alongside urine calcium to calculate clearance ratio."
-  uplinksToCore: "dimension:mass_rate"
-  evidenceQuote: "corresponding 24-hour urine creatinine of 740 mg/24 hr (740-1570\
-    \ mg/24 hr)"
-  canonicalSymbol: "urine_creatinine_24hr"
-  entityClasses:
-  - "biomarker"
-  - "laboratory_parameter"
-- id: "calcium_creatinine_clearance_ratio"
-  ontologyKind: "ATTRIBUTE_CONCEPT"
-  schemaTypes:
-  - "MedicalTest"
-  prefLabel: "Calcium to creatinine clearance ratio"
-  altLabels:
-  - "CCCR"
-  - "Ca/Cr clearance ratio"
-  definition: "Dimensionless ratio comparing renal calcium clearance to creatinine\
-    \ clearance, used to differentiate familial hypocalciuric hypercalcemia from primary\
-    \ hyperparathyroidism."
-  uplinksToCore: "dimension:ratio"
-  evidenceQuote: "Calcium to creatinine clearance ratio was 0.01."
-  canonicalSymbol: "calcium_creatinine_clearance_ratio"
-  entityClasses:
-  - "biomarker"
-  - "diagnostic_index"
-- id: "bone_mineral_density"
-  ontologyKind: "ATTRIBUTE_CONCEPT"
-  schemaTypes:
-  - "MedicalTest"
-  prefLabel: "Bone mineral density"
-  altLabels:
-  - "BMD"
-  - "DEXA T-score"
-  - "bone density"
-  definition: "Areal mineral density of bone (g/cm2) and corresponding T-score measured\
-    \ by DEXA to diagnose and monitor osteopenia and osteoporosis."
-  uplinksToCore: "dimension:areal_density"
-  evidenceQuote: "Besides monitoring for hypercalcemia recurrence, her bone density\
-    \ will also undergo timely monitoring to assess the treatment response."
-  canonicalSymbol: "bone_mineral_density"
-  entityClasses:
-  - "biomarker"
-  - "skeletal_parameter"
-- id: "parathyroidectomy"
+  codes:
+  - "sctid:707053000"
+  sameAs:
+  - "wd:Q141504366"
+- id: "parathyroid_glands"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "SurgicalProcedure"
-  prefLabel: "Parathyroidectomy"
+  - "AnatomicalStructure"
+  prefLabel: "Parathyroid Glands"
   altLabels:
-  - "bilateral cervical neck exploration"
-  - "parathyroid surgery"
-  - "parathyroid adenoma resection"
-  definition: "Surgical resection of an enlarged or adenomatous parathyroid gland,\
-    \ providing curative treatment for primary hyperparathyroidism."
-  uplinksToCore: "remedy"
-  evidenceQuote: "Management is generally curative with the removal of the affected\
-    \ parathyroid gland or glands."
-  canonicalSymbol: "parathyroidectomy"
+  - "parathyroids"
+  uplinksToCore: "schema:AnatomicalStructure"
+  canonicalSymbol: "parathyroid_glands"
   entityClasses:
-  - "surgical_procedure"
-  - "phpt_therapy"
-- id: "technetium_sestamibi_spect"
+  - "anatomical_structure"
+  sameAs:
+  - "wd:Q650401"
+- id: "distal_renal_tubule"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "ImagingTest"
-  prefLabel: "Technetium sestamibi SPECT scan"
+  - "AnatomicalStructure"
+  prefLabel: "Distal Renal Tubule"
   altLabels:
-  - "sestamibi scan"
-  - "nuclear medicine SPECT"
-  - "nuclear imaging with technetium sestamibi"
-  definition: "Nuclear medicine single-photon emission computed tomography imaging\
-    \ using technetium sestamibi to localize hyperfunctioning parathyroid adenomas."
-  uplinksToCore: "schema:ImagingTest"
-  evidenceQuote: "A nuclear medicine single-photon emission computed tomography (SPECT)\
-    \ scan using technetium sestamibi revealed a large focus of activity on the right\
-    \ side of the neck suspicious for a parathyroid adenoma (Figures 1, 2)."
-  canonicalSymbol: "technetium_sestamibi_spect"
+  - "distal tubule of kidneys"
+  uplinksToCore: "schema:AnatomicalStructure"
+  canonicalSymbol: "distal_renal_tubule"
   entityClasses:
-  - "imaging_modality"
-  - "parathyroid_imaging"
-- id: "parathyroid_ultrasound"
+  - "anatomical_structure"
+- id: "sodium_phosphate_co_transporter"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "ImagingTest"
-  prefLabel: "Parathyroid ultrasound"
+  - "GeneOrGeneProduct"
+  prefLabel: "Sodium-Phosphate Co-Transporter"
   altLabels:
-  - "neck ultrasound"
-  - "parathyroid ultrasonography"
-  definition: "Ultrasonographic imaging of the neck used to identify hypoechoic parathyroid\
-    \ lesions outside the thyroid lobe."
-  uplinksToCore: "schema:ImagingTest"
-  evidenceQuote: "As part of the patient's continued workup, a parathyroid ultrasound\
-    \ revealed a 1.3 x 0.5 x 1.1 cm hypoechoic lesion present outside the right thyroid\
-    \ lobe."
-  canonicalSymbol: "parathyroid_ultrasound"
+  - "NaPi cotransporter"
+  uplinksToCore: "schema:GeneOrGeneProduct"
+  canonicalSymbol: "sodium_phosphate_co_transporter"
   entityClasses:
-  - "imaging_modality"
-  - "parathyroid_imaging"
-- id: "dexa_scan"
+  - "protein"
+- id: "alpha_1_hydroxylase"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "ImagingTest"
-  prefLabel: "DEXA scan"
+  - "GeneOrGeneProduct"
+  prefLabel: "1-Alpha Hydroxylase"
   altLabels:
-  - "DEXA"
-  - "dual X-ray absorptiometry"
-  definition: "Dual X-ray absorptiometry imaging modality used to quantify bone mineral\
-    \ density and T-scores at the lumbar spine, femoral neck, and distal radius."
-  uplinksToCore: "schema:ImagingTest"
-  evidenceQuote: "A dual X-ray absorptiometry (DEXA) scan performed at our radiology\
-    \ center showed progressive worsening from borderline osteopenia in March 2016\
-    \ to osteopenia at multiple sites in May 2018, to osteoporosis in the left femoral\
-    \ neck and left distal radius in August 2020."
-  canonicalSymbol: "dexa_scan"
+  - "CYP27B1"
+  - "renal 1-alpha hydroxylase"
+  uplinksToCore: "schema:GeneOrGeneProduct"
+  canonicalSymbol: "alpha_1_hydroxylase"
   entityClasses:
-  - "imaging_modality"
-  - "bone_assessment_test"
-- id: "casr_genetic_testing"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalTest"
-  prefLabel: "CaSR genetic testing"
-  altLabels:
-  - "CaSR gene analysis"
-  - "genetic testing for CaSR mutations"
-  definition: "Molecular genetic analysis of the CaSR gene to identify germline inactivating\
-    \ mutations associated with FHH or hereditary PHPT."
-  uplinksToCore: "schema:MedicalTest"
-  evidenceQuote: "Identification of a CaSR mutation is based on genetic testing, with\
-    \ germline heterozygous and homozygous loss-of-function CaSR mutations having\
-    \ been reported in patients with adult-onset PHPT [8]."
-  canonicalSymbol: "casr_genetic_testing"
-  entityClasses:
-  - "diagnostic_test"
-  - "genetic_testing"
-- id: "anti_osteoporotic_therapy"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "DrugClass"
-  prefLabel: "Anti-osteoporotic therapy"
-  altLabels:
-  - "osteoporosis medication"
-  - "antiresorptive therapy"
-  definition: "Pharmacologic drug class used to treat osteoporosis and prevent fragility\
-    \ fractures."
-  uplinksToCore: "remedy"
-  evidenceQuote: "She is currently undergoing treatment for osteoporosis"
-  canonicalSymbol: "anti_osteoporotic_therapy"
-  entityClasses:
-  - "osteoporosis_therapy"
+  - "protein"
 - id: "denosumab"
-  ontologyKind: "CLASS"
+  ontologyKind: "INDIVIDUAL"
   schemaTypes:
   - "Drug"
   prefLabel: "Denosumab (Prolia)"
   altLabels:
   - "Prolia"
-  - "Prolia injections"
-  broader: "anti_osteoporotic_therapy"
-  subclassOf:
-  - "anti_osteoporotic_therapy"
-  definition: "Injectable antiresorptive agent (Prolia) administered to treat osteoporosis."
+  broader: "treatment"
   uplinksToCore: "schema:Drug"
-  evidenceQuote: "Due to worsening DEXA scan findings and a history of recurrent nephrolithiasis,\
-    \ the patient was started on Prolia injections"
   canonicalSymbol: "denosumab"
   entityClasses:
-  - "osteoporosis_therapy"
-  - "antiresorptive_drug"
+  - "treatment"
+  codes:
+  - "sctid:446321003"
 - id: "alendronate"
-  ontologyKind: "CLASS"
+  ontologyKind: "INDIVIDUAL"
   schemaTypes:
   - "Drug"
   prefLabel: "Alendronate"
-  altLabels:
-  - "oral alendronate"
-  - "Alendronate 70 mg/weekly"
-  broader: "anti_osteoporotic_therapy"
-  subclassOf:
-  - "anti_osteoporotic_therapy"
-  definition: "Oral bisphosphonate administered weekly (70 mg/weekly) for the treatment\
-    \ of osteoporosis."
+  broader: "treatment"
   uplinksToCore: "schema:Drug"
-  evidenceQuote: "She continued her Prolia injections until October 2022 and then\
-    \ switched to oral alendronate secondary to side effects."
   canonicalSymbol: "alendronate"
   entityClasses:
-  - "osteoporosis_therapy"
-  - "bisphosphonate_drug"
+  - "treatment"
+  codes:
+  - "mesh:D019386"
+  - "atc:M05BA04"
+  - "sctid:391730008"
+  sameAs:
+  - "wd:Q420057"
 - id: "ergocalciferol"
-  ontologyKind: "CLASS"
+  ontologyKind: "INDIVIDUAL"
   schemaTypes:
   - "Drug"
   prefLabel: "Ergocalciferol"
   altLabels:
-  - "Ergocalciferol 50000 IU/week"
   - "vitamin D2"
-  definition: "High-dose vitamin D2 supplement (50,000 IU/week) administered to replenish\
-    \ vitamin D stores."
+  broader: "treatment"
   uplinksToCore: "schema:Drug"
-  evidenceQuote: "Ergocalciferol 50000 IU/week Alendronate held"
   canonicalSymbol: "ergocalciferol"
   entityClasses:
-  - "vitamin_d_therapy"
-- id: "calcium_vitamin_d_supplement"
+  - "treatment"
+  codes:
+  - "sctid:23433006"
+- id: "parathyroid_ultrasound"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "DietarySupplement"
-  prefLabel: "Calcium 650 mg / Vitamin D 12.5 mcg supplement"
+  - "MedicalTest"
+  prefLabel: "Parathyroid Ultrasound"
   altLabels:
-  - "calcium 650 mg/vitamin D 12.5 mcg"
-  - "calcium and vitamin D supplement"
-  definition: "Combination oral supplement containing 650 mg calcium and 12.5 mcg\
-    \ vitamin D initiated post-parathyroidectomy for bone and calcium support."
-  uplinksToCore: "schema:DietarySupplement"
-  evidenceQuote: "Alendronate 70 mg/weekly reinitiated, calcium 650 mg/vitamin D 12.5\
-    \ mcg initiated"
-  canonicalSymbol: "calcium_vitamin_d_supplement"
+  - "neck ultrasound"
+  broader: "diagnostic_imaging"
+  uplinksToCore: "schema:MedicalTest"
+  canonicalSymbol: "parathyroid_ultrasound"
   entityClasses:
-  - "mineral_vitamin_supplement"
-- id: "elemental_calcium"
-  ontologyKind: "CLASS"
+  - "diagnostic_imaging"
+- id: "right_superior_parathyroid_gland"
+  ontologyKind: "INDIVIDUAL"
   schemaTypes:
-  - "ChemicalSubstance"
-  prefLabel: "Calcium"
-  altLabels:
-  - "calcium supplement"
-  definition: "Mineral component (calcium) included in oral supplementation for maintaining\
-    \ normocalcemia and bone health."
-  uplinksToCore: "schema:ChemicalSubstance"
-  evidenceQuote: "calcium 650 mg/vitamin D 12.5 mcg initiated"
-  canonicalSymbol: "elemental_calcium"
+  - "AnatomicalStructure"
+  prefLabel: "Right Superior Parathyroid Gland"
+  broader: "parathyroid_glands"
+  uplinksToCore: "schema:AnatomicalStructure"
+  canonicalSymbol: "right_superior_parathyroid_gland"
   entityClasses:
-  - "mineral_nutrient"
+  - "anatomical_structure"
+- id: "exac_database"
+  ontologyKind: "INDIVIDUAL"
+  prefLabel: "Exome Aggregation Consortium Database"
+  altLabels:
+  - "ExAC"
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "exac_database"
+- id: "gnomad_database"
+  ontologyKind: "INDIVIDUAL"
+  prefLabel: "Genome Aggregation Database"
+  altLabels:
+  - "gnomAD"
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "gnomad_database"
+- id: "calcium_supplement"
+  ontologyKind: "INDIVIDUAL"
+  schemaTypes:
+  - "Drug"
+  prefLabel: "Calcium Supplement"
+  broader: "treatment"
+  uplinksToCore: "schema:Drug"
+  canonicalSymbol: "calcium_supplement"
+  entityClasses:
+  - "treatment"
+  codes:
+  - "sctid:438581000124107"
 - id: "vitamin_d_supplement"
-  ontologyKind: "CLASS"
+  ontologyKind: "INDIVIDUAL"
   schemaTypes:
-  - "DietarySupplement"
-  prefLabel: "Vitamin D"
-  altLabels:
-  - "vitamin D supplement"
-  definition: "Vitamin D component included in oral combination supplementation for\
-    \ calcium absorption and bone health."
-  uplinksToCore: "schema:DietarySupplement"
-  evidenceQuote: "calcium 650 mg/vitamin D 12.5 mcg initiated"
+  - "Drug"
+  prefLabel: "Vitamin D Supplement"
+  broader: "treatment"
+  uplinksToCore: "schema:Drug"
   canonicalSymbol: "vitamin_d_supplement"
   entityClasses:
-  - "vitamin_nutrient"
+  - "treatment"
+  codes:
+  - "sctid:438541000124101"
+- id: "casr_gene"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "Gene"
+  prefLabel: "Calcium-Sensing Receptor Gene"
+  altLabels:
+  - "CASR gene"
+  uplinksToCore: "schema:Gene"
+  canonicalSymbol: "calcium_sensing_receptor"
+  entityClasses:
+  - "gene"
+  codes:
+  - "mesh:D044169"
+  - "sctid:395801000210103"
+  sameAs:
+  - "wd:Q417801"
+- id: "decreased_maximal_response_to_calcium"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "QuantitativeValue"
+  prefLabel: "Decreased Maximal Response to Calcium Ions"
+  altLabels:
+  - "reduced CaSR calcium sensitivity"
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "decreased_maximal_response_to_calcium"
+  entityClasses:
+  - "biomarker"
+- id: "epigenetic_hypermethylation_casr"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  prefLabel: "Epigenetic Hypermethylation of CaSR Gene"
+  altLabels:
+  - "CaSR gene hypermethylation"
+  - "epigenetic changes in CaSR"
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "epigenetic_hypermethylation_casr"
+  entityClasses:
+  - "genetic_variant"
+- id: "parathyroid_cell_proliferation"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  prefLabel: "Parathyroid Cell Proliferation"
+  altLabels:
+  - "proliferation of parathyroid cells"
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "parathyroid_cell_proliferation"
+  entityClasses:
+  - "histopathological_finding"
+- id: "cdc73_gene"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "Gene"
+  prefLabel: "CDC73 Gene"
+  altLabels:
+  - "parafibromin gene"
+  - "HRPT2"
+  uplinksToCore: "schema:Gene"
+  canonicalSymbol: "cdc73_gene"
+  entityClasses:
+  - "gene"
+  codes:
+  - "sctid:395811000210101"
+- id: "men1_gene"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "Gene"
+  prefLabel: "MEN1 Gene"
+  altLabels:
+  - "menin gene"
+  uplinksToCore: "schema:Gene"
+  canonicalSymbol: "multiple_endocrine_neoplasia_type_1"
+  entityClasses:
+  - "gene"
+  codes:
+  - "sctid:399421000210105"
+- id: "osteopenia"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "DiseaseOrMedicalCondition"
+  prefLabel: "Osteopenia"
+  altLabels:
+  - "low bone mass"
+  uplinksToCore: "schema:DiseaseOrMedicalCondition"
+  canonicalSymbol: "osteopenia"
+  entityClasses:
+  - "bone_disorder"
+  codes:
+  - "sctid:312894000"
+  sameAs:
+  - "wd:Q1367706"
+- id: "normocalcemia"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "QuantitativeValue"
+  prefLabel: "Normocalcemia"
+  altLabels:
+  - "normal calcium levels"
+  - "normal serum calcium"
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "normocalcemia"
+  entityClasses:
+  - "electrolyte_abnormality"
+- id: "hypercalcemia_recurrence"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  prefLabel: "Hypercalcemia Recurrence"
+  altLabels:
+  - "recurrent hypercalcemia"
+  - "return of elevated calcium"
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "hypercalcemia_recurrence"
+  entityClasses:
+  - "electrolyte_abnormality"
+- id: "kindred_analysis"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  prefLabel: "Kindred Formation and Analysis"
+  altLabels:
+  - "pedigree analysis"
+  - "family genetic analysis"
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "kindred_analysis"
+- id: "atypical_parathyroid_hyperplasia"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "DiseaseOrMedicalCondition"
+  prefLabel: "Atypical Hyperplasia of the Parathyroid"
+  altLabels:
+  - "atypical parathyroid hyperplasia"
+  uplinksToCore: "schema:DiseaseOrMedicalCondition"
+  canonicalSymbol: "parathyroid_hyperplasia"
+  entityClasses:
+  - "histopathological_finding"
+- id: "multiglandular_disease"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  prefLabel: "Multiglandular Disease"
+  altLabels:
+  - "multi-gland involvement"
+  - "multiglandular hyperplasia"
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "multiglandular_disease"
+  entityClasses:
+  - "histopathological_finding"
+- id: "casr_mutation_parathyroid_tumor_relationship"
+  ontologyKind: "CLASS"
+  prefLabel: "CaSR Mutation–Parathyroid Tumor Relationship"
+  altLabels:
+  - "potential relationship between CaSR mutations and parathyroid tumors"
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "casr_mutation_parathyroid_tumor_relationship"
+  entityClasses:
+  - "research_gap"
+- id: "sestamibi_scan_sagittal_plane"
+  ontologyKind: "CLASS"
+  prefLabel: "Sagittal Plane Sestamibi Scan View"
+  altLabels:
+  - "sagittal plane of sestamibi scan"
+  broader: "technetium_sestamibi_scan"
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "sestamibi_scan_sagittal_plane"
+  entityClasses:
+  - "diagnostic_imaging"
+- id: "sestamibi_scan_coronal_plane"
+  ontologyKind: "CLASS"
+  prefLabel: "Coronal Plane Sestamibi Scan View"
+  altLabels:
+  - "coronal plane of sestamibi scan"
+  broader: "technetium_sestamibi_scan"
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "sestamibi_scan_coronal_plane"
+  entityClasses:
+  - "diagnostic_imaging"
+- id: "inactivating_casr_mutation"
+  uplinksToCore: "schema:MedicalEntity"
+- id: "fhh"
+  uplinksToCore: "schema:MedicalEntity"
+- id: "q926r_mutation"
+  uplinksToCore: "schema:MedicalEntity"
+- id: "phpt_normal_pth_range"
+  uplinksToCore: "schema:MedicalEntity"
+- id: "phpt_typical_pth_threshold"
+  uplinksToCore: "schema:MedicalEntity"
+- id: "casr_expression"
+  uplinksToCore: "schema:MedicalEntity"
+- id: "sporadic_germline_casr_mutation"
+  uplinksToCore: "schema:MedicalEntity"
+- id: "genetic_testing_indication_phpt"
+  uplinksToCore: "schema:MedicalEntity"
+- id: "coexisting_casr_mutation_and_phpt"
+  uplinksToCore: "schema:MedicalEntity"
+- id: "conclusions_section"
+  uplinksToCore: "schema:MedicalEntity"
 - id: "medicine"
   schemaTypes:
   - "MedicalEntity"
@@ -1003,116 +952,410 @@ entities:
   sameAs:
   - "openalex:T10516"
 relations:
-- id: "caused_by"
-  prefLabel: "caused by"
-  mapsToCoreRelation: "PRODUCED_BY"
-  domainClass: "hypercalcemia"
-  rangeClass: "mutation"
-  evidenceQuote: "PHPT is most often caused by a single-gland parathyroid adenoma\
-    \ and FHH is the result of an inactivating mutation of the calcium-sensing receptor\
-    \ (CaSR) gene."
-- id: "treats_condition"
-  prefLabel: "treats condition"
+- id: "phpt_caused_by_parathyroid_adenoma"
+  prefLabel: "PHPT caused by parathyroid adenoma"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "primary_hyperparathyroidism"
+  rangeClass: "parathyroid_adenoma"
+- id: "fhh_caused_by_casr_mutation"
+  prefLabel: "FHH caused by CaSR mutation"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "familial_hypocalciuric_hypercalcemia"
+  rangeClass: "casr_inactivating_mutation"
+  evidenceQuote: "FHH is the result of an inactivating mutation of the calcium-sensing\
+    \ receptor (CaSR) gene"
+- id: "casr_mutation_indicates_hypocalciuria"
+  prefLabel: "CaSR mutation indicates hypocalciuria"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "calcium_sensing_receptor"
+  rangeClass: "hypocalciuria"
+- id: "phpt_complicated_by_nephrolithiasis"
+  prefLabel: "PHPT complicated by nephrolithiasis"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "primary_hyperparathyroidism"
+  rangeClass: "nephrolithiasis"
+  evidenceQuote: "the disease can be complicated by bone demineralization and kidney\
+    \ injury in the setting of nephrolithiasis and nephrocalcinosis"
+- id: "phpt_complicated_by_osteoporosis"
+  prefLabel: "PHPT complicated by osteoporosis"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "primary_hyperparathyroidism"
+  rangeClass: "osteoporosis"
+- id: "parathyroidectomy_treats_phpt"
+  prefLabel: "Parathyroidectomy treats PHPT"
   mapsToCoreRelation: "TARGETS"
   domainClass: "parathyroidectomy"
   rangeClass: "primary_hyperparathyroidism"
-  evidenceQuote: "Management is generally curative with the removal of the affected\
-    \ parathyroid gland or glands."
-- id: "localizes_lesion"
-  prefLabel: "localizes lesion"
-  mapsToCoreRelation: "TARGETS"
-  domainClass: "technetium_sestamibi_spect"
+- id: "sestamibi_scan_localizes_adenoma"
+  prefLabel: "Sestamibi scan localizes parathyroid adenoma"
+  mapsToCoreRelation: "USES_TOOL"
+  domainClass: "technetium_sestamibi_scan"
   rangeClass: "parathyroid_adenoma"
-  evidenceQuote: "A nuclear medicine single-photon emission computed tomography (SPECT)\
-    \ scan using technetium sestamibi revealed a large focus of activity on the right\
-    \ side of the neck suspicious for a parathyroid adenoma"
-- id: "detects_finding"
-  prefLabel: "detects finding"
-  mapsToCoreRelation: "TARGETS"
-  domainClass: "casr_genetic_testing"
-  rangeClass: "mutation"
-  evidenceQuote: "Identification of a CaSR mutation is based on genetic testing"
-- id: "manifests_with"
-  prefLabel: "manifests with"
+- id: "dexa_scan_assesses_osteoporosis"
+  prefLabel: "DEXA scan assesses osteoporosis"
+  mapsToCoreRelation: "USES_TOOL"
+  domainClass: "dexa_scan"
+  rangeClass: "osteoporosis"
+- id: "pth_drives_hypercalcemia"
+  prefLabel: "PTH drives hypercalcemia"
+  mapsToCoreRelation: "PRODUCED_BY"
+  domainClass: "hypercalcemia"
+  rangeClass: "parathyroid_hormone"
+- id: "casr_mutation_surveillance_required"
+  prefLabel: "CaSR mutation requires enhanced surveillance"
+  mapsToCoreRelation: "DEPENDS_ON"
+  domainClass: "calcium_sensing_receptor"
+  rangeClass: "primary_hyperparathyroidism"
+- id: "hypercellular_adenoma_is_a_parathyroid_adenoma"
+  prefLabel: "Hypercellular adenoma is a type of parathyroid adenoma"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "hypercellular_parathyroid_adenoma"
+  rangeClass: "parathyroid_adenoma"
+- id: "phpt_caused_by_single_adenoma"
+  prefLabel: "PHPT most commonly caused by single adenoma"
+  mapsToCoreRelation: "HAS_PART"
+  domainClass: "primary_hyperparathyroidism"
+  rangeClass: "parathyroid_adenoma"
+  evidenceQuote: "PHPT is most commonly caused by a single adenoma such as in the\
+    \ case described above"
+- id: "phpt_manifests_as_hypercalcemia"
+  prefLabel: "PHPT manifests as hypercalcemia"
   mapsToCoreRelation: "HAS_CONDITION"
   domainClass: "primary_hyperparathyroidism"
   rangeClass: "hypercalcemia"
-  evidenceQuote: "The patient is a 67-year-old female with a history of recurrent\
-    \ nephrolithiasis who presented with hypercalcemia, elevated PTH level, and hypocalciuria."
-- id: "measured_by_biomarker"
-  prefLabel: "measured by biomarker"
-  mapsToCoreRelation: "HAS_ATTRIBUTE"
-  domainClass: "pth_mediated_hypercalcemia"
-  rangeClass: "parathyroid_hormone"
-  evidenceQuote: "An elevated corrected (for serum albumin) serum calcium level that\
-    \ is incidentally detected on routine laboratory testing is usually the first\
-    \ indication of the presence of a hypercalcemic disorder and if the corresponding\
-    \ serum intact parathyroid hormone level (iPTH) is inappropriately normal or elevated,\
-    \ it points toward a parathyroid hormone (PTH)-mediated etiology of the hypercalcemia."
-- id: "precedes_intervention"
-  prefLabel: "precedes intervention"
-  mapsToCoreRelation: "PRECEDES"
-  domainClass: "technetium_sestamibi_spect"
-  rangeClass: "parathyroidectomy"
-  transitive: true
-  evidenceQuote: "As part of the patient's continued workup, a parathyroid ultrasound\
-    \ revealed a 1.3 x 0.5 x 1.1 cm hypoechoic lesion present outside the right thyroid\
-    \ lobe. A nuclear medicine single-photon emission computed tomography (SPECT)\
-    \ scan using technetium sestamibi revealed a large focus of activity on the right\
-    \ side of the neck suspicious for a parathyroid adenoma (Figures 1, 2). The patient\
-    \ underwent bilateral cervical neck exploration in October 2020"
-- id: "replaces_therapy"
-  prefLabel: "replaces therapy"
-  mapsToCoreRelation: "REPLACES_VALUE"
-  domainClass: "alendronate"
-  rangeClass: "denosumab"
-  evidenceQuote: "She continued her Prolia injections until October 2022 and then\
-    \ switched to oral alendronate secondary to side effects."
-- id: "contains_ingredient"
-  prefLabel: "contains ingredient"
-  mapsToCoreRelation: "CONTAINS_COMPONENT"
-  domainClass: "calcium_vitamin_d_supplement"
-  rangeClass: "elemental_calcium"
-  evidenceQuote: "calcium 650 mg/vitamin D 12.5 mcg initiated"
-- id: "affects_protein"
-  prefLabel: "affects protein"
+  evidenceQuote: "Primary hyperparathyroidism (PHPT) is the most common cause of hypercalcemia"
+- id: "phpt_complicated_by_bone_demineralization"
+  prefLabel: "PHPT complicated by bone demineralization"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "primary_hyperparathyroidism"
+  rangeClass: "bone_demineralization"
+  evidenceQuote: "the disease can be complicated by bone demineralization and kidney\
+    \ injury in the setting of nephrolithiasis and nephrocalcinosis"
+- id: "phpt_complicated_by_nephrocalcinosis"
+  prefLabel: "PHPT complicated by nephrocalcinosis"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "primary_hyperparathyroidism"
+  rangeClass: "nephrocalcinosis"
+  evidenceQuote: "the disease can be complicated by bone demineralization and kidney\
+    \ injury in the setting of nephrolithiasis and nephrocalcinosis"
+- id: "pth_drives_bone_resorption"
+  prefLabel: "PTH drives increased bone resorption"
   mapsToCoreRelation: "TARGETS"
+  domainClass: "parathyroid_hormone"
+  rangeClass: "bone_demineralization"
+  evidenceQuote: "With elevated PTH levels, hypercalcemia can ensue via the PTH-mediated\
+    \ action at the level of the bone where it causes increased bone resorption."
+- id: "pth_increases_renal_calcium_reabsorption"
+  prefLabel: "PTH increases renal calcium reabsorption"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "parathyroid_hormone"
+  rangeClass: "distal_renal_tubule"
+  evidenceQuote: "At the level of the distal tubule of kidneys, PTH not only causes\
+    \ increased calcium reabsorption but also enhances the increased production of\
+    \ 1,25-dihydrocholecalciferol"
+- id: "pth_stimulates_dihydroxyvitamin_d_production"
+  prefLabel: "PTH stimulates 1,25-dihydroxyvitamin D production"
+  mapsToCoreRelation: "PRODUCED_BY"
+  domainClass: "dihydroxyvitamin_d"
+  rangeClass: "parathyroid_hormone"
+  evidenceQuote: "PTH not only causes increased calcium reabsorption but also enhances\
+    \ the increased production of 1,25-dihydrocholecalciferol"
+- id: "pth_decreases_sodium_phosphate_cotransporter"
+  prefLabel: "PTH decreases sodium-phosphate co-transporter expression"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "parathyroid_hormone"
+  rangeClass: "sodium_phosphate_co_transporter"
+  evidenceQuote: "PTH also decreases the expression of sodium-phosphate co-transporters\
+    \ in the kidney leading to urinary phosphate loss and hypophosphatemia"
+- id: "pth_increases_alpha1_hydroxylase_activity"
+  prefLabel: "PTH increases 1-alpha hydroxylase activity"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "parathyroid_hormone"
+  rangeClass: "alpha_1_hydroxylase"
+  evidenceQuote: "This is thought to be the result of increased PTH-mediated 1-alpha\
+    \ hydroxylase activity in the kidneys, thus increasing the conversion of 25-hydroxyvitamin\
+    \ D to 1,25-dihydroxyvitamin D"
+- id: "casr_regulates_pth_secretion"
+  prefLabel: "CaSR regulates PTH secretion"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "calcium_sensing_receptor"
+  rangeClass: "parathyroid_hormone"
+  evidenceQuote: "The CaSR gene is a G-coupled-protein receptor normally expressed\
+    \ in the parathyroids and kidneys and allows for the regulation of PTH secretion\
+    \ and renal calcium reabsorption based on the detection of extracellular calcium."
+- id: "casr_regulates_renal_calcium_reabsorption"
+  prefLabel: "CaSR regulates renal calcium reabsorption"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "calcium_sensing_receptor"
+  rangeClass: "distal_renal_tubule"
+  evidenceQuote: "allows for the regulation of PTH secretion and renal calcium reabsorption\
+    \ based on the detection of extracellular calcium"
+- id: "casr_inactivating_mutation_increases_pth"
+  prefLabel: "CaSR inactivating mutation results in increased PTH release"
+  mapsToCoreRelation: "HAS_CONDITION"
   domainClass: "casr_inactivating_mutation"
-  rangeClass: "calcium_sensing_receptor"
+  rangeClass: "parathyroid_hormone"
   evidenceQuote: "Inactivating mutations of this gene prevent the body from sensing\
-    \ normal calcium levels"
-- id: "not_associated_with"
-  prefLabel: "not associated with"
+    \ normal calcium levels, resulting in the release of increased PTH and increased\
+    \ calcium reabsorption in the kidneys"
+- id: "casr_located_in_parathyroid"
+  prefLabel: "CaSR expressed in parathyroid glands"
+  mapsToCoreRelation: "LOCATED_IN"
+  domainClass: "calcium_sensing_receptor"
+  rangeClass: "parathyroid_glands"
+  evidenceQuote: "The CaSR gene is a G-coupled-protein receptor normally expressed\
+    \ in the parathyroids and kidneys"
+- id: "casr_located_in_kidneys"
+  prefLabel: "CaSR expressed in kidneys"
+  mapsToCoreRelation: "LOCATED_IN"
+  domainClass: "calcium_sensing_receptor"
+  rangeClass: "distal_renal_tubule"
+  evidenceQuote: "The CaSR gene is a G-coupled-protein receptor normally expressed\
+    \ in the parathyroids and kidneys"
+- id: "fhh_associated_with_casr_mutation"
+  prefLabel: "FHH associated with CaSR inactivating mutation"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "familial_hypocalciuric_hypercalcemia"
+  rangeClass: "casr_inactivating_mutation"
+  evidenceQuote: "there are other reports of inactivating CaSR mutations occurring\
+    \ in the setting of familial benign hypercalcemia, neonatal severe hyperparathyroidism,\
+    \ familial hypocalciuric hypercalcemia, and Bartter syndrome"
+- id: "phpt_associated_with_men1"
+  prefLabel: "PHPT present in MEN1"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "multiple_endocrine_neoplasia_type_1"
+  rangeClass: "primary_hyperparathyroidism"
+  evidenceQuote: "They can also be present in familial endocrinopathies such as multiple\
+    \ endocrine neoplasia (MEN) 1, 2A, and isolated familial hyperparathyroidism"
+- id: "phpt_associated_with_men2a"
+  prefLabel: "PHPT present in MEN2A"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "multiple_endocrine_neoplasia_type_2a"
+  rangeClass: "primary_hyperparathyroidism"
+  evidenceQuote: "They can also be present in familial endocrinopathies such as multiple\
+    \ endocrine neoplasia (MEN) 1, 2A, and isolated familial hyperparathyroidism"
+- id: "prolonged_pth_causes_osteoporosis"
+  prefLabel: "Prolonged PTH elevation causes osteoporosis"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "parathyroid_hormone"
+  rangeClass: "osteoporosis"
+  evidenceQuote: "Complications that may arise from prolonged elevations of PTH include\
+    \ osteoporosis, vertebral fractures, and nephrolithiasis"
+- id: "prolonged_pth_causes_vertebral_fractures"
+  prefLabel: "Prolonged PTH elevation causes vertebral fractures"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "parathyroid_hormone"
+  rangeClass: "vertebral_fracture"
+  evidenceQuote: "Complications that may arise from prolonged elevations of PTH include\
+    \ osteoporosis, vertebral fractures, and nephrolithiasis"
+- id: "prolonged_pth_causes_nephrolithiasis"
+  prefLabel: "Prolonged PTH elevation causes nephrolithiasis"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "parathyroid_hormone"
+  rangeClass: "nephrolithiasis"
+  evidenceQuote: "Complications that may arise from prolonged elevations of PTH include\
+    \ osteoporosis, vertebral fractures, and nephrolithiasis"
+- id: "sestamibi_localizes_adenoma"
+  prefLabel: "Technetium sestamibi scan localizes parathyroid adenoma"
+  mapsToCoreRelation: "USES_TOOL"
+  domainClass: "parathyroid_adenoma"
+  rangeClass: "technetium_sestamibi_scan"
+- id: "dexa_assesses_osteoporosis"
+  prefLabel: "DEXA scan assesses osteoporosis"
+  mapsToCoreRelation: "USES_TOOL"
+  domainClass: "osteoporosis"
+  rangeClass: "dexa_scan"
+- id: "normocalcemic_phpt_is_subtype_of_phpt"
+  prefLabel: "Normocalcemic PHPT is a subtype of PHPT"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "normocalcemic_phpt"
+  rangeClass: "primary_hyperparathyroidism"
+  evidenceQuote: "there is another entity known as normocalcemia PHPT in which the\
+    \ serum calcium level is within the normal range and PTH is elevated"
+- id: "hypercellular_adenoma_is_subtype_of_parathyroid_adenoma"
+  prefLabel: "Hypercellular parathyroid adenoma is a subtype of parathyroid adenoma"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "hypercellular_parathyroid_adenoma"
+  rangeClass: "parathyroid_adenoma"
+- id: "q926r_is_subtype_of_casr_inactivating_mutation"
+  prefLabel: "Q926R variant is a type of CaSR inactivating mutation"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "q926r_casr_variant"
+  rangeClass: "casr_inactivating_mutation"
+- id: "casr_mutation_detected_by_genetic_testing"
+  prefLabel: "CaSR mutation identified by genetic testing"
+  mapsToCoreRelation: "DEPENDS_ON"
+  domainClass: "casr_inactivating_mutation"
+  rangeClass: "csr_mutation_status"
+  evidenceQuote: "Identification of a CaSR mutation is based on genetic testing, with\
+    \ germline heterozygous and homozygous loss-of-function CaSR mutations having\
+    \ been reported in patients with adult-onset PHPT"
+- id: "elevated_125oh2d_suppresses_vitamin_d_production"
+  prefLabel: "Elevated 1,25(OH)2D suppresses activated vitamin D production"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "dihydroxyvitamin_d"
+  rangeClass: "hydroxyvitamin_d"
+  evidenceQuote: "Elevated levels of 1,25(OH)2D are thought to suppress the production\
+    \ of activated vitamin D in the skin and liver"
+- id: "alpha1_hydroxylase_converts_25ohd_to_125oh2d"
+  prefLabel: "1-alpha hydroxylase converts 25-hydroxyvitamin D to 1,25-dihydroxyvitamin\
+    \ D"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "alpha_1_hydroxylase"
+  rangeClass: "hydroxyvitamin_d"
+  evidenceQuote: "increased PTH-mediated 1-alpha hydroxylase activity in the kidneys,\
+    \ thus increasing the conversion of 25-hydroxyvitamin D to 1,25-dihydroxyvitamin\
+    \ D"
+- id: "phpt_caused_by_adenoma"
+  prefLabel: "PHPT caused by parathyroid adenoma"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "primary_hyperparathyroidism"
+  rangeClass: "parathyroid_adenoma"
+  evidenceQuote: "PHPT is most often caused by a single-gland parathyroid adenoma"
+- id: "casr_regulates_pth"
+  prefLabel: "CaSR regulates PTH secretion"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "calcium_sensing_receptor"
+  rangeClass: "parathyroid_hormone"
+  evidenceQuote: "The CaSR gene is a G-coupled-protein receptor normally expressed\
+    \ in the parathyroids and kidneys and allows for the regulation of PTH secretion"
+- id: "sestamibi_detects_adenoma"
+  prefLabel: "Sestamibi scan detects parathyroid adenoma"
+  mapsToCoreRelation: "USES_TOOL"
+  domainClass: "parathyroid_adenoma"
+  rangeClass: "technetium_sestamibi_scan"
+- id: "denosumab_treats_osteoporosis"
+  prefLabel: "Denosumab treats osteoporosis"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "denosumab"
+  rangeClass: "osteoporosis"
+- id: "alendronate_treats_osteoporosis"
+  prefLabel: "Alendronate treats osteoporosis"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "alendronate"
+  rangeClass: "osteoporosis"
+- id: "q926r_is_casr_mutation"
+  prefLabel: "Q926R is a type of CaSR inactivating mutation"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "q926r_casr_variant"
+  rangeClass: "casr_inactivating_mutation"
+- id: "hypercellular_adenoma_is_type_of_adenoma"
+  prefLabel: "Hypercellular parathyroid adenoma is a subtype of parathyroid adenoma"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "hypercellular_parathyroid_adenoma"
+  rangeClass: "parathyroid_adenoma"
+- id: "pth_produced_by_parathyroid"
+  prefLabel: "PTH produced by parathyroid glands"
+  mapsToCoreRelation: "PRODUCED_BY"
+  domainClass: "parathyroid_hormone"
+  rangeClass: "parathyroid_glands"
+- id: "ultrasound_localizes_adenoma"
+  prefLabel: "Parathyroid ultrasound localizes adenoma"
+  mapsToCoreRelation: "USES_TOOL"
+  domainClass: "parathyroid_adenoma"
+  rangeClass: "parathyroid_ultrasound"
+- id: "adenoma_located_in_right_superior_gland"
+  prefLabel: "Adenoma located in right superior parathyroid gland"
+  mapsToCoreRelation: "LOCATED_IN"
+  domainClass: "parathyroid_adenoma"
+  rangeClass: "right_superior_parathyroid_gland"
+- id: "casr_mutation_associated_with_fhh"
+  prefLabel: "CaSR mutation associated with FHH"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "q926r_casr_variant"
+  rangeClass: "familial_hypocalciuric_hypercalcemia"
+  evidenceQuote: "Our patient's mutation at Q926R has been previously reported in\
+    \ patients with familial hypocalciuric hypercalcemia (FHH)"
+- id: "q926r_causes_decreased_calcium_response"
+  prefLabel: "Q926R causes decreased maximal response to calcium ions"
+  mapsToCoreRelation: "HAS_ATTRIBUTE"
+  domainClass: "q926r_casr_variant"
+  rangeClass: "decreased_maximal_response_to_calcium"
+  evidenceQuote: "has been shown to cause decreased maximal response to calcium ions"
+- id: "fhh_not_associated_with_adenoma"
+  prefLabel: "FHH not associated with adenoma formation"
   mapsToCoreRelation: "NEGATED_BY"
   domainClass: "familial_hypocalciuric_hypercalcemia"
   rangeClass: "parathyroid_adenoma"
   evidenceQuote: "FHH is not associated with adenoma formation"
+- id: "parathyroidectomy_curative_for_phpt"
+  prefLabel: "Parathyroidectomy curative for PHPT"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "parathyroidectomy"
+  rangeClass: "primary_hyperparathyroidism"
+  evidenceQuote: "Management is generally curative with the removal of the affected\
+    \ parathyroid gland or glands"
+- id: "casr_hypermethylation_linked_to_adenoma"
+  prefLabel: "CaSR gene hypermethylation linked to adenoma formation"
+  mapsToCoreRelation: "DEPENDS_ON"
+  domainClass: "parathyroid_adenoma"
+  rangeClass: "epigenetic_hypermethylation_casr"
+  evidenceQuote: "A recent study found epigenetic changes and hypermethylation of\
+    \ the CaSR gene in cells of sporadic adenomas"
+- id: "decreased_casr_function_hypothesized_proliferation"
+  prefLabel: "Decreased functioning CaSR receptors hypothesized to result in parathyroid\
+    \ cell proliferation"
+  mapsToCoreRelation: "PRODUCED_BY"
+  domainClass: "parathyroid_cell_proliferation"
+  rangeClass: "casr_gene"
+  evidenceQuote: "one article hypothesized that decreased functioning CaSR receptors\
+    \ would result in the proliferation of parathyroid cells"
+- id: "sporadic_germline_mutations_impact_genes"
+  prefLabel: "Sporadic germline mutations impact CaSR, MEN1, and CDC73 genes"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "sporadic_germline_casr_mutation"
+  rangeClass: "casr_gene"
+  evidenceQuote: "it is possible the mutation found is a sporadic or non-familial\
+    \ germline mutation, which has been found to impact CaSR, MEN1, and CDC73 genes"
+- id: "dexa_monitors_bone_density"
+  prefLabel: "DEXA scan monitors bone density treatment response"
+  mapsToCoreRelation: "USES_TOOL"
+  domainClass: "osteoporosis"
+  rangeClass: "dexa_scan"
+  evidenceQuote: "her bone density will also undergo timely monitoring to assess the\
+    \ treatment response"
+- id: "genetic_testing_indications_phpt"
+  prefLabel: "Clinical indications for genetic testing in PHPT include age under 45,\
+    \ multiglandular disease, carcinoma, or atypical hyperplasia"
+  mapsToCoreRelation: "GOVERNED_BY_RULE"
+  domainClass: "primary_hyperparathyroidism"
+  rangeClass: "multiglandular_disease"
+  evidenceQuote: "The clinical indication for genetic testing for patients with PHTP\
+    \ is usually the result of PHTP occurring before age 45, multiglandular disease,\
+    \ and carcinomas or atypical hyperplasia of the parathyroid"
+- id: "fhh_phpt_overlap_responds_to_surgery"
+  prefLabel: "FHH/PHPT overlap patients responded to surgery"
+  mapsToCoreRelation: "SATISFIES_REQUIREMENT"
+  domainClass: "fhh_phpt_overlap"
+  rangeClass: "parathyroidectomy"
+  evidenceQuote: "One notable study found that in four patients with FHH/PHPT diagnostic\
+    \ overlap due to CaSR mutations and adenomas, all patients responded to surgery"
+- id: "highlights_research_need_casr_tumor_link"
+  prefLabel: "highlights need to understand CaSR-tumor link"
+  mapsToCoreRelation: "REFERS_TO"
+  domainClass: "coexisting_casr_mutation_and_phpt"
+  rangeClass: "casr_mutation_parathyroid_tumor_relationship"
+- id: "figure1_shows_single_adenoma"
+  prefLabel: "Figure 1 indicates single parathyroid adenoma"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "sestamibi_scan_sagittal_plane"
+  rangeClass: "parathyroid_adenoma"
+- id: "figure2_shows_single_adenoma"
+  prefLabel: "Figure 2 indicates single parathyroid adenoma"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "sestamibi_scan_coronal_plane"
+  rangeClass: "parathyroid_adenoma"
 taxonomies:
-- domainId: "medicine"
-  parentDomain: "medical"
-  jsonLdType: "schema:MedicalSpecialty"
-  definition: "Clinical medicine encompassing the diagnosis, management, and longitudinal\
-    \ monitoring of human diseases."
 - domainId: "endocrinology"
-  parentDomain: "medical"
+  parentDomain: "medicine"
   jsonLdType: "schema:MedicalSpecialty"
-  definition: "Endocrine and metabolic disorders including parathyroid gland disorders,\
-    \ calcium-phosphate homeostasis, and metabolic bone disease."
-- domainId: "nephrology"
-  parentDomain: "medical"
-  jsonLdType: "schema:MedicalSpecialty"
-  definition: "Renal physiology and kidney disorders including nephrolithiasis, nephrocalcinosis,\
-    \ and renal calcium handling."
-- domainId: "parathyroid_pathology"
-  parentDomain: "medical:pathology"
+  definition: "Medical specialty dealing with hormonal disorders including parathyroid\
+    \ diseases, calcium metabolism disorders, and genetic endocrine conditions."
+- domainId: "medical:parathyroid_disorders"
+  parentDomain: "medicine:endocrinology"
   jsonLdType: "schema:MedicalEntity"
-  definition: "Histopathology of parathyroid lesions including single-gland adenomas,\
-    \ four-gland hyperplasia, and parathyroid carcinoma."
-- domainId: "metabolic_bone_pharmacology"
-  parentDomain: "medical:pharmacology"
-  jsonLdType: "schema:DrugClass"
-  definition: "Pharmacologic agents and supplements used to manage osteoporosis and\
-    \ calcium/vitamin D homeostasis in parathyroid disorders."
+  definition: "Sub-specialty focused on parathyroid gland dysfunction including hyperparathyroidism,\
+    \ hypoparathyroidism, and CaSR-related disorders."
 triples:
 - subject: "yp:pack_casr-mutation-primary-hyperparathyroidism-c0606907e8"
   predicate: "dc:subject"
@@ -1122,163 +1365,203 @@ triples:
   predicate: "dc:subject"
   object: "yp:entity_parathyroid_disorders_and_treatments"
   literal: false
-- subject: "yp:entity_pth_mediated_hypercalcemia"
-  predicate: "yp:pred_measured_by_biomarker"
-  object: "yp:entity_corrected_serum_calcium"
-  literal: false
-- subject: "yp:entity_pth_mediated_hypercalcemia"
-  predicate: "yp:pred_measured_by_biomarker"
-  object: "yp:entity_parathyroid_hormone"
+- subject: "yp:entity_primary_hyperparathyroidism"
+  predicate: "yp:pred_most_common_cause_of"
+  object: "yp:entity_single_gland_parathyroid_adenoma"
   literal: false
 - subject: "yp:entity_primary_hyperparathyroidism"
-  predicate: "yp:pred_caused_by"
+  predicate: "yp:pred_causes"
+  object: "yp:entity_hypercalcemia"
+  literal: false
+- subject: "yp:entity_primary_hyperparathyroidism"
+  predicate: "yp:pred_most_common_cause"
   object: "yp:entity_parathyroid_adenoma"
   literal: false
-- subject: "yp:entity_primary_hyperparathyroidism"
-  predicate: "yp:pred_caused_by"
-  object: "yp:entity_four_gland_hyperplasia"
-  literal: false
-- subject: "yp:entity_primary_hyperparathyroidism"
-  predicate: "yp:pred_caused_by"
-  object: "yp:entity_parathyroid_carcinoma"
-  literal: false
-- subject: "yp:entity_primary_hyperparathyroidism"
-  predicate: "yp:pred_manifests_with"
-  object: "yp:entity_hypercalcemia"
-  literal: false
-- subject: "yp:entity_primary_hyperparathyroidism"
-  predicate: "yp:pred_manifests_with"
-  object: "yp:entity_vitamin_d_deficiency"
-  literal: false
 - subject: "yp:entity_familial_hypocalciuric_hypercalcemia"
-  predicate: "yp:pred_caused_by"
-  object: "yp:entity_casr_inactivating_mutation"
-  literal: false
-- subject: "yp:entity_familial_hypocalciuric_hypercalcemia"
-  predicate: "yp:pred_manifests_with"
-  object: "yp:entity_hypercalcemia"
-  literal: false
-- subject: "yp:entity_familial_hypocalciuric_hypercalcemia"
-  predicate: "yp:pred_manifests_with"
-  object: "yp:entity_hypocalciuria"
+  predicate: "yp:pred_result_of"
+  object: "yp:entity_inactivating_casr_gene_mutation"
   literal: false
 - subject: "yp:entity_familial_hypocalciuric_hypercalcemia"
   predicate: "yp:pred_not_associated_with"
   object: "yp:entity_parathyroid_adenoma"
   literal: false
-- subject: "yp:entity_hypocalciuria"
-  predicate: "yp:pred_measured_by_biomarker"
-  object: "yp:entity_urine_calcium_24hr"
+- subject: "yp:entity_calcium_sensing_receptor"
+  predicate: "yp:pred_normally_expressed_in"
+  object: "yp:entity_parathyroid_glands_and_kidneys"
   literal: false
-- subject: "yp:entity_hypocalciuria"
-  predicate: "yp:pred_measured_by_biomarker"
-  object: "yp:entity_calcium_creatinine_clearance_ratio"
+- subject: "yp:entity_calcium_sensing_receptor"
+  predicate: "yp:pred_expressed_in"
+  object: "yp:entity_parathyroid_glands"
   literal: false
-- subject: "yp:entity_nephrolithiasis"
-  predicate: "yp:pred_caused_by"
+- subject: "yp:entity_calcium_sensing_receptor"
+  predicate: "yp:pred_expressed_in"
+  object: "yp:entity_distal_renal_tubule"
+  literal: false
+- subject: "yp:entity_parathyroid_adenoma"
+  predicate: "yp:pred_accounts_for_percent_of_phpt"
+  object: "80-90"
+  literal: true
+- subject: "yp:entity_parathyroid_adenoma"
+  predicate: "yp:pred_causes"
   object: "yp:entity_primary_hyperparathyroidism"
   literal: false
-- subject: "yp:entity_nephrocalcinosis"
-  predicate: "yp:pred_caused_by"
-  object: "yp:entity_primary_hyperparathyroidism"
+- subject: "yp:entity_parathyroid_hormone"
+  predicate: "yp:pred_mechanism"
+  object: "increases_bone_resorption"
+  literal: true
+- subject: "yp:entity_parathyroid_hormone"
+  predicate: "yp:pred_mechanism"
+  object: "increases_renal_calcium_reabsorption"
+  literal: true
+- subject: "yp:entity_parathyroid_hormone"
+  predicate: "yp:pred_mechanism"
+  object: "decreases_sodium_phosphate_cotransporter_expression"
+  literal: true
+- subject: "yp:entity_parathyroid_hormone"
+  predicate: "yp:pred_mechanism"
+  object: "increases_1_alpha_hydroxylase_activity"
+  literal: true
+- subject: "yp:entity_parathyroid_hormone"
+  predicate: "yp:pred_increases"
+  object: "yp:entity_bone_resorption"
   literal: false
-- subject: "yp:entity_bone_demineralization"
-  predicate: "yp:pred_caused_by"
-  object: "yp:entity_primary_hyperparathyroidism"
+- subject: "yp:entity_parathyroid_hormone"
+  predicate: "yp:pred_increases"
+  object: "yp:entity_renal_calcium_reabsorption"
   literal: false
-- subject: "yp:entity_osteoporosis"
-  predicate: "yp:pred_caused_by"
-  object: "yp:entity_primary_hyperparathyroidism"
-  literal: false
-- subject: "yp:entity_vertebral_fracture"
-  predicate: "yp:pred_caused_by"
-  object: "yp:entity_primary_hyperparathyroidism"
-  literal: false
-- subject: "yp:entity_hypophosphatemia"
-  predicate: "yp:pred_caused_by"
-  object: "yp:entity_parathyroid_hormone"
-  literal: false
-- subject: "yp:entity_neonatal_severe_hyperparathyroidism"
-  predicate: "yp:pred_caused_by"
-  object: "yp:entity_casr_inactivating_mutation"
-  literal: false
-- subject: "yp:entity_bartter_syndrome"
-  predicate: "yp:pred_caused_by"
-  object: "yp:entity_casr_inactivating_mutation"
-  literal: false
-- subject: "yp:entity_casr_inactivating_mutation"
-  predicate: "yp:pred_affects_protein"
-  object: "yp:entity_calcium_sensing_receptor"
+- subject: "yp:entity_parathyroid_hormone"
+  predicate: "yp:pred_decreases"
+  object: "yp:entity_sodium_phosphate_co_transporter_expression"
   literal: false
 - subject: "yp:entity_parathyroidectomy"
-  predicate: "yp:pred_treats_condition"
+  predicate: "yp:pred_curative_for"
   object: "yp:entity_primary_hyperparathyroidism"
   literal: false
-- subject: "yp:entity_technetium_sestamibi_spect"
-  predicate: "yp:pred_localizes_lesion"
+- subject: "yp:entity_normocalcemic_phpt"
+  predicate: "yp:pred_defined_by"
+  object: "normal_serum_calcium_with_elevated_PTH"
+  literal: true
+- subject: "yp:entity_parathyroid_hyperplasia"
+  predicate: "yp:pred_accounts_for_percent_of_phpt"
+  object: "10-15"
+  literal: true
+- subject: "yp:entity_parathyroid_carcinoma"
+  predicate: "yp:pred_accounts_for_percent_of_phpt"
+  object: "<1"
+  literal: true
+- subject: "yp:entity_casr_inactivating_mutation"
+  predicate: "yp:pred_associated_with"
+  object: "yp:entity_familial_hypocalciuric_hypercalcemia"
+  literal: false
+- subject: "yp:entity_casr_inactivating_mutation"
+  predicate: "yp:pred_associated_with"
+  object: "yp:entity_neonatal_severe_hyperparathyroidism"
+  literal: false
+- subject: "yp:entity_casr_inactivating_mutation"
+  predicate: "yp:pred_associated_with"
+  object: "yp:entity_bartter_syndrome"
+  literal: false
+- subject: "yp:entity_casr_inactivating_mutation"
+  predicate: "yp:pred_causes"
+  object: "yp:entity_familial_hypocalciuric_hypercalcemia"
+  literal: false
+- subject: "yp:entity_q926r_casr_variant"
+  predicate: "yp:pred_located_in_exon"
+  object: "yp:entity_exon_7_casr"
+  literal: false
+- subject: "yp:entity_q926r_casr_variant"
+  predicate: "yp:pred_amino_acid_change"
+  object: "glutamine_to_arginine_at_position_926"
+  literal: true
+- subject: "yp:entity_q926r_casr_variant"
+  predicate: "yp:pred_reported_in_database"
+  object: "yp:entity_exac_database"
+  literal: false
+- subject: "yp:entity_q926r_casr_variant"
+  predicate: "yp:pred_reported_in_database"
+  object: "yp:entity_gnomad_database"
+  literal: false
+- subject: "yp:entity_q926r_casr_variant"
+  predicate: "yp:pred_frequency"
+  object: "very_low_frequency"
+  literal: true
+- subject: "yp:entity_q926r_casr_variant"
+  predicate: "yp:pred_reported_in"
+  object: "yp:entity_familial_hypocalciuric_hypercalcemia"
+  literal: false
+- subject: "yp:entity_q926r_casr_variant"
+  predicate: "yp:pred_causes"
+  object: "yp:entity_decreased_maximal_response_to_calcium"
+  literal: false
+- subject: "yp:entity_epigenetic_hypermethylation_casr"
+  predicate: "yp:pred_found_in"
   object: "yp:entity_parathyroid_adenoma"
   literal: false
-- subject: "yp:entity_technetium_sestamibi_spect"
-  predicate: "yp:pred_precedes_intervention"
+- subject: "yp:entity_inactivating_casr_mutation"
+  predicate: "yp:pred_prevents"
+  object: "yp:entity_body_from_sensing_normal_calcium_levels"
+  literal: false
+- subject: "yp:entity_inactivating_casr_mutation"
+  predicate: "yp:pred_results_in"
+  object: "yp:entity_increased_pth_secretion_and_increased_renal_calcium_reabsorption"
+  literal: false
+- subject: "yp:entity_fhh"
+  predicate: "yp:pred_not_associated_with"
+  object: "yp:entity_adenoma_formation"
+  literal: false
+- subject: "yp:entity_fhh"
+  predicate: "yp:pred_does_not_respond_to"
   object: "yp:entity_parathyroidectomy"
   literal: false
-- subject: "yp:entity_parathyroid_ultrasound"
-  predicate: "yp:pred_localizes_lesion"
-  object: "yp:entity_parathyroid_adenoma"
+- subject: "yp:entity_q926r_mutation"
+  predicate: "yp:pred_causes"
+  object: "yp:entity_decreased_maximal_response_to_calcium_ions"
   literal: false
-- subject: "yp:entity_parathyroid_ultrasound"
-  predicate: "yp:pred_precedes_intervention"
-  object: "yp:entity_parathyroidectomy"
+- subject: "yp:entity_phpt_normal_pth_range"
+  predicate: "yp:pred_value"
+  object: "15-65 pg/mL"
+  literal: true
+- subject: "yp:entity_phpt_typical_pth_threshold"
+  predicate: "yp:pred_value"
+  object: ">65 pg/mL"
+  literal: true
+- subject: "yp:entity_casr_expression"
+  predicate: "yp:pred_reduced_in"
+  object: "hyperplastic_and_adenomatous_tumors"
+  literal: true
+- subject: "yp:entity_sporadic_germline_casr_mutation"
+  predicate: "yp:pred_impacts_genes"
+  object: "yp:entity_casr_gene"
   literal: false
-- subject: "yp:entity_dexa_scan"
-  predicate: "yp:pred_detects_finding"
-  object: "yp:entity_bone_mineral_density"
+- subject: "yp:entity_sporadic_germline_casr_mutation"
+  predicate: "yp:pred_impacts_genes"
+  object: "yp:entity_men1_gene"
   literal: false
-- subject: "yp:entity_dexa_scan"
-  predicate: "yp:pred_detects_finding"
-  object: "yp:entity_osteoporosis"
+- subject: "yp:entity_sporadic_germline_casr_mutation"
+  predicate: "yp:pred_impacts_genes"
+  object: "yp:entity_cdc73_gene"
   literal: false
-- subject: "yp:entity_dexa_scan"
-  predicate: "yp:pred_detects_finding"
-  object: "yp:entity_osteopenia"
+- subject: "yp:entity_genetic_testing_indication_phpt"
+  predicate: "yp:pred_includes_age_threshold"
+  object: "45"
+  literal: true
+- subject: "yp:entity_genetic_testing_indication_phpt"
+  predicate: "yp:pred_includes_conditions"
+  object: "yp:entity_multiglandular_disease"
   literal: false
-- subject: "yp:entity_casr_genetic_testing"
-  predicate: "yp:pred_detects_finding"
-  object: "yp:entity_casr_inactivating_mutation"
+- subject: "yp:entity_genetic_testing_indication_phpt"
+  predicate: "yp:pred_includes_conditions"
+  object: "yp:entity_parathyroid_carcinoma"
   literal: false
-- subject: "yp:entity_casr_genetic_testing"
-  predicate: "yp:pred_detects_finding"
-  object: "yp:entity_casr_q926r_mutation"
+- subject: "yp:entity_genetic_testing_indication_phpt"
+  predicate: "yp:pred_includes_conditions"
+  object: "yp:entity_atypical_parathyroid_hyperplasia"
   literal: false
-- subject: "yp:entity_casr_genetic_testing"
-  predicate: "yp:pred_precedes_intervention"
-  object: "yp:entity_parathyroidectomy"
-  literal: false
-- subject: "yp:entity_denosumab"
-  predicate: "yp:pred_treats_condition"
-  object: "yp:entity_osteoporosis"
-  literal: false
-- subject: "yp:entity_alendronate"
-  predicate: "yp:pred_treats_condition"
-  object: "yp:entity_osteoporosis"
-  literal: false
-- subject: "yp:entity_alendronate"
-  predicate: "yp:pred_replaces_therapy"
-  object: "yp:entity_denosumab"
-  literal: false
-- subject: "yp:entity_ergocalciferol"
-  predicate: "yp:pred_treats_condition"
-  object: "yp:entity_vitamin_d_deficiency"
-  literal: false
-- subject: "yp:entity_calcium_vitamin_d_supplement"
-  predicate: "yp:pred_treats_condition"
-  object: "yp:entity_osteoporosis"
-  literal: false
-- subject: "yp:entity_calcium_vitamin_d_supplement"
-  predicate: "yp:pred_contains_ingredient"
-  object: "yp:entity_elemental_calcium"
-  literal: false
-- subject: "yp:entity_calcium_vitamin_d_supplement"
-  predicate: "yp:pred_contains_ingredient"
-  object: "yp:entity_vitamin_d_supplement"
-  literal: false
+- subject: "yp:entity_coexisting_casr_mutation_and_phpt"
+  predicate: "yp:pred_is_rarity_of"
+  object: "exceedingly rare event"
+  literal: true
+- subject: "yp:entity_conclusions_section"
+  predicate: "yp:pred_highlights_need_for"
+  object: "understanding relationship between CaSR mutations and parathyroid tumors"
+  literal: true
