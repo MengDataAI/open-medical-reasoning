@@ -6,7 +6,7 @@
 # Source Copyright: Copyright © 2026 Wang and Yu.
 # Source Attribution: Zhiyuan Wang, Xianqiang Yu. Hyperparathyroidism: current concepts in diagnosis and surgical treatment. Frontiers in Endocrinology (2026). DOI: 10.3389/fendo.2026.1809252. License: CC-BY-4.0
 # Modifications: Adapted and symbolized into structured YPipe KnowledgeModule artifacts from the upstream source (see ./NOTICE).
-# Extraction Model: internal unverified (provider: Test extrraction, extractor: v2.0.0)
+# Extraction Model: qwen4-35b-a3b (provider: alibaba-cloud, visionModel: gemini-4-neon-medium, extractor: v2.0.0)
 # License Details: Module: ./LICENSE, ./NOTICE, ./hyperparathyroidism-diagnosis-surgical-treatment-7bac5e07c4.provenance.ypipe, ./README.md, ./structureddetails.md | Repo root: ../LICENSE, ../NOTICE, ../LICENSES/CC-BY-4.0.txt
 # Acquisition Sources: https://pubmed.ncbi.nlm.nih.gov/42434307/ , https://pmc.ncbi.nlm.nih.gov/articles/PMC13350269/ , https://openalex.org/W7166190872 , https://www.frontiersin.org/journals/endocrinology/articles/10.3389/fendo.2026.1809252/pdf
 # yaml-language-server: $schema=https://ypipe.com/schema/knowledgemodule/triples.schema.json
@@ -20,14 +20,9 @@ kind: "KnowledgeModuleTriples"
 module: "hyperparathyroidism-diagnosis-surgical-treatment-7bac5e07c4"
 knowledgeModuleId: "0ac043ca-f5c4-4ada-bac9-7cf2da3089cf"
 packSchemaTypes:
-- "MedicalGuideline"
 - "MedicalScholarlyArticle"
+- "MedicalStudy"
 prefixes:
-  atc: "http://www.whocc.no/atc_ddd_index/?code="
-  yago: "http://yago-knowledge.org/resource/"
-  dbr: "http://dbpedia.org/resource/"
-  rdf: "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
-  yp: "https://ypipe.iunera.com/ns/"
   loinc: "https://loinc.org/"
   skos: "http://www.w3.org/2004/02/skos/core#"
   sctid: "http://snomed.info/id/"
@@ -39,247 +34,167 @@ prefixes:
   icd10: "http://hl7.org/fhir/sid/icd-10/"
   wd: "http://www.wikidata.org/entity/"
   mesh: "http://id.nlm.nih.gov/mesh/"
+  atc: "http://www.whocc.no/atc_ddd_index/?code="
+  yago: "http://yago-knowledge.org/resource/"
+  dbr: "http://dbpedia.org/resource/"
+  rdf: "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+  yp: "https://ypipe.iunera.com/ns/"
 entities:
 - id: "hyperparathyroidism"
   ontologyKind: "CLASS"
   schemaTypes:
   - "MedicalCondition"
+  - "DiseaseOrSyndrome"
   prefLabel: "Hyperparathyroidism"
   altLabels:
   - "HPT"
-  - "hyperparathyroid disease"
-  definition: "A complex endocrine disorder characterized by inappropriate and excessive\
-    \ secretion of parathyroid hormone, disrupting calcium and phosphate homeostasis."
+  - "parathyroid excess"
+  broader: "endocrine_disorder"
   uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "Hyperparathyroidism (HPT) is a complex endocrine disorder characterized\
-    \ by the inappropriate and excessive secretion of parathyroid hormone (PTH), which\
-    \ disrupts the critical balance of calcium and phosphate metabolism (1–3)."
   canonicalSymbol: "hyperparathyroidism"
   entityClasses:
-  - "endocrine_disorder"
-  - "hpt_spectrum"
+  - "disease"
   codes:
   - "mesh:D006961"
-  - "sctid:66999008"
-  - "icd10:E21.3"
-  sameAs:
-  - "wd:Q1344835"
-- id: "primary_hyperparathyroidism"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Primary Hyperparathyroidism"
-  altLabels:
-  - "PHPT"
-  - "primary HPT"
-  - "classic hypercalcemic PHPT"
-  broader: "hyperparathyroidism"
-  subclassOf:
-  - "hyperparathyroidism"
-  disjointWith:
-  - "secondary_hyperparathyroidism"
-  - "tertiary_hyperparathyroidism"
-  - "familial_hypocalciuric_hypercalcemia"
-  definition: "Autonomous overproduction of parathyroid hormone from one or more parathyroid\
-    \ glands, resulting in hypercalcemia."
-  uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "Primary hyperparathyroidism is characterized by autonomous overproduction\
-    \ of PTH from one or more parathyroid glands, most commonly due to a solitary\
-    \ parathyroid adenoma (80-85%), parathyroid hyperplasia (10-15%), or, rarely,\
-    \ parathyroid carcinoma."
-  canonicalSymbol: "primary_hyperparathyroidism"
-  entityClasses:
-  - "hpt_subtype"
-  - "hypercalcemic_disorder"
-  codes:
   - "mesh:D049950"
   - "sctid:36348003"
-  - "icd10:E21.0"
+  - "icd10:E21.3"
   sameAs:
   - "wd:Q2919083"
-- id: "normocalcemic_primary_hyperparathyroidism"
-  ontologyKind: "CLASS"
+- id: "parathyroid_hormone"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Normocalcemic Primary Hyperparathyroidism"
+  - "QuantitativeValue"
+  prefLabel: "Parathyroid Hormone"
   altLabels:
-  - "NPHPT"
-  - "normocalcemic PHPT"
-  broader: "primary_hyperparathyroidism"
-  subclassOf:
-  - "primary_hyperparathyroidism"
-  disjointWith:
-  - "secondary_hyperparathyroidism"
-  definition: "A distinct variant of primary hyperparathyroidism characterized by\
-    \ persistently elevated PTH levels with consistently normal serum calcium concentrations\
-    \ after excluding secondary causes."
-  uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "Normocalcemic primary hyperparathyroidism (NPHPT) is a distinct\
-    \ variant of primary hyperparathyroidism characterized by persistently elevated\
-    \ parathyroid hormone (PTH) levels in the setting of consistently normal serum\
-    \ calcium concentrations, after excluding secondary causes of hyperparathyroidism\
-    \ such as vitamin D deficiency, chronic kidney disease, or medications (5, 33)."
-  canonicalSymbol: "normocalcemic_primary_hyperparathyroidism"
+  - "PTH"
+  - "intact PTH"
+  broader: "hormone"
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "pth"
   entityClasses:
-  - "hpt_subtype"
-  - "phpt_variant"
+  - "biomarker"
   codes:
-  - "sctid:190045361000119101"
-- id: "secondary_hyperparathyroidism"
+  - "mesh:D010281"
+  - "sctid:4076007"
+  sameAs:
+  - "wd:Q202476"
+- id: "parathyroidectomy"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Secondary Hyperparathyroidism"
+  - "MedicalProcedure"
+  prefLabel: "Parathyroidectomy"
   altLabels:
-  - "SHPT"
-  - "secondary HPT"
-  broader: "hyperparathyroidism"
-  subclassOf:
-  - "hyperparathyroidism"
-  disjointWith:
-  - "primary_hyperparathyroidism"
-  - "tertiary_hyperparathyroidism"
-  definition: "A physiological compensatory increase in parathyroid hormone secretion\
-    \ in response to chronic hypocalcemia, hyperphosphatemia, or vitamin D deficiency,\
-    \ with normal or low serum calcium."
-  uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "Secondary hyperparathyroidism represents a compensatory increase\
-    \ in PTH secretion in response to chronic hypocalcemia or hyperphosphatemia, most\
-    \ commonly resulting from chronic kidney disease, vitamin D deficiency, or malabsorption\
-    \ syndromes."
-  canonicalSymbol: "secondary_hyperparathyroidism"
+  - "surgical parathyroidectomy"
+  - "parathyroid gland excision"
+  broader: "endocrine_surgery"
+  uplinksToCore: "schema:MedicalProcedure"
+  canonicalSymbol: "parathyroidectomy"
   entityClasses:
-  - "hpt_subtype"
-  - "compensatory_hpt"
+  - "procedure"
   codes:
-  - "mesh:D006962"
-  - "icd10:E21.1"
-  - "sctid:91478007"
+  - "mesh:D016105"
+  - "sctid:53304009"
   sameAs:
-  - "wd:Q3622611"
-- id: "tertiary_hyperparathyroidism"
+  - "wd:Q7136153"
+- id: "bilateral_neck_exploration"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Tertiary Hyperparathyroidism"
+  - "MedicalProcedure"
+  prefLabel: "Bilateral Neck Exploration"
   altLabels:
-  - "THPT"
-  - "tertiary HPT"
-  broader: "hyperparathyroidism"
-  subclassOf:
-  - "hyperparathyroidism"
-  disjointWith:
-  - "primary_hyperparathyroidism"
-  - "secondary_hyperparathyroidism"
-  definition: "Autonomous parathyroid hormone overproduction that develops from long-standing\
-    \ secondary hyperparathyroidism, typically in chronic kidney disease or after\
-    \ kidney transplantation, persisting even after correction of the initial hypocalcemic\
-    \ stimulus."
-  uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "THPT is a condition of autonomous parathyroid hormone (PTH) overproduction\
-    \ that typically develops in patients with long-standing SHPT, most commonly those\
-    \ with chronic kidney disease or after kidney transplantation."
-  canonicalSymbol: "tertiary_hyperparathyroidism"
+  - "BNE"
+  - "traditional bilateral neck exploration"
+  - "open parathyroidectomy"
+  broader: "open_surgery"
+  uplinksToCore: "schema:MedicalProcedure"
+  canonicalSymbol: "bne"
   entityClasses:
-  - "hpt_subtype"
-  - "hypercalcemic_disorder"
+  - "procedure"
+  sameAs:
+  - "wd:Q750403"
+- id: "minimally_invasive_parathyroidectomy"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "MedicalProcedure"
+  prefLabel: "Minimally Invasive Parathyroidectomy"
+  altLabels:
+  - "MIP"
+  - "focused parathyroidectomy"
+  broader: "minimally_invasive_surgery"
+  uplinksToCore: "schema:MedicalProcedure"
+  canonicalSymbol: "mip"
+  entityClasses:
+  - "procedure"
   codes:
-  - "icd10:E21"
-  - "sctid:78200003"
+  - "sctid:1460851000168106"
   sameAs:
-  - "wd:Q7705271"
-- id: "familial_hypocalciuric_hypercalcemia"
+  - "wd:Q18028359"
+- id: "remote_access_endoscopic_parathyroidectomy"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Familial Hypocalciuric Hypercalcemia"
+  - "MedicalProcedure"
+  prefLabel: "Remote-Access Endoscopic Parathyroidectomy"
   altLabels:
-  - "FHH"
-  disjointWith:
-  - "primary_hyperparathyroidism"
-  definition: "A benign hereditary condition mimicking primary hyperparathyroidism\
-    \ that is distinguished by a low calcium/creatinine clearance ratio."
-  uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "Crucially, the differential diagnosis must exclude familial hypocalciuric\
-    \ hypercalcemia (FHH), a benign condition mimicking PHPT."
-  canonicalSymbol: "familial_hypocalciuric_hypercalcemia"
+  - "endoscopic parathyroidectomy"
+  broader: "parathyroidectomy"
+  uplinksToCore: "schema:MedicalProcedure"
+  canonicalSymbol: "remote_access_endoscopic_parathyroidectomy"
   entityClasses:
-  - "phpt_mimic"
-  - "hypercalcemic_disorder"
-  sameAs:
-  - "wd:Q1395332"
-- id: "chronic_kidney_disease"
+  - "procedure"
+- id: "calcium_homeostasis"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Chronic Kidney Disease"
+  - "PhysiologicalProcess"
+  prefLabel: "Calcium Homeostasis"
   altLabels:
-  - "CKD"
-  - "end-stage renal disease"
-  - "ESRD"
-  definition: "Progressive renal dysfunction causing chronic hypocalcemia and hyperphosphatemia\
-    \ that drives secondary hyperparathyroidism and can progress to tertiary hyperparathyroidism."
-  uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "While both secondary hyperparathyroidism (SHPT) and tertiary hyperparathyroidism\
-    \ (THPT) arise in the context of chronic kidney disease (CKD), their underlying\
-    \ pathophysiology and surgical indications differ fundamentally."
-  canonicalSymbol: "chronic_kidney_disease"
+  - "calcium balance"
+  - "calcium_balance"
+  broader: "mineral_metabolism"
+  uplinksToCore: "schema:PhysiologicalProcess"
+  canonicalSymbol: "calcium_homeostasis"
   entityClasses:
-  - "secondary_hpt_cause"
-  - "renal_disease"
-  codes:
-  - "mesh:D051436"
-  - "sctid:709044004"
-  - "icd10:N18.9"
+  - "physiological_process"
   sameAs:
-  - "wd:Q736715"
-- id: "vitamin_d_deficiency"
+  - "wd:Q155761"
+- id: "phosphate_homeostasis"
+  ontologyKind: "CLASS"
+  prefLabel: "Phosphate Homeostasis"
+  altLabels:
+  - "phosphate balance"
+  broader: "mineral_metabolism"
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "phosphate_homeostasis"
+  entityClasses:
+  - "physiological_process"
+- id: "parathyroid_gland"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Vitamin D Deficiency"
+  - "AnatomicalStructure"
+  prefLabel: "Parathyroid Gland"
   altLabels:
-  - "hypovitaminosis D"
-  - "low vitamin D"
-  definition: "Insufficient vitamin D levels that physiologically stimulate PTH secretion,\
-    \ causing secondary hyperparathyroidism and confounding the diagnosis of normocalcemic\
-    \ PHPT."
-  uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "Vitamin D deficiency must be corrected before confirming the diagnosis,\
-    \ as low vitamin D can appropriately stimulate PTH secretion (35)."
-  canonicalSymbol: "vitamin_d_deficiency"
+  - "parathyroid"
+  broader: "endocrine_gland"
+  uplinksToCore: "schema:AnatomicalStructure"
+  canonicalSymbol: "parathyroid_gland"
   entityClasses:
-  - "secondary_hpt_cause"
-  - "diagnostic_confounder"
-  - "hbs_risk_factor"
-  codes:
-  - "mesh:D014808"
-  - "icd10:E55"
-  - "sctid:34713006"
+  - "anatomical_structure"
   sameAs:
-  - "wd:Q4138762"
+  - "wd:Q650401"
 - id: "parathyroid_adenoma"
   ontologyKind: "CLASS"
   schemaTypes:
   - "MedicalCondition"
+  - "DiseaseOrSyndrome"
   prefLabel: "Parathyroid Adenoma"
   altLabels:
+  - "solitary adenoma"
   - "solitary parathyroid adenoma"
-  - "parathyroid gland adenoma"
-  disjointWith:
-  - "parathyroid_hyperplasia"
-  - "parathyroid_carcinoma"
-  definition: "A benign autonomous parathyroid neoplasm representing the most common\
-    \ etiology of primary hyperparathyroidism (80-85% of cases)."
+  broader: "parathyroid_disorder"
   uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "Primary hyperparathyroidism is characterized by autonomous overproduction\
-    \ of PTH from one or more parathyroid glands, most commonly due to a solitary\
-    \ parathyroid adenoma (80-85%), parathyroid hyperplasia (10-15%), or, rarely,\
-    \ parathyroid carcinoma."
   canonicalSymbol: "parathyroid_adenoma"
   entityClasses:
-  - "parathyroid_lesion"
-  - "single_gland_disease"
+  - "disease"
   codes:
   - "icd10:D35.1"
   - "sctid:128474007"
@@ -292,22 +207,11 @@ entities:
   prefLabel: "Parathyroid Hyperplasia"
   altLabels:
   - "multiglandular hyperplasia"
-  - "multiglandular disease"
-  - "parathyroid gland hyperplasia"
-  disjointWith:
-  - "parathyroid_adenoma"
-  - "parathyroid_carcinoma"
-  definition: "Proliferation and hyperfunction of multiple parathyroid glands accounting\
-    \ for 10-15% of primary hyperparathyroidism cases and characteristic of secondary\
-    \ and tertiary hyperparathyroidism."
+  broader: "parathyroid_disorder"
   uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "This comprehensiveness establishes BNE as the gold standard for\
-    \ cases of multiglandular hyperplasia, negative or discordant preoperative localization,\
-    \ familial HPT syndromes, and reoperative surgery."
   canonicalSymbol: "parathyroid_hyperplasia"
   entityClasses:
-  - "parathyroid_lesion"
-  - "multiglandular_disease"
+  - "disease"
   codes:
   - "sctid:9092004"
   sameAs:
@@ -319,124 +223,920 @@ entities:
   prefLabel: "Parathyroid Carcinoma"
   altLabels:
   - "parathyroid cancer"
-  disjointWith:
-  - "parathyroid_adenoma"
-  - "parathyroid_hyperplasia"
-  definition: "A rare malignant tumor of the parathyroid gland causing autonomous\
-    \ PTH overproduction and primary hyperparathyroidism."
+  broader: "parathyroid_disorder"
   uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "Primary hyperparathyroidism is characterized by autonomous overproduction\
-    \ of PTH from one or more parathyroid glands, most commonly due to a solitary\
-    \ parathyroid adenoma (80-85%), parathyroid hyperplasia (10-15%), or, rarely,\
-    \ parathyroid carcinoma."
   canonicalSymbol: "parathyroid_carcinoma"
   entityClasses:
-  - "parathyroid_lesion"
-  - "malignancy"
+  - "disease"
   codes:
   - "sctid:255037004"
   sameAs:
   - "wd:Q40301"
+- id: "chronic_kidney_disease"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "MedicalCondition"
+  - "DiseaseOrSyndrome"
+  prefLabel: "Chronic Kidney Disease"
+  altLabels:
+  - "CKD"
+  broader: "kidney_disorder"
+  uplinksToCore: "schema:MedicalCondition"
+  canonicalSymbol: "chronic_kidney_disease"
+  entityClasses:
+  - "disease"
+  codes:
+  - "mesh:D051436"
+  - "sctid:709044004"
+  - "icd10:N18.9"
+  sameAs:
+  - "wd:Q736715"
+- id: "vitamin_d_deficiency"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "MedicalCondition"
+  - "DiseaseOrSyndrome"
+  prefLabel: "Vitamin D Deficiency"
+  altLabels:
+  - "hypovitaminosis D"
+  broader: "nutritional_deficiency"
+  uplinksToCore: "schema:MedicalCondition"
+  canonicalSymbol: "vitamin_d_deficiency"
+  entityClasses:
+  - "disease"
+  codes:
+  - "mesh:D014808"
+  - "icd10:E55"
+  - "sctid:34713006"
+  sameAs:
+  - "wd:Q4138762"
+- id: "renal_osteodystrophy"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "MedicalCondition"
+  prefLabel: "Renal Osteodystrophy"
+  broader: "metabolic_bone_disease"
+  uplinksToCore: "schema:MedicalCondition"
+  canonicalSymbol: "renal_osteodystrophy"
+  entityClasses:
+  - "disease"
+  codes:
+  - "sctid:16726004"
+  - "icd10:N25.0"
+  sameAs:
+  - "wd:Q822598"
+- id: "technetium_sestamibi_scintigraphy"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "MedicalProcedure"
+  prefLabel: "Technetium-99m Sestamibi Scintigraphy"
+  altLabels:
+  - "sestamibi scan"
+  broader: "nuclear_medicine_imaging"
+  uplinksToCore: "schema:MedicalProcedure"
+  canonicalSymbol: "sestamibi_scan"
+  entityClasses:
+  - "procedure"
+- id: "ultrasonography"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "MedicalProcedure"
+  prefLabel: "High-Resolution Ultrasonography"
+  altLabels:
+  - "cervical ultrasound"
+  broader: "diagnostic_imaging"
+  uplinksToCore: "schema:MedicalProcedure"
+  canonicalSymbol: "ultrasound"
+  entityClasses:
+  - "procedure"
+- id: "fluorocholine_pet_ct"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "MedicalProcedure"
+  prefLabel: "Fluorocholine PET/CT"
+  broader: "pet_imaging"
+  uplinksToCore: "schema:MedicalProcedure"
+  canonicalSymbol: "fluorocholine_pet"
+  entityClasses:
+  - "procedure"
+- id: "bone_resorption"
+  ontologyKind: "CLASS"
+  prefLabel: "Bone Resorption"
+  broader: "bone_metabolism"
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "bone_resorption"
+  entityClasses:
+  - "physiological_process"
+  codes:
+  - "sctid:22200009"
+  sameAs:
+  - "wd:Q4941581"
+- id: "intestinal_calcium_absorption"
+  ontologyKind: "CLASS"
+  prefLabel: "Intestinal Calcium Absorption"
+  broader: "mineral_absorption"
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "intestinal_ca_absorption"
+  entityClasses:
+  - "physiological_process"
+- id: "renal_tubular_calcium_reabsorption"
+  ontologyKind: "CLASS"
+  prefLabel: "Renal Tubular Calcium Reabsorption"
+  broader: "renal_transport"
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "renal_ca_reabsorption"
+  entityClasses:
+  - "physiological_process"
+- id: "calcitriol"
+  ontologyKind: "CLASS"
+  prefLabel: "Calcitriol"
+  altLabels:
+  - "1,25-dihydroxyvitamin D"
+  broader: "active_vitamin_d"
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "calcitriol"
+  entityClasses:
+  - "compound"
+  codes:
+  - "sctid:259333003"
+  sameAs:
+  - "wd:Q141504318"
+- id: "primary_hyperparathyroidism"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "MedicalCondition"
+  - "DiseaseOrSyndrome"
+  prefLabel: "Primary Hyperparathyroidism"
+  altLabels:
+  - "PHPT"
+  broader: "hyperparathyroidism"
+  uplinksToCore: "schema:MedicalCondition"
+  canonicalSymbol: "primary_hyperparathyroidism"
+  entityClasses:
+  - "disease"
+  codes:
+  - "mesh:D006961"
+  - "mesh:D049950"
+  - "sctid:36348003"
+  - "icd10:E21.0"
+  sameAs:
+  - "wd:Q2919083"
+- id: "secondary_hyperparathyroidism"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "MedicalCondition"
+  - "DiseaseOrSyndrome"
+  prefLabel: "Secondary Hyperparathyroidism"
+  altLabels:
+  - "SHPT"
+  broader: "hyperparathyroidism"
+  uplinksToCore: "schema:MedicalCondition"
+  canonicalSymbol: "secondary_hyperparathyroidism"
+  entityClasses:
+  - "disease"
+  codes:
+  - "mesh:D006962"
+  - "icd10:E21.1"
+  - "sctid:91478007"
+  sameAs:
+  - "wd:Q3622611"
+- id: "tertiary_hyperparathyroidism"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "MedicalCondition"
+  - "DiseaseOrSyndrome"
+  prefLabel: "Tertiary Hyperparathyroidism"
+  altLabels:
+  - "THPT"
+  broader: "hyperparathyroidism"
+  uplinksToCore: "schema:MedicalCondition"
+  canonicalSymbol: "tertiary_hyperparathyroidism"
+  entityClasses:
+  - "disease"
+  codes:
+  - "mesh:D049950"
+  - "sctid:36348003"
+  sameAs:
+  - "wd:Q2919083"
+- id: "normocalcemic_primary_hyperparathyroidism"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "MedicalCondition"
+  - "DiseaseOrSyndrome"
+  prefLabel: "Normocalcemic Primary Hyperparathyroidism"
+  altLabels:
+  - "NPHPT"
+  broader: "primary_hyperparathyroidism"
+  uplinksToCore: "schema:MedicalCondition"
+  canonicalSymbol: "normocalcemic_primary_hyperparathyroidism"
+  entityClasses:
+  - "disease"
+  codes:
+  - "sctid:190045361000119101"
+- id: "familial_hypocalciuric_hypercalcemia"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "MedicalCondition"
+  - "DiseaseOrSyndrome"
+  prefLabel: "Familial Hypocalciuric Hypercalcemia"
+  altLabels:
+  - "FHH"
+  broader: "calcium_metabolism_disorder"
+  uplinksToCore: "schema:MedicalCondition"
+  canonicalSymbol: "familial_hypocalciuric_hypercalcemia"
+  entityClasses:
+  - "disease"
+  sameAs:
+  - "wd:Q1395332"
 - id: "nephrolithiasis"
   ontologyKind: "CLASS"
   schemaTypes:
   - "MedicalCondition"
+  - "DiseaseOrSyndrome"
   prefLabel: "Nephrolithiasis"
   altLabels:
   - "kidney stones"
-  - "nephrocalcinosis"
-  definition: "Renal stone formation representing a classic symptomatic end-organ\
-    \ manifestation of primary hyperparathyroidism and an unequivocal indication for\
-    \ surgery."
-  uplinksToCore: "finding"
-  evidenceQuote: "Classic symptomatic primary HPT (PHPT) manifests through renal complications\
-    \ such as nephrolithiasis and nephrocalcinosis; skeletal disorders including osteitis\
-    \ fibrosa cystica, osteoporosis, and bone pain; gastrointestinal disturbances\
-    \ like peptic ulcer disease and pancreatitis; and neuropsychiatric symptoms of\
-    \ fatigue, depression, and cognitive dysfunction (21–23)."
+  - "renal calculi"
+  - "kidney_stones"
+  - "renal_calculi_disease"
+  broader: "urolithiasis"
+  uplinksToCore: "schema:MedicalCondition"
   canonicalSymbol: "nephrolithiasis"
   entityClasses:
-  - "hpt_end_organ_manifestation"
-  - "surgical_indication_feature"
+  - "disease"
   codes:
   - "mesh:D007669"
   - "icd10:N20"
   - "sctid:56491003"
   sameAs:
   - "wd:Q178623"
+- id: "nephrocalcinosis"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "MedicalCondition"
+  - "DiseaseOrSyndrome"
+  prefLabel: "Nephrocalcinosis"
+  altLabels:
+  - "renal calcification"
+  - "renal parenchymal calcification"
+  - "renal_calcinosis"
+  broader: "renal_disorder"
+  uplinksToCore: "schema:MedicalCondition"
+  canonicalSymbol: "nephrocalcinosis"
+  entityClasses:
+  - "disease"
+  codes:
+  - "mesh:D009397"
+  - "icd10:E83.5"
+  - "sctid:48638002"
+  sameAs:
+  - "wd:Q1527711"
+- id: "osteitis_fibrosa_cystica"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "MedicalCondition"
+  prefLabel: "Osteitis Fibrosa Cystica"
+  broader: "metabolic_bone_disease"
+  uplinksToCore: "schema:MedicalCondition"
+  canonicalSymbol: "osteitis_fibrosa_cystica"
+  entityClasses:
+  - "disease"
+  codes:
+  - "mesh:D010002"
+  - "icd10:E21.0"
+  sameAs:
+  - "wd:Q799615"
 - id: "osteoporosis"
   ontologyKind: "CLASS"
   schemaTypes:
   - "MedicalCondition"
+  - "DiseaseOrSyndrome"
   prefLabel: "Osteoporosis"
-  altLabels:
-  - "osteitis fibrosa cystica"
-  - "vertebral fragility fracture"
-  - "low bone mineral density"
-  definition: "Skeletal demineralization and bone loss (BMD T-score <= -2.5 or fragility\
-    \ fracture) resulting from chronic PTH-driven bone resorption."
-  uplinksToCore: "finding"
-  evidenceQuote: "In the prevalent asymptomatic cohort, operative criteria are defined\
-    \ by objective parameters including a serum calcium elevation >1.0 mg/dL above\
-    \ the normal range, a glomerular filtration rate reduced below 60 mL/min, a bone\
-    \ mineral density T-score of -2.5 or lower, the occurrence of a vertebral fragility\
-    \ fracture, or age younger than 50 years (5, 35–38)."
+  broader: "metabolic_bone_disease"
+  uplinksToCore: "schema:MedicalCondition"
   canonicalSymbol: "osteoporosis"
   entityClasses:
-  - "hpt_end_organ_manifestation"
-  - "surgical_indication_feature"
-  - "hbs_risk_factor"
+  - "disease"
   codes:
   - "mesh:D010024"
   - "sctid:64859006"
   sameAs:
   - "wd:Q165328"
-- id: "renal_osteodystrophy"
+- id: "peptic_ulcer_disease"
   ontologyKind: "CLASS"
   schemaTypes:
   - "MedicalCondition"
-  prefLabel: "Renal Osteodystrophy"
+  - "DiseaseOrSyndrome"
+  prefLabel: "Peptic Ulcer Disease"
   altLabels:
-  - "CKD-MBD skeletal disease"
-  definition: "Skeletal complication arising from prolonged secondary hyperparathyroidism\
-    \ in patients with chronic kidney disease."
-  uplinksToCore: "finding"
-  evidenceQuote: "If the underlying cause is not corrected, prolonged secondary hyperparathyroidism\
-    \ can lead to skeletal complications including renal osteodystrophy, and in some\
-    \ cases, may progress to tertiary hyperparathyroidism, characterized by autonomous\
-    \ PTH secretion even after correction of the initial stimulus."
-  canonicalSymbol: "renal_osteodystrophy"
+  - "PUD"
+  broader: "gastrointestinal_disorder"
+  uplinksToCore: "schema:MedicalCondition"
+  canonicalSymbol: "peptic_ulcer_disease"
   entityClasses:
-  - "shpt_complication"
-  - "skeletal_disorder"
-  codes:
-  - "sctid:16726004"
-  - "icd10:N25.0"
+  - "disease"
   sameAs:
-  - "wd:Q822598"
+  - "wd:Q172941"
+- id: "pancreatitis"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "MedicalCondition"
+  prefLabel: "Pancreatitis"
+  broader: "gastrointestinal_disorder"
+  uplinksToCore: "schema:MedicalCondition"
+  canonicalSymbol: "pancreatitis"
+  entityClasses:
+  - "disease"
+  codes:
+  - "sctid:75694006"
+  sameAs:
+  - "wd:Q1527888"
+- id: "vascular_calcification"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "MedicalCondition"
+  - "DiseaseOrSyndrome"
+  prefLabel: "Vascular Calcification"
+  altLabels:
+  - "vascular_calcinosis"
+  broader: "cardiovascular_disorder"
+  uplinksToCore: "schema:MedicalCondition"
+  canonicalSymbol: "vascular_calcification"
+  entityClasses:
+  - "disease"
+  codes:
+  - "sctid:237897009"
+  sameAs:
+  - "wd:Q54911504"
+- id: "pruritus"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "MedicalSignOrSymptom"
+  - "Symptom"
+  prefLabel: "Pruritus"
+  altLabels:
+  - "itching"
+  broader: "dermatological_symptom"
+  uplinksToCore: "schema:MedicalSignOrSymptom"
+  canonicalSymbol: "pruritus"
+  entityClasses:
+  - "symptom"
+  codes:
+  - "sctid:156380008"
+  - "icd10:L29.9"
+  sameAs:
+  - "wd:Q199602"
+- id: "sestamibi_scan"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "MedicalProcedure"
+  prefLabel: "Technetium-99m Sestamibi Scintigraphy"
+  altLabels:
+  - "sestamibi scan"
+  - "99mTc-sestamibi scan"
+  broader: "nuclear_medicine_imaging"
+  uplinksToCore: "schema:MedicalProcedure"
+  canonicalSymbol: "sestamibi_scan"
+  entityClasses:
+  - "procedure"
+- id: "cervical_ultrasound"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "MedicalProcedure"
+  prefLabel: "High-Resolution Cervical Ultrasound"
+  altLabels:
+  - "neck ultrasound"
+  - "cervical ultrasonography"
+  broader: "ultrasonography"
+  uplinksToCore: "schema:MedicalProcedure"
+  canonicalSymbol: "cervical_ultrasound"
+  entityClasses:
+  - "procedure"
+- id: "spect_ct"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "MedicalProcedure"
+  prefLabel: "Single-Photon Emission Computed Tomography/CT"
+  altLabels:
+  - "SPECT/CT"
+  broader: "nuclear_medicine_imaging"
+  uplinksToCore: "schema:MedicalProcedure"
+  canonicalSymbol: "spect_ct"
+  entityClasses:
+  - "procedure"
+- id: "serum_calcium"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "QuantitativeValue"
+  prefLabel: "Serum Calcium Concentration"
+  altLabels:
+  - "total calcium"
+  - "serum Ca"
+  - "total serum calcium"
+  - "blood calcium"
+  broader: "blood_biomarker"
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "serum_calcium"
+  entityClasses:
+  - "biomarker"
+  codes:
+  - "sctid:290127004"
+- id: "pth"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "QuantitativeValue"
+  prefLabel: "Parathyroid Hormone"
+  altLabels:
+  - "PTH"
+  - "intact PTH"
+  - "iPTH"
+  broader: "blood_biomarker"
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "pth"
+  entityClasses:
+  - "biomarker"
+  codes:
+  - "mesh:D010281"
+  - "sctid:4076007"
+  sameAs:
+  - "wd:Q202476"
+- id: "stones_bones_groans_psychic_overtones"
+  ontologyKind: "CLASS"
+  prefLabel: "Stones, Bones, Groans, and Psychic Overtones"
+  altLabels:
+  - "HPT mnemonic"
+  broader: "clinical_mnemonic"
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "stones_bones_groans_psychic_overtones"
+  entityClasses:
+  - "clinical_concept"
+- id: "focused_parathyroidectomy"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "MedicalProcedure"
+  prefLabel: "Focused Parathyroidectomy"
+  altLabels:
+  - "targeted parathyroidectomy"
+  - "limited parathyroidectomy"
+  broader: "minimally_invasive_parathyroidectomy"
+  uplinksToCore: "schema:MedicalProcedure"
+  canonicalSymbol: "focused_parathyroidectomy"
+  entityClasses:
+  - "procedure"
+- id: "iothp_monitoring"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "MedicalProcedure"
+  prefLabel: "Intraoperative Parathyroid Hormone Monitoring"
+  altLabels:
+  - "IOPTH monitoring"
+  - "rapid intraoperative PTH assay"
+  uplinksToCore: "schema:MedicalProcedure"
+  canonicalSymbol: "iothp_monitoring"
+  entityClasses:
+  - "procedure"
 - id: "calciphylaxis"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "MedicalCondition"
+  - "DiseaseOrSyndrome"
   prefLabel: "Calciphylaxis"
   altLabels:
-  - "vascular calcification"
-  definition: "Severe vascular and tissue calcification complication of secondary\
-    \ or tertiary hyperparathyroidism serving as an indication for surgical parathyroidectomy."
-  uplinksToCore: "alert"
-  evidenceQuote: "For secondary and tertiary HPT, surgery becomes a critical intervention\
-    \ when medical management fails to control severe hypercalcemia, progressive skeletal\
-    \ pain, calciphylaxis, or significant glandular enlargement."
+  - "calcific uremic arteriolopathy"
+  - "calcific_uremia"
+  uplinksToCore: "schema:DiseaseOrSyndrome"
   canonicalSymbol: "calciphylaxis"
   entityClasses:
-  - "shpt_complication"
-  - "surgical_indication_feature"
+  - "disease"
   codes:
   - "mesh:D002115"
   - "icd10:E83.59"
   - "sctid:237900002"
   sameAs:
   - "wd:Q1026326"
+- id: "neurocognitive_dysfunction"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "DiseaseOrSyndrome"
+  prefLabel: "Neurocognitive Dysfunction"
+  altLabels:
+  - "cognitive dysfunction"
+  - "neuropsychiatric symptoms"
+  uplinksToCore: "schema:DiseaseOrSyndrome"
+  canonicalSymbol: "neurocognitive_dysfunction"
+  entityClasses:
+  - "symptom"
+- id: "glandular_enlargement"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "MedicalSign"
+  prefLabel: "Significant Glandular Enlargement"
+  altLabels:
+  - "parathyroid gland enlargement"
+  uplinksToCore: "schema:MedicalSign"
+  canonicalSymbol: "glandular_enlargement"
+  entityClasses:
+  - "clinical_concept"
+- id: "transverse_cervical_incision"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "MedicalProcedure"
+  prefLabel: "Transverse Cervical Incision"
+  altLabels:
+  - "collar incision"
+  - "Kocher incision"
+  uplinksToCore: "schema:MedicalProcedure"
+  canonicalSymbol: "transverse_cervical_incision"
+  entityClasses:
+  - "anatomical_structure"
+- id: "central_neck_compartment"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "AnatomicalStructure"
+  prefLabel: "Central Neck Compartment"
+  altLabels:
+  - "central neck"
+  - "visceral space"
+  uplinksToCore: "schema:AnatomicalStructure"
+  canonicalSymbol: "central_neck_compartment"
+  entityClasses:
+  - "anatomical_structure"
+- id: "sporadic_phpt_single_adenoma"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "DiseaseOrSyndrome"
+  prefLabel: "Sporadic PHPT with Single Adenoma"
+  altLabels:
+  - "solitary adenoma PHPT"
+  - "sporadic primary hyperparathyroidism"
+  broader: "primary_hyperparathyroidism"
+  uplinksToCore: "schema:DiseaseOrSyndrome"
+  canonicalSymbol: "sporadic_phpt_single_adenoma"
+  entityClasses:
+  - "disease"
+- id: "multiglandular_hyperplasia"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "DiseaseOrSyndrome"
+  prefLabel: "Multiglandular Hyperplasia"
+  altLabels:
+  - "parathyroid hyperplasia"
+  - "multigland disease"
+  broader: "parathyroid_hyperplasia"
+  uplinksToCore: "schema:DiseaseOrSyndrome"
+  canonicalSymbol: "multiglandular_hyperplasia"
+  entityClasses:
+  - "disease"
+  codes:
+  - "sctid:9092004"
+  sameAs:
+  - "wd:Q55780120"
+- id: "progressive_skeletal_pain"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "DiseaseOrSyndrome"
+  prefLabel: "Progressive Skeletal Pain"
+  altLabels:
+  - "bone pain"
+  - "severe bone pain"
+  uplinksToCore: "schema:DiseaseOrSyndrome"
+  canonicalSymbol: "progressive_skeletal_pain"
+  entityClasses:
+  - "symptom"
+  codes:
+  - "sctid:12584003"
+- id: "pth_level"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "QuantitativeValue"
+  prefLabel: "Parathyroid Hormone Level"
+  altLabels:
+  - "intact PTH"
+  - "serum PTH"
+  - "iPTH"
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "pth_level"
+  entityClasses:
+  - "biomarker"
+- id: "egfr"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "QuantitativeValue"
+  prefLabel: "Estimated Glomerular Filtration Rate"
+  altLabels:
+  - "eGFR"
+  - "glomerular filtration rate"
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "egfr"
+  entityClasses:
+  - "biomarker"
+  sameAs:
+  - "wd:Q424401"
+- id: "lowest_bmd_t_score"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "QuantitativeValue"
+  prefLabel: "Lowest Bone Mineral Density T-Score"
+  altLabels:
+  - "BMD T-score"
+  - "DXA T-score"
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "lowest_bmd_t_score"
+  entityClasses:
+  - "biomarker"
+- id: "iothp_drop_percent"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "QuantitativeValue"
+  prefLabel: "Intraoperative PTH Drop Percentage"
+  altLabels:
+  - "IOPTH drop"
+  - "PTH drop percent at 10 minutes"
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "iothp_drop_percent"
+  entityClasses:
+  - "biomarker"
+- id: "endoscopic_parathyroidectomy"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "MedicalProcedure"
+  prefLabel: "Endoscopic Parathyroidectomy"
+  altLabels:
+  - "transoral endoscopic parathyroidectomy"
+  - "TOEPVA"
+  - "lateral endoscopic approach"
+  broader: "minimally_invasive_parathyroidectomy"
+  uplinksToCore: "schema:MedicalProcedure"
+  canonicalSymbol: "endoscopic_parathyroidectomy"
+  entityClasses:
+  - "procedure"
+- id: "radio_guided_parathyroidectomy"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "MedicalProcedure"
+  prefLabel: "Radio-Guided Parathyroidectomy"
+  altLabels:
+  - "gamma probe guided parathyroidectomy"
+  broader: "minimally_invasive_parathyroidectomy"
+  uplinksToCore: "schema:MedicalProcedure"
+  canonicalSymbol: "radio_guided_parathyroidectomy"
+  entityClasses:
+  - "procedure"
+- id: "oral_vestibule"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "AnatomicalStructure"
+  prefLabel: "Oral Vestibule"
+  broader: "oral_cavity"
+  uplinksToCore: "schema:AnatomicalStructure"
+  canonicalSymbol: "oral_vestibule"
+  entityClasses:
+  - "anatomical_structure"
+- id: "strap_muscles"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "AnatomicalStructure"
+  prefLabel: "Strap Muscles"
+  altLabels:
+  - "infrahyoid muscles"
+  broader: "neck_musculature"
+  uplinksToCore: "schema:AnatomicalStructure"
+  canonicalSymbol: "strap_muscles"
+  entityClasses:
+  - "anatomical_structure"
+- id: "carotid_sheath"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "AnatomicalStructure"
+  prefLabel: "Carotid Sheath"
+  broader: "cervical_fascia"
+  uplinksToCore: "schema:AnatomicalStructure"
+  canonicalSymbol: "carotid_sheath"
+  entityClasses:
+  - "anatomical_structure"
+- id: "retro_esophageal_adenoma"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "DiseaseOrSyndrome"
+  prefLabel: "Retro-Esophageal Adenoma"
+  altLabels:
+  - "posterior mediastinal parathyroid adenoma"
+  broader: "parathyroid_adenoma"
+  uplinksToCore: "schema:DiseaseOrSyndrome"
+  canonicalSymbol: "retro_esophageal_adenoma"
+  entityClasses:
+  - "disease"
+- id: "gamma_probe"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "MedicalDevice"
+  prefLabel: "Gamma Probe"
+  altLabels:
+  - "intraoperative gamma detection probe"
+  broader: "surgical_device"
+  uplinksToCore: "schema:MedicalDevice"
+  canonicalSymbol: "gamma_probe"
+  entityClasses:
+  - "clinical_concept"
+- id: "tc99m_sestamibi"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "ChemicalSubstance"
+  prefLabel: "Technetium-99m Sestamibi"
+  altLabels:
+  - "99mTc-sestamibi"
+  broader: "radiotracer"
+  uplinksToCore: "schema:ChemicalSubstance"
+  canonicalSymbol: "tc99m_sestamibi"
+  entityClasses:
+  - "compound"
+- id: "end_stage_renal_disease"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "DiseaseOrSyndrome"
+  prefLabel: "End-Stage Renal Disease"
+  altLabels:
+  - "ESRD"
+  broader: "chronic_kidney_disease"
+  uplinksToCore: "schema:DiseaseOrSyndrome"
+  canonicalSymbol: "end_stage_renal_disease"
+  entityClasses:
+  - "disease"
+- id: "kidney_transplantation"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "MedicalProcedure"
+  prefLabel: "Kidney Transplantation"
+  altLabels:
+  - "renal_transplant"
+  - "kidney_transplant"
+  uplinksToCore: "schema:MedicalProcedure"
+  canonicalSymbol: "kidney_transplantation"
+  entityClasses:
+  - "procedure"
+- id: "allograft_dysfunction"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "DiseaseOrSyndrome"
+  prefLabel: "Allograft Dysfunction"
+  altLabels:
+  - "transplant_dysfunction"
+  - "graft_dysfunction"
+  uplinksToCore: "schema:DiseaseOrSyndrome"
+  canonicalSymbol: "allograft_dysfunction"
+  entityClasses:
+  - "disease"
+- id: "hypophosphatemia"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "DiseaseOrSyndrome"
+  - "MedicalCondition"
+  prefLabel: "Hypophosphatemia"
+  altLabels:
+  - "low_serum_phosphate"
+  - "low serum phosphate"
+  uplinksToCore: "schema:DiseaseOrSyndrome"
+  canonicalSymbol: "hypophosphatemia"
+  entityClasses:
+  - "disease"
+- id: "severe_osteopenia"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "DiseaseOrSyndrome"
+  prefLabel: "Severe Osteopenia"
+  altLabels:
+  - "marked_osteopenia"
+  broader: "osteopenia"
+  uplinksToCore: "schema:DiseaseOrSyndrome"
+  canonicalSymbol: "severe_osteopenia"
+  entityClasses:
+  - "disease"
+- id: "fatigue"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "Symptom"
+  prefLabel: "Fatigue"
+  altLabels:
+  - "tiredness"
+  - "lassitude"
+  uplinksToCore: "schema:Symptom"
+  canonicalSymbol: "fatigue"
+  entityClasses:
+  - "symptom"
+- id: "bone_pain"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "Symptom"
+  prefLabel: "Bone Pain"
+  altLabels:
+  - "skeletal_pain"
+  - "osseous_pain"
+  uplinksToCore: "schema:Symptom"
+  canonicalSymbol: "bone_pain"
+  entityClasses:
+  - "symptom"
+- id: "calcimimetics"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "DrugClass"
+  prefLabel: "Calcimimetics"
+  altLabels:
+  - "calcimimetic_agents"
+  uplinksToCore: "schema:DrugClass"
+  canonicalSymbol: "calcimimetics"
+  entityClasses:
+  - "compound"
+- id: "autonomous_parathyroid_hyperfunction"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "PhysiologicalProcess"
+  prefLabel: "Autonomous Parathyroid Hyperfunction"
+  altLabels:
+  - "autonomous_PTH_secretion"
+  - "irreversible_parathyroid_autonomy"
+  uplinksToCore: "schema:PhysiologicalProcess"
+  canonicalSymbol: "autonomous_parathyroid_hyperfunction"
+  entityClasses:
+  - "physiological_process"
+- id: "skeletal_resistance_to_pth"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "PhysiologicalProcess"
+  prefLabel: "Skeletal Resistance to PTH"
+  altLabels:
+  - "bone_pth_resistance"
+  uplinksToCore: "schema:PhysiologicalProcess"
+  canonicalSymbol: "skeletal_resistance_to_pth"
+  entityClasses:
+  - "physiological_process"
+- id: "malabsorption_related_hypocalcemia"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "DiseaseOrSyndrome"
+  prefLabel: "Malabsorption-Related Hypocalcemia"
+  altLabels:
+  - "malabsorption_hypocalcemia"
+  uplinksToCore: "schema:DiseaseOrSyndrome"
+  canonicalSymbol: "malabsorption_related_hypocalcemia"
+  entityClasses:
+  - "disease"
+- id: "hypovitaminosis_d"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "DiseaseOrSyndrome"
+  prefLabel: "Hypovitaminosis D"
+  altLabels:
+  - "vitamin_d_deficiency"
+  - "low_vitamin_d"
+  uplinksToCore: "schema:DiseaseOrSyndrome"
+  canonicalSymbol: "hypovitaminosis_d"
+  entityClasses:
+  - "disease"
+- id: "parathyroid_gland_hyperplasia"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "AnatomicalStructure"
+  prefLabel: "Parathyroid Gland Hyperplasia"
+  altLabels:
+  - "parathyroid_hyperplasia"
+  broader: "parathyroid_gland"
+  uplinksToCore: "schema:AnatomicalStructure"
+  canonicalSymbol: "parathyroid_gland_hyperplasia"
+  entityClasses:
+  - "anatomical_structure"
+- id: "progressive_bone_loss"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "PhysiologicalProcess"
+  prefLabel: "Progressive Bone Loss"
+  altLabels:
+  - "ongoing_bone_demineralization"
+  uplinksToCore: "schema:PhysiologicalProcess"
+  canonicalSymbol: "progressive_bone_loss"
+  entityClasses:
+  - "physiological_process"
+- id: "conservative_management_framework"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "TherapeuticProcedure"
+  prefLabel: "Conservative Management Framework"
+  altLabels:
+  - "non_surgical_management"
+  - "medical_management_framework"
+  uplinksToCore: "schema:TherapeuticProcedure"
+  canonicalSymbol: "conservative_management_framework"
+  entityClasses:
+  - "clinical_concept"
+- id: "post_transplant_duration_years"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "QuantitativeValue"
+  prefLabel: "Post-Transplant Duration"
+  altLabels:
+  - "time_since_kidney_transplant"
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "post_transplant_duration_years"
+  entityClasses:
+  - "biomarker"
 - id: "hungry_bone_syndrome"
   ontologyKind: "CLASS"
   schemaTypes:
@@ -444,662 +1144,299 @@ entities:
   prefLabel: "Hungry Bone Syndrome"
   altLabels:
   - "HBS"
-  broader: "postoperative_hypocalcemia"
-  subclassOf:
-  - "postoperative_hypocalcemia"
-  definition: "A transient but potentially severe postoperative metabolic disorder\
-    \ after parathyroidectomy characterized by rapid skeletal remineralization causing\
-    \ profound hypocalcemia, concurrent hypophosphatemia, variable hypomagnesemia,\
-    \ and suppressed PTH."
-  uplinksToCore: "alert"
-  evidenceQuote: "A distinct and clinically critical postoperative complication following\
-    \ parathyroidectomy is hungry bone syndrome (HBS), a transient but potentially\
-    \ severe metabolic disorder characterized by rapid and robust skeletal remineralization\
-    \ after the abrupt correction of chronic hyperparathyroidism (70, 71)."
+  uplinksToCore: "schema:MedicalCondition"
   canonicalSymbol: "hungry_bone_syndrome"
   entityClasses:
-  - "postop_complication"
-  - "metabolic_complication"
-  codes:
-  - "sctid:237883001"
-  - "icd10:E83.81"
-  sameAs:
-  - "wd:Q95586686"
-- id: "postoperative_hypocalcemia"
+  - "disease"
+- id: "osteoclastic_bone_resorption"
   ontologyKind: "CLASS"
   schemaTypes:
   - "MedicalCondition"
-  prefLabel: "Postoperative Hypocalcemia"
-  altLabels:
-  - "transient hypocalcemia"
-  - "symptomatic hypocalcemia"
-  definition: "A common postoperative complication after parathyroidectomy caused\
-    \ by suppressed remaining normal parathyroid glands or rapid bone remineralization,\
-    \ manifesting with paresthesia, muscle cramping, or Chvostek's and Trousseau's\
-    \ signs."
-  uplinksToCore: "alert"
-  evidenceQuote: "Transient hypocalcemia is common, resulting from suppressed function\
-    \ of the remaining normal glands or, in cases of severe bone disease, from a dramatic\
-    \ influx of calcium into remineralizing bones."
-  canonicalSymbol: "postoperative_hypocalcemia"
+  prefLabel: "Osteoclastic Bone Resorption"
+  broader: "bone_resorption"
+  uplinksToCore: "schema:MedicalCondition"
+  canonicalSymbol: "osteoclastic_bone_resorption"
   entityClasses:
-  - "postop_complication"
-- id: "cervical_hematoma"
+  - "physiological_process"
+- id: "osteoblastic_activity"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "MedicalCondition"
+  prefLabel: "Osteoblastic Activity"
+  altLabels:
+  - "osteoblastic bone formation"
+  uplinksToCore: "schema:MedicalCondition"
+  canonicalSymbol: "osteoblastic_activity"
+  entityClasses:
+  - "physiological_process"
+- id: "skeletal_remineralization"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "MedicalCondition"
+  prefLabel: "Skeletal Remineralization"
+  altLabels:
+  - "bone remineralization"
+  uplinksToCore: "schema:MedicalCondition"
+  canonicalSymbol: "skeletal_remineralization"
+  entityClasses:
+  - "physiological_process"
+- id: "hypomagnesemia"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "MedicalCondition"
+  prefLabel: "Hypomagnesemia"
+  altLabels:
+  - "low serum magnesium"
+  uplinksToCore: "schema:MedicalCondition"
+  canonicalSymbol: "hypomagnesemia"
+  entityClasses:
+  - "disease"
+- id: "calcium_gluconate_iv"
+  ontologyKind: "INDIVIDUAL"
+  schemaTypes:
+  - "Drug"
+  prefLabel: "Calcium Gluconate (IV)"
+  altLabels:
+  - "intravenous calcium gluconate"
+  uplinksToCore: "schema:Drug"
+  canonicalSymbol: "calcium_gluconate_iv"
+  entityClasses:
+  - "compound"
+- id: "calcium_carbonate_oral"
+  ontologyKind: "INDIVIDUAL"
+  schemaTypes:
+  - "Drug"
+  prefLabel: "Calcium Carbonate (Oral)"
+  altLabels:
+  - "high-dose oral calcium carbonate"
+  uplinksToCore: "schema:Drug"
+  canonicalSymbol: "calcium_carbonate_oral"
+  entityClasses:
+  - "compound"
+- id: "active_vitamin_d_supplementation"
+  ontologyKind: "INDIVIDUAL"
+  schemaTypes:
+  - "Drug"
+  prefLabel: "Active Vitamin D Supplementation"
+  altLabels:
+  - "calcitriol supplementation"
+  uplinksToCore: "schema:Drug"
+  canonicalSymbol: "active_vitamin_d_supplementation"
+  entityClasses:
+  - "compound"
+- id: "chvostek_sign"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "MedicalSign"
+  prefLabel: "Chvostek's Sign"
+  uplinksToCore: "schema:MedicalSign"
+  canonicalSymbol: "chvostek_sign"
+  entityClasses:
+  - "symptom"
+- id: "trousseau_sign"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "MedicalSign"
+  prefLabel: "Trousseau's Sign"
+  uplinksToCore: "schema:MedicalSign"
+  canonicalSymbol: "trousseau_sign"
+  entityClasses:
+  - "symptom"
+- id: "paresthesia"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "MedicalSign"
+  prefLabel: "Paresthesia"
+  uplinksToCore: "schema:MedicalSign"
+  canonicalSymbol: "paresthesia"
+  entityClasses:
+  - "symptom"
+- id: "muscle_cramping"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "MedicalSign"
+  prefLabel: "Muscle Cramping"
+  uplinksToCore: "schema:MedicalSign"
+  canonicalSymbol: "muscle_cramping"
+  entityClasses:
+  - "symptom"
+- id: "cervical_hematoma_entity"
   ontologyKind: "CLASS"
   schemaTypes:
   - "MedicalCondition"
   prefLabel: "Cervical Hematoma"
   altLabels:
-  - "expanding cervical hematoma"
   - "neck hematoma"
-  definition: "A rare, life-threatening postoperative surgical emergency after parathyroidectomy\
-    \ requiring immediate bedside decompression and operative evacuation."
-  uplinksToCore: "alert"
-  evidenceQuote: "While rare, a rapidly expanding cervical hematoma constitutes a\
-    \ surgical emergency requiring immediate bedside decompression and operative evacuation."
-  canonicalSymbol: "cervical_hematoma"
+  uplinksToCore: "schema:MedicalCondition"
+  canonicalSymbol: "cervical_hematoma_entity"
   entityClasses:
-  - "postop_complication"
-  - "surgical_emergency"
-- id: "recurrent_laryngeal_nerve_injury"
+  - "disease"
+- id: "recurrent_laryngeal_nerve"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Permanent Recurrent Laryngeal Nerve Injury"
-  altLabels:
-  - "RLN injury"
-  definition: "A rare permanent surgical complication of parathyroidectomy occurring\
-    \ in less than 1-2% of cases performed by experienced surgeons."
-  uplinksToCore: "finding"
-  evidenceQuote: "Complication rates are low, with permanent recurrent laryngeal nerve\
-    \ injury and permanent hypoparathyroidism each occurring in less than 1-2% of\
-    \ cases when performed by experienced surgeons (67–69)."
-  canonicalSymbol: "recurrent_laryngeal_nerve_injury"
+  - "AnatomicalStructure"
+  prefLabel: "Recurrent Laryngeal Nerve"
+  uplinksToCore: "schema:AnatomicalStructure"
+  canonicalSymbol: "recurrent_laryngeal_nerve"
   entityClasses:
-  - "postop_complication"
-- id: "permanent_hypoparathyroidism"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Permanent Hypoparathyroidism"
-  altLabels:
-  - "postoperative hypoparathyroidism"
-  definition: "Permanent deficiency of parathyroid hormone following parathyroidectomy,\
-    \ occurring in less than 1-2% of cases at experienced centers."
-  uplinksToCore: "finding"
-  evidenceQuote: "Complication rates are low, with permanent recurrent laryngeal nerve\
-    \ injury and permanent hypoparathyroidism each occurring in less than 1-2% of\
-    \ cases when performed by experienced surgeons (67–69)."
-  canonicalSymbol: "permanent_hypoparathyroidism"
-  entityClasses:
-  - "postop_complication"
-  codes:
-  - "sctid:190455009"
-- id: "parathyroid_hormone"
+  - "anatomical_structure"
+- id: "lumbar_spine_bmd_increase"
   ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
-  - "MedicalTest"
-  - "ChemicalSubstance"
-  prefLabel: "Parathyroid Hormone"
-  altLabels:
-  - "PTH"
-  - "intact PTH"
-  - "serum PTH"
-  definition: "An endocrine hormone regulating calcium and phosphate homeostasis whose\
-    \ inappropriate or excessive secretion defines hyperparathyroidism."
-  uplinksToCore: "dimension:concentration"
-  evidenceQuote: "The cornerstone of diagnosing PHPT is the concurrent finding of\
-    \ an inappropriately elevated or non-suppressed serum parathyroid hormone (PTH)\
-    \ level in the setting of hypercalcemia (12, 28)."
-  canonicalSymbol: "parathyroid_hormone"
+  - "QuantitativeValue"
+  prefLabel: "Lumbar Spine BMD Increase Post-Parathyroidectomy"
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "lumbar_spine_bmd_increase"
   entityClasses:
-  - "hpt_biomarker"
-  - "endocrine_hormone"
-  codes:
-  - "mesh:D010281"
-  - "sctid:4076007"
-  sameAs:
-  - "wd:Q202476"
-- id: "serum_calcium"
-  ontologyKind: "ATTRIBUTE_CONCEPT"
-  schemaTypes:
-  - "MedicalTest"
-  prefLabel: "Serum Calcium"
-  altLabels:
-  - "calcium"
-  - "hypercalcemia"
-  - "normocalcemia"
-  definition: "Circulating calcium concentration measured on at least two separate\
-    \ occasions to confirm persistent hypercalcemia and monitor postoperative biochemical\
-    \ cure."
-  uplinksToCore: "dimension:concentration"
-  evidenceQuote: "Definitive diagnosis hinges on a consistent biochemical profile,\
-    \ beginning with the confirmation of persistent hypercalcemia on at least two\
-    \ separate measurements."
-  canonicalSymbol: "serum_calcium"
-  entityClasses:
-  - "hpt_biomarker"
-  - "electrolyte_biomarker"
-  codes:
-  - "loinc:17861-6"
-  - "sctid:166700005"
-  sameAs:
-  - "wd:Q21028902"
-- id: "calcium_creatinine_clearance_ratio"
-  ontologyKind: "ATTRIBUTE_CONCEPT"
-  schemaTypes:
-  - "MedicalTest"
-  prefLabel: "Calcium/Creatinine Clearance Ratio"
-  altLabels:
-  - "CCCR"
-  definition: "A urinary biochemical ratio used to exclude familial hypocalciuric\
-    \ hypercalcemia (low CCCR) from primary hyperparathyroidism (normal or elevated\
-    \ CCCR)."
-  uplinksToCore: "dimension:ratio"
-  evidenceQuote: "This is achieved by calcium/creatinine clearance ratio (CCCR), which\
-    \ is typically low in FHH but normal or elevated in PHPT."
-  canonicalSymbol: "calcium_creatinine_clearance_ratio"
-  entityClasses:
-  - "hpt_biomarker"
-  - "differential_diagnostic_test"
-  sameAs:
-  - "wd:Q45137405"
-- id: "vitamin_d_25_hydroxy"
-  ontologyKind: "ATTRIBUTE_CONCEPT"
-  schemaTypes:
-  - "MedicalTest"
-  prefLabel: "25-Hydroxyvitamin D"
-  altLabels:
-  - "25(OH)D"
-  definition: "Serum vitamin D biomarker measured in the diagnostic panel of hyperparathyroidism\
-    \ to exclude secondary hyperparathyroidism due to vitamin D deficiency."
-  uplinksToCore: "dimension:concentration"
-  evidenceQuote: "A comprehensive panel should also include serum phosphate, creatinine,\
-    \ and 25-hydroxyvitamin D (29–31)."
-  canonicalSymbol: "vitamin_d_25_hydroxy"
-  entityClasses:
-  - "hpt_biomarker"
-  codes:
-  - "sctid:707053000"
-  sameAs:
-  - "wd:Q141504366"
-- id: "serum_phosphate"
-  ontologyKind: "ATTRIBUTE_CONCEPT"
-  schemaTypes:
-  - "MedicalTest"
-  prefLabel: "Serum Phosphate"
-  altLabels:
-  - "phosphate"
-  - "hypophosphatemia"
-  - "hyperphosphatemia"
-  definition: "Circulating phosphate concentration included in the HPT diagnostic\
-    \ panel and monitored postoperatively to detect hungry bone syndrome."
-  uplinksToCore: "dimension:concentration"
-  evidenceQuote: "Biochemically, HBS extends beyond isolated postoperative hypocalcemia,\
-    \ and consistently presents with concurrent hypophosphatemia due to accelerated\
-    \ skeletal phosphate deposition, alongside variable hypomagnesemia and suppressed\
-    \ parathyroid hormone levels during the early postoperative period."
-  canonicalSymbol: "serum_phosphate"
-  entityClasses:
-  - "hpt_biomarker"
-  - "electrolyte_biomarker"
-  codes:
-  - "sctid:259296007"
-- id: "estimated_glomerular_filtration_rate"
-  ontologyKind: "ATTRIBUTE_CONCEPT"
-  schemaTypes:
-  - "MedicalTest"
-  prefLabel: "Estimated Glomerular Filtration Rate"
-  altLabels:
-  - "eGFR"
-  - "glomerular filtration rate"
-  - "GFR"
-  definition: "A measure of renal function where reduction below 60 mL/min meets objective\
-    \ surgical criteria in asymptomatic primary hyperparathyroidism."
-  uplinksToCore: "dimension:flow_rate"
-  evidenceQuote: "In the prevalent asymptomatic cohort, operative criteria are defined\
-    \ by objective parameters including a serum calcium elevation >1.0 mg/dL above\
-    \ the normal range, a glomerular filtration rate reduced below 60 mL/min, a bone\
-    \ mineral density T-score of -2.5 or lower, the occurrence of a vertebral fragility\
-    \ fracture, or age younger than 50 years (5, 35–38)."
-  canonicalSymbol: "estimated_glomerular_filtration_rate"
-  entityClasses:
-  - "hpt_biomarker"
-  - "renal_function_marker"
-- id: "bone_mineral_density"
-  ontologyKind: "ATTRIBUTE_CONCEPT"
-  schemaTypes:
-  - "MedicalTest"
-  prefLabel: "Bone Mineral Density"
-  altLabels:
-  - "BMD"
-  - "BMD T-score"
-  - "DXA"
-  - "dual-energy X-ray absorptiometry"
-  definition: "Skeletal density assessed by dual-energy X-ray absorptiometry at the\
-    \ lumbar spine, hip, and distal radius, where a T-score of -2.5 or lower indicates\
-    \ surgery in asymptomatic PHPT."
-  uplinksToCore: "finding"
-  evidenceQuote: "Additional assessments include bone mineral density by dual-energy\
-    \ X-ray absorptiometry at the lumbar spine, hip, and distal radius, renal imaging\
-    \ to screen for nephrolithiasis or nephrocalcinosis, and evaluation for potential\
-    \ end-organ effects."
-  canonicalSymbol: "bone_mineral_density"
-  entityClasses:
-  - "skeletal_assessment"
-  - "diagnostic_test"
-- id: "alkaline_phosphatase"
-  ontologyKind: "ATTRIBUTE_CONCEPT"
-  schemaTypes:
-  - "MedicalTest"
-  prefLabel: "Serum Alkaline Phosphatase"
-  altLabels:
-  - "ALP"
-  definition: "A biochemical marker of high bone turnover whose marked preoperative\
-    \ elevation predisposes patients to hungry bone syndrome after parathyroidectomy."
-  uplinksToCore: "dimension:concentration"
-  evidenceQuote: "Several well-defined preoperative risk factors predispose patients\
-    \ to HBS, including severe and long-standing hyperparathyroidism, markedly elevated\
-    \ serum alkaline phosphatase reflecting high bone turnover, extensive preoperative\
-    \ skeletal disease and osteoporotic changes, concomitant vitamin D deficiency,\
-    \ and the presence of large parathyroid adenomas or multiglandular disease with\
-    \ substantial parathyroid hormone elevation (72, 73)."
-  canonicalSymbol: "alkaline_phosphatase"
-  entityClasses:
-  - "bone_turnover_marker"
-  - "hbs_risk_factor"
-- id: "preoperative_parathyroid_localization"
+  - "clinical_concept"
+- id: "bedside_decompression"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "ImagingTest"
-  prefLabel: "Preoperative Parathyroid Localization Imaging"
+  - "MedicalProcedure"
+  prefLabel: "Bedside Decompression"
   altLabels:
-  - "preoperative localization imaging"
-  - "parathyroid imaging"
-  definition: "Diagnostic imaging modalities used after biochemical confirmation of\
-    \ hyperparathyroidism to localize hyperfunctioning parathyroid glands for surgical\
-    \ planning."
-  uplinksToCore: "schema:MedicalTest"
-  evidenceQuote: "Preoperative localization for surgical planning in PHPT primarily\
-    \ employs high-resolution cervical ultrasound and technetium-99m sestamibi scintigraphy,\
-    \ often with single-photon emission computed tomography (SPECT/CT) (15–17)."
-  canonicalSymbol: "preoperative_parathyroid_localization"
-  entityClasses:
-  - "imaging_modality"
-  - "diagnostic_procedure"
-- id: "cervical_ultrasonography"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "ImagingTest"
-  prefLabel: "High-Resolution Cervical Ultrasonography"
-  altLabels:
-  - "high-resolution ultrasonography"
-  - "cervical ultrasound"
-  - "neck ultrasound"
-  broader: "preoperative_parathyroid_localization"
-  subclassOf:
-  - "preoperative_parathyroid_localization"
-  definition: "First-line high-resolution neck ultrasound imaging used to localize\
-    \ parathyroid adenomas prior to minimally invasive parathyroidectomy."
-  uplinksToCore: "schema:MedicalTest"
-  evidenceQuote: "Preoperative localization for surgical planning in PHPT primarily\
-    \ employs high-resolution cervical ultrasound and technetium-99m sestamibi scintigraphy,\
-    \ often with single-photon emission computed tomography (SPECT/CT) (15–17)."
-  canonicalSymbol: "cervical_ultrasonography"
-  entityClasses:
-  - "first_line_localization_imaging"
-  - "imaging_modality"
-- id: "technetium_99m_sestamibi_scintigraphy"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "ImagingTest"
-  prefLabel: "Technetium-99m Sestamibi Scintigraphy"
-  altLabels:
-  - "99mTc-sestamibi scintigraphy"
-  - "sestamibi SPECT/CT"
-  - "technetium-99m sestamibi"
-  broader: "preoperative_parathyroid_localization"
-  subclassOf:
-  - "preoperative_parathyroid_localization"
-  definition: "First-line nuclear medicine scintigraphy, often combined with SPECT/CT,\
-    \ used for preoperative localization of hyperfunctioning parathyroid glands."
-  uplinksToCore: "schema:MedicalTest"
-  evidenceQuote: "Preoperative localization for surgical planning in PHPT primarily\
-    \ employs high-resolution cervical ultrasound and technetium-99m sestamibi scintigraphy,\
-    \ often with single-photon emission computed tomography (SPECT/CT) (15–17)."
-  canonicalSymbol: "technetium_99m_sestamibi_scintigraphy"
-  entityClasses:
-  - "first_line_localization_imaging"
-  - "nuclear_imaging_modality"
-- id: "fluorocholine_pet_ct"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "ImagingTest"
-  prefLabel: "Fluorocholine PET/CT"
-  altLabels:
-  - "choline PET/CT"
-  broader: "preoperative_parathyroid_localization"
-  subclassOf:
-  - "preoperative_parathyroid_localization"
-  definition: "Advanced PET/CT imaging exploiting increased choline metabolism in\
-    \ hyperfunctioning parathyroid tissue, with superior sensitivity for ectopic glands,\
-    \ multiglandular disease, and negative or discordant conventional imaging."
-  uplinksToCore: "schema:MedicalTest"
-  evidenceQuote: "In recent years, fluorocholine PET/CT has emerged as a pivotal imaging\
-    \ modality for preoperative localization of hyperfunctioning parathyroid glands,\
-    \ particularly when conventional imaging modalities such as ultrasonography and\
-    \ technetium-99m sestamibi scintigraphy are negative or discordant."
-  canonicalSymbol: "fluorocholine_pet_ct"
-  entityClasses:
-  - "second_line_localization_imaging"
-  - "nuclear_imaging_modality"
-- id: "intraoperative_pth_monitoring"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalTest"
-  prefLabel: "Intraoperative PTH Monitoring"
-  altLabels:
-  - "IOPTH monitoring"
-  - "rapid intraoperative PTH monitoring"
-  - "IOPTH"
-  definition: "Real-time intraoperative biochemical assay confirming complete resection\
-    \ of hyperfunctioning parathyroid tissue via a >=50% decrease from baseline at\
-    \ 10 minutes post-excision."
-  uplinksToCore: "schema:MedicalTest"
-  evidenceQuote: "IOPTH monitoring is a critical adjunct during parathyroidectomy,\
-    \ serving as a real-time biochemical confirmation of complete resection and playing\
-    \ an essential role in excluding unsuspected multiglandular disease."
-  canonicalSymbol: "intraoperative_pth_monitoring"
-  entityClasses:
-  - "intraoperative_adjunct"
-  - "biochemical_monitoring"
-- id: "parathyroidectomy"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "SurgicalProcedure"
-  prefLabel: "Parathyroidectomy"
-  altLabels:
-  - "parathyroid surgery"
-  - "surgical parathyroidectomy"
-  definition: "Surgical resection of hyperfunctioning parathyroid gland(s), serving\
-    \ as the only curative treatment for primary hyperparathyroidism and definitive\
-    \ therapy for refractory secondary and tertiary HPT."
-  uplinksToCore: "remedy"
-  evidenceQuote: "Parathyroidectomy stands as the only curative treatment, capable\
-    \ of normalizing biochemical parameters, resolving debilitating symptoms, and\
-    \ halting progressive end-organ damage to the skeletal and renal systems (10–\
-    14)."
-  canonicalSymbol: "parathyroidectomy"
-  entityClasses:
-  - "definitive_hpt_surgery"
-  - "endocrine_surgery_procedure"
-  codes:
-  - "mesh:D016105"
-- id: "bilateral_neck_exploration"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "SurgicalProcedure"
-  prefLabel: "Bilateral Neck Exploration"
-  altLabels:
-  - "BNE"
-  - "conventional bilateral exploration"
-  - "open parathyroidectomy"
-  broader: "parathyroidectomy"
-  subclassOf:
-  - "parathyroidectomy"
-  disjointWith:
-  - "minimally_invasive_parathyroidectomy"
-  definition: "Traditional open surgical approach via transverse cervical incision\
-    \ providing panoramic visualization of all parathyroid glands; gold standard for\
-    \ multiglandular hyperplasia, negative/discordant localization, familial HPT,\
-    \ and reoperative surgery."
-  uplinksToCore: "remedy"
-  evidenceQuote: "Traditional bilateral neck exploration (BNE) remains the foundational\
-    \ and indispensable open surgical approach (39–43)."
-  canonicalSymbol: "bilateral_neck_exploration"
-  entityClasses:
-  - "open_parathyroid_surgery"
-  - "parathyroid_surgical_approach"
-- id: "minimally_invasive_parathyroidectomy"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "SurgicalProcedure"
-  prefLabel: "Minimally Invasive Parathyroidectomy"
-  altLabels:
-  - "MIP"
-  - "targeted parathyroidectomy"
-  - "minimal-access parathyroidectomy"
-  broader: "parathyroidectomy"
-  subclassOf:
-  - "parathyroidectomy"
-  disjointWith:
-  - "bilateral_neck_exploration"
-  definition: "Gland-directed, targeted parathyroidectomy enabled by concordant preoperative\
-    \ localization and IOPTH monitoring, representing the contemporary standard of\
-    \ care for sporadic single-adenoma PHPT."
-  uplinksToCore: "remedy"
-  evidenceQuote: "In contrast, for the majority of sporadic PHPT caused by a single,\
-    \ pre-localized adenoma, minimally invasive parathyroidectomy (MIP) represents\
-    \ the contemporary standard of care (44–48)."
-  canonicalSymbol: "minimally_invasive_parathyroidectomy"
-  entityClasses:
-  - "minimally_invasive_surgery"
-  - "parathyroid_surgical_approach"
-- id: "focused_parathyroidectomy"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "SurgicalProcedure"
-  prefLabel: "Focused Parathyroidectomy"
-  altLabels:
-  - "unilateral focused parathyroidectomy"
-  broader: "minimally_invasive_parathyroidectomy"
-  subclassOf:
-  - "minimally_invasive_parathyroidectomy"
-  definition: "The most widely adopted minimally invasive parathyroidectomy technique,\
-    \ performed through a small (2-3 cm) unilateral incision with cure rates exceeding\
-    \ 95%."
-  uplinksToCore: "remedy"
-  evidenceQuote: "Focused parathyroidectomy, performed through a small (2–3 cm) unilateral\
-    \ incision, has become the most widely adopted minimally invasive technique due\
-    \ to its shorter operative time and favorable cure rates exceeding 95% (55)."
-  canonicalSymbol: "focused_parathyroidectomy"
-  entityClasses:
-  - "mip_technique"
-  - "parathyroid_surgical_approach"
-- id: "endoscopic_parathyroidectomy"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "SurgicalProcedure"
-  prefLabel: "Endoscopic Parathyroidectomy"
-  altLabels:
-  - "remote-access endoscopic parathyroidectomy"
-  - "TOEPVA"
-  - "lateral endoscopic approach"
-  broader: "minimally_invasive_parathyroidectomy"
-  subclassOf:
-  - "minimally_invasive_parathyroidectomy"
-  definition: "Remote-access minimally invasive parathyroidectomy techniques (including\
-    \ transoral vestibular TOEPVA and lateral endoscopic approaches) that leave no\
-    \ visible neck scar when cosmetic outcomes are paramount."
-  uplinksToCore: "remedy"
-  evidenceQuote: "However, when cosmetic considerations are paramount, endoscopic\
-    \ parathyroidectomy offers the advantage of leaving no visible neck scar, as the\
-    \ incisions are concealed inside the oral vestibule (56)."
-  canonicalSymbol: "endoscopic_parathyroidectomy"
-  entityClasses:
-  - "mip_technique"
-  - "remote_access_surgery"
-- id: "radio_guided_parathyroidectomy"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "SurgicalProcedure"
-  prefLabel: "Radio-Guided Parathyroidectomy"
-  altLabels:
-  - "radio-guided MIP"
-  - "gamma-probe parathyroidectomy"
-  broader: "minimally_invasive_parathyroidectomy"
-  subclassOf:
-  - "minimally_invasive_parathyroidectomy"
-  definition: "Minimally invasive parathyroidectomy utilizing preoperative 99mTc-sestamibi\
-    \ injection and intraoperative gamma-probe detection to localize ectopic or reoperative\
-    \ adenomas."
-  uplinksToCore: "remedy"
-  evidenceQuote: "Meanwhile, radio-guided parathyroidectomy, which utilizes preoperative\
-    \ injection of 99mTc-sestamibi and intraoperative gamma-probe detection, enables\
-    \ precise adenoma localization even in challenging scenarios such as ectopic glands\
-    \ or reoperative necks (58)."
-  canonicalSymbol: "radio_guided_parathyroidectomy"
-  entityClasses:
-  - "mip_technique"
-  - "parathyroid_surgical_approach"
-- id: "kidney_transplantation"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "SurgicalProcedure"
-  prefLabel: "Kidney Transplantation"
-  altLabels:
-  - "renal transplantation"
-  - "kidney transplant"
-  definition: "Renal replacement procedure restoring normal kidney function after\
-    \ which persistent autonomous hyperparathyroidism (>1 year) defines surgical tertiary\
-    \ hyperparathyroidism."
+  - "immediate bedside decompression"
   uplinksToCore: "schema:MedicalProcedure"
-  evidenceQuote: "According to Dulfer et al., operative intervention for THPT is indicated\
-    \ when autonomous PTH secretion persists for more than one year after a successful\
-    \ kidney transplant in patients who also demonstrate additional clinical or biochemical\
-    \ features, including hypophosphatemia, low bone mineral density or severe osteopenia,\
-    \ fatigue, pruritus, bone pain, peptic ulcer disease, or nephrocalcinosis (59)."
-  canonicalSymbol: "kidney_transplantation"
+  canonicalSymbol: "bedside_decompression"
   entityClasses:
-  - "transplant_context"
-  - "surgical_procedure"
-- id: "hpt_medical_therapy"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalTherapy"
-  prefLabel: "Hyperparathyroidism Medical Therapy"
-  altLabels:
-  - "conservative management"
-  - "pharmacological therapy"
-  definition: "Non-surgical pharmacological management of hyperparathyroidism focused\
-    \ on skeletal protection, bone mineral density preservation, and calcium/PTH control\
-    \ in patients ineligible for or declining surgery."
-  uplinksToCore: "remedy"
-  evidenceQuote: "In addition to definitive surgical intervention, contemporary management\
-    \ of hyperparathyroidism encompasses standardized conservative and medical treatment\
-    \ strategies for patients who are ineligible for parathyroidectomy or decline\
-    \ surgical resection, a clinically important cohort that predominately includes\
-    \ elderly individuals, multimorbid patients with severe underlying systemic diseases,\
-    \ and those with mild, asymptomatic hyperparathyroidism not meeting surgical criteria\
-    \ per current clinical guidelines."
-  canonicalSymbol: "hpt_medical_therapy"
-  entityClasses:
-  - "non_surgical_therapy"
-- id: "calcimimetic"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "DrugClass"
-  prefLabel: "Calcimimetic"
-  altLabels:
-  - "calcimimetics"
-  - "calcimimetic agent"
-  broader: "hpt_medical_therapy"
-  subclassOf:
-  - "hpt_medical_therapy"
-  definition: "A class of pharmacological agents recommended to suppress excessive\
-    \ parathyroid hormone secretion and correct hypercalcemia in non-surgical or advanced\
-    \ HPT patients."
-  uplinksToCore: "schema:DrugClass"
-  evidenceQuote: "Beyond skeletal protection, calcimimetics are recommended in clinical\
-    \ practice to suppress excessive parathyroid hormone secretion and correct hypercalcemia,\
-    \ particularly beneficial for patients with persistent biochemical abnormalities\
-    \ and advanced disease."
-  canonicalSymbol: "calcimimetic"
-  entityClasses:
-  - "hpt_medical_therapy"
-  - "calcimimetic_drug"
-- id: "calcium_gluconate_iv"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "Drug"
-  prefLabel: "Intravenous Calcium Gluconate"
-  altLabels:
-  - "IV calcium gluconate"
-  broader: "hpt_medical_therapy"
-  subclassOf:
-  - "hpt_medical_therapy"
-  definition: "Intravenous calcium therapy used for immediate management of symptomatic\
-    \ or profound postoperative hypocalcemia following parathyroidectomy."
-  uplinksToCore: "schema:Drug"
-  evidenceQuote: "Symptomatic or profound hypocalcemia is managed with intravenous\
-    \ calcium gluconate, followed by a transition to high-dose oral calcium carbonate\
-    \ and active vitamin D."
-  canonicalSymbol: "calcium_gluconate_iv"
-  entityClasses:
-  - "hypocalcemia_therapy"
-  - "calcium_supplement"
-- id: "oral_calcium_carbonate"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "Drug"
-  prefLabel: "Oral Calcium Carbonate"
-  altLabels:
-  - "high-dose oral calcium carbonate"
-  - "calcium carbonate"
-  broader: "hpt_medical_therapy"
-  subclassOf:
-  - "hpt_medical_therapy"
-  definition: "Oral calcium supplementation used after intravenous calcium gluconate\
-    \ to manage postoperative hypocalcemia and hungry bone syndrome."
-  uplinksToCore: "schema:Drug"
-  evidenceQuote: "Symptomatic or profound hypocalcemia is managed with intravenous\
-    \ calcium gluconate, followed by a transition to high-dose oral calcium carbonate\
-    \ and active vitamin D."
-  canonicalSymbol: "oral_calcium_carbonate"
-  entityClasses:
-  - "hypocalcemia_therapy"
-  - "calcium_supplement"
-- id: "active_vitamin_d"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "Drug"
-  prefLabel: "Active Vitamin D"
-  altLabels:
-  - "calcitriol"
-  - "active vitamin D supplementation"
-  broader: "hpt_medical_therapy"
-  subclassOf:
-  - "hpt_medical_therapy"
-  definition: "Active vitamin D therapy administered alongside oral calcium carbonate\
-    \ to manage postoperative hypocalcemia and hungry bone syndrome."
-  uplinksToCore: "schema:Drug"
-  evidenceQuote: "Symptomatic or profound hypocalcemia is managed with intravenous\
-    \ calcium gluconate, followed by a transition to high-dose oral calcium carbonate\
-    \ and active vitamin D."
-  canonicalSymbol: "active_vitamin_d"
-  entityClasses:
-  - "hypocalcemia_therapy"
-  - "vitamin_d_therapy"
-- id: "biochemical_cure"
+  - "procedure"
+- id: "artificial_intelligence_diagnostics"
   ontologyKind: "CLASS"
   schemaTypes:
   - "MedicalEntity"
-  prefLabel: "Biochemical Cure"
+  prefLabel: "AI-Assisted Diagnostics for Parathyroid Imaging"
   altLabels:
-  - "surgical cure"
-  - "durable cure"
-  - "normocalcemia at 6 months"
-  definition: "Operative cure of primary hyperparathyroidism defined by sustained\
-    \ normocalcemia lasting at least six months post-parathyroidectomy."
-  uplinksToCore: "verdict"
-  evidenceQuote: "For primary hyperparathyroidism (PHPT), cure rates, defined by normocalcemia\
-    \ lasting at least six months, exceed 95% in initial operations at high-volume\
-    \ centers (1, 64–66)."
-  canonicalSymbol: "biochemical_cure"
+  - "AI diagnostics"
+  - "artificial intelligence applied to parathyroid imaging"
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "artificial_intelligence_diagnostics"
   entityClasses:
-  - "clinical_outcome"
-  - "surgical_verdict"
+  - "clinical_concept"
+- id: "molecular_profiling_parathyroid"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "MedicalEntity"
+  prefLabel: "Molecular Profiling of Parathyroid Tissue"
+  altLabels:
+  - "genetic and epigenetic markers of parathyroid tissue"
+  - "parathyroid molecular profiling"
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "molecular_profiling_parathyroid"
+  entityClasses:
+  - "clinical_concept"
+- id: "image_guided_thermal_ablation"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "MedicalEntity"
+  prefLabel: "Image-Guided Thermal Ablation for Hyperparathyroidism"
+  altLabels:
+  - "thermal ablation"
+  - "image-guided ablation"
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "image_guided_thermal_ablation"
+  entityClasses:
+  - "procedure"
+- id: "robotic_platforms_remote_access"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "MedicalEntity"
+  prefLabel: "Next-Generation Robotic Platforms for Remote-Access Parathyroid Surgery"
+  altLabels:
+  - "robotic platforms"
+  - "next-generation robotic surgery"
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "robotic_platforms_remote_access"
+  entityClasses:
+  - "procedure"
+- id: "precision_medicine_endocrine_surgery"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "MedicalEntity"
+  prefLabel: "Precision Medicine in Endocrine Surgery"
+  altLabels:
+  - "precision endocrine surgery"
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "precision_medicine_endocrine_surgery"
+  entityClasses:
+  - "clinical_concept"
+- id: "genomic_data_integration"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "MedicalEntity"
+  prefLabel: "Genomic Data Integration in HPT Treatment Algorithms"
+  altLabels:
+  - "genomic data integration"
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "genomic_data_integration"
+  entityClasses:
+  - "clinical_concept"
+- id: "advanced_imaging_analytics"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "MedicalEntity"
+  prefLabel: "Advanced Imaging Analytics for Preoperative Localization"
+  altLabels:
+  - "imaging analytics"
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "advanced_imaging_analytics"
+  entityClasses:
+  - "clinical_concept"
+- id: "tertiary_hyperparathyroidism_surgical_indication"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "MedicalEntity"
+  prefLabel: "Tertiary Hyperparathyroidism Surgical Indication"
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "tertiary_hyperparathyroidism_surgical_indication"
+  entityClasses:
+  - "clinical_concept"
+- id: "secondary_hyperparathyroidism_surgical_indication"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "MedicalEntity"
+  prefLabel: "Secondary Hyperparathyroidism Surgical Indication"
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "secondary_hyperparathyroidism_surgical_indication"
+  entityClasses:
+  - "clinical_concept"
+- id: "thpt_vs_phpt_differential"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "MedicalEntity"
+  prefLabel: "THPT vs PHPT Differential Diagnosis"
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "thpt_vs_phpt_differential"
+  entityClasses:
+  - "clinical_concept"
+- id: "surgical_cure_phpt"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "MedicalEntity"
+  prefLabel: "Surgical Cure of PHPT"
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "surgical_cure_phpt"
+  entityClasses:
+  - "clinical_concept"
+- id: "permanent_recurrent_laryngeal_nerve_injury"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "MedicalEntity"
+  prefLabel: "Permanent Recurrent Laryngeal Nerve Injury"
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "permanent_recurrent_laryngeal_nerve_injury"
+  entityClasses:
+  - "disease"
+- id: "permanent_hypoparathyroidism"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "MedicalEntity"
+  prefLabel: "Permanent Hypoparathyroidism"
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "permanent_hypoparathyroidism"
+  entityClasses:
+  - "disease"
 - id: "humans"
+  ontologyKind: "CLASS"
   schemaTypes:
   - "MedicalEntity"
   prefLabel: "Humans"
@@ -1108,6 +1445,7 @@ entities:
   codes:
   - "mesh:D006801"
 - id: "thyroid_and_parathyroid_surgery"
+  ontologyKind: "CLASS"
   schemaTypes:
   - "MedicalEntity"
   prefLabel: "Thyroid and Parathyroid Surgery"
@@ -1116,215 +1454,686 @@ entities:
   sameAs:
   - "openalex:T11728"
 relations:
-- id: "treats_condition"
-  prefLabel: "treats_condition"
-  altLabels:
-  - "treats"
-  - "curative treatment for"
+- id: "hpt_subtype_of_hyperparathyroidism"
+  prefLabel: "is subtype of hyperparathyroidism"
+  mapsToCoreRelation: "SPECIALIZATION_OF"
+  domainClass: "primary_hyperparathyroidism"
+  rangeClass: "hyperparathyroidism"
+- id: "pth_dysregulates_calcium_homeostasis"
+  prefLabel: "PTH dysregulates calcium homeostasis"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "parathyroid_hormone"
+  rangeClass: "calcium_homeostasis"
+- id: "pth_dysregulates_phosphate_homeostasis"
+  prefLabel: "PTH dysregulates phosphate homeostasis"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "parathyroid_hormone"
+  rangeClass: "phosphate_homeostasis"
+- id: "parathyroidectomy_cures_phpt"
+  prefLabel: "parathyroidectomy is curative for PHPT"
   mapsToCoreRelation: "TARGETS"
   domainClass: "parathyroidectomy"
-  rangeClass: "hyperparathyroidism"
-  evidenceQuote: "Parathyroidectomy stands as the only curative treatment, capable\
-    \ of normalizing biochemical parameters, resolving debilitating symptoms, and\
-    \ halting progressive end-organ damage to the skeletal and renal systems (10–\
-    14)."
-- id: "caused_by"
-  prefLabel: "caused_by"
-  altLabels:
-  - "caused by"
-  - "results from"
-  mapsToCoreRelation: "PRODUCED_BY"
-  domainClass: "hyperparathyroidism"
-  rangeClass: "parathyroid_adenoma"
-  inverseOf: "causes_condition"
-  evidenceQuote: "Primary hyperparathyroidism is characterized by autonomous overproduction\
-    \ of PTH from one or more parathyroid glands, most commonly due to a solitary\
-    \ parathyroid adenoma (80-85%), parathyroid hyperplasia (10-15%), or, rarely,\
-    \ parathyroid carcinoma."
-- id: "causes_condition"
-  prefLabel: "causes_condition"
-  altLabels:
-  - "causes"
-  - "leads to"
+  rangeClass: "primary_hyperparathyroidism"
+- id: "mip_specialization_of_parathyroidectomy"
+  prefLabel: "MIP is a specialization of parathyroidectomy"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "minimally_invasive_parathyroidectomy"
+  rangeClass: "parathyroidectomy"
+- id: "bne_is_type_of_parathyroidectomy"
+  prefLabel: "BNE is a type of parathyroidectomy"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "bilateral_neck_exploration"
+  rangeClass: "parathyroidectomy"
+- id: "remote_access_is_type_of_parathyroidectomy"
+  prefLabel: "remote-access endoscopic approach is a type of parathyroidectomy"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "remote_access_endoscopic_parathyroidectomy"
+  rangeClass: "parathyroidectomy"
+- id: "causes_hypercalcemia"
+  prefLabel: "causes hypercalcemia"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "parathyroid_hormone"
+  rangeClass: "hypercalcemia"
+- id: "increases_bone_resorption"
+  prefLabel: "increases bone resorption"
   mapsToCoreRelation: "TARGETS"
-  domainClass: "hyperparathyroidism"
-  rangeClass: "nephrolithiasis"
-  inverseOf: "caused_by"
-  evidenceQuote: "Classic symptomatic primary HPT (PHPT) manifests through renal complications\
-    \ such as nephrolithiasis and nephrocalcinosis; skeletal disorders including osteitis\
-    \ fibrosa cystica, osteoporosis, and bone pain; gastrointestinal disturbances\
-    \ like peptic ulcer disease and pancreatitis; and neuropsychiatric symptoms of\
-    \ fatigue, depression, and cognitive dysfunction (21–23)."
-- id: "progresses_to"
-  prefLabel: "progresses_to"
-  altLabels:
-  - "progresses to"
-  - "transitions to"
+  domainClass: "parathyroid_hormone"
+  rangeClass: "bone_resorption"
+- id: "enhances_intestinal_calcium_absorption"
+  prefLabel: "enhances intestinal calcium absorption"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "parathyroid_hormone"
+  rangeClass: "intestinal_calcium_absorption"
+- id: "promotes_renal_calcium_reabsorption"
+  prefLabel: "promotes renal tubular calcium reabsorption"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "parathyroid_hormone"
+  rangeClass: "renal_tubular_calcium_reabsorption"
+- id: "phpt_causes"
+  prefLabel: "PHPT caused by"
+  mapsToCoreRelation: "PRODUCED_BY"
+  domainClass: "primary_hyperparathyroidism"
+  rangeClass: "parathyroid_adenoma"
+- id: "shpt_causes_ckd"
+  prefLabel: "SHPT results from"
+  mapsToCoreRelation: "DEPENDS_ON"
+  domainClass: "secondary_hyperparathyroidism"
+  rangeClass: "chronic_kidney_disease"
+- id: "shpt_causes_vitd_def"
+  prefLabel: "SHPT results from"
+  mapsToCoreRelation: "DEPENDS_ON"
+  domainClass: "secondary_hyperparathyroidism"
+  rangeClass: "vitamin_d_deficiency"
+- id: "prolonged_shpt_progresses_to_thpt"
+  prefLabel: "prolonged SHPT progresses to"
   mapsToCoreRelation: "PRECEDES"
   domainClass: "secondary_hyperparathyroidism"
   rangeClass: "tertiary_hyperparathyroidism"
-  transitive: true
-  evidenceQuote: "If the underlying cause is not corrected, prolonged secondary hyperparathyroidism\
-    \ can lead to skeletal complications including renal osteodystrophy, and in some\
-    \ cases, may progress to tertiary hyperparathyroidism, characterized by autonomous\
-    \ PTH secretion even after correction of the initial stimulus."
-- id: "differential_diagnosis_of"
-  prefLabel: "differential_diagnosis_of"
-  altLabels:
-  - "differential diagnosis of"
-  - "mimics"
-  mapsToCoreRelation: "NEGATED_BY"
+- id: "parathyroidectomy_treats_phpt"
+  prefLabel: "parathyroidectomy treats"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "parathyroidectomy"
+  rangeClass: "primary_hyperparathyroidism"
+- id: "sestamibi_localizes_glands"
+  prefLabel: "sestamibi localizes"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "technetium_sestamibi_scintigraphy"
+  rangeClass: "parathyroid_gland"
+- id: "ultrasound_localizes_glands"
+  prefLabel: "ultrasound localizes"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "ultrasonography"
+  rangeClass: "parathyroid_gland"
+- id: "fluorocholine_detects_ectopic"
+  prefLabel: "fluorocholine detects"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "fluorocholine_pet_ct"
+  rangeClass: "ectopic_gland"
+- id: "mip_preferred_for_single_adenoma"
+  prefLabel: "MIP preferred for"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "minimally_invasive_parathyroidectomy"
+  rangeClass: "parathyroid_adenoma"
+- id: "bne_gold_standard_complex"
+  prefLabel: "BNE gold standard for"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "bilateral_neck_exploration"
+  rangeClass: "multiglandular_disease"
+- id: "phpt_is_subtype_of_hpt"
+  prefLabel: "primary hyperparathyroidism is subtype of hyperparathyroidism"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "primary_hyperparathyroidism"
+  rangeClass: "hyperparathyroidism"
+  evidenceQuote: "traditionally classified into three distinct etiological categories:\
+    \ primary HPT (PHPT)"
+- id: "shpt_is_subtype_of_hpt"
+  prefLabel: "secondary hyperparathyroidism is subtype of hyperparathyroidism"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "secondary_hyperparathyroidism"
+  rangeClass: "hyperparathyroidism"
+  evidenceQuote: "secondary HPT (SHPT), a physiological compensatory response to chronic\
+    \ hypocalcemic states"
+- id: "thpt_is_complication_of_shpt"
+  prefLabel: "tertiary hyperparathyroidism is complication of secondary hyperparathyroidism"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "secondary_hyperparathyroidism"
+  rangeClass: "tertiary_hyperparathyroidism"
+  evidenceQuote: "prolonged secondary hyperparathyroidism can lead to skeletal complications\
+    \ including renal osteodystrophy, and in some cases, may progress to tertiary\
+    \ hyperparathyroidism"
+- id: "fhh_mimics_phpt"
+  prefLabel: "FHH mimics PHPT biochemically but is benign"
+  mapsToCoreRelation: "SAME_AS"
   domainClass: "familial_hypocalciuric_hypercalcemia"
   rangeClass: "primary_hyperparathyroidism"
   symmetric: true
-  evidenceQuote: "Crucially, the differential diagnosis must exclude familial hypocalciuric\
-    \ hypercalcemia (FHH), a benign condition mimicking PHPT."
-- id: "differentiated_by"
-  prefLabel: "differentiated_by"
-  altLabels:
-  - "differentiated by"
-  - "distinguished by"
-  mapsToCoreRelation: "DEPENDS_ON"
+  evidenceQuote: "the differential diagnosis must exclude familial hypocalciuric hypercalcemia\
+    \ (FHH), a benign condition mimicking PHPT"
+- id: "adenoma_causes_phpt"
+  prefLabel: "parathyroid adenoma causes primary hyperparathyroidism"
+  mapsToCoreRelation: "HAS_CONDITION"
   domainClass: "primary_hyperparathyroidism"
-  rangeClass: "calcium_creatinine_clearance_ratio"
-  evidenceQuote: "This is achieved by calcium/creatinine clearance ratio (CCCR), which\
-    \ is typically low in FHH but normal or elevated in PHPT."
-- id: "localized_by"
-  prefLabel: "localized_by"
-  altLabels:
-  - "localized by"
-  - "detected by"
+  rangeClass: "parathyroid_adenoma"
+  evidenceQuote: "most commonly due to a solitary parathyroid adenoma (80-85%)"
+- id: "hyperplasia_causes_phpt"
+  prefLabel: "parathyroid hyperplasia causes primary hyperparathyroidism"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "primary_hyperparathyroidism"
+  rangeClass: "parathyroid_hyperplasia"
+  evidenceQuote: "parathyroid hyperplasia (10-15%)"
+- id: "carcinoma_causes_phpt"
+  prefLabel: "parathyroid carcinoma causes primary hyperparathyroidism"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "primary_hyperparathyroidism"
+  rangeClass: "parathyroid_carcinoma"
+  evidenceQuote: "or, rarely, parathyroid carcinoma"
+- id: "ckd_causes_shpt"
+  prefLabel: "chronic kidney disease causes secondary hyperparathyroidism"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "secondary_hyperparathyroidism"
+  rangeClass: "chronic_kidney_disease"
+  evidenceQuote: "most commonly resulting from chronic kidney disease, vitamin D deficiency,\
+    \ or malabsorption syndromes"
+- id: "pth_regulates_calcium_homeostasis"
+  prefLabel: "PTH regulates calcium homeostasis"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "pth"
+  rangeClass: "calcium_homeostasis"
+  evidenceQuote: "dysregulated secretion of parathyroid hormone (PTH), leading to\
+    \ significant disruptions in calcium and phosphate homeostasis"
+- id: "pth_regulates_phosphate_homeostasis"
+  prefLabel: "PTH regulates phosphate homeostasis"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "pth"
+  rangeClass: "phosphate_homeostasis"
+  evidenceQuote: "disruptions in calcium and phosphate homeostasis"
+- id: "sestamibi_localizes_parathyroid"
+  prefLabel: "sestamibi scan localizes parathyroid pathology"
   mapsToCoreRelation: "USES_TOOL"
-  domainClass: "parathyroid_adenoma"
-  rangeClass: "preoperative_parathyroid_localization"
+  domainClass: "primary_hyperparathyroidism"
+  rangeClass: "sestamibi_scan"
   evidenceQuote: "Preoperative localization for surgical planning in PHPT primarily\
-    \ employs high-resolution cervical ultrasound and technetium-99m sestamibi scintigraphy,\
-    \ often with single-photon emission computed tomography (SPECT/CT) (15–17)."
-- id: "guided_by"
-  prefLabel: "guided_by"
-  altLabels:
-  - "guided by"
-  - "confirmed by"
-  mapsToCoreRelation: "DEPENDS_ON"
+    \ employs high-resolution cervical ultrasound and technetium-99m sestamibi scintigraphy"
+- id: "ultrasound_localizes_parathyroid"
+  prefLabel: "cervical ultrasound localizes parathyroid pathology"
+  mapsToCoreRelation: "USES_TOOL"
+  domainClass: "primary_hyperparathyroidism"
+  rangeClass: "cervical_ultrasound"
+  evidenceQuote: "Preoperative localization for surgical planning in PHPT primarily\
+    \ employs high-resolution cervical ultrasound"
+- id: "nephrolithiasis_manifestation_of_phpt"
+  prefLabel: "nephrolithiasis is manifestation of PHPT"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "primary_hyperparathyroidism"
+  rangeClass: "nephrolithiasis"
+  evidenceQuote: "Classic symptomatic primary HPT (PHPT) manifests through renal complications\
+    \ such as nephrolithiasis and nephrocalcinosis"
+- id: "nephrocalcinosis_manifestation_of_phpt"
+  prefLabel: "nephrocalcinosis is manifestation of PHPT"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "primary_hyperparathyroidism"
+  rangeClass: "nephrocalcinosis"
+  evidenceQuote: "renal complications such as nephrolithiasis and nephrocalcinosis"
+- id: "osteitis_fibrosa_cystica_manifestation_of_phpt"
+  prefLabel: "osteitis fibrosa cystica is manifestation of PHPT"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "primary_hyperparathyroidism"
+  rangeClass: "osteitis_fibrosa_cystica"
+  evidenceQuote: "skeletal disorders including osteitis fibrosa cystica, osteoporosis,\
+    \ and bone pain"
+- id: "osteoporosis_manifestation_of_phpt"
+  prefLabel: "osteoporosis is manifestation of PHPT"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "primary_hyperparathyroidism"
+  rangeClass: "osteoporosis"
+  evidenceQuote: "skeletal disorders including osteitis fibrosa cystica, osteoporosis,\
+    \ and bone pain"
+- id: "renal_osteodystrophy_manifestation_of_shpt"
+  prefLabel: "renal osteodystrophy is manifestation of SHPT"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "secondary_hyperparathyroidism"
+  rangeClass: "renal_osteodystrophy"
+  evidenceQuote: "distinct clinical pictures of secondary HPT (SHPT) driven by chronic\
+    \ kidney disease and marked by renal osteodystrophy"
+- id: "vascular_calcification_manifestation_of_shpt"
+  prefLabel: "vascular calcification is manifestation of SHPT"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "secondary_hyperparathyroidism"
+  rangeClass: "vascular_calcification"
+  evidenceQuote: "marked by renal osteodystrophy, vascular calcification, and pruritus"
+- id: "pruritus_manifestation_of_shpt"
+  prefLabel: "pruritus is manifestation of SHPT"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "secondary_hyperparathyroidism"
+  rangeClass: "pruritus"
+  evidenceQuote: "marked by renal osteodystrophy, vascular calcification, and pruritus"
+- id: "cccr_excludes_fhh"
+  prefLabel: "CCCR excludes FHH"
+  mapsToCoreRelation: "SATISFIES_REQUIREMENT"
+  domainClass: "familial_hypocalciuric_hypercalcemia"
+  rangeClass: "cccr"
+  evidenceQuote: "This is achieved by calcium/creatinine clearance ratio (CCCR), which\
+    \ is typically low in FHH but normal or elevated in PHPT"
+- id: "nphpt_subtype_of_phpt"
+  prefLabel: "NPHPT is subtype of PHPT"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "normocalcemic_primary_hyperparathyroidism"
+  rangeClass: "primary_hyperparathyroidism"
+  evidenceQuote: "Normocalcemic primary hyperparathyroidism (NPHPT) is a distinct\
+    \ variant of primary hyperparathyroidism"
+- id: "bne_is_a_parathyroidectomy"
+  prefLabel: "BNE is a type of parathyroidectomy"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "bilateral_neck_exploration"
+  rangeClass: "parathyroidectomy"
+- id: "mip_is_a_parathyroidectomy"
+  prefLabel: "MIP is a type of parathyroidectomy"
+  mapsToCoreRelation: "IS_A"
   domainClass: "minimally_invasive_parathyroidectomy"
-  rangeClass: "intraoperative_pth_monitoring"
-  evidenceQuote: "This paradigm is predicated on the synergy of precise preoperative\
-    \ imaging and the critical use of intraoperative parathyroid hormone (IOPTH) monitoring\
-    \ (49, 50)."
-- id: "indicated_for"
-  prefLabel: "indicated_for"
-  altLabels:
-  - "indicated for"
-  - "gold standard for"
+  rangeClass: "parathyroidectomy"
+- id: "focused_parathyroidectomy_is_a_mip"
+  prefLabel: "Focused parathyroidectomy is a subtype of MIP"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "focused_parathyroidectomy"
+  rangeClass: "minimally_invasive_parathyroidectomy"
+- id: "nphpt_is_subtype_of_phpt"
+  prefLabel: "NPHPT is a distinct variant of PHPT"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "normocalcemic_primary_hyperparathyroidism"
+  rangeClass: "primary_hyperparathyroidism"
+- id: "phpt_is_a_hpt"
+  prefLabel: "PHPT is a form of hyperparathyroidism"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "primary_hyperparathyroidism"
+  rangeClass: "hyperparathyroidism"
+- id: "shpt_is_a_hpt"
+  prefLabel: "SHPT is a form of hyperparathyroidism"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "secondary_hyperparathyroidism"
+  rangeClass: "hyperparathyroidism"
+- id: "thpt_is_a_hpt"
+  prefLabel: "THPT is a form of hyperparathyroidism"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "tertiary_hyperparathyroidism"
+  rangeClass: "hyperparathyroidism"
+- id: "parathyroidectomy_targets_parathyroid_gland"
+  prefLabel: "Parathyroidectomy targets the parathyroid gland"
   mapsToCoreRelation: "TARGETS"
   domainClass: "parathyroidectomy"
-  rangeClass: "hyperparathyroidism"
-  evidenceQuote: "This comprehensiveness establishes BNE as the gold standard for\
-    \ cases of multiglandular hyperplasia, negative or discordant preoperative localization,\
-    \ familial HPT syndromes, and reoperative surgery."
-- id: "complication_of"
-  prefLabel: "complication_of"
-  altLabels:
-  - "complication of"
-  - "adverse outcome of"
+  rangeClass: "parathyroid_gland"
+- id: "bne_visualizes_central_neck_compartment"
+  prefLabel: "BNE provides visualization of the central neck compartment"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "bilateral_neck_exploration"
+  rangeClass: "central_neck_compartment"
+- id: "bne_uses_transverse_cervical_incision"
+  prefLabel: "BNE is performed through a transverse cervical incision"
+  mapsToCoreRelation: "USES_TOOL"
+  domainClass: "bilateral_neck_exploration"
+  rangeClass: "transverse_cervical_incision"
+- id: "mip_depends_on_iothp_monitoring"
+  prefLabel: "MIP depends on IOPTH monitoring for biochemical confirmation of resection"
+  mapsToCoreRelation: "DEPENDS_ON"
+  domainClass: "minimally_invasive_parathyroidectomy"
+  rangeClass: "iothp_monitoring"
+- id: "iothp_drop_confirms_resection"
+  prefLabel: "IOPTH drop ≥50% at 10 minutes confirms complete resection"
+  mapsToCoreRelation: "EQUATION_CONSTRAINT"
+  domainClass: "iothp_drop_percent"
+  rangeClass: "iothp_monitoring"
+- id: "serum_calcium_elevated_in_phpt"
+  prefLabel: "Elevated serum calcium is a hallmark of PHPT"
+  mapsToCoreRelation: "HAS_VALUE"
+  domainClass: "primary_hyperparathyroidism"
+  rangeClass: "serum_calcium"
+- id: "pth_elevated_in_nphpt"
+  prefLabel: "Persistently elevated PTH with normal calcium defines NPHPT"
+  mapsToCoreRelation: "HAS_VALUE"
+  domainClass: "normocalcemic_primary_hyperparathyroidism"
+  rangeClass: "pth_level"
+- id: "egfr_impaired_in_phpt_surgical_criteria"
+  prefLabel: "eGFR below 60 mL/min is a surgical criterion in PHPT"
+  mapsToCoreRelation: "HAS_VALUE"
+  domainClass: "primary_hyperparathyroidism"
+  rangeClass: "egfr"
+- id: "ckd_drives_shpt"
+  prefLabel: "Chronic kidney disease drives secondary hyperparathyroidism"
   mapsToCoreRelation: "PRODUCED_BY"
-  domainClass: "postoperative_hypocalcemia"
+  domainClass: "secondary_hyperparathyroidism"
+  rangeClass: "chronic_kidney_disease"
+- id: "vitamin_d_deficiency_drives_shpt"
+  prefLabel: "Vitamin D deficiency drives secondary hyperparathyroidism"
+  mapsToCoreRelation: "PRODUCED_BY"
+  domainClass: "secondary_hyperparathyroidism"
+  rangeClass: "vitamin_d_deficiency"
+- id: "parathyroid_adenoma_causes_phpt"
+  prefLabel: "Parathyroid adenoma is the most common cause of PHPT"
+  mapsToCoreRelation: "PRODUCED_BY"
+  domainClass: "primary_hyperparathyroidism"
+  rangeClass: "parathyroid_adenoma"
+- id: "multiglandular_hyperplasia_is_a_multigland_condition"
+  prefLabel: "Multiglandular hyperplasia involves multiple parathyroid glands"
+  mapsToCoreRelation: "CONTAINS"
+  domainClass: "multiglandular_hyperplasia"
+  rangeClass: "parathyroid_gland"
+- id: "bne_preceded_by_preop_evaluation"
+  prefLabel: "BNE requires preoperative evaluation as a prerequisite"
+  mapsToCoreRelation: "MISSING_PRECONDITION"
+  domainClass: "bilateral_neck_exploration"
   rangeClass: "parathyroidectomy"
-  evidenceQuote: "Immediate postoperative management centers on vigilant monitoring\
-    \ for two primary complications: hypocalcemia and hematoma formation (32, 60–\
-    62)."
-- id: "managed_with"
-  prefLabel: "managed_with"
-  altLabels:
-  - "managed with"
-  - "treated with"
+- id: "calciphylaxis_triggers_shpt_surgery"
+  prefLabel: "Calciphylaxis is a trigger for surgical intervention in SHPT"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "secondary_hyperparathyroidism"
+  rangeClass: "calciphylaxis"
+- id: "nephrolithiasis_has_condition_phpt"
+  prefLabel: "Nephrolithiasis is a condition associated with PHPT"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "primary_hyperparathyroidism"
+  rangeClass: "nephrolithiasis"
+- id: "nephrocalcinosis_has_condition_phpt"
+  prefLabel: "Nephrocalcinosis is a condition associated with PHPT"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "primary_hyperparathyroidism"
+  rangeClass: "nephrocalcinosis"
+- id: "osteoporosis_has_condition_phpt"
+  prefLabel: "Osteoporosis is an end-organ manifestation of PHPT"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "primary_hyperparathyroidism"
+  rangeClass: "osteoporosis"
+- id: "neurocognitive_dysfunction_has_condition_phpt"
+  prefLabel: "Neurocognitive dysfunction is a manifestation of PHPT"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "primary_hyperparathyroidism"
+  rangeClass: "neurocognitive_dysfunction"
+- id: "sporadic_single_adenoma_is_phpt"
+  prefLabel: "Sporadic PHPT with single adenoma is a subtype of PHPT"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "sporadic_phpt_single_adenoma"
+  rangeClass: "primary_hyperparathyroidism"
+- id: "mip_targets_single_adenoma"
+  prefLabel: "MIP targets a single pre-localized adenoma"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "minimally_invasive_parathyroidectomy"
+  rangeClass: "parathyroid_adenoma"
+- id: "endoscopic_incision_location"
+  prefLabel: "endoscopic incision located in"
+  mapsToCoreRelation: "LOCATED_IN"
+  domainClass: "endoscopic_parathyroidectomy"
+  rangeClass: "oral_vestibule"
+  functional: true
+- id: "lateral_endoscopic_plane"
+  prefLabel: "lateral endoscopic approach dissects through plane between"
+  mapsToCoreRelation: "CONTAINED_IN"
+  domainClass: "endoscopic_parathyroidectomy"
+  rangeClass: "strap_muscles"
+- id: "radio_guided_uses_gamma_probe"
+  prefLabel: "radio-guided parathyroidectomy uses"
+  mapsToCoreRelation: "USES_TOOL"
+  domainClass: "radio_guided_parathyroidectomy"
+  rangeClass: "gamma_probe"
+- id: "radio_guided_uses_sestamibi"
+  prefLabel: "radio-guided parathyroidectomy utilizes preoperative injection of"
+  mapsToCoreRelation: "USES_TOOL"
+  domainClass: "radio_guided_parathyroidectomy"
+  rangeClass: "tc99m_sestamibi"
+- id: "iothp_detects_multiglandular"
+  prefLabel: "IOPTH monitoring detects"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "iothp_monitoring"
+  rangeClass: "multiglandular_hyperplasia"
+- id: "cosmetic_priority_favors_endoscopic"
+  prefLabel: "cosmetic priority favors"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "cosmetic_priority"
+  rangeClass: "endoscopic_parathyroidectomy"
+- id: "thpt_is_specialization_of_hpt"
+  prefLabel: "tertiary hyperparathyroidism is a specialization of hyperparathyroidism"
+  mapsToCoreRelation: "SPECIALIZATION_OF"
+  domainClass: "tertiary_hyperparathyroidism"
+  rangeClass: "hyperparathyroidism"
+- id: "shpt_is_specialization_of_hpt"
+  prefLabel: "secondary hyperparathyroidism is a specialization of hyperparathyroidism"
+  mapsToCoreRelation: "SPECIALIZATION_OF"
+  domainClass: "secondary_hyperparathyroidism"
+  rangeClass: "hyperparathyroidism"
+- id: "phpt_is_specialization_of_hpt"
+  prefLabel: "primary hyperparathyroidism is a specialization of hyperparathyroidism"
+  mapsToCoreRelation: "SPECIALIZATION_OF"
+  domainClass: "primary_hyperparathyroidism"
+  rangeClass: "hyperparathyroidism"
+- id: "thpt_evolved_from_shpt"
+  prefLabel: "tertiary hyperparathyroidism evolves from long-standing secondary hyperparathyroidism"
+  mapsToCoreRelation: "PRODUCED_BY"
+  domainClass: "tertiary_hyperparathyroidism"
+  rangeClass: "secondary_hyperparathyroidism"
+- id: "thpt_requires_post_transplant_context"
+  prefLabel: "tertiary hyperparathyroidism surgical indication requires post-transplant\
+    \ context"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "tertiary_hyperparathyroidism"
+  rangeClass: "kidney_transplantation"
+- id: "shpt_driven_by_ckd"
+  prefLabel: "secondary hyperparathyroidism is driven by chronic kidney disease"
+  mapsToCoreRelation: "DEPENDS_ON"
+  domainClass: "secondary_hyperparathyroidism"
+  rangeClass: "chronic_kidney_disease"
+- id: "thpt_autonomous_pth_mechanism"
+  prefLabel: "tertiary hyperparathyroidism involves autonomous parathyroid hyperfunction"
+  mapsToCoreRelation: "HAS_ATTRIBUTE"
+  domainClass: "tertiary_hyperparathyroidism"
+  rangeClass: "autonomous_parathyroid_hyperfunction"
+- id: "thpt_gland_hyperplasia_feature"
+  prefLabel: "tertiary hyperparathyroidism features parathyroid gland hyperplasia"
+  mapsToCoreRelation: "HAS_PART"
+  domainClass: "tertiary_hyperparathyroidism"
+  rangeClass: "parathyroid_gland_hyperplasia"
+- id: "calcimimetics_targets_pth_secretion"
+  prefLabel: "calcimimetics target excessive PTH secretion"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "calcimimetics"
+  rangeClass: "autonomous_parathyroid_hyperfunction"
+- id: "calcimimetics_part_of_conservative_management"
+  prefLabel: "calcimimetics are part of the conservative management framework"
+  mapsToCoreRelation: "PART_OF"
+  domainClass: "calcimimetics"
+  rangeClass: "conservative_management_framework"
+- id: "skeletal_resistance_normalizes_post_transplant"
+  prefLabel: "skeletal resistance to PTH improves post-transplant enabling spontaneous\
+    \ resolution"
+  mapsToCoreRelation: "DEPENDS_ON"
+  domainClass: "calcium_homeostasis"
+  rangeClass: "skeletal_resistance_to_pth"
+- id: "thpt_complication_allograft_dysfunction"
+  prefLabel: "persistent untreated tertiary hyperparathyroidism can cause allograft\
+    \ dysfunction"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "allograft_dysfunction"
+  rangeClass: "tertiary_hyperparathyroidism"
+- id: "thpt_complication_nephrolithiasis"
+  prefLabel: "persistent untreated tertiary hyperparathyroidism can cause nephrolithiasis"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "nephrolithiasis"
+  rangeClass: "tertiary_hyperparathyroidism"
+- id: "thpt_complication_progressive_bone_loss"
+  prefLabel: "persistent untreated tertiary hyperparathyroidism causes progressive\
+    \ bone loss"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "progressive_bone_loss"
+  rangeClass: "tertiary_hyperparathyroidism"
+- id: "esrd_is_specialization_of_ckd"
+  prefLabel: "end-stage renal disease is a specialization of chronic kidney disease"
+  mapsToCoreRelation: "SPECIALIZATION_OF"
+  domainClass: "end_stage_renal_disease"
+  rangeClass: "chronic_kidney_disease"
+- id: "thpt_distinguished_from_phpt_by_clinical_context"
+  prefLabel: "tertiary hyperparathyroidism is distinguished from primary hyperparathyroidism\
+    \ by clinical context not biochemistry"
+  mapsToCoreRelation: "CONDITION_MODIFIER"
+  domainClass: "tertiary_hyperparathyroidism"
+  rangeClass: "primary_hyperparathyroidism"
+- id: "shpt_surgical_indication_calciphylaxis"
+  prefLabel: "calciphylaxis is a complication triggering SHPT surgical intervention"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "secondary_hyperparathyroidism"
+  rangeClass: "calciphylaxis"
+- id: "shpt_surgical_indication_vascular_calcification"
+  prefLabel: "extensive vascular calcification is a complication triggering SHPT surgical\
+    \ intervention"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "secondary_hyperparathyroidism"
+  rangeClass: "vascular_calcification"
+- id: "post_transplant_duration_parameter_of_thpt_diagnosis"
+  prefLabel: "post-transplant duration is a parameter evaluated in THPT diagnosis"
+  mapsToCoreRelation: "PARAMETER_OF"
+  domainClass: "post_transplant_duration_years"
+  rangeClass: "tertiary_hyperparathyroidism"
+- id: "hypovitaminosis_d_causes_shpt"
+  prefLabel: "hypovitaminosis D can cause secondary hyperparathyroidism"
+  mapsToCoreRelation: "PRODUCED_BY"
+  domainClass: "secondary_hyperparathyroidism"
+  rangeClass: "hypovitaminosis_d"
+- id: "malabsorption_hypocalcemia_causes_shpt"
+  prefLabel: "malabsorption-related hypocalcemia can cause secondary hyperparathyroidism"
+  mapsToCoreRelation: "PRODUCED_BY"
+  domainClass: "secondary_hyperparathyroidism"
+  rangeClass: "malabsorption_related_hypocalcemia"
+- id: "hbs_characterized_by_hypocalcemia"
+  prefLabel: "hungry bone syndrome characterized by hypocalcemia"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "hungry_bone_syndrome"
+  rangeClass: "postoperative_hypocalcemia"
+- id: "hbs_characterized_by_hypophosphatemia"
+  prefLabel: "hungry bone syndrome characterized by hypophosphatemia"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "hungry_bone_syndrome"
+  rangeClass: "hypophosphatemia"
+- id: "hbs_may_include_hypomagnesemia"
+  prefLabel: "hungry bone syndrome may include hypomagnesemia"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "hungry_bone_syndrome"
+  rangeClass: "hypomagnesemia"
+- id: "hbs_preceded_by_osteoclastic_resorption"
+  prefLabel: "hungry bone syndrome preceded by osteoclastic bone resorption"
+  mapsToCoreRelation: "PRECEDES"
+  domainClass: "osteoclastic_bone_resorption"
+  rangeClass: "hungry_bone_syndrome"
+- id: "hbs_shifts_to_osteoblastic_activity"
+  prefLabel: "hungry bone syndrome shifts bone metabolism toward osteoblastic activity"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "hungry_bone_syndrome"
+  rangeClass: "osteoblastic_activity"
+- id: "hbs_involves_skeletal_remineralization"
+  prefLabel: "hungry bone syndrome involves skeletal remineralization"
+  mapsToCoreRelation: "HAS_PART"
+  domainClass: "hungry_bone_syndrome"
+  rangeClass: "skeletal_remineralization"
+- id: "elevated_alkaline_phosphatase_risk_for_hbs"
+  prefLabel: "markedly elevated alkaline phosphatase is a risk factor for hungry bone\
+    \ syndrome"
+  mapsToCoreRelation: "DEPENDS_ON"
+  domainClass: "hungry_bone_syndrome"
+  rangeClass: "alkaline_phosphatase"
+- id: "vitamin_d_deficiency_risk_for_hbs"
+  prefLabel: "concomitant vitamin D deficiency is a risk factor for hungry bone syndrome"
+  mapsToCoreRelation: "DEPENDS_ON"
+  domainClass: "hungry_bone_syndrome"
+  rangeClass: "vitamin_d_deficiency"
+- id: "multiglandular_disease_risk_for_hbs"
+  prefLabel: "multiglandular disease with substantial PTH elevation is a risk factor\
+    \ for hungry bone syndrome"
+  mapsToCoreRelation: "DEPENDS_ON"
+  domainClass: "hungry_bone_syndrome"
+  rangeClass: "multiglandular_disease_suspected"
+- id: "hypocalcemia_monitored_by_chvostek"
+  prefLabel: "postoperative hypocalcemia monitored by Chvostek's sign"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "postoperative_hypocalcemia"
+  rangeClass: "chvostek_sign"
+- id: "hypocalcemia_monitored_by_trousseau"
+  prefLabel: "postoperative hypocalcemia monitored by Trousseau's sign"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "postoperative_hypocalcemia"
+  rangeClass: "trousseau_sign"
+- id: "hypocalcemia_managed_with_calcium_gluconate"
+  prefLabel: "symptomatic hypocalcemia managed with intravenous calcium gluconate"
   mapsToCoreRelation: "USES_TOOL"
   domainClass: "postoperative_hypocalcemia"
-  rangeClass: "hpt_medical_therapy"
-  evidenceQuote: "Symptomatic or profound hypocalcemia is managed with intravenous\
-    \ calcium gluconate, followed by a transition to high-dose oral calcium carbonate\
-    \ and active vitamin D."
-- id: "first_line_before"
-  prefLabel: "first_line_before"
-  altLabels:
-  - "first-line before"
-  - "precedes"
-  mapsToCoreRelation: "PRECEDES"
-  domainClass: "preoperative_parathyroid_localization"
-  rangeClass: "preoperative_parathyroid_localization"
-  transitive: true
-  evidenceQuote: "In recent years, fluorocholine PET/CT has emerged as a pivotal imaging\
-    \ modality for preoperative localization of hyperfunctioning parathyroid glands,\
-    \ particularly when conventional imaging modalities such as ultrasonography and\
-    \ technetium-99m sestamibi scintigraphy are negative or discordant."
-- id: "achieves_outcome"
-  prefLabel: "achieves_outcome"
-  altLabels:
-  - "achieves outcome"
-  - "resolves to"
-  mapsToCoreRelation: "RESOLVED_TO"
-  domainClass: "parathyroidectomy"
-  rangeClass: "biochemical_cure"
-  evidenceQuote: "For primary hyperparathyroidism (PHPT), cure rates, defined by normocalcemia\
-    \ lasting at least six months, exceed 95% in initial operations at high-volume\
-    \ centers (1, 64–66)."
-- id: "characterized_by_biomarker"
-  prefLabel: "characterized_by_biomarker"
-  altLabels:
-  - "characterized by biomarker"
-  - "evaluated by"
-  mapsToCoreRelation: "HAS_ATTRIBUTE"
-  domainClass: "hyperparathyroidism"
-  rangeClass: "parathyroid_hormone"
-  evidenceQuote: "The cornerstone of diagnosing PHPT is the concurrent finding of\
-    \ an inappropriately elevated or non-suppressed serum parathyroid hormone (PTH)\
-    \ level in the setting of hypercalcemia (12, 28)."
-- id: "predisposes_to"
-  prefLabel: "predisposes_to"
-  altLabels:
-  - "predisposes to"
-  - "risk factor for"
+  rangeClass: "calcium_gluconate_iv"
+- id: "hypocalcemia_transitioned_to_oral_calcium"
+  prefLabel: "hypocalcemia transitioned to oral calcium carbonate and active vitamin\
+    \ D"
+  mapsToCoreRelation: "USES_TOOL"
+  domainClass: "postoperative_hypocalcemia"
+  rangeClass: "calcium_carbonate_oral"
+- id: "cervical_hematoma_requires_bedside_decompression"
+  prefLabel: "cervical hematoma requires immediate bedside decompression"
+  mapsToCoreRelation: "USES_TOOL"
+  domainClass: "cervical_hematoma_entity"
+  rangeClass: "bedside_decompression"
+- id: "rl_nerve_injury_complication_of_parathyroidectomy"
+  prefLabel: "permanent recurrent laryngeal nerve injury is a complication of parathyroidectomy"
   mapsToCoreRelation: "HAS_CONDITION"
-  domainClass: "alkaline_phosphatase"
-  rangeClass: "hungry_bone_syndrome"
-  evidenceQuote: "Several well-defined preoperative risk factors predispose patients\
-    \ to HBS, including severe and long-standing hyperparathyroidism, markedly elevated\
-    \ serum alkaline phosphatase reflecting high bone turnover, extensive preoperative\
-    \ skeletal disease and osteoporotic changes, concomitant vitamin D deficiency,\
-    \ and the presence of large parathyroid adenomas or multiglandular disease with\
-    \ substantial parathyroid hormone elevation (72, 73)."
+  domainClass: "parathyroidectomy"
+  rangeClass: "permanent_recurrent_laryngeal_nerve_injury"
+- id: "permanent_hypoparathyroidism_complication_of_parathyroidectomy"
+  prefLabel: "permanent hypoparathyroidism is a complication of parathyroidectomy"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "parathyroidectomy"
+  rangeClass: "permanent_hypoparathyroidism"
+- id: "parathyroidectomy_produces_lumbar_bmd_increase"
+  prefLabel: "successful parathyroidectomy produces 8–12% lumbar spine BMD increase"
+  mapsToCoreRelation: "PRODUCED_BY"
+  domainClass: "lumbar_spine_bmd_increase"
+  rangeClass: "parathyroidectomy"
+- id: "ai_assists_localization_accuracy"
+  prefLabel: "AI assists localization accuracy"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "artificial_intelligence_diagnostics"
+  rangeClass: "cervical_ultrasound"
+  evidenceQuote: "AI-assisted analysis of imaging modalities such as ultrasound and\
+    \ SPECT/CT may improve localization accuracy and help predict multiglandular disease."
+- id: "ai_predicts_multiglandular_disease"
+  prefLabel: "AI predicts multiglandular involvement"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "artificial_intelligence_diagnostics"
+  rangeClass: "multiglandular_hyperplasia"
+  evidenceQuote: "AI-assisted analysis of imaging modalities such as ultrasound and\
+    \ SPECT/CT may improve localization accuracy and help predict multiglandular disease."
+- id: "molecular_profiling_predicts_tumor_behavior"
+  prefLabel: "Molecular profiling predicts tumor behavior"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "molecular_profiling_parathyroid"
+  rangeClass: "parathyroid_carcinoma"
+  evidenceQuote: "Enhanced molecular profiling of parathyroid tissue, including genetic\
+    \ and epigenetic markers, may predict tumor behavior, identify hereditary syndromes\
+    \ earlier, and clarify the pathogenesis of atypical adenomas and carcinoma."
+- id: "thermal_ablation_alternative_to_surgery"
+  prefLabel: "Thermal ablation as non-surgical alternative"
+  mapsToCoreRelation: "SPECIALIZATION_OF"
+  domainClass: "image_guided_thermal_ablation"
+  rangeClass: "parathyroidectomy"
+  evidenceQuote: "For patients who are poor surgical candidates, image-guided thermal\
+    \ ablation techniques are under active investigation as potential non-surgical\
+    \ alternatives for localized disease."
+- id: "robotic_platforms_improve_remote_access"
+  prefLabel: "Robotic platforms improve remote-access outcomes"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "robotic_platforms_remote_access"
+  rangeClass: "remote_access_endoscopic_parathyroidectomy"
+  evidenceQuote: "The development of next-generation robotic platforms aim to improve\
+    \ ergonomics and outcomes in remote-access surgery."
+- id: "precision_medicine_encompasses_hpt_management"
+  prefLabel: "Precision medicine encompasses HPT management evolution"
+  mapsToCoreRelation: "PARENT_DOMAIN"
+  domainClass: "precision_medicine_endocrine_surgery"
+  rangeClass: "hyperparathyroidism"
+  evidenceQuote: "The evolution in the management of hyperparathyroidism from mandatory\
+    \ open exploration to image-guided, minimally invasive, and remote-access surgery\
+    \ represents a triumph of precision medicine in endocrine surgery."
+- id: "genomic_data_informs_treatment_algorithms"
+  prefLabel: "Genomic data informs tailored treatment algorithms"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "genomic_data_integration"
+  rangeClass: "hyperparathyroidism"
+  evidenceQuote: "Treatment algorithms are increasingly tailored, integrating genomic\
+    \ data, advanced imaging analytics, and a wider array of therapeutic modalities\
+    \ to optimize outcomes for every patient across the spectrum of hyperparathyroid\
+    \ disease."
+- id: "calcimimetics_redefine_shpt_surgical_role"
+  prefLabel: "Calcimimetics redefine surgical role in SHPT"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "calcimimetics"
+  rangeClass: "secondary_hyperparathyroidism"
+  evidenceQuote: "The discussion also extends to secondary hyperparathyroidism, where\
+    \ the role of surgery is being continually redefined against advances in pharmacotherapy\
+    \ with calcimimetics, demanding clearer guidelines on the timing of surgical referral."
 taxonomies:
 - domainId: "endocrinology"
   parentDomain: "medical"
   jsonLdType: "schema:MedicalSpecialty"
-  definition: "Endocrine and metabolic disorders including parathyroid gland dysfunction\
-    \ and calcium-phosphate homeostasis."
-- domainId: "endocrine_surgery"
-  parentDomain: "medical"
-  jsonLdType: "schema:MedicalSpecialty"
-  definition: "Surgical management of endocrine organs, including bilateral neck exploration,\
-    \ minimally invasive, and remote-access parathyroidectomy."
-- domainId: "nephrology"
-  parentDomain: "medical"
-  jsonLdType: "schema:MedicalSpecialty"
-  definition: "Renal medicine addressing chronic kidney disease, end-stage renal disease,\
-    \ kidney transplantation, and CKD-associated secondary and tertiary hyperparathyroidism."
-- domainId: "nuclear_medicine_imaging"
-  parentDomain: "medical"
-  jsonLdType: "schema:MedicalSpecialty"
-  definition: "Diagnostic imaging and nuclear medicine techniques for parathyroid\
-    \ localization, including cervical ultrasonography, 99mTc-sestamibi SPECT/CT,\
-    \ and fluorocholine PET/CT."
-- domainId: "parathyroid_pathology"
-  parentDomain: "medical:pathology"
-  jsonLdType: "schema:MedicalEntity"
-  definition: "Pathologic lesions of the parathyroid glands including solitary adenoma,\
-    \ multiglandular hyperplasia, and parathyroid carcinoma."
-- domainId: "calcium_phosphate_pharmacology"
-  parentDomain: "medical:pharmacology"
-  jsonLdType: "schema:DrugClass"
-  definition: "Pharmacological agents targeting calcium-phosphate homeostasis and\
-    \ PTH secretion, including calcimimetics, calcium salts, and active vitamin D."
+  definition: "Medical specialty dealing with hormonal disorders including hyperparathyroidism,\
+    \ diabetes, thyroid disease, and adrenal disorders."
 triples:
 - subject: "yp:pack_hyperparathyroidism-diagnosis-surgical-treatment-7bac5e07c4"
   predicate: "dc:subject"
@@ -1334,211 +2143,288 @@ triples:
   predicate: "dc:subject"
   object: "yp:entity_thyroid_and_parathyroid_surgery"
   literal: false
+- subject: "yp:entity_hyperparathyroidism"
+  predicate: "rdfs:comment"
+  object: "Hyperparathyroidism (HPT) is a complex endocrine disorder characterized\
+    \ by the dysregulated secretion of parathyroid hormone (PTH), leading to significant\
+    \ disruptions in calcium and phosphate homeostasis."
+  literal: true
+  lang: "en"
+  datatype: "rdf:langString"
+- subject: "yp:entity_parathyroid_hormone"
+  predicate: "yp:pred_drives"
+  object: "yp:entity_hypercalcemia"
+  literal: false
+- subject: "yp:entity_parathyroid_hormone"
+  predicate: "yp:pred_increases"
+  object: "yp:entity_bone_resorption"
+  literal: false
+- subject: "yp:entity_parathyroid_hormone"
+  predicate: "yp:pred_enhances"
+  object: "yp:entity_intestinal_calcium_absorption"
+  literal: false
+- subject: "yp:entity_parathyroid_hormone"
+  predicate: "yp:pred_promotes"
+  object: "yp:entity_renal_tubular_calcium_reabsorption"
+  literal: false
+- subject: "yp:entity_parathyroidectomy"
+  predicate: "rdfs:comment"
+  object: "Surgical intervention remains the only curative treatment for primary HPT\
+    \ and a crucial therapy for advanced secondary and tertiary disease."
+  literal: true
+  lang: "en"
+  datatype: "rdf:langString"
+- subject: "yp:entity_parathyroidectomy"
+  predicate: "yp:pred_curative_for"
+  object: "yp:entity_hyperparathyroidism"
+  literal: false
+- subject: "yp:entity_parathyroidectomy"
+  predicate: "yp:pred_cure_rate"
+  object: ">95%"
+  literal: true
+- subject: "yp:entity_bilateral_neck_exploration"
+  predicate: "rdfs:comment"
+  object: "Performed through a transverse cervical incision, BNE provides direct panoramic\
+    \ visualization of the central neck compartment enabling systematic identification\
+    \ of all parathyroid glands."
+  literal: true
+  lang: "en"
+  datatype: "rdf:langString"
+- subject: "yp:entity_bilateral_neck_exploration"
+  predicate: "rdfs:comment"
+  object: "BNE is the gold standard for cases of multiglandular hyperplasia, negative\
+    \ or discordant preoperative localization, familial HPT syndromes, and reoperative\
+    \ surgery."
+  literal: true
+  lang: "en"
+  datatype: "rdf:langString"
+- subject: "yp:entity_minimally_invasive_parathyroidectomy"
+  predicate: "rdfs:comment"
+  object: "The paradigm shift from traditional bilateral neck exploration to precision-focused,\
+    \ minimally invasive parathyroidectomy is enabled by advanced preoperative localization\
+    \ and intraoperative PTH monitoring."
+  literal: true
+  lang: "en"
+  datatype: "rdf:langString"
+- subject: "yp:entity_minimally_invasive_parathyroidectomy"
+  predicate: "rdfs:comment"
+  object: "For the majority of sporadic PHPT caused by a single pre-localized adenoma,\
+    \ MIP represents the contemporary standard of care predicated on precise preoperative\
+    \ imaging and IOPTH monitoring."
+  literal: true
+  lang: "en"
+  datatype: "rdf:langString"
+- subject: "yp:entity_parathyroid_adenoma"
+  predicate: "yp:pred_accounts_for_percentage"
+  object: "80-85% of PHPT cases"
+  literal: true
+  lang: "en"
+  datatype: "rdf:langString"
+- subject: "yp:entity_parathyroid_hyperplasia"
+  predicate: "yp:pred_accounts_for_percentage"
+  object: "10-15% of PHPT cases"
+  literal: true
+  lang: "en"
+  datatype: "rdf:langString"
 - subject: "yp:entity_primary_hyperparathyroidism"
-  predicate: "yp:pred_caused_by"
+  predicate: "yp:pred_has_cause"
   object: "yp:entity_parathyroid_adenoma"
   literal: false
 - subject: "yp:entity_primary_hyperparathyroidism"
-  predicate: "yp:pred_caused_by"
-  object: "yp:entity_parathyroid_hyperplasia"
-  literal: false
+  predicate: "yp:pred_prevalence_of_adenoma"
+  object: "80-85%"
+  literal: true
 - subject: "yp:entity_primary_hyperparathyroidism"
-  predicate: "yp:pred_caused_by"
-  object: "yp:entity_parathyroid_carcinoma"
-  literal: false
+  predicate: "yp:pred_prevalence_of_hyperplasia"
+  object: "10-15%"
+  literal: true
 - subject: "yp:entity_primary_hyperparathyroidism"
-  predicate: "yp:pred_differentiated_by"
-  object: "yp:entity_calcium_creatinine_clearance_ratio"
-  literal: false
-- subject: "yp:entity_primary_hyperparathyroidism"
-  predicate: "yp:pred_causes_condition"
-  object: "yp:entity_nephrolithiasis"
-  literal: false
-- subject: "yp:entity_primary_hyperparathyroidism"
-  predicate: "yp:pred_causes_condition"
-  object: "yp:entity_osteoporosis"
-  literal: false
-- subject: "yp:entity_primary_hyperparathyroidism"
-  predicate: "yp:pred_characterized_by_biomarker"
-  object: "yp:entity_parathyroid_hormone"
-  literal: false
-- subject: "yp:entity_primary_hyperparathyroidism"
-  predicate: "yp:pred_characterized_by_biomarker"
-  object: "yp:entity_serum_calcium"
-  literal: false
-- subject: "yp:entity_primary_hyperparathyroidism"
-  predicate: "yp:pred_characterized_by_biomarker"
-  object: "yp:entity_estimated_glomerular_filtration_rate"
-  literal: false
-- subject: "yp:entity_primary_hyperparathyroidism"
-  predicate: "yp:pred_characterized_by_biomarker"
-  object: "yp:entity_bone_mineral_density"
-  literal: false
-- subject: "yp:entity_normocalcemic_primary_hyperparathyroidism"
-  predicate: "yp:pred_progresses_to"
-  object: "yp:entity_primary_hyperparathyroidism"
-  literal: false
+  predicate: "yp:pred_has_pathognomonic_sign"
+  object: "persistent hypercalcemia with non-suppressed PTH"
+  literal: true
+  lang: "en"
+  datatype: "rdf:langString"
 - subject: "yp:entity_secondary_hyperparathyroidism"
-  predicate: "yp:pred_caused_by"
+  predicate: "yp:pred_has_cause"
   object: "yp:entity_chronic_kidney_disease"
   literal: false
 - subject: "yp:entity_secondary_hyperparathyroidism"
-  predicate: "yp:pred_caused_by"
+  predicate: "yp:pred_has_cause"
   object: "yp:entity_vitamin_d_deficiency"
   literal: false
 - subject: "yp:entity_secondary_hyperparathyroidism"
-  predicate: "yp:pred_progresses_to"
-  object: "yp:entity_tertiary_hyperparathyroidism"
-  literal: false
-- subject: "yp:entity_secondary_hyperparathyroidism"
-  predicate: "yp:pred_causes_condition"
-  object: "yp:entity_renal_osteodystrophy"
-  literal: false
-- subject: "yp:entity_secondary_hyperparathyroidism"
-  predicate: "yp:pred_causes_condition"
-  object: "yp:entity_calciphylaxis"
-  literal: false
-- subject: "yp:entity_secondary_hyperparathyroidism"
-  predicate: "yp:pred_characterized_by_biomarker"
-  object: "yp:entity_parathyroid_hormone"
-  literal: false
-- subject: "yp:entity_secondary_hyperparathyroidism"
-  predicate: "yp:pred_characterized_by_biomarker"
-  object: "yp:entity_vitamin_d_25_hydroxy"
-  literal: false
+  predicate: "yp:pred_has_pathognomonic_sign"
+  object: "elevated PTH with normal or low serum calcium"
+  literal: true
+  lang: "en"
+  datatype: "rdf:langString"
 - subject: "yp:entity_tertiary_hyperparathyroidism"
-  predicate: "yp:pred_differential_diagnosis_of"
-  object: "yp:entity_primary_hyperparathyroidism"
-  literal: false
-- subject: "yp:entity_tertiary_hyperparathyroidism"
-  predicate: "yp:pred_differentiated_by"
-  object: "yp:entity_kidney_transplantation"
-  literal: false
-- subject: "yp:entity_tertiary_hyperparathyroidism"
-  predicate: "yp:pred_differentiated_by"
-  object: "yp:entity_chronic_kidney_disease"
-  literal: false
-- subject: "yp:entity_familial_hypocalciuric_hypercalcemia"
-  predicate: "yp:pred_differential_diagnosis_of"
-  object: "yp:entity_primary_hyperparathyroidism"
-  literal: false
-- subject: "yp:entity_familial_hypocalciuric_hypercalcemia"
-  predicate: "yp:pred_differentiated_by"
-  object: "yp:entity_calcium_creatinine_clearance_ratio"
-  literal: false
-- subject: "yp:entity_vitamin_d_deficiency"
-  predicate: "yp:pred_predisposes_to"
-  object: "yp:entity_hungry_bone_syndrome"
-  literal: false
-- subject: "yp:entity_parathyroid_adenoma"
-  predicate: "yp:pred_localized_by"
-  object: "yp:entity_cervical_ultrasonography"
-  literal: false
-- subject: "yp:entity_parathyroid_adenoma"
-  predicate: "yp:pred_localized_by"
-  object: "yp:entity_technetium_99m_sestamibi_scintigraphy"
-  literal: false
-- subject: "yp:entity_parathyroid_adenoma"
-  predicate: "yp:pred_localized_by"
-  object: "yp:entity_fluorocholine_pet_ct"
-  literal: false
-- subject: "yp:entity_parathyroid_hyperplasia"
-  predicate: "yp:pred_localized_by"
-  object: "yp:entity_fluorocholine_pet_ct"
-  literal: false
-- subject: "yp:entity_osteoporosis"
-  predicate: "yp:pred_predisposes_to"
-  object: "yp:entity_hungry_bone_syndrome"
-  literal: false
-- subject: "yp:entity_hungry_bone_syndrome"
-  predicate: "yp:pred_characterized_by_biomarker"
-  object: "yp:entity_serum_phosphate"
-  literal: false
-- subject: "yp:entity_hungry_bone_syndrome"
-  predicate: "yp:pred_complication_of"
-  object: "yp:entity_parathyroidectomy"
-  literal: false
-- subject: "yp:entity_postoperative_hypocalcemia"
-  predicate: "yp:pred_complication_of"
-  object: "yp:entity_parathyroidectomy"
-  literal: false
-- subject: "yp:entity_postoperative_hypocalcemia"
-  predicate: "yp:pred_managed_with"
-  object: "yp:entity_calcium_gluconate_iv"
-  literal: false
-- subject: "yp:entity_postoperative_hypocalcemia"
-  predicate: "yp:pred_managed_with"
-  object: "yp:entity_oral_calcium_carbonate"
-  literal: false
-- subject: "yp:entity_postoperative_hypocalcemia"
-  predicate: "yp:pred_managed_with"
-  object: "yp:entity_active_vitamin_d"
-  literal: false
-- subject: "yp:entity_cervical_hematoma"
-  predicate: "yp:pred_complication_of"
-  object: "yp:entity_parathyroidectomy"
-  literal: false
-- subject: "yp:entity_recurrent_laryngeal_nerve_injury"
-  predicate: "yp:pred_complication_of"
-  object: "yp:entity_parathyroidectomy"
-  literal: false
-- subject: "yp:entity_permanent_hypoparathyroidism"
-  predicate: "yp:pred_complication_of"
-  object: "yp:entity_parathyroidectomy"
-  literal: false
-- subject: "yp:entity_alkaline_phosphatase"
-  predicate: "yp:pred_predisposes_to"
-  object: "yp:entity_hungry_bone_syndrome"
-  literal: false
-- subject: "yp:entity_cervical_ultrasonography"
-  predicate: "yp:pred_first_line_before"
-  object: "yp:entity_fluorocholine_pet_ct"
-  literal: false
-- subject: "yp:entity_technetium_99m_sestamibi_scintigraphy"
-  predicate: "yp:pred_first_line_before"
-  object: "yp:entity_fluorocholine_pet_ct"
-  literal: false
-- subject: "yp:entity_parathyroidectomy"
-  predicate: "yp:pred_treats_condition"
-  object: "yp:entity_primary_hyperparathyroidism"
-  literal: false
-- subject: "yp:entity_parathyroidectomy"
-  predicate: "yp:pred_treats_condition"
+  predicate: "yp:pred_develops_from"
   object: "yp:entity_secondary_hyperparathyroidism"
   literal: false
-- subject: "yp:entity_parathyroidectomy"
-  predicate: "yp:pred_treats_condition"
-  object: "yp:entity_tertiary_hyperparathyroidism"
-  literal: false
-- subject: "yp:entity_parathyroidectomy"
-  predicate: "yp:pred_achieves_outcome"
-  object: "yp:entity_biochemical_cure"
-  literal: false
-- subject: "yp:entity_bilateral_neck_exploration"
-  predicate: "yp:pred_indicated_for"
-  object: "yp:entity_parathyroid_hyperplasia"
-  literal: false
-- subject: "yp:entity_minimally_invasive_parathyroidectomy"
-  predicate: "yp:pred_indicated_for"
-  object: "yp:entity_parathyroid_adenoma"
-  literal: false
-- subject: "yp:entity_minimally_invasive_parathyroidectomy"
-  predicate: "yp:pred_guided_by"
-  object: "yp:entity_intraoperative_pth_monitoring"
-  literal: false
+- subject: "yp:entity_tertiary_hyperparathyroidism"
+  predicate: "yp:pred_arises_from"
+  object: "prolonged secondary hyperparathyroidism"
+  literal: true
+  lang: "en"
+  datatype: "rdf:langString"
+- subject: "yp:entity_tertiary_hyperparathyroidism"
+  predicate: "rdfs:comment"
+  object: "THPT represents autonomous parathyroid overactivity that persists or develops\
+    \ after restoration of normal renal function, typically following kidney transplantation."
+  literal: true
+  lang: "en"
+  datatype: "rdf:langString"
+- subject: "yp:entity_normocalcemic_primary_hyperparathyroidism"
+  predicate: "rdfs:comment"
+  object: "NPHPT is characterized by persistently elevated PTH levels in the setting\
+    \ of consistently normal serum calcium concentrations after excluding secondary\
+    \ causes such as vitamin D deficiency, CKD, or medications."
+  literal: true
+  lang: "en"
+  datatype: "rdf:langString"
+- subject: "yp:entity_familial_hypocalciuric_hypercalcemia"
+  predicate: "yp:pred_excluded_by"
+  object: "low CCCR (<0.01)"
+  literal: true
+  lang: "en"
+  datatype: "rdf:langString"
 - subject: "yp:entity_focused_parathyroidectomy"
-  predicate: "yp:pred_indicated_for"
-  object: "yp:entity_parathyroid_adenoma"
-  literal: false
+  predicate: "yp:pred_incision_size"
+  object: "2-3 cm unilateral"
+  literal: true
+  lang: "en"
+  datatype: "rdf:langString"
+- subject: "yp:entity_iothp_monitoring"
+  predicate: "rdfs:comment"
+  object: "A decrease of ≥50% from baseline PTH at 10 minutes post-excision reliably\
+    \ confirms that all hypersecreting tissue has been removed."
+  literal: true
+  lang: "en"
+  datatype: "rdf:langString"
+- subject: "yp:entity_iothp_monitoring"
+  predicate: "yp:pred_success_criterion"
+  object: "≥50% PTH drop at 10 minutes post-excision"
+  literal: true
+  lang: "en"
+  datatype: "rdf:langString"
+- subject: "yp:entity_iothp_monitoring"
+  predicate: "yp:pred_failure_indication"
+  object: "presence of additional hyperfunctioning glands requiring extended exploration"
+  literal: true
+  lang: "en"
+  datatype: "rdf:langString"
+- subject: "yp:entity_endoscopic_parathyroidectomy"
+  predicate: "yp:pred_advantage"
+  object: "no visible neck scar"
+  literal: true
+  lang: "en"
+  datatype: "rdf:langString"
 - subject: "yp:entity_radio_guided_parathyroidectomy"
-  predicate: "yp:pred_guided_by"
-  object: "yp:entity_technetium_99m_sestamibi_scintigraphy"
-  literal: false
-- subject: "yp:entity_calcimimetic"
-  predicate: "yp:pred_treats_condition"
-  object: "yp:entity_hyperparathyroidism"
-  literal: false
-- subject: "yp:entity_calcium_gluconate_iv"
-  predicate: "yp:pred_first_line_before"
-  object: "yp:entity_oral_calcium_carbonate"
-  literal: false
+  predicate: "yp:pred_valuable_in"
+  object: "ectopic glands or reoperative necks"
+  literal: true
+  lang: "en"
+  datatype: "rdf:langString"
+- subject: "yp:entity_calcimimetics"
+  predicate: "rdfs:comment"
+  object: "Calcimimetics are recommended in clinical practice to suppress excessive\
+    \ parathyroid hormone secretion and correct hypercalcemia, particularly beneficial\
+    \ for patients with persistent biochemical abnormalities and advanced disease."
+  literal: true
+  lang: "en"
+  datatype: "rdf:langString"
+- subject: "yp:entity_skeletal_resistance_to_pth"
+  predicate: "rdfs:comment"
+  object: "Some patients experience spontaneous resolution of hyperparathyroidism\
+    \ within the first-year post-transplant as the skeletal resistance to PTH improves\
+    \ and calcium homeostasis normalizes."
+  literal: true
+  lang: "en"
+  datatype: "rdf:langString"
+- subject: "yp:entity_conservative_management_framework"
+  predicate: "rdfs:comment"
+  object: "Contemporary management of hyperparathyroidism encompasses standardized\
+    \ conservative and medical treatment strategies for patients who are ineligible\
+    \ for parathyroidectomy or decline surgical resection, focusing on skeletal protection,\
+    \ bone mineral density preservation and improvement, and normalization of abnormal\
+    \ calcium and parathyroid hormone levels."
+  literal: true
+  lang: "en"
+  datatype: "rdf:langString"
+- subject: "yp:entity_hungry_bone_syndrome"
+  predicate: "rdfs:comment"
+  object: "A transient but potentially severe metabolic disorder characterized by\
+    \ rapid and robust skeletal remineralization after the abrupt correction of chronic\
+    \ hyperparathyroidism."
+  literal: true
+- subject: "yp:entity_hungry_bone_syndrome"
+  predicate: "schema:sign"
+  object: "concurrent hypocalcemia, hypophosphatemia, variable hypomagnesemia, and\
+    \ suppressed parathyroid hormone levels during the early postoperative period"
+  literal: true
+- subject: "yp:entity_cervical_hematoma_entity"
+  predicate: "rdfs:comment"
+  object: "A rapidly expanding cervical hematoma constitutes a surgical emergency\
+    \ requiring immediate bedside decompression and operative evacuation."
+  literal: true
+- subject: "yp:entity_artificial_intelligence_diagnostics"
+  predicate: "rdfs:comment"
+  object: "AI applied to preoperative imaging and clinical data holds promise for\
+    \ improving localization accuracy and predicting multiglandular involvement in\
+    \ hyperparathyroidism."
+  literal: true
+- subject: "yp:entity_molecular_profiling_parathyroid"
+  predicate: "rdfs:comment"
+  object: "Enhanced molecular profiling including genetic and epigenetic markers may\
+    \ predict tumor behavior, identify hereditary syndromes earlier, and clarify pathogenesis\
+    \ of atypical adenomas and carcinoma."
+  literal: true
+- subject: "yp:entity_image_guided_thermal_ablation"
+  predicate: "rdfs:comment"
+  object: "Under active investigation as a potential non-surgical alternative for\
+    \ localized hyperparathyroid disease in patients who are poor surgical candidates;\
+    \ long-term efficacy data are awaited."
+  literal: true
+- subject: "yp:entity_tertiary_hyperparathyroidism_surgical_indication"
+  predicate: "rdfs:comment"
+  object: "Operative intervention for THPT is indicated when autonomous PTH secretion\
+    \ persists for more than one year after a successful kidney transplant in patients\
+    \ who also demonstrate additional clinical or biochemical features including hypophosphatemia,\
+    \ low bone mineral density or severe osteopenia, fatigue, pruritus, bone pain,\
+    \ peptic ulcer disease, or nephrocalcinosis."
+  literal: true
+  lang: "en"
+  datatype: "rdf:langString"
+- subject: "yp:entity_secondary_hyperparathyroidism_surgical_indication"
+  predicate: "rdfs:comment"
+  object: "Operative intervention for SHPT is generally indicated when medical management\
+    \ fails to control severe biochemical abnormalities, progressive hypercalcemia\
+    \ or hyperphosphatemia despite optimal therapy, or when complications such as\
+    \ calciphylaxis, severe bone pain, fractures, or extensive vascular calcifications\
+    \ develop."
+  literal: true
+  lang: "en"
+  datatype: "rdf:langString"
+- subject: "yp:entity_thpt_vs_phpt_differential"
+  predicate: "rdfs:comment"
+  object: "While biochemical testing alone fails to differentiate these two conditions,\
+    \ the presence of a prolonged clinical history of chronic kidney disease, long-term\
+    \ secondary hyperparathyroidism, or prior renal transplantation serves as the\
+    \ definitive clinical clue to establish the diagnosis of tertiary hyperparathyroidism."
+  literal: true
+  lang: "en"
+  datatype: "rdf:langString"
+- subject: "yp:entity_surgical_cure_phpt"
+  predicate: "rdfs:comment"
+  object: "Defined by normocalcemia lasting at least six months; cure rates exceed\
+    \ 95% in initial operations at high-volume centers."
+  literal: true
+- subject: "yp:entity_permanent_recurrent_laryngeal_nerve_injury"
+  predicate: "rdfs:comment"
+  object: "Occurs in less than 1–2% of cases when performed by experienced surgeons."
+  literal: true
+- subject: "yp:entity_permanent_hypoparathyroidism"
+  predicate: "rdfs:comment"
+  object: "Occurs in less than 1–2% of cases when performed by experienced surgeons."
+  literal: true
