@@ -7,7 +7,7 @@ This repository contains declarative, machine-verifiable **neuro-symbolic AI** c
 ## 1. What the `.ypipe` Files Are
 
 Each `<slug>/` directory is a standalone neuro-symbolic KnowledgeModule pack:
-- `<slug>/<slug>.knowledgemodule.ypipe` (`kind: KnowledgeModule`, [Schema](https://ypipe.com/schema/knowledgemodule/knowledgemodule.schema.json)) — Module contract: input `parameters` (types, units, half-open `[min, max)` intervals, formulas), `outputs`, `sub_intents`, `diagnoses`, `citation` (DOI/PMID/license), `governance`, and `runtime` metadata.
+- `<slug>/<slug>.knowledgemodule.ypipe` (`kind: KnowledgeModule`, [Schema](https://ypipe.com/schema/knowledgemodule/knowledgemodule.schema.json)) — Module contract: input `parameters` (types, units, half-open `[min, max)` intervals, formulas), `outputs`, `sub_intents` (`scope` entity applicability guard, `triggerConditions` acyclic upstream activation DAG, `requiredParameters`, `optionalParameters` -> `EXCLUDED` | `DORMANT` | `INCOMPLETE` | `MATCHED`), `diagnoses`, `citation` (DOI/PMID/license), `governance`, and `runtime` metadata.
 - `<slug>/<slug>.rules.ypipe` (`kind: KnowledgeModuleRules`, [Schema](https://ypipe.com/schema/knowledgemodule/rules.schema.json)) — Prioritized symbolic Datalog decision rules, exclusions, and verbatim source quotes.
 - `<slug>/<slug>.triples.ypipe` (`kind: KnowledgeModuleTriples`, [Schema](https://ypipe.com/schema/knowledgemodule/triples.schema.json)) — RDF/SKOS domain ontology entities, terminology codes, taxonomies, and `CoreRelation`-grounded triples.
 - `<slug>/<slug>.provenance.ypipe` (`kind: KnowledgeModuleProvenance`, [Schema](https://ypipe.com/schema/knowledgemodule/provenance.schema.json)) — Upstream publication, licensing, and extraction provenance.

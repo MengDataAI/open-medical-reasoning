@@ -10,7 +10,7 @@ Use this skill whenever a user asks about a clinical study, guideline threshold,
 ## Core Rule
 
 1. **What `.knowledgemodule.ypipe`, `.rules.ypipe`, and `.triples.ypipe` represent:**
-   - `.knowledgemodule.ypipe`: Typed parameter schemas, units, half-open `[min, max)` lab intervals, algebraic formulas, outputs, sub-intents, and DOI/PMID provenance.
+   - `.knowledgemodule.ypipe`: Typed parameter schemas, units, half-open `[min, max)` lab intervals, algebraic formulas, outputs, `sub_intents` (`scope`, `triggerConditions`, `requiredParameters`, `optionalParameters`), and DOI/PMID provenance.
    - `.rules.ypipe`: Stratified deterministic Datalog decision rules with verbatim evidence quotes.
    - `.triples.ypipe`: RDF/SKOS clinical entities, terminology codes, taxonomies, and `CoreRelation`-grounded triples.
 2. **Never simulate rules in prose:** Never evaluate `.rules.ypipe` cutoffs, exclusions, unit conversions, or formulas manually in conversational prose. Deterministic reproducibility requires executing the compiled KnowledgeModule in **YPipe**.

@@ -82,6 +82,22 @@ Each top-level `<slug>/` directory is a **self-contained, independently deployab
 - `<slug>/structureddetails.md` — Structured human-readable index tables covering identifiers (PMID/DOI), classification areas, keywords, target diagnoses/conditions, thresholds, and direct links to `./<slug>.rules.ypipe`.
 - `<slug>/LICENSE` & `<slug>/NOTICE` — Full verbatim module license text, copyright notice, attribution, modifications statement, and risk disclaimer.
 
+## KnowledgeModule `.ypipe` Schema & `sub_intents` Execution Reference (For AI Agents & Developers)
+
+Every KnowledgeModule (`apiVersion: "ypipe.com/v2"`) validates against the canonical Draft 2020-12 JSON Schemas hosted at [`https://ypipe.com/schema/knowledgemodule/`](https://ypipe.com/schema/knowledgemodule/knowledgemodule.schema.json):
+
+| Property / Block | Location | Role & Deterministic Runtime Semantics |
+| --- | --- | --- |
+| `spec.parameters.<key>` | `.knowledgemodule.ypipe` | Typed input slot (`number` \| `string` \| `boolean`), canonical `unit`, GraalJS `formula` for computed metrics, half-open `[min, max)` `ranges` (`min <= value < max`), closed `enum` values with `synonyms`, and Schema.org / `loinc:` / `sctid:` / `mesh:` / `wd:` `grounding`. |
+| `spec.outputs.<key>` | `.knowledgemodule.ypipe` | Typed conclusion predicate derived by `rules[].then.predicate`, grounded via `specializationOf` (`verdict`, `alert`, `status`, `condition`, `recommendation`, `goal_trigger`). |
+| `spec.sub_intents[].name` | `.knowledgemodule.ypipe` | Unique `lower_snake_case` sub-question identifier referenced by `rules[].intent`. |
+| `spec.sub_intents[].specializationOf` | `.knowledgemodule.ypipe` | Root `system_intent` (`reasoning_assess`, `action_directive`, `synthesis_directive`, `rule_directive`, `fact_statement`, etc.) or parent `sub_intent.name` in the same module. |
+| `spec.sub_intents[].scope` | `.knowledgemodule.ypipe` | Entity/context applicability guard (e.g. `{ postmenopausal_female: true }`). Omitted on primary entry `sub_intents`; contradicting `scope` evaluates the sub-intent to **`EXCLUDED`**. |
+| `spec.sub_intents[].triggerConditions` | `.knowledgemodule.ypipe` | Acyclic upstream activation guard forming a DAG across `sub_intents`. Empty/omitted on entry-point `sub_intents` (always active). Non-empty maps (e.g. `{ diagnostic_verdict: "phpt_confirmed" }` or `{ egfr_range: "under_60" }`) keep downstream `sub_intents` **`DORMANT`** until upstream facts match (or upstream has not falsified the trigger and a sub-intent-specific slot is provided). |
+| `spec.sub_intents[].requiredParameters` | `.knowledgemodule.ypipe` | Mandatory slots once the `sub_intent` is active and in-scope; missing slots evaluate the active sub-intent to **`INCOMPLETE`** and populate `missingInputs` for Safe Abstention / conversational gap-filling (`DORMANT` and `EXCLUDED` intents never pollute `missingInputs`). |
+| `spec.sub_intents[].optionalParameters` | `.knowledgemodule.ypipe` | Supplemental slots consumed by rules in the `sub_intent` that refine conclusions without blocking completeness. |
+| `rules[]` | `.rules.ypipe` | Stratified forward-chaining rules (`priority: 30` exclusions/constraints -> `20` positive inferences -> `10` fallbacks/procedures) with verbatim `evidence.quote` provenance. |
+
 ## REUSE-Compliant Multi-License & Standalone Module Governance
 
 This repository follows a **REUSE 3.x compliant umbrella + standalone per-module SPDX multi-license layout** (see [`LICENSE`](./LICENSE), [`NOTICE`](./NOTICE), and [`LICENSES/`](./LICENSES/)):
