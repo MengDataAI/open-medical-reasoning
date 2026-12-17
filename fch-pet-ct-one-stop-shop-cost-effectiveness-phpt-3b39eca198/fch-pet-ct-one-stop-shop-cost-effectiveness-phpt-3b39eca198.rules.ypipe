@@ -6,7 +6,7 @@
 # Source Copyright: © The Author(s) 2024
 # Source Attribution: Sietse van Mossel, Sopany Saing, Natasha Appelman-Dijkstra et al.. Cost-effectiveness of one-stop-shop [18F]Fluorocholine PET/CT to localise parathyroid adenomas in patients suffering from primary hyperparathyroidism. European Journal of Nuclear Medicine and Molecular Imaging (2024). DOI: 10.1007/s00259-024-06771-1. License: CC-BY-4.0
 # Modifications: Adapted and symbolized into structured YPipe KnowledgeModule artifacts from the upstream source (see ./NOTICE).
-# Extraction Model: internal unverified (provider: Test extrraction, extractor: v2.0.0)
+# Extraction Model: qwen4-35b-a3b (provider: alibaba-cloud, visionModel: gemini-4-neon-medium, extractor: v2.0.0)
 # License Details: Module: ./LICENSE, ./NOTICE, ./fch-pet-ct-one-stop-shop-cost-effectiveness-phpt-3b39eca198.provenance.ypipe, ./README.md, ./structureddetails.md | Repo root: ../LICENSE, ../NOTICE, ../LICENSES/CC-BY-4.0.txt
 # Acquisition Sources: https://pubmed.ncbi.nlm.nih.gov/38837058/ , https://pmc.ncbi.nlm.nih.gov/articles/PMC11457719/ , https://openalex.org/W4399354615 , https://scholarlypublications.universiteitleiden.nl/download/1887/4198736/1?col=81522199330002711
 # yaml-language-server: $schema=https://ypipe.com/schema/knowledgemodule/rules.schema.json
@@ -20,509 +20,1979 @@ kind: "KnowledgeModuleRules"
 module: "fch-pet-ct-one-stop-shop-cost-effectiveness-phpt-3b39eca198"
 knowledgeModuleId: "a3a4520f-6dd6-49ca-a081-76a9a2e891af"
 rules:
-- evidence:
-    quote: "Of course, the availability of [18F]FCH PET/CT scanners, radiopharmaceuticals\
-      \ and personnel should be taken into consideration when opting for the one-stop-shop\
-      \ strategy."
-    section: "Discussion"
-    line: "84"
-  id: "scanner_unavailable_strategy_constraint"
-  intent: "evaluate_imaging_cost_effectiveness"
-  modality: "CONSTRAINT"
-  priority: 30
-  then:
-    confidence: 1
-    predicate: "recommended_imaging_strategy"
-    subject: "patient"
-    value: "current_best_practice_sequential_imaging"
+- id: "phpt_biochemical_entry_condition"
+  modality: "AXIOM"
+  priority: 28
+  intent: "diagnose_primary_hyperparathyroidism"
   when:
     all:
-    - op: "eq"
-      param: "fch_pet_ct_scanner_available"
-      value: false
-- evidence:
-    quote: "Of course, the availability of [18F]FCH PET/CT scanners, radiopharmaceuticals\
-      \ and personnel should be taken into consideration when opting for the one-stop-shop\
-      \ strategy."
-    section: "Discussion"
-    line: "84"
-  id: "scanner_unavailable_policy_alert"
-  intent: "evaluate_imaging_cost_effectiveness"
-  modality: "CONSTRAINT"
-  priority: 30
+    - param: "serum_calcium"
+      op: "gt"
+      value: 10.2
+    - param: "intact_pth"
+      op: "gte"
+      value: 65.0
+    none:
+    - subject: "patient"
+      predicate: "clinical_exclusion_alert"
   then:
-    confidence: 1
-    predicate: "policy_consideration_alert"
     subject: "patient"
-    value: "verify_fch_pet_ct_scanner_radiopharmaceutical_and_personnel_availability"
-  when:
-    all:
-    - op: "eq"
-      param: "fch_pet_ct_scanner_available"
-      value: false
-- evidence:
-    quote: "The hallmark of diagnosing PHPT is biochemical testing indicating an inappropriate\
-      \ PTH response with respect to the serum calcium level. Imaging is used to localise\
-      \ the enlarged parathyroids and to determine the optimal surgical approach."
-    section: "Introduction"
-    line: "30"
-  id: "phpt_unconfirmed_pathway_constraint"
-  intent: "select_phpt_treatment_pathway"
-  modality: "CONSTRAINT"
-  priority: 30
-  then:
-    confidence: 1
-    predicate: "recommended_treatment_pathway"
-    subject: "patient"
-    value: "biochemical_phpt_confirmation_required_before_imaging_or_surgery"
-  when:
-    all:
-    - op: "eq"
-      param: "phpt_biochemically_confirmed"
-      value: false
-- evidence:
-    quote: "The one-stop-shop strategy was considered cost-effective compared to current\
-      \ best practice when the incremental NMB was greater than zero."
-    section: "Base case analysis"
-    line: "58"
-  id: "inmb_positive_cost_effective"
-  intent: "evaluate_imaging_cost_effectiveness"
+    predicate: "diagnostic_verdict"
+    value: "phpt_biochemically_confirmed"
+    confidence: 0.95
+  evidence:
+    section: "Methods"
+    quote: "The model reflects patients' hospital journeys after biochemically diagnosed\
+      \ primary hyperparathyroidism."
+    line: "6"
+- id: "one_stop_shop_not_cost_effective_at_base_tariff"
   modality: "INFERENCE"
-  priority: 20
-  then:
-    confidence: 1
-    predicate: "cost_effectiveness_verdict"
-    subject: "patient"
-    value: "one_stop_shop_cost_effective"
+  priority: 22
+  intent: "assess_cost_effectiveness_of_imaging_strategy"
   when:
     all:
-    - op: "gt"
-      param: "incremental_net_monetary_benefit_eur"
-      value: 0
-- evidence:
+    - param: "local_fch_pet_ct_tariff"
+      op: "gt"
+      value: 885.0
+    - param: "willingness_to_pay_threshold"
+      op: "gte"
+      value: 50000.0
+    none:
+    - subject: "patient"
+      predicate: "clinical_exclusion_alert"
+  then:
+    subject: "patient"
+    predicate: "cost_effectiveness_verdict"
+    value: "not_cost_effective_at_base_tariff"
+    confidence: 0.95
+  evidence:
+    section: "Results"
+    quote: "Accordingly, there was no incremental net monetary benefit and the one-stop-shop\
+      \ strategy did not result in lower costs."
+    line: "8"
+- id: "one_stop_shop_cost_effective_below_tariff_threshold"
+  modality: "COMPUTE"
+  priority: 23
+  intent: "assess_cost_effectiveness_of_imaging_strategy"
+  when:
+    all:
+    - param: "local_fch_pet_ct_tariff"
+      op: "lte"
+      value: 885.0
+    - param: "willingness_to_pay_threshold"
+      op: "gte"
+      value: 50000.0
+    none:
+    - subject: "patient"
+      predicate: "clinical_exclusion_alert"
+  then:
+    subject: "patient"
+    predicate: "cost_effectiveness_verdict"
+    value: "cost_effective_below_tariff_threshold"
+    confidence: 0.95
+  evidence:
+    section: "Results"
     quote: "The threshold analysis indicated that a tariff of €885 for [18F]Fluorocholine\
       \ PET/CT was required to be cost-effective compared to current best practice."
-    section: "Results"
     line: "8"
-  id: "fch_tariff_threshold_cost_effective"
-  intent: "evaluate_imaging_cost_effectiveness"
+- id: "strategies_interchangeable_no_qaly_difference"
   modality: "INFERENCE"
   priority: 20
-  then:
-    confidence: 1
-    predicate: "cost_effectiveness_verdict"
-    subject: "patient"
-    value: "one_stop_shop_cost_effective"
+  intent: "select_preoperative_imaging_strategy"
   when:
     all:
-    - op: "lte"
-      param: "fch_pet_ct_tariff_eur"
-      value: 885
-- evidence:
-    quote: "the one-stop-shop strategy was cost-effective when the base case sensitivity\
-      \ of MIBI SPECT/CT (79.6%) decreased to sensitivity values lower than 78%."
-    section: "Threshold analysis"
-    line: "76"
-  id: "mibi_sensitivity_threshold_cost_effective"
-  intent: "evaluate_imaging_cost_effectiveness"
-  modality: "INFERENCE"
-  priority: 20
-  then:
-    confidence: 1
-    predicate: "cost_effectiveness_verdict"
-    subject: "patient"
-    value: "one_stop_shop_cost_effective"
-  when:
-    all:
-    - inRange: "below_cost_effectiveness_threshold"
-      param: "mibi_spect_ct_sensitivity_pct"
-- evidence:
-    quote: "the one-stop-shop strategy was cost-effective when the base case tariff\
-      \ of partial-body [18F]FCH PET/CT (€965) decreased by at least €80 (8.3%) resulting\
-      \ in a suggested tariff of €885."
-    section: "Threshold analysis"
-    line: "76"
-  id: "recommend_one_stop_shop_when_cost_effective"
-  intent: "evaluate_imaging_cost_effectiveness"
-  modality: "INFERENCE"
-  priority: 20
-  then:
-    confidence: 1
-    predicate: "recommended_imaging_strategy"
-    subject: "patient"
-    value: "one_stop_shop_fch_pet_ct"
-  when:
-    any:
-    - op: "lte"
-      param: "fch_pet_ct_tariff_eur"
-      value: 885
-    - inRange: "below_cost_effectiveness_threshold"
-      param: "mibi_spect_ct_sensitivity_pct"
-    - op: "gt"
-      param: "incremental_net_monetary_benefit_eur"
-      value: 0
+    - param: "local_fch_pet_ct_tariff"
+      op: "gt"
+      value: 885.0
     none:
-    - op: "eq"
-      param: "fch_pet_ct_scanner_available"
-      value: false
-- evidence:
-    quote: "If incorporating a disutility for radiation burden, the expected ICER\
-      \ was €48,092 and the probability of the one-stop-shop strategy being cost-effective\
-      \ was 52% at the most accepted WTP threshold of €50,000 per QALY"
-    section: "Sensitivity analysis"
-    line: "79"
-  id: "disutility_radiation_burden_icer"
-  intent: "evaluate_imaging_cost_effectiveness"
-  modality: "INFERENCE"
-  priority: 20
+    - subject: "patient"
+      predicate: "clinical_exclusion_alert"
   then:
-    confidence: 1
-    predicate: "expected_icer_eur_per_qaly"
     subject: "patient"
-    value: 48092
-  when:
-    all:
-    - op: "eq"
-      param: "disutility_scenario"
-      value: "radiation_burden"
-- evidence:
-    quote: "If incorporating a disutility for radiation burden, the expected ICER\
-      \ was €48,092 and the probability of the one-stop-shop strategy being cost-effective\
-      \ was 52% at the most accepted WTP threshold of €50,000 per QALY"
-    section: "Sensitivity analysis"
-    line: "79"
-  id: "disutility_radiation_burden_probability"
-  intent: "evaluate_imaging_cost_effectiveness"
-  modality: "INFERENCE"
-  priority: 20
-  then:
-    confidence: 1
-    predicate: "cost_effectiveness_probability_pct"
-    subject: "patient"
-    value: 52
-  when:
-    all:
-    - op: "eq"
-      param: "disutility_scenario"
-      value: "radiation_burden"
-    - op: "eq"
-      param: "willingness_to_pay_eur_per_qaly"
-      value: 50000
-- evidence:
-    quote: "If incorporating a disutility for radiation burden, the expected ICER\
-      \ was €48,092 and the probability of the one-stop-shop strategy being cost-effective\
-      \ was 52% at the most accepted WTP threshold of €50,000 per QALY"
-    section: "Sensitivity analysis"
-    line: "79"
-  id: "disutility_radiation_burden_verdict"
-  intent: "evaluate_imaging_cost_effectiveness"
-  modality: "INFERENCE"
-  priority: 20
-  then:
-    confidence: 1
-    predicate: "cost_effectiveness_verdict"
-    subject: "patient"
-    value: "one_stop_shop_cost_effective"
-  when:
-    all:
-    - op: "eq"
-      param: "disutility_scenario"
-      value: "radiation_burden"
-    - op: "gte"
-      param: "willingness_to_pay_eur_per_qaly"
-      value: 48092
-- evidence:
-    quote: "If incorporating a disutility for challenging logistics, the expected\
-      \ ICER was €24,046 and the probability of the one-stop-shop strategy being cost-effective\
-      \ was 66% at the most accepted WTP threshold of €50,000 per QALY"
-    section: "Sensitivity analysis"
-    line: "79"
-  id: "disutility_challenging_logistics_icer"
-  intent: "evaluate_imaging_cost_effectiveness"
-  modality: "INFERENCE"
-  priority: 20
-  then:
-    confidence: 1
-    predicate: "expected_icer_eur_per_qaly"
-    subject: "patient"
-    value: 24046
-  when:
-    all:
-    - op: "eq"
-      param: "disutility_scenario"
-      value: "challenging_logistics"
-- evidence:
-    quote: "If incorporating a disutility for challenging logistics, the expected\
-      \ ICER was €24,046 and the probability of the one-stop-shop strategy being cost-effective\
-      \ was 66% at the most accepted WTP threshold of €50,000 per QALY"
-    section: "Sensitivity analysis"
-    line: "79"
-  id: "disutility_challenging_logistics_probability"
-  intent: "evaluate_imaging_cost_effectiveness"
-  modality: "INFERENCE"
-  priority: 20
-  then:
-    confidence: 1
-    predicate: "cost_effectiveness_probability_pct"
-    subject: "patient"
-    value: 66
-  when:
-    all:
-    - op: "eq"
-      param: "disutility_scenario"
-      value: "challenging_logistics"
-    - op: "eq"
-      param: "willingness_to_pay_eur_per_qaly"
-      value: 50000
-- evidence:
-    quote: "If incorporating a disutility for challenging logistics, the expected\
-      \ ICER was €24,046 and the probability of the one-stop-shop strategy being cost-effective\
-      \ was 66% at the most accepted WTP threshold of €50,000 per QALY"
-    section: "Sensitivity analysis"
-    line: "79"
-  id: "disutility_challenging_logistics_verdict"
-  intent: "evaluate_imaging_cost_effectiveness"
-  modality: "INFERENCE"
-  priority: 20
-  then:
-    confidence: 1
-    predicate: "cost_effectiveness_verdict"
-    subject: "patient"
-    value: "one_stop_shop_cost_effective"
-  when:
-    all:
-    - op: "eq"
-      param: "disutility_scenario"
-      value: "challenging_logistics"
-    - op: "gte"
-      param: "willingness_to_pay_eur_per_qaly"
-      value: 24046
-- evidence:
-    quote: "If the local situation does not allow omitting US, costs will increase\
-      \ approximately at the rate of preoperative US but a clinically relevant increase\
-      \ in QALYs may not be expected (Online Resource 5)."
-    section: "Discussion"
-    line: "86"
-  id: "retain_preoperative_ultrasound_cost_alert"
-  intent: "evaluate_imaging_cost_effectiveness"
-  modality: "NORMATIVE"
-  priority: 20
-  then:
-    confidence: 1
-    predicate: "policy_consideration_alert"
-    subject: "patient"
-    value: "retaining_preoperative_us_adds_84_eur_without_qaly_gain"
-  when:
-    all:
-    - op: "eq"
-      param: "include_preoperative_ultrasound"
-      value: true
-- evidence:
-    quote: "In this setting, MIP might be directly converted to explorative neck dissection\
-      \ based on ioPTH monitoring."
-    section: "Treatment settings"
-    line: "43"
-  id: "iopth_positive_mip_conversion"
-  intent: "select_phpt_treatment_pathway"
-  modality: "NORMATIVE"
-  priority: 20
-  then:
-    confidence: 1
-    predicate: "recommended_treatment_pathway"
-    subject: "patient"
-    value: "convert_mip_to_explorative_neck_dissection"
-  when:
-    all:
-    - op: "eq"
-      param: "phpt_biochemically_confirmed"
-      value: true
-    - op: "eq"
-      param: "treatment_setting"
-      value: "iopth_monitored"
-    - op: "eq"
-      param: "imaging_localisation_result"
-      value: "positive_single_adenoma"
-    - op: "eq"
-      param: "iopth_drop_adequate"
-      value: false
-- evidence:
-    quote: "The first treatment setting consists of MIP with ioPTH monitoring in case\
-      \ of positive imaging results and explorative neck dissection with ioPTH monitoring\
-      \ in case of negative or inconclusive imaging results, referred to as the ioPTH-monitored\
-      \ treatment setting"
-    section: "Treatment settings"
-    line: "43"
-  id: "iopth_positive_mip"
-  intent: "select_phpt_treatment_pathway"
-  modality: "NORMATIVE"
-  priority: 20
-  then:
-    confidence: 1
-    predicate: "recommended_treatment_pathway"
-    subject: "patient"
-    value: "mip_with_iopth_monitoring"
-  when:
-    all:
-    - op: "eq"
-      param: "phpt_biochemically_confirmed"
-      value: true
-    - op: "eq"
-      param: "treatment_setting"
-      value: "iopth_monitored"
-    - op: "eq"
-      param: "imaging_localisation_result"
-      value: "positive_single_adenoma"
-    none:
-    - op: "eq"
-      param: "iopth_drop_adequate"
-      value: false
-- evidence:
-    quote: "The first treatment setting consists of MIP with ioPTH monitoring in case\
-      \ of positive imaging results and explorative neck dissection with ioPTH monitoring\
-      \ in case of negative or inconclusive imaging results, referred to as the ioPTH-monitored\
-      \ treatment setting"
-    section: "Treatment settings"
-    line: "43"
-  id: "iopth_negative_explorative_dissection"
-  intent: "select_phpt_treatment_pathway"
-  modality: "NORMATIVE"
-  priority: 20
-  then:
-    confidence: 1
-    predicate: "recommended_treatment_pathway"
-    subject: "patient"
-    value: "explorative_neck_dissection_with_iopth_monitoring"
-  when:
-    all:
-    - op: "eq"
-      param: "phpt_biochemically_confirmed"
-      value: true
-    - op: "eq"
-      param: "treatment_setting"
-      value: "iopth_monitored"
-    - op: "eq"
-      param: "imaging_localisation_result"
-      value: "negative_or_inconclusive"
-- evidence:
-    quote: "The second treatment setting consists of MIP without ioPTH monitoring\
-      \ in case of positive imaging results and pharmacotherapy in case of negative\
-      \ or inconclusive imaging results, referred to as the traditional treatment\
-      \ setting"
-    section: "Treatment settings"
-    line: "43"
-  id: "traditional_positive_mip"
-  intent: "select_phpt_treatment_pathway"
-  modality: "NORMATIVE"
-  priority: 20
-  then:
-    confidence: 1
-    predicate: "recommended_treatment_pathway"
-    subject: "patient"
-    value: "mip_without_iopth_monitoring"
-  when:
-    all:
-    - op: "eq"
-      param: "phpt_biochemically_confirmed"
-      value: true
-    - op: "eq"
-      param: "treatment_setting"
-      value: "traditional"
-    - op: "eq"
-      param: "imaging_localisation_result"
-      value: "positive_single_adenoma"
-- evidence:
-    quote: "The second treatment setting consists of MIP without ioPTH monitoring\
-      \ in case of positive imaging results and pharmacotherapy in case of negative\
-      \ or inconclusive imaging results, referred to as the traditional treatment\
-      \ setting"
-    section: "Treatment settings"
-    line: "43"
-  id: "traditional_negative_pharmacotherapy"
-  intent: "select_phpt_treatment_pathway"
-  modality: "NORMATIVE"
-  priority: 20
-  then:
-    confidence: 1
-    predicate: "recommended_treatment_pathway"
-    subject: "patient"
-    value: "pharmacotherapy"
-  when:
-    all:
-    - op: "eq"
-      param: "phpt_biochemically_confirmed"
-      value: true
-    - op: "eq"
-      param: "treatment_setting"
-      value: "traditional"
-    - op: "eq"
-      param: "imaging_localisation_result"
-      value: "negative_or_inconclusive"
-- evidence:
+    predicate: "imaging_strategy_recommendation"
+    value: "strategies_interchangeable_local_resources"
+    confidence: 0.9
+  evidence:
+    section: "Results"
     quote: "The simulated long-term health effects and costs were similar for both\
       \ imaging strategies. Accordingly, there was no incremental net monetary benefit\
       \ and the one-stop-shop strategy did not result in lower costs. These results\
       \ applied to both treatment settings."
-    section: "Results"
     line: "8"
-  id: "base_case_equivalent_verdict"
-  intent: "evaluate_imaging_cost_effectiveness"
-  modality: "INFERENCE"
-  priority: 10
+- id: "conditional_fch_pet_ct_after_negative_mibi"
+  modality: "NORMATIVE"
+  priority: 18
+  intent: "select_preoperative_imaging_strategy"
+  when:
+    all:
+    - param: "imaging_localization_result"
+      op: "eq"
+      value: "negative_or_inconclusive"
   then:
-    confidence: 1
+    subject: "patient"
+    predicate: "imaging_strategy_recommendation"
+    value: "fch_pet_ct_second_line_indicated"
+    confidence: 0.95
+  evidence:
+    section: "Purpose"
+    quote: "We conducted a cost-effectiveness analysis in which we compared a preoperative\
+      \ [18F]Fluorocholine PET/CT-based one-stop-shop imaging strategy with current\
+      \ best practice in which [18F]Fluorocholine PET/CT is only recommended after\
+      \ negative or inconclusive [99mTc]Tc-methoxy isobutyl isonitrile SPECT/CT for\
+      \ patients suffering from primary hyperparathyroidism."
+    line: "4"
+- id: "treatment_setting_affects_total_costs"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "route_surgical_management_pathway"
+  when:
+    any:
+    - param: "treatment_setting"
+      op: "eq"
+      value: "iopth_monitored"
+    - param: "treatment_setting"
+      op: "eq"
+      value: "traditional_no_iopth"
+  then:
+    subject: "patient"
+    predicate: "surgical_pathway_verdict"
+    value: "surgical_pathway_assigned"
+    confidence: 0.9
+  evidence:
+    section: "Methods"
+    quote: "We developed a cohort-level state transition model to evaluate both imaging\
+      \ strategies respecting an intraoperative parathyroid hormone monitored treatment\
+      \ setting as well as a traditional treatment setting."
+    line: "6"
+- id: "phpt_only_curable_with_surgery"
+  modality: "NORMATIVE"
+  priority: 19
+  intent: "route_surgical_management_pathway"
+  when:
+    all:
+    - param: "serum_calcium"
+      op: "gt"
+      value: 10.2
+    - param: "intact_pth"
+      op: "gt"
+      value: 65.0
+    none:
+    - param: "surgery_declined_or_contraindicated"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "management_pathway"
+    value: "surgical_pathway_assigned"
+    confidence: 0.95
+  evidence:
+    section: "Introduction"
+    quote: "PHPT can only be cured with surgery."
+    line: "32"
+- id: "mip_indicated_for_single_focal_lesion"
+  modality: "NORMATIVE"
+  priority: 18
+  intent: "route_surgical_management_pathway"
+  when:
+    all:
+    - param: "imaging_localization_result"
+      op: "eq"
+      value: "single_focal_lesion"
+    none:
+    - param: "surgery_declined_or_contraindicated"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "surgical_pathway_verdict"
+    value: "minimally_invasive_parathyroidectomy_indicated"
+    confidence: 0.95
+  evidence:
+    section: "Introduction"
+    quote: "In case of localised single parathyroid adenoma, minimally invasive parathyroidectomy\
+      \ (MIP) can be performed."
+    line: "32"
+- id: "explorative_neck_dissection_when_no_single_lesion"
+  modality: "NORMATIVE"
+  priority: 17
+  intent: "route_surgical_management_pathway"
+  when:
+    any:
+    - param: "imaging_localization_result"
+      op: "eq"
+      value: "multiglandular_disease"
+    - param: "imaging_localization_result"
+      op: "eq"
+      value: "negative_or_inconclusive"
+    none:
+    - param: "surgery_declined_or_contraindicated"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "surgical_pathway_verdict"
+    value: "explorative_neck_dissection_indicated"
+    confidence: 0.95
+  evidence:
+    section: "Introduction"
+    quote: "Otherwise, an explorative neck dissection can be performed in which all\
+      \ parathyroid glands are visually inspected [20–24]."
+    line: "32"
+    cites:
+    - "ref_20"
+    - "ref_21"
+    - "ref_22"
+    - "ref_23"
+    - "ref_24"
+- id: "iopth_monitoring_prevents_secondary_exploration"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "route_surgical_management_pathway"
+  when:
+    all:
+    - param: "treatment_setting"
+      op: "eq"
+      value: "iopth_monitored"
+    - param: "imaging_localization_result"
+      op: "eq"
+      value: "single_focal_lesion"
+  then:
+    subject: "patient"
+    predicate: "surgical_pathway_verdict"
+    value: "mip_with_iopth_conversion_guard"
+    confidence: 0.9
+  evidence:
+    section: "Introduction"
+    quote: "To minimise the risk of persistent or recurrent hyperparathyroidism, rapid\
+      \ intraoperative PTH (ioPTH) monitoring can prevent a secondary neck exploration\
+      \ at the cost of longer durations of surgery and challenging logistics [25,\
+      \ 26]."
+    line: "32"
+    cites:
+    - "ref_25"
+    - "ref_26"
+- id: "current_best_practice_sequential_imaging_mandate"
+  modality: "NORMATIVE"
+  priority: 18
+  intent: "select_preoperative_imaging_strategy"
+  when:
+    all:
+    - param: "serum_calcium"
+      op: "gt"
+      value: 10.2
+    - param: "intact_pth"
+      op: "gt"
+      value: 65.0
+    - param: "imaging_localization_result"
+      op: "ne"
+      value: "not_performed"
+    none:
+    - subject: "patient"
+      predicate: "clinical_exclusion_alert"
+  then:
+    subject: "patient"
+    predicate: "imaging_strategy_recommendation"
+    value: "sequential_us_then_mibi_spect_ct_first"
+    confidence: 0.95
+  evidence:
+    section: "Introduction"
+    quote: "In current best practice guidelines, a combination of morphological and\
+      \ molecular imaging is recommended consisting of cervical ultrasonography (US)\
+      \ and parathyroid scintigraphy with 2-phase single-photon emission computed\
+      \ tomography and computed tomography (SPECT/CT) using [99mTc]Tc-methoxy isobutyl\
+      \ isonitrile (MIBI) as radiopharmaceutical [9, 10]."
+    line: "30"
+    cites:
+    - "ref_9"
+    - "ref_10"
+- id: "biochemical_testing_phpt_diagnostic_hallmark"
+  modality: "AXIOM"
+  priority: 28
+  intent: "diagnose_primary_hyperparathyroidism"
+  when:
+    all:
+    - param: "serum_calcium"
+      op: "gt"
+      value: 10.2
+    - param: "intact_pth"
+      op: "gt"
+      value: 65.0
+    - param: "renal_function_status"
+      op: "eq"
+      value: "normal"
+    - param: "concurrent_medications"
+      op: "eq"
+      value: "none_confounding"
+    none:
+    - subject: "patient"
+      predicate: "clinical_exclusion_alert"
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "phpt_biochemical_criteria_met"
+    confidence: 0.95
+  evidence:
+    section: "Introduction"
+    quote: "The hallmark of diagnosing PHPT is biochemical testing indicating an inappropriate\
+      \ PTH response with respect to the serum calcium level."
+    line: "30"
+- id: "secondary_causes_block_phpt_diagnosis"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "diagnose_primary_hyperparathyroidism"
+  when:
+    any:
+    - param: "renal_function_status"
+      op: "ne"
+      value: "normal"
+    - param: "concurrent_medications"
+      op: "ne"
+      value: "none_confounding"
+  then:
+    subject: "patient"
+    predicate: "clinical_exclusion_alert"
+    value: "secondary_cause_blocks_phpt_diagnosis"
+    confidence: 0.95
+  evidence:
+    section: "Introduction"
+    quote: "Primary hyperparathyroidism (PHPT) is an endocrine disorder characterised\
+      \ by the parathyroid glands' autonomous secretion of parathyroid hormone (PTH)."
+    line: "28"
+- id: "phpt_end_organ_damage_monitoring_trigger"
+  modality: "REACTIVE"
+  priority: 22
+  intent: "monitor_long_term_outcomes_and_recurrence"
+  when:
+    any:
+    - param: "secondary_disorder_present"
+      op: "ne"
+      value: "none"
+    - param: "fracture_history"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "follow_up_alert"
+    value: "longitudinal_monitoring_active"
+    confidence: 0.9
+  evidence:
+    section: "Introduction"
+    quote: "PHPT may result in neurological symptoms, renal events and osteoporosis\
+      \ with or without fractures [5, 6], causing increased morbidity and decreased\
+      \ quality of life (QoL) [7, 8]."
+    line: "28"
+    cites:
+    - "ref_5"
+    - "ref_6"
+    - "ref_7"
+    - "ref_8"
+- id: "no_surgical_indication_if_declined_or_contraindicated"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "route_surgical_management_pathway"
+  when:
+    all:
+    - param: "surgery_declined_or_contraindicated"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "surgical_pathway_verdict"
+    value: "surgical_pathway_not_eligible"
+    confidence: 1.0
+  evidence:
+    section: "Introduction"
+    quote: "PHPT can only be cured with surgery."
+    line: "32"
+- id: "medical_management_when_surgery_not_eligible"
+  modality: "NORMATIVE"
+  priority: 17
+  intent: "select_medical_management_when_surgery_not_indicated"
+  when:
+    all:
+    - param: "surgery_declined_or_contraindicated"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "management_pathway"
+    value: "medical_management"
+    confidence: 0.95
+  evidence:
+    section: "Introduction"
+    quote: "PHPT can only be cured with surgery."
+    line: "32"
+- id: "pharmacotherapy_options_for_non_surgical_patients"
+  modality: "DECOMPOSITION"
+  priority: 15
+  intent: "select_medical_management_when_surgery_not_indicated"
+  when:
+    all:
+    - param: "surgery_declined_or_contraindicated"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "therapy_recommendation"
+    value: "bisphosphonates_denosumab_calcimimetics_vitd"
+    confidence: 0.9
+  evidence:
+    section: "Material and methods"
+    quote: "Otherwise, patients experience persistent hyperparathyroidism treated\
+      \ pharmacologically or symptomatically including active management of serum\
+      \ calcium concentrations and bone density with routine vitamin D supplementation\
+      \ and medication such as bisphosphonates, denosumab or calcimimetics."
+    line: "46"
+- id: "persistent_hpt_triggers_repeat_imaging"
+  modality: "REACTIVE"
+  priority: 22
+  intent: "monitor_long_term_outcomes_and_recurrence"
+  when:
+    all:
+    - param: "time_since_initial_treatment"
+      op: "gt"
+      value: 0
+    - param: "postoperative_pth_nadir"
+      op: "gt"
+      value: 65.0
+  then:
+    subject: "patient"
+    predicate: "follow_up_alert"
+    value: "repeat_imaging_secondary_parathyroidectomy_considered"
+    confidence: 0.9
+  evidence:
+    section: "Material and methods"
+    quote: "In case of the latter, patients have a yearly probability to receive repeat\
+      \ [18F]FCH PET/CT scans of which a subgroup will receive secondary parathyroidectomy."
+    line: "46"
+- id: "mip_reduces_hypoparathyroidism_risk_vs_neck_dissection"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "route_surgical_management_pathway"
+  when:
+    all:
+    - param: "imaging_localization_result"
+      op: "eq"
+      value: "single_focal_lesion"
+    none:
+    - param: "treatment_setting"
+      op: "eq"
+      value: "traditional_no_iopth"
+  then:
+    subject: "patient"
+    predicate: "surgical_pathway_verdict"
+    value: "mip_preferred_lower_complication_rate"
+    confidence: 0.9
+  evidence:
+    section: "Introduction"
+    quote: "MIP is associated with decreased complication rates while maintaining\
+      \ high cure and low recurrence rates compared to a neck exploration [27–32].\
+      \ MIP also decreases the risk of hypoparathyroidism and postinterventional hospital\
+      \ visits [33, 34], both associated with decreased QoL [35, 36]."
+    line: "32"
+    cites:
+    - "ref_27"
+    - "ref_28"
+    - "ref_29"
+    - "ref_30"
+    - "ref_31"
+    - "ref_32"
+    - "ref_33"
+    - "ref_34"
+    - "ref_35"
+    - "ref_36"
+- id: "iopth_monitored_setting_positive_imaging_mip"
+  modality: "NORMATIVE"
+  priority: 18
+  intent: "route_surgical_management_pathway"
+  when:
+    all:
+    - param: "treatment_setting"
+      op: "eq"
+      value: "iopth_monitored"
+    - param: "imaging_localization_result"
+      op: "eq"
+      value: "single_focal_lesion"
+    none:
+    - subject: "patient"
+      predicate: "clinical_exclusion_alert"
+  then:
+    subject: "patient"
+    predicate: "surgical_pathway_verdict"
+    value: "mip_with_iopth_monitoring_indicated"
+    confidence: 0.95
+  evidence:
+    section: "Treatment settings"
+    quote: "The first treatment setting consists of MIP with ioPTH monitoring in case\
+      \ of positive imaging results and explorative neck dissection with ioPTH monitoring\
+      \ in case of negative or inconclusive imaging results, referred to as the ioPTH-monitored\
+      \ treatment setting (Fig. 2a)."
+    line: "43"
+- id: "iopth_monitored_setting_negative_imaging_neck_dissection"
+  modality: "NORMATIVE"
+  priority: 18
+  intent: "route_surgical_management_pathway"
+  when:
+    all:
+    - param: "treatment_setting"
+      op: "eq"
+      value: "iopth_monitored"
+    - param: "imaging_localization_result"
+      op: "eq"
+      value: "negative_or_inconclusive"
+    none:
+    - subject: "patient"
+      predicate: "clinical_exclusion_alert"
+  then:
+    subject: "patient"
+    predicate: "surgical_pathway_verdict"
+    value: "explorative_neck_dissection_with_iopth"
+    confidence: 0.95
+  evidence:
+    section: "Treatment settings"
+    quote: "The first treatment setting consists of MIP with ioPTH monitoring in case\
+      \ of positive imaging results and explorative neck dissection with ioPTH monitoring\
+      \ in case of negative or inconclusive imaging results, referred to as the ioPTH-monitored\
+      \ treatment setting (Fig. 2a)."
+    line: "43"
+- id: "traditional_setting_positive_imaging_mip_no_iopth"
+  modality: "NORMATIVE"
+  priority: 18
+  intent: "route_surgical_management_pathway"
+  when:
+    all:
+    - param: "treatment_setting"
+      op: "eq"
+      value: "traditional_no_iopth"
+    - param: "imaging_localization_result"
+      op: "eq"
+      value: "single_focal_lesion"
+    none:
+    - subject: "patient"
+      predicate: "clinical_exclusion_alert"
+  then:
+    subject: "patient"
+    predicate: "surgical_pathway_verdict"
+    value: "mip_without_iopth_monitoring"
+    confidence: 0.95
+  evidence:
+    section: "Treatment settings"
+    quote: "The second treatment setting consists of MIP without ioPTH monitoring\
+      \ in case of positive imaging results and pharmacotherapy in case of negative\
+      \ or inconclusive imaging results, referred to as the traditional treatment\
+      \ setting (Fig. 2b)."
+    line: "43"
+- id: "traditional_setting_negative_imaging_pharmacotherapy"
+  modality: "NORMATIVE"
+  priority: 17
+  intent: "select_medical_management_when_surgery_not_indicated"
+  when:
+    all:
+    - param: "treatment_setting"
+      op: "eq"
+      value: "traditional_no_iopth"
+    - param: "imaging_localization_result"
+      op: "eq"
+      value: "negative_or_inconclusive"
+    none:
+    - subject: "patient"
+      predicate: "clinical_exclusion_alert"
+  then:
+    subject: "patient"
+    predicate: "management_pathway"
+    value: "medical_management"
+    confidence: 0.95
+  evidence:
+    section: "Treatment settings"
+    quote: "The second treatment setting consists of MIP without ioPTH monitoring\
+      \ in case of positive imaging results and pharmacotherapy in case of negative\
+      \ or inconclusive imaging results, referred to as the traditional treatment\
+      \ setting (Fig. 2b)."
+    line: "43"
+- id: "mip_conversion_to_neck_dissection_via_iopth"
+  modality: "REACTIVE"
+  priority: 22
+  intent: "route_surgical_management_pathway"
+  when:
+    all:
+    - param: "treatment_setting"
+      op: "eq"
+      value: "iopth_monitored"
+    - param: "imaging_localization_result"
+      op: "eq"
+      value: "single_focal_lesion"
+    - param: "iopth_monitoring_available"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "surgical_pathway_verdict"
+    value: "mip_convertible_to_neck_dissection"
+    confidence: 0.95
+  evidence:
+    section: "Treatment settings / State-transition modelling"
+    quote: "In this setting, MIP might be directly converted to explorative neck dissection\
+      \ based on ioPTH monitoring."
+    line: "43"
+- id: "persistent_hpt_post_surgical_state_entry"
+  modality: "REACTIVE"
+  priority: 22
+  intent: "monitor_long_term_outcomes_and_recurrence"
+  when:
+    all:
+    - param: "secondary_disorder_present"
+      op: "ne"
+      value: "none"
+  then:
+    subject: "patient"
+    predicate: "follow_up_alert"
+    value: "longitudinal_monitoring_active"
+    confidence: 0.9
+  evidence:
+    section: "State-transition modelling"
+    quote: "A subgroup of these patients will develop secondary disorders including\
+      \ neurological, cardiovascular, bone and renal events causing increased morbidity\
+      \ and decreased QoL."
+    line: "46"
+- id: "persistent_hpt_pharmacologic_symptomatic_management"
+  modality: "DECOMPOSITION"
+  priority: 15
+  intent: "select_medical_management_when_surgery_not_indicated"
+  when:
+    all:
+    - param: "secondary_disorder_present"
+      op: "ne"
+      value: "none"
+  then:
+    subject: "patient"
+    predicate: "therapy_recommendation"
+    value: "calcium_bone_density_vitd_bisphosphonate_denosumab_calcimimetic"
+    confidence: 0.9
+  evidence:
+    section: "State-transition modelling"
+    quote: "Otherwise, patients experience persistent hyperparathyroidism treated\
+      \ pharmacologically or symptomatically including active management of serum\
+      \ calcium concentrations and bone density with routine vitamin D supplementation\
+      \ and medication such as bisphosphonates, denosumab or calcimimetics."
+    line: "46"
+- id: "post_surgical_health_state_trifurcation"
+  modality: "AXIOM"
+  priority: 28
+  intent: "monitor_long_term_outcomes_and_recurrence"
+  when:
+    all:
+    - param: "imaging_localization_result"
+      op: "eq"
+      value: "single_focal_lesion"
+    - param: "secondary_disorder_present"
+      op: "ne"
+      value: "none"
+  then:
+    subject: "patient"
+    predicate: "follow_up_alert"
+    value: "longitudinal_monitoring_active"
+    confidence: 0.95
+  evidence:
+    section: "State-transition modelling"
+    quote: "Subsequently, patients are either cured, suffer from persistent hypoparathyroidism\
+      \ or suffer from persistent hyperparathyroidism."
+    line: "46"
+- id: "preoperative_us_thyroid_evaluation_one_stop_shop_variant"
+  modality: "NORMATIVE"
+  priority: 16
+  intent: "select_preoperative_imaging_strategy"
+  when:
+    all:
+    - param: "imaging_localization_result"
+      op: "eq"
+      value: "not_performed"
+  then:
+    subject: "patient"
+    predicate: "imaging_strategy_recommendation"
+    value: "one_stop_shop_with_optional_preoperative_us"
+    confidence: 0.85
+  evidence:
+    section: "Imaging strategies"
+    quote: "As described in the 2021 European Association of Nuclear Medicine practice\
+      \ guidelines for parathyroid imaging, preoperative US provides an additional\
+      \ evaluation of the thyroid that might change patient management, especially\
+      \ in the case of coexisting (suspected) malignant nodules [9]. Therefore, in\
+      \ a separate simulation, we slightly adjusted the one-stop-shop strategy by\
+      \ including preoperative US."
+    line: "40"
+    cites:
+    - "ref_9"
+- id: "drug_confounder_lithium_thiazide_washout_constraint"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "diagnose_primary_hyperparathyroidism"
+  when:
+    any:
+    - param: "concurrent_medications"
+      op: "eq"
+      value: "lithium"
+    - param: "concurrent_medications"
+      op: "eq"
+      value: "thiazide"
+    - param: "concurrent_medications"
+      op: "eq"
+      value: "both_lithium_thiazide"
+  then:
+    subject: "patient"
+    predicate: "clinical_exclusion_alert"
+    value: "drug_confounder_requires_washout"
+    confidence: 1.0
+  evidence:
+    section: "Introduction"
+    quote: "PHPT is an endocrine disorder characterised by the parathyroid glands'\
+      \ autonomous secretion of parathyroid hormone (PTH)."
+    line: "28"
+- id: "drug_confounder_blocks_phpt_diagnosis"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "diagnose_primary_hyperparathyroidism"
+  when:
+    any:
+    - param: "concurrent_medications"
+      op: "eq"
+      value: "lithium"
+    - param: "concurrent_medications"
+      op: "eq"
+      value: "thiazide"
+    - param: "concurrent_medications"
+      op: "eq"
+      value: "both_lithium_thiazide"
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "excluded_drug_confounder_pending_washout"
+    confidence: 1.0
+  evidence:
+    section: "Introduction"
+    quote: "PHPT is an endocrine disorder characterised by the parathyroid glands'\
+      \ autonomous secretion of parathyroid hormone (PTH)."
+    line: "28"
+- id: "fhh_genetic_mimic_exclusion_constraint"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "diagnose_primary_hyperparathyroidism"
+  when:
+    all:
+    - param: "urinary_calcium_creatinine_ratio"
+      op: "lt"
+      value: 0.01
+  then:
+    subject: "patient"
+    predicate: "clinical_exclusion_alert"
+    value: "fhh_genetic_mimic_excluded"
+    confidence: 1.0
+  evidence:
+    section: "Introduction"
+    quote: "Primary hyperparathyroidism (PHPT) is an endocrine disorder characterised\
+      \ by the parathyroid glands' autonomous secretion of parathyroid hormone (PTH)."
+    line: "28"
+- id: "fhh_blocks_phpt_diagnosis"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "diagnose_primary_hyperparathyroidism"
+  when:
+    all:
+    - param: "urinary_calcium_creatinine_ratio"
+      op: "lt"
+      value: 0.01
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "excluded_fhh_genetic_mimic"
+    confidence: 1.0
+  evidence:
+    section: "Introduction"
+    quote: "Primary hyperparathyroidism (PHPT) is an endocrine disorder characterised\
+      \ by the parathyroid glands' autonomous secretion of parathyroid hormone (PTH)."
+    line: "28"
+- id: "renal_failure_secondary_hpt_exclusion"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "diagnose_primary_hyperparathyroidism"
+  when:
+    any:
+    - param: "renal_function_status"
+      op: "eq"
+      value: "severe_impairment"
+    - param: "renal_function_status"
+      op: "eq"
+      value: "dialysis_dependent"
+  then:
+    subject: "patient"
+    predicate: "clinical_exclusion_alert"
+    value: "secondary_hpt_renal_cause_excluded"
+    confidence: 1.0
+  evidence:
+    section: "Introduction"
+    quote: "PHPT is an endocrine disorder characterised by the parathyroid glands'\
+      \ autonomous secretion of parathyroid hormone (PTH)."
+    line: "28"
+- id: "renal_failure_blocks_phpt_diagnosis"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "diagnose_primary_hyperparathyroidism"
+  when:
+    any:
+    - param: "renal_function_status"
+      op: "eq"
+      value: "severe_impairment"
+    - param: "renal_function_status"
+      op: "eq"
+      value: "dialysis_dependent"
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "excluded_secondary_cause_renal"
+    confidence: 1.0
+  evidence:
+    section: "Introduction"
+    quote: "PHPT is an endocrine disorder characterised by the parathyroid glands'\
+      \ autonomous secretion of parathyroid hormone (PTH)."
+    line: "28"
+- id: "vitamin_d_deficiency_secondary_hpt_exclusion"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "diagnose_primary_hyperparathyroidism"
+  when:
+    all:
+    - param: "serum_vitamin_d"
+      op: "lt"
+      value: 15.0
+  then:
+    subject: "patient"
+    predicate: "clinical_exclusion_alert"
+    value: "secondary_hpt_vitamin_d_deficiency"
+    confidence: 1.0
+  evidence:
+    section: "Introduction"
+    quote: "PHPT is an endocrine disorder characterised by the parathyroid glands'\
+      \ autonomous secretion of parathyroid hormone (PTH)."
+    line: "28"
+- id: "vitamin_d_deficiency_blocks_phpt_diagnosis"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "diagnose_primary_hyperparathyroidism"
+  when:
+    all:
+    - param: "serum_vitamin_d"
+      op: "lt"
+      value: 15.0
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "excluded_secondary_cause_vitamin_d"
+    confidence: 1.0
+  evidence:
+    section: "Introduction"
+    quote: "PHPT is an endocrine disorder characterised by the parathyroid glands'\
+      \ autonomous secretion of parathyroid hormone (PTH)."
+    line: "28"
+- id: "no_confounding_medications_phpt_diagnosis_confirmed"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "diagnose_primary_hyperparathyroidism"
+  when:
+    all:
+    - param: "serum_calcium"
+      inRange: "elevated"
+    - param: "intact_pth"
+      inRange: "elevated"
+    - param: "concurrent_medications"
+      op: "eq"
+      value: "none_confounding"
+    - param: "renal_function_status"
+      op: "eq"
+      value: "normal"
+    none:
+    - subject: "patient"
+      predicate: "clinical_exclusion_alert"
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "phpt_biochemically_confirmed"
+    confidence: 0.95
+  evidence:
+    section: "Introduction"
+    quote: "The hallmark of diagnosing PHPT is biochemical testing indicating an inappropriate\
+      \ PTH response with respect to the serum calcium level."
+    line: "30"
+- id: "multiglandular_disease_needs_explorative_dissection"
+  modality: "NORMATIVE"
+  priority: 18
+  intent: "route_surgical_management_pathway"
+  when:
+    all:
+    - param: "imaging_localization_result"
+      op: "eq"
+      value: "multiglandular_disease"
+    none:
+    - subject: "patient"
+      predicate: "clinical_exclusion_alert"
+  then:
+    subject: "patient"
+    predicate: "surgical_pathway_verdict"
+    value: "explorative_neck_dissection_indicated"
+    confidence: 0.95
+  evidence:
+    section: "Introduction"
+    quote: "In case of localised single parathyroid adenoma, minimally invasive parathyroidectomy\
+      \ (MIP) can be performed. Otherwise, an explorative neck dissection can be performed\
+      \ in which all parathyroid glands are visually inspected [20–24]."
+    line: "32"
+    cites:
+    - "ref_20"
+    - "ref_21"
+    - "ref_22"
+    - "ref_23"
+    - "ref_24"
+- id: "persistent_hpt_yearly_repeat_fch_pet_ct"
+  modality: "REACTIVE"
+  priority: 22
+  intent: "monitor_long_term_outcomes_and_recurrence"
+  when:
+    all:
+    - param: "time_since_initial_treatment"
+      op: "gt"
+      value: 0
+    - param: "postoperative_pth_nadir"
+      op: "gt"
+      value: 65.0
+  then:
+    subject: "patient"
+    predicate: "follow_up_alert"
+    value: "yearly_repeat_fch_pet_ct_considered"
+    confidence: 0.9
+  evidence:
+    section: "State-transition modelling"
+    quote: "In case of the latter, patients have a yearly probability to receive repeat\
+      \ [18F]FCH PET/CT scans of which a subgroup will receive secondary parathyroidectomy."
+    line: "46"
+- id: "persistent_hypoparathyroidism_post_surgical_complication"
+  modality: "REACTIVE"
+  priority: 22
+  intent: "monitor_long_term_outcomes_and_recurrence"
+  when:
+    all:
+    - param: "postoperative_pth_nadir"
+      op: "lt"
+      value: 15.0
+  then:
+    subject: "patient"
+    predicate: "follow_up_alert"
+    value: "persistent_hypoparathyroidism_detected"
+    confidence: 0.9
+  evidence:
+    section: "State-transition modelling"
+    quote: "Subsequently, patients are either cured, suffer from persistent hypoparathyroidism\
+      \ or suffer from persistent hyperparathyroidism."
+    line: "46"
+- id: "no_imaging_yet_default_sequential_first"
+  modality: "NORMATIVE"
+  priority: 10
+  intent: "select_preoperative_imaging_strategy"
+  when:
+    all:
+    - param: "imaging_localization_result"
+      op: "eq"
+      value: "not_performed"
+    - param: "local_fch_pet_ct_tariff"
+      op: "lte"
+      value: 0
+    none:
+    - subject: "patient"
+      predicate: "imaging_strategy_recommendation"
+  then:
+    subject: "patient"
+    predicate: "imaging_strategy_recommendation"
+    value: "sequential_us_then_mibi_spect_ct_first"
+    confidence: 0.85
+  evidence:
+    section: "Imaging strategies"
+    quote: "In current best practice, [18F]FCH PET/CT is only provided after negative\
+      \ or inconclusive US and MIBI SPECT/CT (Fig. 1a) [9, 10]."
+    line: "40"
+    cites:
+    - "ref_9"
+    - "ref_10"
+- id: "nmb_computation_formula"
+  modality: "COMPUTE"
+  priority: 23
+  intent: "assess_cost_effectiveness_of_imaging_strategy"
+  when:
+    all:
+    - param: "willingness_to_pay_threshold"
+      op: "gte"
+      value: 50000
+    none:
+    - subject: "patient"
+      predicate: "clinical_exclusion_alert"
+  then:
+    subject: "patient"
     predicate: "cost_effectiveness_verdict"
-    subject: "patient"
-    value: "equivalent_interchangeable"
+    value: "cost_effectiveness_assessed"
+    confidence: 0.95
+  evidence:
+    section: "Base case analysis"
+    quote: "The NMB was calculated by multiplying the QALYs by the willingness-to-pay\
+      \ (WTP) per QALY and subtracting the costs. The one-stop-shop strategy was considered\
+      \ cost-effective compared to current best practice when the incremental NMB\
+      \ was greater than zero."
+    line: "58"
+- id: "icer_formula_delta_costs_over_delta_qalys"
+  modality: "COMPUTE"
+  priority: 23
+  intent: "assess_cost_effectiveness_of_imaging_strategy"
   when:
     all:
-    - op: "gt"
-      param: "fch_pet_ct_tariff_eur"
-      value: 885
-    - inRange: "at_or_above_threshold"
-      param: "mibi_spect_ct_sensitivity_pct"
+    - param: "imaging_localization_result"
+      op: "ne"
+      value: "not_performed"
     none:
-    - op: "eq"
-      param: "disutility_scenario"
-      value: "radiation_burden"
-    - op: "eq"
-      param: "disutility_scenario"
-      value: "challenging_logistics"
-    - op: "gt"
-      param: "incremental_net_monetary_benefit_eur"
-      value: 0
-- evidence:
-    quote: "Both preoperative imaging strategies can be used interchangeably. Daily\
-      \ clinical practice grounds such as available local resources and patient preferences\
-      \ should inform policy-making on whether a hospital should implement the one-stop-shop\
-      \ imaging strategy."
-    section: "Conclusion"
-    line: "10"
-  id: "base_case_interchangeable_strategy"
-  intent: "evaluate_imaging_cost_effectiveness"
-  modality: "INFERENCE"
-  priority: 10
+    - subject: "patient"
+      predicate: "clinical_exclusion_alert"
   then:
-    confidence: 1
-    predicate: "recommended_imaging_strategy"
     subject: "patient"
-    value: "interchangeable_guided_by_local_resources_and_patient_preferences"
+    predicate: "cost_effectiveness_verdict"
+    value: "icer_computed_delta_costs_divided_by_delta_qalys"
+    confidence: 0.95
+  evidence:
+    section: "Probabilistic analysis"
+    quote: "The incremental cost-effectiveness ratio (ICER) was the difference in\
+      \ costs divided by the difference in QALYs."
+    line: "61"
+- id: "dutch_wtp_threshold_50k_per_qaly_axiom"
+  modality: "AXIOM"
+  priority: 28
+  intent: "assess_cost_effectiveness_of_imaging_strategy"
   when:
     all:
-    - op: "gt"
-      param: "fch_pet_ct_tariff_eur"
-      value: 885
-    - inRange: "at_or_above_threshold"
-      param: "mibi_spect_ct_sensitivity_pct"
+    - param: "willingness_to_pay_threshold"
+      inRange: "dutch_recommended_or_above"
     none:
-    - op: "eq"
-      param: "fch_pet_ct_scanner_available"
-      value: false
-    - op: "eq"
-      param: "disutility_scenario"
-      value: "radiation_burden"
-    - op: "eq"
-      param: "disutility_scenario"
-      value: "challenging_logistics"
-    - op: "gt"
-      param: "incremental_net_monetary_benefit_eur"
+    - subject: "patient"
+      predicate: "clinical_exclusion_alert"
+  then:
+    subject: "patient"
+    predicate: "cost_effectiveness_verdict"
+    value: "dutch_wtp_threshold_applied"
+    confidence: 0.95
+  evidence:
+    section: "Base case analysis"
+    quote: "A WTP value of €50,000 per QALY is recommended by the Dutch healthcare\
+      \ authority for the expected disease burden [45]."
+    line: "58"
+    cites:
+    - "ref_45"
+- id: "cured_phpt_better_qol_utility_084"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "monitor_long_term_outcomes_and_recurrence"
+  when:
+    all:
+    - param: "secondary_disorder_present"
+      op: "eq"
+      value: "none"
+    none:
+    - subject: "patient"
+      predicate: "clinical_exclusion_alert"
+  then:
+    subject: "patient"
+    predicate: "follow_up_alert"
+    value: "cured_state_higher_qol_utility_084"
+    confidence: 0.9
+  evidence:
+    section: "Health effects"
+    quote: "Typically, cured PHPT patients will experience a better QoL (mean value\
+      \ of 0.84) [6] than the patients suffering from neurological, cardiovascular,\
+      \ bone or renal events (mean values of 0.59–0.78) [7, 8, 33]."
+    line: "55"
+    cites:
+    - "ref_6"
+    - "ref_7"
+    - "ref_8"
+    - "ref_33"
+- id: "non_curative_secondary_disorders_lower_qol"
+  modality: "REACTIVE"
+  priority: 22
+  intent: "monitor_long_term_outcomes_and_recurrence"
+  when:
+    any:
+    - param: "secondary_disorder_present"
+      op: "ne"
+      value: "none"
+  then:
+    subject: "patient"
+    predicate: "follow_up_alert"
+    value: "longitudinal_monitoring_active"
+    confidence: 0.9
+  evidence:
+    section: "Health effects"
+    quote: "Typically, cured PHPT patients will experience a better QoL (mean value\
+      \ of 0.84) [6] than the patients suffering from neurological, cardiovascular,\
+      \ bone or renal events (mean values of 0.59–0.78) [7, 8, 33]."
+    line: "55"
+    cites:
+    - "ref_6"
+    - "ref_7"
+    - "ref_8"
+    - "ref_33"
+- id: "base_case_fch_pet_ct_tariff_965_eur"
+  modality: "AXIOM"
+  priority: 28
+  intent: "assess_cost_effectiveness_of_imaging_strategy"
+  when:
+    all:
+    - param: "local_fch_pet_ct_tariff"
+      inRange: "at_or_above_cost_effectiveness_threshold"
+    none:
+    - subject: "patient"
+      predicate: "clinical_exclusion_alert"
+  then:
+    subject: "patient"
+    predicate: "cost_effectiveness_verdict"
+    value: "base_case_tariff_965_eur_applied"
+    confidence: 0.95
+  evidence:
+    section: "Cost information"
+    quote: "The model used a base case tariff of €965 for partial-body [18F]FCH PET/CT,\
+      \ a base case tariff of €237 for planar parathyroid scintigraphy, a base case\
+      \ tariff of €350 for thorax-neck MIBI SPECT/CT and a base case tariff of €84\
+      \ for cervical US."
+    line: "52"
+- id: "annual_discount_rate_costs_3pct_health_1pct"
+  modality: "AXIOM"
+  priority: 28
+  intent: "assess_cost_effectiveness_of_imaging_strategy"
+  when:
+    all:
+    - param: "willingness_to_pay_threshold"
+      op: "gte"
       value: 0
+    none:
+    - subject: "patient"
+      predicate: "clinical_exclusion_alert"
+  then:
+    subject: "patient"
+    predicate: "cost_effectiveness_verdict"
+    value: "discount_rates_applied_costs_3pct_health_1pct"
+    confidence: 0.95
+  evidence:
+    section: "Cost information / Health effects"
+    quote: "According to the Dutch guidelines, an annual discount rate of 3% was applied\
+      \ to all future costs [45]. ... According to the Dutch guidelines, an annual\
+      \ discount rate of 1.5% was applied to all future health outcomes [45]."
+    line: "52-55"
+    cites:
+    - "ref_45"
+- id: "proc_cost_effectiveness_model_execution"
+  modality: "PROCEDURAL"
+  priority: 10
+  intent: "assess_cost_effectiveness_of_imaging_strategy"
+  trigger:
+    all:
+    - subject: "patient"
+      predicate: "cost_effectiveness_verdict"
+      value: "cost_effectiveness_assessed"
+    - param: "willingness_to_pay_threshold"
+      inRange: "dutch_recommended_or_above"
+  steps:
+  - step: 1
+    id: "step_simulate_health_effects_costs"
+    action: "Run the cohort-level state-transition model (cSTM) over a lifetime horizon\
+      \ with 12-month cycle length to calculate expected total costs and QALYs for\
+      \ each imaging strategy in the specified treatment setting."
+    capability: "imaging_strategy_cost_effectiveness_model"
+    dependsOn: []
+    inputs:
+    - "serum_calcium"
+    - "intact_pth"
+    - "imaging_localization_result"
+    - "treatment_setting"
+    outputs:
+    - "expected_total_costs"
+    - "expected_total_qalys"
+    args:
+      cycle_length_months: 12
+      simulation_horizon: "lifetime"
+      mean_baseline_age_years: 62
+      cost_discount_rate_pct: 3
+      health_discount_rate_pct: 1.5
+    outputMapping:
+      total_costs_one_stop_shop: "base_case_total_cost_iopth_monitored_one_stop_shop"
+      total_costs_current_best_practice: "base_case_total_cost_iopth_monitored_current_best_practice"
+      total_qalys_both_strategies: "base_case_mean_qaly_iopth_monitored"
+    requiresApproval: false
+  - step: 2
+    id: "step_compute_nmb"
+    action: "Calculate net monetary benefit (NMB) for each strategy as QALYs multiplied\
+      \ by the willingness-to-pay threshold per QALY minus total costs, then compute\
+      \ incremental NMB as the difference between strategies."
+    capability: "imaging_strategy_cost_effectiveness_model"
+    dependsOn:
+    - "step_simulate_health_effects_costs"
+    inputs:
+    - "expected_total_costs"
+    - "expected_total_qalys"
+    - "willingness_to_pay_threshold"
+    outputs:
+    - "incremental_net_monetary_benefit"
+    args:
+      nmb_formula: "QALYs × WTP_per_QALY − costs"
+      wtp_threshold_eur: 50000
+    outputMapping:
+      incremental_nmb_value: "incremental_nmb_base_case_zero"
+    requiresApproval: false
+  - step: 3
+    id: "step_determine_cost_effectiveness"
+    action: "Determine whether the one-stop-shop strategy is cost-effective compared\
+      \ to current best practice by evaluating whether the incremental NMB is greater\
+      \ than zero at the specified WTP threshold."
+    capability: "imaging_strategy_cost_effectiveness_model"
+    dependsOn:
+    - "step_compute_nmb"
+    inputs:
+    - "incremental_net_monetary_benefit"
+    outputs:
+    - "cost_effectiveness_verdict"
+    args:
+      cost_effective_criterion: "incremental_NMB > 0"
+    outputMapping:
+      cost_effectiveness_flag: "cost_effectiveness_verdict"
+    requiresApproval: false
+  - step: 4
+    id: "step_probabilistic_monte_carlo"
+    action: "Conduct probabilistic analysis by randomly sampling 50,000 parameter\
+      \ sets with parametric distributions, evaluate both strategies for each set,\
+      \ plot cost-effectiveness planes, compute ICER as delta costs divided by delta\
+      \ QALYs, and generate cost-effectiveness acceptability curves across WTP thresholds\
+      \ from €0 to €100,000."
+    capability: "imaging_strategy_cost_effectiveness_model"
+    dependsOn:
+    - "step_determine_cost_effectiveness"
+    inputs:
+    - "incremental_net_monetary_benefit"
+    - "willingness_to_pay_threshold"
+    outputs:
+    - "icer"
+    - "cost_effectiveness_acceptability_curve"
+    args:
+      monte_carlo_iterations: 50000
+      icer_formula: "delta_costs / delta_QALYs"
+      ceac_wtp_range_eur: "0-100000"
+    outputMapping:
+      icer_value: "icer_computed_delta_costs_divided_by_delta_qalys"
+      probability_cost_effective_at_wtp: "cost_effectiveness_verdict"
+    requiresApproval: false
+  evidence:
+    section: "Base case analysis / Probabilistic analysis"
+    quote: "Using the cSTM, we calculated the expected health effects and costs of\
+      \ each imaging strategy captured for each treatment setting. We expressed cost-effectiveness\
+      \ in terms of the net monetary benefit (NMB). The NMB was calculated by multiplying\
+      \ the QALYs by the willingness-to-pay (WTP) per QALY and subtracting the costs.\
+      \ The one-stop-shop strategy was considered cost-effective compared to current\
+      \ best practice when the incremental NMB was greater than zero. [...] We conducted\
+      \ a probabilistic analysis applying Monte Carlo experiments to assess joint\
+      \ parameter uncertainty. We randomly sampled 50,000 parameter sets by assigning\
+      \ parametric distributions to all model parameters. Subsequently, both the one-stop-shop\
+      \ strategy and current best practice were evaluated for each parameter set.\
+      \ The point estimates of the cost-effectiveness ratios were plotted in cost-effectiveness\
+      \ planes. The incremental cost-effectiveness ratio (ICER) was the difference\
+      \ in costs divided by the difference in QALYs. As a function of the WTP per\
+      \ QALY, cost-effectiveness acceptability curves (CEACs) were used to visualise\
+      \ the probability that the one-stop-shop strategy was cost-effective compared\
+      \ to current best practice."
+    line: "58-61"
+- id: "mibi_sensitivity_below_78pct_one_stop_shop_cost_effective"
+  modality: "COMPUTE"
+  priority: 23
+  intent: "assess_cost_effectiveness_of_imaging_strategy"
+  when:
+    all:
+    - param: "mibi_spect_ct_sensitivity"
+      op: "lt"
+      value: 78.0
+    none:
+    - subject: "patient"
+      predicate: "clinical_exclusion_alert"
+  then:
+    subject: "patient"
+    predicate: "cost_effectiveness_verdict"
+    value: "cost_effective_low_mibi_sensitivity"
+    confidence: 0.9
+  evidence:
+    section: "Threshold analysis"
+    quote: "Figure 3b shows that the one-stop-shop strategy was cost-effective when\
+      \ the base case sensitivity of MIBI SPECT/CT (79.6%) decreased to sensitivity\
+      \ values lower than 78%."
+    line: "76"
+- id: "radiation_burden_disutility_scenario_icers"
+  modality: "REACTIVE"
+  priority: 22
+  intent: "assess_cost_effectiveness_of_imaging_strategy"
+  when:
+    all:
+    - param: "willingness_to_pay_threshold"
+      op: "gte"
+      value: 50000.0
+    - param: "treatment_setting"
+      op: "eq"
+      value: "iopth_monitored"
+  then:
+    subject: "patient"
+    predicate: "cost_effectiveness_verdict"
+    value: "marginally_cost_effective_with_radiation_disutility"
+    confidence: 0.85
+  evidence:
+    section: "Sensitivity analysis"
+    quote: "If incorporating a disutility for radiation burden, the expected ICER\
+      \ was €48,092 and the probability of the one-stop-shop strategy being cost-effective\
+      \ was 52% at the most accepted WTP threshold of €50,000 per QALY"
+    line: "79"
+- id: "logistics_disutility_scenario_icers"
+  modality: "REACTIVE"
+  priority: 22
+  intent: "assess_cost_effectiveness_of_imaging_strategy"
+  when:
+    all:
+    - param: "willingness_to_pay_threshold"
+      op: "gte"
+      value: 50000.0
+  then:
+    subject: "patient"
+    predicate: "cost_effectiveness_verdict"
+    value: "likely_cost_effective_with_logistics_disutility"
+    confidence: 0.85
+  evidence:
+    section: "Sensitivity analysis"
+    quote: "If incorporating a disutility for challenging logistics, the expected\
+      \ ICER was €24,046 and the probability of the one-stop-shop strategy being cost-effective\
+      \ was 66% at the most accepted WTP threshold of €50,000 per QALY"
+    line: "79"
+- id: "traditional_setting_base_case_costs_and_qalys"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_cost_effectiveness_of_imaging_strategy"
+  when:
+    all:
+    - param: "treatment_setting"
+      op: "eq"
+      value: "traditional_no_iopth"
+    none:
+    - subject: "patient"
+      predicate: "clinical_exclusion_alert"
+  then:
+    subject: "patient"
+    predicate: "cost_effectiveness_verdict"
+    value: "no_incremental_nmb_traditional_setting"
+    confidence: 0.9
+  evidence:
+    section: "Base case analysis for the traditional treatment setting"
+    quote: "The one-stop-shop strategy had an estimated mean total cost of €4,535\
+      \ per patient and current best practice had an estimated mean total cost of\
+      \ €4,514 per patient. There was no expected clinically relevant difference in\
+      \ the QALYs obtained as the estimated mean total QALY was 12.64 per patient\
+      \ in both strategies. Consequently, the incremental NMB was again approximately\
+      \ zero."
+    line: "73"
+- id: "tariff_analysis_range_european_context_axiom"
+  modality: "AXIOM"
+  priority: 28
+  intent: "assess_cost_effectiveness_of_imaging_strategy"
+  when:
+    all:
+    - param: "local_fch_pet_ct_tariff"
+      op: "gte"
+      value: 600.0
+    - param: "local_fch_pet_ct_tariff"
+      op: "lte"
+      value: 1445.0
+    none:
+    - subject: "patient"
+      predicate: "clinical_exclusion_alert"
+  then:
+    subject: "patient"
+    predicate: "cost_effectiveness_verdict"
+    value: "tariff_within_analyzed_european_range"
+    confidence: 0.95
+  evidence:
+    section: "Threshold analysis"
+    quote: "Tariff estimates ranged from €600 up to €1,445 thereby opting to cover\
+      \ different economic European situations."
+    line: "64"
+- id: "dutch_hospital_tariff_variability_axiom"
+  modality: "AXIOM"
+  priority: 28
+  intent: "assess_cost_effectiveness_of_imaging_strategy"
+  when:
+    all:
+    - param: "local_fch_pet_ct_tariff"
+      op: "gte"
+      value: 754.0
+    - param: "local_fch_pet_ct_tariff"
+      op: "lte"
+      value: 1307.0
+    none:
+    - subject: "patient"
+      predicate: "clinical_exclusion_alert"
+  then:
+    subject: "patient"
+    predicate: "cost_effectiveness_verdict"
+    value: "tariff_within_dutch_hospital_range"
+    confidence: 0.95
+  evidence:
+    section: "Threshold analysis"
+    quote: "Tariffs are hospital-specific as tariffs vary between Dutch hospitals\
+      \ ranging from estimates of €754 to €1,307"
+    line: "64"
+- id: "french_degressive_pricing_system_axiom"
+  modality: "AXIOM"
+  priority: 28
+  intent: "assess_cost_effectiveness_of_imaging_strategy"
+  when:
+    all:
+    - param: "local_fch_pet_ct_tariff"
+      op: "gte"
+      value: 550.0
+    - param: "local_fch_pet_ct_tariff"
+      op: "lte"
+      value: 1000.0
+    none:
+    - subject: "patient"
+      predicate: "clinical_exclusion_alert"
+  then:
+    subject: "patient"
+    predicate: "cost_effectiveness_verdict"
+    value: "tariff_within_french_degressive_range"
+    confidence: 0.95
+  evidence:
+    section: "Threshold analysis"
+    quote: "For example, France handles a degressive pricing system in which tariffs\
+      \ vary between €550-€1,000 per scan depending on the age of the scanner and\
+      \ the annual number of exams performed on that scanner"
+    line: "64"
+- id: "iopth_monitored_base_case_costs_and_qalys"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_cost_effectiveness_of_imaging_strategy"
+  when:
+    all:
+    - param: "treatment_setting"
+      op: "eq"
+      value: "iopth_monitored"
+    none:
+    - subject: "patient"
+      predicate: "clinical_exclusion_alert"
+  then:
+    subject: "patient"
+    predicate: "cost_effectiveness_verdict"
+    value: "no_incremental_nmb_iopth_monitored_setting"
+    confidence: 0.9
+  evidence:
+    section: "Base case analysis for the ioPTH-monitored treatment setting"
+    quote: "The one-stop-shop strategy had an estimated mean total cost of €3,841\
+      \ per patient and current best practice had an estimated mean total cost of\
+      \ €3,822 per patient. Also, there was no expected clinically relevant difference\
+      \ in the QALYs obtained as the estimated mean total QALY was 12.65 per patient\
+      \ in both strategies. Consequently, the incremental NMB was approximately zero."
+    line: "70"
+- id: "threshold_results_similar_across_treatment_settings"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_cost_effectiveness_of_imaging_strategy"
+  when:
+    none:
+    - param: "treatment_setting"
+      op: "eq"
+      value: "iopth_monitored"
+  then:
+    subject: "patient"
+    predicate: "cost_effectiveness_verdict"
+    value: "threshold_results_consistent_both_settings"
+    confidence: 0.85
+  evidence:
+    section: "Threshold analysis"
+    quote: "The results of the threshold analyses for the traditional treatment setting\
+      \ were similar"
+    line: "76"
+- id: "proc_tariff_threshold_analysis_workflow"
+  modality: "PROCEDURAL"
+  priority: 10
+  intent: "assess_cost_effectiveness_of_imaging_strategy"
+  trigger:
+    all:
+    - subject: "patient"
+      predicate: "cost_effectiveness_verdict"
+      value: "cost_effectiveness_assessed"
+    - param: "local_fch_pet_ct_tariff"
+      inRange: "at_or_above_cost_effectiveness_threshold"
+  steps:
+  - step: 1
+    id: "step_set_initial_tariff_base_case"
+    action: "Set initial partial-body [18F]FCH PET/CT tariff to base case value of\
+      \ €965 EUR"
+    capability: "imaging_strategy_cost_effectiveness_model"
+    dependsOn: []
+    inputs:
+    - "local_fch_pet_ct_tariff"
+    outputs:
+    - "initial_tariff_configured"
+    args:
+      base_case_tariff_eur: 965
+    outputMapping:
+      configured_tariff: "initial_tariff_configured"
+    requiresApproval: false
+  - step: 2
+    id: "step_run_c_stm_one_stop_shop_at_current_tariff"
+    action: "Run cohort-level state-transition model for one-stop-shop strategy at\
+      \ current tariff setting over lifetime horizon with 12-month cycles"
+    capability: "imaging_strategy_cost_effectiveness_model"
+    dependsOn:
+    - "step_set_initial_tariff_base_case"
+    inputs:
+    - "local_fch_pet_ct_tariff"
+    - "treatment_setting"
+    outputs:
+    - "one_stop_shop_total_costs"
+    - "one_stop_shop_qalys"
+    args:
+      cycle_length_months: 12
+      simulation_horizon: "lifetime"
+      strategy: "one_stop_shop"
+    outputMapping:
+      total_costs_per_patient: "one_stop_shop_total_costs"
+      mean_total_qaly: "one_stop_shop_qalys"
+    requiresApproval: false
+  - step: 3
+    id: "step_run_c_stm_current_best_practice_at_current_tariff"
+    action: "Run cohort-level state-transition model for current best practice strategy\
+      \ at same tariff setting"
+    capability: "imaging_strategy_cost_effectiveness_model"
+    dependsOn:
+    - "step_set_initial_tariff_base_case"
+    inputs:
+    - "local_fch_pet_ct_tariff"
+    - "treatment_setting"
+    outputs:
+    - "best_practice_total_costs"
+    - "best_practice_qalys"
+    args:
+      cycle_length_months: 12
+      simulation_horizon: "lifetime"
+      strategy: "current_best_practice"
+    outputMapping:
+      total_costs_per_patient: "best_practice_total_costs"
+      mean_total_qaly: "best_practice_qalys"
+    requiresApproval: false
+  - step: 4
+    id: "step_compute_incremental_nmb"
+    action: "Compute incremental net monetary benefit as QALYs multiplied by WTP threshold\
+      \ minus costs difference between strategies"
+    capability: "imaging_strategy_cost_effectiveness_model"
+    dependsOn:
+    - "step_run_c_stm_one_stop_shop_at_current_tariff"
+    - "step_run_c_stm_current_best_practice_at_current_tariff"
+    inputs:
+    - "one_stop_shop_total_costs"
+    - "one_stop_shop_qalys"
+    - "best_practice_total_costs"
+    - "best_practice_qalys"
+    - "willingness_to_pay_threshold"
+    outputs:
+    - "incremental_nmb_value"
+    args:
+      formula: "NMB = QALYs * WTP - costs"
+    outputMapping:
+      incremental_nmb: "incremental_nmb_value"
+    requiresApproval: false
+  - step: 5
+    id: "step_check_cost_effectiveness_breakpoint"
+    action: "Check if incremental NMB is greater than zero indicating one-stop-shop\
+      \ is cost-effective; if not, systematically decrease tariff by increments toward\
+      \ €600 minimum and repeat steps 2-4 until breakpoint found"
+    capability: "imaging_strategy_cost_effectiveness_model"
+    dependsOn:
+    - "step_compute_incremental_nmb"
+    inputs:
+    - "incremental_nmb_value"
+    - "local_fch_pet_ct_tariff"
+    outputs:
+    - "tariff_cost_effectiveness_breakpoint_eur"
+    args:
+      minimum_tariff_eur: 600
+      maximum_tariff_eur: 1445
+      breakpoint_condition: "incremental_NMB > 0"
+    outputMapping:
+      breakpoint_tariff: "tariff_cost_effectiveness_breakpoint_eur"
+    requiresApproval: false
+  - step: 6
+    id: "step_plot_decision_curve"
+    action: "Plot decision curve showing total PHPT care pathway costs on y-axis versus\
+      \ [18F]FCH PET/CT tariff on x-axis for ioPTH-monitored treatment setting"
+    capability: "imaging_strategy_cost_effectiveness_model"
+    dependsOn:
+    - "step_check_cost_effectiveness_breakpoint"
+    inputs:
+    - "tariff_cost_effectiveness_breakpoint_eur"
+    outputs:
+    - "decision_curve_visualization"
+    args:
+      x_axis: "fch_pet_ct_tariff"
+      y_axis: "total_phpt_care_pathway_costs"
+    outputMapping:
+      decision_curve_figure: "decision_curve_visualization"
+    requiresApproval: false
+  evidence:
+    section: "Threshold analysis"
+    quote: "In the first threshold analysis, we systematically decreased the base\
+      \ case tariff of partial-body [18F]FCH PET/CT until the one-stop-shop strategy\
+      \ led to lower costs than current best practice. Tariff estimates ranged from\
+      \ €600 up to €1,445 thereby opting to cover different economic European situations."
+    line: "64"
+- id: "proc_mibi_sensitivity_threshold_analysis_workflow"
+  modality: "PROCEDURAL"
+  priority: 10
+  intent: "assess_cost_effectiveness_of_imaging_strategy"
+  trigger:
+    all:
+    - subject: "patient"
+      predicate: "cost_effectiveness_verdict"
+      value: "cost_effectiveness_assessed"
+    - param: "mibi_spect_ct_sensitivity"
+      op: "gte"
+      value: 60.0
+    - param: "mibi_spect_ct_sensitivity"
+      op: "lte"
+      value: 90.0
+  steps:
+  - step: 1
+    id: "step_set_mibi_sensitivity_continuous_variable"
+    action: "Treat MIBI SPECT/CT sensitivity as continuous variable ranging from 60%\
+      \ to 90% reflecting literature uncertainty"
+    capability: "imaging_strategy_cost_effectiveness_model"
+    dependsOn: []
+    inputs:
+    - "mibi_spect_ct_sensitivity"
+    outputs:
+    - "sensitivity_range_configured"
+    args:
+      min_sensitivity_pct: 60
+      max_sensitivity_pct: 90
+    outputMapping:
+      sensitivity_range: "sensitivity_range_configured"
+    requiresApproval: false
+  - step: 2
+    id: "step_simulate_current_best_practice_varying_sensitivity"
+    action: "Simulate current best practice strategy across sensitivity range, computing\
+      \ probability of negative/inconclusive conventional imaging which determines\
+      \ second-line [18F]FCH PET/CT utilisation"
+    capability: "imaging_strategy_cost_effectiveness_model"
+    dependsOn:
+    - "step_set_mibi_sensitivity_continuous_variable"
+    inputs:
+    - "mibi_spect_ct_sensitivity"
+    - "treatment_setting"
+    outputs:
+    - "best_practice_costs_by_sensitivity"
+    - "best_practice_qalys_by_sensitivity"
+    args:
+      utilisation_dependency: "probability_negative_inconclusive_conventional_imaging"
+      base_case_utilisation_pct: 20.4
+    outputMapping:
+      costs_across_sensitivity: "best_practice_costs_by_sensitivity"
+      qalys_across_sensitivity: "best_practice_qalys_by_sensitivity"
+    requiresApproval: false
+  - step: 3
+    id: "step_identify_sensitivity_cost_effectiveness_breakpoint"
+    action: "Identify sensitivity threshold below which one-stop-shop strategy becomes\
+      \ cost-effective compared to current best practice"
+    capability: "imaging_strategy_cost_effectiveness_model"
+    dependsOn:
+    - "step_simulate_current_best_practice_varying_sensitivity"
+    inputs:
+    - "best_practice_costs_by_sensitivity"
+    - "best_practice_qalys_by_sensitivity"
+    outputs:
+    - "mibi_sensitivity_cost_effectiveness_breakpoint_pct"
+    args:
+      breakpoint_sensitivity_pct: 78
+    outputMapping:
+      breakpoint_sensitivity: "mibi_sensitivity_cost_effectiveness_breakpoint_pct"
+    requiresApproval: false
+  - step: 4
+    id: "step_plot_sensitivity_decision_curve"
+    action: "Plot decision curve showing total PHPT care pathway costs on y-axis versus\
+      \ MIBI SPECT/CT sensitivity on x-axis for ioPTH-monitored treatment setting"
+    capability: "imaging_strategy_cost_effectiveness_model"
+    dependsOn:
+    - "step_identify_sensitivity_cost_effectiveness_breakpoint"
+    inputs:
+    - "mibi_sensitivity_cost_effectiveness_breakpoint_pct"
+    outputs:
+    - "sensitivity_decision_curve_visualization"
+    args:
+      x_axis: "mibi_spect_ct_sensitivity"
+      y_axis: "total_phpt_care_pathway_costs"
+    outputMapping:
+      decision_curve_figure: "sensitivity_decision_curve_visualization"
+    requiresApproval: false
+  evidence:
+    section: "Threshold analysis"
+    quote: "In the second threshold analysis, we treated the sensitivity of MIBI SPECT/CT\
+      \ as a continuous variable. The expected sensitivity of MIBI SPECT/CT ranged\
+      \ from 60%-90% since the performance of MIBI SPECT/CT is quite uncertain."
+    line: "64"
+- id: "proc_one_way_sensitivity_analysis_workflow"
+  modality: "PROCEDURAL"
+  priority: 10
+  intent: "assess_cost_effectiveness_of_imaging_strategy"
+  trigger:
+    all:
+    - subject: "patient"
+      predicate: "cost_effectiveness_verdict"
+      value: "cost_effectiveness_assessed"
+  steps:
+  - step: 1
+    id: "step_assign_95pct_ci_ranges_all_parameters"
+    action: "Assign 95% confidence interval ranges to all model parameters compared\
+      \ to base case values for one-way sensitivity analysis"
+    capability: "imaging_strategy_cost_effectiveness_model"
+    dependsOn: []
+    inputs: []
+    outputs:
+    - "parameter_ci_ranges_configured"
+    args:
+      confidence_interval: "95%"
+    outputMapping:
+      ci_configuration: "parameter_ci_ranges_configured"
+    requiresApproval: false
+  - step: 2
+    id: "step_run_one_way_sensitivity_tornado_diagram"
+    action: "Perform one-way sensitivity analysis varying each parameter independently\
+      \ and generate tornado diagram visualising input parameters causing relative\
+      \ change in incremental NMB of at least 10% compared to base case"
+    capability: "imaging_strategy_cost_effectiveness_model"
+    dependsOn:
+    - "step_assign_95pct_ci_ranges_all_parameters"
+    inputs:
+    - "parameter_ci_ranges_configured"
+    outputs:
+    - "tornado_diagram_visualization"
+    - "most_impactful_parameter"
+    args:
+      impact_threshold_pct: 10
+    outputMapping:
+      tornado_figure: "tornado_diagram_visualization"
+      highest_impact_param: "most_impactful_parameter"
+    requiresApproval: false
+  - step: 3
+    id: "step_apply_radiation_burden_disutility_scenario"
+    action: "Apply fixed disutility of 0.005 to patients receiving both MIBI SPECT/CT\
+      \ and [18F]FCH PET/CT to account for patient radiation burden and recompute\
+      \ ICER and CEAC"
+    capability: "imaging_strategy_cost_effectiveness_model"
+    dependsOn:
+    - "step_run_one_way_sensitivity_tornado_diagram"
+    inputs: []
+    outputs:
+    - "radiation_disutility_icers"
+    - "radiation_disutility_ceac"
+    args:
+      disutility_value: 0.005
+      scenario: "radiation_burden"
+    outputMapping:
+      icer_with_disutility: "radiation_disutility_icers"
+      ceac_curve: "radiation_disutility_ceac"
+    requiresApproval: false
+  - step: 4
+    id: "step_apply_logistics_disutility_scenario"
+    action: "Apply fixed disutility of 0.01 to patients receiving three different\
+      \ preoperative scans to account for challenging logistics including waiting\
+      \ lists and delayed localisation, then recompute ICER and CEAC"
+    capability: "imaging_strategy_cost_effectiveness_model"
+    dependsOn:
+    - "step_run_one_way_sensitivity_tornado_diagram"
+    inputs: []
+    outputs:
+    - "logistics_disutility_icers"
+    - "logistics_disutility_ceac"
+    args:
+      disutility_value: 0.01
+      scenario: "challenging_logistics"
+    outputMapping:
+      icer_with_disutility: "logistics_disutility_icers"
+      ceac_curve: "logistics_disutility_ceac"
+    requiresApproval: false
+  evidence:
+    section: "Sensitivity analysis"
+    quote: "To assess the robustness of the model outcomes, we performed a one-way\
+      \ sensitivity analysis with 95% confidence interval ranges for all model parameters\
+      \ compared to the base case. Furthermore, we performed sensitivity analyses\
+      \ in which we changed utility parameter values compared to the base case. First,\
+      \ we assigned a fixed disutility of 0.005 to patients receiving both MIBI SPECT/CT\
+      \ and [18F]FCH PET/CT to account for patient radiation burden. Second, we assigned\
+      \ a fixed disutility of 0.01 to patients receiving three different preoperative\
+      \ scans to account for challenging logistics."
+    line: "67"
+- id: "one_stop_shop_preferred_limited_healthcare_resources"
+  modality: "NORMATIVE"
+  priority: 18
+  intent: "select_preoperative_imaging_strategy"
+  when:
+    all:
+    - param: "patient_preference_reduced_visits"
+      op: "eq"
+      value: true
+    - param: "local_fch_pet_ct_tariff"
+      op: "gt"
+      value: 0
+  then:
+    subject: "patient"
+    predicate: "imaging_strategy_recommendation"
+    value: "one_stop_shop_preferred_limited_resources"
+    confidence: 0.9
+  evidence:
+    section: "Discussion (Part 1/2)"
+    quote: "Also, the one-stop-shop strategy is preferred when healthcare resources\
+      \ are limited as it has a lower impact on scarce resources."
+    line: "84"
+- id: "one_stop_shop_requires_fch_pet_ct_availability"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "select_preoperative_imaging_strategy"
+  when:
+    none:
+    - param: "local_fch_pet_ct_tariff"
+      op: "gt"
+      value: 0
+  then:
+    subject: "patient"
+    predicate: "imaging_strategy_recommendation"
+    value: "one_stop_shop_blocked_no_scanner_access"
+    confidence: 0.9
+  evidence:
+    section: "Discussion (Part 1/2)"
+    quote: "Of course, the availability of [18F]FCH PET/CT scanners, radiopharmaceuticals\
+      \ and personnel should be taken into consideration when opting for the one-stop-shop\
+      \ strategy."
+    line: "84"
+- id: "us_retention_increases_costs_no_qaly_benefit"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "select_preoperative_imaging_strategy"
+  when:
+    all:
+    - param: "imaging_localization_result"
+      op: "ne"
+      value: "not_performed"
+  then:
+    subject: "patient"
+    predicate: "imaging_strategy_recommendation"
+    value: "us_retained_cost_increase_no_qaly_gain"
+    confidence: 0.85
+  evidence:
+    section: "Discussion (Part 1/2)"
+    quote: "If the local situation does not allow omitting US, costs will increase\
+      \ approximately at the rate of preoperative US but a clinically relevant increase\
+      \ in QALYs may not be expected (Online Resource 5)."
+    line: "86"
+- id: "fch_pet_ct_enables_mip_minimal_surgical_trauma"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "route_surgical_management_pathway"
+  when:
+    all:
+    - param: "imaging_localization_result"
+      op: "eq"
+      value: "single_focal_lesion"
+    - param: "treatment_setting"
+      op: "eq"
+      value: "traditional_no_iopth"
+  then:
+    subject: "patient"
+    predicate: "surgical_pathway_verdict"
+    value: "mip_minimal_trauma_no_thyroid_risk"
+    confidence: 0.85
+  evidence:
+    section: "Discussion (Part 1/2)"
+    quote: "Most importantly, because [18F]FCH PET/CT allows for MIP, therefore, trauma\
+      \ after surgery is generally minimal and does not lead to additional risks if\
+      \ re-intervention in the neck region (for thyroid disease) would be necessary."
+    line: "86"
+- id: "fch_pet_ct_high_negative_predictive_value_thyroid_cancer"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "select_preoperative_imaging_strategy"
+  when:
+    all:
+    - param: "imaging_localization_result"
+      op: "ne"
+      value: "not_performed"
+  then:
+    subject: "patient"
+    predicate: "imaging_strategy_recommendation"
+    value: "fch_pet_ct_rules_out_thyroid_cancer_npv"
+    confidence: 0.85
+  evidence:
+    section: "Discussion (Part 1/2)"
+    quote: "Second, because [18F]FCH PET/CT has a very high negative predictive value\
+      \ to rule out thyroid cancer [52], and the low-dose CT performed during [18F]FCH\
+      \ PET/CT may not be suitable to exclude coincidental thyroid carcinoma but provides\
+      \ the surgeon with anatomical context in case of thyroid nodules or goitre."
+    line: "86"
+    cites:
+    - "ref_52"
+- id: "interchangeability_applies_both_treatment_settings"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "select_preoperative_imaging_strategy"
+  when:
+    any:
+    - param: "treatment_setting"
+      op: "eq"
+      value: "iopth_monitored"
+    - param: "treatment_setting"
+      op: "eq"
+      value: "traditional_no_iopth"
+    none:
+    - subject: "patient"
+      predicate: "clinical_exclusion_alert"
+  then:
+    subject: "patient"
+    predicate: "imaging_strategy_recommendation"
+    value: "strategies_interchangeable_any_setting"
+    confidence: 0.9
+  evidence:
+    section: "Discussion (Part 1/2)"
+    quote: "Accordingly, the one-stop-shop strategy is not associated with lower costs\
+      \ and both imaging strategies can be used interchangeably. This applies to both\
+      \ the ioPTH-monitored treatment setting in which MIP might immediately be converted\
+      \ to explorative neck dissection as well as the traditional treatment setting\
+      \ in which ioPTH is not monitored."
+    line: "82"
+- id: "one_stop_shop_halves_radiation_burden_vs_best_practice"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "select_preoperative_imaging_strategy"
+  when:
+    all:
+    - param: "patient_preference_reduced_visits"
+      op: "eq"
+      value: true
+    - param: "local_fch_pet_ct_tariff"
+      op: "gt"
+      value: 0
+  then:
+    subject: "patient"
+    predicate: "imaging_strategy_recommendation"
+    value: "one_stop_shop_half_radiation_burden"
+    confidence: 0.85
+  evidence:
+    section: "Discussion (Part 1/2)"
+    quote: "Moreover, the one-stop-shop strategy might save approximately half the\
+      \ radiation burden of current best practice."
+    line: "84"

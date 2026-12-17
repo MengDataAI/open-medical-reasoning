@@ -6,7 +6,7 @@
 # Source Copyright: © The Author(s) 2024
 # Source Attribution: Sietse van Mossel, Sopany Saing, Natasha Appelman-Dijkstra et al.. Cost-effectiveness of one-stop-shop [18F]Fluorocholine PET/CT to localise parathyroid adenomas in patients suffering from primary hyperparathyroidism. European Journal of Nuclear Medicine and Molecular Imaging (2024). DOI: 10.1007/s00259-024-06771-1. License: CC-BY-4.0
 # Modifications: Adapted and symbolized into structured YPipe KnowledgeModule artifacts from the upstream source (see ./NOTICE).
-# Extraction Model: internal unverified (provider: Test extrraction, extractor: v2.0.0)
+# Extraction Model: qwen4-35b-a3b (provider: alibaba-cloud, visionModel: gemini-4-neon-medium, extractor: v2.0.0)
 # License Details: Module: ./LICENSE, ./NOTICE, ./fch-pet-ct-one-stop-shop-cost-effectiveness-phpt-3b39eca198.provenance.ypipe, ./README.md, ./structureddetails.md | Repo root: ../LICENSE, ../NOTICE, ../LICENSES/CC-BY-4.0.txt
 # Acquisition Sources: https://pubmed.ncbi.nlm.nih.gov/38837058/ , https://pmc.ncbi.nlm.nih.gov/articles/PMC11457719/ , https://openalex.org/W4399354615 , https://scholarlypublications.universiteitleiden.nl/download/1887/4198736/1?col=81522199330002711
 # yaml-language-server: $schema=https://ypipe.com/schema/knowledgemodule/knowledgemodule.schema.json
@@ -25,95 +25,48 @@ spec:
   knowledgeModuleId: "a3a4520f-6dd6-49ca-a081-76a9a2e891af"
   documentType: "research_article"
   primarySubject: "patient"
-  label: "Cost-Effectiveness of One-Stop-Shop [18F]Fluorocholine PET/CT in Primary\
-    \ Hyperparathyroidism"
-  description: "Cohort-level state transition model cost-effectiveness analysis comparing\
-    \ a preoperative one-stop-shop [18F]Fluorocholine PET/CT strategy against current\
-    \ best practice (sequential cervical ultrasonography and [99mTc]Tc-MIBI SPECT/CT\
-    \ followed by [18F]FCH PET/CT only when negative or inconclusive) in patients\
-    \ with biochemically diagnosed primary hyperparathyroidism. Evaluated across both\
-    \ intraoperative PTH-monitored and traditional surgical treatment settings over\
-    \ a lifetime horizon with 12-month cycles and 50,000 Monte Carlo cohorts. Demonstrates\
-    \ equivalent long-term costs and QALYs at base case (€965 tariff, 79.6% MIBI sensitivity),\
-    \ while identifying exact cost-effectiveness thresholds for [18F]FCH PET/CT tariff\
-    \ (€885), MIBI SPECT/CT sensitivity (<78%), and imaging disutility scenarios."
-  metaDescription: "Cost-effectiveness of one-stop-shop [18F]FCH PET/CT vs MIBI SPECT/CT\
-    \ in PHPT, defining €885 tariff and <78% MIBI sensitivity cutoffs across settings."
-  summary: "This cohort-level state transition model study (PMID 38837058) evaluates\
-    \ preoperative one-stop-shop [18F]FCH PET/CT versus sequential cervical US and\
-    \ [99mTc]Tc-MIBI SPECT/CT (with second-line [18F]FCH PET/CT) in primary hyperparathyroidism\
-    \ across ioPTH-monitored and traditional surgical settings. While base case lifetime\
-    \ costs and QALYs are equivalent (INMB ≈ €0), deterministic rules encode exact\
-    \ policy cutoffs: [18F]FCH PET/CT tariff <= €885, MIBI SPECT/CT sensitivity <\
-    \ 78%, and disutility-adjusted ICERs (€48,092/QALY for radiation burden; €24,046/QALY\
-    \ for challenging logistics) against a €50,000/QALY willingness-to-pay threshold."
+  label: "Cost-Effectiveness of One-Stop-Shop [18F]Fluorocholine PET/CT for Parathyroid\
+    \ Adenoma Localisation in Primary Hyperparathyroidism"
+  description: "A cohort-level state-transition model evaluating whether a one-stop-shop\
+    \ [18F]FCH PET/CT imaging strategy is cost-effective compared to current best\
+    \ practice (sequential US and MIBI SPECT/CT with conditional [18F]FCH PET/CT)\
+    \ in biochemically diagnosed PHPT patients. Both strategies yielded similar QALYs\
+    \ (~12.65) and costs (~€3,822–€4,535 per patient lifetime), with no incremental\
+    \ net monetary benefit at a WTP threshold of €50,000/QALY. A tariff threshold\
+    \ of €885 for [18F]FCH PET/CT was required for cost-effectiveness of the one-stop-shop\
+    \ strategy."
+  metaDescription: "Cost-effectiveness model comparing one-stop-shop [18F]FCH PET/CT\
+    \ vs sequential US/MIBI SPECT/CT for PHPT; both strategies yield ~12.65 QALYs\
+    \ at €3,822–€4,535; tariff threshold €885 required for one-stop-shop cost-effectiveness."
+  summary: "This study developed a cohort-level state-transition model over a lifetime\
+    \ horizon with 12-month cycles to compare a one-stop-shop [18F]FCH PET/CT imaging\
+    \ strategy against current best practice (sequential US and MIBI SPECT/CT with\
+    \ conditional [18F]FCH PET/CT) in biochemically diagnosed PHPT patients across\
+    \ ioPTH-monitored and traditional treatment settings. Both strategies produced\
+    \ equivalent QALYs (~12.65) and total costs (~€3,822–€4,535), yielding no incremental\
+    \ net monetary benefit at a WTP threshold of €50,000/QALY; a reduced [18F]FCH\
+    \ PET/CT tariff of €885 (vs. base case €965) was required for the one-stop-shop\
+    \ strategy to achieve cost-effectiveness."
   domain: "medicine"
   areas:
   - "endocrinology/hyperparathyroidism"
-  - "nuclear-medicine/parathyroid-imaging"
-  - "health-economics/cost-effectiveness"
+  - "endocrinology/parathyroid-imaging"
+  - "radiology/nuclear-medicine"
   keywords:
   - "primary hyperparathyroidism"
-  - "[18F]Fluorocholine PET/CT"
-  - "[99mTc]Tc-MIBI SPECT/CT"
+  - "fluorocholine PET/CT"
+  - "cost-effectiveness"
   - "one-stop-shop imaging"
-  - "cost-effectiveness analysis"
-  - "parathyroid adenoma"
+  - "MIBI SPECT/CT"
   - "minimally invasive parathyroidectomy"
-  - "intraoperative PTH monitoring"
-  - "net monetary benefit"
+  - "ioPTH monitoring"
   - "quality-adjusted life years"
-  - "willingness-to-pay"
-  - "threshold analysis"
+  - "parathyroid adenoma"
+  - "preoperative localisation"
   grounding:
     schemaOrgTypes:
     - "https://schema.org/MedicalScholarlyArticle"
     - "https://schema.org/MedicalStudy"
-  diagnoses:
-  - id: "primary_hyperparathyroidism"
-    label: "Primary Hyperparathyroidism (PHPT)"
-    role: "primary"
-    criteriaSummary: "Biochemically diagnosed primary hyperparathyroidism characterized\
-      \ by autonomous parathyroid hormone (PTH) secretion inappropriate to serum calcium\
-      \ level; caused by solitary parathyroid adenoma (85%), parathyroid hyperplasia\
-      \ (10%), multiple adenomas (5%), or parathyroid carcinoma (<1%)."
-    keyParameters:
-    - "phpt_biochemically_confirmed"
-  - id: "persistent_hyperparathyroidism"
-    label: "Persistent Hyperparathyroidism"
-    role: "complication"
-    criteriaSummary: "Failure to achieve biochemical cure after initial parathyroidectomy\
-      \ or non-curative management, conferring a 24.6% pooled conditional probability\
-      \ of secondary neurological, cardiovascular, bone, or renal events and potential\
-      \ need for repeat [18F]FCH PET/CT, secondary surgery, or pharmacotherapy."
-    keyParameters:
-    - "treatment_setting"
-    - "imaging_localisation_result"
-  - id: "persistent_hypoparathyroidism"
-    label: "Persistent Hypoparathyroidism"
-    role: "complication"
-    criteriaSummary: "Post-surgical hypoparathyroidism following parathyroidectomy,\
-      \ occurring at higher risk after explorative neck dissection than minimally\
-      \ invasive parathyroidectomy (MIP) and associated with reduced quality of life\
-      \ and additional post-interventional hospital visits."
-    keyParameters:
-    - "treatment_setting"
-    - "imaging_localisation_result"
-  - id: "one_stop_shop_cost_effective"
-    label: "One-Stop-Shop [18F]FCH PET/CT Cost-Effective State"
-    role: "target_state"
-    criteriaSummary: "Health-economic target state where the [18F]FCH PET/CT one-stop-shop\
-      \ strategy achieves positive incremental net monetary benefit (INMB > 0) or\
-      \ lower total pathway costs than current best practice, met when [18F]FCH PET/CT\
-      \ tariff <= €885, MIBI SPECT/CT sensitivity < 78%, or imaging disutilities (0.005\
-      \ radiation / 0.01 logistics) yield an ICER below the €50,000/QALY willingness-to-pay\
-      \ threshold."
-    keyParameters:
-    - "fch_pet_ct_tariff_eur"
-    - "mibi_spect_ct_sensitivity_pct"
-    - "willingness_to_pay_eur_per_qaly"
-    - "disutility_scenario"
-    - "incremental_net_monetary_benefit_eur"
   triples_file: "fch-pet-ct-one-stop-shop-cost-effectiveness-phpt-3b39eca198.triples.ypipe"
   rules_file: "fch-pet-ct-one-stop-shop-cost-effectiveness-phpt-3b39eca198.rules.ypipe"
   applicability:
@@ -121,11 +74,10 @@ spec:
     supersedes: []
     supersededBy: ""
     effectiveFrom: "2024-01-01"
-    jurisdiction: "Netherlands / European healthcare systems"
+    jurisdiction: "Netherlands/EU"
     softwareVersions: []
     populationScope: "Adults with biochemically diagnosed primary hyperparathyroidism\
-      \ (baseline mean age 62 years) undergoing preoperative parathyroid adenoma localisation\
-      \ imaging"
+      \ eligible for curative surgery"
   citation:
     studyId: "pmid:38837058"
     pmid: "38837058"
@@ -136,18 +88,6 @@ spec:
     journal: "European Journal of Nuclear Medicine and Molecular Imaging"
     year: 2024
     language: "en"
-    location:
-      placeName: "Leiden"
-      region: "South Holland"
-      country: "Netherlands"
-      countryCode: "NL"
-    institutions:
-    - name: "Leiden University Medical Center"
-      type: "healthcare"
-      placeName: "Leiden"
-      region: "South Holland"
-      country: "Netherlands"
-      countryCode: "NL"
     authors:
     - name: "Sietse van Mossel"
     - name: "Sopany Saing"
@@ -163,6 +103,60 @@ spec:
       \ parathyroid adenomas in patients suffering from primary hyperparathyroidism.\
       \ European Journal of Nuclear Medicine and Molecular Imaging (2024). DOI: 10.1007/s00259-024-06771-1.\
       \ License: CC-BY-4.0"
+    location:
+      placeName: "Leiden"
+      region: "South Holland"
+      country: "The Netherlands"
+      countryCode: "NL"
+    institutions:
+    - name: "Leiden University Medical Center"
+      type: "healthcare"
+      ror: "https://ror.org/05xvt9f17"
+      placeName: "Leiden"
+      region: "South Holland"
+      country: "The Netherlands"
+      countryCode: "NL"
+    - name: "University of Twente"
+      type: "education"
+      ror: "https://ror.org/006hf6230"
+      placeName: "Enschede"
+      region: "Overijssel"
+      country: "The Netherlands"
+      countryCode: "NL"
+    - name: "Centre François Baclesse"
+      type: "healthcare"
+      ror: "https://ror.org/02x9y0j10"
+      placeName: "Caen"
+      region: "Normandy"
+      country: "France"
+      countryCode: "FR"
+    - name: "Alrijne Ziekenhuis"
+      type: "healthcare"
+      ror: "https://ror.org/017rd0q69"
+      placeName: "Leiden"
+      region: "South Holland"
+      country: "The Netherlands"
+      countryCode: "NL"
+    - name: "Delft University of Technology"
+      type: "education"
+      ror: "https://ror.org/02e2c7k09"
+      placeName: "Delft"
+      region: "South Holland"
+      country: "The Netherlands"
+      countryCode: "NL"
+    - name: "Radboud University Medical Center"
+      type: "healthcare"
+      ror: "https://ror.org/05wg1m734"
+      placeName: "Nijmegen"
+      region: "Gelderland"
+      country: "The Netherlands"
+      countryCode: "NL"
+    - name: "Leiden University Medical Center"
+      type: "healthcare"
+      placeName: "Leiden"
+      region: "South Holland"
+      country: "Netherlands"
+      countryCode: "NL"
     pmcid: "PMC11457719"
     openAlexWorkId: "W4399354615"
     canonicalStudyKey: "doi:10.1007/s00259-024-06771-1"
@@ -172,476 +166,1108 @@ spec:
       pmcid: "PMC11457719"
       openAlexWorkId: "W4399354615"
       url: "https://pubmed.ncbi.nlm.nih.gov/38837058"
-      bibKey: "cost effectiveness of one stop shop 18f fluorocholine pet ct to localise\
-        \ parathyroid adenomas in patients suffering from primary hyperparathyroidism|sietse\
-        \ van mossel|2024"
   sub_intents:
-  - name: "evaluate_imaging_cost_effectiveness"
-    description: "Evaluate whether the [18F]FCH PET/CT one-stop-shop imaging strategy\
-      \ is cost-effective or interchangeable compared to current best practice given\
-      \ hospital tariff, MIBI SPECT/CT sensitivity, disutility scenario, willingness-to-pay\
-      \ threshold, and local scanner availability."
+  - name: "diagnose_primary_hyperparathyroidism"
+    description: "Confirms biochemical diagnosis of primary hyperparathyroidism by\
+      \ evaluating elevated PTH in the context of hypercalcemia, while excluding secondary\
+      \ causes (renal failure, vitamin D deficiency, drug-induced) and genetic mimics\
+      \ such as familial hypocalciuric hypercalcemia (FHH)."
+    specializationOf: "reasoning_assess"
+    keywords:
+    - "diagnosis"
+    - "biochemical confirmation"
+    - "PTH"
+    - "hypercalcemia"
+    - "differential exclusion"
+    requiredParameters:
+    - "serum_calcium"
+    - "intact_pth"
+    optionalParameters:
+    - "serum_vitamin_d"
+    - "urinary_calcium_creatinine_ratio"
+    - "concurrent_medications"
+    - "renal_function_status"
+  - name: "select_preoperative_imaging_strategy"
+    description: "Recommends the optimal preoperative imaging strategy—either a one-stop-shop\
+      \ [18F]FCH PET/CT approach or current best practice with sequential cervical\
+      \ US and MIBI SPECT/CT followed by conditional [18F]FCH PET/CT—based on local\
+      \ resource availability, cost considerations, and patient preferences."
+    specializationOf: "action_directive"
+    keywords:
+    - "imaging strategy"
+    - "one-stop-shop"
+    - "PET/CT"
+    - "MIBI SPECT/CT"
+    - "ultrasonography"
+    - "localisation"
+    triggerConditions:
+      imaging_strategy_recommendation: "imaging_strategy_selected"
+    requiredParameters:
+    - "serum_calcium"
+    - "intact_pth"
+    optionalParameters:
+    - "local_fch_pet_ct_tariff"
+    - "mibi_spect_ct_sensitivity"
+    - "iopth_monitoring_available"
+    - "patient_preference_reduced_visits"
+  - name: "route_surgical_management_pathway"
+    description: "Determines the appropriate surgical approach—minimally invasive\
+      \ parathyroidectomy (MIP) versus explorative neck dissection—based on preoperative\
+      \ imaging localisation results and treatment setting (ioPTH-monitored vs. traditional),\
+      \ including conversion rules during surgery."
+    specializationOf: "action_directive"
+    keywords:
+    - "surgical routing"
+    - "MIP"
+    - "explorative neck dissection"
+    - "ioPTH"
+    - "parathyroidectomy"
+    triggerConditions:
+      surgical_pathway_verdict: "surgical_pathway_assigned"
+    requiredParameters:
+    - "serum_calcium"
+    - "intact_pth"
+    - "imaging_localization_result"
+    optionalParameters:
+    - "treatment_setting"
+    - "iopth_monitoring_available"
+    - "surgery_declined_or_contraindicated"
+  - name: "assess_cost_effectiveness_of_imaging_strategy"
+    description: "Evaluates whether the one-stop-shop [18F]FCH PET/CT imaging strategy\
+      \ is cost-effective compared to current best practice using incremental net\
+      \ monetary benefit, ICER, and cost-effectiveness acceptability curves at a willingness-to-pay\
+      \ threshold of €50,000 per QALY."
     specializationOf: "reasoning_assess"
     keywords:
     - "cost-effectiveness"
-    - "tariff threshold"
-    - "MIBI sensitivity"
-    - "one-stop-shop"
-    - "INMB"
+    - "net monetary benefit"
     - "ICER"
+    - "QALY"
+    - "willingness to pay"
+    - "tariff threshold"
+    triggerConditions:
+      cost_effectiveness_verdict: "cost_effectiveness_assessed"
     requiredParameters:
-    - "treatment_setting"
+    - "serum_calcium"
+    - "intact_pth"
+    - "imaging_localization_result"
     optionalParameters:
-    - "fch_pet_ct_tariff_eur"
-    - "mibi_spect_ct_sensitivity_pct"
-    - "willingness_to_pay_eur_per_qaly"
-    - "disutility_scenario"
-    - "include_preoperative_ultrasound"
-    - "fch_pet_ct_scanner_available"
-    - "one_stop_shop_total_cost_eur"
-    - "current_best_practice_total_cost_eur"
-    - "one_stop_shop_qaly"
-    - "current_best_practice_qaly"
-  - name: "select_phpt_treatment_pathway"
-    description: "Determine the surgical or pharmacological PHPT treatment pathway\
-      \ (MIP, explorative neck dissection, immediate conversion, or pharmacotherapy)\
-      \ based on treatment setting, localisation imaging outcome, and intraoperative\
-      \ PTH monitoring."
-    specializationOf: "procedural_recipe"
+    - "local_fch_pet_ct_tariff"
+    - "mibi_spect_ct_sensitivity"
+    - "treatment_setting"
+    - "willingness_to_pay_threshold"
+  - name: "select_medical_management_when_surgery_not_indicated"
+    description: "Selects pharmacotherapy (bisphosphonates, denosumab, calcimimetics)\
+      \ and active surveillance strategies including serum calcium management, bone\
+      \ density monitoring, and vitamin D supplementation when surgery is contraindicated,\
+      \ declined, or imaging is negative/inconclusive."
+    specializationOf: "action_directive"
     keywords:
-    - "parathyroidectomy"
-    - "MIP"
-    - "explorative neck dissection"
-    - "ioPTH monitoring"
     - "pharmacotherapy"
-    cohort_condition:
-      phpt_biochemically_confirmed: true
+    - "medical management"
+    - "calcimimetics"
+    - "bisphosphonates"
+    - "denosumab"
+    - "active surveillance"
+    triggerConditions:
+      management_pathway: "medical_management"
     requiredParameters:
-    - "phpt_biochemically_confirmed"
-    - "treatment_setting"
-    - "imaging_localisation_result"
+    - "serum_calcium"
+    - "intact_pth"
     optionalParameters:
-    - "iopth_drop_adequate"
+    - "imaging_localization_result"
+    - "bone_density_t_score"
+    - "renal_function_status"
+    - "fracture_history"
+    - "surgery_declined_or_contraindicated"
+  - name: "monitor_long_term_outcomes_and_recurrence"
+    description: "Tracks longitudinal outcomes after surgery or medical management,\
+      \ assessing cure status, persistent or recurrent hyperparathyroidism, secondary\
+      \ disorders (neurological, cardiovascular, bone, renal events), and triggers\
+      \ for repeat imaging or secondary parathyroidectomy."
+    specializationOf: "reasoning_assess"
+    keywords:
+    - "follow-up"
+    - "recurrence"
+    - "persistent hyperparathyroidism"
+    - "cure assessment"
+    - "secondary disorders"
+    - "repeat imaging"
+    triggerConditions:
+      follow_up_alert: "longitudinal_monitoring_active"
+    requiredParameters:
+    - "serum_calcium"
+    - "intact_pth"
+    optionalParameters:
+    - "time_since_initial_treatment"
+    - "postoperative_pth_nadir"
+    - "bone_density_t_score"
+    - "renal_function_status"
+    - "secondary_disorder_present"
+  requiredCapabilities:
+  - capability: "biochemical_diagnosis_evaluation"
+    description: "Evaluates serum calcium and intact PTH levels against diagnostic\
+      \ thresholds for primary hyperparathyroidism while screening for secondary causes\
+      \ and genetic mimics."
+    expectedInputs:
+    - "serum_calcium"
+    - "intact_pth"
+    - "serum_vitamin_d"
+    - "urinary_calcium_creatinine_ratio"
+    - "concurrent_medications"
+    - "renal_function_status"
+  - capability: "imaging_strategy_cost_effectiveness_model"
+    description: "Simulates lifetime health effects and costs of competing preoperative\
+      \ imaging strategies using a cohort-level state-transition model with probabilistic\
+      \ sensitivity analysis, computing incremental net monetary benefit and ICER\
+      \ at configurable willingness-to-pay thresholds."
+    expectedInputs:
+    - "local_fch_pet_ct_tariff"
+    - "mibi_spect_ct_sensitivity"
+    - "treatment_setting"
+    - "willingness_to_pay_threshold"
+  - capability: "surgical_pathway_routing"
+    description: "Routes patients to appropriate surgical approach (MIP vs. explorative\
+      \ neck dissection) based on imaging localisation results, ioPTH monitoring availability,\
+      \ and treatment setting, including intraoperative conversion logic."
+    expectedInputs:
+    - "imaging_localization_result"
+    - "treatment_setting"
+    - "iopth_monitoring_available"
+  - capability: "pharmacotherapy_selection_engine"
+    description: "Selects appropriate pharmacotherapy (bisphosphonates, denosumab,\
+      \ calcimimetics) and monitoring protocols for patients who are not surgical\
+      \ candidates or have negative/inconclusive imaging results."
+    expectedInputs:
+    - "serum_calcium"
+    - "intact_pth"
+    - "bone_density_t_score"
+    - "fracture_history"
+    - "renal_function_status"
+    - "surgery_declined_or_contraindicated"
+  - capability: "longitudinal_outcome_monitoring"
+    description: "Tracks post-treatment outcomes over time, assessing cure status,\
+      \ recurrence risk, secondary disorder development, and triggers for repeat imaging\
+      \ or secondary intervention based on time-dependent transition probabilities."
+    expectedInputs:
+    - "time_since_initial_treatment"
+    - "postoperative_pth_nadir"
+    - "secondary_disorder_present"
+    - "serum_calcium"
+    - "intact_pth"
   parameters:
-    phpt_biochemically_confirmed:
-      type: "boolean"
-      description: "Whether the patient has biochemically diagnosed primary hyperparathyroidism\
-        \ (inappropriate PTH secretion relative to serum calcium level), e.g., true\
-        \ or false."
-      grounding:
-        schemaOrg: "https://schema.org/PropertyValue"
-      synonyms:
-      - "PHPT confirmed"
-      - "biochemically confirmed PHPT"
-      - "biochemically confirmed primary hyperparathyroidism"
-      - "biochemically diagnosed PHPT"
-      - "biochemically diagnosed primary hyperparathyroidism"
-      - "confirmed primary hyperparathyroidism"
-      - "primary hyperparathyroidism diagnosis"
-      - "inappropriate PTH secretion"
-      multiValued: false
-    treatment_setting:
-      type: "string"
-      description: "Hospital surgical treatment setting for PHPT management: ioPTH-monitored\
-        \ (MIP or explorative neck dissection with rapid intraoperative PTH monitoring)\
-        \ or traditional (MIP without ioPTH for positive imaging; pharmacotherapy\
-        \ for negative/inconclusive imaging)."
-      grounding:
-        schemaOrg: "https://schema.org/PropertyValue"
-      synonyms:
-      - "surgical setting"
-      - "PHPT treatment setting"
-      - "clinical care setting"
-      multiValued: false
-      enum:
-        iopth_monitored:
-          description: "MIP with ioPTH monitoring for positive imaging (with possible\
-            \ immediate conversion to explorative neck dissection) and explorative\
-            \ neck dissection with ioPTH monitoring for negative or inconclusive imaging.\
-            \ Base case lifetime cost €3,841 (one-stop-shop) vs €3,822 (current best\
-            \ practice); 12.65 QALYs."
-          synonyms:
-          - "ioPTH-monitored"
-          - "ioPTH-monitored setting"
-          - "ioPTH-monitored surgical setting"
-          - "ioPTH-monitored hospital"
-          - "ioPTH-monitored center"
-          - "ioPTH-monitored treatment setting"
-          - "ioPTH setting"
-          - "intraoperative PTH monitored"
-          - "intraoperative PTH monitoring"
-        traditional:
-          description: "MIP without ioPTH monitoring for positive imaging and pharmacotherapy\
-            \ for negative or inconclusive imaging. Base case lifetime cost €4,535\
-            \ (one-stop-shop) vs €4,514 (current best practice); 12.64 QALYs."
-          synonyms:
-          - "traditional treatment setting"
-          - "traditional setting"
-          - "traditional surgical setting"
-          - "traditional (non-ioPTH)"
-          - "non-ioPTH"
-          - "non-ioPTH setting"
-          - "without ioPTH monitoring"
-          - "without ioPTH"
-    fch_pet_ct_tariff_eur:
+    serum_calcium:
       type: "number"
-      unit: "EUR"
-      description: "Local hospital or national tariff for a partial-body [18F]Fluorocholine\
-        \ PET/CT scan in euros (studied range €600 to €1,445; Dutch base case €965;\
-        \ cost-effectiveness threshold <= €885)."
+      unit: "mg/dL"
+      description: "Serum total calcium concentration used to establish hypercalcemia\
+        \ as part of the biochemical diagnostic criteria for primary hyperparathyroidism."
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
+        codes:
+        - "loinc:17861-6"
+        - "sctid:166700005"
+        - "wd:Q21028902"
       synonyms:
-      - "FCH-PET/CT tariff"
-      - "FCH PET/CT tariff"
-      - "partial-body FCH-PET/CT tariff"
-      - "[18F]FCH PET/CT tariff"
-      - "[18F]Fluorocholine PET/CT tariff"
-      - "fluorocholine PET/CT tariff"
-      - "fluorocholine PET/CT cost"
-      - "PET/CT scan price"
-      multiValued: false
-      dimension: "currency"
-    mibi_spect_ct_sensitivity_pct:
-      type: "number"
-      unit: "%"
-      description: "Local diagnostic sensitivity (%) of [99mTc]Tc-MIBI SPECT/CT for\
-        \ localising parathyroid adenomas (studied range 60% to 90%; base case 79.6%;\
-        \ values < 78% render one-stop-shop cost-effective)."
-      grounding:
-        schemaOrg: "https://schema.org/MedicalTest"
-      synonyms:
-      - "MIBI SPECT/CT sensitivity"
-      - "[99mTc]Tc-MIBI SPECT/CT sensitivity"
-      - "Tc-MIBI SPECT/CT sensitivity"
-      - "sestamibi SPECT/CT sensitivity"
-      - "MIBI sensitivity"
-      - "sestamibi sensitivity"
-      - "scintigraphy sensitivity"
-      multiValued: false
-      rangeArchetype: "quantitative_boundary"
-      dimension: "ratio"
+      - "total calcium"
+      - "corrected calcium"
+      - "serum Ca"
+      - "total serum calcium"
+      - "blood calcium"
+      - "serum calcium"
       ranges:
-        below_cost_effectiveness_threshold:
+        low:
         - 0.0
-        - 78.0
-        at_or_above_threshold:
-        - 78.0
-        - 100.0
-    willingness_to_pay_eur_per_qaly:
+        - 8.5
+        normal:
+        - 8.5
+        - 10.2
+        elevated:
+        - 10.2
+        - 25.0
+      rangeArchetype: "quantitative_boundary"
+      dimension: "dimension:concentration"
+    intact_pth:
       type: "number"
-      unit: "EUR/QALY"
-      description: "Healthcare payer willingness-to-pay threshold per quality-adjusted\
-        \ life year in euros (Dutch Healthcare Authority base case €50,000/QALY; CEAC\
-        \ range €0 to €100,000/QALY)."
+      unit: "pg/mL"
+      description: "Intact parathyroid hormone level measured in serum; in primary\
+        \ hyperparathyroidism, PTH is autonomously secreted and typically elevated\
+        \ or inappropriately normal relative to serum calcium."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalTest"
+        codes:
+        - "mesh:D010281"
+        - "sctid:4076007"
+        - "wd:Q202476"
+      synonyms:
+      - "PTH"
+      - "iPTH"
+      - "parathyroid hormone"
+      - "intact pth"
+      ranges:
+        low:
+        - 0.0
+        - 15.0
+        normal:
+        - 15.0
+        - 65.0
+        elevated:
+        - 65.0
+        - 1000.0
+      rangeArchetype: "quantitative_boundary"
+      dimension: "dimension:concentration"
+    serum_vitamin_d:
+      type: "number"
+      unit: "ng/mL"
+      description: "Serum 25-hydroxyvitamin D level assessed to rule out vitamin D\
+        \ deficiency as a cause of secondary hyperparathyroidism and to guide perioperative\
+        \ supplementation."
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
-      - "WTP"
-      - "WTP threshold"
-      - "willingness-to-pay"
-      - "willingness-to-pay threshold"
-      - "willingness to pay"
-      - "willingness to pay threshold"
-      - "willingness to pay per QALY"
-      - "cost-effectiveness threshold"
-      multiValued: false
-      default: 50000
-      dimension: "currency"
-    disutility_scenario:
+      - "25-OH vitamin D"
+      - "vitamin D level"
+      - "serum vitamin d"
+      rangeArchetype: "quantitative_boundary"
+      dimension: "dimension:concentration"
+    urinary_calcium_creatinine_ratio:
+      type: "number"
+      unit: "mg/mg"
+      description: "Spot urinary calcium-to-creatinine ratio used to differentiate\
+        \ primary hyperparathyroidism from familial hypocalciuric hypercalcemia (FHH),\
+        \ where the ratio is characteristically low."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalTest"
+      synonyms:
+      - "UCACR"
+      - "urine calcium/creatinine ratio"
+      - "urinary calcium creatinine ratio"
+      - "FHH"
+      rangeArchetype: "ratio_fraction"
+    renal_function_status:
       type: "string"
-      description: "Sensitivity analysis disutility assumption applied to multi-scan\
-        \ conventional imaging in current best practice (none, radiation_burden, or\
-        \ challenging_logistics)."
+      description: "Categorical assessment of renal function to exclude chronic kidney\
+        \ disease as a cause of secondary hyperparathyroidism and to contextualize\
+        \ calcium and phosphate metabolism."
       grounding:
         schemaOrg: "https://schema.org/PropertyValue"
       synonyms:
-      - "imaging disutility scenario"
-      - "sensitivity analysis scenario"
-      multiValued: false
+      - "kidney function"
+      - "renal status"
+      - "renal function status"
       enum:
-        none:
-          description: "Base case analysis with no fixed disutility assigned for multiple\
-            \ preoperative imaging scans (incremental NMB approximately €0)."
+        normal:
+          description: "normal"
           synonyms:
-          - "base case"
-          - "no disutility"
-          - "no imaging disutility"
-          - "no disutility applied"
-          - "without disutility"
-        radiation_burden:
-          description: "Fixed disutility of 0.005 assigned to patients receiving both\
-            \ MIBI SPECT/CT and [18F]FCH PET/CT due to radiation burden (ICER €48,092/QALY;\
-            \ 52% probability cost-effective at €50,000/QALY WTP)."
+          - "normal"
+        mild_impairment:
+          description: "mild impairment"
           synonyms:
-          - "radiation burden"
-          - "radiation burden disutility"
-          - "radiation burden disutility scenario"
-          - "disutility for radiation burden"
-          - "0.005 disutility"
-        challenging_logistics:
-          description: "Fixed disutility of 0.01 assigned to patients receiving three\
-            \ preoperative scans (US, MIBI SPECT/CT, [18F]FCH PET/CT) due to challenging\
-            \ logistics and waiting lists (ICER €24,046/QALY; 66% probability cost-effective\
-            \ at €50,000/QALY WTP)."
+          - "mild impairment"
+        moderate_impairment:
+          description: "moderate impairment"
           synonyms:
-          - "challenging logistics"
-          - "challenging logistics disutility"
-          - "challenging logistics disutility scenario"
-          - "disutility for challenging logistics"
-          - "0.01 disutility"
-          - "multi-scan logistics"
-    include_preoperative_ultrasound:
-      type: "boolean"
-      description: "Whether local clinical protocol requires retaining preoperative\
-        \ cervical ultrasonography (base case tariff €84) alongside [18F]FCH PET/CT\
-        \ to evaluate coexisting thyroid nodules or goitre."
-      grounding:
-        schemaOrg: "https://schema.org/PropertyValue"
-      synonyms:
-      - "retain cervical US"
-      - "retaining preoperative cervical ultrasonography"
-      - "retain preoperative cervical ultrasonography"
-      - "include preoperative ultrasound"
-      - "preoperative cervical ultrasound"
-      - "preoperative thyroid ultrasound"
-      - "neck ultrasound included"
-      - "evaluate coexisting thyroid nodules"
-      - "coexisting goitre"
-      multiValued: false
-    fch_pet_ct_scanner_available:
-      type: "boolean"
-      description: "Whether the hospital has sufficient [18F]FCH PET/CT scanner capacity,\
-        \ radiopharmaceutical supply, and nuclear medicine personnel to implement\
-        \ a one-stop-shop imaging workflow."
-      grounding:
-        schemaOrg: "https://schema.org/PropertyValue"
-      synonyms:
-      - "PET/CT availability"
-      - "available FCH-PET/CT scanners"
-      - "available [18F]FCH PET/CT scanners"
-      - "FCH-PET/CT scanners available"
-      - "PET/CT scanners available"
-      - "local scanner capacity"
-      - "FCH-PET/CT scanner capacity"
-      - "[18F]FCH radiopharmaceutical availability"
-      - "radiopharmaceutical supply"
-      - "nuclear medicine personnel"
-      multiValued: false
-    imaging_localisation_result:
+          - "moderate impairment"
+        severe_impairment:
+          description: "severe impairment"
+          synonyms:
+          - "severe impairment"
+        dialysis_dependent:
+          description: "dialysis dependent"
+          synonyms:
+          - "dialysis dependent"
+    concurrent_medications:
       type: "string"
-      description: "Preoperative parathyroid localisation imaging outcome entering\
-        \ the clinical treatment pathway: positive_single_adenoma or negative_or_inconclusive."
+      description: "List of concurrent medications that may confound calcium and PTH\
+        \ levels, particularly lithium and thiazide diuretics, requiring washout before\
+        \ confirmatory PHPT testing."
+      grounding:
+        schemaOrg: "https://schema.org/Drug"
+      synonyms:
+      - "medication list"
+      - "concomitant drugs"
+      - "concurrent medications"
+      enum:
+        none_confounding:
+          description: "none confounding"
+          synonyms:
+          - "none confounding"
+        lithium:
+          description: "lithium"
+          synonyms:
+          - "lithium"
+        thiazide:
+          description: "thiazide"
+          synonyms:
+          - "thiazide"
+        both_lithium_thiazide:
+          description: "both lithium thiazide"
+          synonyms:
+          - "both lithium thiazide"
+        other_non_confounding:
+          description: "other non confounding"
+          synonyms:
+          - "other non confounding"
+    imaging_localization_result:
+      type: "string"
+      description: "Preoperative imaging localisation finding indicating whether a\
+        \ single focal parathyroid adenoma, multiglandular disease, or no localisable\
+        \ lesion was identified, guiding surgical approach selection."
       grounding:
         schemaOrg: "https://schema.org/MedicalProcedure"
       synonyms:
       - "localisation result"
-      - "localization result"
-      - "preoperative localisation imaging"
-      - "preoperative localization imaging"
-      - "parathyroid imaging outcome"
+      - "imaging finding"
       - "scan result"
-      multiValued: false
+      - "imaging result"
+      - "imaging localization result"
       enum:
-        positive_single_adenoma:
-          description: "Positive localisation of a solitary parathyroid adenoma, enabling\
-            \ minimally invasive parathyroidectomy (MIP)."
+        single_focal_lesion:
+          description: "single focal lesion"
           synonyms:
-          - "positive imaging"
-          - "positive single adenoma"
-          - "positive single parathyroid adenoma"
-          - "positive single-adenoma localisation"
-          - "positive single-adenoma localization"
-          - "localised single adenoma"
-          - "solitary parathyroid adenoma localised"
-          - "concordant positive scan"
+          - "single focal lesion"
+        multiglandular_disease:
+          description: "multiglandular disease"
+          synonyms:
+          - "multiglandular disease"
         negative_or_inconclusive:
-          description: "Negative or inconclusive preoperative localisation imaging,\
-            \ requiring second-line [18F]FCH PET/CT in current best practice or leading\
-            \ to explorative neck dissection (ioPTH-monitored) or pharmacotherapy\
-            \ (traditional)."
+          description: "negative or inconclusive"
           synonyms:
-          - "negative imaging"
-          - "inconclusive imaging"
           - "negative or inconclusive"
-          - "negative/inconclusive"
-          - "negative or inconclusive imaging"
-          - "negative or inconclusive preoperative localisation imaging"
-          - "non-localised adenoma"
-    iopth_drop_adequate:
-      type: "boolean"
-      description: "In the ioPTH-monitored treatment setting during MIP, whether rapid\
-        \ intraoperative PTH monitoring demonstrates an adequate drop (when false,\
-        \ MIP is immediately converted to explorative neck dissection; 8.5% base case\
-        \ conversion rate)."
+        not_performed:
+          description: "not performed"
+          synonyms:
+          - "not performed"
+    treatment_setting:
+      type: "string"
+      description: "Surgical treatment setting determining whether intraoperative\
+        \ PTH (ioPTH) monitoring is available, which influences conversion rates from\
+        \ MIP to explorative neck dissection and overall care pathway costs."
       grounding:
         schemaOrg: "https://schema.org/PropertyValue"
       synonyms:
-      - "adequate ioPTH decline"
-      - "adequate ioPTH drop"
-      - "adequate intraoperative PTH drop"
-      - "adequate PTH drop"
-      - "ioPTH criteria met"
-      multiValued: false
-    one_stop_shop_total_cost_eur:
+      - "surgical setting"
+      - "ioPTH availability"
+      - "treatment environment"
+      - "treatment setting"
+      - "ioPTH"
+      enum:
+        iopth_monitored:
+          description: "iopth monitored"
+          synonyms:
+          - "iopth monitored"
+        traditional_no_iopth:
+          description: "traditional no iopth"
+          synonyms:
+          - "traditional no iopth"
+    iopth_monitoring_available:
+      type: "boolean"
+      description: "Whether rapid intraoperative parathyroid hormone monitoring is\
+        \ available at the treating facility, enabling real-time surgical decision-making\
+        \ during parathyroidectomy."
+      grounding:
+        schemaOrg: "https://schema.org/PropertyValue"
+      synonyms:
+      - "ioPTH available"
+      - "rapid PTH assay available"
+      - "ioPTH accessible"
+      - "intraoperative PTH monitoring available"
+      - "ioPTH availability"
+      - "iopth monitoring available"
+    local_fch_pet_ct_tariff:
       type: "number"
       unit: "EUR"
-      description: "Expected discounted lifetime PHPT care pathway cost per patient\
-        \ in euros under the [18F]FCH PET/CT one-stop-shop strategy (base case €3,841\
-        \ in ioPTH-monitored setting; €4,535 in traditional setting)."
+      description: "Local hospital tariff for partial-body [18F]Fluorocholine PET/CT\
+        \ scanning, which varies between institutions and countries and directly influences\
+        \ the cost-effectiveness of the one-stop-shop imaging strategy."
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
-      - "one-stop-shop cost"
-      - "one-stop-shop total cost"
-      - "one-stop-shop lifetime cost"
-      - "lifetime cost for one-stop-shop"
-      - "one-stop-shop pathway cost"
-      - "OSS lifetime cost"
-      multiValued: false
-      dimension: "currency"
-    current_best_practice_total_cost_eur:
+      - "PET/CT tariff"
+      - "FCH PET/CT cost"
+      - "scanner tariff"
+      - "FCH PET/CT tariff"
+      - "PET/CT price"
+      - "FCH PET/CT price"
+      - "PET/CT scan price"
+      - "fch_pet_ct_tariff"
+      ranges:
+        below_cost_effectiveness_threshold:
+        - 600.0
+        - 885.0
+        at_or_above_cost_effectiveness_threshold:
+        - 885.0
+        - 1445.0
+      rangeArchetype: "quantitative_boundary"
+      dimension: "dimension:currency"
+    mibi_spect_ct_sensitivity:
+      type: "number"
+      unit: "%"
+      description: "Expected sensitivity of [99mTc]Tc-MIBI SPECT/CT for detecting\
+        \ parathyroid adenomas, ranging from 60% to 90% in the literature; lower sensitivity\
+        \ increases the proportion of patients requiring second-line [18F]FCH PET/CT\
+        \ in current best practice."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalTest"
+      synonyms:
+      - "MIBI sensitivity"
+      - "SPECT/CT detection rate"
+      - "sestamibi sensitivity"
+      - "mibi_detection_rate"
+      - "spect_ct_sensitivity"
+      - "mibi spect ct sensitivity"
+      ranges:
+        low_sensitivity:
+        - 60.0
+        - 78.0
+        high_sensitivity:
+        - 78.0
+        - 90.0
+      rangeArchetype: "ratio_fraction"
+      dimension: "dimension:ratio"
+    willingness_to_pay_threshold:
       type: "number"
       unit: "EUR"
-      description: "Expected discounted lifetime PHPT care pathway cost per patient\
-        \ in euros under current best practice (base case €3,822 in ioPTH-monitored\
-        \ setting; €4,514 in traditional setting)."
+      description: "Maximum willingness-to-pay per quality-adjusted life year (QALY)\
+        \ accepted by the healthcare authority for determining cost-effectiveness;\
+        \ the Dutch guideline recommends €50,000 per QALY."
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
+        codes:
+        - "wd:Q614165"
       synonyms:
-      - "current best practice cost"
-      - "current best practice total cost"
-      - "current best practice lifetime cost"
-      - "lifetime cost for current best practice"
-      - "current best practice pathway cost"
-      - "CBP lifetime cost"
-      multiValued: false
-      dimension: "currency"
-    one_stop_shop_qaly:
+      - "WTP threshold"
+      - "WTP per QALY"
+      - "wtp_per_qaly"
+      - "maximum_acceptable_wtp"
+      - "willingness to pay threshold"
+      - "QALY"
+      ranges:
+        below_recommended:
+        - 0.0
+        - 50000.0
+        dutch_recommended_or_above:
+        - 50000.0
+        - 100000.0
+      rangeArchetype: "quantitative_boundary"
+      dimension: "dimension:currency"
+    bone_density_t_score:
       type: "number"
-      unit: "QALY"
-      description: "Expected discounted lifetime quality-adjusted life years per patient\
-        \ under the one-stop-shop strategy (base case 12.65 in ioPTH-monitored setting;\
-        \ 12.64 in traditional setting)."
+      description: "Lowest T-score across measured skeletal sites (lumbar spine, hip,\
+        \ or distal radius) used to assess bone involvement in primary hyperparathyroidism\
+        \ and guide pharmacotherapy selection."
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
-      - "one-stop-shop QALY"
-      - "one-stop-shop QALYs"
-      - "one-stop-shop lifetime QALYs"
-      - "OSS QALY"
-      multiValued: false
-      dimension: "ratio"
-    current_best_practice_qaly:
+      - "T-score"
+      - "BMD T-score"
+      - "lowest T-score"
+      - "bone density t score"
+      - "lowest t-score across measured skeletal sites"
+      rangeArchetype: "quantitative_boundary"
+    fracture_history:
+      type: "boolean"
+      description: "Whether the patient has a history of fragility fractures, which\
+        \ indicates end-organ damage from primary hyperparathyroidism and strengthens\
+        \ the indication for surgical intervention."
+      grounding:
+        schemaOrg: "https://schema.org/PropertyValue"
+      synonyms:
+      - "prior fracture"
+      - "fragility fracture"
+      - "fracture history"
+    time_since_initial_treatment:
       type: "number"
-      unit: "QALY"
-      description: "Expected discounted lifetime quality-adjusted life years per patient\
-        \ under current best practice (base case 12.65 in ioPTH-monitored setting;\
-        \ 12.64 in traditional setting)."
+      unit: "years"
+      description: "Time elapsed since initial surgical or medical treatment for primary\
+        \ hyperparathyroidism, used to contextualize long-term outcome monitoring\
+        \ and recurrence risk assessment."
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
-      - "current best practice QALY"
-      - "current best practice QALYs"
-      - "current best practice lifetime QALYs"
-      - "CBP QALY"
-      multiValued: false
-      dimension: "ratio"
-    incremental_net_monetary_benefit_eur:
+      - "follow-up duration"
+      - "post-treatment interval"
+      - "time since initial treatment"
+      rangeArchetype: "quantitative_boundary"
+      dimension: "dimension:time"
+    postoperative_pth_nadir:
       type: "number"
-      unit: "EUR"
-      description: "Derived incremental net monetary benefit (EUR) of the one-stop-shop\
-        \ strategy versus current best practice; values > 0 indicate cost-effectiveness."
+      unit: "pg/mL"
+      description: "Postoperative PTH nadir value measured within the first 24 hours\
+        \ after parathyroidectomy, used to predict cure versus persistent disease\
+        \ and guide early re-intervention decisions."
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
-      - "INMB"
-      - "incremental NMB"
-      - "incremental net monetary benefit"
-      multiValued: false
-      formula: "((one_stop_shop_qaly - current_best_practice_qaly) * willingness_to_pay_eur_per_qaly)\
-        \ - (one_stop_shop_total_cost_eur - current_best_practice_total_cost_eur)"
-      dimension: "currency"
+      - "post-op PTH"
+      - "day 0 PTH"
+      - "nadir PTH"
+      - "postoperative pth nadir"
+      rangeArchetype: "quantitative_boundary"
+      dimension: "dimension:concentration"
+    secondary_disorder_present:
+      type: "string"
+      description: "Presence and type of secondary disorders associated with persistent\
+        \ or recurrent hyperparathyroidism, including neurological, cardiovascular,\
+        \ bone, or renal events contributing to increased morbidity and decreased\
+        \ quality of life."
+      grounding:
+        schemaOrg: "https://schema.org/PropertyValue"
+      synonyms:
+      - "complications present"
+      - "end-organ damage"
+      - "secondary disorder present"
+      enum:
+        none:
+          description: "none"
+          synonyms:
+          - "none"
+        neurological:
+          description: "neurological"
+          synonyms:
+          - "neurological"
+        cardiovascular:
+          description: "cardiovascular"
+          synonyms:
+          - "cardiovascular"
+        bone:
+          description: "bone"
+          synonyms:
+          - "bone"
+        renal:
+          description: "renal"
+          synonyms:
+          - "renal"
+        multiple_systems:
+          description: "multiple systems"
+          synonyms:
+          - "multiple systems"
+    surgery_declined_or_contraindicated:
+      type: "boolean"
+      description: "Whether curative parathyroidectomy has been declined by the patient\
+        \ or is contraindicated due to comorbidities, redirecting management toward\
+        \ pharmacotherapy and active surveillance."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalProcedure"
+      synonyms:
+      - "surgery refused"
+      - "non-surgical candidate"
+      - "surgical contraindication"
+      - "surgery declined or contraindicated"
+    patient_preference_reduced_visits:
+      type: "boolean"
+      description: "Whether the patient prefers a strategy with fewer hospital visits,\
+        \ supporting adoption of the one-stop-shop imaging approach even when cost-equivalent\
+        \ to current best practice."
+      grounding:
+        schemaOrg: "https://schema.org/PropertyValue"
+      synonyms:
+      - "prefers fewer scans"
+      - "logistics preference"
+      - "patient preference reduced visits"
   outputs:
+    diagnostic_verdict:
+      type: "string"
+      description: "Primary diagnostic verdict confirming or refuting biochemically\
+        \ diagnosed primary hyperparathyroidism after exclusion of secondary causes\
+        \ and genetic mimics."
+      specializationOf: "verdict"
+    clinical_exclusion_alert:
+      type: "string"
+      description: "Alert flagging differential exclusions such as secondary hyperparathyroidism,\
+        \ FHH, drug-induced hypercalcemia, or parathyroid carcinoma that block the\
+        \ standard imaging and surgical pathways."
+      specializationOf: "alert"
+    imaging_strategy_recommendation:
+      type: "string"
+      description: "Recommended preoperative imaging strategy—either one-stop-shop\
+        \ [18F]FCH PET/CT or current best practice with sequential US and MIBI SPECT/CT—\
+        based on cost-effectiveness, local resources, and patient preferences."
+      specializationOf: "recommendation"
+    surgical_pathway_verdict:
+      type: "string"
+      description: "Surgical pathway assignment directing the patient toward minimally\
+        \ invasive parathyroidectomy (MIP) or explorative neck dissection based on\
+        \ imaging localisation results and treatment setting."
+      specializationOf: "verdict"
+    management_pathway:
+      type: "string"
+      description: "Routing verdict assigning the patient to surgical versus medical/conservative\
+        \ management based on imaging results, surgical candidacy, and patient preferences."
+      specializationOf: "verdict"
+    therapy_recommendation:
+      type: "string"
+      description: "Recommended pharmacologic or interventional action including bisphosphonates,\
+        \ denosumab, calcimimetics, vitamin D supplementation, or active surveillance\
+        \ when surgery is not pursued."
+      specializationOf: "recommendation"
     cost_effectiveness_verdict:
       type: "string"
-      description: "Derived health-economic verdict indicating whether the one-stop-shop\
-        \ [18F]FCH PET/CT strategy is cost-effective, interchangeable/equivalent,\
-        \ or not cost-effective compared to current best practice."
+      description: "Cost-effectiveness verdict indicating whether the one-stop-shop\
+        \ imaging strategy is cost-effective compared to current best practice at\
+        \ the specified willingness-to-pay threshold."
       specializationOf: "verdict"
-    recommended_imaging_strategy:
+    follow_up_alert:
       type: "string"
-      description: "Recommended preoperative parathyroid adenoma localisation imaging\
-        \ strategy based on local tariff, MIBI SPECT/CT sensitivity, disutility assumptions,\
-        \ and resource availability."
-      specializationOf: "recommendation"
-    recommended_treatment_pathway:
-      type: "string"
-      description: "Recommended surgical or pharmacological PHPT management pathway\
-        \ based on treatment setting, localisation result, and intraoperative PTH\
-        \ monitoring."
-      specializationOf: "recommendation"
-    expected_icer_eur_per_qaly:
-      type: "number"
-      description: "Expected incremental cost-effectiveness ratio (EUR per QALY) under\
-        \ the evaluated sensitivity or disutility scenario."
-      specializationOf: "finding"
-    cost_effectiveness_probability_pct:
-      type: "number"
-      description: "Probability (%) that the one-stop-shop [18F]FCH PET/CT strategy\
-        \ is cost-effective at the €50,000/QALY willingness-to-pay threshold."
-      specializationOf: "finding"
-    policy_consideration_alert:
-      type: "string"
-      description: "Operational or policy implementation alert covering [18F]FCH PET/CT\
-        \ scanner/radiopharmaceutical availability, additional €84 cost if preoperative\
-        \ cervical US is retained, or patient radiation and logistics trade-offs."
+      description: "Longitudinal follow-up alert triggering reassessment for persistent\
+        \ or recurrent hyperparathyroidism, secondary disorder development, or need\
+        \ for repeat imaging and potential secondary parathyroidectomy."
       specializationOf: "alert"
-  suggestions:
-  - label: "Evaluate FCH-PET/CT Tariff Threshold"
-    prompt: "In an ioPTH-monitored hospital setting with available FCH-PET/CT scanners,\
-      \ our partial-body FCH-PET/CT tariff is 850 EUR and MIBI SPECT/CT sensitivity\
-      \ is 79.6% with no imaging disutility. Is the one-stop-shop strategy cost-effective\
-      \ compared to current best practice?"
-  - label: "Assess Low MIBI Sensitivity & Logistics Disutility"
-    prompt: "Evaluate one-stop-shop FCH-PET/CT in a traditional treatment setting\
-      \ with available FCH-PET/CT scanners, where FCH-PET/CT tariff is 965 EUR, local\
-      \ MIBI SPECT/CT sensitivity is 75%, and we incorporate the challenging logistics\
-      \ disutility scenario at a willingness-to-pay threshold of 50000 EUR/QALY."
-  - label: "Select PHPT Surgical Pathway After Negative Imaging"
-    prompt: "An adult patient has biochemically confirmed primary hyperparathyroidism\
-      \ (PHPT) with negative or inconclusive preoperative localisation imaging in\
-      \ an ioPTH-monitored surgical setting. What is the recommended treatment pathway?"
   faqs:
-  - question: "What [18F]Fluorocholine PET/CT tariff threshold makes the one-stop-shop\
-      \ strategy cost-effective?"
-    answer: "A partial-body [18F]FCH PET/CT tariff of €885 or less—representing at\
-      \ least an €80 (8.3%) decrease from the €965 Dutch base case tariff—is required\
-      \ for the one-stop-shop strategy to be cost-effective compared to current best\
-      \ practice."
-  - question: "At what [99mTc]Tc-MIBI SPECT/CT sensitivity does one-stop-shop [18F]FCH\
-      \ PET/CT become cost-effective?"
-    answer: "The one-stop-shop strategy becomes cost-effective when the sensitivity\
-      \ of [99mTc]Tc-MIBI SPECT/CT drops below 78% (compared to the 79.6% base case\
-      \ sensitivity)."
-  - question: "How do base case lifetime costs and QALYs compare between ioPTH-monitored\
-      \ and traditional treatment settings?"
-    answer: "In the ioPTH-monitored setting, mean lifetime costs are €3,841 (one-stop-shop)\
-      \ vs €3,822 (current best practice) with 12.65 QALYs in both. In the traditional\
-      \ setting, mean costs are €4,535 vs €4,514 with 12.64 QALYs in both, yielding\
-      \ an incremental NMB of approximately €0 in both settings."
-  - question: "How do disutilities for patient radiation burden or challenging logistics\
-      \ impact cost-effectiveness?"
-    answer: "Incorporating a 0.005 disutility for radiation burden from dual scans\
-      \ yields an ICER of €48,092/QALY (52% probability cost-effective at €50,000/QALY\
-      \ WTP). Incorporating a 0.01 disutility for challenging logistics from three\
-      \ preoperative scans yields an ICER of €24,046/QALY (66% probability cost-effective\
-      \ at €50,000/QALY WTP)."
-  extractedAt: "2026-12-12T11:23:41.870475076Z"
-  updatedAt: "2026-12-12T11:23:41.870485415Z"
+  - question: "What tariff threshold for [18F]FCH PET/CT makes the one-stop-shop strategy\
+      \ cost-effective compared to current best practice?"
+    answer: "The threshold analysis showed that a tariff of €885 for partial-body\
+      \ [18F]FCH PET/CT (a reduction of at least €80 or 8.3% from the base case of\
+      \ €965) was required for the one-stop-shop strategy to be cost-effective compared\
+      \ to current best practice."
+  - question: "Were there any differences in quality-adjusted life years (QALYs) between\
+      \ the one-stop-shop and current best practice imaging strategies?"
+    answer: "Both strategies yielded approximately 12.65 QALYs per patient over a\
+      \ lifetime horizon, with no clinically relevant difference between them in either\
+      \ the ioPTH-monitored or traditional treatment setting."
+  - question: "At what MIBI SPECT/CT sensitivity threshold does the one-stop-shop\
+      \ strategy become cost-effective?"
+    answer: "The one-stop-shop strategy became cost-effective when MIBI SPECT/CT sensitivity\
+      \ decreased below 78%, compared to the base case sensitivity of 79.6%."
+  - question: "What is the incremental cost-effectiveness ratio (ICER) when accounting\
+      \ for patient radiation burden disutility?"
+    answer: "Incorporating a fixed disutility of 0.01 for challenging logistics resulted\
+      \ in an ICER of €24,046 and a 66% probability that the one-stop-shop strategy\
+      \ is cost-effective at the Dutch-recommended WTP threshold of €50,000 per QALY."
+  diagnoses:
+  - id: "primary_hyperparathyroidism"
+    label: "Primary Hyperparathyroidism"
+    role: "primary"
+    criteriaSummary: "Biochemical diagnosis confirmed by autonomous parathyroid hormone\
+      \ secretion with inappropriate PTH levels relative to serum calcium; caused\
+      \ by solitary parathyroid adenoma (85%), parathyroid hyperplasia (10%), multiple\
+      \ adenomas (5%), or parathyroid carcinoma (<1%). Entry condition for the cost-effectiveness\
+      \ model."
+    keyParameters:
+    - "serum_calcium"
+    - "intact_pth"
+    codes:
+    - "mesh:D049950"
+    - "sctid:36348003"
+    - "icd10:E21.0"
+    - "wd:Q2919083"
+  - id: "parathyroid_adenoma"
+    label: "Parathyroid Adenoma"
+    role: "subtype"
+    criteriaSummary: "Solitary benign parathyroid tumour causing approximately 85%\
+      \ of primary hyperparathyroidism cases; localised single adenoma enables minimally\
+      \ invasive parathyroidectomy."
+    keyParameters:
+    - "imaging_localization_result"
+    codes:
+    - "mesh:D000236"
+    - "mesh:D010282"
+    - "icd10:D35.1"
+    - "sctid:128474007"
+    - "wd:Q4057495"
+  - id: "parathyroid_hyperplasia"
+    label: "Parathyroid Hyperplasia"
+    role: "subtype"
+    criteriaSummary: "Diffuse enlargement of all parathyroid glands causing approximately\
+      \ 10% of primary hyperparathyroidism cases; requires explorative neck dissection\
+      \ rather than MIP."
+    keyParameters:
+    - "imaging_localization_result"
+    codes:
+    - "sctid:9092004"
+    - "wd:Q55780120"
+  - id: "multiple_parathyroid_adenomas"
+    label: "Multiple Parathyroid Adenomas"
+    role: "subtype"
+    criteriaSummary: "Presence of more than one parathyroid adenoma causing approximately\
+      \ 5% of primary hyperparathyroidism cases."
+    keyParameters:
+    - "imaging_localization_result"
+  - id: "parathyroid_carcinoma"
+    label: "Parathyroid Carcinoma"
+    role: "differential_exclusion"
+    criteriaSummary: "Malignant parathyroid tumour causing less than 1% of primary\
+      \ hyperparathyroidism cases; presents with distinct clinical features not captured\
+      \ by standard adenoma-focused pathways."
+    codes:
+    - "sctid:255037004"
+    - "wd:Q40301"
+  - id: "persistent_hyperparathyroidism"
+    label: "Persistent Hyperparathyroidism"
+    role: "complication"
+    criteriaSummary: "Failure to cure hyperparathyroidism after surgery; patients\
+      \ have yearly probability to receive repeat [18F]FCH PET/CT scans and a subgroup\
+      \ will receive secondary parathyroidectomy. Treated pharmacologically or symptomatically\
+      \ including active management of serum calcium concentrations and bone density."
+    keyParameters:
+    - "postoperative_pth_nadir"
+    - "time_since_initial_treatment"
+    - "imaging_localization_result"
+    - "treatment_setting"
+  - id: "recurrent_hyperparathyroidism"
+    label: "Recurrent Hyperparathyroidism"
+    role: "complication"
+    criteriaSummary: "Return of hyperparathyroidism after initial cure; rapid intraoperative\
+      \ PTH monitoring can prevent secondary neck exploration at cost of longer surgery\
+      \ durations."
+    keyParameters:
+    - "time_since_initial_treatment"
+  - id: "hypoparathyroidism"
+    label: "Hypoparathyroidism"
+    role: "complication"
+    criteriaSummary: "Post-surgical complication where parathyroid function is insufficient;\
+      \ MIP decreases risk of hypoparathyroidism compared to neck exploration, both\
+      \ associated with decreased QoL."
+    codes:
+    - "mesh:D007011"
+    - "sctid:36976004"
+    - "icd10:E20.9"
+    - "wd:Q1586088"
+  - id: "cured_phpt"
+    label: "Cured Primary Hyperparathyroidism"
+    role: "target_state"
+    criteriaSummary: "Patient achieves cure after targeted or explorative parathyroidectomy\
+      \ with normalisation of PTH and calcium levels; associated with improved QoL\
+      \ (mean utility ~0.84)."
+    keyParameters:
+    - "imaging_localization_result"
+    - "treatment_setting"
+  - id: "persistent_hypoparathyroidism"
+    label: "Persistent Hypoparathyroidism"
+    role: "complication"
+    criteriaSummary: "Post-surgical complication where PTH remains inappropriately\
+      \ low after parathyroidectomy, representing overtreatment; associated with decreased\
+      \ QoL."
+    keyParameters:
+    - "treatment_setting"
+    codes:
+    - "mesh:D007011"
+    - "sctid:36976004"
+    - "icd10:E20.9"
+    - "wd:Q1586088"
+  suggestions:
+  - label: "Diagnose Primary Hyperparathyroidism"
+    prompt: "Evaluate patient with serum calcium 17.6 mg/dL, intact pth 75 pg/mL,\
+      \ serum vitamin d 1 ng/mL."
+  - label: "Select Preoperative Imaging Strategy"
+    prompt: "Evaluate patient with serum calcium 17.6 mg/dL, intact pth 75 pg/mL,\
+      \ local fch pet ct tariff 895 EUR."
+  - label: "Route Surgical Management Pathway"
+    prompt: "Evaluate patient with serum calcium 17.6 mg/dL, intact pth 75 pg/mL,\
+      \ imaging localization result single focal lesion."
+  - label: "Assess Cost Effectiveness Of Imaging Strategy"
+    prompt: "Evaluate patient with serum calcium 17.6 mg/dL, intact pth 75 pg/mL,\
+      \ imaging localization result single focal lesion."
+  references:
+  - id: "ref_5"
+    marker: "[5]"
+    title: "Morphometric vertebral fractures in postmenopausal women with primary\
+      \ hyperparathyroidism"
+    authors: "Vignali E et al."
+    journal: "J Clin Endocrinol Metab"
+    year: 2009
+    doi: "10.1210/jc.2008-2006"
+    pmid: "19401378"
+    pmcid: "PMC3214277"
+    canonicalStudyKey: "doi:10.1210/jc.2008-2006"
+    studyHash: "be621c60a7"
+    knowledgeModuleId: "a00ce885-11ea-30ab-be08-db475a668c72"
+  - id: "ref_6"
+    marker: "[6]"
+    title: "The efficacy and safety of medical and surgical therapy in patients with\
+      \ primary hyperparathyroidism: a systematic review and meta-analysis of randomized\
+      \ controlled trials"
+    authors: "Ye Z et al."
+    journal: "J Bone Miner Res"
+    year: 2022
+    doi: "10.1002/jbmr.4685"
+    pmid: "36053960"
+    canonicalStudyKey: "doi:10.1002/jbmr.4685"
+    studyHash: "6b525b49f0"
+    knowledgeModuleId: "09a2229a-b813-3e85-a976-042f5f666b50"
+  - id: "ref_7"
+    marker: "[7]"
+    title: "Quality of life in patients with vertebral fractures: validation of the\
+      \ Quality of Life Questionnaire of the European Foundation for Osteoporosis\
+      \ (QUALEFFO). Working Party for Quality of Life of the European Foundation for\
+      \ Osteoporosis"
+    authors: "Lips P et al."
+    journal: "Osteoporos Int"
+    year: 1999
+    doi: "10.1007/s001980050210"
+    pmid: "10501796"
+    canonicalStudyKey: "doi:10.1007/s001980050210"
+    studyHash: "5deb3ba71a"
+    knowledgeModuleId: "ddb69e58-ca6c-30fa-b96b-ff6592114efa"
+  - id: "ref_8"
+    marker: "[8]"
+    title: "The impact of the number of lifetime stone events on quality of life:\
+      \ results from the North American stone quality of life consortium"
+    authors: "Tapiero S et al."
+    journal: "Urolithiasis"
+    year: 2021
+    doi: "10.1007/s00240-020-01238-y"
+    pmid: "33409555"
+    canonicalStudyKey: "doi:10.1007/s00240-020-01238-y"
+    studyHash: "57dcbb897f"
+    knowledgeModuleId: "f0ed16b9-32ed-34b8-91c2-aa75664932b9"
+  - id: "ref_9"
+    marker: "[9]"
+    title: "The EANM practice guidelines for parathyroid imaging"
+    authors: "Ovčariček PP et al."
+    journal: "Eur J Nucl Med Mol Imaging"
+    year: 2021
+    doi: "10.1007/s00259-021-05334-y"
+    pmid: "33839893"
+    pmcid: "PMC8263421"
+    canonicalStudyKey: "doi:10.1007/s00259-021-05334-y"
+    studyHash: "e3f054d637"
+    knowledgeModuleId: "3b7ce0c2-cadf-38e5-944d-0776ecb47f60"
+  - id: "ref_10"
+    marker: "[10]"
+    title: "2009 EANM parathyroid guidelines"
+    authors: "Hindié E et al."
+    journal: "Eur J Nucl Med Mol Imaging"
+    year: 2009
+    doi: "10.1007/s00259-009-1131-z"
+    pmid: "19471928"
+    canonicalStudyKey: "doi:10.1007/s00259-009-1131-z"
+    studyHash: "5a98a55e97"
+    knowledgeModuleId: "abb5e2cf-2ced-3f72-9a56-ad9434d0eb5d"
+  - id: "ref_20"
+    marker: "[20]"
+    title: "The surgical management of asymptomatic primary hyperparathyroidism: proceedings\
+      \ of the fourth international workshop"
+    authors: "Udelsman R et al."
+    journal: "J Clin Endocrinol Metabol."
+    year: 2014
+    doi: "10.1210/jc.2014-2000"
+    pmid: "25162669"
+    canonicalStudyKey: "doi:10.1210/jc.2014-2000"
+    studyHash: "735e530518"
+    knowledgeModuleId: "32edcef2-4f6d-3d72-ac06-2bf6a01bce04"
+  - id: "ref_21"
+    marker: "[21]"
+    title: "Parathyroid localization and implications for clinical management"
+    authors: "Kunstman JW et al."
+    journal: "J Clin Endocrinol Metab"
+    year: 2013
+    doi: "10.1210/jc.2012-3168"
+    pmid: "23345096"
+    canonicalStudyKey: "doi:10.1210/jc.2012-3168"
+    studyHash: "3d05705f6f"
+    knowledgeModuleId: "c0a6f41e-f7e5-3653-b0cc-cb6ee9257963"
+  - id: "ref_22"
+    marker: "[22]"
+    title: "Surgery for primary hyperparathyroidism"
+    authors: "Callender GG, Udelsman R"
+    journal: "Cancer"
+    year: 2014
+    doi: "10.1002/cncr.28891"
+    pmid: "25042934"
+    canonicalStudyKey: "doi:10.1002/cncr.28891"
+    studyHash: "010529f4f8"
+    knowledgeModuleId: "62047371-451e-372e-b36c-518f3c788acd"
+  - id: "ref_23"
+    marker: "[23]"
+    title: "Indications for surgical management of hyperparathyroidism: a review"
+    authors: "Stephen AE, Mannstadt M, Hodin RA"
+    journal: "JAMA Surg"
+    year: 2017
+    doi: "10.1001/jamasurg.2017.1721"
+    pmid: "28658490"
+    canonicalStudyKey: "doi:10.1001/jamasurg.2017.1721"
+    studyHash: "bfe4b1987a"
+    knowledgeModuleId: "99e5edc3-43fc-3e27-ada2-1876bc1dfafe"
+  - id: "ref_24"
+    marker: "[24]"
+    title: "Management of primary hyperparathyroidism"
+    authors: "Bilezikian JP et al."
+    journal: "J Bone Miner Res"
+    year: 2022
+    doi: "10.1002/jbmr.4682"
+    pmid: "36054638"
+    canonicalStudyKey: "doi:10.1002/jbmr.4682"
+    studyHash: "2bb8d1c303"
+    knowledgeModuleId: "3d57c764-2e66-3f94-b5a5-4a631bd6dc95"
+  - id: "ref_25"
+    marker: "[25]"
+    title: "European multicentre study on outcome of surgery for sporadic primary\
+      \ hyperparathyroidism"
+    authors: "Bergenfelz A et al."
+    journal: "Br J Surg"
+    year: 2021
+    doi: "10.1002/bjs.12025"
+    pmid: "34157082"
+    canonicalStudyKey: "doi:10.1002/bjs.12025"
+    studyHash: "b0879e3318"
+    knowledgeModuleId: "9e94e70e-c2c0-320d-b776-97afc241661d"
+  - id: "ref_26"
+    marker: "[26]"
+    title: "Minimally invasive parathyroidectomy guided by intraoperative parathyroid\
+      \ hormone monitoring (IOPTH) and preoperative imaging versus bilateral neck\
+      \ exploration for primary hyperparathyroidism in adults"
+    authors: "Ahmadieh H et al."
+    journal: "Cochrane Database Syst Rev"
+    year: 2020
+    doi: "10.1002/14651858.cd010787.pub2"
+    pmid: "33085088"
+    pmcid: "PMC8094219"
+    canonicalStudyKey: "doi:10.1002/14651858.cd010787.pub2"
+    studyHash: "db01fba397"
+    knowledgeModuleId: "f5938de9-5fd0-3d10-a3c1-87b63043bcc4"
+  - id: "ref_27"
+    marker: "[27]"
+    title: "The superiority of minimally invasive parathyroidectomy based on 1650\
+      \ consecutive patients with primary hyperparathyroidism"
+    authors: "Udelsman R, Lin Z, Donovan P"
+    journal: "Ann Surg"
+    year: 2011
+    doi: "10.1097/sla.0b013e318208fed9"
+    pmid: "21183844"
+    canonicalStudyKey: "doi:10.1097/sla.0b013e318208fed9"
+    studyHash: "c97b2bd236"
+    knowledgeModuleId: "6cf189cd-8367-3cb1-a301-fea5dfe05302"
+  - id: "ref_28"
+    marker: "[28]"
+    title: "Is minimally invasive parathyroidectomy associated with greater recurrence\
+      \ compared to bilateral exploration? Analysis of more than 1,000 cases"
+    authors: "Schneider DF et al."
+    journal: "Surgery"
+    year: 2012
+    doi: "10.1016/j.surg.2012.08.022"
+    pmid: "23063313"
+    pmcid: "PMC3501613"
+    canonicalStudyKey: "doi:10.1016/j.surg.2012.08.022"
+    studyHash: "ee97d2fc6e"
+    knowledgeModuleId: "c9facb5f-022a-3a8e-aa87-868676572242"
+  - id: "ref_29"
+    marker: "[29]"
+    title: "Predictors of recurrence in primary hyperparathyroidism: an analysis of\
+      \ 1386 cases"
+    authors: "Schneider DF et al."
+    journal: "Ann Surg"
+    year: 2014
+    doi: "10.1097/sla.0000000000000207"
+    pmid: "24263316"
+    pmcid: "PMC4250051"
+    canonicalStudyKey: "doi:10.1097/sla.0000000000000207"
+    studyHash: "36ed2ba3cd"
+    knowledgeModuleId: "feb565b1-1fdd-32fa-b14f-843458c5d6fa"
+  - id: "ref_30"
+    marker: "[30]"
+    title: "Direct, minimally invasive adenomectomy for primary hyperparathyroidism:\
+      \ an alternative to conventional neck exploration?"
+    authors: "Smit PC et al."
+    journal: "Ann Surg"
+    year: 2000
+    doi: "10.1097/00000658-200004000-00016"
+    pmid: "10749618"
+    pmcid: "PMC1421033"
+    canonicalStudyKey: "doi:10.1097/00000658-200004000-00016"
+    studyHash: "7c3c335760"
+    knowledgeModuleId: "b69ee092-288b-31d2-8592-69bda0c0ce7f"
+  - id: "ref_31"
+    marker: "[31]"
+    title: "Unilateral versus bilateral neck exploration for primary hyperparathyroidism:\
+      \ five-year follow-up of a randomized controlled trial"
+    authors: "Westerdahl J, Bergenfelz A"
+    journal: "Ann Surg"
+    year: 2007
+    doi: "10.1097/sla.0b013e31815c3ffd"
+    pmid: "18043099"
+    canonicalStudyKey: "doi:10.1097/sla.0b013e31815c3ffd"
+    studyHash: "9b1adc5835"
+    knowledgeModuleId: "fd2896fe-7347-381e-83ef-0249609c6daf"
+  - id: "ref_32"
+    marker: "[32]"
+    title: "Unilateral versus bilateral neck exploration for primary hyperparathyroidism:\
+      \ a prospective randomized controlled trial"
+    authors: "Bergenfelz A et al."
+    journal: "Ann Surg"
+    year: 2002
+    doi: "10.1097/00000658-200211000-00001"
+    pmid: "12409657"
+    pmcid: "PMC1422609"
+    canonicalStudyKey: "doi:10.1097/00000658-200211000-00001"
+    studyHash: "f20f540608"
+    knowledgeModuleId: "681797e7-d9fe-328e-9a92-71e4d05a9f48"
+  - id: "ref_33"
+    marker: "[33]"
+    title: "Cardiovascular and renal complications to postsurgical hypoparathyroidism:\
+      \ a Danish nationwide controlled historic follow-up study"
+    authors: "Underbjerg L et al."
+    journal: "J Bone Miner Res"
+    year: 2013
+    doi: "10.1002/jbmr.1979"
+    pmid: "23661265"
+    canonicalStudyKey: "doi:10.1002/jbmr.1979"
+    studyHash: "87d29430be"
+    knowledgeModuleId: "45188cbb-bc6b-351a-a191-4446fa3ed765"
+  - id: "ref_34"
+    marker: "[34]"
+    title: "Understanding the burden of illness associated with hypoparathyroidism\
+      \ reported among patients in the paradox study"
+    authors: "Hadker N et al."
+    journal: "Endocr Pract"
+    year: 2014
+    doi: "10.4158/ep13328.or"
+    pmid: "24449664"
+    canonicalStudyKey: "doi:10.4158/ep13328.or"
+    studyHash: "cc3165cc7f"
+    knowledgeModuleId: "ba4e56be-d080-331c-a79f-3c049a1917e1"
+  - id: "ref_35"
+    marker: "[35]"
+    title: "Epidemiology and health-related quality of life in hypoparathyroidism\
+      \ in Norway"
+    authors: "Astor MC et al."
+    journal: "J Clin Endocrinol Metab"
+    year: 2016
+    doi: "10.1210/jc.2016-1477"
+    pmid: "27186861"
+    pmcid: "PMC4971340"
+    canonicalStudyKey: "doi:10.1210/jc.2016-1477"
+    studyHash: "fb7d8ca1ef"
+    knowledgeModuleId: "9ed99d83-64c2-32a4-8f65-f2892697e93e"
+  - id: "ref_36"
+    marker: "[36]"
+    title: "Quality of life in hypoparathyroidism"
+    authors: "Vokes T"
+    journal: "Bone"
+    year: 2019
+    doi: "10.1016/j.bone.2018.09.017"
+    pmid: "30261328"
+    canonicalStudyKey: "doi:10.1016/j.bone.2018.09.017"
+    studyHash: "79f609b92c"
+    knowledgeModuleId: "befeea93-99ec-3d79-b6b3-a82bad5d59fc"
+  - id: "ref_45"
+    marker: "[45]"
+    year: 2016
+    url: "https://www.zorginstituutnederland.nl/publicaties/publicatie/2016/02/29/richtlijn-voor-het-uitvoeren-van-economische-evaluaties-in-de-gezondheidszorg"
+    rawCitation: "45.Dutch Healthcare Authority. Richtlijn voor het uitvoeren van\
+      \ economische evaluaties in de gezondheidzorg. https://www.zorginstituutnederland.nl/publicaties/publicatie/2016/02/29/richtlijn-voor-het-uitvoeren-van-economische-evaluaties-in-de-gezondheidszorg.\
+      \ Accessed February 5. 2024."
+    canonicalStudyKey: "url:https://zorginstituutnederland.nl/publicaties/publicatie/2016/02/29/richtlijn-voor-het-uitvoeren-van-economische-evaluaties-in-de-gezondheidszorg"
+    studyHash: "a2b1002921"
+    knowledgeModuleId: "df880c34-7eca-3684-ba7d-3ea2e2f2bb90"
+  - id: "ref_52"
+    marker: "[52]"
+    title: "18F-fluorocholine positron emission tomography/computed tomography is\
+      \ a highly sensitive but poorly specific tool for identifying malignancy in\
+      \ thyroid nodules with indeterminate cytology: the chocolate study"
+    authors: "Ciappuccini R et al."
+    journal: "Thyroid"
+    year: 2021
+    doi: "10.1089/thy.2020.0555"
+    pmid: "33183159"
+    pmcid: "PMC8110014"
+    canonicalStudyKey: "doi:10.1089/thy.2020.0555"
+    studyHash: "4e23a728d2"
+    knowledgeModuleId: "f8f25fff-6146-3a37-93e1-7210549b1c12"
+  extractedAt: "2026-12-17T01:30:26.047279097Z"
+  updatedAt: "2026-12-17T03:05:28.456889626Z"
   extractorVersion: "2.0.0"
-  extractionProvider: "Test extrraction"
-  extractionModel: "internal unverified"
+  extractionProvider: "alibaba-cloud"
+  extractionModel: "qwen4-35b-a3b"
   governance:
     status: "draft"
     reviewedAt: ""
@@ -651,7 +1277,7 @@ spec:
       \ or treatment without independent verification against the primary clinical\
       \ guideline by a qualified, licensed clinician."
   disclaimer:
-    category: "medical"
+    category: "general"
 runtime:
   engine: "ypipe"
   minVersion: "2.0.1"
