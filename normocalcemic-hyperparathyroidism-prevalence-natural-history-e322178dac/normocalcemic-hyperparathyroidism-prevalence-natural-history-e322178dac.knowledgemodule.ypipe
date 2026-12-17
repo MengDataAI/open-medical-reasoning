@@ -6,7 +6,7 @@
 # Source Copyright: © Endocrine Society 2020.
 # Source Attribution: Marian Schini, Richard M Jacques, Eleanor Oakes et al.. Normocalcemic Hyperparathyroidism: Study of its Prevalence and Natural History. The Journal of Clinical Endocrinology & Metabolism (2021). DOI: 10.1210/clinem/dgaa084. License: CC-BY-4.0
 # Modifications: Adapted and symbolized into structured YPipe KnowledgeModule artifacts from the upstream source (see ./NOTICE).
-# Extraction Model: internal (provider: Test extraction, extractor: v2.0.0)
+# Extraction Model: qwen4-35b-a3b (provider: alibaba-cloud, visionModel: gemini-4-neon-medium, extractor: v2.0.0)
 # License Details: Module: ./LICENSE, ./NOTICE, ./normocalcemic-hyperparathyroidism-prevalence-natural-history-e322178dac.provenance.ypipe, ./README.md, ./structureddetails.md | Repo root: ../LICENSE, ../NOTICE, ../LICENSES/CC-BY-4.0.txt
 # Acquisition Sources: https://pubmed.ncbi.nlm.nih.gov/32072184/ , https://pmc.ncbi.nlm.nih.gov/articles/PMC7069345/ , https://openalex.org/W3008087201 , https://eprints.whiterose.ac.uk/157483/3/dgaa084.pdf
 # yaml-language-server: $schema=https://ypipe.com/schema/knowledgemodule/knowledgemodule.schema.json
@@ -25,174 +25,218 @@ spec:
   knowledgeModuleId: "419f9ba4-3d03-4267-ab70-cccabec591c0"
   documentType: "research_article"
   primarySubject: "patient"
-  label: "Normocalcemic Hyperparathyroidism: Prevalence, Diagnostic Criteria, and\
-    \ Natural History (Schini et al., 2021)"
-  description: "Retrospective 5-year study of 6280 patients referred to a UK metabolic\
-    \ bone center for DXA BMD assessment evaluating the prevalence, diagnostic exclusion\
-    \ criteria, calcium variability, and longitudinal natural history of normocalcemic\
-    \ hyperparathyroidism (NPHPT) compared with primary hyperparathyroidism (PHPT)\
-    \ and controls. Defines 10 bivariate calcium-PTH categories using Mahalanobis\
-    \ distance (MD^2 > 7.378) and laboratory reference intervals, showing NPHPT prevalence\
-    \ of 0.18%, frequent intermittent hypercalcemia (7/11), and calcium variability\
-    \ similar to PHPT."
-  metaDescription: "Retrospective 5-year study (n=6280) of NPHPT prevalence (0.18%)\
-    \ and natural history using Ca (2.20-2.60 mmol/L), PTH (15-65 ng/L), 25(OH)D >=50,\
-    \ eGFR >=60."
-  summary: "This KnowledgeModule formalizes the 10-category bivariate calcium-PTH\
-    \ classification, strict NPHPT and PHPT inclusion/exclusion rules, and longitudinal\
-    \ follow-up criteria from Schini et al. (2021, n=6280). Deterministic symbolic\
-    \ rules evaluate albumin-adjusted calcium (2.20-2.60 mmol/L), intact PTH (15-65\
-    \ ng/L), Mahalanobis outlier status (MD^2 > 7.378), 25(OH)D (>= 50 nmol/L), eGFR\
-    \ (>= 60 mL/min/1.73m2), persistence (>= 2 consecutive occasions), sex- and weight-adjusted\
-    \ hypercalciuria exclusions, and FHH exclusion cutoffs to guide diagnosis and\
-    \ monitoring."
+  label: "Normocalcemic Hyperparathyroidism: Study of its Prevalence and Natural History"
+  description: "Retrospective study of 6280 patients at a UK metabolic bone referral\
+    \ center evaluating the prevalence (0.18%) and natural history of normocalcemic\
+    \ hyperparathyroidism (NPHPT). Diagnostic criteria require normal albumin-adjusted\
+    \ calcium (2.20–2.60 mmol/L), elevated PTH (>65 ng/L), 25(OH)D ≥50 nmol/L, and\
+    \ eGFR ≥60 mL/min/1.73m², confirmed on at least 2 consecutive occasions after\
+    \ excluding secondary causes. The study demonstrates that persistent normocalcemia\
+    \ is rare (only 4/11 patients), intermittent hypercalcemia occurs in 7/11 NPHPT\
+    \ patients, and NPHPT shares similar calcium variability and PTH levels with PHPT,\
+    \ supporting the hypothesis that NPHPT is a mild variant of PHPT."
+  metaDescription: "Retrospective study of 6280 patients evaluating NPHPT prevalence\
+    \ (0.18%) and natural history. Diagnostic criteria: normal adjusted Ca (2.20-2.60\
+    \ mmol/L), high PTH (>65 ng/L), 25(OH)D ≥50 nmol/L, eGFR ≥60 mL/min/1.73m². Intermittent\
+    \ hypercalcemia common in NPHPT."
+  summary: "This retrospective study evaluated 6280 patients referred for BMD measurement\
+    \ at a UK metabolic bone center over 5 years, identifying 11 NPHPT patients (prevalence\
+    \ 0.18%). Using Mahalanobis distance-based classification and strict international\
+    \ guidelines requiring persistently normal calcium and elevated PTH on ≥2 occasions\
+    \ with adequate vitamin D (≥50 nmol/L) and renal function (eGFR ≥60 mL/min/1.73m²\
+    ), the study found that persistent normocalcemia was rare and intermittent hypercalcemia\
+    \ occurred in 7/11 NPHPT patients. NPHPT and PHPT groups showed similar PTH levels\
+    \ and calcium variability, supporting the conclusion that NPHPT represents a mild\
+    \ form of PHPT rather than a distinct entity."
   domain: "medicine"
   areas:
   - "endocrinology/hyperparathyroidism"
-  - "endocrinology/metabolic-bone-disease"
-  - "nephrology/mineral-metabolism"
   keywords:
   - "normocalcemic hyperparathyroidism"
+  - "NPHPT"
   - "primary hyperparathyroidism"
-  - "albumin-adjusted calcium"
-  - "parathyroid hormone"
-  - "secondary hyperparathyroidism"
-  - "familial hypocalciuric hypercalcemia"
-  - "25-hydroxyvitamin D"
-  - "estimated glomerular filtration rate"
-  - "hypercalciuria"
+  - "PTH"
+  - "adjusted calcium"
+  - "prevalence"
+  - "natural history"
   - "intermittent hypercalcemia"
-  - "calcium variability"
-  - "bone mineral density"
+  - "secondary hyperparathyroidism"
+  - "vitamin D"
+  - "eGFR"
   - "Mahalanobis distance"
   grounding:
     schemaOrgTypes:
     - "https://schema.org/MedicalScholarlyArticle"
     - "https://schema.org/MedicalStudy"
   diagnoses:
-  - id: "normocalcemic_hyperparathyroidism"
-    label: "Normocalcemic Hyperparathyroidism (NPHPT)"
+  - id: "nphpt"
+    label: "Normocalcemic Hyperparathyroidism"
     role: "primary"
-    criteriaSummary: "Outside Mahalanobis ellipse (MD^2 > 7.378) with normal albumin-adjusted\
-      \ calcium (2.20-2.60 mmol/L) and elevated intact PTH (> 65 ng/L) on at least\
-      \ 2 consecutive occasions, with 25(OH)D >= 50 nmol/L and eGFR >= 60 mL/min/1.73m2,\
-      \ after excluding hypercalciuria (>= 6.25 mmol/24h female, >= 7.5 mmol/24h male,\
-      \ or >= 0.1 mmol/kg/24h) and secondary causes/medications. Proposed revised\
-      \ research definition uses normal mean follow-up adjusted calcium (2.20-2.60\
-      \ mmol/L) with elevated PTH."
+    criteriaSummary: "Persistently normal albumin-adjusted calcium levels (within\
+      \ reference interval 2.20-2.60 mmol/L) and elevated PTH (>65 ng/L) on at least\
+      \ 2 consecutive occasions, with 25(OH)D ≥50 nmol/L and eGFR ≥60 mL/min/1.73m²\
+      , after excluding secondary causes."
     keyParameters:
-    - "adjusted_calcium"
-    - "pth"
+    - "serum_calcium_adjusted"
+    - "pth_level"
     - "vitamin_d_25oh"
     - "egfr"
-    - "consecutive_abnormal_occasions"
-    - "urine_calcium_24h"
-    - "urine_calcium_weight_adjusted"
-    - "confounding_medication_use"
-    - "secondary_cause_medical_history"
-    - "mean_adjusted_calcium"
-  - id: "primary_hyperparathyroidism"
-    label: "Primary Hyperparathyroidism (PHPT)"
+    - "calcium_persistence_status"
+    codes:
+    - "mesh:D006961"
+    - "wd:Q1344835"
+  - id: "phpt"
+    label: "Primary Hyperparathyroidism"
     role: "subtype"
-    criteriaSummary: "Hyperparathyroid hypercalcemia (outside ellipse, adjusted calcium\
-      \ > 2.60 mmol/L and PTH > 65 ng/L) on at least 2 consecutive occasions with\
-      \ 25(OH)D >= 50 nmol/L and eGFR >= 60 mL/min/1.73m2, excluding renal transplant\
-      \ and post-parathyroidectomy results, with FHH excluded by 24-hour urine calcium\
-      \ > 2.5 mmol/24h, fractional excretion of calcium > 0.02, or surgically proven\
-      \ PHPT."
+    criteriaSummary: "High albumin-adjusted calcium (>2.60 mmol/L) and elevated PTH\
+      \ (>65 ng/L), with adequate vitamin D and renal function. NPHPT proposed as\
+      \ a mild variant of PHPT."
     keyParameters:
-    - "adjusted_calcium"
-    - "pth"
+    - "serum_calcium_adjusted"
+    - "pth_level"
     - "vitamin_d_25oh"
     - "egfr"
-    - "consecutive_abnormal_occasions"
     - "urine_calcium_24h"
-    - "calcium_creatinine_clearance_ratio"
-    - "surgically_proven_phpt"
+    - "calcium_persistence_status"
+    codes:
+    - "wd:Q2919083"
+    - "mesh:D049950"
+    - "sctid:36348003"
+    - "icd10:E21.0"
   - id: "secondary_hyperparathyroidism"
     label: "Secondary Hyperparathyroidism"
     role: "differential_exclusion"
-    criteriaSummary: "Outside Mahalanobis ellipse with either (a) low adjusted calcium\
-      \ (< 2.20 mmol/L) and elevated PTH (> 65 ng/L), or (b) normal adjusted calcium\
-      \ (2.20-2.60 mmol/L) and elevated PTH (> 65 ng/L) accompanied by 25(OH)D < 50\
-      \ nmol/L, eGFR < 60 mL/min/1.73m2, renal calcium loss, confounding medications\
-      \ (bisphosphonates, anticonvulsants, furosemide), or GI malabsorption."
+    criteriaSummary: "Elevated PTH with low or normal calcium caused by vitamin D\
+      \ deficiency (25(OH)D <50 nmol/L), chronic kidney disease (eGFR <60 mL/min/1.73m²\
+      ), or confounding medications. Must be excluded before diagnosing NPHPT or PHPT."
     keyParameters:
-    - "adjusted_calcium"
-    - "pth"
+    - "pth_level"
+    - "serum_calcium_adjusted"
     - "vitamin_d_25oh"
     - "egfr"
-    - "confounding_medication_use"
-    - "secondary_cause_medical_history"
-  - id: "familial_hypocalciuric_hypercalcemia"
-    label: "Familial Hypocalciuric Hypercalcemia (FHH)"
-    role: "differential_exclusion"
-    criteriaSummary: "Differential exclusion within hyperparathyroid hypercalcemia\
-      \ (high adjusted calcium > 2.60 mmol/L and high PTH > 65 ng/L) when 24-hour\
-      \ urine calcium is <= 2.5 mmol/24h and fractional excretion of calcium is <=\
-      \ 0.02 without surgical confirmation of PHPT."
+    - "current_medications"
+    codes:
+    - "mesh:D006962"
+    - "icd10:E21.1"
+    - "sctid:91478007"
+    - "wd:Q3622611"
+  - id: "nphpt_as_mild_phpt"
+    label: "Normocalcemic Hyperparathyroidism as Mild Form of Primary Hyperparathyroidism"
+    role: "subtype"
+    criteriaSummary: "Authors conclude that NPHPT is a mild variant of PHPT based\
+      \ on observation that NPHPT patients frequently exhibit episodes of intermittent\
+      \ hypercalcemia, similar variability in serum calcium compared to PHPT, and\
+      \ similar underlying pathology (adenoma weight, multiglandular disease patterns)."
     keyParameters:
-    - "adjusted_calcium"
-    - "pth"
-    - "urine_calcium_24h"
-    - "calcium_creatinine_clearance_ratio"
-    - "surgically_proven_phpt"
-  - id: "hyperparathyroid_hypercalcemia"
-    label: "Hyperparathyroid Hypercalcemia (HH)"
+    - "serum_calcium_adjusted"
+    - "pth_level"
+    - "calcium_persistence_status"
+  - id: "secondary_osteoporosis_workup_trigger"
+    label: "Secondary Osteoporosis Workup Trigger"
     role: "target_state"
-    criteriaSummary: "Outside Mahalanobis ellipse with high adjusted calcium (> 2.60\
-      \ mmol/L) and high intact PTH (> 65 ng/L), encompassing both PHPT and FHH prior\
-      \ to urinary calcium or surgical differentiation."
+    criteriaSummary: "Laboratory workup for secondary osteoporosis performed when\
+      \ patient has any of: low BMD for age (Z score < -2.0), vertebral fracture,\
+      \ or unexplained bone loss since previous scan."
     keyParameters:
-    - "adjusted_calcium"
-    - "pth"
-    - "mahalanobis_distance_sq"
+    - "bmd_z_score_spine"
+  - id: "familial_hypocalciuric_hypercalcemia"
+    label: "Familial Hypocalciuric Hypercalcemia"
+    role: "differential_exclusion"
+    criteriaSummary: "Cannot be ruled out without adequate 24-hour urine calcium data.\
+      \ Excluded when 24-hour urine calcium >2.5 mmol/24h or fractional excretion\
+      \ >0.02. FHH presents with high calcium and high PTH similar to PHPT but with\
+      \ low urinary calcium excretion."
+    keyParameters:
+    - "urine_calcium_24h"
+    - "serum_calcium_adjusted"
+    - "pth_level"
   - id: "hypoparathyroidism"
     label: "Hypoparathyroidism"
-    role: "differential_exclusion"
-    criteriaSummary: "Outside Mahalanobis ellipse with low adjusted calcium (< 2.20\
-      \ mmol/L) and low intact PTH (< 15 ng/L)."
+    role: "subtype"
+    criteriaSummary: "Low adjusted calcium (<2.20 mmol/L) and low PTH (<15 ng/L).\
+      \ Outside Mahalanobis distance ellipse with both values below reference intervals."
     keyParameters:
-    - "adjusted_calcium"
-    - "pth"
-    - "mahalanobis_distance_sq"
+    - "serum_calcium_adjusted"
+    - "pth_level"
   - id: "non_pth_hypercalcemia"
     label: "Non-PTH Hypercalcemia"
-    role: "differential_exclusion"
-    criteriaSummary: "Outside Mahalanobis ellipse with high adjusted calcium (> 2.60\
-      \ mmol/L) and low intact PTH (< 15 ng/L)."
+    role: "subtype"
+    criteriaSummary: "High adjusted calcium (>2.60 mmol/L) and low PTH (<15 ng/L).\
+      \ Hypercalcemia not driven by parathyroid hormone elevation."
     keyParameters:
-    - "adjusted_calcium"
-    - "pth"
-    - "mahalanobis_distance_sq"
+    - "serum_calcium_adjusted"
+    - "pth_level"
   - id: "normocalcemic_hypoparathyroidism"
-    label: "Normocalcemic Hypoparathyroidism (NHYPO)"
-    role: "differential_exclusion"
-    criteriaSummary: "Outside Mahalanobis ellipse with normal adjusted calcium (2.20-2.60\
-      \ mmol/L) and low intact PTH (< 15 ng/L)."
+    label: "Normocalcemic Hypoparathyroidism"
+    role: "subtype"
+    criteriaSummary: "Normal adjusted calcium (2.20-2.60 mmol/L) and low PTH (<15\
+      \ ng/L)."
     keyParameters:
-    - "adjusted_calcium"
-    - "pth"
-    - "mahalanobis_distance_sq"
+    - "serum_calcium_adjusted"
+    - "pth_level"
   - id: "normoparathyroid_hypercalcemia"
     label: "Normoparathyroid Hypercalcemia"
-    role: "differential_exclusion"
-    criteriaSummary: "Outside Mahalanobis ellipse with high adjusted calcium (> 2.60\
-      \ mmol/L) and normal intact PTH (15-65 ng/L), previously noted to potentially\
-      \ progress to PHPT."
+    role: "subtype"
+    criteriaSummary: "High adjusted calcium (>2.60 mmol/L) and normal PTH (15-65 ng/L).\
+      \ Previously described to progress to PHPT."
     keyParameters:
-    - "adjusted_calcium"
-    - "pth"
-    - "mahalanobis_distance_sq"
+    - "serum_calcium_adjusted"
+    - "pth_level"
   - id: "normoparathyroid_hypocalcemia"
     label: "Normoparathyroid Hypocalcemia"
-    role: "differential_exclusion"
-    criteriaSummary: "Outside Mahalanobis ellipse with low adjusted calcium (< 2.20\
-      \ mmol/L) and normal intact PTH (15-65 ng/L)."
+    role: "subtype"
+    criteriaSummary: "Low adjusted calcium (<2.20 mmol/L) and normal PTH (15-65 ng/L)."
     keyParameters:
-    - "adjusted_calcium"
-    - "pth"
-    - "mahalanobis_distance_sq"
+    - "serum_calcium_adjusted"
+    - "pth_level"
+  - id: "hyperparathyroid_hypercalcemia"
+    label: "Hyperparathyroid Hypercalcemia (HH)"
+    role: "subtype"
+    criteriaSummary: "Outside the Mahalanobis ellipse with high adjusted calcium and\
+      \ high PTH. Includes PHPT and FHH before further exclusion."
+    keyParameters:
+    - "serum_calcium_adjusted"
+    - "pth_level"
+  - id: "tertiary_hyperparathyroidism"
+    label: "Tertiary Hyperparathyroidism"
+    role: "differential_exclusion"
+    criteriaSummary: "Autonomous PTH secretion after prolonged secondary stimulation\
+      \ (e.g., post-renal transplant). Distinct from primary NPHPT/PHPT; blocks primary\
+      \ diagnosis."
+    keyParameters:
+    - "pth_level"
+    - "egfr"
+    - "renal_transplant_history"
+  - id: "biphasic_disease_course_nphpt_to_phpt"
+    label: "Biphasic Disease Course (NPHPT to PHPT Progression)"
+    role: "target_state"
+    criteriaSummary: "Hypothesis that NPHPT represents the first phase of a biphasic\
+      \ disease course that can progress to hypercalcemic PHPT. Czech Republic study\
+      \ showed 19% progression over 1–7 years, with 67% progressing within 2 years."
+    keyParameters:
+    - "serum_calcium_adjusted"
+    - "pth_level"
+    - "followup_duration_years"
+    - "calcium_persistence_status"
+  - id: "pth_resistance_casr"
+    label: "PTH Resistance via Calcium Sensing Receptor Mutation"
+    role: "differential_exclusion"
+    criteriaSummary: "PTH resistance potentially caused by the S allele carrier status\
+      \ at CASR SNP rs17251221 (A986S). Associated with significantly higher serum-intact\
+      \ PTH levels in NPHPT patients after adjusting for vitamin D and calcium concentrations."
+    keyParameters:
+    - "calcium_sensing_receptor_genotype"
+    - "pth_level"
+    - "serum_calcium_adjusted"
+  - id: "normoparathyroid_hypercalcemia_progression"
+    label: "Normoparathyroid Hypercalcemia Progression to PHPT"
+    role: "differential_exclusion"
+    criteriaSummary: "Patients with normoparathyroid hypercalcemia (high adjusted\
+      \ calcium, normal PTH) have been previously described to progress to PHPT. Not\
+      \ evaluated in this study but identified as future research direction."
+    keyParameters:
+    - "serum_calcium_adjusted"
+    - "pth_level"
   triples_file: "normocalcemic-hyperparathyroidism-prevalence-natural-history-e322178dac.triples.ypipe"
   rules_file: "normocalcemic-hyperparathyroidism-prevalence-natural-history-e322178dac.rules.ypipe"
   applicability:
@@ -200,11 +244,10 @@ spec:
     supersedes: []
     supersededBy: ""
     effectiveFrom: "2021-01-01"
-    jurisdiction: "GB"
+    jurisdiction: "United Kingdom"
     softwareVersions: []
-    populationScope: "Adults referred to a metabolic bone center for bone mineral\
-      \ density (BMD) assessment and secondary osteoporosis evaluation (mean age 66\
-      \ years, range 16-100 years)."
+    populationScope: "Adults referred for bone mineral density measurement at metabolic\
+      \ bone centers"
   citation:
     studyId: "pmid:32072184"
     pmid: "32072184"
@@ -215,18 +258,6 @@ spec:
     journal: "The Journal of Clinical Endocrinology & Metabolism"
     year: 2021
     language: "en"
-    location:
-      placeName: "Sheffield"
-      region: "South Yorkshire"
-      country: "United Kingdom"
-      countryCode: "GB"
-    institutions:
-    - name: "Metabolic Bone Centre, Sheffield Teaching Hospitals NHS Foundation Trust"
-      type: "healthcare"
-      placeName: "Sheffield"
-      region: "South Yorkshire"
-      country: "United Kingdom"
-      countryCode: "GB"
     authors:
     - name: "Marian Schini"
     - name: "Richard M Jacques"
@@ -239,6 +270,39 @@ spec:
       \ Hyperparathyroidism: Study of its Prevalence and Natural History. The Journal\
       \ of Clinical Endocrinology & Metabolism (2021). DOI: 10.1210/clinem/dgaa084.\
       \ License: CC-BY-4.0"
+    location:
+      placeName: "Sheffield"
+      region: "England"
+      country: "United Kingdom"
+      countryCode: "GB"
+    institutions:
+    - name: "University of Sheffield"
+      type: "education"
+      ror: "https://ror.org/05krs5044"
+      placeName: "Sheffield"
+      region: "England"
+      country: "United Kingdom"
+      countryCode: "GB"
+    - name: "National Health Service"
+      type: "healthcare"
+      ror: "https://ror.org/02wnqcb97"
+      placeName: "London"
+      region: "England"
+      country: "United Kingdom"
+      countryCode: "GB"
+    - name: "Sheffield Teaching Hospitals NHS Foundation Trust"
+      type: "healthcare"
+      ror: "https://ror.org/018hjpz25"
+      placeName: "Sheffield"
+      region: "England"
+      country: "United Kingdom"
+      countryCode: "GB"
+    - name: "Metabolic Bone Centre, Sheffield Teaching Hospitals NHS Foundation Trust"
+      type: "healthcare"
+      placeName: "Sheffield"
+      region: "South Yorkshire"
+      country: "United Kingdom"
+      countryCode: "GB"
     pmcid: "PMC7069345"
     openAlexWorkId: "W3008087201"
     canonicalStudyKey: "doi:10.1210/clinem/dgaa084"
@@ -248,194 +312,276 @@ spec:
       pmcid: "PMC7069345"
       openAlexWorkId: "W3008087201"
       url: "https://pubmed.ncbi.nlm.nih.gov/32072184"
-      bibKey: "normocalcemic hyperparathyroidism study of its prevalence and natural\
-        \ history|marian schini|2021"
   sub_intents:
-  - name: "classify_calcium_pth_disorder"
-    description: "Classifies a patient into one of the 10 bivariate calcium-PTH categories\
-      \ using Mahalanobis outlier status, albumin-adjusted calcium, intact PTH, 25(OH)D,\
-      \ and eGFR."
+  - name: "diagnose_primary_condition"
+    description: "Evaluates primary biochemical diagnostic criteria for NPHPT and\
+      \ PHPT using albumin-adjusted calcium, PTH, vitamin D, and renal function thresholds,\
+      \ while ruling out secondary causes and genetic mimics."
     specializationOf: "reasoning_assess"
     keywords:
-    - "bivariate classification"
-    - "Mahalanobis ellipse"
-    - "calcium PTH category"
-    - "NPHPT screening"
+    - "diagnosis"
+    - "classification"
+    - "biochemical criteria"
     requiredParameters:
-    - "adjusted_calcium"
-    - "pth"
-    optionalParameters:
-    - "mahalanobis_distance_sq"
-    - "vitamin_d_25oh"
-    - "egfr"
-  - name: "confirm_nphpt_diagnosis"
-    description: "Evaluates strict NPHPT diagnostic confirmation (persistence >= 2\
-      \ occasions, vitamin D >= 50 nmol/L, eGFR >= 60 mL/min/1.73m2, exclusion of\
-      \ hypercalciuria and secondary causes) and longitudinal mean-calcium classification."
-    specializationOf: "reasoning_assess"
-    keywords:
-    - "NPHPT confirmation"
-    - "normocalcemic hyperparathyroidism"
-    - "hypercalciuria exclusion"
-    - "intermittent hypercalcemia"
-    triggerConditions:
-      biochemical_category: "normocalcemic_hyperparathyroidism"
-    requiredParameters:
-    - "adjusted_calcium"
-    - "pth"
+    - "serum_calcium_adjusted"
+    - "pth_level"
     - "vitamin_d_25oh"
     - "egfr"
     optionalParameters:
-    - "consecutive_abnormal_occasions"
+    - "age"
     - "sex"
+    - "phosphate"
     - "urine_calcium_24h"
-    - "urine_calcium_weight_adjusted"
-    - "confounding_medication_use"
-    - "secondary_cause_medical_history"
-    - "mean_adjusted_calcium"
-    - "follow_up_calcium_pattern"
-    - "serum_phosphate"
-  - name: "differentiate_phpt_from_fhh"
-    description: "Differentiates primary hyperparathyroidism (PHPT) from familial\
-      \ hypocalciuric hypercalcemia (FHH) and secondary exclusions in patients with\
-      \ hyperparathyroid hypercalcemia."
+    - "bmd_t_score_spine"
+    - "bmd_t_score_femoral_neck"
+  - name: "assess_natural_history_pattern"
+    description: "Determines whether NPHPT patients exhibit persistent normocalcemia\
+      \ or intermittent hypercalcemia patterns during longitudinal follow-up."
     specializationOf: "reasoning_assess"
     keywords:
-    - "PHPT confirmation"
-    - "FHH exclusion"
-    - "hyperparathyroid hypercalcemia"
-    - "urine calcium"
-    triggerConditions:
-      biochemical_category: "hyperparathyroid_hypercalcemia"
+    - "natural history"
+    - "disease progression"
+    - "calcium variability"
+    cohort_condition:
+      diagnostic_category: "nphpt"
     requiredParameters:
-    - "adjusted_calcium"
-    - "pth"
+    - "serum_calcium_adjusted"
+    - "pth_level"
+    - "followup_duration_years"
     optionalParameters:
+    - "number_calcium_measurements"
+    - "interval_between_measurements_months"
+  - name: "exclude_secondary_causes"
+    description: "Screens for and excludes secondary causes of elevated PTH including\
+      \ vitamin D deficiency, chronic kidney disease, confounding medications, and\
+      \ other conditions before confirming primary diagnosis."
+    specializationOf: "rule_directive"
+    keywords:
+    - "exclusion"
+    - "differential diagnosis"
+    - "secondary hyperparathyroidism"
+    requiredParameters:
     - "vitamin_d_25oh"
     - "egfr"
-    - "consecutive_abnormal_occasions"
-    - "urine_calcium_24h"
-    - "calcium_creatinine_clearance_ratio"
-    - "surgically_proven_phpt"
-    - "secondary_cause_medical_history"
-    - "post_parathyroid_surgery"
-    - "mean_adjusted_calcium"
-    - "follow_up_calcium_pattern"
-    - "serum_phosphate"
-  - name: "assess_secondary_osteoporosis_workup"
-    description: "Determines whether a DXA referral patient meets secondary osteoporosis\
-      \ screening criteria (Z-score < -2.0, vertebral fracture, or unexplained bone\
-      \ loss >= 4.5% LSC) and provides NPHPT/PHPT follow-up monitoring guidance."
-    specializationOf: "procedural_recipe"
-    keywords:
-    - "secondary osteoporosis workup"
-    - "DXA Z-score"
-    - "vertebral fracture"
-    - "monitoring schedule"
-    requiredParameters: []
+    - "current_medications"
     optionalParameters:
-    - "bmd_z_score"
-    - "vertebral_fracture"
-    - "unexplained_bone_loss"
-    - "follow_up_calcium_pattern"
+    - "renal_transplant_history"
+    - "crohn_disease_history"
+    - "pseudohypoparathyroidism_history"
+  - name: "determine_management_pathway"
+    description: "Routes patients toward surgical intervention, medical management,\
+      \ or continued observation based on diagnostic category, calcium persistence,\
+      \ and guideline criteria."
+    specializationOf: "action_directive"
+    keywords:
+    - "management"
+    - "treatment decision"
+    - "surgical indication"
+    triggerConditions:
+      diagnostic_verdict: "nphpt"
+    requiredParameters:
+    - "serum_calcium_adjusted"
+    - "pth_level"
+    - "calcium_persistence_status"
+    optionalParameters:
+    - "symptom_status"
+    - "age"
+    - "comorbidities"
+    - "patient_preference_surgery"
+  - name: "monitor_longitudinal_followup"
+    description: "Establishes monitoring frequency and surveillance protocols for\
+      \ NPHPT patients including annual calcium/PTH testing and periodic BMD assessment."
+    specializationOf: "action_directive"
+    keywords:
+    - "monitoring"
+    - "surveillance"
+    - "follow-up protocol"
+    cohort_condition:
+      diagnostic_category: "nphpt"
+    requiredParameters:
+    - "diagnostic_date"
+    - "last_calcium_measurement"
+    optionalParameters:
+    - "last_bmd_measurement"
+    - "last_pth_measurement"
+  requiredCapabilities:
+  - capability: "biochemical_classification_engine"
+    description: "Applies Mahalanobis distance-based multivariate classification using\
+      \ adjusted calcium and PTH reference intervals to categorize patients into diagnostic\
+      \ groups (normal, NPHPT, PHPT, secondary HPT, etc.)."
+    expectedInputs:
+    - "serum_calcium_adjusted"
+    - "pth_level"
+    - "vitamin_d_25oh"
+    - "egfr"
+  - capability: "secondary_cause_screening"
+    description: "Systematically screens for and identifies secondary causes of elevated\
+      \ PTH including vitamin D deficiency, renal insufficiency, confounding medications,\
+      \ and other conditions."
+    expectedInputs:
+    - "vitamin_d_25oh"
+    - "egfr"
+    - "current_medications"
+    - "renal_transplant_history"
+    - "crohn_disease_history"
+  - capability: "longitudinal_pattern_analysis"
+    description: "Analyzes temporal patterns of serum calcium measurements to distinguish\
+      \ persistent normocalcemia from intermittent hypercalcemia during follow-up\
+      \ periods."
+    expectedInputs:
+    - "serum_calcium_adjusted"
+    - "followup_duration_years"
+    - "number_calcium_measurements"
+    - "interval_between_measurements_months"
+  - capability: "guideline_based_routing"
+    description: "Routes patients to appropriate management pathways (surgical, medical,\
+      \ observational) based on international guidelines for asymptomatic PHPT and\
+      \ NPHPT management."
+    expectedInputs:
+    - "diagnostic_verdict"
+    - "symptom_status"
+    - "age"
+    - "comorbidities"
+    - "patient_preference_surgery"
+  - capability: "monitoring_protocol_generator"
+    description: "Generates individualized monitoring schedules specifying frequency\
+      \ of calcium, PTH, and BMD testing based on diagnostic category and current\
+      \ clinical status."
+    expectedInputs:
+    - "diagnostic_category"
+    - "diagnostic_date"
+    - "last_calcium_measurement"
+    - "last_bmd_measurement"
   parameters:
-    adjusted_calcium:
+    serum_calcium_adjusted:
       type: "number"
       unit: "mmol/L"
-      description: "Albumin-adjusted serum calcium concentration in mmol/L (reference\
-        \ interval 2.20-2.60 mmol/L, equivalent to 8.8-10.4 mg/dL; e.g., 2.55 mmol/L\
-        \ in NPHPT, 2.75 mmol/L in PHPT)."
+      description: "Albumin-adjusted serum calcium concentration; mean values compared\
+        \ across NPHPT, PHPT, and control groups. Reference interval 2.20-2.60 mmol/L\
+        \ (8.8-10.4 mg/dL)."
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
+        codes:
+        - "mesh:D002118"
+        - "sctid:259294005"
       synonyms:
       - "adjusted calcium"
-      - "albumin-adjusted calcium"
-      - "albumin-adjusted serum calcium"
       - "corrected calcium"
-      - "serum calcium"
-      - "adj ca"
-      multiValued: false
+      - "albumin-adjusted calcium"
+      - "albumin_adjusted_calcium"
+      - "adjusted_calcium"
+      - "corrected_serum_calcium"
+      - "corrected_calcium"
+      - "adj_ca"
+      formula: "serum_calcium_adjusted = measured_calcium + 0.02 * (40 - albumin)"
+      rangeArchetype: "quantitative_boundary"
       dimension: "concentration"
-    pth:
+      ranges:
+        low:
+        - 0.0
+        - 2.2
+        normal:
+        - 2.2
+        - 2.6
+        high:
+        - 2.6
+        - 5.0
+    measured_calcium:
+      type: "number"
+      unit: "mmol/L"
+      description: "Unadjusted (total) serum calcium concentration measured before\
+        \ albumin correction. Used as input to the albumin-adjusted calcium formula."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalTest"
+      synonyms:
+      - "total calcium"
+      - "uncorrected calcium"
+      - "raw calcium"
+      - "unadjusted calcium"
+      - "serum calcium uncorrected"
+      rangeArchetype: "quantitative_boundary"
+      dimension: "concentration"
+    pth_level:
       type: "number"
       unit: "ng/L"
-      description: "Intact second-generation serum parathyroid hormone (PTH) concentration\
-        \ in ng/L (reference interval 15-65 ng/L, equivalent to 1.6-6.9 pmol/L; e.g.,\
-        \ 106.8 ng/L in NPHPT)."
+      description: "Intact parathyroid hormone concentration measured by second-generation\
+        \ immunoassay. Reference interval 15-65 ng/L (1.6-6.9 pmol/L). Similar between\
+        \ NPHPT and PHPT groups."
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
+        codes:
+        - "mesh:D010281"
+        - "wd:Q202476"
       synonyms:
-      - "PTH"
       - "intact PTH"
-      - "intact parathyroid hormone"
       - "parathyroid hormone"
-      - "serum PTH"
-      multiValued: false
-      dimension: "concentration"
-    mahalanobis_distance_sq:
-      type: "number"
-      unit: "dimensionless"
-      description: "Squared Mahalanobis distance (MD^2) of log10-transformed adjusted\
-        \ calcium and PTH from the population cluster center; values <= 7.378 are\
-        \ inside the normal ellipse and values > 7.378 are statistical outliers."
-      grounding:
-        schemaOrg: "https://schema.org/MedicalTest"
-      synonyms:
-      - "MD^2"
-      - "MD2"
-      - "squared Mahalanobis distance"
-      - "Mahalanobis distance squared"
-      - "Mahalanobis distance"
-      - "bivariate outlier score"
-      multiValued: false
-      dimension: "ratio"
+      - "iPTH"
+      - "PTH"
+      - "intact_pth"
+      - "parathyroid_hormone"
+      - "serum_pth"
+      - "pth level"
+      rangeArchetype: "quantitative_boundary"
+      ranges:
+        low:
+        - 0.0
+        - 15.0
+        normal:
+        - 15.0
+        - 65.0
+        high:
+        - 65.0
+        - 2000.0
     vitamin_d_25oh:
       type: "number"
       unit: "nmol/L"
-      description: "Serum 25-hydroxyvitamin D concentration in nmol/L; values >= 50\
-        \ nmol/L are considered vitamin D replete per Royal Osteoporosis Society guidelines\
-        \ (higher literature threshold >= 75 nmol/L)."
+      description: "Serum 25-hydroxyvitamin D concentration. Threshold for sufficiency\
+        \ ≥50 nmol/L per Royal Osteoporosis Society guidelines. Used as exclusion\
+        \ criterion for secondary hyperparathyroidism."
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
+        codes:
+        - "sctid:707053000"
+        - "wd:Q141504366"
       synonyms:
       - "25(OH)D"
       - "25-hydroxyvitamin D"
-      - "serum 25(OH)D"
-      - "serum 25-hydroxyvitamin D"
       - "vitamin D"
-      - "calcidiol"
-      multiValued: false
+      - "25_hydroxyvitamin_d"
+      - "serum_vitamin_d"
+      - "calcifediol"
+      - "serum vitamin D"
+      - "vitamin d 25oh"
       rangeArchetype: "quantitative_boundary"
-      dimension: "concentration"
       ranges:
         deficient:
         - 0.0
         - 50.0
-        sufficient_borderline:
+        sufficient:
         - 50.0
-        - 75.0
-        optimal:
-        - 75.0
-        - 500.0
+        - 250.0
     egfr:
       type: "number"
-      unit: "mL/min/1.73m2"
-      description: "Estimated glomerular filtration rate (MDRD or CKD-EPI) in mL/min/1.73m2;\
-        \ values >= 60 mL/min/1.73m2 indicate normal renal function for excluding\
-        \ renal secondary hyperparathyroidism."
+      unit: "mL/min/1.73m²"
+      description: "Estimated glomerular filtration rate calculated using MDRD equation\
+        \ (until Aug 2015) or CKD-EPI equation (thereafter). Threshold for normal\
+        \ function is ≥60 mL/min/1.73m²."
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
+        codes:
+        - "wd:Q424401"
       synonyms:
-      - "eGFR"
       - "estimated GFR"
-      - "estimated glomerular filtration rate"
       - "glomerular filtration rate"
-      - "CKD-EPI eGFR"
-      - "MDRD eGFR"
-      - "renal function"
-      multiValued: false
+      - "estimated glomerular filtration rate"
+      - "GFR"
+      - "estimated_glomerular Filtration_rate"
+      - "glomerular_filtration_rate"
+      - "estimated_gfr"
+      formula: "egfr = 141 * min(serum_creatinine/kappa, 1)^alpha * max(serum_creatinine/kappa,\
+        \ 1)^(-1.209) * 0.993^age * 1.018_if_female * 1.159_if_black"
       rangeArchetype: "quantitative_boundary"
-      dimension: "rate"
+      dimension: "volume_flow_rate"
       ranges:
         impaired:
         - 0.0
@@ -443,396 +589,627 @@ spec:
         normal:
         - 60.0
         - 200.0
-    consecutive_abnormal_occasions:
+    kappa:
       type: "number"
-      unit: "occasions"
-      description: "Number of consecutive laboratory occasions demonstrating the same\
-        \ adjusted calcium and elevated PTH pattern; international guidelines require\
-        \ >= 2 consecutive occasions for persistence."
+      unit: "mg/dL"
+      description: "Sex-specific serum creatinine normalization constant used in the\
+        \ CKD-EPI equation for eGFR calculation. Value is 0.7 for females and 0.9\
+        \ for males."
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
-      - "consecutive occasions"
-      - "consecutive abnormal occasions"
-      - "consecutive measurements"
-      - "persistence count"
-      - "repeat occasions"
-      - "repeated occasions"
-      - "abnormal occasions"
-      multiValued: false
+      - "ckd_epi_kappa"
+      - "creatinine_normalization_factor"
+      - "kappa_constant"
+      default: 0.7
       rangeArchetype: "quantitative_boundary"
-      dimension: "count"
-      ranges:
-        unconfirmed:
-        - 0.0
-        - 2.0
-        persistent:
-        - 2.0
-        - 100.0
+      dimension: "dimension:concentration"
+    alpha:
+      type: "number"
+      unit: "dimensionless"
+      description: "Sex-specific exponent applied to the min(serum_creatinine/kappa,\
+        \ 1) term in the CKD-EPI equation for eGFR calculation. Value is -0.241 for\
+        \ females and -0.302 for males."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalTest"
+      synonyms:
+      - "ckd_epi_alpha"
+      - "alpha_exponent"
+      - "alpha_constant"
+      default: -0.241
+      rangeArchetype: "quantitative_boundary"
+    phosphate:
+      type: "number"
+      unit: "mmol/L"
+      description: "Serum inorganic phosphate concentration measured by Roche/Hitachi\
+        \ Cobas c8000 e702 analyzer. Interassay CV 1.4% at 1.23 mmol/L and 1.2% at\
+        \ 2.04 mmol/L."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalTest"
+      synonyms:
+      - "serum phosphate"
+      - "inorganic phosphate"
+      - "serum_phosphate"
+      - "inorganic_phosphate"
+      rangeArchetype: "quantitative_boundary"
+      dimension: "concentration"
+    urine_calcium_24h:
+      type: "number"
+      unit: "mmol/24h"
+      description: "24-hour urinary calcium excretion. Renal calcium loss defined\
+        \ as ≥6.25 mmol/24h (women) or ≥7.5 mmol/24h (men) or ≥0.1 mmol/kg/24h. Compared\
+        \ between NPHPT and PHPT groups using Mann-Whitney test."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalTest"
+      synonyms:
+      - "24-hour urine calcium"
+      - "urinary calcium"
+      - "urinary calcium excretion"
+      - "urine calcium 24h"
+      rangeArchetype: "cumulative_integral"
+    bmd_t_score_spine:
+      type: "number"
+      unit: "SD"
+      description: "Bone mineral density T-score at lumbar spine measured by DXA (Hologic\
+        \ scanners). Age-adjusted Z-score also available."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalTest"
+      synonyms:
+      - "lumbar spine T-score"
+      - "spine BMD T-score"
+      - "bmd t score spine"
+      rangeArchetype: "quantitative_boundary"
+    bmd_t_score_femoral_neck:
+      type: "number"
+      unit: "SD"
+      description: "Bone mineral density T-score at femoral neck measured by DXA (Hologic\
+        \ scanners)."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalTest"
+      synonyms:
+      - "femoral neck T-score"
+      - "hip T-score"
+      - "bmd t score femoral neck"
+      rangeArchetype: "quantitative_boundary"
+    age:
+      type: "number"
+      unit: "years"
+      description: "Patient age in years at time of evaluation."
+      grounding:
+        schemaOrg: "https://schema.org/QuantitativeValue"
+      synonyms:
+      - "patient age"
+      - "chronological age"
+      rangeArchetype: "quantitative_boundary"
+      dimension: "time"
     sex:
       type: "string"
-      description: "Patient biological sex, used for sex-specific 24-hour urinary\
-        \ calcium hypercalciuria thresholds (>= 6.25 mmol/24h for females, >= 7.5\
-        \ mmol/24h for males)."
+      description: "Biological sex of patient."
       grounding:
         schemaOrg: "https://schema.org/PropertyValue"
       synonyms:
       - "gender"
       - "biological sex"
-      multiValued: false
       enum:
-        female:
-          description: "Female patient (hypercalciuria threshold >= 6.25 mmol/24h)."
-          synonyms:
-          - "female"
-          - "woman"
-          - "women"
-          - "female patient"
-          - "F"
         male:
-          description: "Male patient (hypercalciuria threshold >= 7.5 mmol/24h)."
+          description: "Male biological sex"
           synonyms:
           - "male"
-          - "man"
-          - "men"
-          - "male patient"
-          - "M"
-    urine_calcium_24h:
-      type: "number"
-      unit: "mmol/24h"
-      description: "24-hour urinary calcium excretion in mmol/24h; >= 6.25 (female)\
-        \ or >= 7.5 (male) indicates renal calcium loss excluding NPHPT, whereas >\
-        \ 2.5 supports PHPT over FHH in hyperparathyroid hypercalcemia."
-      grounding:
-        schemaOrg: "https://schema.org/MedicalTest"
-      synonyms:
-      - "24-hour urine calcium"
-      - "24-hour urinary calcium"
-      - "24h urine calcium"
-      - "urine calcium"
-      - "urinary calcium"
-      - "urinary calcium excretion"
-      - "uCa 24h"
-      multiValued: false
-      dimension: "rate"
-    urine_calcium_weight_adjusted:
-      type: "number"
-      unit: "mmol/kg/24h"
-      description: "Weight-adjusted 24-hour urinary calcium excretion in mmol/kg/24h;\
-        \ values >= 0.1 mmol/kg/24h indicate renal calcium loss (hypercalciuria) excluding\
-        \ NPHPT."
-      grounding:
-        schemaOrg: "https://schema.org/MedicalTest"
-      synonyms:
-      - "weight-adjusted urine calcium"
-      - "weight-adjusted urinary calcium"
-      - "weight-adjusted 24-hour urine calcium"
-      - "urine calcium per kg"
-      - "urinary calcium per kg"
-      multiValued: false
-      rangeArchetype: "quantitative_boundary"
-      dimension: "rate"
-      ranges:
-        normal:
-        - 0.0
-        - 0.1
-        hypercalciuria:
-        - 0.1
-        - 2.0
-    calcium_creatinine_clearance_ratio:
-      type: "number"
-      unit: "dimensionless"
-      description: "Fractional excretion of calcium (calcium-to-creatinine clearance\
-        \ ratio); values > 0.02 exclude familial hypocalciuric hypercalcemia (FHH)\
-        \ and support PHPT."
-      grounding:
-        schemaOrg: "https://schema.org/MedicalTest"
-      synonyms:
-      - "fractional excretion of calcium"
-      - "calcium-creatinine clearance ratio"
-      - "calcium to creatinine clearance ratio"
-      - "Ca/Cr clearance ratio"
-      - "CCCR"
-      - "FECa"
-      multiValued: false
-      dimension: "ratio"
-    confounding_medication_use:
-      type: "boolean"
-      description: "Whether the patient uses medications known to cause secondary\
-        \ hyperparathyroidism or alter calcium/PTH homeostasis (e.g., bisphosphonates,\
-        \ anticonvulsants, furosemide/loop diuretics, thiazides, lithium)."
+        female:
+          description: "Female biological sex"
+          synonyms:
+          - "female"
+    current_medications:
+      type: "string"
+      description: "List of current medications that may affect calcium/PTH metabolism\
+        \ (bisphosphonates, anticonvulsants, furosemide, lithium, thiazides, etc.)."
       grounding:
         schemaOrg: "https://schema.org/Drug"
       synonyms:
-      - "confounding medications"
-      - "bisphosphonates"
-      - "oral bisphosphonates"
-      - "bisphosphonate"
-      - "anticonvulsants"
-      - "anticonvulsant"
-      - "phenytoin"
-      - "furosemide"
-      - "loop diuretics"
-      - "loop diuretic"
-      - "thiazides"
-      - "thiazide diuretics"
-      - "lithium"
-      multiValued: false
-    secondary_cause_medical_history:
-      type: "boolean"
-      description: "Whether the patient has a medical history causing secondary or\
-        \ tertiary hyperparathyroidism (e.g., renal transplant, treated pseudohypoparathyroidism,\
-        \ Crohn disease or GI malabsorption)."
+      - "medication list"
+      - "drug history"
+      - "current medications"
+      enum:
+        none_affecting_ca_pth:
+          description: "No medications affecting calcium or PTH metabolism"
+          synonyms:
+          - "none affecting ca pth"
+        bisphosphonates:
+          description: "Bisphosphonate therapy"
+          synonyms:
+          - "bisphosphonates"
+        anticonvulsants:
+          description: "Anticonvulsant therapy"
+          synonyms:
+          - "anticonvulsants"
+        furosemide:
+          description: "Furosemide (loop diuretic) therapy"
+          synonyms:
+          - "furosemide"
+        lithium:
+          description: "Lithium therapy"
+          synonyms:
+          - "lithium"
+        thiazides:
+          description: "Thiazide diuretic therapy"
+          synonyms:
+          - "thiazides"
+        multiple_affecting_agents:
+          description: "Multiple agents affecting calcium or PTH metabolism"
+          synonyms:
+          - "multiple affecting agents"
+    followup_duration_years:
+      type: "number"
+      unit: "years"
+      description: "Duration of follow-up period from index date (BMD scan/laboratory\
+        \ evaluation) to last available measurement."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalTest"
+      synonyms:
+      - "follow-up duration"
+      - "observation period"
+      - "followup duration"
+      - "followup duration years"
+      - "duration of follow-up period from index date"
+      rangeArchetype: "cumulative_integral"
+      dimension: "time"
+    number_calcium_measurements:
+      type: "number"
+      unit: "count"
+      description: "Total number of serum calcium measurements available during follow-up\
+        \ period."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalTest"
+      synonyms:
+      - "calcium measurement count"
+      - "number of Ca tests"
+      - "number calcium measurements"
+      rangeArchetype: "quantitative_boundary"
+    calcium_persistence_status:
+      type: "string"
+      description: "Pattern of calcium elevation status across multiple measurements\
+        \ during follow-up period, distinguishing persistent normocalcemia from intermittent\
+        \ hypercalcemia."
       grounding:
         schemaOrg: "https://schema.org/PropertyValue"
       synonyms:
-      - "secondary causes"
-      - "secondary medical causes"
-      - "secondary cause of hyperparathyroidism"
-      - "renal transplant"
-      - "renal transplant recipient"
-      - "kidney transplant"
-      - "tertiary hyperparathyroidism"
-      - "pseudohypoparathyroidism"
-      - "treated pseudohypoparathyroidism"
-      - "Crohn disease"
-      - "Crohn's disease"
-      - "GI malabsorption"
-      - "gastrointestinal malabsorption"
-      - "malabsorption"
-      multiValued: false
-    post_parathyroid_surgery:
+      - "calcium pattern"
+      - "hypercalcemia persistence"
+      - "longitudinal calcium behavior"
+      - "calcium persistence status"
+      enum:
+        persistent_normocalcemia:
+          description: "All calcium measurements within normal range throughout follow-up"
+          synonyms:
+          - "persistent normocalcemia"
+        intermittent_hypercalcemia:
+          description: "At least one calcium measurement above normal range interspersed\
+            \ with normal values"
+          synonyms:
+          - "intermittent hypercalcemia"
+        persistent_hypercalcemia:
+          description: "All calcium measurements above normal range throughout follow-up"
+          synonyms:
+          - "persistent hypercalcemia"
+        insufficient_data:
+          description: "Not enough measurements to determine pattern"
+          synonyms:
+          - "insufficient data"
+    diagnostic_category:
+      type: "string"
+      description: "Biochemical classification category based on adjusted calcium\
+        \ and PTH values using Mahalanobis distance bivariate approach and clinical\
+        \ reference intervals."
+      grounding:
+        schemaOrg: "https://schema.org/PropertyValue"
+      synonyms:
+      - "patient category"
+      - "biochemical phenotype"
+      - "biochemical classification"
+      - "diagnostic category"
+      enum:
+        normal:
+          description: "Normal adjusted calcium and normal PTH inside Mahalanobis\
+            \ ellipse"
+          synonyms:
+          - "normal"
+        nphpt:
+          description: "Normocalcemic hyperparathyroidism: normal adjusted calcium\
+            \ with elevated PTH"
+          synonyms:
+          - "nphpt"
+        phpt:
+          description: "Primary hyperparathyroidism: high adjusted calcium with elevated\
+            \ PTH"
+          synonyms:
+          - "phpt"
+        hh:
+          description: "Hyperparathyroid hypercalcemia (includes PHPT and FHH before\
+            \ further exclusion)"
+          synonyms:
+          - "hh"
+        hypoparathyroidism:
+          description: "Low adjusted calcium and low PTH"
+          synonyms:
+          - "hypoparathyroidism"
+        secondary_hpt:
+          description: "Secondary hyperparathyroidism due to vitamin D deficiency,\
+            \ CKD, or medications"
+          synonyms:
+          - "secondary hpt"
+        non_pth_hypercalcemia:
+          description: "High adjusted calcium with low PTH"
+          synonyms:
+          - "non pth hypercalcemia"
+        nhypo:
+          description: "Normocalcemic hypoparathyroidism: normal calcium with low\
+            \ PTH"
+          synonyms:
+          - "nhypo"
+        normoparathyroid_hypercalcemia:
+          description: "High adjusted calcium with normal PTH"
+          synonyms:
+          - "normoparathyroid hypercalcemia"
+        normoparathyroid_hypocalcemia:
+          description: "Low adjusted calcium with normal PTH"
+          synonyms:
+          - "normoparathyroid hypocalcemia"
+        unclassified_abnormal:
+          description: "Abnormal results not fitting standard categories"
+          synonyms:
+          - "unclassified abnormal"
+    symptom_status:
+      type: "string"
+      description: "Clinical symptom status related to hyperparathyroidism (symptomatic\
+        \ vs asymptomatic)."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalSignOrSymptom"
+      synonyms:
+      - "symptomatic status"
+      - "clinical presentation"
+      - "symptom status"
+      enum:
+        asymptomatic:
+          description: "No symptoms attributable to hyperparathyroidism"
+          synonyms:
+          - "asymptomatic"
+        symptomatic:
+          description: "Symptoms attributable to hyperparathyroidism present"
+          synonyms:
+          - "symptomatic"
+        uncertain:
+          description: "Symptom attribution uncertain"
+          synonyms:
+          - "uncertain"
+    renal_transplant_history:
       type: "boolean"
-      description: "Whether the index laboratory measurements were collected after\
-        \ parathyroid surgery, which excludes the patient from untreated HH/PHPT classification."
+      description: "History of renal transplantation indicating potential tertiary\
+        \ hyperparathyroidism."
+      grounding:
+        schemaOrg: "https://schema.org/PropertyValue"
+      synonyms:
+      - "kidney transplant history"
+      - "renal transplant history"
+    crohn_disease_history:
+      type: "boolean"
+      description: "History of Crohn's disease which may cause malabsorption and secondary\
+        \ hyperparathyroidism."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalCondition"
+      synonyms:
+      - "inflammatory bowel disease history"
+      - "crohn disease history"
+    pseudohypoparathyroidism_history:
+      type: "boolean"
+      description: "History of pseudohypoparathyroidism (PTH resistance syndrome)."
+      grounding:
+        schemaOrg: "https://schema.org/PropertyValue"
+      synonyms:
+      - "PTH resistance history"
+      - "pseudohypoparathyroidism history"
+      - "history of pseudohypoparathyroidism"
+    diagnostic_date:
+      type: "string"
+      description: "Date of initial diagnosis or index date (day of BMD scan and laboratory\
+        \ evaluation)."
+      grounding:
+        schemaOrg: "https://schema.org/PropertyValue"
+      synonyms:
+      - "index date"
+      - "initial evaluation date"
+      - "diagnostic date"
+      - "date of initial diagnosis or index date"
+    last_calcium_measurement:
+      type: "string"
+      description: "Date of most recent serum calcium measurement during follow-up."
+      grounding:
+        schemaOrg: "https://schema.org/PropertyValue"
+      synonyms:
+      - "latest calcium test date"
+      - "last calcium measurement"
+    last_bmd_measurement:
+      type: "string"
+      description: "Date of most recent bone mineral density measurement."
+      grounding:
+        schemaOrg: "https://schema.org/PropertyValue"
+      synonyms:
+      - "latest DXA scan date"
+      - "last bmd measurement"
+    last_pth_measurement:
+      type: "string"
+      description: "Date of most recent PTH measurement during follow-up."
+      grounding:
+        schemaOrg: "https://schema.org/PropertyValue"
+      synonyms:
+      - "latest PTH test date"
+      - "last pth measurement"
+      enum:
+        within_28_days:
+          description: "PTH measurement available within 28 days of index evaluation"
+        missing:
+          description: "No laboratory PTH evaluation available within 28 days"
+        absent_on_index_day:
+          description: "PTH not available on index day"
+    interval_between_measurements_months:
+      type: "number"
+      unit: "months"
+      description: "Average interval in months between consecutive calcium measurements\
+        \ during follow-up."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalTest"
+      synonyms:
+      - "measurement interval"
+      - "testing frequency"
+      - "interval between measurements"
+      - "interval between measurements months"
+      rangeArchetype: "quantitative_boundary"
+      dimension: "time"
+    comorbidities:
+      type: "string"
+      description: "Relevant comorbid conditions affecting management decisions (e.g.,\
+        \ cardiovascular disease, osteoporosis severity)."
+      grounding:
+        schemaOrg: "https://schema.org/PropertyValue"
+      synonyms:
+      - "medical history"
+      - "concurrent conditions"
+      enum:
+        none_significant:
+          description: "No significant comorbidities"
+          synonyms:
+          - "none significant"
+        significant_cardiovascular:
+          description: "Significant cardiovascular disease present"
+          synonyms:
+          - "significant cardiovascular"
+        severe_osteoporosis:
+          description: "Severe osteoporosis present"
+          synonyms:
+          - "severe osteoporosis"
+        multiple_comorbidities:
+          description: "Multiple concurrent comorbid conditions"
+          synonyms:
+          - "multiple comorbidities"
+    patient_preference_surgery:
+      type: "string"
+      description: "Patient's stated preference regarding surgical intervention when\
+        \ indicated."
       grounding:
         schemaOrg: "https://schema.org/MedicalProcedure"
       synonyms:
-      - "post-parathyroidectomy"
-      - "after parathyroid surgery"
-      - "prior parathyroid surgery"
-      - "previous parathyroidectomy"
-      - "status post parathyroidectomy"
-      multiValued: false
-    surgically_proven_phpt:
-      type: "boolean"
-      description: "Whether hypercalcemia corrected after parathyroid surgery, providing\
-        \ surgical confirmation of PHPT and excluding FHH."
-      grounding:
-        schemaOrg: "https://schema.org/PropertyValue"
-      synonyms:
-      - "surgically proven PHPT"
-      - "surgically confirmed PHPT"
-      - "surgical confirmation of PHPT"
-      - "surgical cure of PHPT"
-      - "parathyroidectomy confirmed PHPT"
-      multiValued: false
-    mean_adjusted_calcium:
+      - "surgical willingness"
+      - "patient choice"
+      - "patient preference surgery"
+      enum:
+        willing:
+          description: "Patient willing to undergo surgery"
+          synonyms:
+          - "willing"
+        unwilling:
+          description: "Patient unwilling to undergo surgery"
+          synonyms:
+          - "unwilling"
+        undecided:
+          description: "Patient undecided about surgery"
+          synonyms:
+          - "undecided"
+    serum_creatinine:
       type: "number"
-      unit: "mmol/L"
-      description: "Longitudinal mean albumin-adjusted serum calcium across follow-up\
-        \ measurements in mmol/L; proposed revised research criterion classifies mean\
-        \ <= 2.60 mmol/L (2.20-2.60) as NPHPT and > 2.60 mmol/L as PHPT."
+      unit: "μmol/L"
+      description: "Serum creatinine concentration measured by Roche/Hitachi Cobas\
+        \ c8000 e702 analyzer (Roche). Interassay CV 2.7%-6.1% at 55.7 μmol/L and\
+        \ 2.3%-4.0% at 458 μmol/L. Used as input variable for eGFR calculation equations\
+        \ (MDRD and CKD-EPI)."
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
-      - "mean adjusted calcium"
-      - "mean follow-up adjusted calcium"
-      - "mean follow-up calcium"
-      - "average adjusted calcium"
-      - "average calcium"
-      - "follow-up mean calcium"
+      - "creatinine"
+      - "scr"
+      - "serum creatinine"
       multiValued: false
-      dimension: "concentration"
-    follow_up_calcium_pattern:
-      type: "string"
-      description: "Longitudinal serum adjusted calcium trajectory observed across\
-        \ follow-up measurements."
+      rangeArchetype: "quantitative_boundary"
+    albumin:
+      type: "number"
+      unit: "g/L"
+      description: "Serum albumin concentration measured by Roche/Hitachi Cobas 8000\
+        \ e702 analyzer (Roche). Interassay CV 1.5%-2.4% at 33.9 g/L and 1.0%-1.7%\
+        \ at 59.7 g/L. Required for albumin-adjusted calcium calculation."
       grounding:
-        schemaOrg: "https://schema.org/PropertyValue"
+        schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
-      - "calcium trajectory"
-      - "natural history calcium pattern"
+      - "serum_albumin"
+      - "serum albumin"
       multiValued: false
-      enum:
-        persistent_normocalcemia:
-          description: "All follow-up adjusted calcium measurements remain within\
-            \ the normal reference interval (2.20-2.60 mmol/L)."
-          synonyms:
-          - "persistent normocalcemia"
-          - "persistently normal calcium"
-          - "consistently normal calcium"
-          - "sustained normocalcemia"
-        intermittent_hypercalcemia:
-          description: "Adjusted calcium fluctuates between normal (<= 2.60 mmol/L)\
-            \ and elevated (> 2.60 mmol/L) across follow-up measurements."
-          synonyms:
-          - "intermittent hypercalcemia"
-          - "intermittently elevated calcium"
-          - "episodic hypercalcemia"
-          - "fluctuating calcium"
-        persistent_hypercalcemia:
-          description: "Adjusted calcium remains consistently elevated (> 2.60 mmol/L)\
-            \ across follow-up measurements."
-          synonyms:
-          - "persistent hypercalcemia"
-          - "persistently high calcium"
-          - "persistently elevated calcium"
-          - "consistently high calcium"
-          - "sustained hypercalcemia"
-    bmd_z_score:
+      rangeArchetype: "quantitative_boundary"
+    bmd_z_score_spine:
       type: "number"
       unit: "SD"
-      description: "DXA bone mineral density age- and sex-adjusted Z-score at the\
-        \ lumbar spine or proximal femur; values < -2.0 trigger laboratory workup\
-        \ for secondary osteoporosis."
+      description: "Bone mineral density Z-score at lumbar spine measured by dual-energy\
+        \ X-ray absorptiometry (DXA) using Hologic scanners. Z-score < -2.0 triggers\
+        \ laboratory workup for secondary osteoporosis. Least significant change (LSC)\
+        \ is 4.5% for spine."
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
-      - "BMD Z-score"
-      - "DXA Z-score"
+      - "lumbar_spine_z_score"
+      - "spine_bmd_zscore"
       - "lumbar spine Z-score"
-      - "spine Z-score"
-      - "femoral neck Z-score"
-      - "hip Z-score"
-      - "Z-score"
-      - "Z score"
+      - "spine BMD Z-score"
+      - "bmd z score spine"
       multiValued: false
+      rangeArchetype: "quantitative_boundary"
+      ranges:
+        very_low:
+        - -10.0
+        - -2.0
+        low_normal:
+        - -2.0
+        - 10.0
+    least_significant_change_pct:
+      type: "number"
+      unit: "%"
+      description: "Least significant change (LSC) threshold for DXA measurements\
+        \ at the Metabolic Bone Centre, set at 4.5% for both spine and hip. Used to\
+        \ determine true change vs measurement noise in serial BMD assessments."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalSignOrSymptom"
+      synonyms:
+      - "lsc"
+      - "dxa_lsc"
+      - "least significant change"
+      - "least significant change pct"
+      multiValued: false
+      rangeArchetype: "ratio_fraction"
       dimension: "ratio"
-    vertebral_fracture:
-      type: "boolean"
-      description: "Presence of a vertebral fracture, which triggers secondary osteoporosis\
-        \ biochemical screening including calcium and PTH."
-      grounding:
-        schemaOrg: "https://schema.org/PropertyValue"
-      synonyms:
-      - "vertebral fracture"
-      - "spinal fracture"
-      - "vertebral compression fracture"
-      multiValued: false
-    unexplained_bone_loss:
-      type: "boolean"
-      description: "Presence of unexplained bone mineral density loss exceeding the\
-        \ DXA least significant change (LSC 4.5% at spine or hip) since the prior\
-        \ scan."
-      grounding:
-        schemaOrg: "https://schema.org/PropertyValue"
-      synonyms:
-      - "unexplained bone loss"
-      - "unexplained BMD loss"
-      - "BMD loss exceeding LSC"
-      - "bone loss exceeding 4.5% LSC"
-      - "progressive bone loss"
-      multiValued: false
-    serum_phosphate:
+    within_subject_sd_calcium:
       type: "number"
       unit: "mmol/L"
-      description: "Serum phosphate concentration in mmol/L (significantly lower in\
-        \ PHPT [mean 0.89 mmol/L] compared with controls [mean 1.12 mmol/L]; NPHPT\
-        \ mean 1.04 mmol/L)."
+      description: "Within-subject standard deviation of adjusted calcium over the\
+        \ follow-up period, computed via ANOVA method accounting for unequal numbers\
+        \ of observations per patient."
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
-      - "serum phosphate"
-      - "phosphate"
-      - "inorganic phosphate"
-      - "serum phosphorus"
-      - "phosphorus"
+      - "pooled within-subject SD"
+      - "calcium variability"
+      - "calcium_variability"
+      - "pooled_within_subject_sd"
+      - "within subject sd calcium"
       multiValued: false
+      rangeArchetype: "quantitative_boundary"
       dimension: "concentration"
+    calcium_sensing_receptor_genotype:
+      type: "string"
+      description: "Genotype at the calcium sensing receptor single-nucleotide polymorphism\
+        \ rs17251221 (A986S), associated with PTH resistance in NPHPT patients."
+      grounding:
+        schemaOrg: "https://schema.org/PropertyValue"
+      synonyms:
+      - "casr_genotype"
+      - "a986s_genotype"
+      - "calcium sensing receptor genotype"
+      - "A986S"
+      multiValued: false
+      enum:
+        wild_type_a986a:
+          description: "Wild-type homozygous genotype (A986A) at the calcium sensing\
+            \ receptor SNP rs17251221"
+          synonyms:
+          - "a986a"
+        heterozygous_a986s:
+          description: "Heterozygous carrier of the S allele (A986S) at the calcium\
+            \ sensing receptor SNP rs17251221"
+          synonyms:
+          - "a986s_carrier"
+        homozygous_s986s:
+          description: "Homozygous carrier of the S allele (S986S) at the calcium\
+            \ sensing receptor SNP rs17251221"
+          synonyms:
+          - "s986s"
   outputs:
-    biochemical_category:
+    diagnostic_verdict:
       type: "string"
-      description: "One of the 10 bivariate calcium-PTH disorder categories defined\
-        \ by Mahalanobis ellipse status and reference intervals."
-      specializationOf: "finding"
-    confirmed_diagnosis:
-      type: "string"
-      description: "Confirmed diagnostic classification after applying persistence\
-        \ (>= 2 consecutive occasions), vitamin D/eGFR, hypercalciuria, FHH, and medical\
-        \ history exclusions."
+      description: "Primary biochemical diagnostic classification (NPHPT, PHPT, secondary\
+        \ HPT, normal, or other category) based on calcium, PTH, vitamin D, and renal\
+        \ function criteria."
       specializationOf: "verdict"
-    natural_history_classification:
+    clinical_exclusion_alert:
       type: "string"
-      description: "Longitudinal calcium trajectory classification (persistent normocalcemia,\
-        \ intermittent hypercalcemia, persistent hypercalcemia) and revised mean-calcium\
-        \ group assignment."
-      specializationOf: "finding"
-    hypercalciuria_present:
-      type: "boolean"
-      description: "True if 24-hour urine calcium meets renal calcium loss thresholds\
-        \ (>= 6.25 mmol/24h female, >= 7.5 mmol/24h male, or >= 0.1 mmol/kg/24h),\
-        \ excluding NPHPT."
+      description: "Alert identifying active exclusion criteria (vitamin D deficiency,\
+        \ CKD, confounding medications, secondary causes) that block primary diagnosis\
+        \ or require intervention before reassessment."
       specializationOf: "alert"
-    fhh_excluded:
-      type: "boolean"
-      description: "True if familial hypocalciuric hypercalcemia is excluded via 24-hour\
-        \ urine calcium > 2.5 mmol/24h, fractional excretion > 0.02, or surgically\
-        \ proven PHPT."
-      specializationOf: "finding"
-    secondary_osteoporosis_workup_indicated:
-      type: "boolean"
-      description: "True if DXA BMD Z-score < -2.0, vertebral fracture, or unexplained\
-        \ bone loss warrants secondary osteoporosis calcium/PTH laboratory screening."
-      specializationOf: "recommendation"
-    management_recommendation:
+    management_pathway:
       type: "string"
-      description: "Clinical monitoring and surgical decision recommendation based\
-        \ on NPHPT/PHPT classification and calcium variability."
+      description: "Recommended management route: surgical intervention, medical management,\
+        \ or continued observation based on diagnostic category and guideline criteria."
+      specializationOf: "verdict"
+    therapy_recommendation:
+      type: "string"
+      description: "Specific therapeutic action including surgical referral, pharmacotherapy\
+        \ selection, or monitoring protocol initiation."
       specializationOf: "recommendation"
+    natural_history_pattern:
+      type: "string"
+      description: "Identified longitudinal pattern of calcium behavior: persistent\
+        \ normocalcemia, intermittent hypercalcemia, or persistent hypercalcemia."
+      specializationOf: "finding"
+    prevalence_estimate:
+      type: "number"
+      description: "Estimated prevalence of NPHPT in the evaluated population based\
+        \ on strict application of diagnostic criteria."
+      specializationOf: "finding"
+    monitoring_schedule:
+      type: "string"
+      description: "Recommended frequency and type of follow-up testing (annual calcium/PTH,\
+        \ periodic BMD) based on diagnostic category and current status."
+      specializationOf: "recommendation"
+    secondary_cause_identification:
+      type: "string"
+      description: "Identification of specific secondary cause of elevated PTH (vitamin\
+        \ D deficiency, CKD, medication effect, etc.) when primary diagnosis is excluded."
+      specializationOf: "finding"
   suggestions:
-  - label: "Evaluate Suspected NPHPT with Normal Calcium and High PTH"
-    prompt: "A 68-year-old woman referred for DXA has squared Mahalanobis distance\
-      \ (MD^2) 9.8, adjusted calcium 2.55 mmol/L, intact PTH 108 ng/L with a persistence\
-      \ count of 2 occasions, 25(OH)D 64 nmol/L, eGFR 78 mL/min/1.73m2, 24-hour urine\
-      \ calcium 4.2 mmol/24h, and no confounding medications or secondary medical\
-      \ causes. Does she meet NPHPT criteria and how should she be monitored?"
-  - label: "Exclude Secondary Hyperparathyroidism Due to Hypercalciuria or Vitamin\
-      \ D Deficiency"
-    prompt: "A 70-year-old woman has squared Mahalanobis distance (MD^2) 9.4, adjusted\
-      \ calcium 2.48 mmol/L, intact PTH 95 ng/L with a persistence count of 2 occasions,\
-      \ 25(OH)D 42 nmol/L, eGFR 68 mL/min/1.73m2, and 24-hour urine calcium 6.8 mmol/24h.\
-      \ How is she classified?"
-  - label: "Differentiate PHPT from FHH in Hyperparathyroid Hypercalcemia"
-    prompt: "A 67-year-old woman has squared Mahalanobis distance (MD^2) 14.8, adjusted\
-      \ calcium 2.75 mmol/L, intact PTH 104 ng/L with a persistence count of 2 occasions,\
-      \ 25(OH)D 72 nmol/L, eGFR 80 mL/min/1.73m2, 24-hour urine calcium 7.4 mmol/24h,\
-      \ and no renal transplant or prior parathyroid surgery. Is FHH excluded and\
-      \ does she meet PHPT criteria?"
+  - label: "Diagnose Primary Condition"
+    prompt: "Evaluate patient with serum calcium adjusted 3.8 mmol/L, pth level 75\
+      \ ng/L, vitamin d 25oh 60 nmol/L."
+  - label: "Assess Natural History Pattern"
+    prompt: "Evaluate patient with serum calcium adjusted 3.8 mmol/L, pth level 75\
+      \ ng/L, followup duration years 1 years."
+  - label: "Exclude Secondary Causes"
+    prompt: "Evaluate patient with vitamin d 25oh 60 nmol/L, egfr 70 mL/min/1.73m²\
+      , current medications none affecting ca pth."
+  - label: "Determine Management Pathway"
+    prompt: "Evaluate patient with serum calcium adjusted 3.8 mmol/L, pth level 75\
+      \ ng/L, calcium persistence status persistent normocalcemia."
   faqs:
-  - question: "What biochemical thresholds define normocalcemic hyperparathyroidism\
-      \ (NPHPT) in this study?"
-    answer: "NPHPT requires albumin-adjusted serum calcium within 2.20 to 2.60 mmol/L\
-      \ (8.8-10.4 mg/dL), intact PTH > 65 ng/L (reference interval 15-65 ng/L) confirmed\
-      \ on at least 2 consecutive occasions, 25(OH)D >= 50 nmol/L, eGFR >= 60 mL/min/1.73m2,\
-      \ and exclusion of hypercalciuria and secondary causes."
-  - question: "What urinary calcium cutoffs define renal calcium loss (hypercalciuria)\
-      \ that excludes NPHPT?"
-    answer: "Renal calcium loss is defined as 24-hour urine calcium >= 6.25 mmol/24h\
-      \ for women, >= 7.5 mmol/24h for men, and/or >= 0.1 mmol/kg/24h."
-  - question: "How is familial hypocalciuric hypercalcemia (FHH) excluded when confirming\
-      \ PHPT?"
-    answer: "In hyperparathyroid hypercalcemia, FHH is excluded and PHPT is supported\
-      \ by at least one of: 24-hour urine calcium > 2.5 mmol/24h, fractional excretion\
-      \ of calcium > 0.02, or surgically proven PHPT (normalization of calcium after\
-      \ parathyroidectomy)."
-  - question: "What were the prevalence and natural history of NPHPT in this 6280-patient\
-      \ referral cohort?"
-    answer: "Prevalence of NPHPT was 0.18% (11/6280). During 5-year follow-up, 7 of\
-      \ 11 (64%) had intermittent hypercalcemia, only 4 (0.06%) had persistent normocalcemia,\
-      \ and 0 patients met strict international guideline persistence criteria for\
-      \ all analytes simultaneously."
-  - question: "How should patients with NPHPT and intermittent hypercalcemia be monitored\
-      \ and managed?"
-    answer: "The authors recommend continuous observation for development of persistent\
-      \ hypercalcemic hyperparathyroidism, testing calcium and PTH annually and BMD\
-      \ every 1 to 2 years, and confirming persistently elevated calcium before recommending\
-      \ parathyroid surgery."
-  extractedAt: "2026-12-12T12:42:38.440200906Z"
-  updatedAt: "2026-12-12T12:42:38.440212157Z"
+  - question: "What are the diagnostic criteria for normocalcemic hyperparathyroidism\
+      \ according to this study?"
+    answer: "NPHPT requires: normal albumin-adjusted calcium (reference interval 2.20-2.60\
+      \ mmol/L or 8.8-10.4 mg/dL), elevated PTH (>65 ng/L or >6.9 pmol/L), 25(OH)D\
+      \ ≥50 nmol/L, and eGFR ≥60 mL/min/1.73m², confirmed on at least 2 consecutive\
+      \ occasions after excluding secondary causes."
+  - question: "How common is persistent normocalcemia in NPHPT patients?"
+    answer: "Persistent normocalcemia was rare, occurring in only 4 of 11 NPHPT patients\
+      \ (0.06% of the whole population). Only 2 of these 4 patients had consistently\
+      \ high PTH, but they were not consistently vitamin D replete or had consistently\
+      \ normal eGFR. If international guidelines were strictly applied, the prevalence\
+      \ would be zero."
+  - question: "What is the relationship between NPHPT and primary hyperparathyroidism?"
+    answer: "The study concludes NPHPT is likely a mild form of PHPT. Both groups\
+      \ had similar PTH levels (115.4 vs 116.0 ng/L), similar calcium variability\
+      \ (within-subject SD ~0.088-0.089 mmol/L), and both showed intermittent hypercalcemia\
+      \ patterns. NPHPT patients often have episodes of hypercalcemia during follow-up."
+  - question: "What vitamin D threshold is used to exclude secondary hyperparathyroidism?"
+    answer: "The study uses 25(OH)D ≥50 nmol/L as the cutoff per Royal Osteoporosis\
+      \ Society guidelines. Values below 50 nmol/L classify patients as having secondary\
+      \ hyperparathyroidism rather than NPHPT. The authors note some researchers recommend\
+      \ a higher cutoff of 75 nmol/L."
+  extractedAt: "2026-12-17T02:04:52.990753714Z"
+  updatedAt: "2026-12-17T03:10:37.593750875Z"
   extractorVersion: "2.0.0"
-  extractionProvider: "Test extraction"
-  extractionModel: "internal"
+  extractionProvider: "alibaba-cloud"
+  extractionModel: "qwen4-35b-a3b"
   governance:
     status: "draft"
     reviewedAt: ""
@@ -842,7 +1219,7 @@ spec:
       \ or treatment without independent verification against the primary clinical\
       \ guideline by a qualified, licensed clinician."
   disclaimer:
-    category: "medical"
+    category: "general"
 runtime:
   engine: "ypipe"
   minVersion: "2.0.1"

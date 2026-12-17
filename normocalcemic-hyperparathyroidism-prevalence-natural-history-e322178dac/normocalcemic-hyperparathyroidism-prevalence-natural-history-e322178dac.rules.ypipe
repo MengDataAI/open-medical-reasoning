@@ -6,7 +6,7 @@
 # Source Copyright: © Endocrine Society 2020.
 # Source Attribution: Marian Schini, Richard M Jacques, Eleanor Oakes et al.. Normocalcemic Hyperparathyroidism: Study of its Prevalence and Natural History. The Journal of Clinical Endocrinology & Metabolism (2021). DOI: 10.1210/clinem/dgaa084. License: CC-BY-4.0
 # Modifications: Adapted and symbolized into structured YPipe KnowledgeModule artifacts from the upstream source (see ./NOTICE).
-# Extraction Model: internal (provider: Test extraction, extractor: v2.0.0)
+# Extraction Model: qwen4-35b-a3b (provider: alibaba-cloud, visionModel: gemini-4-neon-medium, extractor: v2.0.0)
 # License Details: Module: ./LICENSE, ./NOTICE, ./normocalcemic-hyperparathyroidism-prevalence-natural-history-e322178dac.provenance.ypipe, ./README.md, ./structureddetails.md | Repo root: ../LICENSE, ../NOTICE, ../LICENSES/CC-BY-4.0.txt
 # Acquisition Sources: https://pubmed.ncbi.nlm.nih.gov/32072184/ , https://pmc.ncbi.nlm.nih.gov/articles/PMC7069345/ , https://openalex.org/W3008087201 , https://eprints.whiterose.ac.uk/157483/3/dgaa084.pdf
 # yaml-language-server: $schema=https://ypipe.com/schema/knowledgemodule/rules.schema.json
@@ -20,934 +20,2861 @@ kind: "KnowledgeModuleRules"
 module: "normocalcemic-hyperparathyroidism-prevalence-natural-history-e322178dac"
 knowledgeModuleId: "419f9ba4-3d03-4267-ab70-cccabec591c0"
 rules:
-- evidence:
-    quote: "Normal: anyone inside the ellipse; the rest of the groups described were\
-      \ outside the ellipse."
-    section: "Definitions of different groups"
-    line: "82"
-  id: "classify_normal_inside_ellipse"
-  intent: "classify_calcium_pth_disorder"
-  modality: "CONSTRAINT"
-  priority: 30
-  then:
-    confidence: 1
-    predicate: "biochemical_category"
-    subject: "patient"
-    value: "normal_calcium_pth_status"
+- id: "nphpt_definition_axiom"
+  modality: "AXIOM"
+  priority: 28
+  intent: "diagnose_primary_condition"
   when:
     all:
-    - op: "lte"
-      param: "mahalanobis_distance_sq"
-      value: 7.378
-- evidence:
-    quote: "Renal calcium loss was defined as having 24-hour urine calcium greater\
-      \ than or equal to 6.25 mmol/24 h for women or 7.5 mmol/24 h for men and/or\
-      \ 0.1 mmol/kg/24 h or greater (14)."
-    section: "Definitions of different groups"
-    line: "84"
-  id: "detect_hypercalciuria_female"
-  intent: "confirm_nphpt_diagnosis"
+    - param: "serum_calcium_adjusted"
+      op: "gte"
+      value: 2.2
+    - param: "serum_calcium_adjusted"
+      op: "lte"
+      value: 2.6
+    - param: "pth_level"
+      op: "gt"
+      value: 65
+    none:
+    - param: "vitamin_d_25oh"
+      op: "lt"
+      value: 50
+    - param: "egfr"
+      op: "lt"
+      value: 60
+    - param: "current_medications"
+      op: "ne"
+      value: "none_affecting_ca_pth"
+    - param: "number_calcium_measurements"
+      op: "lt"
+      value: 2
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "nphpt"
+    confidence: 0.95
+  evidence:
+    section: "Context"
+    quote: "Normocalcemic hyperparathyroidism (NPHPT) is characterized by persistently\
+      \ normal calcium levels and elevated parathyroid hormone (PTH) values, after\
+      \ excluding other causes of secondary hyperparathyroidism."
+    line: "4"
+- id: "exclude_vitamin_d_deficiency"
   modality: "CONSTRAINT"
   priority: 30
-  then:
-    confidence: 1
-    predicate: "hypercalciuria_present"
-    subject: "patient"
-    value: true
+  intent: "exclude_secondary_causes"
   when:
     all:
-    - op: "eq"
-      param: "sex"
-      value: "female"
-    - op: "gte"
-      param: "urine_calcium_24h"
-      value: 6.25
-- evidence:
-    quote: "Renal calcium loss was defined as having 24-hour urine calcium greater\
-      \ than or equal to 6.25 mmol/24 h for women or 7.5 mmol/24 h for men and/or\
-      \ 0.1 mmol/kg/24 h or greater (14)."
-    section: "Definitions of different groups"
-    line: "84"
-  id: "detect_hypercalciuria_male"
-  intent: "confirm_nphpt_diagnosis"
+    - param: "pth_level"
+      op: "gt"
+      value: 65
+    - param: "vitamin_d_25oh"
+      op: "lt"
+      value: 50
+  then:
+    subject: "patient"
+    predicate: "secondary_cause_identification"
+    value: "vitamin_d_deficiency"
+    confidence: 1.0
+  evidence:
+    section: "Results"
+    quote: "We excluded patients with low estimated glomerular filtration rate (eGFR)\
+      \ or vitamin D, or with no measurements available."
+    line: "16"
+- id: "exclude_vitamin_d_deficiency_blocks_nphpt"
   modality: "CONSTRAINT"
   priority: 30
-  then:
-    confidence: 1
-    predicate: "hypercalciuria_present"
-    subject: "patient"
-    value: true
+  intent: "exclude_secondary_causes"
   when:
     all:
-    - op: "eq"
-      param: "sex"
-      value: "male"
-    - op: "gte"
-      param: "urine_calcium_24h"
-      value: 7.5
-- evidence:
-    quote: "Renal calcium loss was defined as having 24-hour urine calcium greater\
-      \ than or equal to 6.25 mmol/24 h for women or 7.5 mmol/24 h for men and/or\
-      \ 0.1 mmol/kg/24 h or greater (14)."
-    section: "Definitions of different groups"
-    line: "84"
-  id: "detect_hypercalciuria_weight_adjusted"
-  intent: "confirm_nphpt_diagnosis"
+    - param: "pth_level"
+      op: "gt"
+      value: 65
+    - param: "vitamin_d_25oh"
+      op: "lt"
+      value: 50
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "excluded_secondary_cause"
+    confidence: 1.0
+  evidence:
+    section: "Results"
+    quote: "We excluded patients with low estimated glomerular filtration rate (eGFR)\
+      \ or vitamin D, or with no measurements available."
+    line: "16"
+- id: "exclude_ckd_blocks_nphpt"
   modality: "CONSTRAINT"
   priority: 30
-  then:
-    confidence: 1
-    predicate: "hypercalciuria_present"
-    subject: "patient"
-    value: true
+  intent: "exclude_secondary_causes"
   when:
     all:
-    - op: "gte"
-      param: "urine_calcium_weight_adjusted"
+    - param: "pth_level"
+      op: "gt"
+      value: 65
+    - param: "egfr"
+      op: "lt"
+      value: 60
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "excluded_secondary_cause"
+    confidence: 1.0
+  evidence:
+    section: "Results"
+    quote: "We excluded patients with low estimated glomerular filtration rate (eGFR)\
+      \ or vitamin D, or with no measurements available."
+    line: "16"
+- id: "identify_ckd_secondary_cause"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "exclude_secondary_causes"
+  when:
+    all:
+    - param: "pth_level"
+      op: "gt"
+      value: 65
+    - param: "egfr"
+      op: "lt"
+      value: 60
+  then:
+    subject: "patient"
+    predicate: "secondary_cause_identification"
+    value: "chronic_kidney_disease"
+    confidence: 1.0
+  evidence:
+    section: "Results"
+    quote: "We excluded patients with low estimated glomerular filtration rate (eGFR)\
+      \ or vitamin D, or with no measurements available."
+    line: "16"
+- id: "exclude_confounding_medications"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "exclude_secondary_causes"
+  when:
+    all:
+    - param: "pth_level"
+      op: "gt"
+      value: 65
+    - param: "current_medications"
+      op: "ne"
+      value: "none_affecting_ca_pth"
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "excluded_medication_effect"
+    confidence: 1.0
+  evidence:
+    section: "Context"
+    quote: "Normocalcemic hyperparathyroidism (NPHPT) is characterized by persistently\
+      \ normal calcium levels and elevated parathyroid hormone (PTH) values, after\
+      \ excluding other causes of secondary hyperparathyroidism."
+    line: "4"
+- id: "exclude_renal_transplant_tertiary_hpt"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "exclude_secondary_causes"
+  when:
+    all:
+    - param: "renal_transplant_history"
+      op: "eq"
+      value: true
+    - param: "pth_level"
+      op: "gt"
+      value: 65
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "excluded_tertiary_hyperparathyroidism"
+    confidence: 1.0
+  evidence:
+    section: "Results"
+    quote: "Based on the evaluation of their medical files, we identified 11 patients\
+      \ with NPHPT (prevalence 0.18%)."
+    line: "16"
+- id: "intermittent_hypercalcemia_nphpt_pattern"
+  modality: "INFERENCE"
+  priority: 22
+  intent: "assess_natural_history_pattern"
+  when:
+    all:
+    - param: "diagnostic_category"
+      op: "eq"
+      value: "nphpt"
+    - param: "calcium_persistence_status"
+      op: "eq"
+      value: "intermittent_hypercalcemia"
+  then:
+    subject: "patient"
+    predicate: "natural_history_pattern"
+    value: "intermittent_hypercalcemia"
+    confidence: 0.95
+  evidence:
+    section: "Results"
+    quote: "Intermittent hypercalcemia was present in 7 of the 11 NPHPT patients."
+    line: "16"
+- id: "persistent_normocalcemia_rare_pattern"
+  modality: "INFERENCE"
+  priority: 22
+  intent: "assess_natural_history_pattern"
+  when:
+    all:
+    - param: "diagnostic_category"
+      op: "eq"
+      value: "nphpt"
+    - param: "calcium_persistence_status"
+      op: "eq"
+      value: "persistent_normocalcemia"
+  then:
+    subject: "patient"
+    predicate: "natural_history_pattern"
+    value: "persistent_normocalcemia"
+    confidence: 0.9
+  evidence:
+    section: "Results"
+    quote: "Only 4 patients had consistent normocalcemia throughout their follow-up,\
+      \ with only 2 also having consistently high PTH."
+    line: "16"
+- id: "nphpt_prevalence_strict_criteria"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "diagnose_primary_condition"
+  when:
+    all:
+    - param: "serum_calcium_adjusted"
+      op: "gte"
+      value: 2.2
+    - param: "serum_calcium_adjusted"
+      op: "lte"
+      value: 2.6
+    - param: "pth_level"
+      op: "gt"
+      value: 65
+    - param: "vitamin_d_25oh"
+      op: "gte"
+      value: 50
+    - param: "egfr"
+      op: "gte"
+      value: 60
+    none:
+    - param: "current_medications"
+      op: "ne"
+      value: "none_affecting_ca_pth"
+    - param: "renal_transplant_history"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "prevalence_estimate"
+    value: 0.18
+    confidence: 0.9
+  evidence:
+    section: "Results"
+    quote: "Based on the evaluation of their medical files, we identified 11 patients\
+      \ with NPHPT (prevalence 0.18%)."
+    line: "16"
+- id: "nphpt_similar_variability_to_phpt"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_natural_history_pattern"
+  when:
+    all:
+    - param: "diagnostic_category"
+      op: "eq"
+      value: "nphpt"
+    - param: "within_subject_sd_calcium"
+      op: "gte"
+      value: 0.079
+    - param: "within_subject_sd_calcium"
+      op: "lte"
       value: 0.1
-- evidence:
+  then:
+    subject: "patient"
+    predicate: "natural_history_pattern"
+    value: "variable_calcium_like_phpt"
+    confidence: 0.85
+  evidence:
+    section: "Results"
+    quote: "These 2 groups had similar variability in serum calcium."
+    line: "16"
+- id: "no_nphpt_diagnosis_insufficient_data"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "diagnose_primary_condition"
+  when:
+    all:
+    - param: "number_calcium_measurements"
+      op: "lt"
+      value: 2
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "insufficient_data_for_diagnosis"
+    confidence: 1.0
+  evidence:
+    section: "Results"
+    quote: "We excluded patients with low estimated glomerular filtration rate (eGFR)\
+      \ or vitamin D, or with no measurements available."
+    line: "16"
+- id: "pth_reference_interval_axiom"
+  modality: "AXIOM"
+  priority: 28
+  intent: "diagnose_primary_condition"
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "pth_normal_range_15_to_65_ngl"
+    confidence: 1.0
+  evidence:
+    section: "Biochemical measurements"
+    quote: "the reported reference interval is 15 to 65 ng/L (1.6-6.9 pmol/L)."
+    line: "52"
+- id: "adjusted_calcium_reference_interval_axiom"
+  modality: "AXIOM"
+  priority: 28
+  intent: "diagnose_primary_condition"
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "adjusted_ca_normal_2_20_to_2_60_mmol_l"
+    confidence: 1.0
+  evidence:
+    section: "Biochemical measurements"
+    quote: "The reference interval for adjusted calcium is 2.20 to 2.60 nmol/L (8.8-10.4\
+      \ mg/dL)."
+    line: "56"
+- id: "albumin_adjusted_calcium_formula"
+  modality: "EQUATION"
+  priority: 25
+  intent: "diagnose_primary_condition"
+  when:
+    all:
+    - param: "measured_calcium"
+      op: "gt"
+      value: 0
+    - param: "albumin"
+      op: "gt"
+      value: 0
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "adjusted_ca_computed_from_formula"
+    confidence: 1.0
+  evidence:
+    section: "Biochemical measurements"
+    quote: "The albumin-adjusted calcium was used for this study and was calculated\
+      \ using the following equation based on data from the local laboratory."
+    line: "54"
+- id: "ckd_epi_kappa_female"
+  modality: "COMPUTE"
+  priority: 24
+  intent: "exclude_secondary_causes"
+  when:
+    all:
+    - param: "sex"
+      op: "eq"
+      value: "female"
+  then:
+    subject: "patient"
+    predicate: "secondary_cause_identification"
+    value: "ckd_epi_kappa_0_7_female"
+    confidence: 1.0
+  evidence:
+    section: "Biochemical measurements"
+    quote: "Scr is serum creatinine in mg/dL, κ is 0.7 for female and 0.9 for male\
+      \ patients, α is –0.329 for female and –0.411 for male patients"
+    line: "64"
+- id: "ckd_epi_kappa_male"
+  modality: "COMPUTE"
+  priority: 24
+  intent: "exclude_secondary_causes"
+  when:
+    all:
+    - param: "sex"
+      op: "eq"
+      value: "male"
+  then:
+    subject: "patient"
+    predicate: "secondary_cause_identification"
+    value: "ckd_epi_kappa_0_9_male"
+    confidence: 1.0
+  evidence:
+    section: "Biochemical measurements"
+    quote: "Scr is serum creatinine in mg/dL, κ is 0.7 for female and 0.9 for male\
+      \ patients, α is –0.329 for female and –0.411 for male patients"
+    line: "64"
+- id: "ckd_epi_alpha_female"
+  modality: "COMPUTE"
+  priority: 24
+  intent: "exclude_secondary_causes"
+  when:
+    all:
+    - param: "sex"
+      op: "eq"
+      value: "female"
+  then:
+    subject: "patient"
+    predicate: "secondary_cause_identification"
+    value: "ckd_epi_alpha_minus_0_329_female"
+    confidence: 1.0
+  evidence:
+    section: "Biochemical measurements"
+    quote: "α is –0.329 for female and –0.411 for male patients"
+    line: "64"
+- id: "ckd_epi_alpha_male"
+  modality: "COMPUTE"
+  priority: 24
+  intent: "exclude_secondary_causes"
+  when:
+    all:
+    - param: "sex"
+      op: "eq"
+      value: "male"
+  then:
+    subject: "patient"
+    predicate: "secondary_cause_identification"
+    value: "ckd_epi_alpha_minus_0_411_male"
+    confidence: 1.0
+  evidence:
+    section: "Biochemical measurements"
+    quote: "α is –0.329 for female and –0.411 for male patients"
+    line: "64"
+- id: "secondary_osteoporosis_workup_trigger_zscore"
+  modality: "NORMATIVE"
+  priority: 20
+  intent: "diagnose_primary_condition"
+  when:
+    any:
+    - param: "bmd_z_score_spine"
+      op: "lt"
+      value: -2.0
+  then:
+    subject: "patient"
+    predicate: "monitoring_schedule"
+    value: "laboratory_workup_secondary_osteoporosis_indicated"
+    confidence: 1.0
+  evidence:
+    section: "Study population"
+    quote: "a laboratory workup for secondary osteoporosis was performed in patients\
+      \ having any of the following findings: low BMD for age (Z score < –2.0), vertebral\
+      \ fracture, or unexplained bone loss since the previous scan."
+    line: "47"
+- id: "dxa_least_significant_change_threshold"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "monitor_longitudinal_followup"
+  when:
+    all:
+    - param: "least_significant_change_pct"
+      op: "gte"
+      value: 4.5
+  then:
+    subject: "patient"
+    predicate: "monitoring_schedule"
+    value: "true_bmd_change_exceeds_lsc_threshold"
+    confidence: 1.0
+  evidence:
+    section: "Biochemical measurements"
+    quote: "The least significant change (LSC) used in the MBC was 4.5% both for the\
+      \ spine and the hip."
+    line: "68"
+- id: "egfr_equation_transition_aug_2015"
+  modality: "REACTIVE"
+  priority: 22
+  intent: "exclude_secondary_causes"
+  when:
+    all:
+    - param: "diagnostic_date"
+      op: "gte"
+      value: "2015-08-01"
+  then:
+    subject: "patient"
+    predicate: "secondary_cause_identification"
+    value: "egfr_calculated_using_ckd_epi_equation"
+    confidence: 1.0
+  evidence:
+    section: "Biochemical measurements"
+    quote: "This equation changed in August 2015; the Chronic Kidney Disease Epidemiology\
+      \ Collaboration (CKD-EPI) equation has been in use since then."
+    line: "62"
+- id: "lab_evaluation_within_28_days_inclusion"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "diagnose_primary_condition"
+  when:
+    all:
+    - param: "last_pth_measurement"
+      op: "eq"
+      value: "missing"
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "excluded_no_lab_evaluation_available"
+    confidence: 0.95
+  evidence:
+    section: "Study population"
+    quote: "Patients were included in the database if they had a laboratory evaluation,\
+      \ including calcium and PTH, performed within 28 days of their scan."
+    line: "47"
+- id: "mahalanobis_outlier_chi_squared_threshold"
+  modality: "AXIOM"
+  priority: 28
+  intent: "diagnose_primary_condition"
+  when:
+    all:
+    - param: "serum_calcium_adjusted"
+      op: "gte"
+      value: 2.2
+    - param: "pth_level"
+      op: "gt"
+      value: 65.0
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "outside_ellipse_abnormal_classification"
+    confidence: 0.95
+  evidence:
+    section: "Statistical Analysis"
+    quote: "Observations are considered outliers if MD2 > Χ 22;0.975 = 7.378 (97.5th\
+      \ percentile of chi-squared distribution with 2 degrees of freedom)"
+    line: "73"
+- id: "log10_transformation_ca_pth_correlation"
+  modality: "COMPUTE"
+  priority: 24
+  intent: "diagnose_primary_condition"
+  when:
+    all:
+    - param: "serum_calcium_adjusted"
+      op: "gte"
+      value: 0.0
+    - param: "pth_level"
+      op: "gte"
+      value: 0.0
+  then:
+    subject: "patient"
+    predicate: "secondary_cause_identification"
+    value: "ca_pth_log10_transformed_for_analysis"
+    confidence: 0.95
+  evidence:
+    section: "Statistical Analysis"
+    quote: "The correlation analysis of adjusted calcium and PTH was performed based\
+      \ on a log10 transformation of the 2 variables."
+    line: "73"
+- id: "clinical_reference_intervals_ten_category_classification"
+  modality: "AXIOM"
+  priority: 28
+  intent: "diagnose_primary_condition"
+  when:
+    all:
+    - param: "serum_calcium_adjusted"
+      op: "gte"
+      value: 0.0
+    - param: "pth_level"
+      op: "gte"
+      value: 0.0
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "ten_category_biochemical_classification_applied"
+    confidence: 0.95
+  evidence:
+    section: "Statistical Analysis"
+    quote: "We have adjusted this method and brought it closer to everyday clinical\
+      \ practice by using the clinical reference intervals both for adjusted calcium\
+      \ and PTH. Doing so, patients were divided into 10 categories as described as\
+      \ follows."
+    line: "73"
+- id: "anova_within_subject_variability_method"
+  modality: "INFERENCE"
+  priority: 22
+  intent: "assess_natural_history_pattern"
+  when:
+    all:
+    - param: "number_calcium_measurements"
+      op: "gte"
+      value: 2
+  then:
+    subject: "patient"
+    predicate: "natural_history_pattern"
+    value: "within_subject_variability_anova_computed"
+    confidence: 0.9
+  evidence:
+    section: "Statistical Analysis"
+    quote: "The ANOVA method was used to calculate the within-subject variance because\
+      \ this method addresses the case of participants having different numbers of\
+      \ observations."
+    line: "75"
+- id: "mann_whitney_urine_calcium_comparison_test"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "diagnose_primary_condition"
+  when:
+    all:
+    - param: "urine_calcium_24h"
+      op: "gte"
+      value: 0.0
+    - param: "diagnostic_category"
+      op: "eq"
+      value: "nphpt"
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "urine_calcium_mann_whitney_test_indicated"
+    confidence: 0.9
+  evidence:
+    section: "Statistical Analysis"
+    quote: "The Mann-Whitney test was used to compare the 24-hour urine calcium between\
+      \ the NPHPT and PHPT groups."
+    line: "77"
+- id: "mixed_linear_model_followup_variability"
+  modality: "INFERENCE"
+  priority: 22
+  intent: "assess_natural_history_pattern"
+  when:
+    all:
+    - param: "followup_duration_years"
+      op: "gt"
+      value: 0
+    - param: "number_calcium_measurements"
+      op: "gte"
+      value: 2
+  then:
+    subject: "patient"
+    predicate: "natural_history_pattern"
+    value: "mixed_linear_model_random_effect_applied"
+    confidence: 0.9
+  evidence:
+    section: "Statistical Analysis"
+    quote: "For the comparison of the overall measurements of PTH and adjusted calcium\
+      \ resulting from follow-up, we used a mixed linear model. Individual variability\
+      \ was modeled using a random effect and the difference between groups was estimated\
+      \ using a fixed effect."
+    line: "77"
+- id: "proc_mahalanobis_bivariate_classification"
+  modality: "PROCEDURAL"
+  priority: 10
+  intent: "diagnose_primary_condition"
+  trigger:
+    all:
+    - param: "serum_calcium_adjusted"
+      op: "gte"
+      value: 0
+    - param: "pth_level"
+      op: "gte"
+      value: 0
+  steps:
+  - step: 1
+    id: "compute_mahalanobis_distance"
+    action: "Compute Mahalanobis distance (MDi) for the patient's adjusted calcium\
+      \ and PTH pair relative to the population mean vector and sample covariance\
+      \ matrix, after log10 transformation of both variables."
+    capability: "biochemical_classification_engine"
+    dependsOn: []
+    inputs:
+    - "serum_calcium_adjusted"
+    - "pth_level"
+    outputs:
+    - "mahalanobis_distance_squared"
+    args:
+      transformation: "log10"
+      variables: "adjusted_calcium_and_pth"
+    outputMapping:
+      md_squared: "mahalanobis_distance_squared"
+    requiresApproval: false
+  - step: 2
+    id: "apply_chi_squared_outlier_threshold"
+    action: "Compare MD² against chi-squared critical value (Χ²₂;₀.₉₇₅ = 7.378). If\
+      \ MD² > 7.378, classify patient as outlier (outside ellipse); otherwise classify\
+      \ as normal (inside ellipse)."
+    capability: "biochemical_classification_engine"
+    dependsOn:
+    - "compute_mahalanobis_distance"
+    inputs:
+    - "mahalanobis_distance_squared"
+    outputs:
+    - "ellipse_membership"
+    args:
+      chi_squared_df: 2
+      percentile: 97.5
+      critical_value: 7.378
+    outputMapping:
+      ellipse_status: "ellipse_membership"
+    requiresApproval: false
+  - step: 3
+    id: "assign_ten_category_diagnosis"
+    action: "For patients classified as outliers (outside ellipse), apply clinical\
+      \ reference intervals for adjusted calcium (2.20–2.60 mmol/L) and PTH (15–65\
+      \ ng/L) to assign one of 10 biochemical categories."
+    capability: "biochemical_classification_engine"
+    dependsOn:
+    - "apply_chi_squared_outlier_threshold"
+    inputs:
+    - "serum_calcium_adjusted"
+    - "pth_level"
+    - "vitamin_d_25oh"
+    - "egfr"
+    - "ellipse_membership"
+    outputs:
+    - "diagnostic_verdict"
+    args:
+      ca_reference_low: 2.2
+      ca_reference_high: 2.6
+      pth_reference_low: 15
+      pth_reference_high: 65
+      vitamin_d_threshold: 50
+      egfr_threshold: 60
+    outputMapping:
+      category: "diagnostic_verdict"
+    requiresApproval: false
+  evidence:
+    section: "Statistical Analysis"
+    quote: "Observations are considered outliers if MD2 > Χ 22;0.975 = 7.378 (97.5th\
+      \ percentile of chi-squared distribution with 2 degrees of freedom) (9, 10).\
+      \ The correlation analysis of adjusted calcium and PTH was performed based on\
+      \ a log10 transformation of the 2 variables."
+    line: "73"
+- id: "proc_within_subject_variability_analysis"
+  modality: "PROCEDURAL"
+  priority: 10
+  intent: "assess_natural_history_pattern"
+  trigger:
+    all:
+    - param: "number_calcium_measurements"
+      op: "gte"
+      value: 2
+    - param: "followup_duration_years"
+      op: "gt"
+      value: 0
+  steps:
+  - step: 1
+    id: "check_sd_independence_assumption"
+    action: "Verify the assumption that within-subject SD is unrelated to the magnitude\
+      \ of measurement by plotting individuals' SDs against their means graphically\
+      \ and calculating a rank correlation coefficient analytically."
+    capability: "longitudinal_pattern_analysis"
+    dependsOn: []
+    inputs:
+    - "serum_calcium_adjusted"
+    - "number_calcium_measurements"
+    outputs:
+    - "sd_independence_verified"
+    args:
+      method: "rank_correlation_coefficient"
+      plot_type: "sd_vs_mean"
+    outputMapping:
+      assumption_check_result: "sd_independence_verified"
+    requiresApproval: false
+  - step: 2
+    id: "calculate_pooled_within_subject_sd_anova"
+    action: "Calculate the overall mean and pooled within-subject SD of adjusted calcium\
+      \ using the ANOVA method, which accommodates participants having different numbers\
+      \ of observations."
+    capability: "longitudinal_pattern_analysis"
+    dependsOn:
+    - "check_sd_independence_assumption"
+    inputs:
+    - "serum_calcium_adjusted"
+    - "number_calcium_measurements"
+    - "followup_duration_years"
+    outputs:
+    - "within_subject_sd_calcium"
+    args:
+      variance_method: "ANOVA"
+      analyte: "adjusted_calcium"
+    outputMapping:
+      pooled_sd: "within_subject_sd_calcium"
+    requiresApproval: false
+  - step: 3
+    id: "fit_mixed_linear_model_followup"
+    action: "Fit a mixed linear model to compare overall measurements of PTH and adjusted\
+      \ calcium from follow-up, modeling individual variability as a random effect\
+      \ and estimating between-group differences using a fixed effect."
+    capability: "longitudinal_pattern_analysis"
+    dependsOn:
+    - "calculate_pooled_within_subject_sd_anova"
+    inputs:
+    - "serum_calcium_adjusted"
+    - "pth_level"
+    - "followup_duration_years"
+    - "within_subject_sd_calcium"
+    outputs:
+    - "natural_history_pattern"
+    args:
+      random_effect: "individual_variability"
+      fixed_effect: "group_difference"
+    outputMapping:
+      pattern_result: "natural_history_pattern"
+    requiresApproval: false
+  evidence:
+    section: "Statistical Analysis"
+    quote: "To compare the variability of different analytes in the 3 groups, the\
+      \ overall mean and the pooled within-subject SD of each analyte was calculated.\
+      \ The ANOVA method was used to calculate the within-subject variance because\
+      \ this method addresses the case of participants having different numbers of\
+      \ observations."
+    line: "75"
+- id: "secondary_hpt_low_ca_high_pth"
+  modality: "AXIOM"
+  priority: 28
+  intent: "diagnose_primary_condition"
+  when:
+    all:
+    - param: "serum_calcium_adjusted"
+      inRange: "low"
+    - param: "pth_level"
+      inRange: "high"
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "secondary_hyperparathyroidism"
+    confidence: 1.0
+  evidence:
+    section: "Definitions of different groups"
+    quote: "Secondary hyperparathyroidism: a) low adjusted calcium and high PTH or,\
+      \ b) normal adjusted calcium and high PTH with 25(OH)D less than 50 nmol/L or\
+      \ eGFR less than 60 mL/min/1.73 m2."
+    line: "82"
+- id: "secondary_hpt_normal_ca_high_pth_low_vitd"
+  modality: "AXIOM"
+  priority: 28
+  intent: "exclude_secondary_causes"
+  when:
+    all:
+    - param: "serum_calcium_adjusted"
+      inRange: "normal"
+    - param: "pth_level"
+      inRange: "high"
+    - param: "vitamin_d_25oh"
+      op: "lt"
+      value: 50
+  then:
+    subject: "patient"
+    predicate: "secondary_cause_identification"
+    value: "vitamin_d_deficiency_secondary_hpt"
+    confidence: 1.0
+  evidence:
+    section: "Definitions of different groups"
+    quote: "Secondary hyperparathyroidism: a) low adjusted calcium and high PTH or,\
+      \ b) normal adjusted calcium and high PTH with 25(OH)D less than 50 nmol/L or\
+      \ eGFR less than 60 mL/min/1.73 m2."
+    line: "82"
+- id: "secondary_hpt_normal_ca_high_pth_low_egfr"
+  modality: "AXIOM"
+  priority: 28
+  intent: "exclude_secondary_causes"
+  when:
+    all:
+    - param: "serum_calcium_adjusted"
+      inRange: "normal"
+    - param: "pth_level"
+      inRange: "high"
+    - param: "egfr"
+      op: "lt"
+      value: 60
+  then:
+    subject: "patient"
+    predicate: "secondary_cause_identification"
+    value: "ckd_secondary_hyperparathyroidism"
+    confidence: 1.0
+  evidence:
+    section: "Definitions of different groups"
+    quote: "Secondary hyperparathyroidism: a) low adjusted calcium and high PTH or,\
+      \ b) normal adjusted calcium and high PTH with 25(OH)D less than 50 nmol/L or\
+      \ eGFR less than 60 mL/min/1.73 m2."
+    line: "82"
+- id: "hypoparathyroidism_category_axiom"
+  modality: "AXIOM"
+  priority: 28
+  intent: "diagnose_primary_condition"
+  when:
+    all:
+    - param: "serum_calcium_adjusted"
+      inRange: "low"
+    - param: "pth_level"
+      inRange: "low"
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "hypoparathyroidism"
+    confidence: 1.0
+  evidence:
+    section: "Definitions of different groups"
+    quote: "Hypoparathyroidism: low adjusted calcium and low PTH."
+    line: "82"
+- id: "non_pth_hypercalcemia_category_axiom"
+  modality: "AXIOM"
+  priority: 28
+  intent: "diagnose_primary_condition"
+  when:
+    all:
+    - param: "serum_calcium_adjusted"
+      inRange: "high"
+    - param: "pth_level"
+      inRange: "low"
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "non_pth_hypercalcemia"
+    confidence: 1.0
+  evidence:
+    section: "Definitions of different groups"
+    quote: "Non-PTH hypercalcemia: high adjusted calcium and low PTH."
+    line: "82"
+- id: "normocalcemic_hypoparathyroidism_axiom"
+  modality: "AXIOM"
+  priority: 28
+  intent: "diagnose_primary_condition"
+  when:
+    all:
+    - param: "serum_calcium_adjusted"
+      inRange: "normal"
+    - param: "pth_level"
+      inRange: "low"
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "normocalcemic_hypoparathyroidism"
+    confidence: 1.0
+  evidence:
+    section: "Definitions of different groups"
+    quote: "Normocalcemic hypoparathyroidism: normal adjusted calcium and low PTH."
+    line: "82"
+- id: "normoparathyroid_hypercalcemia_axiom"
+  modality: "AXIOM"
+  priority: 28
+  intent: "diagnose_primary_condition"
+  when:
+    all:
+    - param: "serum_calcium_adjusted"
+      inRange: "high"
+    - param: "pth_level"
+      inRange: "normal"
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "normoparathyroid_hypercalcemia"
+    confidence: 1.0
+  evidence:
+    section: "Definitions of different groups"
+    quote: "Normoparathyroid hypercalcemia: high adjusted calcium and normal PTH."
+    line: "82"
+- id: "normoparathyroid_hypocalcemia_axiom"
+  modality: "AXIOM"
+  priority: 28
+  intent: "diagnose_primary_condition"
+  when:
+    all:
+    - param: "serum_calcium_adjusted"
+      inRange: "low"
+    - param: "pth_level"
+      inRange: "normal"
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "normoparathyroid_hypocalcemia"
+    confidence: 1.0
+  evidence:
+    section: "Definitions of different groups"
+    quote: "Normoparathyroid hypocalcemia: low adjusted calcium and normal PTH."
+    line: "82"
+- id: "unidentified_outside_ellipse_normal_ca_pth"
+  modality: "AXIOM"
+  priority: 28
+  intent: "diagnose_primary_condition"
+  when:
+    all:
+    - param: "serum_calcium_adjusted"
+      inRange: "normal"
+    - param: "pth_level"
+      inRange: "normal"
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      op: "eq"
+      value: "outside_ellipse_abnormal_classification"
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "unclassified_abnormal"
+    confidence: 1.0
+  evidence:
+    section: "Definitions of different groups"
+    quote: "Unidentified: normal adjusted calcium and normal PTH but being outside\
+      \ the ellipse."
+    line: "82"
+- id: "nphpt_persistence_two_consecutive_occasions"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "diagnose_primary_condition"
+  when:
+    all:
+    - param: "number_calcium_measurements"
+      op: "lt"
+      value: 2
+  then:
+    subject: "patient"
+    predicate: "clinical_exclusion_alert"
+    value: "insufficient_data_for_diagnosis"
+    confidence: 1.0
+  evidence:
+    section: "Definitions of different groups"
+    quote: "Moreover, and to be in line with the international guidelines on persistence,\
+      \ only patients with persistently normal adjusted calcium and elevated PTH on\
+      \ 2 consecutive occasions were included."
+    line: "84"
+- id: "renal_calcium_loss_excludes_nphpt"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "exclude_secondary_causes"
+  when:
+    any:
+    - param: "urine_calcium_24h"
+      gte: 6.25
+    - param: "urine_calcium_24h"
+      gte: 7.5
+  then:
+    subject: "patient"
+    predicate: "clinical_exclusion_alert"
+    value: "renal_calcium_loss_detected"
+    confidence: 1.0
+  evidence:
+    section: "Definitions of different groups"
+    quote: "Renal calcium loss was defined as having 24-hour urine calcium greater\
+      \ than or equal to 6.25 mmol/24 h for women or 7.5 mmol/24 h for men and/or\
+      \ 0.1 mmol/kg/24 h or greater"
+    line: "84"
+- id: "phpt_requires_consistently_high_ca_pth"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "diagnose_primary_condition"
+  when:
+    all:
+    - param: "number_calcium_measurements"
+      lt: 2
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "insufficient_data_for_phpt_confirmation"
+    confidence: 1.0
+  evidence:
+    section: "Definitions of different groups"
+    quote: "Once again, only patients with consistently high calcium and PTH on at\
+      \ least 2 consecutive occasions were included."
+    line: "86"
+- id: "fhh_excluded_via_urine_calcium_threshold"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "diagnose_primary_condition"
+  when:
+    all:
+    - param: "urine_calcium_24h"
+      lte: 2.5
+  then:
+    subject: "patient"
+    predicate: "clinical_exclusion_alert"
+    value: "fhh_not_ruled_out"
+    confidence: 1.0
+  evidence:
+    section: "Definitions of different groups"
     quote: "To include only patients with PHPT in this group, one or more of the following\
       \ criteria were used: 24-hour urine calcium greater than 2.5 mmol/24 h or fractional\
       \ excretion greater than 0.02; or surgically proven PHPT (correction of high\
       \ calcium after parathyroid surgery). This was performed to exclude FHH."
-    section: "Definitions of different groups"
     line: "86"
-  id: "exclude_fhh_by_urine_or_surgery"
-  intent: "differentiate_phpt_from_fhh"
+- id: "phpt_confirmed_by_high_urine_calcium"
+  modality: "INFERENCE"
+  priority: 22
+  intent: "diagnose_primary_condition"
+  when:
+    all:
+    - param: "serum_calcium_adjusted"
+      inRange: "high"
+    - param: "pth_level"
+      inRange: "high"
+    - param: "urine_calcium_24h"
+      op: "gt"
+      value: 2.5
+    none:
+    - param: "renal_transplant_history"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "phpt_confirmed_fhh_excluded"
+    confidence: 0.95
+  evidence:
+    section: "Definitions of different groups"
+    quote: "To include only patients with PHPT in this group, one or more of the following\
+      \ criteria were used: 24-hour urine calcium greater than 2.5 mmol/24 h or fractional\
+      \ excretion greater than 0.02; or surgically proven PHPT (correction of high\
+      \ calcium after parathyroid surgery). This was performed to exclude FHH. At\
+      \ this point, all remaining patients in this group were defined as PHPT."
+    line: "86"
+- id: "post_parathyroid_surgery_results_excluded"
   modality: "CONSTRAINT"
   priority: 30
-  then:
-    confidence: 1
-    predicate: "fhh_excluded"
-    subject: "patient"
-    value: true
+  intent: "diagnose_primary_condition"
   when:
     all:
-    - op: "gt"
-      param: "mahalanobis_distance_sq"
-      value: 7.378
-    - op: "gt"
-      param: "adjusted_calcium"
-      value: 2.6
-    - op: "gt"
-      param: "pth"
-      value: 65
-    any:
-    - op: "gt"
-      param: "urine_calcium_24h"
-      value: 2.5
-    - op: "gt"
-      param: "calcium_creatinine_clearance_ratio"
-      value: 0.02
-    - op: "eq"
-      param: "surgically_proven_phpt"
-      value: true
-- evidence:
-    quote: "Normocalcemic hyperparathyroidism (NPHPT) is characterized by persistently\
-      \ normal calcium levels and elevated parathyroid hormone (PTH) values, after\
-      \ excluding other causes of secondary hyperparathyroidism."
-    section: "Context"
-    line: "4"
-  id: "exclude_nphpt_secondary_causes"
-  intent: "confirm_nphpt_diagnosis"
-  modality: "CONSTRAINT"
-  priority: 25
+    - param: "diagnostic_category"
+      op: "eq"
+      value: "phpt"
   then:
-    confidence: 1
-    predicate: "confirmed_diagnosis"
     subject: "patient"
-    value: "secondary_hyperparathyroidism"
-  when:
-    all:
-    - op: "gt"
-      param: "mahalanobis_distance_sq"
-      value: 7.378
-    - op: "gte"
-      param: "adjusted_calcium"
-      value: 2.2
-    - op: "lte"
-      param: "adjusted_calcium"
-      value: 2.6
-    - op: "gt"
-      param: "pth"
-      value: 65
-    any:
-    - inRange: "deficient"
-      param: "vitamin_d_25oh"
-    - inRange: "impaired"
-      param: "egfr"
-    - op: "eq"
-      param: "confounding_medication_use"
-      value: true
-    - op: "eq"
-      param: "secondary_cause_medical_history"
-      value: true
-    - op: "eq"
-      predicate: "hypercalciuria_present"
-      subject: "patient"
-      value: true
-- evidence:
-    quote: "Moreover, and to be in line with the international guidelines on persistence,\
-      \ only patients with persistently normal adjusted calcium and elevated PTH on\
-      \ 2 consecutive occasions were included."
+    predicate: "diagnostic_verdict"
+    value: "excluded_post_surgical_evaluation"
+    confidence: 1.0
+  evidence:
     section: "Definitions of different groups"
-    line: "84"
-  id: "exclude_nphpt_unconfirmed_persistence"
-  intent: "confirm_nphpt_diagnosis"
-  modality: "CONSTRAINT"
-  priority: 25
-  then:
-    confidence: 1
-    predicate: "confirmed_diagnosis"
-    subject: "patient"
-    value: "unconfirmed_nphpt_persistence_required"
-  when:
-    all:
-    - op: "gt"
-      param: "mahalanobis_distance_sq"
-      value: 7.378
-    - op: "gte"
-      param: "adjusted_calcium"
-      value: 2.2
-    - op: "lte"
-      param: "adjusted_calcium"
-      value: 2.6
-    - op: "gt"
-      param: "pth"
-      value: 65
-    - op: "gte"
-      param: "vitamin_d_25oh"
-      value: 50
-    - op: "gte"
-      param: "egfr"
-      value: 60
-    - inRange: "unconfirmed"
-      param: "consecutive_abnormal_occasions"
-    none:
-    - op: "eq"
-      param: "confounding_medication_use"
-      value: true
-    - op: "eq"
-      param: "secondary_cause_medical_history"
-      value: true
-    - op: "eq"
-      predicate: "hypercalciuria_present"
-      subject: "patient"
-      value: true
-- evidence:
-    quote: "An evaluation of their medical files excluded patients with other diseases\
-      \ such as renal transplant. Results after parathyroid surgery were excluded."
-    section: "Definitions of different groups"
+    quote: "Results after parathyroid surgery were excluded."
     line: "86"
-  id: "exclude_phpt_secondary_or_post_surgery"
-  intent: "differentiate_phpt_from_fhh"
+- id: "hh_variability_analysis_inclusion_criteria"
   modality: "CONSTRAINT"
-  priority: 25
-  then:
-    confidence: 1
-    predicate: "confirmed_diagnosis"
-    subject: "patient"
-    value: "excluded_from_phpt_secondary_or_post_surgery"
+  priority: 30
+  intent: "assess_natural_history_pattern"
   when:
-    all:
-    - op: "gt"
-      param: "mahalanobis_distance_sq"
-      value: 7.378
-    - op: "gt"
-      param: "adjusted_calcium"
-      value: 2.6
-    - op: "gt"
-      param: "pth"
-      value: 65
     any:
-    - op: "eq"
-      param: "secondary_cause_medical_history"
-      value: true
-    - op: "eq"
-      param: "post_parathyroid_surgery"
-      value: true
-    - inRange: "deficient"
-      param: "vitamin_d_25oh"
-    - inRange: "impaired"
-      param: "egfr"
-- evidence:
-    quote: "Once again, only patients with consistently high calcium and PTH on at\
-      \ least 2 consecutive occasions were included."
-    section: "Definitions of different groups"
-    line: "86"
-  id: "exclude_phpt_unconfirmed_persistence"
-  intent: "differentiate_phpt_from_fhh"
-  modality: "CONSTRAINT"
-  priority: 25
+    - param: "vitamin_d_25oh"
+      lt: 50
+    - param: "egfr"
+      lt: 60
   then:
-    confidence: 1
-    predicate: "confirmed_diagnosis"
     subject: "patient"
-    value: "unconfirmed_phpt_persistence_required"
+    predicate: "diagnostic_verdict"
+    value: "excluded_from_variability_analysis"
+    confidence: 1.0
+  evidence:
+    section: "Definitions of different groups"
+    quote: "For the HH patients, only the patients with vitamin D greater than or\
+      \ equal to 50 nmol/L and eGFR greater than or equal to 60 mL/min/1.73m2 on the\
+      \ index date were chosen to be used for the variability analysis."
+    line: "86"
+- id: "control_population_selection_criteria"
+  modality: "NORMATIVE"
+  priority: 20
+  intent: "diagnose_primary_condition"
   when:
     all:
-    - op: "gt"
-      param: "mahalanobis_distance_sq"
-      value: 7.378
-    - op: "gt"
-      param: "adjusted_calcium"
-      value: 2.6
-    - op: "gt"
-      param: "pth"
-      value: 65
-    - op: "gte"
-      param: "vitamin_d_25oh"
-      value: 50
-    - op: "gte"
-      param: "egfr"
-      value: 60
-    - inRange: "unconfirmed"
-      param: "consecutive_abnormal_occasions"
-    none:
-    - op: "eq"
-      param: "secondary_cause_medical_history"
-      value: true
-    - op: "eq"
-      param: "post_parathyroid_surgery"
-      value: true
-- evidence:
-    quote: "One patient was excluded because FHH could not be ruled out because of\
-      \ lack of urine calcium (S2031)."
-    section: "Results"
-    line: "97"
-  id: "suspect_fhh_when_not_excluded"
-  intent: "differentiate_phpt_from_fhh"
-  modality: "CONSTRAINT"
-  priority: 25
+    - param: "serum_calcium_adjusted"
+      inRange: "normal"
+    - param: "pth_level"
+      inRange: "normal"
+    - param: "egfr"
+      gte: 60
+    - param: "vitamin_d_25oh"
+      gte: 50
   then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "eligible_control_population"
     confidence: 0.9
-    predicate: "confirmed_diagnosis"
-    subject: "patient"
-    value: "familial_hypocalciuric_hypercalcemia"
+  evidence:
+    section: "Definitions of different groups"
+    quote: "For the control population, a random sample of 300 individuals from inside\
+      \ the ellipse having normal eGFR and being vitamin D replete (as defined previously)\
+      \ on the index date was chosen."
+    line: "88"
+- id: "hyperparathyroid_hypercalcemia_category_axiom"
+  modality: "AXIOM"
+  priority: 28
+  intent: "diagnose_primary_condition"
   when:
     all:
-    - op: "gt"
-      param: "mahalanobis_distance_sq"
-      value: 7.378
-    - op: "gt"
-      param: "adjusted_calcium"
-      value: 2.6
-    - op: "gt"
-      param: "pth"
-      value: 65
-    - op: "gte"
-      param: "vitamin_d_25oh"
-      value: 50
-    - op: "gte"
-      param: "egfr"
-      value: 60
-    - inRange: "persistent"
-      param: "consecutive_abnormal_occasions"
-    - op: "lte"
-      param: "urine_calcium_24h"
-      value: 2.5
-    - op: "lte"
-      param: "calcium_creatinine_clearance_ratio"
-      value: 0.02
-    none:
-    - op: "eq"
-      param: "surgically_proven_phpt"
-      value: true
-    - op: "eq"
-      param: "secondary_cause_medical_history"
-      value: true
-    - op: "eq"
-      param: "post_parathyroid_surgery"
-      value: true
-    - op: "eq"
-      predicate: "fhh_excluded"
-      subject: "patient"
-      value: true
-- evidence:
+    - param: "serum_calcium_adjusted"
+      inRange: "high"
+    - param: "pth_level"
+      inRange: "high"
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      op: "eq"
+      value: "outside_ellipse_abnormal_classification"
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "hyperparathyroid_hypercalcemia"
+    confidence: 1.0
+  evidence:
+    section: "Definitions of different groups"
     quote: "Hyperparathyroid hypercalcemia (HH) included patients with PHPT, and familial\
       \ hypocalciuric hypercalcemia (FHH) and was defined as anyone outside the ellipse\
       \ having high adjusted calcium and high PTH."
-    section: "Definitions of different groups"
     line: "82"
-  id: "classify_hyperparathyroid_hypercalcemia"
-  intent: "classify_calcium_pth_disorder"
+- id: "no_primary_diagnosis_no_criteria_met"
   modality: "INFERENCE"
-  priority: 20
-  then:
-    confidence: 1
-    predicate: "biochemical_category"
-    subject: "patient"
-    value: "hyperparathyroid_hypercalcemia"
+  priority: 10
+  intent: "diagnose_primary_condition"
   when:
     all:
-    - op: "gt"
-      param: "mahalanobis_distance_sq"
-      value: 7.378
-    - op: "gt"
-      param: "adjusted_calcium"
-      value: 2.6
-    - op: "gt"
-      param: "pth"
-      value: 65
-- evidence:
-    quote: "Hypoparathyroidism: low adjusted calcium and low PTH."
-    section: "Definitions of different groups"
-    line: "82"
-  id: "classify_hypoparathyroidism"
-  intent: "classify_calcium_pth_disorder"
-  modality: "INFERENCE"
-  priority: 20
-  then:
-    confidence: 1
-    predicate: "biochemical_category"
-    subject: "patient"
-    value: "hypoparathyroidism"
-  when:
-    all:
-    - op: "gt"
-      param: "mahalanobis_distance_sq"
-      value: 7.378
-    - op: "lt"
-      param: "adjusted_calcium"
-      value: 2.2
-    - op: "lt"
-      param: "pth"
-      value: 15
-- evidence:
-    quote: "Secondary hyperparathyroidism: a) low adjusted calcium and high PTH or,\
-      \ b) normal adjusted calcium and high PTH with 25(OH)D less than 50 nmol/L or\
-      \ eGFR less than 60 mL/min/1.73 m2."
-    section: "Definitions of different groups"
-    line: "82"
-  id: "classify_secondary_hpt_hypocalcemic"
-  intent: "classify_calcium_pth_disorder"
-  modality: "INFERENCE"
-  priority: 20
-  then:
-    confidence: 1
-    predicate: "biochemical_category"
-    subject: "patient"
-    value: "secondary_hyperparathyroidism"
-  when:
-    all:
-    - op: "gt"
-      param: "mahalanobis_distance_sq"
-      value: 7.378
-    - op: "lt"
-      param: "adjusted_calcium"
-      value: 2.2
-    - op: "gt"
-      param: "pth"
-      value: 65
-- evidence:
-    quote: "Secondary hyperparathyroidism: a) low adjusted calcium and high PTH or,\
-      \ b) normal adjusted calcium and high PTH with 25(OH)D less than 50 nmol/L or\
-      \ eGFR less than 60 mL/min/1.73 m2."
-    section: "Definitions of different groups"
-    line: "82"
-  id: "classify_secondary_hpt_normocalcemic_biochemical"
-  intent: "classify_calcium_pth_disorder"
-  modality: "INFERENCE"
-  priority: 20
-  then:
-    confidence: 1
-    predicate: "biochemical_category"
-    subject: "patient"
-    value: "secondary_hyperparathyroidism"
-  when:
-    all:
-    - op: "gt"
-      param: "mahalanobis_distance_sq"
-      value: 7.378
-    - op: "gte"
-      param: "adjusted_calcium"
-      value: 2.2
-    - op: "lte"
-      param: "adjusted_calcium"
-      value: 2.6
-    - op: "gt"
-      param: "pth"
-      value: 65
-    any:
-    - inRange: "deficient"
-      param: "vitamin_d_25oh"
-    - inRange: "impaired"
-      param: "egfr"
-- evidence:
-    quote: "Non-PTH hypercalcemia: high adjusted calcium and low PTH."
-    section: "Definitions of different groups"
-    line: "82"
-  id: "classify_non_pth_hypercalcemia"
-  intent: "classify_calcium_pth_disorder"
-  modality: "INFERENCE"
-  priority: 20
-  then:
-    confidence: 1
-    predicate: "biochemical_category"
-    subject: "patient"
-    value: "non_pth_hypercalcemia"
-  when:
-    all:
-    - op: "gt"
-      param: "mahalanobis_distance_sq"
-      value: 7.378
-    - op: "gt"
-      param: "adjusted_calcium"
-      value: 2.6
-    - op: "lt"
-      param: "pth"
-      value: 15
-- evidence:
-    quote: "NPHPT: normal adjusted calcium and high PTH, given that 25(OH)D ≥ 50 nmol/L\
-      \ and eGFR ≥ 60 ml/min/1.73 m2."
-    section: "Definitions of different groups"
-    line: "82"
-  id: "classify_nphpt_biochemical_candidate"
-  intent: "classify_calcium_pth_disorder"
-  modality: "INFERENCE"
-  priority: 20
-  then:
-    confidence: 1
-    predicate: "biochemical_category"
-    subject: "patient"
-    value: "normocalcemic_hyperparathyroidism"
-  when:
-    all:
-    - op: "gt"
-      param: "mahalanobis_distance_sq"
-      value: 7.378
-    - op: "gte"
-      param: "adjusted_calcium"
-      value: 2.2
-    - op: "lte"
-      param: "adjusted_calcium"
-      value: 2.6
-    - op: "gt"
-      param: "pth"
-      value: 65
-    - op: "gte"
-      param: "vitamin_d_25oh"
+    - param: "serum_calcium_adjusted"
+      inRange: "normal"
+    - param: "pth_level"
+      inRange: "normal"
+    - param: "vitamin_d_25oh"
+      op: "gte"
       value: 50
-    - op: "gte"
-      param: "egfr"
+    - param: "egfr"
+      op: "gte"
       value: 60
-- evidence:
-    quote: "Normocalcemic hypoparathyroidism: normal adjusted calcium and low PTH."
-    section: "Definitions of different groups"
-    line: "82"
-  id: "classify_normocalcemic_hypoparathyroidism"
-  intent: "classify_calcium_pth_disorder"
-  modality: "INFERENCE"
-  priority: 20
   then:
-    confidence: 1
-    predicate: "biochemical_category"
     subject: "patient"
-    value: "normocalcemic_hypoparathyroidism"
-  when:
-    all:
-    - op: "gt"
-      param: "mahalanobis_distance_sq"
-      value: 7.378
-    - op: "gte"
-      param: "adjusted_calcium"
-      value: 2.2
-    - op: "lte"
-      param: "adjusted_calcium"
-      value: 2.6
-    - op: "lt"
-      param: "pth"
-      value: 15
-- evidence:
-    quote: "Normoparathyroid hypercalcemia: high adjusted calcium and normal PTH."
+    predicate: "diagnostic_verdict"
+    value: "normal_biochemical_profile"
+    confidence: 0.9
+  evidence:
     section: "Definitions of different groups"
+    quote: "Normal: anyone inside the ellipse; the rest of the groups described were\
+      \ outside the ellipse."
     line: "82"
-  id: "classify_normoparathyroid_hypercalcemia"
-  intent: "classify_calcium_pth_disorder"
-  modality: "INFERENCE"
-  priority: 20
-  then:
-    confidence: 1
-    predicate: "biochemical_category"
-    subject: "patient"
-    value: "normoparathyroid_hypercalcemia"
-  when:
+- id: "proc_nphpt_characterization_workflow"
+  modality: "PROCEDURAL"
+  priority: 10
+  intent: "diagnose_primary_condition"
+  trigger:
     all:
-    - op: "gt"
-      param: "mahalanobis_distance_sq"
-      value: 7.378
-    - op: "gt"
-      param: "adjusted_calcium"
-      value: 2.6
-    - op: "gte"
-      param: "pth"
-      value: 15
-    - op: "lte"
-      param: "pth"
+    - param: "serum_calcium_adjusted"
+      inRange: "normal"
+    - param: "pth_level"
+      op: "gt"
       value: 65
-- evidence:
-    quote: "Normoparathyroid hypocalcemia: low adjusted calcium and normal PTH."
+    - param: "vitamin_d_25oh"
+      op: "gte"
+      value: 50
+    - param: "egfr"
+      op: "gte"
+      value: 60
+  steps:
+  - step: 1
+    id: "identify_nphpt_index_date"
+    action: "Identify patient as potential NPHPT candidate from index date based on\
+      \ normal adjusted calcium and elevated PTH"
+    capability: "biochemical_classification_engine"
+    dependsOn: []
+    inputs:
+    - "serum_calcium_adjusted"
+    - "pth_level"
+    outputs:
+    - "nphpt_candidate_flag"
+    args:
+      calcium_range: "2.20-2.60 mmol/L"
+      pth_threshold: ">65 ng/L"
+    outputMapping:
+      candidate_status: "nphpt_candidate_identified"
+    requiresApproval: false
+  - step: 2
+    id: "evaluate_medical_records_exclusions"
+    action: "Perform careful evaluation of medical records and laboratory investigations\
+      \ to check for exclusion criteria according to guidelines"
+    capability: "secondary_cause_screening"
+    dependsOn:
+    - "identify_nphpt_index_date"
+    inputs:
+    - "current_medications"
+    - "renal_transplant_history"
+    - "crohn_disease_history"
+    - "pseudohypoparathyroidism_history"
+    outputs:
+    - "exclusion_criteria_result"
+    args:
+      exclude_anticonvulsants: true
+      exclude_bisphosphonates: true
+      exclude_furosemide: true
+      exclude_renal_transplant: true
+    outputMapping:
+      exclusion_status: "medical_record_exclusion_assessment"
+    requiresApproval: false
+  - step: 3
+    id: "check_renal_calcium_loss"
+    action: "Assess for renal calcium loss using 24-hour urine calcium thresholds"
+    capability: "secondary_cause_screening"
+    dependsOn:
+    - "evaluate_medical_records_exclusions"
+    inputs:
+    - "urine_calcium_24h"
+    - "sex"
+    outputs:
+    - "renal_calcium_loss_status"
+    args:
+      female_threshold_mmol_24h: 6.25
+      male_threshold_mmol_24h: 7.5
+      weight_normalized_threshold: "≥0.1 mmol/kg/24h"
+    outputMapping:
+      renal_loss_detected: "renal_calcium_loss_assessment"
+    requiresApproval: false
+  - step: 4
+    id: "confirm_persistence_two_occasions"
+    action: "Verify persistently normal adjusted calcium and elevated PTH on 2 consecutive\
+      \ occasions per international guidelines"
+    capability: "longitudinal_pattern_analysis"
+    dependsOn:
+    - "check_renal_calcium_loss"
+    inputs:
+    - "serum_calcium_adjusted"
+    - "pth_level"
+    - "number_calcium_measurements"
+    outputs:
+    - "persistence_confirmed"
+    args:
+      minimum_consecutive_measurements: 2
+      requirement: "persistently normal calcium and elevated PTH"
+    outputMapping:
+      persistence_status: "nphpt_persistence_confirmed"
+    requiresApproval: false
+  evidence:
     section: "Definitions of different groups"
-    line: "82"
-  id: "classify_normoparathyroid_hypocalcemia"
-  intent: "classify_calcium_pth_disorder"
-  modality: "INFERENCE"
-  priority: 20
-  then:
-    confidence: 1
-    predicate: "biochemical_category"
-    subject: "patient"
-    value: "normoparathyroid_hypocalcemia"
-  when:
+    quote: "For the NPHPT patients identified from the index date, a careful evaluation\
+      \ of their medical records and other laboratory investigations were performed\
+      \ to check for exclusion criteria according to the guidelines (see the introductory\
+      \ section). Renal calcium loss was defined as having 24-hour urine calcium greater\
+      \ than or equal to 6.25 mmol/24 h for women or 7.5 mmol/24 h for men and/or\
+      \ 0.1 mmol/kg/24 h or greater (14). Moreover, and to be in line with the international\
+      \ guidelines on persistence, only patients with persistently normal adjusted\
+      \ calcium and elevated PTH on 2 consecutive occasions were included."
+    line: "84"
+- id: "proc_phpt_characterization_workflow"
+  modality: "PROCEDURAL"
+  priority: 10
+  intent: "diagnose_primary_condition"
+  trigger:
     all:
-    - op: "gt"
-      param: "mahalanobis_distance_sq"
-      value: 7.378
-    - op: "lt"
-      param: "adjusted_calcium"
-      value: 2.2
-    - op: "gte"
-      param: "pth"
-      value: 15
-    - op: "lte"
-      param: "pth"
-      value: 65
-- evidence:
-    quote: "Unidentified: normal adjusted calcium and normal PTH but being outside\
-      \ the ellipse."
-    section: "Definitions of different groups"
-    line: "82"
-  id: "classify_unclassified_abnormal"
-  intent: "classify_calcium_pth_disorder"
-  modality: "INFERENCE"
-  priority: 20
-  then:
-    confidence: 1
-    predicate: "biochemical_category"
-    subject: "patient"
-    value: "unclassified_abnormal_calcium_pth"
-  when:
-    all:
-    - op: "gt"
-      param: "mahalanobis_distance_sq"
-      value: 7.378
-    - op: "gte"
-      param: "adjusted_calcium"
-      value: 2.2
-    - op: "lte"
-      param: "adjusted_calcium"
+    - param: "serum_calcium_adjusted"
+      op: "gt"
       value: 2.6
-    - op: "gte"
-      param: "pth"
-      value: 15
-    - op: "lte"
-      param: "pth"
+    - param: "pth_level"
+      op: "gt"
       value: 65
-- evidence:
+  steps:
+  - step: 1
+    id: "filter_vitamin_d_egfr_inclusion"
+    action: "Select patients with vitamin D ≥50 nmol/L and eGFR ≥60 mL/min/1.73m²\
+      \ on index date for variability analysis"
+    capability: "secondary_cause_screening"
+    dependsOn: []
+    inputs:
+    - "vitamin_d_25oh"
+    - "egfr"
+    outputs:
+    - "hh_eligibility_status"
+    args:
+      vitamin_d_threshold_nmol_l: 50
+      egfr_threshold_ml_min_1_73m2: 60
+    outputMapping:
+      eligibility: "hh_variability_analysis_eligible"
+    requiresApproval: false
+  - step: 2
+    id: "exclude_medical_conditions_surgery"
+    action: "Evaluate medical files to exclude patients with renal transplant, post-parathyroid\
+      \ surgery results, and other diseases"
+    capability: "secondary_cause_screening"
+    dependsOn:
+    - "filter_vitamin_d_egfr_inclusion"
+    inputs:
+    - "renal_transplant_history"
+    outputs:
+    - "medical_exclusion_result"
+    args:
+      exclude_renal_transplant: true
+      exclude_post_parathyroid_surgery: true
+    outputMapping:
+      exclusion_status: "medical_condition_exclusion_assessment"
+    requiresApproval: false
+  - step: 3
+    id: "confirm_consistent_high_ca_pth"
+    action: "Verify consistently high calcium and PTH on at least 2 consecutive occasions"
+    capability: "longitudinal_pattern_analysis"
+    dependsOn:
+    - "exclude_medical_conditions_surgery"
+    inputs:
+    - "serum_calcium_adjusted"
+    - "pth_level"
+    - "number_calcium_measurements"
+    outputs:
+    - "consistency_confirmed"
+    args:
+      minimum_consecutive_measurements: 2
+      requirement: "consistently high calcium and PTH"
+    outputMapping:
+      consistency_status: "phpt_consistency_confirmed"
+    requiresApproval: false
+  - step: 4
+    id: "apply_fhh_exclusion_criteria"
+    action: "Apply FHH exclusion using 24-hour urine calcium >2.5 mmol/24h or fractional\
+      \ excretion >0.02, or surgically proven PHPT"
+    capability: "biochemical_classification_engine"
+    dependsOn:
+    - "confirm_consistent_high_ca_pth"
+    inputs:
+    - "urine_calcium_24h"
+    outputs:
+    - "fhh_exclusion_result"
+    args:
+      urine_calcium_threshold_mmol_24h: 2.5
+      fractional_excretion_threshold: 0.02
+      alternative_proof: "surgically proven PHPT"
+    outputMapping:
+      fhh_ruled_out: "fhh_exclusion_applied"
+    requiresApproval: false
+  evidence:
+    section: "Definitions of different groups"
+    quote: "For the HH patients, only the patients with vitamin D greater than or\
+      \ equal to 50 nmol/L and eGFR greater than or equal to 60 mL/min/1.73m2 on the\
+      \ index date were chosen to be used for the variability analysis. An evaluation\
+      \ of their medical files excluded patients with other diseases such as renal\
+      \ transplant. Results after parathyroid surgery were excluded. Once again, only\
+      \ patients with consistently high calcium and PTH on at least 2 consecutive\
+      \ occasions were included. To include only patients with PHPT in this group,\
+      \ one or more of the following criteria were used: 24-hour urine calcium greater\
+      \ than 2.5 mmol/24 h or fractional excretion greater than 0.02; or surgically\
+      \ proven PHPT (correction of high calcium after parathyroid surgery). This was\
+      \ performed to exclude FHH. At this point, all remaining patients in this group\
+      \ were defined as PHPT."
+    line: "86"
+- id: "exclude_no_pth_on_index_day"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "diagnose_primary_condition"
+  when:
+    all:
+    - param: "last_pth_measurement"
+      op: "eq"
+      value: "absent_on_index_day"
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "excluded_no_pth_available"
+    confidence: 1.0
+  evidence:
+    section: "Results"
+    quote: "Thirteen patients did not have PTH available on the index day and were\
+      \ excluded."
+    line: "91"
+- id: "nphpt_confirmed_after_exclusions_cleared"
+  modality: "INFERENCE"
+  priority: 22
+  intent: "diagnose_primary_condition"
+  when:
+    all:
+    - param: "serum_calcium_adjusted"
+      inRange: "normal"
+    - param: "pth_level"
+      op: "gt"
+      value: 65
+    - param: "vitamin_d_25oh"
+      op: "gte"
+      value: 50
+    - param: "egfr"
+      op: "gte"
+      value: 60
+    - param: "number_calcium_measurements"
+      op: "gte"
+      value: 2
+    none:
+    - param: "current_medications"
+      op: "ne"
+      value: "none_affecting_ca_pth"
+    - param: "renal_transplant_history"
+      op: "eq"
+      value: true
+    - param: "pseudohypoparathyroidism_history"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "nphpt"
+    confidence: 0.95
+  evidence:
+    section: "Results"
     quote: "Eleven patients were identified as having NPHPT with persistent confirmed\
       \ results of normal calcium and elevated PTH on at least 2 occasions."
-    section: "Results"
     line: "93"
-  id: "confirm_nphpt_diagnosis"
-  intent: "confirm_nphpt_diagnosis"
+- id: "phpt_confirmed_diagnosis_criteria"
   modality: "INFERENCE"
-  priority: 20
-  then:
-    confidence: 1
-    predicate: "confirmed_diagnosis"
-    subject: "patient"
-    value: "normocalcemic_hyperparathyroidism"
+  priority: 22
+  intent: "diagnose_primary_condition"
   when:
     all:
-    - op: "gt"
-      param: "mahalanobis_distance_sq"
-      value: 7.378
-    - op: "gte"
-      param: "adjusted_calcium"
-      value: 2.2
-    - op: "lte"
-      param: "adjusted_calcium"
+    - param: "serum_calcium_adjusted"
+      op: "gt"
       value: 2.6
-    - op: "gt"
-      param: "pth"
+    - param: "pth_level"
+      op: "gt"
       value: 65
-    - op: "gte"
-      param: "vitamin_d_25oh"
+    - param: "vitamin_d_25oh"
+      op: "gte"
       value: 50
-    - op: "gte"
-      param: "egfr"
+    - param: "egfr"
+      op: "gte"
       value: 60
-    - inRange: "persistent"
-      param: "consecutive_abnormal_occasions"
+    - param: "urine_calcium_24h"
+      op: "gt"
+      value: 2.5
     none:
-    - op: "eq"
-      param: "confounding_medication_use"
+    - param: "renal_transplant_history"
+      op: "eq"
       value: true
-    - op: "eq"
-      param: "secondary_cause_medical_history"
-      value: true
-    - op: "eq"
-      predicate: "hypercalciuria_present"
-      subject: "patient"
-      value: true
-    - op: "eq"
-      predicate: "confirmed_diagnosis"
-      subject: "patient"
-      value: "secondary_hyperparathyroidism"
-    - op: "eq"
-      predicate: "confirmed_diagnosis"
-      subject: "patient"
-      value: "unconfirmed_nphpt_persistence_required"
-- evidence:
-    quote: "At this point, all remaining patients in this group were defined as PHPT."
-    section: "Definitions of different groups"
-    line: "86"
-  id: "confirm_phpt_diagnosis"
-  intent: "differentiate_phpt_from_fhh"
-  modality: "INFERENCE"
-  priority: 20
   then:
-    confidence: 1
-    predicate: "confirmed_diagnosis"
     subject: "patient"
-    value: "primary_hyperparathyroidism"
-  when:
-    all:
-    - op: "gt"
-      param: "mahalanobis_distance_sq"
-      value: 7.378
-    - op: "gt"
-      param: "adjusted_calcium"
-      value: 2.6
-    - op: "gt"
-      param: "pth"
-      value: 65
-    - op: "gte"
-      param: "vitamin_d_25oh"
-      value: 50
-    - op: "gte"
-      param: "egfr"
-      value: 60
-    - inRange: "persistent"
-      param: "consecutive_abnormal_occasions"
-    - op: "eq"
-      predicate: "fhh_excluded"
-      subject: "patient"
-      value: true
-    none:
-    - op: "eq"
-      param: "secondary_cause_medical_history"
-      value: true
-    - op: "eq"
-      param: "post_parathyroid_surgery"
-      value: true
-    - op: "eq"
-      predicate: "confirmed_diagnosis"
-      subject: "patient"
-      value: "excluded_from_phpt_secondary_or_post_surgery"
-    - op: "eq"
-      predicate: "confirmed_diagnosis"
-      subject: "patient"
-      value: "unconfirmed_phpt_persistence_required"
-    - op: "eq"
-      predicate: "confirmed_diagnosis"
-      subject: "patient"
-      value: "familial_hypocalciuric_hypercalcemia"
-- evidence:
-    quote: "Another approach would be to revisit the current definition, and NPHPT\
-      \ should be defined as having the average calcium within normal limits (and\
-      \ not requiring it to be persistently normal)."
-    section: "Discussion"
-    line: "132"
-  id: "classify_revised_mean_calcium_nphpt"
-  intent: "confirm_nphpt_diagnosis"
-  modality: "INFERENCE"
-  priority: 20
-  then:
-    confidence: 0.9
-    predicate: "natural_history_classification"
-    subject: "patient"
-    value: "revised_nphpt_normal_mean_calcium"
-  when:
-    all:
-    - op: "gte"
-      param: "mean_adjusted_calcium"
-      value: 2.2
-    - op: "lte"
-      param: "mean_adjusted_calcium"
-      value: 2.6
-    - op: "gt"
-      param: "pth"
-      value: 65
-- evidence:
-    quote: "Using the same approach, PHPT should be considered as having a high average\
-      \ calcium."
-    section: "Discussion"
-    line: "132"
-  id: "classify_revised_mean_calcium_phpt"
-  intent: "differentiate_phpt_from_fhh"
-  modality: "INFERENCE"
-  priority: 20
-  then:
-    confidence: 0.9
-    predicate: "natural_history_classification"
-    subject: "patient"
-    value: "revised_phpt_elevated_mean_calcium"
-  when:
-    all:
-    - op: "gt"
-      param: "mean_adjusted_calcium"
-      value: 2.6
-    - op: "gt"
-      param: "pth"
-      value: 65
-- evidence:
-    quote: "Two patterns were identified while studying the natural history: persistent\
-      \ normocalcemia and intermittent hypercalcemia)."
+    predicate: "diagnostic_verdict"
+    value: "phpt"
+    confidence: 0.95
+  evidence:
     section: "Results"
-    line: "95"
-  id: "classify_trajectory_intermittent_hypercalcemia"
-  intent: "confirm_nphpt_diagnosis"
-  modality: "INFERENCE"
-  priority: 20
-  then:
-    confidence: 1
-    predicate: "natural_history_classification"
-    subject: "patient"
-    value: "intermittent_hypercalcemia"
+    quote: "The final PHPT group had 17 patients (mean age, 69; 89% female). Twelve\
+      \ patients had persistent hypercalcemia (70%), whereas the remaining 6 had intermittent\
+      \ hypercalcemia, a pattern also seen in patients with NPHPT."
+    line: "97"
+- id: "nphpt_strict_guidelines_prevalence_zero_when_vitd_egfr_inconsistent"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "diagnose_primary_condition"
   when:
     all:
-    - op: "eq"
-      param: "follow_up_calcium_pattern"
-      value: "intermittent_hypercalcemia"
-- evidence:
-    quote: "Persistent normocalcemia was rare and occurred in only 4 patients (0.06%\
-      \ of the whole population) (Fig. 2, upper panel)."
-    section: "Results"
-    line: "95"
-  id: "classify_trajectory_persistent_normocalcemia"
-  intent: "confirm_nphpt_diagnosis"
-  modality: "INFERENCE"
-  priority: 20
-  then:
-    confidence: 1
-    predicate: "natural_history_classification"
-    subject: "patient"
-    value: "persistent_normocalcemia"
-  when:
-    all:
-    - op: "eq"
-      param: "follow_up_calcium_pattern"
+    - param: "diagnostic_category"
+      op: "eq"
+      value: "nphpt"
+    - param: "calcium_persistence_status"
+      op: "eq"
       value: "persistent_normocalcemia"
-- evidence:
+    any:
+    - param: "vitamin_d_25oh"
+      op: "lt"
+      value: 50
+    - param: "egfr"
+      op: "lt"
+      value: 60
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "excluded_secondary_cause"
+    confidence: 1.0
+  evidence:
+    section: "Results"
+    quote: "However, only 2 of these patients (S0227 and S1620) had consistently high\
+      \ PTH, but they were not consistently vitamin D replete and/or did not have\
+      \ consistently normal eGFR (Fig. 3). If the international guidelines were strictly\
+      \ applied, the prevalence of NPHPT in this population would be zero."
+    line: "95"
+- id: "intermittent_hypercalcemia_nphpt_longitudinal_pattern"
+  modality: "REACTIVE"
+  priority: 22
+  intent: "assess_natural_history_pattern"
+  when:
+    all:
+    - param: "diagnostic_category"
+      op: "eq"
+      value: "nphpt"
+    - param: "calcium_persistence_status"
+      op: "eq"
+      value: "intermittent_hypercalcemia"
+    - param: "followup_duration_years"
+      op: "gte"
+      value: 1
+  then:
+    subject: "patient"
+    predicate: "natural_history_pattern"
+    value: "intermittent_hypercalcemia"
+    confidence: 0.9
+  evidence:
+    section: "Results"
+    quote: "Intermittent hypercalcemia occurred in 7 patients (Fig. 2, lower panel)."
+    line: "95"
+- id: "phpt_intermittent_hypercalcemia_pattern_observed"
+  modality: "REACTIVE"
+  priority: 22
+  intent: "assess_natural_history_pattern"
+  when:
+    all:
+    - param: "diagnostic_category"
+      op: "eq"
+      value: "phpt"
+    - param: "calcium_persistence_status"
+      op: "eq"
+      value: "intermittent_hypercalcemia"
+  then:
+    subject: "patient"
+    predicate: "natural_history_pattern"
+    value: "intermittent_hypercalcemia_phpt"
+    confidence: 0.9
+  evidence:
+    section: "Results"
     quote: "Twelve patients had persistent hypercalcemia (70%), whereas the remaining\
       \ 6 had intermittent hypercalcemia, a pattern also seen in patients with NPHPT."
-    section: "Results"
     line: "97"
-  id: "classify_trajectory_persistent_hypercalcemia"
-  intent: "differentiate_phpt_from_fhh"
-  modality: "INFERENCE"
-  priority: 20
-  then:
-    confidence: 1
-    predicate: "natural_history_classification"
-    subject: "patient"
-    value: "persistent_hypercalcemia"
-  when:
-    all:
-    - op: "eq"
-      param: "follow_up_calcium_pattern"
-      value: "persistent_hypercalcemia"
-- evidence:
-    quote: "a laboratory workup for secondary osteoporosis was performed in patients\
-      \ having any of the following findings: low BMD for age (Z score < –2.0), vertebral\
-      \ fracture, or unexplained bone loss since the previous scan."
-    section: "Study population"
-    line: "47"
-  id: "indicate_secondary_osteoporosis_workup"
-  intent: "assess_secondary_osteoporosis_workup"
-  modality: "INFERENCE"
-  priority: 20
-  then:
-    confidence: 1
-    predicate: "secondary_osteoporosis_workup_indicated"
-    subject: "patient"
-    value: true
-  when:
-    any:
-    - op: "lt"
-      param: "bmd_z_score"
-      value: -2
-    - op: "eq"
-      param: "vertebral_fracture"
-      value: true
-    - op: "eq"
-      param: "unexplained_bone_loss"
-      value: true
-- evidence:
-    quote: "Our recommendation for managing a patient with high PTH and normal calcium\
-      \ is continuous observation for the development of persistent hypercalcemic\
-      \ hyperparathyroidism."
-    section: "Discussion"
-    line: "136"
-  id: "recommend_nphpt_continuous_observation"
-  intent: "confirm_nphpt_diagnosis"
+- id: "nphpt_management_routes_to_observation"
   modality: "NORMATIVE"
-  priority: 10
-  then:
-    confidence: 1
-    predicate: "management_recommendation"
-    subject: "patient"
-    value: "continuous_observation_annual_ca_pth_and_bmd_every_1_to_2_years"
+  priority: 18
+  intent: "determine_management_pathway"
   when:
     all:
-    - op: "eq"
-      predicate: "confirmed_diagnosis"
-      subject: "patient"
-      value: "normocalcemic_hyperparathyroidism"
+    - param: "diagnostic_category"
+      op: "eq"
+      value: "nphpt"
+    - param: "symptom_status"
+      op: "eq"
+      value: "asymptomatic"
     none:
-    - op: "eq"
-      param: "follow_up_calcium_pattern"
-      value: "intermittent_hypercalcemia"
-    - op: "eq"
-      param: "follow_up_calcium_pattern"
+    - param: "calcium_persistence_status"
+      op: "eq"
       value: "persistent_hypercalcemia"
-- evidence:
+  then:
+    subject: "patient"
+    predicate: "management_pathway"
+    value: "continuous_observation_recommended"
+    confidence: 0.85
+  evidence:
+    section: "Results"
+    quote: "None had parathyroid surgery."
+    line: "93"
+- id: "nphpt_phpt_similar_pth_supports_mild_phpt_hypothesis"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "diagnose_primary_condition"
+  when:
+    all:
+    - param: "pth_level"
+      op: "gt"
+      value: 65
+    - param: "serum_calcium_adjusted"
+      inRange: "normal"
+    - param: "within_subject_sd_calcium"
+      op: "gte"
+      value: 0.08
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "nphpt_as_mild_phpt_variant"
+    confidence: 0.78
+  evidence:
+    section: "Results"
+    quote: "PTH did not differ significantly between NPHPT and PHPT (115.4 and 116.0\
+      \ ng/L, respectively) but was significantly higher than in the control group\
+      \ (48.1 ng/L, P < .001) (Fig. 4). The PHPT and NPHPT groups had similar calcium\
+      \ variability (within-subject SD [95% CI]: 0.088 [0.079, 0.097] and 0.089 [0.080,\
+      \ 1.000] mmol/L, respectively)."
+    line: "103"
+- id: "phpt_low_phosphate_discriminator_vs_control"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "diagnose_primary_condition"
+  when:
+    all:
+    - param: "serum_calcium_adjusted"
+      op: "gt"
+      value: 2.6
+    - param: "pth_level"
+      op: "gt"
+      value: 65
+    - param: "phosphate"
+      op: "lt"
+      value: 1.12
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "phpt_with_low_phosphate"
+    confidence: 0.8
+  evidence:
+    section: "Results"
+    quote: "Phosphate was significantly lower in the PHPT group compared to the control\
+      \ group."
+    line: "101"
+- id: "fhh_not_ruled_out_without_urine_calcium_blocks_phpt"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "diagnose_primary_condition"
+  when:
+    all:
+    - param: "serum_calcium_adjusted"
+      op: "gt"
+      value: 2.6
+    - param: "pth_level"
+      op: "gt"
+      value: 65
+    - param: "diagnostic_category"
+      op: "eq"
+      value: "hh"
+    none:
+    - param: "urine_calcium_24h"
+      op: "gt"
+      value: 2.5
+  then:
+    subject: "patient"
+    predicate: "clinical_exclusion_alert"
+    value: "fhh_not_ruled_out_missing_urine_ca"
+    confidence: 1.0
+  evidence:
+    section: "Results"
+    quote: "One patient was excluded because FHH could not be ruled out because of\
+      \ lack of urine calcium (S2031)."
+    line: "97"
+- id: "phpt_single_pth_result_blocks_confirmation"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "diagnose_primary_condition"
+  when:
+    all:
+    - param: "number_calcium_measurements"
+      op: "lt"
+      value: 2
+    - param: "pth_level"
+      op: "gt"
+      value: 65
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "insufficient_data_for_phpt_confirmation"
+    confidence: 1.0
+  evidence:
+    section: "Results"
+    quote: "Eight patients were excluded because they had one only result for PTH,\
+      \ and the persistence could not be confirmed, and one patient was excluded for\
+      \ not having at least 2 consistently high calcium measurements."
+    line: "97"
+- id: "nphpt_monitoring_annual_ca_pth_periodic_bmd"
+  modality: "NORMATIVE"
+  priority: 18
+  intent: "monitor_longitudinal_followup"
+  when:
+    all:
+    - param: "diagnostic_category"
+      op: "eq"
+      value: "nphpt"
+  then:
+    subject: "patient"
+    predicate: "monitoring_schedule"
+    value: "annual_ca_pth_bmd_every_1_to_2_years"
+    confidence: 0.9
+  evidence:
+    section: "Results"
+    quote: "The natural history was then studied, using calcium measurements available\
+      \ from January 2013 to the end of July 2018."
+    line: "93"
+- id: "no_primary_diagnosis_normal_biochemical_profile_fallthrough"
+  modality: "INFERENCE"
+  priority: 10
+  intent: "diagnose_primary_condition"
+  when:
+    all:
+    - param: "serum_calcium_adjusted"
+      inRange: "normal"
+    - param: "pth_level"
+      inRange: "normal"
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "normal_biochemical_profile"
+    confidence: 0.9
+  evidence:
+    section: "Results"
+    quote: "In total, 5574 patients were inside the ellipse and were considered \"\
+      normal,\" whereas the rest were outliers and were divided into disease categories\
+      \ using the laboratory reference interval for calcium and PTH (Table 1)."
+    line: "91"
+- id: "proc_nphpt_identification_workflow"
+  modality: "PROCEDURAL"
+  priority: 10
+  intent: "diagnose_primary_condition"
+  trigger:
+    all:
+    - param: "diagnostic_category"
+      op: "eq"
+      value: "nphpt"
+  steps:
+  - step: 1
+    id: "apply_mahalanobis_classification"
+    action: "Apply Mahalanobis distance-based bivariate classification using adjusted\
+      \ calcium and PTH reference intervals to categorize patient into one of ten\
+      \ biochemical categories"
+    capability: "biochemical_classification_engine"
+    dependsOn: []
+    inputs:
+    - "serum_calcium_adjusted"
+    - "pth_level"
+    outputs:
+    - "diagnostic_category"
+    args:
+      method: "mahalanobis_distance_bivariate"
+      reference_intervals: "clinical_reference_intervals"
+    outputMapping:
+      category: "diagnostic_category"
+    requiresApproval: false
+  - step: 2
+    id: "screen_secondary_causes"
+    action: "Evaluate medical records and laboratory data to exclude secondary causes\
+      \ of elevated PTH including vitamin D deficiency (<50 nmol/L), chronic kidney\
+      \ disease (eGFR <60 mL/min/1.73m²), confounding medications (bisphosphonates,\
+      \ anticonvulsants, furosemide), renal transplant history, and other conditions"
+    capability: "secondary_cause_screening"
+    dependsOn:
+    - "apply_mahalanobis_classification"
+    inputs:
+    - "vitamin_d_25oh"
+    - "egfr"
+    - "current_medications"
+    - "renal_transplant_history"
+    - "crohn_disease_history"
+    - "pseudohypoparathyroidism_history"
+    outputs:
+    - "clinical_exclusion_alert"
+    - "secondary_cause_identification"
+    args:
+      vitamin_d_threshold: "50 nmol/L"
+      egfr_threshold: "60 mL/min/1.73m²"
+    outputMapping:
+      exclusion_status: "clinical_exclusion_alert"
+      identified_cause: "secondary_cause_identification"
+    requiresApproval: false
+  - step: 3
+    id: "verify_persistence_criteria"
+    action: "Confirm that normal calcium and elevated PTH were present on at least\
+      \ 2 consecutive occasions per international guidelines, excluding patients with\
+      \ inconsistent PTH results"
+    capability: "biochemical_classification_engine"
+    dependsOn:
+    - "screen_secondary_causes"
+    inputs:
+    - "serum_calcium_adjusted"
+    - "pth_level"
+    - "number_calcium_measurements"
+    outputs:
+    - "diagnostic_verdict"
+    args:
+      minimum_occasions: "2"
+      requirement: "consecutive_confirmation"
+    outputMapping:
+      confirmed_diagnosis: "diagnostic_verdict"
+    requiresApproval: false
+  - step: 4
+    id: "analyze_longitudinal_pattern"
+    action: "Study natural history using all available calcium measurements from index\
+      \ date through end of follow-up period to distinguish persistent normocalcemia\
+      \ from intermittent hypercalcemia patterns"
+    capability: "longitudinal_pattern_analysis"
+    dependsOn:
+    - "verify_persistence_criteria"
+    inputs:
+    - "serum_calcium_adjusted"
+    - "followup_duration_years"
+    - "number_calcium_measurements"
+    - "interval_between_measurements_months"
+    outputs:
+    - "natural_history_pattern"
+    args:
+      analysis_method: "temporal_pattern_detection"
+      patterns_to_detect: "persistent_normocalcemia|intermittent_hypercalcemia"
+    outputMapping:
+      identified_pattern: "natural_history_pattern"
+    requiresApproval: false
+  evidence:
+    section: "Results"
+    quote: "In total, 28 patients initially fulfilled the inclusion criteria for NPHPT\
+      \ (normal calcium, high PTH, both on at least 2 occasions, normal eGFR and vitamin\
+      \ D replete on index day). A careful evaluation of their medical records and\
+      \ their medical history excluded 17 patients (Table 2). The natural history\
+      \ was then studied, using calcium measurements available from January 2013 to\
+      \ the end of July 2018. Two patients were excluded because of PTH inconsistency\
+      \ (S2406 and S3820). Eleven patients were identified as having NPHPT with persistent\
+      \ confirmed results of normal calcium and elevated PTH on at least 2 occasions."
+    line: "93"
+- id: "parat_individual_ca_variability_reclassify_phpt"
+  modality: "INFERENCE"
+  priority: 22
+  intent: "diagnose_primary_condition"
+  when:
+    all:
+    - param: "serum_calcium_adjusted"
+      inRange: "normal"
+    - param: "pth_level"
+      op: "gt"
+      value: 65
+    none:
+    - param: "vitamin_d_25oh"
+      op: "lt"
+      value: 50
+    - param: "egfr"
+      op: "lt"
+      value: 60
+  then:
+    subject: "patient"
+    predicate: "management_pathway"
+    value: "reclassify_as_phpt_per_parat"
+    confidence: 0.8
+  evidence:
+    section: "Discussion (Part 1/3)"
+    quote: "In its consensus statement, it mentioned that the individual variation\
+      \ in total calcium is 4 times narrower than the population reference interval\
+      \ and the interindividual variability. To ensure that a person has normal calcium,\
+      \ we need to know his or her individual range of variability. There is a chance\
+      \ that individuals might have an elevated calcium in comparison with their individual\
+      \ range, but still be within the normal population reference interval for calcium.\
+      \ These patients should probably be characterized as having PHPT and not NPHPT\
+      \ and be followed up and treated accordingly."
+    line: "114"
+- id: "biphasic_course_progression_within_2_years"
+  modality: "REACTIVE"
+  priority: 22
+  intent: "assess_natural_history_pattern"
+  when:
+    all:
+    - param: "diagnostic_category"
+      op: "eq"
+      value: "nphpt"
+    - param: "followup_duration_years"
+      op: "lte"
+      value: 2
+    - param: "serum_calcium_adjusted"
+      op: "gt"
+      value: 2.6
+  then:
+    subject: "patient"
+    predicate: "natural_history_pattern"
+    value: "progressed_to_hypercalcemia_within_2y"
+    confidence: 0.8
+  evidence:
+    section: "Discussion (Part 1/3)"
+    quote: "The group from the Czech Republic followed the 187 patients with NPHPT\
+      \ for 1 to 7 years. Out of them, 151 patients (81%) remained normocalcemic,\
+      \ and 36 (19%) became hypercalcemic; 24 (67%) increased their calcium to high\
+      \ levels within 2 years, 10 (28%) within 2 to 4 years, and 2 (5%) after more\
+      \ than 4 years."
+    line: "112"
+- id: "biphasic_course_progression_2_to_4_years"
+  modality: "REACTIVE"
+  priority: 22
+  intent: "assess_natural_history_pattern"
+  when:
+    all:
+    - param: "diagnostic_category"
+      op: "eq"
+      value: "nphpt"
+    - param: "followup_duration_years"
+      op: "gt"
+      value: 2
+    - param: "followup_duration_years"
+      op: "lte"
+      value: 4
+    - param: "serum_calcium_adjusted"
+      op: "gt"
+      value: 2.6
+  then:
+    subject: "patient"
+    predicate: "natural_history_pattern"
+    value: "progressed_to_hypercalcemia_2_to_4y"
+    confidence: 0.8
+  evidence:
+    section: "Discussion (Part 1/3)"
+    quote: "The group from the Czech Republic followed the 187 patients with NPHPT\
+      \ for 1 to 7 years. Out of them, 151 patients (81%) remained normocalcemic,\
+      \ and 36 (19%) became hypercalcemic; 24 (67%) increased their calcium to high\
+      \ levels within 2 years, 10 (28%) within 2 to 4 years, and 2 (5%) after more\
+      \ than 4 years."
+    line: "112"
+- id: "biphasic_course_progression_beyond_4_years"
+  modality: "REACTIVE"
+  priority: 22
+  intent: "assess_natural_history_pattern"
+  when:
+    all:
+    - param: "diagnostic_category"
+      op: "eq"
+      value: "nphpt"
+    - param: "followup_duration_years"
+      op: "gt"
+      value: 4
+    - param: "serum_calcium_adjusted"
+      op: "gt"
+      value: 2.6
+  then:
+    subject: "patient"
+    predicate: "natural_history_pattern"
+    value: "progressed_to_hypercalcemia_beyond_4y"
+    confidence: 0.8
+  evidence:
+    section: "Discussion (Part 1/3)"
+    quote: "The group from the Czech Republic followed the 187 patients with NPHPT\
+      \ for 1 to 7 years. Out of them, 151 patients (81%) remained normocalcemic,\
+      \ and 36 (19%) became hypercalcemic; 24 (67%) increased their calcium to high\
+      \ levels within 2 years, 10 (28%) within 2 to 4 years, and 2 (5%) after more\
+      \ than 4 years."
+    line: "112"
+- id: "low_baseline_calcium_predicts_normocalcemia_persistence"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_natural_history_pattern"
+  when:
+    all:
+    - param: "diagnostic_category"
+      op: "eq"
+      value: "nphpt"
+    - param: "serum_calcium_adjusted"
+      op: "lt"
+      value: 2.4
+  then:
+    subject: "patient"
+    predicate: "natural_history_pattern"
+    value: "likely_persistent_normocalcemia"
+    confidence: 0.75
+  evidence:
+    section: "Discussion (Part 1/3)"
+    quote: "The mean baseline calcium of patients who remained normocalcemic was significantly\
+      \ lower than the ones that became hypercalcemic (16)."
+    line: "112"
+- id: "higher_baseline_calcium_predicts_progression"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_natural_history_pattern"
+  when:
+    all:
+    - param: "diagnostic_category"
+      op: "eq"
+      value: "nphpt"
+    - param: "serum_calcium_adjusted"
+      op: "gte"
+      value: 2.5
+  then:
+    subject: "patient"
+    predicate: "natural_history_pattern"
+    value: "higher_risk_of_progression"
+    confidence: 0.75
+  evidence:
+    section: "Discussion (Part 1/3)"
+    quote: "The mean baseline calcium of patients who remained normocalcemic was significantly\
+      \ lower than the ones that became hypercalcemic (16)."
+    line: "112"
+- id: "single_measurement_overestimates_nphpt_prevalence"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "diagnose_primary_condition"
+  when:
+    all:
+    - param: "number_calcium_measurements"
+      op: "lt"
+      value: 2
+  then:
+    subject: "patient"
+    predicate: "clinical_exclusion_alert"
+    value: "single_measurement_insufficient_for_nphpt"
+    confidence: 1.0
+  evidence:
+    section: "Discussion (Part 1/3)"
+    quote: "However, we observed in this population that persistent normocalcemia\
+      \ is rarely the case and using a single measurement to identify NPHPT patients\
+      \ can lead to overestimation of its prevalence."
+    line: "106"
+- id: "adenoma_weight_lower_in_nphpt_supports_mild_phpt"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "diagnose_primary_condition"
+  when:
+    all:
+    - param: "diagnostic_category"
+      op: "eq"
+      value: "nphpt"
+    none:
+    - param: "vitamin_d_25oh"
+      op: "lt"
+      value: 50
+    - param: "egfr"
+      op: "lt"
+      value: 60
+  then:
+    subject: "patient"
+    predicate: "secondary_cause_identification"
+    value: "nphpt_lower_adenoma_weight_vs_phpt"
+    confidence: 0.75
+  evidence:
+    section: "Discussion (Part 1/3)"
+    quote: "Most studies report that the average adenoma weight was lower in the NPHPT\
+      \ group compared to the PHPT group of patients (31, 35, 38)."
+    line: "116"
+- id: "intermittent_ca_variability_drives_nphpt_phpt_overlap"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_natural_history_pattern"
+  when:
+    all:
+    - param: "diagnostic_category"
+      op: "eq"
+      value: "nphpt"
+    - param: "within_subject_sd_calcium"
+      op: "gt"
+      value: 0.08
+  then:
+    subject: "patient"
+    predicate: "natural_history_pattern"
+    value: "high_ca_variability_intermittent_episodes"
+    confidence: 0.8
+  evidence:
+    section: "Discussion (Part 1/3)"
+    quote: "The intermittent nature of serum calcium both in NPHPT and PHPT results\
+      \ from the relatively high variability of serum calcium in all patient groups."
+    line: "106"
+- id: "nphpt_pathology_similar_to_phpt_supports_variant_model"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "diagnose_primary_condition"
+  when:
+    all:
+    - param: "diagnostic_category"
+      op: "eq"
+      value: "nphpt"
+    none:
+    - param: "vitamin_d_25oh"
+      op: "lt"
+      value: 50
+    - param: "egfr"
+      op: "lt"
+      value: 60
+  then:
+    subject: "patient"
+    predicate: "secondary_cause_identification"
+    value: "nphpt_pathology_similar_to_phpt"
+    confidence: 0.8
+  evidence:
+    section: "Discussion (Part 1/3)"
+    quote: "Our hypothesis is supported by the fact that the underlying pathology\
+      \ of NPHPT seems to be similar to PHPT."
+    line: "116"
+- id: "no_progression_to_persistent_hypercalcemia_observed"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_natural_history_pattern"
+  when:
+    all:
+    - param: "diagnostic_category"
+      op: "eq"
+      value: "nphpt"
+    - param: "calcium_persistence_status"
+      op: "eq"
+      value: "persistent_normocalcemia"
+  then:
+    subject: "patient"
+    predicate: "natural_history_pattern"
+    value: "no_progression_to_persistent_hypercalcemia"
+    confidence: 0.85
+  evidence:
+    section: "Discussion (Part 1/3)"
+    quote: "None of our patients progressed to persistent hypercalcemia; the patterns\
+      \ observed were either persistent normocalcemia or intermittent hypercalcemia."
+    line: "116"
+- id: "persistent_normocalcemia_patients_fail_other_guideline_criteria"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "diagnose_primary_condition"
+  when:
+    all:
+    - param: "calcium_persistence_status"
+      op: "eq"
+      value: "persistent_normocalcemia"
+    - param: "pth_level"
+      op: "lte"
+      value: 65
+  then:
+    subject: "patient"
+    predicate: "clinical_exclusion_alert"
+    value: "fails_full_international_guideline_criteria"
+    confidence: 0.9
+  evidence:
+    section: "Discussion (Part 1/3)"
+    quote: "The 4 patients with persistent normocalcemia did not fulfill all the other\
+      \ criteria according to the international guidelines."
+    line: "116"
+- id: "casr_s_allele_elevates_pth_in_nphpt"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "diagnose_primary_condition"
+  when:
+    all:
+    - param: "diagnostic_category"
+      op: "eq"
+      value: "nphpt"
+    - param: "calcium_sensing_receptor_genotype"
+      op: "ne"
+      value: "wild_type_a986a"
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "nphpt_casr_s_allele_higher_pth"
+    confidence: 0.75
+  evidence:
+    section: "Discussion (Part 2/3)"
+    quote: "Seventeen NPHPT patients were S allele carriers. In these patients, the\
+      \ S allele was associated with significantly higher levels of serum-intact PTH\
+      \ (P = .024) after adjusting for factors such as vitamin D and calcium concentrations."
+    line: "118"
+- id: "casr_s_allele_no_association_in_phpt"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "diagnose_primary_condition"
+  when:
+    all:
+    - param: "diagnostic_category"
+      op: "eq"
+      value: "phpt"
+    - param: "calcium_sensing_receptor_genotype"
+      op: "ne"
+      value: "wild_type_a986a"
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "phpt_casr_s_allele_no_significant_association"
+    confidence: 0.75
+  evidence:
+    section: "Discussion (Part 2/3)"
+    quote: "There was no association with the S allele in PHPT patients (39)."
+    line: "118"
+- id: "intermittent_hypercalcemia_complicates_surgical_decision"
+  modality: "NORMATIVE"
+  priority: 18
+  intent: "determine_management_pathway"
+  when:
+    all:
+    - param: "calcium_persistence_status"
+      op: "eq"
+      value: "intermittent_hypercalcemia"
+  then:
+    subject: "patient"
+    predicate: "management_pathway"
+    value: "caution_before_surgery_intermittent_ca"
+    confidence: 0.85
+  evidence:
+    section: "Discussion (Part 2/3)"
+    quote: "However, a majority of these patients have intermittent hypercalcemia;\
+      \ the subsequent results might be confusing both for the care provider and the\
+      \ patient as to whether surgery would be recommended."
+    line: "122"
+- id: "progression_to_hypercalcemia_triggers_phpt_treatment_guidelines"
+  modality: "REACTIVE"
+  priority: 22
+  intent: "determine_management_pathway"
+  when:
+    all:
+    - param: "calcium_persistence_status"
+      op: "eq"
+      value: "persistent_hypercalcemia"
+  then:
+    subject: "patient"
+    predicate: "therapy_recommendation"
+    value: "treat_per_asymptomatic_phpt_guidelines"
+    confidence: 0.9
+  evidence:
+    section: "Discussion (Part 2/3)"
+    quote: "If there is a progression to hypercalcemia, patients should be treated\
+      \ according to the guidelines on asymptomatic PHPT (40)."
+    line: "122"
+- id: "age_related_pth_increase_overdiagnosis_risk"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "diagnose_primary_condition"
+  when:
+    all:
+    - param: "pth_level"
+      op: "gt"
+      value: 65
+    - param: "serum_calcium_adjusted"
+      op: "gte"
+      value: 2.2
+    - param: "serum_calcium_adjusted"
+      op: "lte"
+      value: 2.6
+    - param: "age"
+      op: "gte"
+      value: 65
+    none:
+    - param: "vitamin_d_25oh"
+      op: "lt"
+      value: 50
+    - param: "egfr"
+      op: "lt"
+      value: 60
+  then:
+    subject: "patient"
+    predicate: "clinical_exclusion_alert"
+    value: "possible_age_related_pth_elevation_overdiagnosis"
+    confidence: 0.78
+  evidence:
+    section: "Discussion (Part 2/3)"
+    quote: "By using the current reference interval in everyday practice, we are probably\
+      \ overdiagnosing NPHPT and may be subjecting older individuals to unnecessary\
+      \ testing."
+    line: "124"
+- id: "age_adjusted_pth_reference_interval_recommended"
+  modality: "NORMATIVE"
+  priority: 17
+  intent: "diagnose_primary_condition"
+  when:
+    all:
+    - param: "pth_level"
+      op: "gt"
+      value: 65
+    - param: "serum_calcium_adjusted"
+      op: "gte"
+      value: 2.2
+    - param: "serum_calcium_adjusted"
+      op: "lte"
+      value: 2.6
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "consider_age_adjusted_pth_reference_interval"
+    confidence: 0.78
+  evidence:
+    section: "Discussion (Part 2/3)"
+    quote: "It has been previously suggested that age-related PTH reference intervals\
+      \ should be established (2). Our study supports this statement."
+    line: "124"
+- id: "nphpt_definition_prior_study_ca_below_2_55_mmol_l"
+  modality: "AXIOM"
+  priority: 28
+  intent: "diagnose_primary_condition"
+  when:
+    all:
+    - param: "serum_calcium_adjusted"
+      op: "lt"
+      value: 2.55
+    - param: "pth_level"
+      op: "gt"
+      value: 65
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "nphpt_alt_definition_ca_below_2_55"
+    confidence: 0.75
+  evidence:
+    section: "Discussion (Part 2/3)"
+    quote: "In this study (6), the definition of NPHPT was every measurement of calcium\
+      \ being less than 10.2 mg/dL (2.55 mmol/L), and only 1.1% of the patients fulfilled\
+      \ this criterion."
+    line: "120"
+- id: "proc_nphpt_monitoring_protocol_workflow"
+  modality: "PROCEDURAL"
+  priority: 10
+  intent: "monitor_longitudinal_followup"
+  trigger:
+    all:
+    - param: "diagnostic_category"
+      op: "eq"
+      value: "nphpt"
+  steps:
+  - step: 1
+    id: "schedule_annual_calcium_pth_testing"
+    action: "Schedule serum albumin-adjusted calcium and intact PTH measurements at\
+      \ 12-month intervals per international guidelines for NPHPT surveillance."
+    capability: "monitoring_protocol_generator"
+    dependsOn: []
+    inputs:
+    - "serum_calcium_adjusted"
+    - "pth_level"
+    - "diagnostic_date"
+    outputs:
+    - "monitoring_schedule"
+    args:
+      test_type: "albumin_adjusted_calcium_and_intact_pth"
+      interval_months: 12
+      guideline_source: "international_guidelines_NPHPT_monitoring"
+    outputMapping:
+      next_calcium_pth_due_date: "last_calcium_measurement"
+      monitoring_interval_months: "monitoring_interval_months"
+    requiresApproval: false
+  - step: 2
+    id: "schedule_periodic_bmd_assessment"
+    action: "Schedule dual-energy X-ray absorptiometry (DXA) bone mineral density\
+      \ measurement of lumbar spine and femoral neck every 1–2 years per international\
+      \ guidelines."
+    capability: "monitoring_protocol_generator"
+    dependsOn: []
+    inputs:
+    - "bmd_t_score_spine"
+    - "bmd_t_score_femoral_neck"
+    - "diagnostic_date"
+    outputs:
+    - "monitoring_schedule"
+    args:
+      scan_type: "DXA_lumbar_spine_and_femoral_neck"
+      interval_years_min: 1
+      interval_years_max: 2
+      lsc_threshold_pct: 4.5
+    outputMapping:
+      next_bmd_due_date: "last_bmd_measurement"
+      bmd_monitoring_interval_years: "bmd_monitoring_interval_years"
+    requiresApproval: false
+  - step: 3
+    id: "detect_progression_to_hypercalcemia"
+    action: "Evaluate serial adjusted calcium results from annual testing to detect\
+      \ progression from normocalcemia to persistent hypercalcemia (>2.60 mmol/L).\
+      \ Flag intermittent vs persistent elevation distinctly."
+    capability: "longitudinal_pattern_analysis"
+    dependsOn:
+    - "schedule_annual_calcium_pth_testing"
+    inputs:
+    - "serum_calcium_adjusted"
+    - "number_calcium_measurements"
+    - "followup_duration_years"
+    outputs:
+    - "natural_history_pattern"
+    args:
+      hypercalcemia_threshold_mmol_l: 2.6
+      pattern_types: "intermittent_vs_persistent_hypercalcemia"
+    outputMapping:
+      calcium_pattern_detected: "natural_history_pattern"
+    requiresApproval: false
+  - step: 4
+    id: "route_to_phpt_treatment_if_hypercalcemic"
+    action: "If persistent hypercalcemia is confirmed across consecutive measurements,\
+      \ route patient to treatment pathway per international guidelines on asymptomatic\
+      \ primary hyperparathyroidism. If only intermittent hypercalcemia detected,\
+      \ exercise caution before recommending surgery and continue observation."
+    capability: "guideline_based_routing"
+    dependsOn:
+    - "detect_progression_to_hypercalcemia"
+    inputs:
+    - "natural_history_pattern"
+    - "symptom_status"
+    - "age"
+    - "comorbidities"
+    outputs:
+    - "management_pathway"
+    - "therapy_recommendation"
+    args:
+      persistent_hypercalcemia_action: "treat_per_asymptomatic_PHPT_guidelines"
+      intermittent_hypercalcemia_action: "caution_before_surgery_continue_observation"
+      guideline_source: "fourth_international_workshop_asymptomatic_PHPT"
+    outputMapping:
+      recommended_management_route: "management_pathway"
+      specific_therapeutic_action: "therapy_recommendation"
+    requiresApproval: true
+  evidence:
+    section: "Discussion (Part 2/3)"
+    quote: "According to the international guidelines, calcium and PTH should be tested\
+      \ every year, whereas a BMD check should be performed every 1 to 2 years. If\
+      \ there is a progression to hypercalcemia, patients should be treated according\
+      \ to the guidelines on asymptomatic PHPT (40). However, a majority of these\
+      \ patients have intermittent hypercalcemia; the subsequent results might be\
+      \ confusing both for the care provider and the patient as to whether surgery\
+      \ would be recommended."
+    line: "122"
+- id: "vitamin_d_borderline_zone_overdiagnosis_risk"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "exclude_secondary_causes"
+  when:
+    all:
+    - param: "vitamin_d_25oh"
+      op: "gte"
+      value: 50
+    - param: "vitamin_d_25oh"
+      op: "lt"
+      value: 75
+  then:
+    subject: "patient"
+    predicate: "clinical_exclusion_alert"
+    value: "borderline_vitd_possible_overdiagnosis_nphpt"
+    confidence: 0.8
+  evidence:
+    section: "Discussion (Part 3/3)"
+    quote: "We have used a 25(OH)D threshold of 50 nmol/L for identifying high PTH\
+      \ due to D deficiency, but the cross-sectional data indicate that values between\
+      \ 50 and 75 nmol/L might be associated with slight elevations of PTH, thus resulting\
+      \ in overdiagnosis of NPHPT."
+    line: "126"
+- id: "higher_vitd_cutoff_75_recommended_by_researchers"
+  modality: "NORMATIVE"
+  priority: 17
+  intent: "exclude_secondary_causes"
+  when:
+    all:
+    - param: "vitamin_d_25oh"
+      op: "gte"
+      value: 50
+    - param: "vitamin_d_25oh"
+      op: "lt"
+      value: 75
+  then:
+    subject: "patient"
+    predicate: "secondary_cause_identification"
+    value: "consider_higher_vitd_cutoff_75_nmol_l"
+    confidence: 0.78
+  evidence:
+    section: "Discussion (Part 3/3)"
+    quote: "Many researchers recommend using a higher cutoff of 75 nmol/L."
+    line: "126"
+- id: "ckd_epi_accuracy_impact_egfr_50_to_60"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "exclude_secondary_causes"
+  when:
+    all:
+    - param: "egfr"
+      op: "gte"
+      value: 50
+    - param: "egfr"
+      op: "lte"
+      value: 60
+  then:
+    subject: "patient"
+    predicate: "secondary_cause_identification"
+    value: "ckd_epi_may_improve_accuracy_borderline_egfr"
+    confidence: 0.75
+  evidence:
+    section: "Discussion (Part 3/3)"
+    quote: "The impact of implementing the CKD-EPI equation is that it may have improved\
+      \ the accuracy in patients with an eGFR of 50 to 60 mL/min/1.73 m2 and might\
+      \ have resulted in fewer people being clustered as CKD."
+    line: "126"
+- id: "normoparathyroid_hypercalcemia_progression_to_phpt"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_natural_history_pattern"
+  when:
+    all:
+    - param: "diagnostic_category"
+      op: "eq"
+      value: "normoparathyroid_hypercalcemia"
+  then:
+    subject: "patient"
+    predicate: "natural_history_pattern"
+    value: "risk_of_progression_to_phpt"
+    confidence: 0.75
+  evidence:
+    section: "Discussion (Part 3/3)"
+    quote: "Another group that is mentioned in this cohort, is the normoparathyroid\
+      \ hypercalcemia one. These patients were previously been described to progress\
+      \ to PHPT (42)."
+    line: "130"
+- id: "nphpt_average_calcium_definition_proposal"
+  modality: "NORMATIVE"
+  priority: 17
+  intent: "diagnose_primary_condition"
+  when:
+    all:
+    - param: "pth_level"
+      op: "gt"
+      value: 65
+    - param: "serum_calcium_adjusted"
+      inRange: "normal"
+    none:
+    - param: "vitamin_d_25oh"
+      op: "lt"
+      value: 50
+    - param: "egfr"
+      op: "lt"
+      value: 60
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "nphpt_avg_ca_within_normal_limits"
+    confidence: 0.8
+  evidence:
+    section: "Discussion (Part 3/3)"
+    quote: "We suggest that the definition be revisited and NPHPT be defined as having\
+      \ the average calcium within normal limits and not persistently normal, at least\
+      \ in a research setting."
+    line: "136"
+- id: "phpt_average_calcium_definition_proposal"
+  modality: "NORMATIVE"
+  priority: 17
+  intent: "diagnose_primary_condition"
+  when:
+    all:
+    - param: "pth_level"
+      op: "gt"
+      value: 65
+    - param: "serum_calcium_adjusted"
+      op: "gt"
+      value: 2.6
+    none:
+    - param: "vitamin_d_25oh"
+      op: "lt"
+      value: 50
+    - param: "egfr"
+      op: "lt"
+      value: 60
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "phpt_avg_ca_above_normal_limits"
+    confidence: 0.8
+  evidence:
+    section: "Discussion (Part 3/3)"
+    quote: "Using the same approach, PHPT should be considered as having a high average\
+      \ calcium."
+    line: "132"
+- id: "surgery_requires_persistent_hypercalcemia_confirmation"
+  modality: "NORMATIVE"
+  priority: 18
+  intent: "determine_management_pathway"
+  when:
+    all:
+    - param: "diagnostic_category"
+      op: "eq"
+      value: "nphpt"
+    - param: "calcium_persistence_status"
+      op: "eq"
+      value: "intermittent_hypercalcemia"
+  then:
+    subject: "patient"
+    predicate: "therapy_recommendation"
+    value: "confirm_persistent_hypercalcemia_before_surgery"
+    confidence: 0.9
+  evidence:
+    section: "Discussion (Part 3/3)"
     quote: "Subsequent hypercalcemia in these patients should be treated with caution,\
       \ and any decisions for surgery should be made after persistently high levels\
       \ of calcium have been confirmed."
-    section: "Discussion"
     line: "136"
-  id: "recommend_defer_surgery_for_intermittent_hypercalcemia"
-  intent: "assess_secondary_osteoporosis_workup"
+- id: "continuous_observation_for_nphpt_conclusive_recommendation"
   modality: "NORMATIVE"
-  priority: 10
-  then:
-    confidence: 1
-    predicate: "management_recommendation"
-    subject: "patient"
-    value: "confirm_persistent_hypercalcemia_before_parathyroid_surgery"
+  priority: 18
+  intent: "determine_management_pathway"
   when:
     all:
-    - op: "eq"
-      param: "follow_up_calcium_pattern"
+    - param: "pth_level"
+      op: "gt"
+      value: 65
+    - param: "serum_calcium_adjusted"
+      inRange: "normal"
+    none:
+    - param: "vitamin_d_25oh"
+      op: "lt"
+      value: 50
+    - param: "egfr"
+      op: "lt"
+      value: 60
+    - param: "current_medications"
+      op: "ne"
+      value: "none_affecting_ca_pth"
+    - param: "number_calcium_measurements"
+      op: "lt"
+      value: 2
+  then:
+    subject: "patient"
+    predicate: "management_pathway"
+    value: "continuous_observation_for_persistent_hpt"
+    confidence: 0.9
+  evidence:
+    section: "Discussion (Part 3/3)"
+    quote: "Our recommendation for managing a patient with high PTH and normal calcium\
+      \ is continuous observation for the development of persistent hypercalcemic\
+      \ hyperparathyroidism."
+    line: "136"
+- id: "nphpt_as_phpt_variant_best_clinical_practice"
+  modality: "NORMATIVE"
+  priority: 18
+  intent: "determine_management_pathway"
+  when:
+    all:
+    - param: "diagnostic_category"
+      op: "eq"
+      value: "nphpt"
+    none:
+    - param: "vitamin_d_25oh"
+      op: "lt"
+      value: 50
+    - param: "egfr"
+      op: "lt"
+      value: 60
+  then:
+    subject: "patient"
+    predicate: "management_pathway"
+    value: "treat_as_mild_phpt_per_parat_consensus"
+    confidence: 0.85
+  evidence:
+    section: "Discussion (Part 3/3)"
+    quote: "Another way forward would be to consider NPHPT as a variant of PHPT and\
+      \ follow-up and treat according to the current guidelines as suggested in the\
+      \ consensus statement of the first PARAT. This is supported by many studies\
+      \ in the literature showing similar characteristics from these 2 groups of patients.\
+      \ It is also supported by the fact that the underlying pathology of NPHPT seems\
+      \ to be similar to PHPT. We believe, based on the results from this study, that\
+      \ this is the best approach to follow in clinical practice."
+    line: "134"
+- id: "age_adjusted_pth_may_eliminate_nphpt_diagnosis"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "diagnose_primary_condition"
+  when:
+    all:
+    - param: "pth_level"
+      op: "gt"
+      value: 65
+    - param: "serum_calcium_adjusted"
+      inRange: "normal"
+    - param: "age"
+      op: "gte"
+      value: 65
+    none:
+    - param: "vitamin_d_25oh"
+      op: "lt"
+      value: 50
+    - param: "egfr"
+      op: "lt"
+      value: 60
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "nphpt_may_not_exist_with_age_adjusted_pth"
+    confidence: 0.75
+  evidence:
+    section: "Discussion (Part 3/3)"
+    quote: "If we adjust the reference interval for PTH for age and use the current\
+      \ definition, NPHPT may not exist, as shown in this study."
+    line: "132"
+- id: "no_surgical_indication_intermittent_hypercalcemia_only"
+  modality: "NORMATIVE"
+  priority: 15
+  intent: "determine_management_pathway"
+  when:
+    all:
+    - param: "calcium_persistence_status"
+      op: "eq"
       value: "intermittent_hypercalcemia"
-- evidence:
-    quote: "If there is a progression to hypercalcemia, patients should be treated\
-      \ according to the guidelines on asymptomatic PHPT (40)."
-    section: "Discussion"
-    line: "122"
-  id: "recommend_asymptomatic_phpt_guideline_management"
-  intent: "differentiate_phpt_from_fhh"
-  modality: "NORMATIVE"
-  priority: 10
+    none:
+    - param: "calcium_persistence_status"
+      op: "eq"
+      value: "persistent_hypercalcemia"
   then:
-    confidence: 1
-    predicate: "management_recommendation"
     subject: "patient"
-    value: "manage_per_asymptomatic_phpt_guidelines"
+    predicate: "therapy_recommendation"
+    value: "no_surgery_intermittent_ca_only"
+    confidence: 0.85
+  evidence:
+    section: "Discussion (Part 3/3)"
+    quote: "Subsequent hypercalcemia in these patients should be treated with caution,\
+      \ and any decisions for surgery should be made after persistently high levels\
+      \ of calcium have been confirmed."
+    line: "136"
+- id: "persistent_normocalcemia_fails_consistent_vitd_or_egfr"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "diagnose_primary_condition"
   when:
     all:
-    - op: "eq"
-      param: "follow_up_calcium_pattern"
-      value: "persistent_hypercalcemia"
+    - param: "calcium_persistence_status"
+      op: "eq"
+      value: "persistent_normocalcemia"
+    any:
+    - param: "vitamin_d_25oh"
+      op: "lt"
+      value: 50
+    - param: "egfr"
+      op: "lt"
+      value: 60
+  then:
+    subject: "patient"
+    predicate: "clinical_exclusion_alert"
+    value: "inconsistent_vitd_or_egfr_blocks_strict_nphpt"
+    confidence: 0.95
+  evidence:
+    section: "Extracted Figure & Algorithm Captions / Figure 3"
+    quote: "However, only 2 patients (S0227 and S1620) had consistently high PTH.\
+      \ These patients were not consistently vitamin D replete and/or did not have\
+      \ consistently normal eGFR."
+    line: "148"
+- id: "nphpt_vs_secondary_hpt_split_by_vitd_egfr_figure1"
+  modality: "AXIOM"
+  priority: 28
+  intent: "exclude_secondary_causes"
+  when:
+    all:
+    - param: "serum_calcium_adjusted"
+      op: "gte"
+      value: 2.2
+    - param: "serum_calcium_adjusted"
+      op: "lte"
+      value: 2.6
+    - param: "pth_level"
+      op: "gt"
+      value: 65
+    any:
+    - param: "vitamin_d_25oh"
+      op: "lt"
+      value: 50
+    - param: "egfr"
+      op: "lt"
+      value: 60
+  then:
+    subject: "patient"
+    predicate: "secondary_cause_identification"
+    value: "secondary_hpt_not_nphpt_per_figure1_split"
+    confidence: 0.95
+  evidence:
+    section: "Extracted Figure & Algorithm Captions / Figure 1"
+    quote: "The white area includes patients with normal adjusted calcium and high\
+      \ PTH (n = 265); these were either potentially NPHPT patients (given that 25[OH]D\
+      \ ≥ 50 nmol/L and estimated glomerular filtration rate [eGFR] ≥ 60 mL/min/1.73\
+      \ m2) or secondary hyperparathyroidism patients (given that 25[OH]D < 50 nmol/L\
+      \ and/or eGFR < 60 mL/min/1.73 m2)."
+    line: "144"
+- id: "mean_calcium_reclassification_figure5_supports_variant_model"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "diagnose_primary_condition"
+  when:
+    all:
+    - param: "diagnostic_category"
+      op: "eq"
+      value: "nphpt"
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "reclassified_as_nphpt_using_mean_calcium"
+    confidence: 0.8
+  evidence:
+    section: "Extracted Figure & Algorithm Captions / Figure 5"
+    quote: "This figure shows that if the mean calcium was used to define the different\
+      \ groups, all but one patient in the left graph would be classified as NPHPT\
+      \ and all but one patient in the right graph would be classified as PHPT."
+    line: "152"
+- id: "exclude_pseudohypoparathyroidism_blocks_nphpt"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "exclude_secondary_causes"
+  when:
+    all:
+    - param: "pseudohypoparathyroidism_history"
+      op: "eq"
+      value: true
+      subject: "patient"
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "excluded_pseudohypoparathyroidism"
+  evidence:
+    section: "Table 2"
+    quote: "| S0449 | 65 | F | Excluded—treated pseudohypoparathyroidism |  |  |"
+    line: "175"
+- id: "exclude_crohn_disease_blocks_nphpt"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "exclude_secondary_causes"
+  when:
+    all:
+    - param: "crohn_disease_history"
+      op: "eq"
+      value: true
+      subject: "patient"
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "excluded_crohn_disease_malabsorption"
+  evidence:
+    section: "Table 2"
+    quote: "| S2654 | 88 | F | Excluded—Crohn— bisphosphonates—furosemide |  |  |"
+    line: "187"
+- id: "exclude_furosemide_blocks_nphpt"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "exclude_secondary_causes"
+  when:
+    any:
+    - param: "current_medications"
+      op: "contains"
+      value: "furosemide"
+      subject: "patient"
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "excluded_medication_effect_furosemide"
+  evidence:
+    section: "Table 2"
+    quote: "| S5408 | 82 | F | Excluded—furosemide |  |  |"
+    line: "200"
