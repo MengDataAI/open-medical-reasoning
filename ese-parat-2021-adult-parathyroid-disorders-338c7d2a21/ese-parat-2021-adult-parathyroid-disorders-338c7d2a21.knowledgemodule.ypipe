@@ -6,7 +6,7 @@
 # Source Copyright: © The authors
 # Source Attribution: Jens Bollerslev, Lars Rejnmark, Alexandra Zahn et al.. European expert consensus on practical management of specific aspects of parathyroid disorders in adults and in pregnancy: recommendations of the ESE Educational Program of Parathyroid Disorders (PARAT 2021). European Journal of Endocrinology (2022). DOI: 10.1530/EJE-21-1044. License: CC-BY-4.0
 # Modifications: Adapted and symbolized into structured YPipe KnowledgeModule artifacts from the upstream source (see ./NOTICE).
-# Extraction Model: internal (provider: Test extraction, extractor: v2.0.0)
+# Extraction Model: qwen4-35b-a3b (provider: alibaba-cloud, visionModel: gemini-4-neon-medium, extractor: v2.0.0)
 # License Details: Module: ./LICENSE, ./NOTICE, ./ese-parat-2021-adult-parathyroid-disorders-338c7d2a21.provenance.ypipe, ./README.md, ./structureddetails.md | Repo root: ../LICENSE, ../NOTICE, ../LICENSES/CC-BY-4.0.txt
 # Acquisition Sources: https://pubmed.ncbi.nlm.nih.gov/34863037/ , https://pmc.ncbi.nlm.nih.gov/articles/PMC8789028/ , https://openalex.org/W4200018189 , https://biblio.ugent.be/publication/8745159/file/8745172.pdf
 # yaml-language-server: $schema=https://ypipe.com/schema/knowledgemodule/knowledgemodule.schema.json
@@ -25,259 +25,42 @@ spec:
   knowledgeModuleId: "2ea47de1-d8a2-4da8-b91f-0e316a21acf1"
   documentType: "practice_guideline"
   primarySubject: "patient"
-  label: "ESE PARAT 2021 Consensus: Adult Primary Hyperparathyroidism and Chronic\
-    \ Hypoparathyroidism"
-  description: "European Society of Endocrinology (ESE) PARAT 2021 expert consensus\
-    \ recommendations for adult primary hyperparathyroidism (PHPT) and chronic hypoparathyroidism\
-    \ (HypoPT). Covers differential diagnosis of familial hypocalciuric hypercalcemia\
-    \ (FHH), diagnostic exclusion criteria for normocalcemic PHPT, management of persistent\
-    \ and recurrent PHPT, post-parathyroidectomy hungry bone syndrome, prediction\
-    \ and acute management of post-surgical HypoPT, and first-line, second-line, biochemical,\
-    \ and imaging surveillance strategies in chronic HypoPT."
-  metaDescription: "ESE PARAT 2021 consensus rules for adult PHPT, FHH differentiation,\
-    \ normocalcemic and recurrent PHPT, hungry bone syndrome, and chronic hypoparathyroidism."
-  summary: "This module encodes the ESE PARAT 2021 European expert consensus on adult\
-    \ primary hyperparathyroidism and chronic hypoparathyroidism into deterministic\
-    \ clinical rules. It operationalizes quantitative cutoffs for FHH screening (CCCR\
-    \ <0.01, PTH >2x ULN), secondary HPT exclusions for normocalcemic PHPT (25(OH)D\
-    \ <30 ng/mL, eGFR <60, sex- and weight-adjusted calciuria), post-PTX recurrence\
-    \ (>=6 months) and hungry bone syndrome differentiation, POD1 PTH prediction (<5.5\
-    \ vs >10 pg/mL; >70% drop), emergency IV calcium thresholds (<1.8 mmol/L total\
-    \ or <0.9 mmol/L ionized Ca), and second-line chronic HypoPT therapy criteria\
-    \ (>2.5 g/day elemental calcium or end-organ complications)."
+  label: "European Expert Consensus on Practical Management of Parathyroid Disorders\
+    \ in Adults and in Pregnancy (PARAT 2021)"
+  description: "ESE expert consensus providing recommendations for diagnosis and management\
+    \ of primary hyperparathyroidism (PHPT), chronic hypoparathyroidism (HypoPT),\
+    \ and parathyroid disorders during pregnancy and lactation. Key diagnostic cutoffs\
+    \ include PTH >2-fold ULN suggestive of PHPT over FHH, CCCR <0.01 as an FHH screening\
+    \ tool with limited sensitivity/specificity, and albumin-adjusted calcium >2.85\
+    \ mmol/L triggering second-trimester surgery in pregnant PHPT patients. Therapeutic\
+    \ pathways encompass active vitamin D analogs and calcium supplements as first-line\
+    \ HypoPT treatment, rhPTH(1-84) or teriparatide as second-line, and minimally\
+    \ invasive PTX with intraoperative PTH monitoring as preferred surgical approach.\
+    \ Monitoring rules specify calcium every 3-6 months at steady state for HypoPT,\
+    \ annual calcium checks after successful PHPT surgery, and biweekly ionized calcium\
+    \ measurements in newborns of mothers with parathyroid disorders."
   domain: "medicine"
   areas:
   - "endocrinology/hyperparathyroidism"
   - "endocrinology/hypoparathyroidism"
-  - "surgery/endocrine-surgery"
-  - "nephrology/mineral-metabolism"
-  - "endocrinology/parathyroid-disorders"
-  - "obstetrics/maternal-fetal-medicine"
+  - "endocrinology/pregnancy"
   keywords:
   - "primary hyperparathyroidism"
+  - "hypoparathyroidism"
   - "familial hypocalciuric hypercalcemia"
-  - "normocalcemic primary hyperparathyroidism"
-  - "recurrent hyperparathyroidism"
-  - "chronic hypoparathyroidism"
-  - "hungry bone syndrome"
-  - "calcium creatinine clearance ratio"
-  - "parathyroidectomy"
-  - "serum calcium"
-  - "parathyroid hormone"
-  - "active vitamin D analogs"
-  - "recombinant human PTH"
+  - "normocalcemic PHPT"
+  - "recurrent PHPT"
   - "pregnancy"
   - "lactation"
-  - "neonatal hypocalcemia"
-  - "renal ultrasound"
-  - "basal ganglia calcification"
-  - "ionized calcium"
-  - "albumin-adjusted calcium"
-  - "PTH analogs"
-  - "hydrochlorothiazide"
-  - "cinacalcet"
-  - "ESE PARAT 2021"
+  - "parathyroidectomy"
+  - "PTH replacement therapy"
+  - "hungry bone syndrome"
+  - "calcium metabolism"
+  - "vitamin D"
   grounding:
     schemaOrgTypes:
     - "https://schema.org/MedicalGuideline"
     - "https://schema.org/MedicalScholarlyArticle"
-  diagnoses:
-  - id: "primary_hyperparathyroidism"
-    label: "Primary Hyperparathyroidism (PHPT)"
-    role: "primary"
-    criteriaSummary: "Hypercalcemia with elevated or unsuppressed PTH (PTH >2-fold\
-      \ ULN favors PHPT over FHH); surgery is the only curative treatment, with cure\
-      \ defined as normocalcemia lasting at least 6 months post-parathyroidectomy."
-    keyParameters:
-    - "calcium_status"
-    - "pth_status"
-    - "pth_uln_ratio"
-    - "cccr"
-  - id: "familial_hypocalciuric_hypercalcemia"
-    label: "Familial Hypocalciuric Hypercalcemia (FHH)"
-    role: "differential_exclusion"
-    criteriaSummary: "Autosomal dominant CASR, GNA11, or AP2S1 loss-of-function disorder\
-      \ causing lifelong non-progressive hypercalcemia, family penetrance >90%, normal\
-      \ or mildly elevated PTH, and screening CCCR <0.01 (after >=7 days thiazide\
-      \ washout); confirmed by germline genetic testing (negative in >25% of clinical\
-      \ cases); surgery is not indicated."
-    keyParameters:
-    - "calcium_status"
-    - "cccr"
-    - "thiazide_withheld_days"
-    - "family_history_hypercalcemia"
-    - "lifelong_non_progressive_hypercalcemia"
-    - "fhh_genetic_test_result"
-  - id: "normocalcemic_phpt"
-    label: "Normocalcemic Primary Hyperparathyroidism"
-    role: "subtype"
-    criteriaSummary: "Persistently (>3 months) elevated PTH with consistently normal\
-      \ total, albumin-adjusted, and/or ionized calcium on serial measurements after\
-      \ excluding all causes of secondary hyperparathyroidism."
-    keyParameters:
-    - "calcium_status"
-    - "pth_status"
-    - "pth_elevation_duration_months"
-    - "serum_25_oh_d_ng_ml"
-    - "egfr_ml_min_1_73m2"
-  - id: "secondary_hyperparathyroidism"
-    label: "Secondary Hyperparathyroidism"
-    role: "differential_exclusion"
-    criteriaSummary: "Elevated PTH with normal calcium caused by vitamin D deficiency\
-      \ (25(OH)D <30 ng/mL / 75 nmol/L), low dietary calcium intake (<1000-1200 mg/day),\
-      \ renal hypercalciuria (>250 mg/24h females, >300 mg/24h males, or >4 mg/kg/24h),\
-      \ renal insufficiency (eGFR <60 mL/min/1.73m2), GI malabsorption, PTH-elevating\
-      \ medications, or phosphate metabolism disorders."
-    keyParameters:
-    - "serum_25_oh_d_ng_ml"
-    - "dietary_calcium_intake_mg_day"
-    - "urine_calcium_24h_mg"
-    - "urine_calcium_24h_mg_kg"
-    - "egfr_ml_min_1_73m2"
-    - "has_gi_malabsorption"
-    - "on_pth_elevating_medication"
-    - "has_phosphate_disorder"
-  - id: "persistent_phpt"
-    label: "Persistent Primary Hyperparathyroidism"
-    role: "complication"
-    criteriaSummary: "Hypercalcemia occurring within 6 months following parathyroidectomy."
-    keyParameters:
-    - "calcium_status"
-    - "months_post_surgery"
-  - id: "recurrent_phpt"
-    label: "Recurrent Primary Hyperparathyroidism"
-    role: "complication"
-    criteriaSummary: "New hypercalcemia occurring >6 months after initially successful\
-      \ parathyroidectomy in a patient with previously documented normocalcemia; isolated\
-      \ elevated PTH with normocalcemia does not define recurrent PHPT."
-    keyParameters:
-    - "calcium_status"
-    - "months_post_surgery"
-    - "prior_postop_normocalcemia"
-    - "pth_status"
-  - id: "hungry_bone_syndrome"
-    label: "Hungry Bone Syndrome (HBS)"
-    role: "complication"
-    criteriaSummary: "Post-parathyroidectomy hypocalcemia typically starting postoperative\
-      \ days 3-5, characterized by normal or high PTH, low serum phosphate, low serum\
-      \ magnesium, and low 24-h urinary calcium excretion despite parenteral calcium\
-      \ replacement."
-    keyParameters:
-    - "calcium_status"
-    - "postop_day"
-    - "pth_status"
-    - "serum_phosphate_status"
-    - "serum_magnesium_status"
-    - "urine_calcium_24h_status"
-  - id: "chronic_postsurgical_hypoparathyroidism"
-    label: "Chronic Post-Surgical Hypoparathyroidism"
-    role: "primary"
-    criteriaSummary: "Hypocalcemia with low or inappropriately normal PTH persisting\
-      \ at least 6 months after anterior neck surgery, requiring active vitamin D\
-      \ analogs to maintain low-normal serum calcium (confirmed by careful tapering);\
-      \ POD1 PTH <5.5 pg/mL (<0.58 pmol/L) or >70% PTH drop predicts chronic HypoPT."
-    keyParameters:
-    - "calcium_status"
-    - "pth_status"
-    - "months_post_surgery"
-    - "requires_active_vitamin_d"
-    - "pod1_pth_pg_ml"
-    - "pth_drop_percent"
-  - id: "acute_severe_hypocalcemia"
-    label: "Acute Severe Hypocalcemia"
-    role: "complication"
-    criteriaSummary: "Severe symptomatic hypocalcemia (carpal/pedal spasm, seizures,\
-      \ laryngospasm, ECG signs) or serum calcium <1.8 mmol/L (<7.21 mg/dL) or ionized\
-      \ calcium <0.9 mmol/L (<3.61 mg/dL) requiring emergency IV calcium gluconate\
-      \ (200-300 mg / 5-7.5 mmol elemental calcium) followed by continuous IV infusion\
-      \ under cardiac monitoring."
-    keyParameters:
-    - "serum_calcium_mmol_l"
-    - "ionized_calcium_mmol_l"
-    - "acute_hypocalcemic_symptoms_or_ecg"
-  - id: "refractory_chronic_hypoparathyroidism"
-    label: "Refractory Chronic Hypoparathyroidism"
-    role: "subtype"
-    criteriaSummary: "Chronic HypoPT with inadequate calcium control, requirement\
-      \ for >2.5 g/day elemental calcium or high-dose active vitamin D analogs, hypercalciuria/nephrolithiasis/nephrocalcinosis/renal\
-      \ decline, hyperphosphatemia or elevated Ca-P product, GI malabsorption, or\
-      \ significantly reduced QoL; candidate for second-line thiazides or rhPTH(1-84)/teriparatide."
-    keyParameters:
-    - "requires_active_vitamin_d"
-    - "daily_elemental_calcium_g"
-    - "has_renal_complications_hypopt"
-    - "serum_phosphate_status"
-    - "has_gi_malabsorption"
-    - "inadequate_calcium_control_or_poor_qol"
-  - id: "gestational_phpt"
-    label: "Primary Hyperparathyroidism in Pregnancy"
-    role: "primary"
-    criteriaSummary: "PHPT during pregnancy; second-trimester parathyroidectomy is\
-      \ recommended if albumin-adjusted total calcium >2.85 mmol/L (>11.42 mg/dL),\
-      \ >0.25 mmol/L (>1 mg/dL) above ULN, or ionized calcium >1.45 mmol/L (>5.81\
-      \ mg/dL)."
-    keyParameters:
-    - "parathyroid_disorder_type"
-    - "reproductive_stage"
-    - "serum_calcium_mmol_l"
-    - "serum_calcium_above_uln_mmol_l"
-    - "ionized_calcium_mmol_l"
-  - id: "gestational_chronic_hypopt"
-    label: "Chronic Hypoparathyroidism in Pregnancy and Lactation"
-    role: "primary"
-    criteriaSummary: "Chronic hypoparathyroidism during pregnancy and lactation requiring\
-      \ calcium and active vitamin D to maintain ionized or albumin-adjusted calcium\
-      \ in the lower end of the normal reference range, avoiding PTH analogs and first-trimester\
-      \ hydrochlorothiazide."
-    keyParameters:
-    - "parathyroid_disorder_type"
-    - "reproductive_stage"
-    - "calcium_status"
-    - "on_pth_analog"
-    - "on_hydrochlorothiazide"
-  - id: "neonatal_hypocalcemia_maternal_phpt"
-    label: "Neonatal Hypocalcemia Secondary to Maternal PHPT"
-    role: "complication"
-    criteriaSummary: "Hypocalcemia and hypocalcemic seizures in newborns of mothers\
-      \ with PHPT due to intrauterine fetal PTH suppression; screen ionized calcium\
-      \ every 2 days starting on day 2 for 1-2 weeks and consider active vitamin D\
-      \ if hypocalcemic."
-    keyParameters:
-    - "parathyroid_disorder_type"
-    - "reproductive_stage"
-    - "newborn_hypocalcemia_detected"
-    - "ionized_calcium_mmol_l"
-  - id: "chronic_hypopt_end_organ_calcification"
-    label: "Chronic Hypoparathyroidism End-Organ Calcification"
-    role: "complication"
-    criteriaSummary: "End-organ calcifications and complications in chronic HypoPT\
-      \ including nephrolithiasis/nephrocalcinosis (renal ultrasound every 1-2 years;\
-      \ non-contrast CT if symptomatic), basal ganglia calcifications (brain CT if\
-      \ neurologic symptoms), and cataracts (ophthalmologic check in non-surgical\
-      \ cases)."
-    keyParameters:
-    - "parathyroid_disorder_type"
-    - "has_symptomatic_renal_stones_or_prior_stones"
-    - "has_neurologic_symptoms"
-    - "is_non_surgical_hypopt"
-  - id: "pseudohyperparathyroidism_pregnancy_lactation"
-    label: "Pseudohyperparathyroidism of Pregnancy and Lactation"
-    role: "differential_exclusion"
-    criteriaSummary: "Excess placental or mammary PTHrP production causing hypercalcemia\
-      \ during pregnancy or lactation (stimulated by suckling and prolactin), distinct\
-      \ from PTH-driven PHPT."
-    keyParameters:
-    - "reproductive_stage"
-    - "calcium_status"
-  - id: "fhh_in_pregnancy"
-    label: "Familial Hypocalciuric Hypercalcemia in Pregnancy"
-    role: "differential_exclusion"
-    criteriaSummary: "Familial hypocalciuric hypercalcemia in pregnancy where physiological\
-      \ absorptive hypercalciuria increases CCCR, requiring pre-pregnancy labs, family\
-      \ testing, and genetic testing to avoid unnecessary parathyroidectomy."
-    keyParameters:
-    - "reproductive_stage"
-    - "calcium_status"
   triples_file: "ese-parat-2021-adult-parathyroid-disorders-338c7d2a21.triples.ypipe"
   rules_file: "ese-parat-2021-adult-parathyroid-disorders-338c7d2a21.rules.ypipe"
   applicability:
@@ -285,12 +68,11 @@ spec:
     supersedes: []
     supersededBy: ""
     effectiveFrom: "2022-01-01"
-    jurisdiction: "Europe"
+    jurisdiction: "European"
     softwareVersions: []
-    populationScope: "Adults with primary hyperparathyroidism (PHPT) or chronic hypoparathyroidism\
-      \ (HypoPT), including perioperative and post-surgical patients"
+    populationScope: "Adults and pregnant/lactating women with parathyroid disorders"
   citation:
-    studyId: "pmid:34863037#chunk1"
+    studyId: "pmid:34863037"
     pmid: "34863037"
     doi: "10.1530/EJE-21-1044"
     url: "https://pubmed.ncbi.nlm.nih.gov/34863037/"
@@ -300,12 +82,6 @@ spec:
     journal: "European Journal of Endocrinology"
     year: 2022
     language: "en"
-    location:
-      region: "Europe"
-    institutions:
-    - name: "European Society of Endocrinology (ESE)"
-      type: "medical_society"
-      region: "Europe"
     authors:
     - name: "Jens Bollerslev"
     - name: "Lars Rejnmark"
@@ -332,7 +108,7 @@ spec:
     - name: "Sebastien Gaujoux"
     - name: "Jean-Philippe Bertocchio"
     - name: "Zaki K Hassan-Smith"
-    - name: "Agnès Linglart"
+    - name: "Agnes Linglart"
     - name: "Elizabeth M Winter"
     - name: "Martina Kollmann"
     - name: "Hans-Georg Zmierczak"
@@ -348,6 +124,254 @@ spec:
       \ disorders in adults and in pregnancy: recommendations of the ESE Educational\
       \ Program of Parathyroid Disorders (PARAT 2021). European Journal of Endocrinology\
       \ (2022). DOI: 10.1530/EJE-21-1044. License: CC-BY-4.0"
+    location:
+      placeName: "Oslo"
+      region: "Oslo"
+      country: "Norway"
+      countryCode: "NO"
+    institutions:
+    - name: "Oslo University Hospital"
+      type: "healthcare"
+      ror: "https://ror.org/00j9c2840"
+      placeName: "Oslo"
+      region: "Oslo"
+      country: "Norway"
+      countryCode: "NO"
+    - name: "University of Oslo"
+      type: "education"
+      ror: "https://ror.org/01xtthb56"
+      placeName: "Oslo"
+      region: "Oslo"
+      country: "Norway"
+      countryCode: "NO"
+    - name: "Aarhus University Hospital"
+      type: "healthcare"
+      ror: "https://ror.org/040r8fr65"
+      placeName: "Aarhus"
+      region: "Central Jutland"
+      country: "Denmark"
+      countryCode: "DK"
+    - name: "Schön Klinik Hamburg Eilbek"
+      type: "healthcare"
+      ror: "https://ror.org/00pz61m54"
+      placeName: "Hamburg"
+      region: "Hamburg"
+      country: "Germany"
+      countryCode: "DE"
+    - name: "Leiden University Medical Center"
+      type: "healthcare"
+      ror: "https://ror.org/05xvt9f17"
+      placeName: "Leiden"
+      region: "South Holland"
+      country: "The Netherlands"
+      countryCode: "NL"
+    - name: "i3S - Instituto de Investigação e Inovação em Saúde, Universidade do\
+        \ Porto"
+      type: "facility"
+      ror: "https://ror.org/04wjk1035"
+      placeName: "Porto"
+      region: "Porto"
+      country: "Portugal"
+      countryCode: "PT"
+    - name: "University of Oxford"
+      type: "education"
+      ror: "https://ror.org/052gg0110"
+      placeName: "Oxford"
+      region: "England"
+      country: "United Kingdom"
+      countryCode: "GB"
+    - name: "University of Pisa"
+      type: "education"
+      ror: "https://ror.org/03ad39j10"
+      placeName: "Pisa"
+      region: "Tuscany"
+      country: "Italy"
+      countryCode: "IT"
+    - name: "Vita-Salute San Raffaele University"
+      type: "education"
+      ror: "https://ror.org/01gmqr298"
+      placeName: "Milan"
+      region: "Lombardy"
+      country: "Italy"
+      countryCode: "IT"
+    - name: "IRCCS Ospedale San Raffaele"
+      type: "healthcare"
+      ror: "https://ror.org/039zxt351"
+      placeName: "Milan"
+      region: "Lombardy"
+      country: "Italy"
+      countryCode: "IT"
+    - name: "Karolinska University Hospital"
+      type: "healthcare"
+      ror: "https://ror.org/00m8d6786"
+      placeName: "Stockholm"
+      region: "Stockholm"
+      country: "Sweden"
+      countryCode: "SE"
+    - name: "University of Helsinki"
+      type: "education"
+      ror: "https://ror.org/040af2s02"
+      placeName: "Helsinki"
+      region: "Uusimaa"
+      country: "Finland"
+      countryCode: "FI"
+    - name: "Helsinki University Hospital"
+      type: "healthcare"
+      ror: "https://ror.org/02e8hzf44"
+      placeName: "Helsinki"
+      region: "Uusimaa"
+      country: "Finland"
+      countryCode: "FI"
+    - name: "Endocrinology Research Center"
+      type: "facility"
+      ror: "https://ror.org/003pa2681"
+      placeName: "Moscow"
+      region: "Moscow"
+      country: "Russia"
+      countryCode: "RU"
+    - name: "Edinburgh Royal Infirmary"
+      type: "healthcare"
+      ror: "https://ror.org/009bsy196"
+      placeName: "Edinburgh"
+      region: "Scotland"
+      country: "United Kingdom"
+      countryCode: "GB"
+    - name: "Ghent University Hospital"
+      type: "healthcare"
+      ror: "https://ror.org/00xmkp704"
+      placeName: "Ghent"
+      region: "Flanders"
+      country: "Belgium"
+      countryCode: "BE"
+    - name: "Medical University of Graz"
+      type: "education"
+      ror: "https://ror.org/02n0bts35"
+      placeName: "Graz"
+      region: "Styria"
+      country: "Austria"
+      countryCode: "AT"
+    - name: "Luzerner Kantonsspital"
+      type: "healthcare"
+      ror: "https://ror.org/02zk3am42"
+      placeName: "Lucerne"
+      region: "Lucerne"
+      country: "Switzerland"
+      countryCode: "CH"
+    - name: "St. Josef-Hospital"
+      type: "healthcare"
+      ror: "https://ror.org/046vare28"
+      placeName: "Bochum"
+      region: "North Rhine-Westphalia"
+      country: "Germany"
+      countryCode: "DE"
+    - name: "Ruhr University Bochum"
+      type: "education"
+      ror: "https://ror.org/04tsk2644"
+      placeName: "Bochum"
+      region: "North Rhine-Westphalia"
+      country: "Germany"
+      countryCode: "DE"
+    - name: "Medical University of Vienna"
+      type: "education"
+      ror: "https://ror.org/05n3x4p02"
+      placeName: "Vienna"
+      region: "Vienna"
+      country: "Austria"
+      countryCode: "AT"
+    - name: "Ege Üniversitesi Tıp Fakültesi Hastanesi"
+      type: "healthcare"
+      ror: "https://ror.org/05xv0p989"
+      placeName: "Izmir"
+      region: "İzmir Province"
+      country: "Türkiye"
+      countryCode: "TR"
+    - name: "Sapienza University of Rome"
+      type: "education"
+      ror: "https://ror.org/02be6w209"
+      placeName: "Rome"
+      region: "Lazio"
+      country: "Italy"
+      countryCode: "IT"
+    - name: "Hôpital Cochin"
+      type: "healthcare"
+      ror: "https://ror.org/00ph8tk69"
+      placeName: "Paris"
+      region: "Île-de-France"
+      country: "France"
+      countryCode: "FR"
+    - name: "Université Paris Descartes"
+      type: "education"
+      ror: "https://ror.org/0220k9r37"
+      placeName: "Paris"
+      region: "Île-de-France"
+      country: "France"
+      countryCode: "FR"
+    - name: "Assistance Publique – Hôpitaux de Paris"
+      type: "healthcare"
+      ror: "https://ror.org/00pg5jh14"
+      placeName: "Paris"
+      region: "Île-de-France"
+      country: "France"
+      countryCode: "FR"
+    - name: "Pitié-Salpêtrière Hospital"
+      type: "healthcare"
+      ror: "https://ror.org/02mh9a093"
+      placeName: "Paris"
+      region: "Île-de-France"
+      country: "France"
+      countryCode: "FR"
+    - name: "University Hospitals Birmingham NHS Foundation Trust"
+      type: "healthcare"
+      ror: "https://ror.org/014ja3n03"
+      placeName: "Birmingham"
+      region: "England"
+      country: "United Kingdom"
+      countryCode: "GB"
+    - name: "Université Paris-Saclay"
+      type: "education"
+      ror: "https://ror.org/03xjwb503"
+      placeName: "Gif-sur-Yvette"
+      region: "Île-de-France"
+      country: "France"
+      countryCode: "FR"
+    - name: "Bicêtre Hospital"
+      type: "healthcare"
+      ror: "https://ror.org/05c9p1x46"
+      placeName: "Le Kremlin-Bicêtre"
+      region: "Île-de-France"
+      country: "France"
+      countryCode: "FR"
+    - name: "Technische Universität Dresden"
+      type: "education"
+      ror: "https://ror.org/042aqky30"
+      placeName: "Dresden"
+      region: "Saxony"
+      country: "Germany"
+      countryCode: "DE"
+    - name: "University of Göttingen"
+      type: "education"
+      ror: "https://ror.org/01y9bpm73"
+      placeName: "Göttingen"
+      region: "Lower Saxony"
+      country: "Germany"
+      countryCode: "DE"
+    - name: "Inserm"
+      type: "government"
+      ror: "https://ror.org/02vjkv261"
+      placeName: "Paris"
+      region: "Île-de-France"
+      country: "France"
+      countryCode: "FR"
+    - name: "Physiologie et Physiopathlogie Endocriniennes"
+      type: "facility"
+      ror: "https://ror.org/05kz79f96"
+      placeName: "Le Kremlin-Bicêtre"
+      region: "Île-de-France"
+      country: "France"
+      countryCode: "FR"
+    - name: "European Society of Endocrinology (ESE)"
+      type: "medical_society"
+      region: "Europe"
     pmcid: "PMC8789028"
     openAlexWorkId: "W4200018189"
     canonicalStudyKey: "doi:10.1530/eje-21-1044"
@@ -357,491 +381,324 @@ spec:
       pmcid: "PMC8789028"
       openAlexWorkId: "W4200018189"
       url: "https://pubmed.ncbi.nlm.nih.gov/34863037"
-      bibKey: "european expert consensus on practical management of specific aspects\
-        \ of parathyroid disorders in adults and in pregnancy recommendations of the\
-        \ ese educational program of parathyroid disorders parat 2021|jens bollerslev|2022"
   sub_intents:
-  - name: "differentiate_fhh_vs_phpt"
-    description: "Differentiate familial hypocalciuric hypercalcemia (FHH) from primary\
-      \ hyperparathyroidism (PHPT) using CCCR, thiazide washout, PTH fold-ULN, family\
-      \ history, and genetic testing."
+  - name: "exclude_secondary_and_genetic_mimics"
+    description: "Rules out secondary causes of hyperparathyroidism (vitamin D deficiency,\
+      \ renal insufficiency, medications, malabsorption) and genetic mimics (FHH)\
+      \ before confirming primary hyperparathyroidism or normocalcemic PHPT diagnosis."
     specializationOf: "reasoning_assess"
     keywords:
-    - "FHH"
-    - "CCCR"
-    - "CASR"
-    - "hypocalciuric hypercalcemia"
-    - "PHPT differential"
-    requiredParameters:
-    - "calcium_status"
-    optionalParameters:
-    - "cccr"
-    - "thiazide_withheld_days"
-    - "pth_uln_ratio"
-    - "pth_status"
-    - "family_history_hypercalcemia"
-    - "lifelong_non_progressive_hypercalcemia"
-    - "fhh_genetic_test_result"
-    - "egfr_ml_min_1_73m2"
-    - "serum_25_oh_d_ng_ml"
-  - name: "evaluate_normocalcemic_phpt"
-    description: "Evaluate persistently elevated PTH with normal calcium by systematically\
-      \ excluding causes of secondary hyperparathyroidism before diagnosing normocalcemic\
-      \ PHPT."
-    specializationOf: "reasoning_assess"
-    keywords:
-    - "normocalcemic PHPT"
+    - "differential diagnosis"
     - "secondary hyperparathyroidism"
-    - "vitamin D deficiency"
-    - "hypercalciuria"
+    - "FHH exclusion"
+    - "washout"
     requiredParameters:
-    - "calcium_status"
-    - "pth_status"
+    - "serum_calcium"
+    - "pth_concentration"
+    - "vitamin_d_25oh"
     optionalParameters:
-    - "pth_elevation_duration_months"
-    - "serum_25_oh_d_ng_ml"
-    - "egfr_ml_min_1_73m2"
-    - "patient_sex"
-    - "urine_calcium_24h_mg"
-    - "urine_calcium_24h_mg_kg"
-    - "dietary_calcium_intake_mg_day"
-    - "has_gi_malabsorption"
-    - "on_pth_elevating_medication"
-    - "has_phosphate_disorder"
-  - name: "assess_post_ptx_outcome_and_hypocalcemia"
-    description: "Assess post-parathyroidectomy cure, persistent vs recurrent PHPT,\
-      \ genetic testing indications, preoperative vitamin D safety, and differentiate\
-      \ hungry bone syndrome from post-surgical hypoparathyroidism."
+    - "egfr"
+    - "urinary_calcium_24h"
+    - "cccr"
+    - "family_history_fhh"
+    - "current_medications"
+    - "thiazide_washout_completed"
+    - "gastrointestinal_disorders"
+    - "phosphate_metabolism_disorders"
+  - name: "classify_parathyroid_disorder_subtype"
+    description: "Biochemical classification of primary hyperparathyroidism (hypercalcemic\
+      \ vs normocalcemic), recurrent vs persistent disease, and chronic vs transient\
+      \ hypoparathyroidism based on serial laboratory measurements and temporal criteria."
     specializationOf: "reasoning_assess"
     keywords:
+    - "classification"
+    - "subtype"
+    - "normocalcemic PHPT"
     - "recurrent PHPT"
-    - "persistent PHPT"
-    - "hungry bone syndrome"
-    - "post-PTX follow-up"
+    - "chronic HypoPT"
     requiredParameters:
-    - "calcium_status"
+    - "serum_calcium"
+    - "pth_concentration"
+    - "months_since_surgery"
     optionalParameters:
-    - "months_post_surgery"
-    - "prior_postop_normocalcemia"
-    - "pth_status"
-    - "postop_day"
-    - "serum_phosphate_status"
-    - "serum_magnesium_status"
-    - "urine_calcium_24h_status"
-    - "patient_age_years"
-    - "multiglandular_disease"
-    - "serum_calcium_mmol_l"
-    - "serum_25_oh_d_ng_ml"
-  - name: "predict_and_manage_postsurgical_hypopt"
-    description: "Predict chronic post-surgical HypoPT from POD1 PTH or perioperative\
-      \ PTH drop, diagnose chronic HypoPT at >=6 months, and triage acute severe hypocalcemia\
-      \ for emergency IV calcium gluconate."
+    - "albumin_adjusted_calcium"
+    - "ionized_calcium"
+    - "previous_normocalcemia_documented"
+    - "active_vitamin_d_still_required"
+  - name: "assess_severity_and_organ_involvement"
+    description: "Quantifies disease severity through calcium elevation thresholds,\
+      \ PTH fold-change, skeletal involvement (BMD T-score, fractures), renal complications\
+      \ (stones, nephrocalcinosis, eGFR decline), and hungry bone syndrome risk factors."
     specializationOf: "reasoning_assess"
     keywords:
-    - "postsurgical HypoPT"
-    - "POD1 PTH"
-    - "acute hypocalcemia"
-    - "IV calcium gluconate"
+    - "severity"
+    - "complications"
+    - "organ damage"
+    - "risk stratification"
     requiredParameters:
-    - "calcium_status"
+    - "serum_calcium"
+    - "pth_concentration"
     optionalParameters:
-    - "pod1_pth_pg_ml"
-    - "preop_pth_pg_ml"
-    - "pth_drop_percent"
-    - "months_post_surgery"
-    - "requires_active_vitamin_d"
-    - "serum_calcium_mmol_l"
-    - "ionized_calcium_mmol_l"
-    - "acute_hypocalcemic_symptoms_or_ecg"
-    - "pth_status"
-  - name: "manage_chronic_hypopt_therapy_and_surveillance"
-    description: "Guide conventional active vitamin D and calcium therapy, evaluate\
-      \ second-line therapy eligibility (thiazides or rhPTH), and schedule biochemical\
-      \ and imaging surveillance in chronic HypoPT."
-    specializationOf: "procedural_recipe"
+    - "lowest_bmd_t_score"
+    - "pathological_fractures_present"
+    - "renal_stones_present"
+    - "nephrocalcinosis_present"
+    - "egfr"
+    - "alkaline_phosphatase"
+    - "adenoma_volume_large"
+    - "preoperative_25oh_deficient"
+  - name: "route_surgical_indication"
+    description: "Determines surgical candidacy for primary or reoperative parathyroidectomy\
+      \ based on symptom status, calcium thresholds, pregnancy trimester, comorbidities,\
+      \ and center expertise requirements."
+    specializationOf: "action_directive"
     keywords:
-    - "chronic HypoPT treatment"
-    - "second-line therapy"
-    - "rhPTH"
-    - "thiazide"
+    - "surgical indication"
+    - "parathyroidectomy"
+    - "timing"
+    - "reoperation"
+    triggerConditions:
+      management_pathway: "surgical_management"
+    requiredParameters:
+    - "serum_calcium"
+    - "symptomatic_status"
+    optionalParameters:
+    - "pregnancy_trimester"
+    - "prior_parathyroidectomy"
+    - "center_experience_high_volume"
+    - "comorbidities_severe"
+    - "surgery_declined_or_contraindicated"
+  - name: "select_pharmacotherapy_regimen"
+    description: "Chooses first-line (active vitamin D analogs, calcium supplements)\
+      \ versus second-line therapies (rhPTH(1-84), teriparatide, thiazides) for chronic\
+      \ hypoparathyroidism, or medical management (cinacalcet, bisphosphonates) for\
+      \ PHPT when surgery is contraindicated or deferred."
+    specializationOf: "action_directive"
+    keywords:
+    - "pharmacotherapy"
+    - "medical management"
+    - "PTH replacement"
+    - "vitamin D analogs"
+    triggerConditions:
+      management_pathway: "medical_management"
+    requiredParameters:
+    - "serum_calcium"
+    - "conventional_treatment_adequacy"
+    optionalParameters:
+    - "hypercalciuria_present"
+    - "renal_function_impaired"
+    - "quality_of_life_reduced"
+    - "malabsorption_disorder"
+    - "calcium_supplement_dose_excessive"
+    - "pregnancy_status"
+    - "lactation_status"
+  - name: "establish_longitudinal_monitoring_schedule"
+    description: "Defines biphasic monitoring intervals for post-operative cure assessment\
+      \ (6-month minimum for PHPT cure), recurrence surveillance (annual calcium checks),\
+      \ chronic HypoPT biochemical monitoring (every 3-6 months), pregnancy/lactation\
+      \ tracking (every 3-4 weeks), and newborn screening protocols."
+    specializationOf: "action_directive"
+    keywords:
+    - "monitoring"
+    - "follow-up"
     - "surveillance"
-    - "chronic hypoparathyroidism"
-    - "renal ultrasound"
-    - "basal ganglia calcification"
-    - "brain CT"
-    - "DXA"
-    - "cataract"
+    - "recurrence detection"
     requiredParameters:
-    - "requires_active_vitamin_d"
+    - "disease_category"
     optionalParameters:
-    - "daily_elemental_calcium_g"
-    - "has_renal_complications_hypopt"
-    - "serum_phosphate_status"
-    - "has_gi_malabsorption"
-    - "inadequate_calcium_control_or_poor_qol"
-    - "serum_25_oh_d_ng_ml"
-    - "egfr_ml_min_1_73m2"
-    - "serum_calcium_mmol_l"
-    - "calcium_status"
-    - "serum_magnesium_status"
-    - "urine_calcium_24h_status"
-    - "has_symptomatic_renal_stones_or_prior_stones"
-    - "has_neurologic_symptoms"
-    - "has_preexisting_bone_disease_or_high_btms"
-    - "is_non_surgical_hypopt"
-    - "on_pth_analog"
-    - "recent_dose_change_or_illness"
-  - name: "manage_phpt_in_pregnancy_and_lactation"
-    description: "Guide preconception deferral, pregnancy parathyroidectomy thresholds\
-      \ (>2.85 mmol/L total calcium, >0.25 mmol/L above ULN, or >1.45 mmol/L ionized\
-      \ calcium), surgical approach, radiation-sparing localization imaging, postpartum/lactation\
-      \ monitoring, and newborn hypocalcemia surveillance for PHPT."
-    specializationOf: "reasoning_assess"
-    keywords:
-    - "PHPT in pregnancy"
-    - "parathyroidectomy second trimester"
-    - "preoperative localization pregnancy"
-    - "cinacalcet lactation"
-    - "neonatal hypocalcemia"
-    cohort_condition:
-      parathyroid_disorder_type: "phpt"
-    requiredParameters:
-    - "parathyroid_disorder_type"
-    - "reproductive_stage"
-    optionalParameters:
-    - "calcium_status"
-    - "serum_calcium_mmol_l"
-    - "serum_calcium_above_uln_mmol_l"
-    - "ionized_calcium_mmol_l"
-    - "phpt_etiology"
-    - "on_cinacalcet"
-    - "recent_dose_change_or_illness"
-    - "newborn_hypocalcemia_detected"
-  - name: "manage_hypopt_in_pregnancy_and_lactation"
-    description: "Guide preconception counselling, pregnancy calcium targets and monitoring\
-      \ intervals, PTH analog and hydrochlorothiazide safety, lactation monitoring\
-      \ and weaning precautions, and newborn surveillance for chronic HypoPT."
-    specializationOf: "reasoning_assess"
-    keywords:
-    - "HypoPT in pregnancy"
-    - "lactation hypoparathyroidism"
-    - "PTH analog pregnancy"
-    - "hydrochlorothiazide pregnancy"
-    - "newborn ionized calcium"
-    cohort_condition:
-      parathyroid_disorder_type: "chronic_hypopt"
-    requiredParameters:
-    - "parathyroid_disorder_type"
-    - "reproductive_stage"
-    optionalParameters:
-    - "calcium_status"
-    - "serum_25_oh_d_ng_ml"
-    - "on_pth_analog"
-    - "on_hydrochlorothiazide"
-    - "recent_dose_change_or_illness"
-    - "abrupt_breastfeeding_cessation"
+    - "pregnancy_status"
+    - "lactation_status"
+    - "newborn_of_affected_mother"
+    - "treatment_dose_changes_recent"
   parameters:
-    calcium_status:
-      type: "string"
-      description: "Qualitative serum calcium status (total, albumin-adjusted, or\
-        \ free-ionized) relative to the laboratory reference range."
-      grounding:
-        schemaOrg: "https://schema.org/PropertyValue"
-      synonyms:
-      - "serum calcium status"
-      - "calcemia status"
-      multiValued: false
-      enum:
-        hypocalcemic:
-          description: "Below laboratory reference range"
-          synonyms:
-          - "low calcium"
-          - "low serum calcium"
-          - "hypocalcemia"
-          - "hypocalcemic"
-          - "persistent hypocalcemia"
-        normocalcemic:
-          description: "Within laboratory reference range"
-          synonyms:
-          - "normal calcium"
-          - "normal serum calcium"
-          - "consistently normal serum calcium"
-          - "normocalcemia"
-          - "normocalcemic"
-        hypercalcemic:
-          description: "Above laboratory reference range"
-          synonyms:
-          - "high calcium"
-          - "high serum calcium"
-          - "hypercalcemia"
-          - "hypercalcemic"
-          - "elevated calcium"
-          - "elevated serum calcium"
-    serum_calcium_mmol_l:
+    serum_calcium:
       type: "number"
       unit: "mmol/L"
-      description: "Total or albumin-adjusted serum calcium concentration in mmol/L\
-        \ (e.g. 1.7 mmol/L severe hypocalcemia; 2.8 mmol/L mild hypercalcemia; >=3.0\
-        \ mmol/L severe hypercalcemia)."
+      description: "Total serum calcium concentration measured in millimoles per liter.\
+        \ The abstract identifies low calcium concentrations as the hallmark of HypoPT\
+        \ and elevated calcium as characteristic of PHPT."
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
       - "total calcium"
-      - "albumin-adjusted calcium"
-      - "albumin-adjusted serum calcium"
-      - "albumin-adjusted total calcium"
-      - "serum calcium"
-      - "corrected calcium"
-      - "total serum calcium"
-      multiValued: false
+      - "calcium level"
+      - "blood calcium"
+      - "serum Ca"
+      - "total_serum_calcium"
+      - "blood_calcium"
+      - "serum calcium level"
+      - "total_calcium"
       rangeArchetype: "quantitative_boundary"
       dimension: "concentration"
       ranges:
-        severe_hypocalcemia:
+        hypocalcemic:
+        - 0.0
+        - 2.2
+        normal:
+        - 2.2
+        - 2.6
+        hypercalcemic:
+        - 2.6
+        - 10.0
+        acute_severe_hypocalcemia:
         - 0.0
         - 1.8
-        below_crisis_threshold:
-        - 1.8
-        - 3.0
-        hypercalcemic_crisis_risk:
-        - 3.0
-        - 6.0
-    ionized_calcium_mmol_l:
+        mild_hypercalcemic:
+        - 2.6
+        - 2.85
+        severe_hypercalcemic_pregnancy_risk:
+        - 2.85
+        - 10.0
+    albumin_adjusted_calcium:
       type: "number"
       unit: "mmol/L"
-      description: "Free-ionized serum calcium concentration in mmol/L (<0.9 mmol/L\
-        \ defines severe acute hypocalcemia)."
+      description: "Calcium concentration adjusted for serum albumin using correction\
+        \ formulas."
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
-      - "ionized calcium"
-      - "serum ionized calcium"
-      - "free ionized calcium"
-      - "free-ionized calcium"
-      - "iCa"
-      - "free calcium"
-      multiValued: false
+      - "corrected calcium"
+      - "albumin-corrected calcium"
+      - "corrected_calcium"
+      - "adjusted serum calcium"
+      - "albumin adjusted calcium"
       rangeArchetype: "quantitative_boundary"
       dimension: "concentration"
       ranges:
-        severe_hypocalcemia:
+        hypocalcemic:
         - 0.0
-        - 0.9
-        non_severe_or_normal:
-        - 0.9
-        - 3.0
-    pth_status:
-      type: "string"
-      description: "Qualitative serum parathyroid hormone (PTH) level relative to\
-        \ the laboratory reference range."
-      grounding:
-        schemaOrg: "https://schema.org/PropertyValue"
-      synonyms:
-      - "PTH level status"
-      - "parathyroid hormone status"
-      multiValued: false
-      enum:
-        low:
-          description: "Below lower limit of reference range"
-          synonyms:
-          - "suppressed PTH"
-          - "low PTH"
-          - "low serum PTH"
-          - "undetectable PTH"
-        inappropriately_normal:
-          description: "Within normal range despite concurrent hypocalcemia or hypercalcemia"
-          synonyms:
-          - "unsuppressed PTH"
-          - "non-suppressed PTH"
-          - "inappropriately normal PTH"
+        - 2.2
         normal:
-          description: "Within normal reference range appropriately"
-          synonyms:
-          - "normal PTH"
+        - 2.2
+        - 2.6
+        hypercalcemic:
+        - 2.6
+        - 10.0
+        mild_hypercalcemic:
+        - 2.6
+        - 2.85
+        severe_hypercalcemic_pregnancy_risk:
+        - 2.85
+        - 10.0
+    ionized_calcium:
+      type: "number"
+      unit: "mmol/L"
+      description: "Free-ionized calcium concentration representing biologically active\
+        \ fraction."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalTest"
+      synonyms:
+      - "free calcium"
+      - "ionized Ca"
+      - "iCa"
+      - "free_calcium"
+      - "free-ionized calcium"
+      - "ionised calcium"
+      - "free ionized calcium"
+      - "ionized calcium"
+      rangeArchetype: "quantitative_boundary"
+      dimension: "concentration"
+      ranges:
+        hypocalcemic:
+        - 0.0
+        - 1.15
+        normal:
+        - 1.15
+        - 1.3
+        hypercalcemic:
+        - 1.3
+        - 5.0
+        acute_severe_hypocalcemia:
+        - 0.0
+        - 0.9
+        mildly_elevated:
+        - 1.3
+        - 1.45
+        surgical_threshold:
+        - 1.45
+        - 5.0
+    pth_concentration:
+      type: "number"
+      unit: "pg/mL"
+      description: "Intact parathyroid hormone concentration measured in picograms\
+        \ per milliliter. Insufficient PTH secretion characterizes HypoPT; elevated\
+        \ PTH is characteristic of PHPT."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalTest"
+      synonyms:
+      - "PTH"
+      - "parathyroid hormone level"
+      - "intact PTH"
+      - "iPTH"
+      - "intact_pth"
+      - "serum_pth"
+      - "serum PTH"
+      - "parathyroid hormone"
+      rangeArchetype: "ratio_fraction"
+      dimension: "concentration"
+      ranges:
+        low:
+        - 0.0
+        - 15.0
+        normal:
+        - 15.0
+        - 65.0
         elevated:
-          description: "Above upper limit of normal up to 2-fold ULN"
-          synonyms:
-          - "high PTH"
-          - "raised PTH"
-          - "elevated PTH"
-          - "persistently elevated PTH"
-          - "increased PTH"
-        markedly_elevated_gt_2x_uln:
-          description: "Greater than 2-fold above the assay upper limit of normal\
-            \ (favors PHPT over FHH)"
-          synonyms:
-          - "PTH >2x ULN"
-          - "PTH > 2x ULN"
-          - "PTH >2-fold ULN"
-          - "markedly raised PTH"
-          - "markedly elevated PTH"
-    pth_uln_ratio:
-      type: "number"
-      unit: "ratio"
-      description: "Ratio of serum PTH concentration to the assay upper limit of normal\
-        \ (ULN); values >2.0 are suggestive of PHPT rather than FHH."
-      grounding:
-        schemaOrg: "https://schema.org/MedicalTest"
-      synonyms:
-      - "PTH fold ULN"
-      - "PTH to ULN ratio"
-      - "PTH-to-ULN ratio"
-      - "PTH ULN ratio"
-      - "PTH ratio to ULN"
-      - "PTH fold above ULN"
-      multiValued: false
-      dimension: "ratio"
-    cccr:
-      type: "number"
-      unit: "ratio"
-      description: "24-hour urine calcium-to-creatinine clearance ratio (CCCR); <0.01\
-        \ (<1%) is the screening threshold for FHH."
-      grounding:
-        schemaOrg: "https://schema.org/MedicalTest"
-      synonyms:
-      - "CCCR"
-      - "24-h CCCR"
-      - "24-hour CCCR"
-      - "24-hour urine CCCR"
-      - "calcium creatinine clearance ratio"
-      - "calcium-to-creatinine clearance ratio"
-      - "fractional excretion of calcium"
-      - "FECa"
-      multiValued: false
-      rangeArchetype: "quantitative_boundary"
-      dimension: "ratio"
-      ranges:
-        hypocalciuric_fhh_screen:
+        - 65.0
+        - 1000.0
+        low_hyopt_risk:
         - 0.0
-        - 0.01
-        non_hypocalciuric:
-        - 0.01
-        - 1.0
-    thiazide_withheld_days:
+        - 5.5
+        intermediate:
+        - 5.5
+        - 10.0
+        normal_function_predicted:
+        - 10.0
+        - 500.0
+    serum_phosphate:
       type: "number"
-      unit: "days"
-      description: "Number of days thiazide diuretics were withheld prior to 24-h\
-        \ urine CCCR measurement (recommended >=7 days)."
+      unit: "mg/dL"
+      description: "Inorganic phosphate concentration in serum; both hyperphosphatemia\
+        \ and FGF-23-mediated hypophosphatemia are associated with secondary hyperparathyroidism."
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
-      - "thiazide washout days"
-      - "thiazide washout"
-      - "withholding thiazides"
-      - "withholding thiazide diuretics"
-      - "thiazides withheld"
-      - "thiazide diuretics withheld"
-      - "thiazide diuretics were only withheld"
-      multiValued: false
+      - "phosphate"
+      - "phosphorus"
+      - "inorganic phosphate"
+      - "serum Pi"
+      - "inorganic phosphorus"
+      - "serum phosphate"
       rangeArchetype: "quantitative_boundary"
-      dimension: "time"
-      ranges:
-        insufficient_washout:
-        - 0.0
-        - 7.0
-        adequate_washout:
-        - 7.0
-        - 365.0
-    family_history_hypercalcemia:
-      type: "boolean"
-      description: "Presence of hypercalcemia in first-degree relatives (FHH familial\
-        \ penetrance >90%)."
-      grounding:
-        schemaOrg: "https://schema.org/PropertyValue"
-      synonyms:
-      - "familial hypercalcemia"
-      - "hypercalcemic relatives"
-      - "family history of hypercalcemia"
-      - "positive family history of hypercalcemia"
-      - "first-degree relatives with hypercalcemia"
-      multiValued: false
-    lifelong_non_progressive_hypercalcemia:
-      type: "boolean"
-      description: "Historical laboratory evidence of lifelong, stable, non-progressive\
-        \ hypercalcemia (key feature of FHH)."
-      grounding:
-        schemaOrg: "https://schema.org/PropertyValue"
-      synonyms:
-      - "lifelong hypercalcemia"
-      - "chronic stable hypercalcemia"
-      - "non-progressive hypercalcemia"
-      - "lifelong non-progressive hypercalcemia"
-      multiValued: false
-    fhh_genetic_test_result:
-      type: "string"
-      description: "Result of germline genetic testing for FHH-associated genes (CASR,\
-        \ GNA11, AP2S1)."
-      grounding:
-        schemaOrg: "https://schema.org/PropertyValue"
-      synonyms:
-      - "CASR genetic test"
-      - "FHH genetics"
-      - "FHH genetic testing"
-      multiValued: false
-      enum:
-        not_performed:
-          description: "Genetic testing has not yet been performed"
-          synonyms:
-          - "not done"
-          - "pending"
-          - "no FHH genetic testing"
-          - "no FHH genetic testing performed"
-          - "genetic testing not performed"
-        pathogenic_casr_gna11_ap2s1:
-          description: "Pathogenic or likely pathogenic mutation identified in CASR,\
-            \ GNA11, or AP2S1"
-          synonyms:
-          - "positive FHH genetics"
-          - "CASR mutation"
-          - "pathogenic CASR mutation"
-          - "pathogenic GNA11 mutation"
-          - "pathogenic AP2S1 mutation"
-        vus:
-          description: "Variant of uncertain significance requiring family co-segregation\
-            \ analysis"
-          synonyms:
-          - "VUS"
-          - "uncertain variant"
-          - "variant of uncertain significance"
-        negative:
-          description: "No germline CASR, GNA11, or AP2S1 mutation detected (does\
-            \ not exclude FHH in >25% of clinical cases)"
-          synonyms:
-          - "mutation negative"
-          - "negative genetics"
-          - "negative FHH genetic testing"
-    pth_elevation_duration_months:
+      dimension: "concentration"
+    serum_magnesium:
       type: "number"
-      unit: "months"
-      description: "Duration in months of persistently elevated PTH on serial measurements\
-        \ (>3 months required for normocalcemic PHPT)."
+      unit: "mg/dL"
+      description: "Serum magnesium concentration. Although significantly higher in\
+        \ FHH compared to PHPT on average, values are usually within the reference\
+        \ range in FHH and are not useful for discriminating FHH from PHPT."
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
-      - "duration of elevated PTH"
-      - "persistently elevated PTH"
-      - "elevated PTH persisting"
-      - "elevated PTH for"
-      - "persistent PTH elevation"
-      multiValued: false
-      dimension: "time"
-    serum_25_oh_d_ng_ml:
+      - "magnesium"
+      - "serum Mg"
+      - "Mg"
+      - "serum magnesium"
+      rangeArchetype: "quantitative_boundary"
+      dimension: "concentration"
+    vitamin_d_25oh:
       type: "number"
       unit: "ng/mL"
-      description: "Serum 25-hydroxyvitamin D concentration in ng/mL (20 ng/mL = 50\
-        \ nmol/L; 30 ng/mL = 75 nmol/L; 50 ng/mL = 125 nmol/L)."
+      description: "Serum 25-hydroxyvitamin D concentration reflecting vitamin D status.\
+        \ Vitamin D insufficiency should be corrected before interpreting PTH concentrations\
+        \ to avoid confounding the differential diagnosis of FHH versus PHPT."
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
       - "25(OH)D"
-      - "serum 25(OH)D"
       - "25-hydroxyvitamin D"
-      - "serum 25-hydroxyvitamin D"
-      - "25-OH vitamin D"
-      - "vitamin D level"
-      - "calcidiol"
-      - "vitamin D"
-      multiValued: false
+      - "calcifediol"
+      - "vitamin d 25oh"
       rangeArchetype: "quantitative_boundary"
       dimension: "concentration"
       ranges:
@@ -851,892 +708,1019 @@ spec:
         insufficient:
         - 20.0
         - 30.0
-        optimal_target:
+        sufficient:
         - 30.0
         - 50.0
-        elevated:
+        high:
         - 50.0
         - 200.0
-    egfr_ml_min_1_73m2:
+    egfr:
       type: "number"
-      unit: "mL/min/1.73m2"
-      description: "Estimated glomerular filtration rate in mL/min/1.73m2 (<60 defines\
-        \ renal insufficiency as a cause of secondary hyperparathyroidism)."
+      unit: "mL/min/1.73m²"
+      description: "Estimated glomerular filtration rate assessing kidney function."
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
       - "eGFR"
-      - "estimated GFR"
-      - "glomerular filtration rate"
-      - "estimated glomerular filtration rate"
-      - "GFR"
-      - "renal function"
       - "kidney function"
-      multiValued: false
+      - "glomerular filtration rate"
+      - "estimated GFR"
+      - "GFR"
+      - "creatinine clearance"
+      - "glomerular_filtration_rate"
       rangeArchetype: "quantitative_boundary"
-      dimension: "flow_rate"
+      dimension: "volume_flow_rate"
       ranges:
-        renal_insufficiency:
+        impaired:
         - 0.0
         - 60.0
-        preserved:
+        normal:
         - 60.0
         - 200.0
-    patient_sex:
+    urinary_calcium_24h:
+      type: "number"
+      unit: "mg/24h"
+      description: "24-hour urinary calcium excretion measured in milligrams per day."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalTest"
+      synonyms:
+      - "24-hour urine calcium"
+      - "calciuria"
+      - "24-h urine calcium"
+      - "urine calcium excretion"
+      - "24h urine calcium"
+      - "24-hour calciuria"
+      - "urinary Ca"
+      - "urinary calcium excretion"
+      rangeArchetype: "cumulative_integral"
+    urine_calcium:
+      type: "number"
+      unit: "mg/24h"
+      description: "Urine calcium concentration used in the CCCR formula calculation;\
+        \ total calcium excreted in a 24-hour urine collection."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalTest"
+      synonyms:
+      - "urine calcium"
+      - "24h urine calcium amount"
+      - "urinary calcium total"
+      multiValued: false
+      rangeArchetype: "quantitative_boundary"
+    plasma_creatinine:
+      type: "number"
+      unit: "mg/dL"
+      description: "Plasma or serum creatinine concentration used in the CCCR formula\
+        \ calculation."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalTest"
+      synonyms:
+      - "serum creatinine"
+      - "plasma creatinine level"
+      - "creatinine"
+      multiValued: false
+      rangeArchetype: "quantitative_boundary"
+      dimension: "concentration"
+    plasma_calcium:
+      type: "number"
+      unit: "mg/dL"
+      description: "Plasma or serum calcium concentration used in the CCCR formula\
+        \ calculation."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalTest"
+      synonyms:
+      - "serum calcium"
+      - "plasma calcium level"
+      - "blood calcium"
+      multiValued: false
+      rangeArchetype: "quantitative_boundary"
+      dimension: "concentration"
+    urine_creatinine:
+      type: "number"
+      unit: "mg/24h"
+      description: "Total creatinine excreted in a 24-hour urine collection used in\
+        \ the CCCR formula calculation."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalTest"
+      synonyms:
+      - "24h urine creatinine"
+      - "urinary creatinine total"
+      - "urine creatinine amount"
+      multiValued: false
+      rangeArchetype: "quantitative_boundary"
+    cccr:
+      type: "number"
+      unit: "ratio"
+      description: "Calcium/creatinine clearance ratio calculated from concurrent\
+        \ blood and 24-hour urine measurements. A CCCR <0.01 (excretion fraction of\
+        \ calcium <1%) is generally considered a screening method for FHH, but has\
+        \ limited clinical value due to reduced diagnostic sensitivity (only captures\
+        \ ~65% of FHH type 1 patients) and reduced specificity (~18% of surgically\
+        \ confirmed PHPT cases have CCCR <0.01). Not validated in renal impairment,\
+        \ vitamin D insufficiency, or pregnancy."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalTest"
+      synonyms:
+      - "calcium-to-creatinine clearance ratio"
+      - "calcium excretion fraction"
+      - "calcium creatinine clearance ratio"
+      - "calcium/creatinine clearance ratio"
+      formula: "(urine_calcium * plasma_creatinine) / (plasma_calcium * urine_creatinine)"
+      rangeArchetype: "quantitative_boundary"
+      ranges:
+        low_suggestive_fhh:
+        - 0.0
+        - 0.01
+        normal_range:
+        - 0.01
+        - 1.0
+    alkaline_phosphatase:
+      type: "number"
+      unit: "U/L"
+      description: "Serum alkaline phosphatase reflecting bone turnover and osteoblast\
+        \ activity."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalTest"
+      synonyms:
+      - "ALP"
+      - "alk phos"
+      - "serum ALP"
+      - "alkaline phosphatase"
+      rangeArchetype: "quantitative_boundary"
+    lowest_bmd_t_score:
+      type: "number"
+      description: "Lowest dual-energy X-ray absorptiometry T-score across measured\
+        \ sites."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalTest"
+      synonyms:
+      - "BMD T-score"
+      - "bone mineral density score"
+      - "lowest bmd t score"
+      rangeArchetype: "quantitative_boundary"
+    months_since_surgery:
+      type: "number"
+      unit: "months"
+      description: "Time elapsed since prior parathyroidectomy or anterior neck surgery,\
+        \ used to distinguish recurrent PHPT (>6 months) from persistent PHPT (<6\
+        \ months)."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalProcedure"
+      synonyms:
+      - "post-surgical interval"
+      - "time since operation"
+      - "time_post_parathyroidectomy"
+      - "postoperative_interval"
+      - "time since parathyroidectomy"
+      - "time_post_surgery"
+      - "postoperative_duration"
+      - "time since neck surgery"
+      rangeArchetype: "quantitative_boundary"
+      dimension: "time"
+      ranges:
+        persistent_phase:
+        - 0.0
+        - 6.0
+        recurrent_risk_phase:
+        - 6.0
+        - 600.0
+    months_post_partum:
+      type: "number"
+      unit: "months"
+      description: "Time elapsed since delivery for postpartum and lactation monitoring\
+        \ schedules."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalTest"
+      synonyms:
+      - "postpartum interval"
+      - "time since birth"
+      - "postpartum duration"
+      - "time since delivery"
+      - "months post partum"
+      rangeArchetype: "quantitative_boundary"
+      dimension: "time"
+    pregnancy_trimester:
       type: "string"
-      description: "Biological sex of the patient for sex-specific urinary calcium\
-        \ and dietary calcium thresholds."
+      description: "Current gestational trimester for surgical timing decisions. 80%\
+        \ of fetal mineral accretion occurs in the third trimester."
       grounding:
         schemaOrg: "https://schema.org/PropertyValue"
       synonyms:
-      - "sex"
+      - "gestational age period"
+      - "gestational trimester"
+      - "gestational_trimester"
+      - "trimester"
+      - "pregnancy trimester"
+      enum:
+        first:
+          description: "First trimester (weeks 1-13)"
+          synonyms:
+          - "first"
+          - "1st trimester"
+        second:
+          description: "Second trimester (weeks 14-27); recommended window for parathyroidectomy\
+            \ in pregnant PHPT patients"
+          synonyms:
+          - "second"
+          - "2nd trimester"
+        third:
+          description: "Third trimester (weeks 28-full term); 80% of fetal mineral\
+            \ accretion occurs here"
+          synonyms:
+          - "third"
+          - "3rd trimester"
+    symptomatic_status:
+      type: "string"
+      description: "Patient-reported symptoms related to hypercalcemia or hypocalcemia."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalSignOrSymptom"
+      synonyms:
+      - "clinical presentation"
+      - "symptom status"
+      - "symptoms"
+      - "symptom severity"
+      - "symptom_severity"
+      - "clinical symptom status"
+      - "symptomatic status"
+      enum:
+        asymptomatic:
+          description: "No reported symptoms attributable to parathyroid disorder"
+          synonyms:
+          - "asymptomatic"
+          - "no symptoms"
+        mild_symptoms:
+          description: "Mild symptoms such as fatigue, constipation, mild cognitive\
+            \ difficulty"
+          synonyms:
+          - "mild symptoms"
+        severe_symptoms:
+          description: "Severe symptoms including fractures, renal stones, severe\
+            \ neuromuscular irritability, or altered consciousness"
+          synonyms:
+          - "severe symptoms"
+    conventional_treatment_adequacy:
+      type: "string"
+      description: "Assessment of disease control achieved with standard active vitamin\
+        \ D analogs and calcium supplementation in chronic HypoPT."
+      grounding:
+        schemaOrg: "https://schema.org/PropertyValue"
+      synonyms:
+      - "treatment response"
+      - "therapeutic adequacy"
+      - "disease_control_status"
+      - "treatment control status"
+      - "conventional therapy adequacy"
+      - "conventional treatment adequacy"
+      enum:
+        adequate_control:
+          description: "Calcium maintained in lower normal range without symptoms\
+            \ on current doses"
+          synonyms:
+          - "adequate control"
+          - "well controlled"
+        inadequate_control:
+          description: "Inadequate calcemic control despite optimized oral calcium\
+            \ and active vitamin D analogs"
+          synonyms:
+          - "inadequate control"
+          - "poorly controlled"
+    disease_category:
+      type: "string"
+      description: "Primary parathyroid disorder classification for monitoring protocol\
+        \ selection."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalCondition"
+      synonyms:
+      - "diagnosis category"
+      - "disorder type"
+      - "condition category"
+      - "parathyroid disorder type"
+      - "disease classification"
+      - "disease category"
+      enum:
+        phpt:
+          description: "Primary hyperparathyroidism"
+          synonyms:
+          - "phpt"
+          - "primary hyperparathyroidism"
+        chronic_hyopt:
+          description: "Chronic hypoparathyroidism"
+          synonyms:
+          - "chronic hyopt"
+          - "chronic hypoparathyroidism"
+        pregnancy_phpt:
+          description: "PHPT during pregnancy"
+          synonyms:
+          - "pregnancy phpt"
+        pregnancy_hyopt:
+          description: "HypoPT during pregnancy"
+          synonyms:
+          - "pregnancy hyopt"
+    family_history_fhh:
+      type: "boolean"
+      description: "Positive family history of familial hypocalciuric hypercalcemia\
+        \ in first-degree relatives. FHH has a familial penetrance of >90%, making\
+        \ positive family history a key diagnostic feature."
+      grounding:
+        schemaOrg: "https://schema.org/PropertyValue"
+      synonyms:
+      - "FHH family history"
+      - "familial hypercalcemia"
+      - "positive family history FHH"
+      - "familial hypercalcemia history"
+      - "fhh_family_history"
+      - "family history fhh"
+    current_medications:
+      type: "string"
+      description: "Medications that can affect calcium metabolism and PTH levels."
+      grounding:
+        schemaOrg: "https://schema.org/Drug"
+      synonyms:
+      - "drug therapy"
+      - "pharmacologic agents"
+      - "concomitant medications"
+      - "medication_list"
+      - "drug_list"
+      - "pharmacotherapy"
+      - "current medications"
+      enum:
+        none:
+          description: "No relevant medications affecting calcium/PTH metabolism"
+          synonyms:
+          - "none"
+        thiazides:
+          description: "Thiazide diuretics stimulating proximal tubular calcium reabsorption"
+          synonyms:
+          - "thiazides"
+        lithium:
+          description: "Lithium causing parathyroid hyperplasia"
+          synonyms:
+          - "lithium"
+        bisphosphonates:
+          description: "Bisphosphonates inhibiting bone resorption"
+          synonyms:
+          - "bisphosphonates"
+        denosumab:
+          description: "Denosumab inhibiting RANKL-mediated bone resorption"
+          synonyms:
+          - "denosumab"
+        sglt2_inhibitors:
+          description: "SGLT2 inhibitors altering calcium signaling"
+          synonyms:
+          - "sglt2 inhibitors"
+        proton_pump_inhibitors:
+          description: "Proton pump inhibitors affecting calcium absorption"
+          synonyms:
+          - "proton pump inhibitors"
+        multiple:
+          description: "Multiple medications affecting calcium/PTH metabolism"
+          synonyms:
+          - "multiple"
+    thiazide_washout_completed:
+      type: "boolean"
+      description: "Whether thiazide diuretics have been withheld for at least 1 week\
+        \ before CCCR measurement. Thiazides stimulate proximal tubular sodium reabsorption\
+        \ resulting in enhanced proximal passive calcium transport and falsely low\
+        \ CCCR values."
+      grounding:
+        schemaOrg: "https://schema.org/PropertyValue"
+      synonyms:
+      - "thiazide discontinuation"
+      - "washout period complete"
+      - "thiazide washout done"
+      - "diuretic washout completed"
+      - "thiazide washout completed"
+    gastrointestinal_disorders:
+      type: "string"
+      description: "GI conditions associated with calcium malabsorption causing secondary\
+        \ hyperparathyroidism."
+      grounding:
+        schemaOrg: "https://schema.org/PropertyValue"
+      synonyms:
+      - "malabsorption disorders"
+      - "malabsorptive conditions"
+      - "GI comorbidities"
+      - "gastrointestinal disorders"
+      enum:
+        none:
+          description: "No gastrointestinal malabsorptive condition"
+          synonyms:
+          - "none"
+        celiac_disease:
+          description: "Celiac disease impairing calcium absorption"
+          synonyms:
+          - "celiac disease"
+        ibd:
+          description: "Inflammatory bowel disease impairing calcium absorption"
+          synonyms:
+          - "ibd"
+        bariatric_surgery:
+          description: "History of bariatric surgery impairing calcium absorption"
+          synonyms:
+          - "bariatric surgery"
+        atrophic_gastritis:
+          description: "Atrophic gastritis reducing gastric acid and impairing calcium\
+            \ absorption"
+          synonyms:
+          - "atrophic gastritis"
+          - "pernicious anemia"
+          - "achlorhydria"
+        multiple:
+          description: "Multiple GI malabsorptive conditions"
+          synonyms:
+          - "multiple"
+    phosphate_metabolism_disorders:
+      type: "boolean"
+      description: "Presence of hyperphosphatemia or FGF-23-mediated hypophosphatemia\
+        \ associated with secondary hyperparathyroidism."
+      grounding:
+        schemaOrg: "https://schema.org/PropertyValue"
+      synonyms:
+      - "phosphate disorders"
+      - "phosphate dysregulation"
+      - "FGF-23 mediated disorder"
+      - "phosphate metabolism disorders"
+    pathological_fractures_present:
+      type: "boolean"
+      description: "History of low-traumatic fractures or radiological evidence of\
+        \ PHPT-related bone disease; reported in 5–40% of normocalcemic PHPT patients\
+        \ in tertiary referral centers."
+      grounding:
+        schemaOrg: "https://schema.org/PropertyValue"
+      synonyms:
+      - "fragility fractures"
+      - "brown tumors"
+      - "osteitis fibrosa cystica"
+      - "low_trauma_fractures"
+      - "fragility_fractures"
+      - "fracture history"
+      - "PHPT bone disease"
+      - "fractures"
+    renal_stones_present:
+      type: "boolean"
+      description: "History or imaging evidence of nephrolithiasis; reported in 11–\
+        35% of normocalcemic PHPT patients in tertiary referral centers."
+      grounding:
+        schemaOrg: "https://schema.org/PropertyValue"
+      synonyms:
+      - "kidney stones"
+      - "nephrolithiasis"
+      - "kidney_stones"
+      - "renal stones present"
+    nephrocalcinosis_present:
+      type: "boolean"
+      description: "Imaging evidence of renal parenchymal calcification; criterion\
+        \ for second-line therapy in chronic HypoPT."
+      grounding:
+        schemaOrg: "https://schema.org/PropertyValue"
+      synonyms:
+      - "kidney calcification"
+      - "nephrocalcinosis present"
+    adenoma_volume_large:
+      type: "boolean"
+      description: "Large parathyroid adenoma volume correlating with high PTH levels\
+        \ and hungry bone syndrome risk."
+      grounding:
+        schemaOrg: "https://schema.org/PropertyValue"
+      synonyms:
+      - "large adenoma"
+      - "high adenoma mass"
+      - "high adenoma volume"
+      - "high-volume adenoma"
+      - "adenoma volume large"
+    preoperative_25oh_deficient:
+      type: "boolean"
+      description: "Preoperatively low 25(OH)D concentrations predisposing to hungry\
+        \ bone syndrome."
+      grounding:
+        schemaOrg: "https://schema.org/PropertyValue"
+      synonyms:
+      - "vitamin D deficiency preoperative"
+      - "preoperative vitamin D deficiency"
+      - "pre-op vitamin D deficiency"
+      - "low preoperative 25(OH)D"
+      - "preoperative 25oh deficient"
+    hypercalciuria_present:
+      type: "boolean"
+      description: "Urinary calcium excretion exceeding normal thresholds indicating\
+        \ risk for nephrolithiasis; criterion for second-line therapy consideration."
+      grounding:
+        schemaOrg: "https://schema.org/PropertyValue"
+      synonyms:
+      - "elevated urinary calcium"
+      - "elevated_urinary_calcium"
+      - "hypercalciuria present"
+    renal_function_impaired:
+      type: "boolean"
+      description: "Reduced kidney function (eGFR <60 mL/min/1.73m²) affecting calcium\
+        \ and phosphate homeostasis."
+      grounding:
+        schemaOrg: "https://schema.org/PropertyValue"
+      synonyms:
+      - "chronic kidney disease"
+      - "renal insufficiency"
+      - "CKD"
+      - "renal impairment"
+      - "impaired kidney function"
+      - "renal function impaired"
+      - "reduced kidney function"
+    quality_of_life_reduced:
+      type: "boolean"
+      description: "Significantly reduced quality of life assessed by validated patient-reported\
+        \ outcome measures; criterion for second-line therapy."
+      grounding:
+        schemaOrg: "https://schema.org/PropertyValue"
+      synonyms:
+      - "poor QoL"
+      - "reduced wellbeing"
+      - "reduced_qol"
+      - "reduced QoL"
+      - "quality of life reduced"
+    malabsorption_disorder:
+      type: "boolean"
+      description: "Gastrointestinal tract disorder impairing absorption of calcium\
+        \ and vitamin D supplements; criterion for second-line therapy."
+      grounding:
+        schemaOrg: "https://schema.org/PropertyValue"
+      synonyms:
+      - "GI malabsorption"
+      - "malabsorption disorder"
+    calcium_supplement_dose_excessive:
+      type: "boolean"
+      description: "Whether calcium supplementation exceeds 2.5 g of elemental calcium\
+        \ daily, indicating inadequate control on conventional treatment and qualifying\
+        \ for second-line therapy consideration."
+      grounding:
+        schemaOrg: "https://schema.org/PropertyValue"
+      synonyms:
+      - "high calcium dose requirement"
+      - "calcium supplement dose excessive"
+    pregnancy_status:
+      type: "boolean"
+      description: "Current pregnancy status requiring specialized monitoring and\
+        \ management adjustments for parathyroid disorders."
+      grounding:
+        schemaOrg: "https://schema.org/PropertyValue"
+      synonyms:
+      - "currently pregnant"
+      - "pregnant"
+      - "gestating"
+      - "gestation"
+      - "pregnancy status"
+    lactation_status:
+      type: "boolean"
+      description: "Current lactation status affecting calcium metabolism, bone resorption,\
+        \ and drug safety considerations."
+      grounding:
+        schemaOrg: "https://schema.org/PropertyValue"
+      synonyms:
+      - "breastfeeding"
+      - "nursing"
+      - "lactation status"
+    newborn_of_affected_mother:
+      type: "boolean"
+      description: "Newborn infant of mother with PHPT or HypoPT requiring neonatal\
+        \ calcium monitoring."
+      grounding:
+        schemaOrg: "https://schema.org/PropertyValue"
+      synonyms:
+      - "neonate screening"
+      - "infant of affected mother"
+      - "neonate"
+      - "infant"
+      - "newborn of affected mother"
+    treatment_dose_changes_recent:
+      type: "boolean"
+      description: "Whether recent changes in active vitamin D analog or PTH doses\
+        \ have been made, requiring calcium assessment several days after the change\
+        \ to detect iatrogenic hypercalcemia."
+      grounding:
+        schemaOrg: "https://schema.org/PropertyValue"
+      synonyms:
+      - "dose adjustment recent"
+      - "medication_change_recent"
+      - "treatment dose changes recent"
+    prior_parathyroidectomy:
+      type: "boolean"
+      description: "History of previous parathyroid surgery relevant to recurrent\
+        \ disease classification and reoperative risk assessment."
+      grounding:
+        schemaOrg: "https://schema.org/PropertyValue"
+      synonyms:
+      - "previous PTX"
+      - "prior neck surgery"
+      - "history of parathyroid surgery"
+      - "reoperation history"
+      - "prior parathyroidectomy"
+    center_experience_high_volume:
+      type: "boolean"
+      description: "Whether the surgical center performs at least 40 challenging parathyroid\
+        \ procedures annually, as recommended by the European Society of Endocrine\
+        \ Surgeons for re-interventions and hereditary variants."
+      grounding:
+        schemaOrg: "https://schema.org/PropertyValue"
+      synonyms:
+      - "high-volume center"
+      - "experienced surgeon"
+      - "experienced surgical center"
+      - "center experience high volume"
+    comorbidities_severe:
+      type: "boolean"
+      description: "Severe comorbidities making surgical intervention high-risk or\
+        \ contraindicated, favoring conservative medical management with cinacalcet\
+        \ and bone protecting agents."
+      grounding:
+        schemaOrg: "https://schema.org/PropertyValue"
+      synonyms:
+      - "significant comorbidities"
+      - "high surgical risk"
+      - "severe comorbidities"
+      - "comorbidities severe"
+    surgery_declined_or_contraindicated:
+      type: "boolean"
+      description: "Patient refusal of surgery or absolute contraindications preventing\
+        \ operative intervention."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalProcedure"
+      synonyms:
+      - "surgical contraindication"
+      - "non-surgical candidate"
+      - "surgery declined or contraindicated"
+    previous_normocalcemia_documented:
+      type: "boolean"
+      description: "Documentation of previously normal calcium levels following successful\
+        \ parathyroid surgery, required as a prerequisite for diagnosing recurrent\
+        \ PHPT."
+      grounding:
+        schemaOrg: "https://schema.org/PropertyValue"
+      synonyms:
+      - "prior normal calcium"
+      - "post-surgical normocalcemia"
+      - "prior_normocalcemia_confirmed"
+      - "prior normocalcemia confirmed"
+      - "documented post-surgical normocalcemia"
+      - "previous normocalcemia documented"
+    active_vitamin_d_still_required:
+      type: "boolean"
+      description: "Whether active vitamin D analogs (alfacalcidol or calcitriol)\
+        \ are still necessary at ≥6 months post-surgery to maintain low-normal calcium\
+        \ concentrations; key criterion for chronic HypoPT diagnosis."
+      grounding:
+        schemaOrg: "https://schema.org/PropertyValue"
+      synonyms:
+      - "ongoing vitamin D therapy"
+      - "persistent treatment need"
+      - "continued vitamin D dependence"
+      - "ongoing active vitamin D therapy"
+      - "alfacalcidol dependency"
+      - "calcitriol requirement"
+      - "ongoing active vitamin D dependence"
+      - "persistent vitamin D requirement"
+    patient_sex:
+      type: "string"
+      description: "Patient biological sex determining sex-specific urinary calcium\
+        \ excretion thresholds for hypercalciuria assessment."
+      grounding:
+        schemaOrg: "https://schema.org/PropertyValue"
+      synonyms:
+      - "biological sex"
       - "gender"
-      multiValued: false
+      - "patient sex"
       enum:
         female:
-          description: "Female patient"
+          description: "Female patient; urinary calcium threshold >250 mg/24h"
           synonyms:
-          - "female"
           - "woman"
-          - "F"
-          - "pregnant woman"
-          - "mother"
+          - "women"
         male:
-          description: "Male patient"
+          description: "Male patient; urinary calcium threshold >300 mg/24h"
           synonyms:
-          - "male"
           - "man"
-          - "M"
+          - "men"
+    dietary_calcium_intake:
+      type: "number"
+      unit: "mg/day"
+      description: "Daily dietary calcium intake in milligrams per day; recommended\
+        \ minimums are 1200 mg/day for postmenopausal women, 1000 mg/day for men aged\
+        \ 51–70, and 1200 mg/day for older men."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalTest"
+      synonyms:
+      - "calcium intake"
+      - "daily calcium consumption"
+      - "dietary calcium"
+      - "dietary calcium intake"
+      rangeArchetype: "quantitative_boundary"
+      ranges:
+        insufficient_female:
+        - 0.0
+        - 250.0
+        borderline_female:
+        - 250.0
+        - 300.0
+        adequate:
+        - 300.0
+        - 5000.0
+    multiglandular_disease:
+      type: "boolean"
+      description: "Parathyroid disease involving multiple glands rather than single\
+        \ adenoma."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalCondition"
+      synonyms:
+      - "multigland involvement"
+      - "multigland_involvement"
+      - "multi-gland hyperplasia"
+      - "multiglandular disease"
     patient_age_years:
       type: "number"
       unit: "years"
-      description: "Patient age in years (<30 years triggers genetic panel referral\
-        \ after PTX; 51-70 vs >70 years informs male calcium intake targets)."
+      description: "Patient age in years for genetic testing eligibility assessment."
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
       - "age"
       - "patient age"
-      - "current age"
-      multiValued: false
+      - "patient age years"
+      rangeArchetype: "quantitative_boundary"
       dimension: "time"
-    urine_calcium_24h_mg:
+      ranges:
+        genetic_testing_indicated:
+        - 0.0
+        - 30.0
+        routine_age:
+        - 30.0
+        - 120.0
+    pth_postop_day1:
       type: "number"
-      unit: "mg/24h"
-      description: "24-hour urinary calcium excretion in mg/24h (hypercalciuria: >250\
-        \ mg/24h in females, >300 mg/24h in males)."
+      unit: "pg/mL"
+      description: "Intact PTH concentration measured on the first post-surgical day\
+        \ to predict risk of chronic hypoparathyroidism."
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
-      - "24-h urine calcium"
-      - "24-hour urine calcium"
-      - "24-hour urinary calcium"
-      - "24-hour urinary calcium excretion"
-      - "24-h urinary calcium"
-      - "urine calcium"
-      - "urinary calcium"
-      - "calciuria"
-      multiValued: false
-      dimension: "mass_rate"
-    urine_calcium_24h_mg_kg:
+      - "postoperative PTH day 1"
+      - "first-day PTH"
+      - "postoperative day 1 PTH"
+      - "day 1 PTH"
+      - "pth postop day1"
+      rangeArchetype: "quantitative_boundary"
+      dimension: "concentration"
+      ranges:
+        low_hyopt_risk:
+        - 0.0
+        - 5.5
+        intermediate:
+        - 5.5
+        - 10.0
+        normal_function_predicted:
+        - 10.0
+        - 500.0
+    pth_preop_baseline:
       type: "number"
-      unit: "mg/kg/24h"
-      description: "Weight-adjusted 24-hour urinary calcium excretion in mg/kg/24h\
-        \ (hypercalciuria: >4 mg/kg/24h)."
+      unit: "pg/mL"
+      description: "Pre-operative intact PTH concentration used as denominator for\
+        \ calculating the pre-to-post-surgical PTH decrease ratio."
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
-      - "weight-adjusted calciuria"
-      - "weight-adjusted 24-hour urine calcium"
-      - "weight-adjusted urinary calcium"
-      - "weight-adjusted urine calcium"
-      - "urine calcium per kg"
-      multiValued: false
-      dimension: "mass_rate"
-    dietary_calcium_intake_mg_day:
+      - "preoperative PTH"
+      - "baseline PTH"
+      - "pth preop baseline"
+      rangeArchetype: "quantitative_boundary"
+      dimension: "concentration"
+    pth_decrease_ratio:
       type: "number"
-      unit: "mg/day"
-      description: "Daily dietary calcium intake in mg/day (recommended 1200 mg/day\
-        \ for postmenopausal women and men >70y; 1000 mg/day for men 51-70y)."
+      unit: "%"
+      description: "Percentage decrease from pre-operative to post-operative PTH;\
+        \ a decrease >70% is associated with chronic HypoPT."
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
-      - "calcium intake"
-      - "dietary calcium intake"
-      - "daily calcium intake"
-      - "daily dietary calcium"
-      - "dietary calcium"
-      multiValued: false
-      dimension: "mass_rate"
-    has_gi_malabsorption:
-      type: "boolean"
-      description: "Presence of gastrointestinal malabsorption disorder (celiac disease,\
-        \ inflammatory bowel disease, or prior bariatric surgery)."
-      grounding:
-        schemaOrg: "https://schema.org/PropertyValue"
-      synonyms:
-      - "malabsorption"
-      - "GI malabsorption"
-      - "gastrointestinal malabsorption"
-      - "celiac disease"
-      - "inflammatory bowel disease"
-      - "IBD"
-      - "bariatric surgery"
-      - "prior bariatric surgery"
-      multiValued: false
-    on_pth_elevating_medication:
-      type: "boolean"
-      description: "Current or recent use of PTH-elevating medications (non-thiazide\
-        \ diuretics, lithium, anticonvulsants, bisphosphonates, denosumab, SGLT2 inhibitors,\
-        \ or proton pump inhibitors)."
-      grounding:
-        schemaOrg: "https://schema.org/Drug"
-      synonyms:
-      - "PTH-elevating medications"
-      - "PTH-elevating drugs"
-      - "non-thiazide diuretics"
-      - "loop diuretics"
-      - "lithium"
-      - "anticonvulsants"
-      - "denosumab"
-      - "bisphosphonates"
-      - "SGLT2 inhibitor"
-      - "SGLT2 inhibitors"
-      - "proton pump inhibitors"
-      - "PPI"
-      multiValued: false
-    has_phosphate_disorder:
-      type: "boolean"
-      description: "Presence of hyperphosphatemia or FGF-23-mediated hypophosphatemia\
-        \ causing secondary hyperparathyroidism."
-      grounding:
-        schemaOrg: "https://schema.org/PropertyValue"
-      synonyms:
-      - "phosphate metabolism disorder"
-      - "phosphate disorder"
-      - "phosphate disorders"
-      - "FGF-23 hypophosphatemia"
-      - "FGF-23-mediated hypophosphatemia"
-      multiValued: false
-    months_post_surgery:
+      - "PTH drop percentage"
+      - "pre-to-post PTH ratio"
+      - "pre-post surgical PTH ratio"
+      - "pth decrease ratio"
+      formula: "((pth_preop_baseline - pth_postop_day1) / pth_preop_baseline) * 100"
+      rangeArchetype: "ratio_fraction"
+      dimension: "ratio"
+      ranges:
+        moderate_decrease:
+        - 0.0
+        - 70.0
+        high_hyopt_risk:
+        - 70.0
+        - 100.0
+    serum_calcium_mg_per_dl:
       type: "number"
-      unit: "months"
-      description: "Months elapsed since parathyroidectomy or anterior neck surgery\
-        \ (<6 months: persistent PHPT or transient HypoPT; >=6 months: recurrent PHPT\
-        \ or chronic HypoPT)."
+      unit: "mg/dL"
+      description: "Serum calcium concentration expressed in mg/dL, used as input\
+        \ for the calcium-phosphate product calculation."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalTest"
+      synonyms:
+      - "serum calcium mg/dL"
+      - "calcium mg/dL"
+      - "total calcium mg/dL"
+      multiValued: false
+      rangeArchetype: "quantitative_boundary"
+      dimension: "concentration"
+    serum_phosphate_mg_per_dl:
+      type: "number"
+      unit: "mg/dL"
+      description: "Serum phosphate concentration expressed in mg/dL, used as input\
+        \ for the calcium-phosphate product calculation."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalTest"
+      synonyms:
+      - "serum phosphate mg/dL"
+      - "phosphate mg/dL"
+      - "inorganic phosphate mg/dL"
+      multiValued: false
+      rangeArchetype: "quantitative_boundary"
+      dimension: "concentration"
+    calcium_phosphate_product:
+      type: "number"
+      unit: "mg²/dL²"
+      description: "Derived product of serum calcium (mg/dL) multiplied by serum phosphate\
+        \ (mg/dL); should be calculated at every monitoring check. Elevated levels\
+        \ associated with brain calcifications and reduced QoL in some but not all\
+        \ studies."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalTest"
+      synonyms:
+      - "Ca×P product"
+      - "calcium-phosphate product"
+      - "calcium phosphate product"
+      - "derived product of serum calcium"
+      formula: "serum_calcium_mg_per_dl * serum_phosphate_mg_per_dl"
+      rangeArchetype: "quantitative_boundary"
+    renal_imaging_interval_years:
+      type: "number"
+      unit: "years"
+      description: "Recommended interval between renal imaging studies (ultrasound\
+        \ or CT) for detecting nephrolithiasis and nephrocalcinosis in chronic HypoPT\
+        \ patients."
       grounding:
         schemaOrg: "https://schema.org/MedicalProcedure"
       synonyms:
-      - "time since surgery"
-      - "months post-PTX"
-      - "months post-surgery"
-      - "months after parathyroidectomy"
-      - "months after total thyroidectomy"
-      - "months after thyroidectomy"
-      - "months after anterior neck surgery"
-      - "months after surgery"
-      multiValued: false
+      - "renal_surveillance_interval"
+      - "renal imaging interval"
+      - "renal imaging interval years"
+      - "recommended interval between renal imaging studies"
       rangeArchetype: "quantitative_boundary"
       dimension: "time"
       ranges:
-        early_postoperative:
+        recommended_interval:
         - 0.0
-        - 6.0
-        late_chronic_phase:
-        - 6.0
+        - 2.0
+        extended_interval:
+        - 2.0
         - 600.0
-    prior_postop_normocalcemia:
-      type: "boolean"
-      description: "Documented normocalcemia following initial parathyroidectomy prior\
-        \ to new hypercalcemia."
-      grounding:
-        schemaOrg: "https://schema.org/PropertyValue"
-      synonyms:
-      - "prior cure"
-      - "documented postoperative normocalcemia"
-      - "previously documented postoperative normocalcemia"
-      - "previously documented normocalcemia"
-      - "initial postoperative normocalcemia"
-      multiValued: false
-    multiglandular_disease:
-      type: "boolean"
-      description: "Presence of multiglandular parathyroid disease (triggers genetic\
-        \ panel testing at any age)."
-      grounding:
-        schemaOrg: "https://schema.org/MedicalCondition"
-      synonyms:
-      - "MGD"
-      - "multiglandular parathyroid disease"
-      - "multiglandular disease"
-      - "multiple gland disease"
-      - "parathyroid hyperplasia"
-      multiValued: false
-    pod1_pth_pg_ml:
-      type: "number"
-      unit: "pg/mL"
-      description: "Serum PTH concentration on postoperative day 1 (POD1) in pg/mL\
-        \ (<5.5 pg/mL predicts chronic HypoPT; >10 pg/mL predicts normal recovery\
-        \ at 6 months)."
-      grounding:
-        schemaOrg: "https://schema.org/MedicalTest"
-      synonyms:
-      - "POD1 PTH"
-      - "postoperative day 1 PTH"
-      - "day 1 postoperative PTH"
-      - "first postoperative day PTH"
-      - "first post-surgical day PTH"
-      multiValued: false
-      rangeArchetype: "quantitative_boundary"
-      dimension: "concentration"
-      ranges:
-        high_risk_chronic_hypopt:
-        - 0.0
-        - 5.5
-        indeterminate_risk:
-        - 5.5
-        - 10.0
-        low_risk_normal_recovery:
-        - 10.0
-        - 200.0
-    preop_pth_pg_ml:
-      type: "number"
-      unit: "pg/mL"
-      description: "Preoperative baseline serum PTH concentration in pg/mL used to\
-        \ calculate perioperative PTH percentage drop."
-      grounding:
-        schemaOrg: "https://schema.org/MedicalTest"
-      synonyms:
-      - "baseline PTH"
-      - "preoperative PTH"
-      - "preoperative baseline PTH"
-      - "pre-surgical PTH"
-      - "preoperative serum PTH"
-      multiValued: false
-      dimension: "concentration"
-    pth_drop_percent:
-      type: "number"
-      unit: "%"
-      description: "Percentage decrease from preoperative baseline PTH to postoperative\
-        \ day 1 PTH (>70% drop is associated with chronic HypoPT)."
-      grounding:
-        schemaOrg: "https://schema.org/MedicalTest"
-      synonyms:
-      - "PTH decline percent"
-      - "perioperative PTH drop"
-      - "perioperative PTH decrease"
-      - "PTH percentage drop"
-      - "PTH drop"
-      multiValued: false
-      formula: "preop_pth_pg_ml > 0 ? ((preop_pth_pg_ml - pod1_pth_pg_ml) / preop_pth_pg_ml)\
-        \ * 100 : 0"
-      dimension: "ratio"
-    postop_day:
-      type: "number"
-      unit: "days"
-      description: "Postoperative day number following parathyroidectomy (hungry bone\
-        \ syndrome typically begins days 3-5)."
-      grounding:
-        schemaOrg: "https://schema.org/MedicalTest"
-      synonyms:
-      - "POD"
-      - "postoperative day"
-      - "post-op day"
-      - "days after parathyroidectomy"
-      multiValued: false
-      dimension: "time"
-    serum_phosphate_status:
+    symptomatic_renal_status:
       type: "string"
-      description: "Qualitative serum phosphate level relative to reference range\
-        \ (low in HBS, high in HypoPT)."
-      grounding:
-        schemaOrg: "https://schema.org/PropertyValue"
-      synonyms:
-      - "phosphate status"
-      multiValued: false
-      enum:
-        low:
-          description: "Hypophosphatemia"
-          synonyms:
-          - "low phosphate"
-          - "low serum phosphate"
-          - "hypophosphatemia"
-        normal:
-          description: "Normophosphatemia"
-          synonyms:
-          - "normal phosphate"
-          - "normal serum phosphate"
-          - "normophosphatemia"
-        high:
-          description: "Hyperphosphatemia"
-          synonyms:
-          - "high phosphate"
-          - "high serum phosphate"
-          - "elevated phosphate"
-          - "elevated serum phosphate"
-          - "hyperphosphatemia"
-    serum_magnesium_status:
-      type: "string"
-      description: "Qualitative serum magnesium level relative to reference range\
-        \ (low in HBS and functional HypoPT)."
-      grounding:
-        schemaOrg: "https://schema.org/PropertyValue"
-      synonyms:
-      - "magnesium status"
-      multiValued: false
-      enum:
-        low:
-          description: "Hypomagnesemia"
-          synonyms:
-          - "low magnesium"
-          - "low serum magnesium"
-          - "hypomagnesemia"
-        normal:
-          description: "Normomagnesemia"
-          synonyms:
-          - "normal magnesium"
-          - "normal serum magnesium"
-          - "normomagnesemia"
-        high:
-          description: "Hypermagnesemia"
-          synonyms:
-          - "high magnesium"
-          - "high serum magnesium"
-          - "hypermagnesemia"
-    urine_calcium_24h_status:
-      type: "string"
-      description: "Qualitative 24-hour urinary calcium excretion status (low in HBS\
-        \ despite IV calcium; elevated in hypercalciuria)."
-      grounding:
-        schemaOrg: "https://schema.org/PropertyValue"
-      synonyms:
-      - "calciuria status"
-      multiValued: false
-      enum:
-        low:
-          description: "Low urinary calcium excretion"
-          synonyms:
-          - "hypocalciuria"
-          - "low urine calcium"
-          - "low urinary calcium"
-          - "low urinary calcium excretion"
-          - "low 24-h urine calcium"
-          - "low 24-hour urine calcium"
-          - "low 24-hour urinary calcium"
-        normal:
-          description: "Normal urinary calcium excretion"
-          synonyms:
-          - "normocalciuria"
-          - "normal urine calcium"
-          - "normal urinary calcium"
-          - "normal 24-h urine calcium"
-          - "normal 24-hour urine calcium"
-        elevated:
-          description: "Elevated urinary calcium excretion"
-          synonyms:
-          - "hypercalciuria"
-          - "elevated urine calcium"
-          - "high urine calcium"
-          - "high urinary calcium"
-          - "elevated 24-h urine calcium"
-          - "elevated 24-hour urinary calcium"
-    acute_hypocalcemic_symptoms_or_ecg:
-      type: "boolean"
-      description: "Presence of acute severe hypocalcemic clinical symptoms (carpal\
-        \ or pedal spasm, seizures, laryngospasm) or ECG changes."
+      description: "Whether the patient has symptomatic renal involvement (stones,\
+        \ colic) requiring higher-sensitivity CT imaging versus asymptomatic surveillance\
+        \ with ultrasound."
       grounding:
         schemaOrg: "https://schema.org/MedicalSignOrSymptom"
       synonyms:
-      - "tetany"
-      - "laryngospasm"
-      - "carpopedal spasm"
-      - "carpal spasm"
-      - "pedal spasm"
-      - "seizures"
-      - "hypocalcemic seizures"
-      - "ECG changes"
-      - "QTc prolongation"
-      - "hypocalcemic ECG signs"
-      - "acute symptomatic hypocalcemia"
-      multiValued: false
-    requires_active_vitamin_d:
-      type: "boolean"
-      description: "Whether active vitamin D analogs (alfacalcidol or calcitriol)\
-        \ are still required to maintain low-normal serum calcium."
-      grounding:
-        schemaOrg: "https://schema.org/PropertyValue"
-      synonyms:
-      - "on alfacalcidol"
-      - "on calcitriol"
-      - "requires alfacalcidol"
-      - "requires calcitriol"
-      - "requires active vitamin D"
-      - "requiring active vitamin D"
-      - "active vitamin D analogs required"
-      - "active vitamin D dependent"
-      multiValued: false
-    daily_elemental_calcium_g:
-      type: "number"
-      unit: "g/day"
-      description: "Daily oral elemental calcium supplementation dose in grams/day\
-        \ (>2.5 g/day is a criterion for considering second-line HypoPT therapy)."
-      grounding:
-        schemaOrg: "https://schema.org/MedicalTest"
-      synonyms:
-      - "elemental calcium"
-      - "daily elemental calcium"
-      - "oral elemental calcium"
-      - "oral calcium dose"
-      - "elemental calcium per day"
-      multiValued: false
-      dimension: "mass_rate"
-    has_renal_complications_hypopt:
-      type: "boolean"
-      description: "Presence of hypercalciuria, nephrolithiasis, nephrocalcinosis,\
-        \ or declining renal function in chronic HypoPT."
-      grounding:
-        schemaOrg: "https://schema.org/MedicalCondition"
-      synonyms:
-      - "nephrocalcinosis"
-      - "kidney stones"
-      - "renal decline"
-      - "declining renal function"
-      - "nephrolithiasis"
-      - "renal impairment"
-      - "renal complications of HypoPT"
-      multiValued: false
-    inadequate_calcium_control_or_poor_qol:
-      type: "boolean"
-      description: "Inadequate biochemical calcium control, high active vitamin D\
-        \ requirement, elevated calcium-phosphate product, or significantly reduced\
-        \ QoL despite conventional therapy."
-      grounding:
-        schemaOrg: "https://schema.org/PropertyValue"
-      synonyms:
-      - "inadequate calcium control"
-      - "high active vitamin D requirement"
-      - "elevated calcium-phosphate product"
-      - "poorly controlled HypoPT"
-      - "reduced QoL"
-      - "poor QoL"
-      - "significantly reduced quality of life"
-      - "refractory hypocalcemia"
-      multiValued: false
-    parathyroid_disorder_type:
-      type: "string"
-      description: "Primary parathyroid disorder under evaluation or management."
-      grounding:
-        schemaOrg: "https://schema.org/PropertyValue"
-      multiValued: false
+      - "symptomatic renal status"
       enum:
-        phpt:
-          description: "Primary hyperparathyroidism"
+        asymptomatic:
+          description: "No renal symptoms; ultrasound preferred for routine surveillance"
           synonyms:
-          - "PHPT"
-          - "primary hyperparathyroidism"
-          - "hypercalcemic PHPT"
-          - "gestational PHPT"
-          - "mother with PHPT"
-          - "hyperparathyroidism"
-        chronic_hypopt:
-          description: "Chronic hypoparathyroidism"
+          - "no_renal_symptoms"
+        symptomatic:
+          description: "Renal stones or colic present; CT scan of renal tract advocated\
+            \ for higher sensitivity"
           synonyms:
-          - "HypoPT"
-          - "chronic HypoPT"
-          - "chronic hypoparathyroidism"
-          - "chronic post-surgical hypoparathyroidism"
-          - "hypoparathyroidism"
-        none_or_screening:
-          description: "General screening or no established parathyroid disorder"
-          synonyms:
-          - "screening"
-          - "none"
-    reproductive_stage:
-      type: "string"
-      description: "Current reproductive, gestational, postpartum/lactation, or neonatal\
-        \ stage."
-      grounding:
-        schemaOrg: "https://schema.org/PropertyValue"
-      multiValued: false
-      enum:
-        non_pregnant_adult:
-          description: "Non-pregnant adult patient"
-          synonyms:
-          - "adult"
-          - "non-pregnant"
-          - "non-pregnant adult"
-        preconception:
-          description: "Preconception planning phase"
-          synonyms:
-          - "preconception"
-          - "planning pregnancy"
-          - "before pregnancy"
-        pregnancy_first_trimester:
-          description: "First trimester of pregnancy (weeks 1-12)"
-          synonyms:
-          - "1st trimester"
-          - "first trimester"
-          - "first trimester of pregnancy"
-          - "early pregnancy"
-        pregnancy_second_trimester:
-          description: "Second trimester of pregnancy (weeks 13-27)"
-          synonyms:
-          - "2nd trimester"
-          - "second trimester"
-          - "second trimester of pregnancy"
-          - "in her second trimester"
-          - "mid-pregnancy"
-        pregnancy_third_trimester:
-          description: "Third trimester of pregnancy prior to the final month"
-          synonyms:
-          - "3rd trimester"
-          - "third trimester"
-          - "third trimester of pregnancy"
-          - "late pregnancy"
-        pregnancy_last_month:
-          description: "Last month of pregnancy (within 1 month before delivery)"
-          synonyms:
-          - "final month of pregnancy"
-          - "last month of pregnancy"
-          - "within 1 month before delivery"
-          - "term pregnancy"
-        postpartum_lactation:
-          description: "Postpartum and breastfeeding/lactation period"
-          synonyms:
-          - "postpartum"
-          - "lactating"
-          - "lactating mother"
-          - "lactation"
-          - "breastfeeding"
-          - "breastfeeding postpartum"
-        newborn_of_affected_mother:
-          description: "Newborn infant of a mother with PHPT or chronic HypoPT"
-          synonyms:
-          - "neonate"
-          - "infant"
-          - "newborn"
-          - "2-day-old newborn"
-          - "newborn of a mother"
-    serum_calcium_above_uln_mmol_l:
-      type: "number"
-      unit: "mmol/L"
-      description: "Amount by which albumin-adjusted serum calcium exceeds the assay\
-        \ upper limit of normal in mmol/L (pregnancy PTX cutoff >0.25 mmol/L or >1\
-        \ mg/dL above ULN)."
-      grounding:
-        schemaOrg: "https://schema.org/MedicalTest"
-      synonyms:
-      - "calcium above ULN"
-      - "serum calcium above ULN"
-      - "above ULN"
-      - "above the upper limit of normal"
-      - "delta calcium above upper limit of normal"
-      multiValued: false
-      dimension: "concentration"
-    phpt_etiology:
-      type: "string"
-      description: "Underlying etiology of PHPT guiding surgical approach (minimally\
-        \ invasive PTX vs bilateral neck exploration)."
-      grounding:
-        schemaOrg: "https://schema.org/PropertyValue"
-      multiValued: false
-      enum:
-        sporadic:
-          description: "Sporadic single-gland PHPT"
-          synonyms:
-          - "sporadic PHPT"
-          - "sporadic etiology"
-          - "sporadic single-gland"
-          - "solitary adenoma"
-        hereditary_or_hyperplasia:
-          description: "Hereditary PHPT (MEN1, MEN2A, MEN4, HPT-JT, FIHP) or parathyroid\
-            \ hyperplasia (e.g., lithium-induced)"
-          synonyms:
-          - "hereditary PHPT"
-          - "MEN1"
-          - "MEN1-associated PHPT"
-          - "MEN2A"
-          - "MEN4"
-          - "HPT-JT"
-          - "familial PHPT"
-          - "parathyroid hyperplasia"
-          - "lithium-induced PHPT"
-        unknown:
-          description: "Etiology not yet determined"
-          synonyms:
-          - "undetermined"
-    has_symptomatic_renal_stones_or_prior_stones:
+          - "renal_colic"
+          - "renal_stones_symptomatic"
+    cns_symptoms_present:
       type: "boolean"
-      description: "Whether the patient has symptomatic nephrolithiasis or a history\
-        \ of prior kidney stones requiring CT imaging or urologist involvement."
+      description: "Presence of CNS manifestations including movement disorders, seizures,\
+        \ or neuropsychiatric symptoms that warrant brain imaging for intracerebral\
+        \ calcification detection."
       grounding:
         schemaOrg: "https://schema.org/MedicalSignOrSymptom"
       synonyms:
-      - "prior kidney stones"
-      - "history of kidney stones"
-      - "symptomatic renal stones"
-      - "symptomatic kidney stones"
-      - "symptomatic nephrolithiasis"
-      - "renal colic"
-      multiValued: false
-    has_neurologic_symptoms:
+      - "neurological_manifestations_hyopt"
+      - "cns symptoms present"
+    pth_replacement_active:
       type: "boolean"
-      description: "Whether the patient with chronic HypoPT has neurologic symptoms\
-        \ (movement disorders, seizures, or neuropsychiatric symptoms) indicating\
-        \ brain CT for basal ganglia calcifications."
-      grounding:
-        schemaOrg: "https://schema.org/MedicalSignOrSymptom"
-      synonyms:
-      - "neurologic symptoms"
-      - "neurological symptoms"
-      - "seizures"
-      - "movement disorders"
-      - "movement disorder"
-      - "neuropsychiatric symptoms"
-      - "CNS symptoms"
-      multiValued: false
-    has_preexisting_bone_disease_or_high_btms:
-      type: "boolean"
-      description: "Whether the patient with chronic HypoPT has preexisting bone disease\
-        \ (PHPT, osteoporosis, hyperthyroidism) or long-term PTH replacement with\
-        \ increased bone turnover markers warranting DXA/VFA consideration."
-      grounding:
-        schemaOrg: "https://schema.org/MedicalCondition"
-      synonyms:
-      - "preexisting bone disease"
-      - "osteoporosis"
-      - "hyperthyroidism bone disease"
-      - "increased bone turnover markers"
-      - "elevated bone turnover markers"
-      - "prior PHPT bone disease"
-      multiValued: false
-    is_non_surgical_hypopt:
-      type: "boolean"
-      description: "Whether chronic HypoPT is non-surgical (genetic, autoimmune, or\
-        \ idiopathic), indicating ophthalmologic cataract screening at diagnosis and\
-        \ higher basal ganglia calcification awareness."
+      description: "Patient is currently receiving long-term PTH replacement therapy\
+        \ (rhPTH(1-84) or teriparatide); DXA may be considered if bone turnover markers\
+        \ are elevated."
       grounding:
         schemaOrg: "https://schema.org/PropertyValue"
       synonyms:
-      - "non-surgical HypoPT"
-      - "non-surgical chronic hypoparathyroidism"
-      - "nonsurgical hypoparathyroidism"
-      - "genetic HypoPT"
-      - "autoimmune HypoPT"
-      - "idiopathic HypoPT"
-      multiValued: false
-    on_pth_analog:
+      - "on_rhpth_therapy"
+      - "teriparatide_therapy_active"
+      - "pth replacement active"
+    bone_turnover_markers_elevated:
       type: "boolean"
-      description: "Whether the patient is currently taking recombinant PTH analogs\
-        \ (rhPTH(1-84) or rhPTH(1-34))."
+      description: "Biochemical markers of bone turnover are elevated during PTH replacement\
+        \ therapy, indicating potential need for DXA monitoring."
       grounding:
         schemaOrg: "https://schema.org/PropertyValue"
       synonyms:
-      - "rhPTH(1-84)"
-      - "rhPTH(1-34)"
-      - "teriparatide"
-      - "recombinant PTH analog"
-      - "taking PTH analog"
-      - "on rhPTH"
-      - "PTH replacement"
-      multiValued: false
-    on_hydrochlorothiazide:
-      type: "boolean"
-      description: "Whether the patient is currently taking hydrochlorothiazide (HCTZ)."
-      grounding:
-        schemaOrg: "https://schema.org/PropertyValue"
-      synonyms:
-      - "hydrochlorothiazide"
-      - "taking hydrochlorothiazide"
-      - "on hydrochlorothiazide"
-      - "HCTZ"
-      - "on HCTZ"
-      multiValued: false
-    on_cinacalcet:
-      type: "boolean"
-      description: "Whether the patient is currently taking cinacalcet."
-      grounding:
-        schemaOrg: "https://schema.org/PropertyValue"
-      synonyms:
-      - "cinacalcet"
-      - "taking cinacalcet"
-      - "on cinacalcet"
-      - "calcimimetic"
-      - "Mimpara"
-      - "Sensipar"
-      multiValued: false
-    recent_dose_change_or_illness:
-      type: "boolean"
-      description: "Whether the patient had a recent change in calcium, active vitamin\
-        \ D, or medical therapy dosing, or has an intercurrent illness requiring shortened\
-        \ monitoring intervals."
-      grounding:
-        schemaOrg: "https://schema.org/PropertyValue"
-      synonyms:
-      - "recent dose change"
-      - "medication dose change"
-      - "dose adjustment"
-      - "intercurrent illness"
-      - "acute intercurrent illness"
-      multiValued: false
-    abrupt_breastfeeding_cessation:
-      type: "boolean"
-      description: "Whether a lactating mother with chronic HypoPT abruptly stopped\
-        \ breastfeeding, creating risk of maternal hypocalcemia."
-      grounding:
-        schemaOrg: "https://schema.org/PropertyValue"
-      synonyms:
-      - "abrupt weaning"
-      - "abruptly stops breastfeeding"
-      - "abruptly stopped breastfeeding"
-      - "abrupt cessation of breastfeeding"
-      - "stopped breastfeeding suddenly"
-      multiValued: false
-    newborn_hypocalcemia_detected:
-      type: "boolean"
-      description: "Whether neonatal hypocalcemia has been detected in a newborn of\
-        \ a mother with PHPT (typically around day 2-3 of life)."
-      grounding:
-        schemaOrg: "https://schema.org/PropertyValue"
-      synonyms:
-      - "neonatal hypocalcemia"
-      - "neonatal hypocalcemia detected"
-      - "newborn hypocalcemia"
-      - "low newborn ionized calcium"
-      multiValued: false
+      - "increased_bone_turnover"
+      - "bone turnover markers elevated"
   outputs:
-    clinical_diagnosis:
+    diagnostic_verdict:
       type: "string"
-      description: "Primary derived clinical classification, differential diagnosis,\
-        \ or post-surgical status."
+      description: "Primary diagnostic classification distinguishing PHPT, normocalcemic\
+        \ PHPT, recurrent PHPT, chronic HypoPT, or FHH based on biochemical criteria\
+        \ and exclusion of mimics."
       specializationOf: "verdict"
-    hypopt_risk_stratification:
+    clinical_exclusion_alert:
       type: "string"
-      description: "Post-surgical hypoparathyroidism risk category derived from POD1\
-        \ PTH or perioperative PTH percentage drop."
+      description: "Alert identifying secondary causes of hyperparathyroidism, genetic\
+        \ mimics like FHH, or mandatory medication washout periods blocking definitive\
+        \ diagnosis."
+      specializationOf: "alert"
+    management_pathway:
+      type: "string"
+      description: "Routing verdict directing surgical versus medical management based\
+        \ on disease severity, surgical indications, contraindications, and patient\
+        \ preferences."
+      specializationOf: "verdict"
+    therapy_recommendation:
+      type: "string"
+      description: "Specific pharmacologic or surgical action including agent selection,\
+        \ dosing strategy, surgical technique, or timing recommendations."
+      specializationOf: "recommendation"
+    monitoring_schedule:
+      type: "string"
+      description: "Longitudinal surveillance protocol specifying laboratory tests,\
+        \ imaging studies, and visit frequency for disease monitoring and complication\
+        \ detection."
+      specializationOf: "recommendation"
+    cure_recurrence_trigger:
+      type: "string"
+      description: "Temporal trigger defining PHPT cure (normocalcemia ≥6 months post-surgery)\
+        \ or alerting to disease recurrence requiring reassessment."
+      specializationOf: "goal_trigger"
+    pregnancy_risk_alert:
+      type: "string"
+      description: "Risk stratification for adverse maternal and fetal outcomes in\
+        \ pregnant patients with parathyroid disorders based on calcium thresholds\
+        \ and trimester."
+      specializationOf: "alert"
+    newborn_screening_protocol:
+      type: "string"
+      description: "Neonatal monitoring recommendations for infants of mothers with\
+        \ PHPT or HypoPT including ionized calcium measurement frequency and vitamin\
+        \ D supplementation."
+      specializationOf: "recommendation"
+    hungry_bone_syndrome_risk:
+      type: "string"
+      description: "Risk assessment for postoperative hungry bone syndrome based on\
+        \ preoperative PTH, adenoma volume, bone disease, and vitamin D status."
       specializationOf: "finding"
-    emergency_alert:
+    second_line_therapy_indication:
       type: "string"
-      description: "Urgent clinical alert for acute severe hypocalcemia or hypercalcemic\
-        \ crisis requiring emergency intervention."
-      specializationOf: "alert"
-    recommended_management:
-      type: "string"
-      description: "Actionable diagnostic work-up, therapeutic regimen, referral,\
-        \ or surveillance recommendation."
-      specializationOf: "recommendation"
-    second_line_therapy_indicated:
-      type: "boolean"
-      description: "Indicates whether the patient meets ESE PARAT 2021 criteria to\
-        \ consider second-line therapy (thiazides or rhPTH) for refractory chronic\
-        \ HypoPT."
+      description: "Verdict identifying patients with chronic HypoPT refractory to\
+        \ conventional treatment who qualify for rhPTH(1-84) or other second-line\
+        \ therapies."
       specializationOf: "verdict"
-    surveillance_plan:
-      type: "string"
-      description: "Structured biochemical, organ imaging (renal, CNS, bone, ocular),\
-        \ and neonatal monitoring plan and intervals."
-      specializationOf: "recommendation"
-    surgical_and_imaging_plan:
-      type: "string"
-      description: "Recommended surgical timing, approach (minimally invasive PTX\
-        \ vs bilateral neck exploration), and radiation-sparing preoperative localization\
-        \ imaging in pregnancy."
-      specializationOf: "recommendation"
-    medication_safety_alert:
-      type: "string"
-      description: "Medication or radiation safety warning in pregnancy and lactation\
-        \ (bisphosphonates, PTH analogs, hydrochlorothiazide, cinacalcet, 4D-CT)."
-      specializationOf: "alert"
   suggestions:
-  - label: "FHH vs PHPT Differentiation"
-    prompt: "A hypercalcemic adult with a positive family history of hypercalcemia\
-      \ has elevated PTH (PTH-to-ULN ratio 1.3), serum 25(OH)D 36 ng/mL, eGFR 85 mL/min/1.73m2,\
-      \ and a 24-hour urine CCCR of 0.006 after withholding thiazide diuretics for\
-      \ 10 days. Does this favor FHH or PHPT and what is the next step?"
-  - label: "Normocalcemic PHPT Work-up"
-    prompt: "A 62-year-old female has persistently elevated PTH for 6 months with\
-      \ normal serum calcium (2.35 mmol/L), serum 25-hydroxyvitamin D of 22 ng/mL,\
-      \ eGFR 78 mL/min/1.73m2, and 24-hour urine calcium of 210 mg/24h. Can normocalcemic\
-      \ PHPT be diagnosed yet?"
-  - label: "Post-PTX Hungry Bone vs HypoPT"
-    prompt: "On postoperative day 4 after parathyroidectomy, a patient develops hypocalcemia\
-      \ with high PTH, low serum phosphate, low serum magnesium, and low urinary calcium\
-      \ excretion (35 mg/24h). What is the diagnosis?"
-  - label: "Post-Surgical HypoPT Prediction & Refractory Criteria"
-    prompt: "A non-pregnant adult 8 months after total thyroidectomy has persistent\
-      \ hypocalcemia with low PTH and still requires alfacalcidol and 3.0 g/day elemental\
-      \ calcium, complicated by hypercalciuria and nephrocalcinosis. Do they meet\
-      \ criteria for chronic HypoPT and second-line rhPTH therapy?"
-  - label: "PHPT in 2nd Trimester Above Surgical Cutoff"
-    prompt: "A pregnant woman in her second trimester of pregnancy with primary hyperparathyroidism\
-      \ (sporadic PHPT) has hypercalcemia with albumin-adjusted serum calcium of 2.95\
-      \ mmol/L and ionized calcium of 1.50 mmol/L. What are the recommended surgical\
-      \ timing, localization imaging, and monitoring plan?"
+  - label: "Exclude Secondary And Genetic Mimics"
+    prompt: "Evaluate patient with serum calcium 6.4 mmol/L, pth concentration 20\
+      \ pg/mL, vitamin d 25oh 60 ng/mL."
+  - label: "Classify Parathyroid Disorder Subtype"
+    prompt: "Evaluate patient with serum calcium 6.4 mmol/L, pth concentration 20\
+      \ pg/mL, months since surgery 16 months."
+  - label: "Assess Severity And Organ Involvement"
+    prompt: "Evaluate patient with serum calcium 6.4 mmol/L, pth concentration 20\
+      \ pg/mL, lowest bmd t score 1."
+  - label: "Route Surgical Indication"
+    prompt: "Evaluate patient with serum calcium 6.4 mmol/L, symptomatic status asymptomatic,\
+      \ pregnancy trimester first."
   faqs:
-  - question: "What CCCR and PTH thresholds help differentiate FHH from PHPT?"
-    answer: "A 24-hour urine calcium/creatinine clearance ratio (CCCR) <0.01 (<1%)\
-      \ after withholding thiazide diuretics for at least 1 week is the standard screening\
-      \ cutoff for FHH, though it captures only ~65% of FHH1 and occurs in ~18% of\
-      \ PHPT cases. PTH >2-fold above the upper limit of normal favors PHPT, while\
-      \ family screening and germline CASR/GNA11/AP2S1 genetic testing are recommended\
-      \ for confirmation."
-  - question: "What criteria and exclusions are required before diagnosing normocalcemic\
-      \ PHPT?"
-    answer: "Normocalcemic PHPT requires persistently elevated PTH for >3 months with\
-      \ consistently normal calcium after excluding 25(OH)D <30 ng/mL (75 nmol/L),\
-      \ low dietary calcium (<1000-1200 mg/day), renal hypercalciuria (>250 mg/24h\
-      \ females, >300 mg/24h males, or >4 mg/kg/24h), eGFR <60 mL/min/1.73m2, GI malabsorption,\
-      \ PTH-elevating drugs, and phosphate disorders."
-  - question: "Which postoperative PTH thresholds predict chronic post-surgical hypoparathyroidism?"
-    answer: "Postoperative day 1 PTH <5.5 pg/mL (<0.58 pmol/L) or a >70% drop from\
-      \ preoperative PTH is associated with chronic HypoPT, whereas POD1 PTH >10 pg/mL\
-      \ (>1.06 pmol/L) predicts normal parathyroid function at 6 months. Chronic post-surgical\
-      \ HypoPT is diagnosed at >=6 months if active vitamin D analogs are still required."
-  - question: "When is emergency intravenous calcium indicated for acute hypocalcemia?"
-    answer: "Emergency IV calcium gluconate (200-300 mg / 5-7.5 mmol elemental calcium\
-      \ slowly IV, followed by 0.13-0.75 mmol/kg/h continuous infusion under cardiac\
-      \ monitoring) is indicated for serum calcium <1.8 mmol/L (<7.21 mg/dL), ionized\
-      \ calcium <0.9 mmol/L (<3.61 mg/dL), acute severe hypocalcemic symptoms, or\
-      \ ECG changes."
-  - question: "When should second-line therapies be considered in chronic hypoparathyroidism?"
-    answer: "Second-line therapy (thiazides for hypercalciuria or rhPTH 1-84 at 25-100\
-      \ ug/day / teriparatide) is considered for inadequate calcium control, elemental\
-      \ calcium needs >2.5 g/day or high active vitamin D doses, hypercalciuria/nephrolithiasis/nephrocalcinosis/renal\
-      \ decline, hyperphosphatemia or elevated Ca-P product, GI malabsorption, or\
-      \ significantly reduced QoL."
-  - question: "What serum calcium thresholds indicate parathyroidectomy during pregnancy\
-      \ in PHPT?"
-    answer: "Parathyroidectomy in the second trimester is recommended when albumin-adjusted\
-      \ total calcium is >2.85 mmol/L (>11.42 mg/dL), >0.25 mmol/L (>1 mg/dL) above\
-      \ the upper limit of normal, or ionized calcium is >1.45 mmol/L (>5.81 mg/dL)."
-  - question: "Which parathyroid localization imaging modalities are recommended or\
-      \ avoided during pregnancy?"
-    answer: "Aim for two preoperative imaging modalities minimizing radiation, preferably\
-      \ neck ultrasonography combined with either a 99mTc-MIBI scan or 4D-dynamic\
-      \ contrast-enhanced MRI. 4D-CT has the highest radiation dose and should be\
-      \ avoided during pregnancy."
-  - question: "How frequently should women with chronic HypoPT be monitored during\
-      \ pregnancy and lactation?"
-    answer: "Monitor calcium, phosphate, eGFR, and magnesium every 3-4 weeks during\
-      \ pregnancy, weekly during the last month before delivery, and repeat in 1-2\
-      \ weeks after dose changes. During lactation, monitor calcium weekly in the\
-      \ first month postpartum and then every 4 weeks."
-  - question: "Are PTH analogs or hydrochlorothiazide safe for chronic HypoPT during\
-      \ pregnancy?"
-    answer: "No. PTH analogs (FDA Category C) have not been evaluated in pregnancy\
-      \ and are not recommended; hydrochlorothiazide (FDA Category B) should be stopped\
-      \ in the first trimester and only considered after careful risk evaluation in\
-      \ the second or third trimester."
-  - question: "What imaging surveillance is recommended for end-organ complications\
-      \ in chronic HypoPT?"
-    answer: "Regular renal ultrasound every 1-2 years is recommended for asymptomatic\
-      \ patients (non-contrast renal CT for symptomatic stones with radiation caution).\
-      \ Brain CT is recommended for neurologic symptoms (movement disorders, seizures,\
-      \ neuropsychiatric symptoms) to detect basal ganglia calcifications."
-  extractedAt: "2026-12-12T11:58:06.024985466Z"
-  updatedAt: "2026-12-12T11:58:06.024996046Z"
+  - question: "What PTH concentration threshold distinguishes PHPT from familial hypocalciuric\
+      \ hypercalcemia?"
+    answer: "PTH concentrations >2-fold above the upper limit of normal are suggestive\
+      \ of PHPT rather than FHH, though individual biochemical parameters cannot reliably\
+      \ distinguish these conditions."
+  - question: "When should parathyroidectomy be performed in pregnant women with PHPT?"
+    answer: "Parathyroidectomy is recommended in the second trimester when albumin-adjusted\
+      \ total calcium exceeds 2.85 mmol/L (>11.42 mg/dL), exceeds 0.25 mmol/L (>1\
+      \ mg/dL) above ULN, or ionized calcium exceeds 1.45 mmol/L (>5.81 mg/dL)."
+  - question: "What is the definition of chronic postsurgical hypoparathyroidism?"
+    answer: "Chronic postsurgical HypoPT is diagnosed at least 6 months after anterior\
+      \ neck surgery if active vitamin D analogs are still necessary to maintain low\
+      \ normal calcium concentrations."
+  - question: "What CCCR value suggests familial hypocalciuric hypercalcemia?"
+    answer: "A calcium/creatinine clearance ratio (CCCR) <0.01 (excretion fraction\
+      \ <1%) is a screening tool for FHH but has limited clinical value due to reduced\
+      \ diagnostic sensitivity (~65% for FHH type 1) and specificity (~18% false positive\
+      \ rate in surgically confirmed PHPT)."
+  extractedAt: "2026-12-17T05:30:10.905936224Z"
+  updatedAt: "2026-12-17T05:32:21.993975377Z"
   extractorVersion: "2.0.0"
-  extractionProvider: "Test extraction"
-  extractionModel: "internal"
+  extractionProvider: "alibaba-cloud"
+  extractionModel: "qwen4-35b-a3b"
   governance:
     status: "draft"
     reviewedAt: ""

@@ -6,7 +6,7 @@
 # Source Copyright: © The authors
 # Source Attribution: Jens Bollerslev, Lars Rejnmark, Alexandra Zahn et al.. European expert consensus on practical management of specific aspects of parathyroid disorders in adults and in pregnancy: recommendations of the ESE Educational Program of Parathyroid Disorders (PARAT 2021). European Journal of Endocrinology (2022). DOI: 10.1530/EJE-21-1044. License: CC-BY-4.0
 # Modifications: Adapted and symbolized into structured YPipe KnowledgeModule artifacts from the upstream source (see ./NOTICE).
-# Extraction Model: internal (provider: Test extraction, extractor: v2.0.0)
+# Extraction Model: qwen4-35b-a3b (provider: alibaba-cloud, visionModel: gemini-4-neon-medium, extractor: v2.0.0)
 # License Details: Module: ./LICENSE, ./NOTICE, ./ese-parat-2021-adult-parathyroid-disorders-338c7d2a21.provenance.ypipe, ./README.md, ./structureddetails.md | Repo root: ../LICENSE, ../NOTICE, ../LICENSES/CC-BY-4.0.txt
 # Acquisition Sources: https://pubmed.ncbi.nlm.nih.gov/34863037/ , https://pmc.ncbi.nlm.nih.gov/articles/PMC8789028/ , https://openalex.org/W4200018189 , https://biblio.ugent.be/publication/8745159/file/8745172.pdf
 # yaml-language-server: $schema=https://ypipe.com/schema/knowledgemodule/decompositions.schema.json
@@ -20,25 +20,30 @@ kind: "KnowledgeModuleDecompositions"
 module: "ese-parat-2021-adult-parathyroid-disorders-338c7d2a21"
 knowledgeModuleId: "2ea47de1-d8a2-4da8-b91f-0e316a21acf1"
 decompositions:
-- baseQuantity: 10
-  baseUnit: "mL"
-  canonicalRootId: "calcium_gluconate_10_percent"
+- id: "iv_calcium_gluconate_emergency_regimen"
+  canonicalRootId: "calcium_gluconate_iv_emergency"
+  label: "Emergency IV Calcium Gluconate Regimen for Acute Severe Hypocalcemia"
+  baseQuantity: 279
+  baseUnit: "mg elemental calcium"
   components:
-  - amount: 93
-    canonicalTargetId: "calcium"
-    componentName: "Elemental calcium"
+  - canonicalTargetId: "calcium_gluconate_10pct_ampule"
+    componentName: "10% Calcium Gluconate Ampule (10 mL)"
+    amount: 93
+    unit: "mg elemental calcium"
     dimension: "mass"
-    unit: "mg"
-  id: "decomp:calcium_gluconate_10_percent_10ml"
-  label: "10 mL ampule of 10% Calcium Gluconate (93 mg / 2.3 mmol elemental calcium)"
-- baseQuantity: 1000
-  baseUnit: "mg"
-  canonicalRootId: "calcium_carbonate"
+- id: "continuous_iv_calcium_infusion_regimen"
+  canonicalRootId: "continuous_iv_calcium_infusion"
+  label: "Continuous IV Calcium Infusion in 5% Glucose"
+  baseQuantity: 0.75
+  baseUnit: "mmol/kg/h"
   components:
-  - amount: 400
-    canonicalTargetId: "calcium"
-    componentName: "Elemental calcium"
+  - canonicalTargetId: "calcium_elemental_continuous"
+    componentName: "Elemental Calcium (continuous infusion)"
+    amount: 0.75
+    unit: "mmol/kg/h"
     dimension: "mass"
-    unit: "mg"
-  id: "decomp:calcium_carbonate_1000mg"
-  label: "Calcium Carbonate (40% elemental calcium)"
+  - canonicalTargetId: "glucose_5pct_carrier"
+    componentName: "5% Glucose Solution (carrier)"
+    amount: 1
+    unit: "solution"
+    dimension: "volume"
