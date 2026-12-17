@@ -6,7 +6,7 @@
 # Source Copyright: Copyright © 2023, Russell et al.
 # Source Attribution: Peyton Russell, Mc Anto Antony. Coexistence of a Calcium-Sensing Receptor Mutation and Primary Hyperparathyroidism. Cureus (2023). DOI: 10.7759/cureus.46980. License: CC-BY-3.0
 # Modifications: Adapted and symbolized into structured YPipe KnowledgeModule artifacts from the upstream source (see ./NOTICE).
-# Extraction Model: internal unverified (provider: Test extrraction, extractor: v2.0.0)
+# Extraction Model: qwen4-35b-a3b (provider: alibaba-cloud, visionModel: gemini-4-neon-medium, extractor: v2.0.0)
 # License Details: Module: ./LICENSE, ./NOTICE, ./casr-mutation-primary-hyperparathyroidism-c0606907e8.provenance.ypipe, ./README.md, ./structureddetails.md | Repo root: ../LICENSE, ../NOTICE, ../LICENSES/CC-BY-4.0.txt
 # Acquisition Sources: https://pubmed.ncbi.nlm.nih.gov/38021951/ , https://pmc.ncbi.nlm.nih.gov/articles/PMC10640877/ , https://openalex.org/W4387614369 , https://assets.cureus.com/uploads/case_report/pdf/163810/20231013-18774-1si6vpz.pdf
 # yaml-language-server: $schema=https://ypipe.com/schema/knowledgemodule/knowledgemodule.schema.json
@@ -26,119 +26,57 @@ spec:
   documentType: "research_article"
   primarySubject: "patient"
   label: "Coexistence of a Calcium-Sensing Receptor Mutation and Primary Hyperparathyroidism"
-  description: "Clinical case study and diagnostic synthesis addressing the rare coexistence\
-    \ of an inactivating calcium-sensing receptor (CaSR) gene mutation (p.Q926R) and\
-    \ primary hyperparathyroidism (PHPT) caused by a single-gland parathyroid adenoma.\
-    \ Defines biochemical differentiation between PHPT, normocalcemic PHPT, and familial\
-    \ hypocalciuric hypercalcemia (FHH) using corrected serum calcium, intact PTH,\
-    \ 24-hour urine calcium, calcium-to-creatinine clearance ratio, parathyroid localization\
-    \ imaging, and genetic testing, as well as surgical cure and long-term recurrence\
-    \ surveillance criteria."
-  metaDescription: "Differentiate primary hyperparathyroidism, FHH, and coexistent\
-    \ CaSR mutations using calcium, PTH, urine calcium, CCCR, imaging, and surgical\
-    \ cure rules."
-  summary: "This module formalizes the differential diagnosis and surgical management\
-    \ of PTH-mediated hypercalcemia when an inactivating CaSR gene mutation coexists\
-    \ with a single-gland parathyroid adenoma. It encodes deterministic thresholds\
-    \ for corrected serum calcium (>10.0 mg/dL), intact PTH (>65 pg/mL), hypocalciuria\
-    \ (<100 mg/24hr), CCCR (<=0.01), genetic testing indications (age <45, multiglandular/atypical\
-    \ disease, hypocalciuria), localization imaging, and post-parathyroidectomy biochemical\
-    \ cure and surveillance."
+  description: "Case report documenting an exceedingly rare co-occurrence of an inactivating\
+    \ CaSR gene mutation (p.Q926R) and PHPT due to a single hypercellular parathyroid\
+    \ adenoma in a 67-year-old female. Diagnostic workup relied on elevated corrected\
+    \ serum calcium (>10.0 mg/dL), markedly elevated PTH (264.1 pg/mL), low 24-hour\
+    \ urine calcium (88 mg/24h), and a CCCR of 0.01 prompting genetic testing. Parathyroidectomy\
+    \ normalized calcium and resolved nephrolithiasis; two-year follow-up confirms\
+    \ sustained normocalcemia despite the persisting germline CaSR mutation."
+  metaDescription: "Rare case of inactivating CaSR mutation (p.Q926R) coexisting with\
+    \ PHPT from single parathyroid adenoma; diagnostic thresholds include serum calcium\
+    \ >10.0 mg/dL, PTH >65 pg/mL, CCCR <0.01, and DEXA T-score ≤−2.5."
+  summary: "This case report documents the first detailed presentation of a patient\
+    \ harboring both a heterozygous inactivating CaSR gene mutation (p.Q926R) and\
+    \ PHPT caused by a single hypercellular parathyroid adenoma, successfully resected\
+    \ with normalization of serum calcium and resolution of nephrolithiasis. The diagnostic\
+    \ pathway leveraged corrected serum calcium, intact PTH, 24-hour urine calcium,\
+    \ and CCCR to distinguish overlapping PHPT/FHH phenotypes, while DEXA scoring\
+    \ guided antiresorptive therapy selection. Two-year post-operative surveillance\
+    \ confirms that parathyroidectomy is curative for the adenoma-driven component\
+    \ even in the presence of a germline CaSR mutation."
   domain: "medicine"
   areas:
   - "endocrinology/hyperparathyroidism"
-  - "endocrinology/calcium-metabolism"
-  - "genetics/calcium-sensing-receptor"
+  - "endocrinology/genetic-disorders"
   - "nephrology/nephrolithiasis"
   keywords:
   - "primary hyperparathyroidism"
+  - "CaSR mutation"
   - "familial hypocalciuric hypercalcemia"
-  - "calcium-sensing receptor mutation"
   - "parathyroid adenoma"
-  - "PTH-mediated hypercalcemia"
-  - "hypocalciuria"
   - "calcium-to-creatinine clearance ratio"
-  - "parathyroidectomy"
-  - "technetium sestamibi SPECT"
-  - "osteoporosis"
+  - "PTH-mediated hypercalcemia"
   - "nephrolithiasis"
-  - "intact PTH"
+  - "osteoporosis"
+  - "parathyroidectomy"
+  - "sestamibi scan"
+  - "dexa t-score"
+  - "genetic testing"
   grounding:
     schemaOrgTypes:
     - "https://schema.org/MedicalScholarlyArticle"
     - "https://schema.org/MedicalStudy"
-  diagnoses:
-  - id: "primary_hyperparathyroidism"
-    label: "Primary Hyperparathyroidism (PHPT)"
-    role: "primary"
-    criteriaSummary: "PTH-mediated hypercalcemia with corrected serum calcium > 10.0\
-      \ mg/dL (reference 8.6-10.0 mg/dL) and elevated (> 65 pg/mL) or inappropriately\
-      \ normal intact PTH; 80-90% caused by a single parathyroid adenoma."
-    keyParameters:
-    - "corrected_serum_calcium"
-    - "serum_intact_pth"
-    - "parathyroid_imaging_result"
-  - id: "normocalcemic_phpt"
-    label: "Normocalcemic Primary Hyperparathyroidism"
-    role: "subtype"
-    criteriaSummary: "Corrected serum calcium within normal reference range (8.6-10.0\
-      \ mg/dL) accompanied by elevated serum intact PTH (> 65 pg/mL) in the absence\
-      \ of secondary causes such as vitamin D deficiency."
-    keyParameters:
-    - "corrected_serum_calcium"
-    - "serum_intact_pth"
-    - "vitamin_d_25oh"
-  - id: "familial_hypocalciuric_hypercalcemia"
-    label: "Familial Hypocalciuric Hypercalcemia (FHH)"
-    role: "differential_exclusion"
-    criteriaSummary: "PTH-mediated hypercalcemia caused by an inactivating CaSR gene\
-      \ mutation with hypocalciuria (24-hour urine calcium < 100 mg/24hr) and low\
-      \ calcium-to-creatinine clearance ratio (<= 0.01); not associated with parathyroid\
-      \ adenoma formation and typically unresponsive to parathyroidectomy."
-    keyParameters:
-    - "corrected_serum_calcium"
-    - "serum_intact_pth"
-    - "urine_calcium_24hr"
-    - "calcium_creatinine_clearance_ratio"
-    - "casr_gene_mutation_status"
-    - "family_history_hypercalcemia_or_fhh"
-  - id: "coexistent_casr_mutation_and_phpt"
-    label: "Coexistent Inactivating CaSR Mutation and Primary Hyperparathyroidism"
-    role: "subtype"
-    criteriaSummary: "Overlap presentation with hypercalcemia (> 10.0 mg/dL), elevated\
-      \ PTH (> 65 pg/mL), hypocalciuria (< 100 mg/24hr) / CCCR <= 0.01, and a confirmed\
-      \ inactivating CaSR mutation alongside a localized single parathyroid adenoma\
-      \ on ultrasound/Tc-99m sestamibi SPECT that achieves sustained normocalcemia\
-      \ after parathyroidectomy."
-    keyParameters:
-    - "corrected_serum_calcium"
-    - "serum_intact_pth"
-    - "urine_calcium_24hr"
-    - "calcium_creatinine_clearance_ratio"
-    - "casr_gene_mutation_status"
-    - "parathyroid_imaging_result"
-    - "postop_serum_calcium"
-  - id: "phpt_bone_and_renal_complications"
-    label: "PHPT Skeletal and Renal Complications"
-    role: "complication"
-    criteriaSummary: "End-organ sequelae of prolonged PTH elevation including osteopenia\
-      \ or osteoporosis (DEXA T-score <= -2.5), fragility/vertebral fractures, and\
-      \ recurrent nephrolithiasis or nephrocalcinosis."
-    keyParameters:
-    - "dexa_lowest_t_score"
-    - "history_of_nephrolithiasis"
-    - "serum_intact_pth"
   triples_file: "casr-mutation-primary-hyperparathyroidism-c0606907e8.triples.ypipe"
   rules_file: "casr-mutation-primary-hyperparathyroidism-c0606907e8.rules.ypipe"
   applicability:
     status: "active"
     supersedes: []
     supersededBy: ""
-    effectiveFrom: "2023-01-01"
+    effectiveFrom: "2023-11-01"
     softwareVersions: []
-    populationScope: "Adults presenting with PTH-mediated hypercalcemia, suspected\
-      \ primary hyperparathyroidism (PHPT), familial hypocalciuric hypercalcemia (FHH),\
-      \ or coexistent inactivating CaSR gene mutations and parathyroid adenoma"
+    populationScope: "Adult patients with PTH-mediated hypercalcemia undergoing differential\
+      \ evaluation for PHPT versus FHH"
   citation:
     studyId: "pmid:38021951"
     pmid: "38021951"
@@ -187,137 +125,294 @@ spec:
       bibKey: "coexistence of a calcium sensing receptor mutation and primary hyperparathyroidism|peyton\
         \ russell|2023"
   sub_intents:
-  - name: "differentiate_phpt_and_fhh"
-    description: "Differentiate primary hyperparathyroidism, normocalcemic PHPT, familial\
-      \ hypocalciuric hypercalcemia (FHH), and coexistent inactivating CaSR mutation\
-      \ with parathyroid adenoma using calcium, PTH, urinary calcium/CCCR, genetics,\
-      \ and localization imaging."
+  - name: "screen_differential_exclusions"
+    description: "Pre-analytic screening to identify and exclude secondary causes\
+      \ of hypercalcemia, confounding medications (thiazides, lithium), and genetic\
+      \ mimics such as familial hypocalciuric hypercalcemia (FHH) before confirming\
+      \ a primary hyperparathyroidism diagnosis."
     specializationOf: "reasoning_assess"
     keywords:
-    - "hypercalcemia"
-    - "PTH"
-    - "FHH"
-    - "PHPT"
-    - "CaSR mutation"
-    - "hypocalciuria"
+    - "differential diagnosis"
+    - "exclusion"
+    - "secondary hyperparathyroidism"
+    - "fhh"
+    - "medication washout"
     requiredParameters:
-    - "corrected_serum_calcium"
-    - "serum_intact_pth"
+    - "serum_calcium"
+    - "intact_pth"
     optionalParameters:
-    - "urine_calcium_24hr"
-    - "calcium_creatinine_clearance_ratio"
-    - "vitamin_d_25oh"
-    - "casr_gene_mutation_status"
-    - "parathyroid_imaging_result"
-    - "family_history_hypercalcemia_or_fhh"
-  - name: "assess_genetic_testing_and_surgical_candidacy"
-    description: "Assess clinical indications for germline CaSR/PHPT genetic testing\
-      \ and parathyroidectomy in patients with PTH-mediated hypercalcemia, complications,\
-      \ or FHH/PHPT overlap."
+    - "ckd_stage"
+    - "concurrent_medications"
+    - "family_history_hypercalcemia"
+    - "csr_mutation_status"
+  - name: "diagnose_primary_condition"
+    description: "Evaluates primary biochemical diagnostic criteria for PHPT using\
+      \ corrected serum calcium, intact PTH, vitamin D, phosphorus, and 24-hour urine\
+      \ calcium with CCCR calculation to classify the hypercalcemic disorder and distinguish\
+      \ PHPT from FHH."
     specializationOf: "reasoning_assess"
     keywords:
-    - "genetic testing"
-    - "parathyroidectomy"
+    - "diagnosis"
+    - "biochemical workup"
+    - "hypercalcemia"
+    - "elevated pth"
+    - "cccr"
+    requiredParameters:
+    - "serum_calcium"
+    - "intact_pth"
+    optionalParameters:
+    - "vitamin_d3_level"
+    - "serum_phosphorus"
+    - "urine_calcium_24h"
+    - "urine_creatinine_24h"
+    - "urine_volume_24h"
+    - "imaging_localization"
+    - "csr_mutation_status"
+  - name: "assess_organ_involvement"
+    description: "Stages end-organ damage from prolonged PTH elevation by evaluating\
+      \ bone mineral density via DEXA T-scores, nephrolithiasis history, renal function,\
+      \ and fracture risk to determine disease severity and guide treatment intensity."
+    specializationOf: "reasoning_assess"
+    keywords:
+    - "bone density"
+    - "dexa"
+    - "t-score"
     - "osteoporosis"
     - "nephrolithiasis"
-    - "adenoma"
+    - "organ damage"
     requiredParameters:
-    - "corrected_serum_calcium"
-    - "serum_intact_pth"
+    - "lowest_bmd_t_score"
     optionalParameters:
-    - "patient_age"
-    - "urine_calcium_24hr"
-    - "calcium_creatinine_clearance_ratio"
-    - "parathyroid_imaging_result"
-    - "casr_gene_mutation_status"
-    - "history_of_nephrolithiasis"
-    - "dexa_lowest_t_score"
-  - name: "evaluate_postoperative_cure_and_surveillance"
-    description: "Evaluate intraoperative PTH drop, post-parathyroidectomy biochemical\
-      \ cure, and ongoing calcium/PTH/DEXA surveillance in patients with resected\
-      \ parathyroid adenoma and coexistent CaSR mutation."
-    specializationOf: "procedural_recipe"
+    - "nephrolithiasis_history"
+    - "fracture_history"
+  - name: "route_surgical_management"
+    description: "Determines whether surgical parathyroidectomy is indicated based\
+      \ on symptom burden, biochemical severity, imaging localization of adenoma,\
+      \ bone density decline, nephrolithiasis, age, and patient preference, or routes\
+      \ to medical/non-surgical management."
+    specializationOf: "action_directive"
     keywords:
-    - "postoperative"
-    - "intraoperative PTH"
-    - "cure"
-    - "surveillance"
-    - "recurrence"
-    cohort_condition:
-      parathyroidectomy_performed: true
+    - "parathyroidectomy"
+    - "surgical indication"
+    - "localization"
+    - "adenoma resection"
+    triggerConditions:
+      management_pathway: "surgical_management"
     requiredParameters:
-    - "parathyroidectomy_performed"
-    - "postop_serum_calcium"
-    - "postop_intact_pth"
+    - "serum_calcium"
+    - "intact_pth"
     optionalParameters:
-    - "intraop_pth_pre_resection"
-    - "intraop_pth_post_resection"
-    - "casr_gene_mutation_status"
-    - "dexa_lowest_t_score"
-    - "family_history_hypercalcemia_or_fhh"
+    - "imaging_localization"
+    - "lowest_bmd_t_score"
+    - "nephrolithiasis_history"
+    - "age_at_diagnosis"
+    - "symptomatic_status"
+    - "surgery_declined_or_contraindicated"
+  - name: "select_medical_management"
+    description: "Selects targeted pharmacotherapy including bisphosphonates, denosumab,\
+      \ cinacalcet, calcium and vitamin D supplementation for patients who are not\
+      \ surgical candidates, have declined surgery, or require perioperative and post-operative\
+      \ bone health optimization."
+    specializationOf: "action_directive"
+    keywords:
+    - "pharmacotherapy"
+    - "bisphosphonate"
+    - "denosumab"
+    - "cinacalcet"
+    - "medical management"
+    triggerConditions:
+      management_pathway: "medical_management"
+    requiredParameters:
+    - "serum_calcium"
+    optionalParameters:
+    - "lowest_bmd_t_score"
+    - "vitamin_d3_level"
+    - "concurrent_medications"
+  - name: "monitor_postoperative_surveillance"
+    description: "Establishes longitudinal follow-up protocol for monitoring calcium\
+      \ recurrence, PTH normalization, bone density improvement, and nephrolithiasis\
+      \ resolution after parathyroidectomy, with particular attention to patients\
+      \ carrying germline CaSR mutations requiring indefinite surveillance."
+    specializationOf: "reasoning_assess"
+    keywords:
+    - "follow-up"
+    - "recurrence"
+    - "surveillance"
+    - "post-operative"
+    - "calcium monitoring"
+    requiredParameters:
+    - "post_op_serum_calcium"
+    - "post_op_intact_pth"
+    optionalParameters:
+    - "months_since_surgery"
+    - "csr_mutation_status"
+    - "repeat_dexa_t_score"
+    - "nephrolithiasis_recurrence"
+  requiredCapabilities:
+  - capability: "biochemical_diagnostic_classifier"
+    description: "Applies validated cutoffs for corrected serum calcium (>10.0 mg/dL),\
+      \ intact PTH (>65 pg/mL), vitamin D, phosphorus, and 24-hour urine calcium to\
+      \ classify hypercalcemic disorders and compute CCCR for PHPT vs. FHH differentiation."
+    outputType: "diagnostic_verdict"
+  - capability: "differential_exclusion_engine"
+    description: "Screens for secondary hyperparathyroidism (CKD stage ≥3b, dialysis,\
+      \ severe vitamin D deficiency), confounding medications (thiazides, lithium\
+      \ within 6 months), isolated FHH without localized adenoma, and parathyroid\
+      \ carcinoma to block premature PHPT diagnosis."
+    outputType: "clinical_exclusion_alert"
+  - capability: "organ_damage_stager"
+    description: "Integrates DEXA T-scores (osteoporosis threshold ≤−2.5), fracture\
+      \ history, nephrolithiasis documentation, and renal function to stage end-organ\
+      \ damage severity from chronic PTH excess."
+    outputType: "organ_damage_severity"
+  - capability: "surgical_routing_decider"
+    description: "Evaluates symptom burden, biochemical severity, imaging localization,\
+      \ bone density trajectory, nephrolithiasis, age, and patient preference to route\
+      \ toward parathyroidectomy versus medical management per established PHPT surgical\
+      \ guidelines."
+    outputType: "management_pathway"
+  - capability: "pharmacotherapy_selector"
+    description: "Recommends antiresorptive agents (bisphosphonates, denosumab), calcimimetics\
+      \ (cinacalcet), calcium/vitamin D supplementation, or combination regimens based\
+      \ on bone density, renal function, and surgical candidacy."
+    outputType: "therapy_recommendation"
+  - capability: "postoperative_surveillance_monitor"
+    description: "Tracks post-operative calcium, PTH, DEXA T-scores, and nephrolithiasis\
+      \ recurrence over defined time horizons to detect cure failure, hypercalcemia\
+      \ recurrence, or bone density improvement, with enhanced protocols for CaSR\
+      \ mutation carriers."
+    outputType: "surveillance_trigger"
+  - capability: "genetic_finding_interpreter"
+    description: "Interprets CaSR gene mutation results (heterozygous, homozygous,\
+      \ variant of uncertain significance) to flag FHH overlap risk, recommend family\
+      \ genetic counseling, and adjust long-term surveillance intensity."
+    outputType: "genetic_findings_alert"
   parameters:
-    corrected_serum_calcium:
+    serum_calcium:
       type: "number"
       unit: "mg/dL"
-      description: "Albumin-corrected serum calcium concentration (reference range\
-        \ 8.6-10.0 mg/dL; e.g., 10.5 mg/dL in hypercalcemia, 9.6 mg/dL post-op normal)."
+      description: "Corrected serum calcium level adjusted for albumin, the primary\
+        \ biomarker for hypercalcemia assessment in PHPT."
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
-      - "corrected serum calcium"
       - "corrected calcium"
+      - "adjusted serum calcium"
+      - "total calcium"
       - "serum calcium"
-      - "albumin-corrected calcium"
-      - "albumin-corrected serum calcium"
-      - "Ca"
-      multiValued: false
-      dimension: "concentration"
-    serum_intact_pth:
+      - "corrected serum calcium"
+      - "adjusted calcium"
+      - "total serum calcium"
+      enum:
+        low:
+          description: "Low serum calcium below normal range"
+        normal:
+          description: "Normal serum calcium within reference range"
+        elevated:
+          description: "Elevated serum calcium above normal range"
+      ranges:
+        low:
+        - 0.0
+        - 8.6
+        normal:
+        - 8.6
+        - 10.0
+        elevated:
+        - 10.0
+        - 25.0
+    intact_pth:
       type: "number"
       unit: "pg/mL"
-      description: "Serum intact parathyroid hormone (iPTH) concentration (reference\
-        \ range 15-65 pg/mL; typically > 65 pg/mL in PHPT, e.g., 119.4 or 264.1 pg/mL)."
+      description: "Serum intact parathyroid hormone concentration; normal range 15–\
+        65 pg/mL, with PHPT typically exceeding 65 pg/mL."
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
-      - "intact PTH"
-      - "serum intact PTH"
+      - "pth"
       - "iPTH"
-      - "PTH"
       - "parathyroid hormone"
-      multiValued: false
-      dimension: "concentration"
-    vitamin_d_25oh:
+      - "intact parathyroid hormone"
+      - "serum PTH"
+      - "intact pth"
+      enum:
+        low:
+          description: "Low PTH below normal range"
+        normal:
+          description: "Normal PTH within reference range"
+        elevated:
+          description: "Elevated PTH above normal range"
+      ranges:
+        low:
+        - 0.0
+        - 15.0
+        normal:
+        - 15.0
+        - 65.0
+        elevated:
+        - 65.0
+        - 1000.0
+    vitamin_d3_level:
       type: "number"
       unit: "ng/mL"
-      description: "Serum 25-hydroxyvitamin D (vitamin D3) level (normal > 30 ng/mL;\
-        \ e.g., 33.9 ng/mL). Low or deficient vitamin D can confound PTH elevation."
+      description: "Serum 25-hydroxyvitamin D concentration; deficiency defined as\
+        \ <20 ng/mL, sufficiency >30 ng/mL."
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
-      - "vitamin D3"
-      - "vitamin D"
-      - "25(OH)D"
-      - "serum 25(OH)D"
+      - "25-oh vitamin d"
+      - "vitamin d"
+      - "cholecalciferol level"
       - "25-hydroxyvitamin D"
-      multiValued: false
-      dimension: "concentration"
-    urine_calcium_24hr:
+      - "25(OH)D"
+      - "vitamin d3 level"
+      enum:
+        deficient:
+          description: "Vitamin D deficient (<20 ng/mL)"
+        insufficient:
+          description: "Vitamin D insufficient (20-30 ng/mL)"
+        sufficient:
+          description: "Vitamin D sufficient (>30 ng/mL)"
+      ranges:
+        deficient:
+        - 0.0
+        - 20.0
+        insufficient:
+        - 20.0
+        - 30.0
+        sufficient:
+        - 30.0
+        - 100.0
+    serum_phosphorus:
       type: "number"
-      unit: "mg/24hr"
-      description: "24-hour urinary calcium excretion (reference range 100-300 mg/24hr;\
-        \ < 100 mg/24hr indicates hypocalciuria, e.g., 88 mg/24hr)."
+      unit: "mg/dL"
+      description: "Serum inorganic phosphate level; typically low in PHPT due to\
+        \ PTH-mediated renal phosphate wasting."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalTest"
+      synonyms:
+      - "phosphate"
+      - "serum phosphate"
+      - "inorganic phosphorus"
+      - "serum phosphorus"
+    urine_calcium_24h:
+      type: "number"
+      unit: "mg/24h"
+      description: "Total urinary calcium excretion over 24 hours; normal range 100–\
+        300 mg/24h, with values below 100 mg/24h suggesting hypocalciuria."
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
       - "24-hour urine calcium"
-      - "24-hr urine calcium"
-      - "24h urine calcium"
-      - "urine calcium"
+      - "urinary calcium excretion"
       - "urinary calcium"
-      multiValued: false
-      rangeArchetype: "quantitative_boundary"
-      dimension: "mass_rate"
+      - "urine calcium 24h"
+      enum:
+        hypocalciuria:
+          description: "Hypocalciuria (<100 mg/24h)"
+        normal:
+          description: "Normal urinary calcium (100-300 mg/24h)"
+        hypercalciuria:
+          description: "Hypercalciuria (>300 mg/24h)"
       ranges:
         hypocalciuria:
         - 0.0
@@ -327,378 +422,643 @@ spec:
         - 300.0
         hypercalciuria:
         - 300.0
-        - 1500.0
-    urine_creatinine_24hr:
+        - 10000.0
+    urine_creatinine_24h:
       type: "number"
-      unit: "mg/24hr"
-      description: "24-hour urinary creatinine excretion (reference range 740-1570\
-        \ mg/24hr; e.g., 740 mg/24hr) used to validate collection adequacy and calculate\
-        \ CCCR."
+      unit: "mg/24h"
+      description: "Total urinary creatinine excretion over 24 hours, used as denominator\
+        \ in CCCR calculation; normal range 740–1570 mg/24h."
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
       - "24-hour urine creatinine"
-      - "24-hr urine creatinine"
-      - "urine creatinine"
-      - "urinary creatinine"
-      multiValued: false
-      dimension: "mass_rate"
-    calcium_creatinine_clearance_ratio:
-      type: "number"
-      unit: "ratio"
-      description: "Urinary calcium-to-creatinine clearance ratio (CCCR); values <=\
-        \ 0.01 (e.g., 0.01) raise strong suspicion for familial hypocalciuric hypercalcemia\
-        \ (FHH)."
-      grounding:
-        schemaOrg: "https://schema.org/MedicalTest"
-      synonyms:
-      - "CCCR"
-      - "calcium-to-creatinine clearance ratio"
-      - "calcium to creatinine clearance ratio"
-      - "Ca/Cr clearance ratio"
-      - "fractional excretion of calcium"
-      multiValued: false
-      dimension: "ratio"
-    patient_age:
-      type: "number"
-      unit: "years"
-      description: "Patient age in years; PHPT onset before age 45 is a clinical indication\
-        \ for germline genetic testing."
-      grounding:
-        schemaOrg: "https://schema.org/QuantitativeValue"
-      synonyms:
-      - "age"
-      - "age at presentation"
-      multiValued: false
-      rangeArchetype: "quantitative_boundary"
-      dimension: "time"
-      ranges:
-        early_onset:
-        - 0.0
-        - 45.0
-        standard_adult_onset:
-        - 45.0
-        - 120.0
-    dexa_lowest_t_score:
-      type: "number"
-      unit: "SD"
-      description: "Lowest skeletal T-score on dual X-ray absorptiometry (DEXA) across\
-        \ lumbar spine, femoral neck, or distal radius (<= -2.5 indicates osteoporosis;\
-        \ -1.0 to -2.4 indicates osteopenia; e.g., -2.5 femoral neck, -2.7 left radius)."
-      grounding:
-        schemaOrg: "https://schema.org/MedicalTest"
-      synonyms:
-      - "T-score"
-      - "lowest T-score"
-      - "DEXA lowest T-score"
-      - "DEXA T-score"
-      - "DXA T-score"
-      - "BMD T-score"
-      - "bone mineral density T-score"
-      multiValued: false
-      dimension: "ratio"
-    history_of_nephrolithiasis:
-      type: "boolean"
-      description: "Whether the patient has a history of recurrent nephrolithiasis\
-        \ (kidney stones) or nephrocalcinosis."
-      grounding:
-        schemaOrg: "https://schema.org/PropertyValue"
-      synonyms:
-      - "recurrent nephrolithiasis"
-      - "kidney stones"
-      - "nephrolithiasis"
-      - "nephrocalcinosis"
-      multiValued: false
-    casr_gene_mutation_status:
-      type: "string"
-      description: "Result of calcium-sensing receptor (CaSR) gene mutation analysis."
-      grounding:
-        schemaOrg: "https://schema.org/PropertyValue"
-      synonyms:
-      - "CaSR genetic testing"
-      - "CaSR mutation"
-      multiValued: false
+      - "urine creatinine 24h"
       enum:
-        not_tested:
-          description: "CaSR genetic testing has not been performed."
-          synonyms:
-          - "untested"
-          - "pending"
-          - "not yet tested"
-          - "CaSR genetic testing has not been performed"
-          - "no CaSR genetic testing yet"
-        negative:
-          description: "No pathogenic or inactivating CaSR gene mutation identified."
-          synonyms:
-          - "wild_type"
-          - "wild-type CaSR"
-          - "CaSR negative"
-          - "negative CaSR genetic testing"
-        inactivating_heterozygous:
-          description: "Heterozygous inactivating CaSR gene mutation detected (e.g.,\
-            \ c.2777 / p.Q926R in exon 7)."
-          synonyms:
-          - "heterozygous CaSR mutation"
-          - "heterozygous inactivating CaSR mutation"
-          - "heterozygous CaSR p.Q926R mutation"
-          - "p.Q926R"
-          - "heterogeneous inactivating CaSR mutation"
-        inactivating_homozygous:
-          description: "Homozygous loss-of-function CaSR gene mutation detected."
-          synonyms:
-          - "homozygous CaSR mutation"
-          - "homozygous inactivating CaSR mutation"
-          - "biallelic CaSR mutation"
-    parathyroid_imaging_result:
+        low:
+          description: "Low 24-hour urine creatinine"
+        normal:
+          description: "Normal 24-hour urine creatinine"
+        high:
+          description: "High 24-hour urine creatinine"
+      ranges:
+        low:
+        - 0.0
+        - 740.0
+        normal:
+        - 740.0
+        - 1570.0
+        high:
+        - 1570.0
+        - 5000.0
+    urine_volume_24h:
+      type: "number"
+      unit: "cc"
+      description: "Total 24-hour urine volume collected, used for completeness verification\
+        \ of timed urine specimen."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalTest"
+      synonyms:
+      - "24-hour urine volume"
+      - "urine output"
+      - "urine volume 24h"
+    serum_creatinine:
+      type: "number"
+      unit: "mg/dL"
+      description: "Serum creatinine concentration measured at the time of 24-hour\
+        \ urine collection, used as a component in the calcium-to-creatinine clearance\
+        \ ratio (CCCR) calculation."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalTest"
+      synonyms:
+      - "creatinine"
+      - "serum creat"
+      - "plasma creatinine"
+      - "blood creatinine"
+      enum:
+        low:
+          description: "Low serum creatinine"
+        normal:
+          description: "Normal serum creatinine"
+        elevated:
+          description: "Elevated serum creatinine"
+      ranges:
+        low:
+        - 0.0
+        - 0.7
+        normal:
+        - 0.7
+        - 1.3
+        elevated:
+        - 1.3
+        - 20.0
+    cccr:
+      type: "number"
+      description: "Calcium-to-creatinine clearance ratio; dimensionless value calculated\
+        \ from 24-hour urine measurements. Values below 0.01 suggest FHH; values above\
+        \ 0.02 are consistent with PHPT."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalTest"
+      synonyms:
+      - "calcium to creatinine clearance ratio"
+      - "clearance ratio"
+      - "calcium/creatinine clearance ratio"
+      formula: "(urine_calcium_24h * serum_creatinine) / (serum_calcium * urine_creatinine_24h)"
+      enum:
+        fhh_consistent:
+          description: "CCCR <0.01 consistent with FHH"
+        intermediate:
+          description: "CCCR 0.01-0.02 intermediate/indeterminate"
+        phpt_consistent:
+          description: "CCCR >0.02 consistent with PHPT"
+      ranges:
+        fhh_consistent:
+        - 0.0
+        - 0.01
+        intermediate:
+        - 0.01
+        - 0.02
+        phpt_consistent:
+        - 0.02
+        - 1.0
+    lowest_bmd_t_score:
+      type: "number"
+      description: "Lowest dual-energy X-ray absorptiometry (DEXA) T-score across\
+        \ all measured sites; osteoporosis defined as T-score ≤ −2.5."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalTest"
+      synonyms:
+      - "t-score"
+      - "dexa t-score"
+      - "bone mineral density t-score"
+      - "minimum T-score"
+      - "lowest DEXA T-score"
+      - "lowest bmd t score"
+      - "DEXA"
+      - "lowest dual-energy x-ray absorptiometry"
+      enum:
+        osteoporosis:
+          description: "Osteoporosis (T-score ≤ -2.5)"
+        osteopenia:
+          description: "Osteopenia (T-score -2.5 to -1.0)"
+        normal:
+          description: "Normal bone density (T-score ≥ -1.0)"
+      ranges:
+        osteoporosis:
+        - -10.0
+        - -2.5
+        osteopenia:
+        - -2.5
+        - -1.0
+        normal:
+        - -1.0
+        - 10.0
+    nephrolithiasis_history:
       type: "string"
-      description: "Findings from parathyroid localization imaging (neck ultrasound\
-        \ and/or technetium-99m sestamibi SPECT)."
+      description: "Patient-reported or radiologically confirmed history of kidney\
+        \ stones, a common complication of PHPT."
+      grounding:
+        schemaOrg: "https://schema.org/PropertyValue"
+      synonyms:
+      - "kidney stones"
+      - "renal calculi"
+      - "stone disease"
+      - "kidney stone history"
+      - "renal calculi history"
+      - "renal stone history"
+      - "nephrolithiasis history"
+      enum:
+        "yes":
+          description: "yes"
+        "no":
+          description: "no"
+        unknown:
+          description: "unknown"
+    fracture_history:
+      type: "string"
+      description: "History of osteoporotic or fragility fractures, indicating end-organ\
+        \ bone damage from prolonged PTH excess."
+      grounding:
+        schemaOrg: "https://schema.org/PropertyValue"
+      synonyms:
+      - "fragility fracture"
+      - "osteoporotic fracture"
+      - "fracture history"
+      enum:
+        "yes":
+          description: "yes"
+        "no":
+          description: "no"
+        unknown:
+          description: "unknown"
+    imaging_localization:
+      type: "string"
+      description: "Pre-evaluation localization imaging finding from ultrasound, sestamibi\
+        \ SPECT, or 4D-CT identifying parathyroid adenoma location and gland involvement."
       grounding:
         schemaOrg: "https://schema.org/MedicalProcedure"
       synonyms:
-      - "sestamibi scan"
-      - "parathyroid ultrasound"
-      - "SPECT scan"
-      multiValued: false
+      - "localization scan"
+      - "sestamibi result"
+      - "parathyroid imaging"
+      - "parathyroid imaging result"
+      - "localization study"
+      - "localization study result"
+      - "sestamibi scan result"
+      - "imaging localization"
       enum:
+        single_focal_lesion:
+          description: "single focal lesion"
+        multiglandular:
+          description: "multiglandular"
+        negative:
+          description: "negative"
         not_performed:
-          description: "Parathyroid localization imaging has not been performed."
-          synonyms:
-          - "none"
-          - "untested"
-        negative:
-          description: "No focal parathyroid lesion or abnormal sestamibi uptake detected."
-          synonyms:
-          - "negative parathyroid imaging"
-          - "negative parathyroid ultrasound and sestamibi SPECT"
-          - "non-localizing"
-        single_adenoma_suspicious:
-          description: "Single focal lesion on ultrasound and/or focal sestamibi SPECT\
-            \ uptake suspicious for a single parathyroid adenoma."
-          synonyms:
-          - "single parathyroid adenoma"
-          - "sestamibi-avid adenoma"
-          - "sestamibi-avid parathyroid lesion"
-          - "focal sestamibi-avid parathyroid lesion"
-          - "focal parathyroid adenoma"
-          - "solitary adenoma"
-        multiglandular_or_hyperplasia:
-          description: "Multiglandular parathyroid enlargement or multiple foci suggestive\
-            \ of four-gland hyperplasia or multiple adenomas."
-          synonyms:
-          - "multiglandular disease"
-          - "parathyroid hyperplasia"
-          - "multiple adenomas"
-        atypical_or_carcinoma_suspicious:
-          description: "Imaging or clinical features suspicious for atypical parathyroid\
-            \ hyperplasia or parathyroid carcinoma."
-          synonyms:
-          - "parathyroid carcinoma"
-          - "atypical hyperplasia"
-    family_history_hypercalcemia_or_fhh:
+          description: "not performed"
+    csr_mutation_status:
       type: "string"
-      description: "Family history of hypercalcemia, FHH, or confirmed familial CaSR\
-        \ mutation among tested first-degree relatives."
+      description: "Genetic testing result for calcium-sensing receptor gene mutations\
+        \ identified via sequencing analysis."
       grounding:
         schemaOrg: "https://schema.org/PropertyValue"
       synonyms:
-      - "family history"
-      - "kindred testing"
-      multiValued: false
+      - "caSR gene status"
+      - "CaSR mutation"
+      - "genetic test result"
+      - "CaSR mutation status"
+      - "CASR genotype"
+      - "CASR genetic test result"
+      - "CaSR gene analysis"
+      - "csr mutation status"
       enum:
-        unknown:
-          description: "Family history is incomplete or untested (e.g., only one relative\
-            \ tested or kindred unavailable)."
-          synonyms:
-          - "incomplete"
-          - "untested"
+        heterozygous_inactivating:
+          description: "heterozygous inactivating"
+        homozygous_inactivating:
+          description: "homozygous inactivating"
+        positive_other_variant:
+          description: "positive other variant"
         negative:
-          description: "Tested first-degree relatives are negative for hypercalcemia\
-            \ and CaSR mutations."
-          synonyms:
-          - "sporadic"
-          - "no family history"
-        positive:
-          description: "Confirmed family history of hypercalcemia or familial CaSR\
-            \ mutation."
-          synonyms:
-          - "familial"
-          - "positive family history of hypercalcemia"
-          - "family history of hypercalcemia"
-          - "positive kindred"
-    parathyroidectomy_performed:
+          description: "negative"
+        not_tested:
+          description: "not tested"
+    age_at_diagnosis:
+      type: "number"
+      unit: "years"
+      description: "Patient age at time of PHPT diagnosis; onset before age 45 increases\
+        \ suspicion for familial or genetic forms."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalCondition"
+      synonyms:
+      - "diagnostic age"
+      - "age of onset"
+      - "age at diagnosis"
+    symptomatic_status:
+      type: "string"
+      description: "Clinical symptom classification for PHPT-related manifestations\
+        \ including skeletal, renal, and neuropsychiatric symptoms."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalSignOrSymptom"
+      synonyms:
+      - "symptomatic"
+      - "asymptomatic"
+      - "symptom burden"
+      - "symptom status"
+      - "symptomatic status"
+      enum:
+        symptomatic:
+          description: "symptomatic"
+        asymptomatic:
+          description: "asymptomatic"
+        unknown:
+          description: "unknown"
+    concurrent_medications:
+      type: "string"
+      description: "List of currently active medications that may confound calcium/PTH\
+        \ assessment or influence treatment selection."
+      grounding:
+        schemaOrg: "https://schema.org/Drug"
+      synonyms:
+      - "medication list"
+      - "current drugs"
+      - "pharmacotherapy"
+      - "active medications"
+      - "current medications"
+      - "concurrent medications"
+    family_history_hypercalcemia:
       type: "boolean"
-      description: "Whether surgical parathyroidectomy (resection of parathyroid adenoma)\
-        \ has been performed."
+      description: "Whether any first-degree relative has documented hypercalcemia\
+        \ or suspected FHH/PHPT, increasing pre-test probability of familial disease."
       grounding:
         schemaOrg: "https://schema.org/PropertyValue"
       synonyms:
-      - "parathyroid surgery"
-      - "parathyroidectomy"
-      - "adenoma resected"
-      - "resection of parathyroid adenoma"
-      - "after resection"
-      multiValued: false
-    intraop_pth_pre_resection:
-      type: "number"
-      unit: "pg/mL"
-      description: "Pre-resection intraoperative PTH level prior to adenoma removal\
-        \ (e.g., 175 pg/mL)."
+      - "familial hypercalcemia"
+      - "family history"
+      - "positive family history for hypercalcemia"
+      - "family history hypercalcemia"
+    ckd_stage:
+      type: "string"
+      description: "Chronic kidney disease staging based on eGFR, relevant for excluding\
+        \ secondary hyperparathyroidism as a confounder."
       grounding:
-        schemaOrg: "https://schema.org/MedicalTest"
+        schemaOrg: "https://schema.org/PropertyValue"
       synonyms:
-      - "pre-resection intraoperative PTH"
-      - "intraoperative PTH pre-resection"
-      - "pre-resection PTH"
-      - "baseline intraoperative PTH"
-      - "pre-excision PTH"
-      multiValued: false
-      dimension: "concentration"
-    intraop_pth_post_resection:
-      type: "number"
-      unit: "pg/mL"
-      description: "Post-resection intraoperative PTH level after adenoma removal\
-        \ (e.g., 41 pg/mL)."
+      - "kidney disease stage"
+      - "renal stage"
+      - "ckd stage"
+      enum:
+        stage_1:
+          description: "stage 1"
+        stage_2:
+          description: "stage 2"
+        stage_3a:
+          description: "stage 3a"
+        stage_3b:
+          description: "stage 3b"
+        stage_4:
+          description: "stage 4"
+        stage_5:
+          description: "stage 5"
+        dialysis:
+          description: "dialysis"
+        none:
+          description: "none"
+    surgery_declined_or_contraindicated:
+      type: "boolean"
+      description: "Flag indicating that surgical parathyroidectomy has been declined\
+        \ by the patient or is contraindicated due to comorbidities, routing to medical\
+        \ management."
       grounding:
-        schemaOrg: "https://schema.org/MedicalTest"
+        schemaOrg: "https://schema.org/MedicalProcedure"
       synonyms:
-      - "post-resection intraoperative PTH"
-      - "intraoperative PTH post-resection"
-      - "post-resection PTH"
-      - "post-excision PTH"
-      - "final intraoperative PTH"
-      multiValued: false
-      dimension: "concentration"
-    intraop_pth_percent_drop:
-      type: "number"
-      unit: "%"
-      description: "Percentage drop in intraoperative PTH from pre-resection to post-resection\
-        \ level (>= 50% drop supports successful adenoma excision)."
-      grounding:
-        schemaOrg: "https://schema.org/MedicalTest"
-      synonyms:
-      - "ioPTH drop"
-      - "intraoperative PTH decrease"
-      multiValued: false
-      formula: "intraop_pth_pre_resection > 0 ? ((intraop_pth_pre_resection - intraop_pth_post_resection)\
-        \ / intraop_pth_pre_resection) * 100 : 0"
-      rangeArchetype: "ratio_fraction"
-      dimension: "ratio"
-      ranges:
-        insufficient_drop:
-        - 0.0
-        - 50.0
-        adequate_drop:
-        - 50.0
-        - 100.0
-    postop_serum_calcium:
+      - "surgery refused"
+      - "non-surgical candidate"
+      - "surgery declined or contraindicated"
+    post_op_serum_calcium:
       type: "number"
       unit: "mg/dL"
-      description: "Post-parathyroidectomy albumin-corrected serum calcium concentration\
-        \ (normal 8.6-10.0 mg/dL; e.g., 9.6 mg/dL)."
+      description: "Corrected serum calcium measured after parathyroidectomy to confirm\
+        \ cure and monitor for recurrence."
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
+      - "post-surgical calcium"
       - "post-op calcium"
-      - "post-op corrected calcium"
-      - "postoperative serum calcium"
-      - "postoperative corrected serum calcium"
-      - "follow-up corrected calcium"
-      - "follow-up corrected serum calcium"
-      - "follow-up calcium"
-      multiValued: false
-      dimension: "concentration"
-    postop_intact_pth:
+      - "postoperative calcium"
+      - "post-surgical serum calcium"
+      - "post-parathyroidectomy calcium"
+      - "post op serum calcium"
+      enum:
+        low:
+          description: "Low post-operative serum calcium"
+        normal:
+          description: "Normal post-operative serum calcium"
+        elevated:
+          description: "Elevated post-operative serum calcium"
+      ranges:
+        low:
+        - 0.0
+        - 8.6
+        normal:
+        - 8.6
+        - 10.0
+        elevated:
+        - 10.0
+        - 25.0
+    post_op_intact_pth:
       type: "number"
       unit: "pg/mL"
-      description: "Post-parathyroidectomy serum intact PTH concentration (normal\
-        \ 15-65 pg/mL; e.g., 62.3 pg/mL)."
+      description: "Intact PTH level measured post-operatively to confirm surgical\
+        \ success and establish new baseline."
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
-      - "post-op PTH"
-      - "post-op iPTH"
-      - "post-op intact PTH"
-      - "postoperative intact PTH"
-      - "postoperative PTH"
-      - "follow-up intact PTH"
-      - "follow-up iPTH"
-      multiValued: false
-      dimension: "concentration"
+      - "post-surgical pth"
+      - "post-op pth"
+      - "post op intact pth"
+    months_since_surgery:
+      type: "number"
+      unit: "months"
+      description: "Elapsed time since parathyroidectomy, used to contextualize surveillance\
+        \ interval and assess durability of cure."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalProcedure"
+      synonyms:
+      - "time since surgery"
+      - "post-operative duration"
+      - "time since parathyroidectomy"
+      - "postoperative duration"
+      - "months since surgery"
+      enum:
+        early_postop:
+          description: "Early post-operative period (<6 months)"
+        intermediate_followup:
+          description: "Intermediate follow-up (6-24 months)"
+        long_term_followup:
+          description: "Long-term follow-up (>24 months)"
+      ranges:
+        early_postop:
+        - 0.0
+        - 6.0
+        intermediate_followup:
+        - 6.0
+        - 24.0
+        long_term_followup:
+        - 24.0
+        - 600.0
+    repeat_dexa_t_score:
+      type: "number"
+      description: "Follow-up DEXA T-score obtained during post-operative surveillance\
+        \ to assess bone density recovery or ongoing loss."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalTest"
+      synonyms:
+      - "follow-up t-score"
+      - "repeat bone density"
+      - "post-op DEXA T-score"
+      - "post-treatment T-score"
+      - "repeat dexa t score"
+      enum:
+        osteoporosis:
+          description: "Osteoporosis (T-score ≤ -2.5)"
+        osteopenia:
+          description: "Osteopenia (T-score -2.5 to -1.0)"
+        normal:
+          description: "Normal bone density (T-score ≥ -1.0)"
+      ranges:
+        osteoporosis:
+        - -10.0
+        - -2.5
+        osteopenia:
+        - -2.5
+        - -1.0
+        normal:
+        - -1.0
+        - 10.0
+    nephrolithiasis_recurrence:
+      type: "boolean"
+      description: "Whether kidney stone episodes have recurred after parathyroidectomy,\
+        \ signaling possible residual or recurrent disease."
+      grounding:
+        schemaOrg: "https://schema.org/PropertyValue"
+      synonyms:
+      - "stone recurrence"
+      - "recurrent nephrolithiasis"
+      - "recurrent nephrolithiasis post-op"
+      - "nephrolithiasis recurrence"
   outputs:
-    clinical_diagnosis:
+    diagnostic_verdict:
       type: "string"
-      description: "Derived diagnostic classification across primary hyperparathyroidism,\
-        \ normocalcemic PHPT, familial hypocalciuric hypercalcemia, and coexistent\
-        \ CaSR mutation with parathyroid adenoma."
+      description: "Primary diagnostic classification distinguishing PHPT from FHH,\
+        \ secondary hyperparathyroidism, normocalcemic PHPT, or other hypercalcemic\
+        \ etiologies."
       specializationOf: "verdict"
-    genetic_testing_indicated:
-      type: "boolean"
-      description: "Whether germline CaSR or familial PHPT genetic testing is indicated\
-        \ based on hypocalciuria/low CCCR, age < 45 years, multiglandular disease,\
-        \ or atypical/carcinoma suspicion."
-      specializationOf: "recommendation"
-    parathyroidectomy_indicated:
-      type: "boolean"
-      description: "Whether surgical parathyroidectomy is indicated based on localized\
-        \ parathyroid adenoma, PHPT or FHH/PHPT overlap, and presence of skeletal\
-        \ or renal complications."
-      specializationOf: "recommendation"
-    surgical_biochemical_cure:
-      type: "boolean"
-      description: "Whether intraoperative PTH reduction and post-operative normocalcemia\
-        \ confirm biochemical cure of the resected parathyroid adenoma."
-      specializationOf: "finding"
-    complication_status:
+    clinical_exclusion_alert:
       type: "string"
-      description: "Summary of PHPT-associated end-organ complications including osteoporosis/osteopenia\
-        \ and recurrent nephrolithiasis."
-      specializationOf: "finding"
-    long_term_monitoring_plan:
+      description: "Alert flagging differential exclusion barriers such as isolated\
+        \ FHH without adenoma, secondary HPT from CKD, or confounding medication effects\
+        \ that block definitive PHPT diagnosis."
+      specializationOf: "alert"
+    organ_damage_severity:
       type: "string"
-      description: "Recommended post-evaluation or post-operative surveillance plan\
-        \ including periodic calcium/iPTH monitoring for CaSR-related recurrence,\
-        \ serial DEXA, and familial genetic counseling."
+      description: "End-organ damage severity classification integrating bone density,\
+        \ fracture history, nephrolithiasis, and renal function into a composite organ-involvement\
+        \ assessment."
+      specializationOf: "finding"
+    management_pathway:
+      type: "string"
+      description: "Routing verdict directing the patient toward surgical parathyroidectomy,\
+        \ medical/non-surgical management, or further diagnostic workup."
+      specializationOf: "verdict"
+    therapy_recommendation:
+      type: "string"
+      description: "Specific recommended therapeutic action including surgical approach,\
+        \ pharmacologic agent selection, supplementation, or surveillance protocol."
       specializationOf: "recommendation"
+    surveillance_trigger:
+      type: "string"
+      description: "Trigger indicating that post-operative surveillance targets (normocalcemia,\
+        \ stable BMD, no stone recurrence) have been met or breached, prompting escalation\
+        \ or de-escalation of monitoring."
+      specializationOf: "goal_trigger"
+    genetic_findings_alert:
+      type: "string"
+      description: "Alert indicating detection of a CaSR gene mutation requiring enhanced\
+        \ surveillance, family genetic counseling, and consideration of overlapping\
+        \ FHH/PHPT phenotype."
+      specializationOf: "alert"
   suggestions:
-  - label: "Coexistent CaSR Mutation & Adenoma Workup"
-    prompt: "A 67-year-old woman with recurrent nephrolithiasis and osteoporosis (T-score -2.7) has corrected serum calcium 10.5 mg/dL, iPTH 119.4 pg/mL, vitamin D3 33.9 ng/mL, 24-hour urine calcium 88 mg/24hr, CCCR 0.01, heterozygous inactivating CaSR p.Q926R mutation, a single right focal sestamibi-avid parathyroid adenoma, and has not yet had parathyroidectomy. How should she be classified and managed?"
-  - label: "Isolated FHH vs PHPT Differentiation"
-    prompt: "A 42-year-old patient has corrected serum calcium 10.4 mg/dL, intact PTH 78 pg/mL, 24-hour urine calcium 72 mg/24hr, CCCR 0.008, negative parathyroid ultrasound and sestamibi SPECT, positive family history of hypercalcemia, and CaSR genetic testing has not been performed yet. Is genetic testing or parathyroidectomy indicated?"
-  - label: "Post-Parathyroidectomy Cure with CaSR Mutation"
-    prompt: "After parathyroidectomy for a right superior parathyroid adenoma in a patient with a heterozygous inactivating CaSR mutation, pre-resection intraoperative PTH was 175 pg/mL and post-resection intraoperative PTH fell to 41 pg/mL, with follow-up post-op corrected calcium 9.6 mg/dL and post-op iPTH 62.3 pg/mL. Is surgical cure achieved and what ongoing monitoring is needed?"
+  - label: "Screen Differential Exclusions"
+    prompt: "Evaluate patient with serum calcium 17.5 mg/dL, intact pth 75 pg/mL,\
+      \ ckd stage stage 1."
+  - label: "Diagnose Primary Condition"
+    prompt: "Evaluate patient with serum calcium 17.5 mg/dL, intact pth 75 pg/mL,\
+      \ vitamin d3 level 40 ng/mL."
+  - label: "Assess Organ Involvement"
+    prompt: "Evaluate patient with lowest bmd t score 4.5, nephrolithiasis history\
+      \ yes, fracture history yes."
+  - label: "Route Surgical Management"
+    prompt: "Evaluate patient with serum calcium 17.5 mg/dL, intact pth 75 pg/mL,\
+      \ imaging localization single focal lesion."
   faqs:
-  - question: "What serum calcium and intact PTH thresholds indicate PTH-mediated\
-      \ hypercalcemia?"
-    answer: "Hypercalcemia is defined as corrected serum calcium > 10.0 mg/dL (reference\
-      \ 8.6-10.0 mg/dL), and elevated intact PTH is > 65 pg/mL (reference 15-65 pg/mL).\
-      \ An elevated or inappropriately normal iPTH in the setting of hypercalcemia\
-      \ indicates PTH-mediated hypercalcemia."
-  - question: "How can coexistent CaSR mutation and PHPT be distinguished from isolated\
-      \ FHH?"
-    answer: "Hypocalciuria (24-hour urine calcium < 100 mg/24hr, reference 100-300\
-      \ mg/24hr) and a low calcium-to-creatinine clearance ratio (CCCR <= 0.01) suggest\
-      \ FHH and prompt CaSR genetic testing. However, FHH is not associated with parathyroid\
-      \ adenoma formation, so a localized sestamibi-avid adenoma indicates coexistent\
-      \ PHPT that can respond curatively to parathyroidectomy."
-  - question: "When is genetic testing indicated in patients with primary hyperparathyroidism?"
-    answer: "Germline genetic testing is clinically indicated for PHPT occurring before\
-      \ age 45, multiglandular parathyroid disease, parathyroid carcinoma or atypical\
-      \ hyperplasia, or when hypocalciuria (24-hour urine calcium < 100 mg/24hr) and\
-      \ low CCCR (<= 0.01) raise suspicion for FHH/CaSR mutation."
-  - question: "What defines biochemical cure and follow-up after parathyroidectomy\
-      \ in a patient with a coexistent CaSR mutation?"
-    answer: "In the reported case, intraoperative PTH dropped from 175 to 41 pg/mL\
-      \ (>50% reduction into the normal 15-65 pg/mL range), with sustained post-operative\
-      \ normocalcemia (9.6 mg/dL) and normal PTH (62.3 pg/mL) over two years. Because\
-      \ of the coexistent inactivating CaSR mutation, periodic monitoring of serum\
-      \ calcium, intact PTH, and DEXA bone density remains necessary to detect hypercalcemia\
-      \ recurrence and assess skeletal response."
-  extractedAt: "2026-12-12T11:24:13.037295823Z"
-  updatedAt: "2026-12-12T11:24:13.037333513Z"
+  - question: "What serum PTH level is typically elevated in primary hyperparathyroidism?"
+    answer: "In most cases of PHPT, serum PTH levels exceed 65 pg/mL (normal range\
+      \ 15–65 pg/mL). This patient's initial PTH was 264.1 pg/mL, well above this\
+      \ threshold, supporting PTH-mediated hypercalcemia."
+  - question: "How does a calcium-to-creatinine clearance ratio (CCCR) help differentiate\
+      \ PHPT from familial hypocalciuric hypercalcemia (FHH)?"
+    answer: "A CCCR below 0.01 is classically associated with FHH. This patient's\
+      \ CCCR was exactly 0.01, which prompted genetic testing for CaSR mutations.\
+      \ However, FHH alone does not explain adenoma formation or response to parathyroidectomy."
+  - question: "Was parathyroidectomy curative in this patient despite the coexisting\
+      \ CaSR mutation?"
+    answer: "The patient underwent bilateral cervical neck exploration with resection\
+      \ of a 1.5 cm hypercellular right superior parathyroid adenoma. Intra-operative\
+      \ PTH fell from 175 to 41 pg/mL, and post-operative corrected calcium normalized\
+      \ to 9.6 mg/dL."
+  - question: "When should genetic testing for CaSR mutations be pursued in patients\
+      \ with PHPT?"
+    answer: "Genetic testing for CaSR mutations is indicated when PHPT presents before\
+      \ age 45, with multiglandular disease, carcinoma, or atypical hyperplasia. Up\
+      \ to 10% of PHPT patients carry a germline mutation impacting calcium levels."
+  references:
+  - id: "ref_1"
+    marker: "[1]"
+    title: "Incidence and prevalence of primary hyperparathyroidism in a racially\
+      \ mixed population"
+    authors: "Yeh MW, Ituarte PH, Zhou HC"
+    journal: "J Clin Endocrinol Metab"
+    year: 2013
+    doi: "10.1210/jc.2012-4022"
+    pmid: "23418315"
+    pmcid: "PMC3590475"
+    canonicalStudyKey: "doi:10.1210/jc.2012-4022"
+    studyHash: "865b3928e6"
+    knowledgeModuleId: "a88d7fce-19e1-3568-a7e6-c373d7b26010"
+  - id: "ref_2"
+    marker: "[2]"
+    title: "Normocalcemic primary hyperparathyroidism"
+    authors: "Cusano NE, Cetani F"
+    journal: "Arch Endocrinol Metab"
+    year: 2022
+    doi: "10.20945/2359-3997000000556"
+    pmid: "36382756"
+    pmcid: "PMC10118830"
+    canonicalStudyKey: "doi:10.20945/2359-3997000000556"
+    studyHash: "70be1be026"
+    knowledgeModuleId: "e25ab172-00f2-3390-a00b-9e9b86b1cb13"
+  - id: "ref_3"
+    marker: "[3]"
+    title: "Diagnosis and management of primary hyperparathyroidism"
+    authors: "Zhu CY, Sturgeon C, Yeh MW"
+    journal: "JAMA"
+    year: 2020
+    doi: "10.1001/jama.2020.0538"
+    pmid: "32031566"
+    canonicalStudyKey: "doi:10.1001/jama.2020.0538"
+    studyHash: "05b0b95969"
+    knowledgeModuleId: "ca8de063-6094-396e-addd-26691fec815a"
+  - id: "ref_5"
+    marker: "[5]"
+    title: "Vitamin D in primary hyperparathyroidism: effects on clinical, biochemical,\
+      \ and densitometric presentation"
+    authors: "Walker MD et al."
+    journal: "J Clin Endocrinol Metab"
+    year: 2015
+    doi: "10.1210/jc.2015-2022"
+    pmid: "26079779"
+    pmcid: "PMC4570160"
+    canonicalStudyKey: "doi:10.1210/jc.2015-2022"
+    studyHash: "058f5f1409"
+    knowledgeModuleId: "40380220-74ca-3a52-b4bf-4af4cee337b7"
+  - id: "ref_7"
+    marker: "[7]"
+    title: "Primary hyperparathyroidism"
+    authors: "Walker MD, Silverberg SJ"
+    journal: "Nat Rev Endocrinol"
+    year: 2018
+    doi: "10.1038/nrendo.2017.104"
+    pmid: "28885621"
+    pmcid: "PMC6037987"
+    canonicalStudyKey: "doi:10.1038/nrendo.2017.104"
+    studyHash: "6110f80899"
+    knowledgeModuleId: "f6bbfc92-ecfe-394b-bf26-e0620eecf1f7"
+  - id: "ref_9"
+    marker: "[9]"
+    title: "Inactivating calcium-sensing receptor mutations in patients with primary\
+      \ hyperparathyroidism"
+    authors: "Frank-Raue K et al."
+    journal: "Clin Endocrinol (Oxf)"
+    year: 2011
+    doi: "10.1111/j.1365-2265.2011.04059.x"
+    pmid: "21521328"
+    canonicalStudyKey: "doi:10.1111/j.1365-2265.2011.04059.x"
+    studyHash: "9d4e3d6db6"
+    knowledgeModuleId: "e7dbb22f-e8ad-3fa3-91fb-fff48988281e"
+  - id: "ref_10"
+    marker: "[10]"
+    title: "Calcium-sensing receptor: role in health and disease"
+    authors: "Thakker RV"
+    journal: "Indian J Endocrinol Metab"
+    year: 2012
+    doi: "10.4103/2230-8210.104041"
+    pmid: "23565380"
+    pmcid: "PMC3603028"
+    canonicalStudyKey: "doi:10.4103/2230-8210.104041"
+    studyHash: "5c1c8632bf"
+    knowledgeModuleId: "0841ad8f-d173-36cf-9c89-4a35e535a188"
+  - id: "ref_11"
+    marker: "[11]"
+    title: "Genetics of parathyroid tumours"
+    authors: "Thakker RV"
+    journal: "J Intern Med"
+    year: 2016
+    doi: "10.1111/joim.12523"
+    pmid: "27306766"
+    canonicalStudyKey: "doi:10.1111/joim.12523"
+    studyHash: "7f15ecf10e"
+    knowledgeModuleId: "606f018e-a4e3-354b-88ea-9379b247136a"
+  - id: "ref_12"
+    marker: "[12]"
+    title: "Familial hypocalciuric hypercalcemia and neonatal severe hyperparathyroidism.\
+      \ Effects of mutant gene dosage on phenotype"
+    authors: "Pollak MR, Chou YH, Marx SJ"
+    journal: "J Clin Invest"
+    year: 1994
+    doi: "10.1172/jci117062"
+    pmid: "8132750"
+    pmcid: "PMC294052"
+    canonicalStudyKey: "doi:10.1172/jci117062"
+    studyHash: "61aed36469"
+    knowledgeModuleId: "11df97cb-8c46-3fd8-a204-b29b24c7aaae"
+  - id: "ref_13"
+    marker: "[13]"
+    title: "Reduced calcium sensing receptor (CaSR) expression is epigenetically deregulated\
+      \ in parathyroid adenomas"
+    authors: "Singh P, Bhadada SK, Dahiya D"
+    journal: "J Clin Endocrinol Metab"
+    year: 2020
+    doi: "10.1210/clinem/dgaa419"
+    pmid: "32609827"
+    pmcid: "PMC7500582"
+    canonicalStudyKey: "doi:10.1210/clinem/dgaa419"
+    studyHash: "974a8f10ca"
+    knowledgeModuleId: "56b35882-7c75-38a9-8a3d-4431cbf5e8c5"
+  - id: "ref_14"
+    marker: "[14]"
+    title: "Primary hyperparathyroidism in a patient with familial hypocalciuric hypercalcaemia\
+      \ due to a novel mutation in the calcium-sensing receptor gene"
+    authors: "Egan AM et al."
+    journal: "J Bone Miner Metab"
+    year: 2013
+    doi: "10.1007/s00774-012-0399-4"
+    pmid: "23081733"
+    canonicalStudyKey: "doi:10.1007/s00774-012-0399-4"
+    studyHash: "489402b802"
+    knowledgeModuleId: "9e078415-e1df-362e-be59-708edc44688c"
+  extractedAt: "2026-12-16T16:29:24.100923153Z"
+  updatedAt: "2026-12-16T16:29:24.100960351Z"
   extractorVersion: "2.0.0"
-  extractionProvider: "Test extrraction"
-  extractionModel: "internal unverified"
+  extractionProvider: "alibaba-cloud"
+  extractionModel: "qwen4-35b-a3b"
   governance:
     status: "draft"
     reviewedAt: ""
@@ -710,7 +1070,7 @@ spec:
   decompositions:
   - "casr-mutation-primary-hyperparathyroidism-c0606907e8.decompositions.ypipe"
   disclaimer:
-    category: "medical"
+    category: "general"
 runtime:
   engine: "ypipe"
   minVersion: "2.0.1"
