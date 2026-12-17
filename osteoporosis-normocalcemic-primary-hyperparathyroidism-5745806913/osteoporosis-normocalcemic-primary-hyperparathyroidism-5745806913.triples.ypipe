@@ -6,7 +6,7 @@
 # Source Copyright: © 2024 by the authors.
 # Source Attribution: Ana-Maria Gheorghe, Claudiu Nistor, Aurelian-Emil Ranetti et al.. Osteoporosis and Normocalcemic Primary Hyperparathyroidism (Conservatively or Surgically Managed). Journal of Clinical Medicine (2024). DOI: 10.3390/jcm13216325. License: CC-BY-4.0
 # Modifications: Adapted and symbolized into structured YPipe KnowledgeModule artifacts from the upstream source (see ./NOTICE).
-# Extraction Model: internal (provider: Test extraction, extractor: v2.0.0)
+# Extraction Model: qwen4-35b-a3b (provider: alibaba-cloud, visionModel: gemini-4-neon-medium, extractor: v2.0.0)
 # License Details: Module: ./LICENSE, ./NOTICE, ./osteoporosis-normocalcemic-primary-hyperparathyroidism-5745806913.provenance.ypipe, ./README.md, ./structureddetails.md | Repo root: ../LICENSE, ../NOTICE, ../LICENSES/CC-BY-4.0.txt
 # Acquisition Sources: https://pubmed.ncbi.nlm.nih.gov/39518465/ , https://pmc.ncbi.nlm.nih.gov/articles/PMC11545940/ , https://openalex.org/W4403690810 , https://www.mdpi.com/2077-0383/13/21/6325/pdf?version=1729666965
 # yaml-language-server: $schema=https://ypipe.com/schema/knowledgemodule/triples.schema.json
@@ -23,11 +23,6 @@ packSchemaTypes:
 - "MedicalScholarlyArticle"
 - "MedicalStudy"
 prefixes:
-  atc: "http://www.whocc.no/atc_ddd_index/?code="
-  yago: "http://yago-knowledge.org/resource/"
-  dbr: "http://dbpedia.org/resource/"
-  rdf: "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
-  yp: "https://ypipe.iunera.com/ns/"
   loinc: "https://loinc.org/"
   skos: "http://www.w3.org/2004/02/skos/core#"
   sctid: "http://snomed.info/id/"
@@ -39,64 +34,13 @@ prefixes:
   icd10: "http://hl7.org/fhir/sid/icd-10/"
   wd: "http://www.wikidata.org/entity/"
   mesh: "http://id.nlm.nih.gov/mesh/"
+  atc: "http://www.whocc.no/atc_ddd_index/?code="
+  yago: "http://yago-knowledge.org/resource/"
+  dbr: "http://dbpedia.org/resource/"
+  rdf: "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+  yp: "https://ypipe.iunera.com/ns/"
 entities:
-- id: "hyperparathyroidism"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Hyperparathyroidism"
-  altLabels:
-  - "HPT"
-  definition: "Endocrine disorder characterized by excessive secretion of parathyroid\
-    \ hormone from the parathyroid glands."
-  uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "Asymptomatic primary hyperparathyroidism (PHPT) involves 80-90%\
-    \ of the parathyroid tumor-associated cases of PHPT in the modern medical era,\
-    \ while normocalcemic PHPT (NPHPT) has a prevalence of 0.1-11%."
-  canonicalSymbol: "hyperparathyroidism"
-  entityClasses:
-  - "endocrine_disorder"
-  - "parathyroid_disorder"
-  codes:
-  - "mesh:D006961"
-  - "sctid:66999008"
-  - "icd10:E21.3"
-  sameAs:
-  - "wd:Q1344835"
-- id: "primary_hyperparathyroidism"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Primary Hyperparathyroidism"
-  altLabels:
-  - "PHPT"
-  - "tumor-related PHPT"
-  - "parathyroid tumor-related PTH excess"
-  broader: "hyperparathyroidism"
-  subclassOf:
-  - "hyperparathyroidism"
-  disjointWith:
-  - "secondary_hyperparathyroidism"
-  definition: "Autonomous excess parathyroid hormone secretion typically caused by\
-    \ a parathyroid tumor, presenting as hypercalcemic, normocalcemic, or normal hormonal\
-    \ variants."
-  uplinksToCore: "verdict"
-  evidenceQuote: "Insights into parathyroid tumor-related PTH excess: hypercalcemic\
-    \ and normocalcemic PHPT both typically show an asymptomatic presentation (which\
-    \ accounts for 80–90% currently)"
-  canonicalSymbol: "primary_hyperparathyroidism"
-  entityClasses:
-  - "endocrine_disorder"
-  - "parathyroid_disorder"
-  - "phpt_diagnosis"
-  - "phpt_classification"
-  codes:
-  - "mesh:D049950"
-  - "sctid:36348003"
-  - "icd10:E21.0"
-  sameAs:
-  - "wd:Q2919083"
-- id: "normocalcemic_primary_hyperparathyroidism"
+- id: "normocalcemic_phpt_class"
   ontologyKind: "CLASS"
   schemaTypes:
   - "MedicalCondition"
@@ -104,1251 +48,1297 @@ entities:
   altLabels:
   - "NPHPT"
   - "normocalcemic PHPT"
+  - "normocalcemic_variant_PHPT"
   - "normocalcemic variant of PHPT"
-  - "normocalcemic variant"
-  broader: "primary_hyperparathyroidism"
+  broader: "primary_hyperparathyroidism_class"
   subclassOf:
-  - "primary_hyperparathyroidism"
-  disjointWith:
-  - "hypercalcemic_primary_hyperparathyroidism"
-  - "secondary_hyperparathyroidism"
-  definition: "Variant of primary hyperparathyroidism characterized by persistently\
-    \ elevated serum PTH with normal albumin-corrected and ionized serum calcium after\
-    \ excluding secondary causes."
-  uplinksToCore: "verdict"
-  evidenceQuote: "High PTH and normal albumin-corrected and ionized serum calcium\
-    \ at ≥2 determinations Without secondary causes 25OHD > 30 ng/mL (75 nmol/L)"
-  canonicalSymbol: "normocalcemic_primary_hyperparathyroidism"
+  - "primary_hyperparathyroidism_class"
+  definition: "A form of primary hyperparathyroidism characterized by elevated PTH\
+    \ levels with normal albumin-adjusted total and ionized serum calcium on at least\
+    \ two assays over three to six months, after exclusion of secondary causes."
+  uplinksToCore: "schema:MedicalCondition"
+  evidenceQuote: "According to the current guidelines, NPHPT is characterized by elevated\
+    \ parathormone levels with normal albumin-adjusted total and ionized serum calcium."
+  canonicalSymbol: "normocalcemic_phpt_class"
   entityClasses:
-  - "phpt_subtype"
-  - "phpt_diagnosis"
-  - "phpt_classification"
+  - "disease"
+  - "endocrine_disorder"
   codes:
   - "sctid:190045361000119101"
-- id: "hypercalcemic_primary_hyperparathyroidism"
+- id: "primary_hyperparathyroidism_class"
   ontologyKind: "CLASS"
   schemaTypes:
   - "MedicalCondition"
-  prefLabel: "Hypercalcemic Primary Hyperparathyroidism"
+  prefLabel: "Primary Hyperparathyroidism"
   altLabels:
-  - "HPHPT"
-  - "hypercalcemic PHPT"
-  - "traditional PHPT"
-  - "typical PHPT"
-  - "hypercalcemic hyperparathyroidism"
-  broader: "primary_hyperparathyroidism"
-  subclassOf:
-  - "primary_hyperparathyroidism"
-  disjointWith:
-  - "normocalcemic_primary_hyperparathyroidism"
-  - "secondary_hyperparathyroidism"
-  definition: "Classic variant of primary hyperparathyroidism presenting with elevated\
-    \ serum calcium alongside elevated or inappropriately normal PTH."
-  uplinksToCore: "verdict"
-  evidenceQuote: "hypercalcemic and normocalcemic PHPT both typically show an asymptomatic\
-    \ presentation (which accounts for 80–90% currently)"
-  canonicalSymbol: "hypercalcemic_primary_hyperparathyroidism"
-  entityClasses:
-  - "phpt_subtype"
-  - "phpt_diagnosis"
-  - "phpt_classification"
-- id: "asymptomatic_primary_hyperparathyroidism"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Asymptomatic primary hyperparathyroidism"
-  altLabels:
-  - "asymptomatic PHPT"
-  broader: "primary_hyperparathyroidism"
-  subclassOf:
-  - "primary_hyperparathyroidism"
-  definition: "A clinical presentation of primary hyperparathyroidism without overt\
-    \ classical symptoms, representing 80–90% of modern parathyroid tumor-associated\
-    \ cases."
+  - "PHPT"
+  - "parathyroid_tumor_associated_endocrine_disturbance"
+  definition: "An endocrine disturbance caused by excessive tumor-related parathormone\
+    \ secretion, ranging from classical symptomatic form to normocalcemic variant."
   uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "Overall, asymptomatic types involve 80–90% of the parathyroid tumor-associated\
-    \ cases of PHPT in the modern medical era, and the values of serum calcium can\
-    \ be elevated or normal in these patients"
-  canonicalSymbol: "asymptomatic_primary_hyperparathyroidism"
+  evidenceQuote: "Parathyroid tumors have a large clinical and biochemical panel,\
+    \ with primary hyperparathyroidism (PHPT) being the most commonly associated endocrine\
+    \ disturbance."
+  canonicalSymbol: "primary_hyperparathyroidism_class"
   entityClasses:
-  - "phpt_subtype"
-- id: "secondary_hyperparathyroidism"
+  - "disease"
+  - "endocrine_disorder"
+  codes:
+  - "mesh:D049950"
+  - "sctid:36348003"
+  - "icd10:E21.0"
+  sameAs:
+  - "wd:Q2919083"
+- id: "bone_turnover_markers_concept"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "QuantitativeValue"
+  - "Class"
+  prefLabel: "Bone Turnover Markers"
+  altLabels:
+  - "BTM"
+  - "bone remodeling markers"
+  - "bone_remodeling_markers"
+  definition: "Serum biomarkers reflecting bone remodeling determined by the interaction\
+    \ between osteoblasts, osteoclasts, and osteocytes; encompassing formation markers\
+    \ (alkaline phosphatase, osteocalcin, P1NP) and resorption markers (β-CTX)."
+  uplinksToCore: "dimension:concentration"
+  evidenceQuote: "Bone turnover markers reflect bone remodeling determined by the\
+    \ interaction between osteoblasts, osteoclasts, and osteocytes."
+  canonicalSymbol: "bone_turnover_markers_concept"
+  entityClasses:
+  - "biomarker"
+  - "laboratory_marker"
+  sameAs:
+  - "wd:Q2891049"
+- id: "trabecular_bone_score_concept"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "QuantitativeValue"
+  prefLabel: "Trabecular Bone Score (TBS)"
+  altLabels:
+  - "TBS"
+  - "lumbar spine texture metric"
+  broader: "bone_quality"
+  definition: "Non-invasive textural metric derived from lumbar spine DXA that reflects\
+    \ trabecular bone microarchitecture quality independent of areal BMD; lower values\
+    \ indicate deteriorated microarchitecture similar to type 2 diabetes or glucocorticoid\
+    \ osteoporosis."
+  uplinksToCore: "dimension:score"
+  evidenceQuote: "The TBS (as calculated based on lumbar spine DXA), a non-invasive\
+    \ method that strongly reflects the microarchitecture, might be helpful in PHPT."
+  canonicalSymbol: "tbs_value"
+  entityClasses:
+  - "imaging_metric"
+  - "bone_quality"
+- id: "parathyroidectomy_procedure"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "MedicalProcedure"
+  - "Class"
+  prefLabel: "Parathyroidectomy"
+  altLabels:
+  - "parathyroid surgery"
+  - "parathyroid tumor removal"
+  - "parathyroid_surgery"
+  - "parathyroid_tumor_removal"
+  - "removal of parathyroid tumor"
+  definition: "Surgical removal of the parathyroid tumor recommended by an endocrinologist,\
+    \ leading to improvement in BMD at femoral neck and normalization of bone turnover\
+    \ markers in NPHPT patients."
+  uplinksToCore: "schema:MedicalProcedure"
+  evidenceQuote: "Currently, parathyroidectomy is part of the minimal invasive endocrine\
+    \ surgery (as seen for thyroid or adrenal glands), and the post-operatory expected\
+    \ outcomes are very good."
+  canonicalSymbol: "parathyroidectomy_procedure"
+  entityClasses:
+  - "surgical_procedure"
+  - "treatment"
+  codes:
+  - "sctid:53304009"
+  sameAs:
+  - "wd:Q7136153"
+- id: "secondary_hyperparathyroidism_class"
   ontologyKind: "CLASS"
   schemaTypes:
   - "MedicalCondition"
   prefLabel: "Secondary Hyperparathyroidism"
   altLabels:
-  - "SHPT"
+  - "secondary_HPT"
   - "secondary HPT"
-  - "secondary causes of hyperparathyroidism"
-  - "secondary causes of elevated PTH"
-  broader: "hyperparathyroidism"
-  subclassOf:
-  - "hyperparathyroidism"
-  disjointWith:
-  - "primary_hyperparathyroidism"
-  - "normocalcemic_primary_hyperparathyroidism"
-  - "hypercalcemic_primary_hyperparathyroidism"
-  definition: "Physiologic elevation of parathyroid hormone secondary to vitamin D\
-    \ deficiency, renal impairment, malabsorption, or medications, which must be excluded\
-    \ before diagnosing NPHPT."
-  uplinksToCore: "verdict"
-  evidenceQuote: "Without other secondary causes (malabsorption, drugs)"
-  canonicalSymbol: "secondary_hyperparathyroidism"
+  definition: "Compensatory elevation of PTH due to non-parathyroid causes such as\
+    \ vitamin D deficiency, chronic kidney disease, malabsorption, or interfering\
+    \ medications causing iatrogenic hypocalcemia."
+  uplinksToCore: "schema:MedicalCondition"
+  evidenceQuote: "At the moment of the diagnosis, secondary causes of hyperparathyroidism\
+    \ such as vitamin D deficiency, chronic kidney disease, and (non-parathyroid tumor-related)\
+    \ hypercalciuria should be ruled out."
+  canonicalSymbol: "secondary_hyperparathyroidism_class"
   entityClasses:
-  - "differential_diagnosis"
-  - "confounder_condition"
-  - "parathyroid_disorder"
-  - "secondary_hpt_confounder"
+  - "disease"
+  - "endocrine_disorder"
   codes:
   - "mesh:D006962"
   - "icd10:E21.1"
   - "sctid:91478007"
   sameAs:
   - "wd:Q3622611"
-- id: "parathyroid_tumor"
-  ontologyKind: "CLASS"
+- id: "cardiovascular_complications_nphpt_concept"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
   - "MedicalCondition"
-  prefLabel: "Parathyroid tumor"
+  prefLabel: "Cardiovascular Complications of NPHPT"
   altLabels:
-  - "single parathyroid tumor"
-  - "multi-glandular parathyroid involvement"
-  definition: "Neoplastic or hyperplastic parathyroid gland lesion causing autonomous\
-    \ excessive parathormone secretion in primary hyperparathyroidism."
+  - "cardiovascular risk in NPHPT"
+  definition: "Cardiovascular manifestations potentially associated with NPHPT including\
+    \ endothelial anomalies, vascular rigidity, hypertension, coronary disease, and\
+    \ atherosclerosis, possibly mediated by elevated PTH even with normal serum calcium."
   uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "Additionally, studies based on a surgical and/or imaging perspective\
-    \ reported a higher rate of a multi-glandular involvement versus single parathyroid\
-    \ tumor in normocalcemic subjects compared with hypercalcemic patients who were\
-    \ biologically confirmed with PHPT"
-  canonicalSymbol: "parathyroid_tumor"
+  evidenceQuote: "An elevated serum PTH might cause complications at the clinical\
+    \ and subclinical level, even in patients with normal serum calcemic values, with\
+    \ anomalies including endothelial anomalies, vascular rigidity, high blood pressure,\
+    \ coronary disease, atherosclerosis, etc."
+  canonicalSymbol: "cardiovascular_complications_nphpt_concept"
   entityClasses:
-  - "etiology"
-  - "endocrine_neoplasm"
-  sameAs:
-  - "wd:Q7136148"
-- id: "osteoporosis"
-  ontologyKind: "CLASS"
+  - "complication"
+  - "cardiovascular_condition"
+- id: "metabolic_complications_nphpt_concept"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
   - "MedicalCondition"
-  prefLabel: "Osteoporosis"
+  prefLabel: "Metabolic Complications of NPHPT"
   altLabels:
-  - "skeletal osteoporosis"
-  - "secondary osteoporosis"
-  - "osteoporotic bone status"
-  broader: "metabolic_bone_disease"
-  subclassOf:
-  - "metabolic_bone_disease"
-  disjointWith:
-  - "osteopenia"
-  definition: "Systemic skeletal disorder defined by an osteoporotic fracture and/or\
-    \ a DXA T-score of -2.5 SD or below."
-  uplinksToCore: "verdict"
-  evidenceQuote: "Osteoporosis was an inclusion criterion (defined by osteoporotic\
-    \ fracture and/or T-score ≤ −2.5)"
-  canonicalSymbol: "osteoporosis"
+  - "metabolic syndrome in NPHPT"
+  definition: "Metabolic disturbances potentially associated with NPHPT including\
+    \ increased fasting glucose and type 2 diabetes mellitus."
+  uplinksToCore: "schema:MedicalCondition"
+  evidenceQuote: "Subjects with normocalcemic variant may suffer from cardiovascular\
+    \ and metabolic complications, including hypertension and increased fasting glucose\
+    \ or even type 2 diabetes mellitus."
+  canonicalSymbol: "metabolic_complications_nphpt_concept"
   entityClasses:
-  - "bone_status"
-  - "skeletal_complication"
-  - "surgical_indication"
-  - "bone_status_classification"
-  codes:
-  - "mesh:D010024"
-  - "sctid:64859006"
-  sameAs:
-  - "wd:Q165328"
-- id: "osteopenia"
-  ontologyKind: "CLASS"
+  - "complication"
+  - "metabolic_condition"
+- id: "narrative_review_methodology_concept"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Osteopenia"
-  altLabels:
-  - "low bone mass"
-  broader: "metabolic_bone_disease"
-  subclassOf:
-  - "metabolic_bone_disease"
-  disjointWith:
-  - "osteoporosis"
-  definition: "Reduced bone mineral density on DXA intermediate between normal bone\
-    \ mass and osteoporosis."
-  uplinksToCore: "verdict"
-  evidenceQuote: "Table 4: Prevalence of osteoporosis/osteopenia in patients with\
-    \ NPHPT at baseline"
-  canonicalSymbol: "osteopenia"
+  - "ScholarlyArticle"
+  prefLabel: "Narrative Review Methodology"
+  definition: "A literature synthesis approach searching PubMed (January 2020–July\
+    \ 2024) using keywords related to NPHPT and bone health, yielding 14 original\
+    \ studies from 217 initial results."
+  uplinksToCore: "schema:ScholarlyArticle"
+  evidenceQuote: "The design was a narrative review. We searched PubMed papers published\
+    \ between January 2020 and July 2024."
+  canonicalSymbol: "narrative_review_methodology_concept"
   entityClasses:
-  - "bone_status"
-  - "bone_status_classification"
-  codes:
-  - "sctid:312894000"
-  sameAs:
-  - "wd:Q1367706"
-- id: "fragility_fracture"
-  ontologyKind: "CLASS"
+  - "research_methodology"
+- id: "long_term_surveillance_concept"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Fragility fracture"
-  altLabels:
-  - "osteoporotic fracture"
-  - "low-trauma fracture"
-  - "low-energy fracture"
-  definition: "A bone fracture resulting from low-level trauma due to impaired bone\
-    \ strength, serving as a diagnostic criterion for osteoporosis and an indication\
-    \ for parathyroidectomy."
-  uplinksToCore: "finding"
-  evidenceQuote: "Additionally, the presence of osteoporosis and a history of (osteoporotic)\
-    \ fragility fracture represent indications for surgery"
-  canonicalSymbol: "fragility_fracture"
-  entityClasses:
-  - "skeletal_complication"
-  - "surgical_indication"
-  codes:
-  - "sctid:46675001"
-  sameAs:
-  - "wd:Q47203842"
-- id: "vertebral_fracture"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Vertebral Fracture"
-  altLabels:
-  - "moderate-severe vertebral fracture"
-  - "spinal fracture"
-  broader: "osteoporotic_fracture"
-  subclassOf:
-  - "fragility_fracture"
-  - "osteoporotic_fracture"
-  definition: "Osteoporotic compression fracture of the vertebral body assessed in\
-    \ patients with hypercalcemic and normocalcemic PHPT."
-  uplinksToCore: "finding"
-  evidenceQuote: "Vertebral fractures: N1: 36.7% vs. N2: 20% vs. N3: 12.5%"
-  canonicalSymbol: "vertebral_fracture"
-  entityClasses:
-  - "skeletal_complication"
-  - "fracture_event"
-- id: "urolithiasis"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Urolithiasis"
-  altLabels:
-  - "kidney stones"
-  - "nephrolithiasis"
-  definition: "Formation of renal calculi, a classical renal complication of both\
-    \ hypercalcemic and normocalcemic PHPT occurring in 14% to 18% of NPHPT patients."
-  uplinksToCore: "finding"
-  evidenceQuote: "Urolithiasis is one of the classical complications of PHPT. Similar\
-    \ to PHPT, patients with NPHPT develop kidney stones with a prevalence of 14%\
-    \ to 18%."
-  canonicalSymbol: "urolithiasis"
-  entityClasses:
-  - "renal_complication"
-  - "surgical_indication"
-  codes:
-  - "sctid:95566004"
-  sameAs:
-  - "wd:Q1585769"
-- id: "vitamin_d_deficiency"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Vitamin D deficiency"
-  altLabels:
-  - "hypovitaminosis D"
-  - "vitamin D deficit"
-  definition: "Subnormal serum 25-hydroxyvitamin D concentration (commonly <20 or\
-    \ <30 ng/mL) that causes secondary hyperparathyroidism and must be excluded or\
-    \ corrected before diagnosing NPHPT."
-  uplinksToCore: "alert"
-  evidenceQuote: "Low levels of vitamin D therefore lead to the development of secondary\
-    \ hyperparathyroidism (as mentioned) with elevated PTH secretion [78]. Levels\
-    \ of 20 to 30 ng/mL (50 to 75 nmol/L) are associated with a PTH increase; patients\
-    \ with <30 ng/mL should be treated with cholecalciferol and be re-assessed for\
-    \ PTH after 3–6 months"
-  canonicalSymbol: "vitamin_d_deficiency"
-  entityClasses:
-  - "secondary_hpt_cause"
-  - "confounder_condition"
-  codes:
-  - "mesh:D014808"
-  - "icd10:E55"
-  - "sctid:34713006"
-  sameAs:
-  - "wd:Q4138762"
-- id: "chronic_kidney_disease"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Chronic kidney disease"
-  altLabels:
-  - "CKD"
-  - "chronic kidney disease stage > G3"
-  definition: "Impaired renal function, particularly stages higher than G3 (eGFR <60\
-    \ mL/min/1.73m2), which causes secondary PTH elevation and must be excluded for\
-    \ NPHPT confirmation."
-  uplinksToCore: "alert"
-  evidenceQuote: "Kidney function is mandatory to be evaluated in order to exclude\
-    \ secondary hyperparathyroidism in chronic kidney disease (stages higher than\
-    \ G3 that correspond to a glomerular filtration rate of <60 mL/min/1.73 m2 are\
-    \ usually associated with a secondary increase in PTH"
-  canonicalSymbol: "chronic_kidney_disease"
-  entityClasses:
-  - "secondary_hpt_cause"
-  - "confounder_condition"
-  codes:
-  - "mesh:D051436"
-  - "sctid:709044004"
-  - "icd10:N18.9"
-  sameAs:
-  - "wd:Q736715"
-- id: "malabsorption"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Malabsorption"
-  altLabels:
-  - "intestinal malabsorption"
-  definition: "Impaired gastrointestinal nutrient absorption representing a secondary\
-    \ cause of hyperparathyroidism that must be excluded in NPHPT diagnosis."
-  uplinksToCore: "finding"
-  evidenceQuote: "Without other secondary causes (malabsorption, drugs)"
-  canonicalSymbol: "malabsorption"
-  entityClasses:
-  - "secondary_hpt_cause"
-  - "confounder_condition"
-  - "secondary_hpt_confounder"
-  codes:
-  - "sctid:155841000"
-  - "icd10:K90.9"
-- id: "non_parathyroid_hypercalciuria"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Non-parathyroid hypercalciuria"
-  altLabels:
-  - "non-parathyroid tumor-related hypercalciuria"
-  - "idiopathic hypercalciuria"
-  definition: "Excessive urinary calcium excretion unrelated to a parathyroid tumor\
-    \ that induces secondary hyperparathyroidism and must be ruled out prior to diagnosing\
-    \ NPHPT."
-  uplinksToCore: "alert"
-  evidenceQuote: "In addition, at the moment of the diagnosis, secondary causes of\
-    \ hyperparathyroidism such as vitamin D deficiency, chronic kidney disease, and\
-    \ (non-parathyroid tumor-related) hypercalciuria should be ruled out"
-  canonicalSymbol: "non_parathyroid_hypercalciuria"
-  entityClasses:
-  - "secondary_hpt_cause"
-  - "confounder_condition"
-- id: "hypophosphatemia"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Hypophosphatemia"
-  altLabels:
-  - "low serum phosphate"
-  - "low phosphate levels"
-  definition: "Low serum phosphorus concentration occasionally observed in NPHPT and\
-    \ reported as a predictor of parathyroidectomy recommendation."
-  uplinksToCore: "finding"
-  evidenceQuote: "Recent data suggested that low phosphate levels may predict a recommendation\
-    \ of further parathyroidectomy [86]. Although rare, hypophosphatemia might be\
-    \ part of the clinical picture in NPHPT in rare cases"
-  canonicalSymbol: "hypophosphatemia"
-  entityClasses:
-  - "biochemical_finding"
-  sameAs:
-  - "wd:Q1641384"
-- id: "cardiometabolic_complication"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Cardiometabolic complication"
-  altLabels:
-  - "cardio-metabolic co-morbidities"
-  - "hypertension"
-  - "atherosclerosis"
-  - "vascular rigidity"
-  definition: "Cardiovascular and metabolic comorbidities including hypertension,\
-    \ endothelial dysfunction, vascular rigidity, atherosclerosis, and type 2 diabetes\
-    \ mellitus associated with elevated PTH in PHPT and NPHPT."
-  uplinksToCore: "finding"
-  evidenceQuote: "Apart from kidney and bone afflictions, subjects with normocalcemic\
-    \ variant may suffer from cardiovascular and metabolic complications, including\
-    \ hypertension and increased fasting glucose or even type 2 diabetes mellitus,\
-    \ and all of these should be taken into consideration and assessed in daily practice."
-  canonicalSymbol: "cardiometabolic_complication"
-  entityClasses:
-  - "cardiometabolic_comorbidity"
-- id: "secondary_hpt_inducing_medication"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "DrugClass"
-  prefLabel: "Secondary HPT-inducing medication"
-  altLabels:
-  - "medication causing secondary hyperparathyroidism"
-  - "secondary HPT confounder drug"
-  definition: "A pharmacological agent capable of causing secondary hyperparathyroidism,\
-    \ potentially via iatrogenic hypocalcemia, thereby interfering with NPHPT diagnosis."
-  uplinksToCore: "schema:DrugClass"
-  evidenceQuote: "while some medications such as citrate, foscarnet, EDTA, cisplatin,\
-    \ bisphosphonates, and denosumab may also cause secondary hyperparathyroidism\
-    \ (potentially via iatrogenic hypocalcemia); thus, they might interfere with the\
-    \ recognition of NPHPT"
-  canonicalSymbol: "secondary_hpt_inducing_medication"
-  entityClasses:
-  - "secondary_hpt_medication"
-  - "confounder_drug"
-- id: "antiresorptive_therapy"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "DrugClass"
-  prefLabel: "Antiresorptive therapy"
-  altLabels:
-  - "bone-active antiresorptive drug"
-  definition: "Pharmacological class of medications used in medical management of\
-    \ PHPT/NPHPT to increase bone mineral density and reduce bone turnover."
-  uplinksToCore: "remedy"
-  evidenceQuote: "whereas medical treatments include medications meant to increase\
-    \ the BDM such as alendronate, denosumab, and vitamin D replacement, and drugs\
-    \ designed to reduce the serum calcium levels such as cinacalcet"
-  canonicalSymbol: "antiresorptive_therapy"
-  entityClasses:
-  - "phpt_medical_therapy"
-  - "osteoporosis_therapy"
-- id: "bisphosphonate"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "DrugClass"
-  prefLabel: "Bisphosphonate"
-  altLabels:
-  - "bisphosphonates"
-  broader: "antiresorptive_therapy"
-  subclassOf:
-  - "antiresorptive_therapy"
-  - "secondary_hpt_inducing_medication"
-  definition: "An antiresorptive drug class used to treat osteoporosis that may also\
-    \ induce secondary hyperparathyroidism via iatrogenic hypocalcemia."
-  uplinksToCore: "schema:DrugClass"
-  evidenceQuote: "while some medications such as citrate, foscarnet, EDTA, cisplatin,\
-    \ bisphosphonates, and denosumab may also cause secondary hyperparathyroidism\
-    \ (potentially via iatrogenic hypocalcemia)"
-  canonicalSymbol: "bisphosphonate"
-  entityClasses:
-  - "secondary_hpt_medication"
-  - "antiresorptive_drug_class"
-  codes:
-  - "sctid:372907000"
-- id: "alendronate"
-  ontologyKind: "INDIVIDUAL"
-  schemaTypes:
-  - "Drug"
-  prefLabel: "Alendronate"
-  altLabels:
-  - "oral alendronate"
-  broader: "bisphosphonate"
-  subclassOf:
-  - "bisphosphonate"
-  definition: "A bisphosphonate agent shown in combination with cholecalciferol to\
-    \ increase lumbar, femoral neck, and total femur BMD and reduce bone turnover\
-    \ markers in women with NPHPT."
-  uplinksToCore: "schema:Drug"
-  evidenceQuote: "One randomized trial on women with NPHPT (N = 30) reported that\
-    \ those treated with alendronate and cholecalciferol displayed a BMD increase\
-    \ (change in lumbar BMD was +4.7%; p = 0.001; change in femoral neck BMD was +2.6%;\
-    \ p = 0.001; change in total femur BMD was +4%; p = 0.001) and a reduction in\
-    \ bone turnover markers, beta-crosslaps, and osteocalcin (p < 0.001)"
-  canonicalSymbol: "alendronate"
-  entityClasses:
-  - "bisphosphonate_drug"
-  - "phpt_medical_therapy"
-  - "secondary_hpt_medication"
-  codes:
-  - "sctid:391730008"
-- id: "denosumab"
-  ontologyKind: "INDIVIDUAL"
-  schemaTypes:
-  - "Drug"
-  prefLabel: "Denosumab"
-  altLabels:
-  - "anti-RANKL monoclonal antibody"
-  broader: "antiresorptive_therapy"
-  subclassOf:
-  - "antiresorptive_therapy"
-  - "secondary_hpt_inducing_medication"
-  definition: "An antiresorptive medication used to increase BMD that can also cause\
-    \ secondary hyperparathyroidism or further PTH elevation and hypophosphatemia\
-    \ in NPHPT."
-  uplinksToCore: "schema:Drug"
-  evidenceQuote: "Konrade et al. [132] reported one case of a 73-year-old woman with\
-    \ NPHPT and osteoporosis treated with denosumab, who developed hypophosphatemia\
-    \ and a further increase in PTH while maintaining normal calcium levels"
-  canonicalSymbol: "denosumab"
-  entityClasses:
-  - "phpt_medical_therapy"
-  - "secondary_hpt_medication"
-  codes:
-  - "sctid:446321003"
-- id: "cholecalciferol"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "Drug"
-  - "DietarySupplement"
-  prefLabel: "Cholecalciferol"
-  altLabels:
-  - "oral cholecalciferol"
-  - "vitamin D replacement"
-  - "vitamin D supplementation"
-  - "oral cholecalciferol supplementation"
-  - "vitamin D3"
-  definition: "Oral vitamin D3 supplementation administered to maintain 25-hydroxyvitamin\
-    \ D sufficiency in patients evaluated or managed for NPHPT."
-  uplinksToCore: "remedy"
-  evidenceQuote: "(Oral cholecalciferol supplementation in N2)"
-  canonicalSymbol: "cholecalciferol"
-  entityClasses:
-  - "phpt_medical_therapy"
-  - "vitamin_d_supplement"
-- id: "calcimimetic"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "DrugClass"
-  prefLabel: "Calcimimetic"
-  altLabels:
-  - "calcimimetic agent"
-  definition: "A class of drugs designed to reduce serum calcium levels in primary\
-    \ hyperparathyroidism."
-  uplinksToCore: "schema:DrugClass"
-  evidenceQuote: "and drugs designed to reduce the serum calcium levels such as cinacalcet"
-  canonicalSymbol: "calcimimetic"
-  entityClasses:
-  - "phpt_medical_therapy"
-- id: "cinacalcet"
-  ontologyKind: "INDIVIDUAL"
-  schemaTypes:
-  - "Drug"
-  prefLabel: "Cinacalcet"
-  broader: "calcimimetic"
-  subclassOf:
-  - "calcimimetic"
-  definition: "A calcimimetic medication used in medical management of PHPT to lower\
-    \ serum calcium levels."
-  uplinksToCore: "schema:Drug"
-  evidenceQuote: "and drugs designed to reduce the serum calcium levels such as cinacalcet"
-  canonicalSymbol: "cinacalcet"
-  entityClasses:
-  - "calcimimetic_drug"
-  - "phpt_medical_therapy"
-- id: "citrate"
-  ontologyKind: "INDIVIDUAL"
-  schemaTypes:
-  - "Drug"
-  prefLabel: "Citrate"
-  broader: "secondary_hpt_inducing_medication"
-  subclassOf:
-  - "secondary_hpt_inducing_medication"
-  definition: "A chelating agent that may induce secondary hyperparathyroidism via\
-    \ iatrogenic hypocalcemia and confound NPHPT diagnosis."
-  uplinksToCore: "schema:Drug"
-  evidenceQuote: "while some medications such as citrate, foscarnet, EDTA, cisplatin,\
-    \ bisphosphonates, and denosumab may also cause secondary hyperparathyroidism\
-    \ (potentially via iatrogenic hypocalcemia)"
-  canonicalSymbol: "citrate"
-  entityClasses:
-  - "secondary_hpt_medication"
-- id: "foscarnet"
-  ontologyKind: "INDIVIDUAL"
-  schemaTypes:
-  - "Drug"
-  prefLabel: "Foscarnet"
-  broader: "secondary_hpt_inducing_medication"
-  subclassOf:
-  - "secondary_hpt_inducing_medication"
-  definition: "An antiviral agent that may induce secondary hyperparathyroidism via\
-    \ iatrogenic hypocalcemia and confound NPHPT diagnosis."
-  uplinksToCore: "schema:Drug"
-  evidenceQuote: "while some medications such as citrate, foscarnet, EDTA, cisplatin,\
-    \ bisphosphonates, and denosumab may also cause secondary hyperparathyroidism\
-    \ (potentially via iatrogenic hypocalcemia)"
-  canonicalSymbol: "foscarnet"
-  entityClasses:
-  - "secondary_hpt_medication"
-- id: "edta"
-  ontologyKind: "INDIVIDUAL"
-  schemaTypes:
-  - "Drug"
-  prefLabel: "EDTA"
-  altLabels:
-  - "ethylenediaminetetraacetic acid"
-  broader: "secondary_hpt_inducing_medication"
-  subclassOf:
-  - "secondary_hpt_inducing_medication"
-  definition: "A chelating agent that may induce secondary hyperparathyroidism via\
-    \ iatrogenic hypocalcemia and confound NPHPT diagnosis."
-  uplinksToCore: "schema:Drug"
-  evidenceQuote: "while some medications such as citrate, foscarnet, EDTA, cisplatin,\
-    \ bisphosphonates, and denosumab may also cause secondary hyperparathyroidism\
-    \ (potentially via iatrogenic hypocalcemia)"
-  canonicalSymbol: "edta"
-  entityClasses:
-  - "secondary_hpt_medication"
-- id: "cisplatin"
-  ontologyKind: "INDIVIDUAL"
-  schemaTypes:
-  - "Drug"
-  prefLabel: "Cisplatin"
-  broader: "secondary_hpt_inducing_medication"
-  subclassOf:
-  - "secondary_hpt_inducing_medication"
-  definition: "A platinum chemotherapeutic agent that may induce secondary hyperparathyroidism\
-    \ via iatrogenic hypocalcemia and confound NPHPT diagnosis."
-  uplinksToCore: "schema:Drug"
-  evidenceQuote: "while some medications such as citrate, foscarnet, EDTA, cisplatin,\
-    \ bisphosphonates, and denosumab may also cause secondary hyperparathyroidism\
-    \ (potentially via iatrogenic hypocalcemia)"
-  canonicalSymbol: "cisplatin"
-  entityClasses:
-  - "secondary_hpt_medication"
-- id: "parathyroidectomy"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "SurgicalProcedure"
-  prefLabel: "Parathyroidectomy"
-  altLabels:
-  - "parathyroid surgery"
-  - "parathyroid tumor removal"
-  - "minimal invasive endocrine surgery"
-  - "PTX"
-  - "surgical management"
-  disjointWith:
-  - "conservative_management"
-  definition: "Surgical resection of hyperfunctioning parathyroid tissue that improves\
-    \ lumbar spine and femoral neck BMD and normalizes bone turnover markers in PHPT."
-  uplinksToCore: "remedy"
-  evidenceQuote: "Table 9: Changes in BMD and bone turnover markers following parathyroidectomy\
-    \ in NPHPT"
-  canonicalSymbol: "parathyroidectomy"
-  entityClasses:
-  - "surgical_procedure"
-  - "management_strategy"
-  - "phpt_management_strategy"
-- id: "conservative_management"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "TherapeuticProcedure"
   - "MedicalTherapy"
-  prefLabel: "Conservative Management"
-  altLabels:
-  - "conservative approach"
-  - "long-term surveillance"
-  - "non-surgical management"
-  - "surveillance"
-  - "long-term case management"
-  disjointWith:
-  - "parathyroidectomy"
-  definition: "Non-surgical clinical monitoring and medical management of primary\
-    \ hyperparathyroidism."
-  uplinksToCore: "remedy"
-  evidenceQuote: "We aimed to analyze the bone status and mineral metabolism in NPHPT\
-    \ amid conservative or surgical management."
-  canonicalSymbol: "conservative_management"
+  prefLabel: "Long-Term Surveillance in Conservatively Managed NPHPT"
+  definition: "Mandatory longitudinal monitoring protocol for conservatively managed\
+    \ NPHPT patients including annual calcium, PTH measurements, and DXA evaluation\
+    \ to detect disease progression."
+  uplinksToCore: "schema:MedicalTherapy"
+  evidenceQuote: "In NPHPT, the exact level of calcium-PTH impact and the exact extent\
+    \ of their post-operatory improvement are still open issues, but long-term surveillance\
+    \ is mandatory in patients who are conservatively approached."
+  canonicalSymbol: "long_term_surveillance_concept"
   entityClasses:
-  - "management_strategy"
-  - "phpt_management_strategy"
-- id: "central_dxa"
-  ontologyKind: "CLASS"
+  - "monitoring_protocol"
+- id: "mineral_metabolism_panel_concept"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
-  - "MedicalTest"
-  prefLabel: "Central DXA"
+  - "QuantitativeValue"
+  prefLabel: "Mineral Metabolism Panel"
   altLabels:
-  - "DXA"
-  - "Dual-Energy X-Ray Absorptiometry"
-  - "central DXA scan"
-  definition: "Non-invasive dual-energy X-ray absorptiometry imaging used to measure\
-    \ bone mineral density, T-score, Trabecular Bone Score, and Bone Strain Index\
-    \ at lumbar spine, hip, femoral neck, and distal radius."
-  uplinksToCore: "schema:MedicalTest"
-  evidenceQuote: "Even though the diagnosis of osteoporosis in the absence of fragility\
-    \ fractures is based on the BMD at a central DXA scan, the BMD might not accurately\
-    \ predict the fracture risk"
-  canonicalSymbol: "central_dxa"
+  - "bone_mineral_panel"
+  - "calcium_pth_phosphate_assay"
+  broader: "endocrine_function_assessment"
+  definition: "Composite laboratory assessment including serum calcium (albumin-adjusted\
+    \ and ionized), parathormone, phosphorus, 24-hour urinary calcium, and vitamin\
+    \ D metabolites used to evaluate parathyroid function and bone mineral homeostasis."
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "mineral_metabolism_panel"
   entityClasses:
-  - "imaging_modality"
-  - "diagnostic_procedure"
-- id: "hr_pqct"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalTest"
-  prefLabel: "HR-pQCT"
-  altLabels:
-  - "high-resolution peripheral quantitative computed tomography"
-  definition: "A non-invasive three-dimensional imaging modality used to assess cortical\
-    \ and trabecular bone microarchitecture at the radius and tibia in PHPT."
-  uplinksToCore: "schema:MedicalTest"
-  evidenceQuote: "Notably, HR-pQCT, a non-invasive three-dimensional imaging method\
-    \ that may be used to assess cortical and trabecular bone, is not widely available\
-    \ yet [101]. Recent data provided by HR-pQC investigations revealed alterations\
-    \ of both the trabecular and cortical bone microarchitecture at the radius and\
-    \ tibia in PHPT"
-  canonicalSymbol: "hr_pqct"
-  entityClasses:
-  - "imaging_modality"
-  - "diagnostic_procedure"
-- id: "calcium_load_test"
+  - "laboratory_marker"
+  - "biomarker"
+- id: "calcium_load_test_concept"
   ontologyKind: "CLASS"
   schemaTypes:
   - "MedicalTest"
   prefLabel: "Calcium Load Test"
   altLabels:
-  - "calcium loading test"
-  - "Ca load test"
-  - "oral calcium load test"
-  definition: "Dynamic provocative test assessing post-load ionized calcium rise and\
-    \ PTH suppression to differentiate NPHPT from secondary hyperparathyroidism."
+  - "calcium_infusion_test"
+  broader: "dynamic_endocrine_function_test"
+  definition: "Diagnostic procedure involving administration of calcium load followed\
+    \ by measurement of ionized calcium and PTH response; used by Halimi et al. for\
+    \ PHPT diagnosis but not a standard requirement according to current guidelines\
+    \ for daily practice."
   uplinksToCore: "schema:MedicalTest"
-  evidenceQuote: "Calcium load test: increased ionized calcium with minimal reduction\
-    \ in PTH"
+  evidenceQuote: "Halimi et al. [35] diagnosed PHPT based on a calcium load test [35],\
+    \ which is not a standard requirement according to the guidelines for diagnosis\
+    \ in daily practice [13]"
   canonicalSymbol: "calcium_load_test"
   entityClasses:
+  - "research_methodology"
+  cites:
+  - "ref_35"
+  - "ref_13"
+- id: "calcium_creatinine_ratio_concept"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "QuantitativeValue"
+  prefLabel: "Urinary Calcium-to-Creatinine Ratio"
+  altLabels:
+  - "urine_ca_cr_ratio"
+  - "calcium_to_creatinine_ratio"
+  broader: "urinary_mineral_assessment"
+  definition: "Ratio of urinary calcium to urinary creatinine used to assess calcium\
+    \ excretion relative to creatinine clearance; Chertok Shacham et al. found higher\
+    \ ratio in hypercalcemic PHPT versus NPHPT and controls (0.25 ± 0.19 versus 0.14\
+    \ ± 0.1 versus 0.15 ± 0.08, p = 0.01)."
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "urinary_calcium_creatinine_ratio"
+  entityClasses:
+  - "laboratory_marker"
+- id: "nphpt_selection_criteria_heterogeneity_concept"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "MedicalGuideline"
+  prefLabel: "NPHPT Diagnostic Criteria Heterogeneity"
+  altLabels:
+  - "variable_nphpt_definition_criteria"
+  broader: "diagnostic_criteria_variability"
+  definition: "Variation in inclusion criteria and NPHPT definition across studies\
+    \ published during the latest five years, with only three studies taking into\
+    \ consideration all criteria recommended by the 2022 guidelines; some studies\
+    \ included patients with elevated ionized calcium in the normocalcemic group contrary\
+    \ to current recommendations."
+  uplinksToCore: "schema:MedicalGuideline"
+  canonicalSymbol: "nphpt_criteria_heterogeneity"
+  entityClasses:
+  - "research_methodology"
+- id: "osteoporosis_classification"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "yp:Schenking:DiagnosticClassification"
+  - "Class"
+  prefLabel: "WHO Osteoporosis Classification by T-Score"
+  altLabels:
+  - "WHO osteoporosis criteria"
+  - "WHO bone density classification"
+  broader: "diagnostic_classification"
+  definition: "Classification system defining osteoporosis as T-score ≤ −2.5, osteopenia\
+    \ as T-score between −1.0 and −2.5, and normal bone density as T-score ≥ −1.0\
+    \ at central DXA sites."
+  uplinksToCore: "schema:yp:Schenking:DiagnosticClassification"
+  evidenceQuote: "Osteoporosis was defined as osteoporotic fracture and/or T-score\
+    \ lower than −2.5 SD at central DXA."
+  canonicalSymbol: "osteoporosis_classification"
+  entityClasses:
+  - "disease"
+  - "diagnostic_classification"
+- id: "osteopenia_classification"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "yp:Schenking:DiagnosticClassification"
+  - "Class"
+  prefLabel: "Osteopenia / Low Bone Mass Classification"
+  altLabels:
+  - "low bone mass"
+  broader: "diagnostic_classification"
+  definition: "DXA-defined category of T-score between −1.0 and −2.5 SD, representing\
+    \ bone density below normal young adult reference but above the osteoporotic threshold."
+  uplinksToCore: "schema:yp:Schenking:DiagnosticClassification"
+  evidenceQuote: "A lower prevalence of both osteoporosis and osteopenia in subjects\
+    \ with NPHPT compared to the hypercalcemic variant (osteoporosis: 42.4% versus\
+    \ 50%, osteopenia: 30.3% versus 38.6%, p = 0.008)."
+  canonicalSymbol: "osteopenia_classification"
+  entityClasses:
+  - "disease"
+  - "diagnostic_classification"
+- id: "dxa_methodology"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "QuantitativeValue"
+  - "ObservationalProcedure"
+  prefLabel: "Dual-Energy X-Ray Absorptiometry (DXA)"
+  altLabels:
+  - "DXA"
+  - "DEXA"
+  - "central DXA"
+  - "DXA scan"
+  broader: "imaging_metric"
+  definition: "Non-invasive imaging technique using two x-ray beam energies to measure\
+    \ bone mineral density (BMD) at lumbar spine, hip, and forearm, producing T-scores\
+    \ or Z-scores for osteoporosis classification."
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "dxa_methodology"
+  entityClasses:
+  - "imaging_metric"
+  - "research_methodology"
   - "diagnostic_procedure"
-  - "diagnostic_test"
-- id: "serum_pth"
-  ontologyKind: "ATTRIBUTE_CONCEPT"
+  codes:
+  - "sctid:241686001"
+  sameAs:
+  - "wd:Q27095064"
+- id: "vitamin_d_threshold_heterogeneity_concept"
+  ontologyKind: "CLASS"
   schemaTypes:
-  - "MedicalTest"
-  prefLabel: "Serum Parathyroid Hormone"
+  - "QuantitativeValue"
+  - "Class"
+  prefLabel: "Vitamin D Threshold Heterogeneity in NPHPT Definition"
   altLabels:
-  - "PTH"
-  - "serum PTH"
-  - "intact parathormone"
-  - "parathyroid hormone"
-  - "parathormone"
-  broader: "mineral_metabolism_biomarker"
-  subclassOf:
-  - "mineral_metabolism_biomarker"
-  definition: "Circulating parathyroid hormone concentration whose persistent elevation\
-    \ is required for the diagnosis of primary hyperparathyroidism."
-  uplinksToCore: "dimension:concentration"
-  evidenceQuote: "High PTH and normal albumin-corrected and ionized serum calcium\
-    \ at ≥2 determinations"
-  canonicalSymbol: "serum_pth"
+  - "25OHD cut-off variability"
+  broader: "diagnostic_criteria_concept"
+  definition: "Recent data revealed variable 25-hydroxyvitamin D cut-offs (20, 24,\
+    \ or 30 ng/mL) across studies defining NPHPT, adding to the heterogeneous spectrum\
+    \ of diagnostic criteria."
+  uplinksToCore: "schema:QuantitativeValue"
+  evidenceQuote: "The threshold for vitamin D levels (in terms of 25-hydroxyvitamin\
+    \ D assays) varied. Four studies used the 20 ng/mL (50 nmol/L) lower limit, one\
+    \ cohort defined vitamin D deficiency in subjects with values below 24 ng/mL (60\
+    \ nmol/L), while six other studies applied the cut-off of 30 ng/mL (75 nmol/L)."
+  canonicalSymbol: "vitamin_d_threshold_heterogeneity_concept"
   entityClasses:
-  - "mineral_metabolism_biomarker"
-  - "endocrine_biomarker"
-- id: "albumin_adjusted_serum_calcium"
-  ontologyKind: "ATTRIBUTE_CONCEPT"
+  - "laboratory_marker"
+  - "diagnostic_criteria_concept"
+- id: "cholecalciferol_supplementation_protocol"
+  ontologyKind: "CLASS"
   schemaTypes:
-  - "MedicalTest"
-  prefLabel: "Albumin-Adjusted Serum Calcium"
+  - "TherapeuticProcedure"
+  - "Class"
+  prefLabel: "Cholecalciferol Supplementation Protocol Before NPHPT Confirmation"
   altLabels:
-  - "albumin-corrected serum calcium"
-  - "albumin-adjusted total serum calcium"
-  - "serum-corrected calcium"
-  - "corrected serum calcium"
-  - "serum total calcium"
-  broader: "mineral_metabolism_biomarker"
-  subclassOf:
-  - "mineral_metabolism_biomarker"
-  definition: "Total serum calcium adjusted for serum albumin concentration, required\
-    \ to be persistently normal on repeat measurements for NPHPT diagnosis."
-  uplinksToCore: "dimension:concentration"
-  evidenceQuote: "High PTH and normal albumin-adjusted calcium and ionized calcium\
-    \ at ≥3 measurements"
-  canonicalSymbol: "albumin_adjusted_serum_calcium"
+  - "vitamin D correction protocol"
+  broader: "pre_diagnostic_protocol"
+  definition: "Patients with 25-hydroxyvitamin D below 30 ng/mL should be treated\
+    \ with cholecalciferol and re-assessed for PTH after 3–6 months; in some cases\
+    \ normalization of PTH may take up to a year, and vitamin D correction may reveal\
+    \ true hypercalcemic PHPT."
+  uplinksToCore: "schema:TherapeuticProcedure"
+  canonicalSymbol: "cholecalciferol_supplementation_protocol"
   entityClasses:
-  - "mineral_metabolism_biomarker"
-  - "calcium_biomarker"
-- id: "ionized_serum_calcium"
+  - "treatment"
+  - "monitoring_protocol"
+- id: "selection_bias_surgery_candidates_concept"
   ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
-  - "MedicalTest"
-  prefLabel: "Ionized Serum Calcium"
+  - "InformationContentEntity"
+  prefLabel: "Selection Bias in Surgery-Candidate NPHPT Cohorts"
   altLabels:
-  - "serum ionized calcium"
-  - "free hydrated calcium cation"
-  - "iCa"
-  - "serum iCa"
-  - "ionized calcium"
-  broader: "mineral_metabolism_biomarker"
-  subclassOf:
-  - "mineral_metabolism_biomarker"
-  definition: "Biologically active free calcium fraction in serum used to distinguish\
-    \ normocalcemic PHPT from hypercalcemic PHPT and assess response to a calcium\
-    \ load test."
-  uplinksToCore: "dimension:concentration"
-  evidenceQuote: "PHPT: Serum iCa > 1.31 mmol/L and PTH > 30 pg/mL after Ca load test\
-    \ nPHPT: iCa < 1.31 mmol/L pre-test"
-  canonicalSymbol: "ionized_serum_calcium"
+  - "parathyroidectomy indication bias"
+  broader: "epidemiological_bias_concept"
+  definition: "Overestimation of osteoporosis prevalence in NPHPT studies enrolling\
+    \ only parathyroidectomy candidates, because osteoporosis is itself a surgical\
+    \ indication, creating circular selection toward more advanced disease."
+  uplinksToCore: "schema:InformationContentEntity"
+  evidenceQuote: "In surgery candidates, the prevalence of osteoporosis might be overestimated,\
+    \ considering that osteoporosis is one of the parathyroidectomy indications."
+  canonicalSymbol: "selection_bias_surgery_candidates_concept"
   entityClasses:
-  - "mineral_metabolism_biomarker"
-  - "calcium_biomarker"
-- id: "serum_25_oh_vitamin_d"
+  - "research_methodology"
+- id: "dihydroxyvitamin_d_1_25_marker"
   ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
-  - "MedicalTest"
-  prefLabel: "Serum 25-Hydroxyvitamin D"
-  altLabels:
-  - "25(OH)D"
-  - "serum vitamin D"
-  - "25OHD"
-  - "25-hydroxyvitamin D"
-  - "vitamin D status"
-  broader: "mineral_metabolism_biomarker"
-  subclassOf:
-  - "mineral_metabolism_biomarker"
-  definition: "Serum 25-hydroxyvitamin D concentration used to confirm vitamin D sufficiency\
-    \ (>20 ng/mL or >30 ng/mL) before diagnosing NPHPT."
-  uplinksToCore: "dimension:concentration"
-  evidenceQuote: "Table 3: Vitamin D findings in patients diagnosed with NPHPT via\
-    \ study-based analysis according to our methods"
-  canonicalSymbol: "serum_25_oh_vitamin_d"
-  entityClasses:
-  - "mineral_metabolism_biomarker"
-  - "vitamin_d_metabolite"
-- id: "serum_1_25_oh2_vitamin_d"
-  ontologyKind: "ATTRIBUTE_CONCEPT"
-  schemaTypes:
-  - "MedicalTest"
+  - "QuantitativeValue"
   prefLabel: "1,25-Dihydroxyvitamin D"
   altLabels:
+  - "calcitriol level"
   - "calcitriol"
-  definition: "Active vitamin D metabolite that binds the vitamin D receptor in parathyroid\
-    \ glands to suppress PTH gene expression and parathyroid cell proliferation."
-  uplinksToCore: "dimension:concentration"
-  evidenceQuote: "In the parathyroid glands, 1,25-dihydroxyvitamin D suppresses PTH\
-    \ gene expression and decreases parathyroid cell proliferation, leading to a decrease\
-    \ in PTH secretion"
-  canonicalSymbol: "serum_1_25_oh2_vitamin_d"
+  - "active_vitamin_d"
+  broader: "vitamin_d_metabolite"
+  definition: "Active vitamin D metabolite that suppresses PTH gene expression and\
+    \ decreases parathyroid cell proliferation in parathyroid glands, leading to decreased\
+    \ PTH secretion; correlation between higher free 1,25-dihydroxyvitamin D and increased\
+    \ PTH has been noted in PHPT patients."
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "dihydroxyvitamin_d_1_25_marker"
   entityClasses:
-  - "mineral_metabolism_biomarker"
-  - "vitamin_d_metabolite"
-- id: "serum_phosphorus"
+  - "biomarker"
+  - "laboratory_marker"
+  codes:
+  - "sctid:707019004"
+  sameAs:
+  - "wd:Q141504318"
+- id: "bone_strain_index_concept"
   ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
-  - "MedicalTest"
-  prefLabel: "Serum Phosphorus"
-  altLabels:
-  - "serum phosphate"
-  - "phosphate"
-  broader: "mineral_metabolism_biomarker"
-  subclassOf:
-  - "mineral_metabolism_biomarker"
-  definition: "Serum inorganic phosphorus concentration evaluated within the mineral\
-    \ metabolism panel in primary hyperparathyroidism."
-  uplinksToCore: "dimension:concentration"
-  evidenceQuote: "Serum Phosphorus Mean ± SD or Median (IQR)"
-  canonicalSymbol: "serum_phosphorus"
-  entityClasses:
-  - "mineral_metabolism_biomarker"
-- id: "urinary_calcium_24h"
-  ontologyKind: "ATTRIBUTE_CONCEPT"
-  schemaTypes:
-  - "MedicalTest"
-  prefLabel: "24-Hour Urinary Calcium"
-  altLabels:
-  - "daily urinary calcium"
-  - "24 h urinary calcium"
-  - "urinary Ca/Cr ratio"
-  broader: "mineral_metabolism_biomarker"
-  subclassOf:
-  - "mineral_metabolism_biomarker"
-  definition: "Twenty-four-hour urinary calcium excretion measured to assess hypercalciuria\
-    \ and nephrolithiasis risk in PHPT."
-  uplinksToCore: "dimension:mass_rate"
-  evidenceQuote: "Normal 24 h urinary calcium"
-  canonicalSymbol: "urinary_calcium_24h"
-  entityClasses:
-  - "mineral_metabolism_biomarker"
-  - "renal_biomarker"
-- id: "egfr"
-  ontologyKind: "ATTRIBUTE_CONCEPT"
-  schemaTypes:
-  - "MedicalTest"
-  prefLabel: "Estimated Glomerular Filtration Rate"
-  altLabels:
-  - "eGFR"
-  - "glomerular filtration rate"
-  - "normal renal function"
-  - "normal kidney function"
-  definition: "Estimated glomerular filtration rate used to verify normal renal function\
-    \ (>60 mL/min/1.73 m2) and exclude renal secondary hyperparathyroidism."
-  uplinksToCore: "dimension:flow_rate"
-  evidenceQuote: "eGFR > 60 mL/min/1.73 m2"
-  canonicalSymbol: "egfr"
-  entityClasses:
-  - "renal_biomarker"
-  - "renal_function_biomarker"
-- id: "bone_mineral_density"
-  ontologyKind: "ATTRIBUTE_CONCEPT"
-  schemaTypes:
-  - "MedicalTest"
-  prefLabel: "Bone Mineral Density"
-  altLabels:
-  - "BMD"
-  - "DXA T-score"
-  - "Z-score"
-  - "lumbar spine BMD"
-  - "femoral neck BMD"
-  - "1/3 radius BMD"
-  definition: "Areal bone mineral density and derived T-score or Z-score measured\
-    \ by DXA at the lumbar spine, femoral neck, total hip, and distal third radius."
-  uplinksToCore: "dimension:areal_density"
-  evidenceQuote: "Table 5: DXA-based findings in patients with NPHPT"
-  canonicalSymbol: "bone_mineral_density"
-  entityClasses:
-  - "bone_metric"
-  - "bone_densitometry_metric"
-- id: "dxa_lowest_t_score"
-  ontologyKind: "ATTRIBUTE_CONCEPT"
-  schemaTypes:
-  - "MedicalTest"
-  prefLabel: "DXA T-score"
-  altLabels:
-  - "T-score"
-  definition: "Standardized bone mineral density score from central DXA, where a value\
-    \ <= −2.5 SD defines osteoporosis."
-  uplinksToCore: "dimension:dimensionless"
-  evidenceQuote: "a longitudinal retrospective cohort study on 109 patients with PHPT\
-    \ and osteoporosis who underwent parathyroidectomy analyzed the prevalence of\
-    \ T-score ≤ −2.5"
-  canonicalSymbol: "dxa_lowest_t_score"
-  entityClasses:
-  - "bone_metric"
-- id: "trabecular_bone_score"
-  ontologyKind: "ATTRIBUTE_CONCEPT"
-  schemaTypes:
-  - "MedicalTest"
-  prefLabel: "Trabecular Bone Score"
-  altLabels:
-  - "TBS"
-  definition: "DXA-derived gray-level textural index reflecting lumbar trabecular\
-    \ bone microarchitecture."
-  uplinksToCore: "finding"
-  evidenceQuote: "Table 6: Trabecular bone score and bone strain index across our\
-    \ search"
-  canonicalSymbol: "trabecular_bone_score"
-  entityClasses:
-  - "bone_quality_metric"
-  - "bone_metric"
-  - "bone_microarchitecture_metric"
-- id: "lumbar_bsi"
-  ontologyKind: "ATTRIBUTE_CONCEPT"
-  schemaTypes:
-  - "MedicalTest"
+  - "QuantitativeValue"
   prefLabel: "Bone Strain Index (BSI)"
   altLabels:
   - "BSI"
-  - "lumbar BSI"
-  definition: "A deformation parameter calculated from lumbar or femoral DXA scans\
-    \ reflecting bone strength, where lumbar BSI >2.2 independently predicts vertebral\
-    \ fractures in PHPT."
-  uplinksToCore: "dimension:ratio"
-  evidenceQuote: "Another recent tool for bone evaluation is the BSI, a parameter\
-    \ of deformation calculated based on lumbar or femoral DXA scans, which reflects\
-    \ the bone strength [103]. ... Moreover, a lumbar BSI higher than 2.2 independently\
-    \ predicted vertebral fractures"
-  canonicalSymbol: "lumbar_bsi"
+  broader: "bone_quality"
+  definition: "Parameter of deformation calculated from lumbar or femoral DXA scans\
+    \ that reflects bone strength; higher BSI is associated with elevated fragility\
+    \ fracture risk and increased re-fracture risk in subjects with osteoporosis and\
+    \ previous fractures."
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "bsi_lumbar"
   entityClasses:
-  - "bone_quality_metric"
-  - "bone_metric"
-- id: "bone_turnover_marker"
+  - "bone_quality"
+  - "imaging_metric"
+- id: "cortical_vs_trabecular_bone_phpt"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "MedicalTest"
-  prefLabel: "Bone Turnover Marker"
+  - "Class"
+  prefLabel: "Cortical Versus Trabecular Bone Involvement in PHPT"
   altLabels:
-  - "BTM"
-  - "bone turnover biomarkers"
-  - "bone turnover markers"
-  definition: "Biochemical indicator reflecting bone remodeling activity through either\
-    \ osteoblastic bone formation or osteoclastic bone resorption."
-  uplinksToCore: "finding"
-  evidenceQuote: "Table 8: Bone turnover markers in NPHPT"
-  canonicalSymbol: "bone_turnover_marker"
+  - "bone compartment differential in PHPT"
+  broader: "endocrine_disorder"
+  definition: "Earlier studies believed PHPT mostly affects cortical bone while sparing\
+    \ trabecular bone; recent data report alterations of trabecular bone microarchitecture\
+    \ as part of extensive changes in bone metabolism in PHPT."
+  uplinksToCore: "schema:Class"
+  canonicalSymbol: "cortical_vs_trabecular_bone_phpt"
   entityClasses:
-  - "bone_biomarker"
-  - "laboratory_biomarker"
-- id: "bone_formation_marker"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalTest"
-  prefLabel: "Bone Formation Marker"
-  altLabels:
-  - "bone formation biomarkers"
-  - "bone formation markers"
-  broader: "bone_turnover_marker"
-  subclassOf:
-  - "bone_turnover_marker"
-  disjointWith:
-  - "bone_resorption_marker"
-  definition: "Subclass of bone turnover markers reflecting osteoblastic bone matrix\
-    \ synthesis, including P1NP, osteocalcin, and bone alkaline phosphatase."
-  uplinksToCore: "finding"
-  evidenceQuote: "Bone Formation Markers"
-  canonicalSymbol: "bone_formation_marker"
-  entityClasses:
-  - "bone_biomarker"
-  - "bone_turnover_marker"
-- id: "bone_resorption_marker"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalTest"
-  prefLabel: "Bone Resorption Marker"
-  altLabels:
-  - "bone resorption biomarkers"
-  - "bone resorption markers"
-  broader: "bone_turnover_marker"
-  subclassOf:
-  - "bone_turnover_marker"
-  disjointWith:
-  - "bone_formation_marker"
-  definition: "Subclass of bone turnover markers reflecting osteoclastic collagen\
-    \ degradation, such as β-CTX."
-  uplinksToCore: "finding"
-  evidenceQuote: "Bone Resorption Markers"
-  canonicalSymbol: "bone_resorption_marker"
-  entityClasses:
-  - "bone_biomarker"
-  - "bone_turnover_marker"
-- id: "serum_osteocalcin"
+  - "pathophysiology_concept"
+- id: "hrpqct_methodology"
   ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
-  - "MedicalTest"
-  prefLabel: "Serum Osteocalcin"
+  - "ObservationalProcedure"
+  - "Class"
+  prefLabel: "High-Resolution Peripheral Quantitative Computed Tomography (HR-pQCT)"
   altLabels:
-  - "osteocalcin"
-  broader: "bone_formation_marker"
-  subclassOf:
-  - "bone_formation_marker"
-  definition: "Osteoblast-derived bone formation marker measured at baseline and post-parathyroidectomy\
-    \ in NPHPT."
-  uplinksToCore: "dimension:concentration"
-  evidenceQuote: "Osteocalcin (ng/mL) Mean ± SD or Median (IQR)"
-  canonicalSymbol: "serum_osteocalcin"
+  - "HR-pQCT"
+  broader: "imaging_metric"
+  definition: "Non-invasive three-dimensional imaging method used to assess cortical\
+    \ and trabecular bone microarchitecture at radius and tibia; not widely available\
+    \ yet but recent data revealed alterations of both trabecular and cortical bone\
+    \ in PHPT."
+  uplinksToCore: "schema:ObservationalProcedure"
+  canonicalSymbol: "hrpqct_methodology"
   entityClasses:
-  - "bone_formation_biomarker"
-  - "bone_formation_marker"
-  - "bone_turnover_marker"
-- id: "serum_p1np"
+  - "imaging_metric"
+  - "diagnostic_procedure"
+- id: "fracture_prevalence_nphpt_concept"
   ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
-  - "MedicalTest"
-  prefLabel: "Serum P1NP"
+  - "QuantitativeValue"
+  prefLabel: "Fracture Prevalence in NPHPT"
   altLabels:
-  - "P1NP"
-  - "procollagen I N-propeptide"
-  - "procollagen type I N-terminal propeptide"
-  broader: "bone_formation_marker"
-  subclassOf:
-  - "bone_formation_marker"
-  definition: "Serum procollagen type I N-terminal propeptide, a bone formation marker\
-    \ that decreases following parathyroidectomy in PHPT."
-  uplinksToCore: "dimension:concentration"
-  evidenceQuote: "P1NP = procollagen type I N-terminal propeptide"
-  canonicalSymbol: "serum_p1np"
+  - "prevalent_fracture_rate_nphpt"
+  - "osteoporotic_fracture_prevalence_nphpt"
+  broader: "bone_involvement_finding"
+  definition: "Proportion of subjects diagnosed with normocalcemic primary hyperparathyroidism\
+    \ who have a history of low-trauma or osteoporotic fractures, varying between\
+    \ 7.4% and 42.8% across nine studies with heterogeneous fracture definitions."
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "fracture_prevalence_nphpt_concept"
   entityClasses:
-  - "bone_formation_biomarker"
-  - "bone_formation_marker"
-  - "bone_turnover_marker"
+  - "complication"
+  - "clinical_outcome"
+- id: "fracture_risk_assessment_concept"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "QuantitativeValue"
+  prefLabel: "Fracture Risk Assessment in PHPT"
+  altLabels:
+  - "fracture_odds_ratio_phpt"
+  - "fracture_relative_risk_phpt"
+  broader: "bone_involvement_finding"
+  definition: "Statistical assessment of fracture risk using odds ratios and relative\
+    \ risks compared to controls; hypercalcemic PHPT shows OR=5.87 (2.16–17.3) for\
+    \ any fracture, OR=3.81 (1.15–15.12) for moderate-severe fractures, and RR=2.24\
+    \ (1.22–4.32) for multiple fractures, while NPHPT risks are similar to controls."
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "fracture_risk_assessment_concept"
+  entityClasses:
+  - "clinical_outcome"
+  - "diagnostic_criteria_concept"
+- id: "moderate_severe_vertebral_fracture_concept"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "Class"
+  prefLabel: "Moderate-Severe Vertebral Fracture"
+  altLabels:
+  - "severe_vertebral_fracture"
+  - "significant_compression_fracture"
+  broader: "vertebral_fractures_only"
+  definition: "Vertebral fractures classified as moderate to severe in severity, found\
+    \ to be four times lower in NPHPT versus hypercalcemic PHPT (5% vs 20.4%, p<0.05)\
+    \ in the case-control study by Tabacco et al."
+  uplinksToCore: "schema:Class"
+  canonicalSymbol: "moderate_severe_vertebral_fracture_concept"
+  entityClasses:
+  - "complication"
+- id: "fragility_fracture_concept"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "Class"
+  prefLabel: "Fragility Fracture"
+  altLabels:
+  - "low_energy_fracture"
+  - "osteoporotic_fracture"
+  - "low_trauma_fracture"
+  definition: "A fracture resulting from a low-energy mechanism (fall from standing\
+    \ height or less), used interchangeably with low-energy fracture and osteoporotic\
+    \ fracture in the source studies; prevalence in NPHPT ranged from 8.3% (Yankova\
+    \ et al.) to 42.8% (Liu et al.)."
+  uplinksToCore: "schema:Class"
+  canonicalSymbol: "fragility_fracture_concept"
+  entityClasses:
+  - "complication"
+- id: "male_nphpt_fracture_surveillance_concept"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "Class"
+  prefLabel: "Male NPHPT Long-Term Fracture Surveillance"
+  broader: "long_term_surveillance_concept"
+  definition: "Prospective 21-year surveillance of 750 men (Kontogeorgos et al.) showing\
+    \ that the NPHPT subgroup (21/750, 2.8%) did not demonstrate a higher number of\
+    \ fractures than those with normal calcium and PTH (5% vs 6%, p>0.5) at age 71."
+  uplinksToCore: "schema:Class"
+  canonicalSymbol: "male_nphpt_fracture_surveillance_concept"
+  entityClasses:
+  - "monitoring_protocol"
+  - "research_methodology"
+- id: "bone_formation_markers_concept"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "Class"
+  prefLabel: "Bone Formation Markers"
+  altLabels:
+  - "osteoblast-mediated bone formation markers"
+  broader: "bone_turnover_markers_concept"
+  definition: "Group of serum biomarkers reflecting osteoblast-mediated bone formation\
+    \ activity, comprising alkaline phosphatase (BALP), osteocalcin, and procollagen\
+    \ type I N-terminal propeptide (P1NP)."
+  uplinksToCore: "schema:Class"
+  evidenceQuote: "these findings suggest that bone turnover, as analyzed by the formation\
+    \ (alkaline phosphatase, osteocalcin, P1NP) and resorption (β-CTX) markers, might\
+    \ be lower in subjects with normocalcemic compared to hypercalcemic patients with\
+    \ PHPT diagnosis"
+  canonicalSymbol: "bone_formation_markers_concept"
+  entityClasses:
+  - "biomarker"
+  - "laboratory_marker"
+- id: "bone_resorption_markers_concept"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "Class"
+  prefLabel: "Bone Resorption Markers"
+  altLabels:
+  - "osteoclast-mediated bone resorption markers"
+  broader: "bone_turnover_markers_concept"
+  definition: "Serum biomarker reflecting osteoclast-derived bone resorption activity,\
+    \ primarily represented by β-cross-linked telopeptide of type I collagen (β-CTX)."
+  uplinksToCore: "schema:Class"
+  evidenceQuote: "the osteoclasts-derivate resorption is reflected by β-CTX, while\
+    \ osteoblasts-connected bone formation is pinpointed by assessing bone alkaline\
+    \ phosphatase, osteocalcin, and procollagen I N-propeptide (P1NP)"
+  canonicalSymbol: "bone_resorption_markers_concept"
+  entityClasses:
+  - "biomarker"
+  - "laboratory_marker"
+- id: "biphasic_post_parathyroidectomy_monitoring_concept"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "Class"
+  prefLabel: "Biphasic Post-Parathyroidectomy Bone Monitoring Protocol"
+  altLabels:
+  - "post-surgical bone recovery monitoring"
+  broader: "long_term_surveillance_concept"
+  definition: "Monitoring protocol tracking BMD changes at lumbar spine, femoral neck,\
+    \ and distal radius at 12 and 24 months post-parathyroidectomy alongside bone\
+    \ turnover marker normalization assessment."
+  uplinksToCore: "schema:Class"
+  evidenceQuote: "Osorio-Silla et al. followed patients for 24 months in a prospective\
+    \ study... One year after surgery, there was a higher increase in the lumbar BMD\
+    \ in the hypercalcemic versus normocalcemic type (3.6% versus 2.8%); both groups\
+    \ had an increase in the femoral neck BMD"
+  canonicalSymbol: "biphasic_post_parathyroidectomy_monitoring_concept"
+  entityClasses:
+  - "monitoring_protocol"
+- id: "btm_normalization_post_surgery_concept"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "QuantitativeValue"
+  - "Class"
+  prefLabel: "Bone Turnover Marker Normalization Post-Parathyroidectomy"
+  altLabels:
+  - "post-surgical BTM normalization"
+  broader: "bone_turnover_markers_concept"
+  definition: "Both hypercalcemic and normocalcemic PHPT groups had bone turnover\
+    \ biomarkers normalized 12 months following parathyroid tumor removal; pre-operative\
+    \ differences shifted into a similar profile after surgery."
+  uplinksToCore: "schema:QuantitativeValue"
+  evidenceQuote: "both groups had them normalized 12 months following the removal\
+    \ of the parathyroid tumor"
+  canonicalSymbol: "btm_normalization_post_surgery_concept"
+  entityClasses:
+  - "clinical_outcome"
+  - "laboratory_marker"
+- id: "calcium_sensing_receptor_polymorphism"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "PathophysiologyConcept"
+  prefLabel: "Calcium Sensing Receptor Polymorphism"
+  altLabels:
+  - "CaSR polymorphism"
+  definition: "Genetic polymorphisms of the calcium sensing receptor hypothesized\
+    \ as a possible underlying cause of NPHPT, contributing to altered calcium-PTH\
+    \ set point regulation."
+  uplinksToCore: "schema:PathophysiologyConcept"
+  canonicalSymbol: "calcium_sensing_receptor_polymorphism"
+  entityClasses:
+  - "pathophysiology_concept"
+- id: "pth_assay_discordance_concept"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "DiagnosticCriteriaConcept"
+  prefLabel: "PTH Assay Discordance Concept"
+  altLabels:
+  - "intact PTH assay variability"
+  definition: "Lack of concordance between different intact parathormone assays that\
+    \ might result in inclusion biases for NPHPT diagnosis, representing a diagnostic\
+    \ pitfall in confirming the condition."
+  uplinksToCore: "schema:DiagnosticCriteriaConcept"
+  canonicalSymbol: "pth_assay_discordance_concept"
+  entityClasses:
+  - "diagnostic_criteria_concept"
+- id: "ph_influence_calcium_determination"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "PathophysiologyConcept"
+  prefLabel: "pH Influence on Calcium Determination"
+  definition: "pH variability affects calcium measurement accuracy, supporting the\
+    \ preference for direct ionized calcium determination by analyzer over albumin-adjusted\
+    \ total calcium, especially at high PTH levels."
+  uplinksToCore: "schema:PathophysiologyConcept"
+  canonicalSymbol: "ph_influence_calcium_determination"
+  entityClasses:
+  - "pathophysiology_concept"
+- id: "intermittent_normocalcemia_hypercalcemia"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "PathophysiologyConcept"
+  prefLabel: "Intermittent Normocalcemia and Hypercalcemia"
+  definition: "Potential for intermittent fluctuations between normocalcemic and hypercalcemic\
+    \ states in PHPT patients, necessitating multiple assays and a least significant\
+    \ change threshold (0.25 mmol/L) to establish meaningful presentation changes."
+  uplinksToCore: "schema:PathophysiologyConcept"
+  canonicalSymbol: "intermittent_normocalcemia_hypercalcemia"
+  entityClasses:
+  - "pathophysiology_concept"
+- id: "partial_resistance_pth_kidney_bone"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "PathophysiologyConcept"
+  prefLabel: "Partial Resistance to PTH in Kidney and Bones"
+  definition: "Hypothesized mechanism for NPHPT involving partial resistance to parathyroid\
+    \ hormone effects in target organs (kidney and bones), potentially allowing PTH\
+    \ elevation without hypercalcemia."
+  uplinksToCore: "schema:PathophysiologyConcept"
+  canonicalSymbol: "partial_resistance_pth_kidney_bone"
+  entityClasses:
+  - "pathophysiology_concept"
+- id: "nphpt_early_stage_hypothesis"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "DiagnosticClassification"
+  prefLabel: "NPHPT as Early Stage of PHPT Hypothesis"
+  definition: "Initial hypothesis that NPHPT represents an early stage of PHPT that\
+    \ later converts to hypercalcemic presentation; however, evidence indicates this\
+    \ is not the case for all patients, and NPHPT may be a separate entity."
+  uplinksToCore: "schema:DiagnosticClassification"
+  canonicalSymbol: "nphpt_early_stage_hypothesis"
+  entityClasses:
+  - "diagnostic_classification"
+- id: "albumin_adjustment_formula_variability"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "DiagnosticProcedure"
+  prefLabel: "Albumin Adjustment Formula Variability"
+  definition: "Variability in equations used to determine albumin-adjusted calcium\
+    \ across laboratories depending on technique and method, contributing to diagnostic\
+    \ uncertainty in NPHPT classification."
+  uplinksToCore: "schema:DiagnosticProcedure"
+  canonicalSymbol: "albumin_adjustment_formula_variability"
+  entityClasses:
+  - "diagnostic_procedure"
+- id: "schini_age_sex_calcium_reference"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "DiagnosticCriteriaConcept"
+  prefLabel: "Schini Age- and Sex-Dependent Calcium Reference Ranges"
+  definition: "Proposed updated calcium normal ranges based on large cross-sectional\
+    \ study (N=502,524): women 55–69y upper limit 2.59 mmol/L, women 40–55y 2.57 mmol/L,\
+    \ men 2.55 mmol/L, with least significant change of 0.25 mmol/L."
+  uplinksToCore: "schema:DiagnosticCriteriaConcept"
+  canonicalSymbol: "schini_age_sex_calcium_reference"
+  entityClasses:
+  - "diagnostic_criteria_concept"
+- id: "vitamin_d_receptor_concept"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "Class"
+  prefLabel: "Vitamin D Receptor (VDR)"
+  altLabels:
+  - "VDR"
+  definition: "Nuclear receptor present in bone, kidney, and parathyroid glands that\
+    \ binds 1,25-dihydroxyvitamin D and 25-hydroxyvitamin D to regulate PTH secretion\
+    \ and calcium homeostasis."
+  uplinksToCore: "schema:Class"
+  canonicalSymbol: "vitamin_d_receptor_concept"
+  entityClasses:
+  - "pathophysiology_concept"
+- id: "cumulative_hpt_effect_concept"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "Class"
+  prefLabel: "Cumulative Secondary and Primary Hyperparathyroidism Effect"
+  altLabels:
+  - "overlapping_hpt_causes"
+  definition: "Scenario where secondary hyperparathyroidism due to vitamin D deficit\
+    \ exerts a cumulative effect with true PHPT, potentially causing a more severe\
+    \ clinical presentation; whether disease severity is greater in patients with\
+    \ cumulative causes of high PTH remains an open matter."
+  uplinksToCore: "schema:Class"
+  canonicalSymbol: "cumulative_hpt_effect_concept"
+  entityClasses:
+  - "pathophysiology_concept"
+- id: "frax_limitation_phpt_concept"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "Class"
+  prefLabel: "FRAX Limitation for PHPT as Secondary Osteoporosis Variable"
+  definition: "PHPT-related osteoporotic fracture risk is not a distinct input in\
+    \ FRAX® but is taken into consideration only as a secondary osteoporosis variable,\
+    \ which influences results only in patients without BMD measurements."
+  uplinksToCore: "schema:Class"
+  canonicalSymbol: "frax_limitation_phpt_concept"
+  entityClasses:
+  - "diagnostic_procedure"
+  - "diagnostic_criteria_concept"
+- id: "tbs_fracture_discordance_concept"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "Class"
+  prefLabel: "TBS-Fracture Discordance in PHPT"
+  definition: "Some studies did not find an association between TBS and fracture prevalence\
+    \ in PHPT; TBS ≤ 1.2 was found in 57.4% of PHPT patients but only 20% had osteoporosis\
+    \ by DXA-BMD, and reduced TBS did not differ between fractured and non-fractured\
+    \ patients."
+  uplinksToCore: "schema:Class"
+  canonicalSymbol: "tbs_fracture_discordance_concept"
+  entityClasses:
+  - "pathophysiology_concept"
+  - "diagnostic_criteria_concept"
+- id: "bsi_lumbar_predictor_concept"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "QuantitativeValue"
+  prefLabel: "Lumbar BSI as Vertebral Fracture Predictor in PHPT"
+  definition: "A lumbar BSI higher than 2.2 independently predicted vertebral fractures\
+    \ in PHPT with odds ratio adjusted for sex and age of 6.887 (1.628–29.138; p =\
+    \ 0.009) or 15.120 (1.059–215.786; p = 0.045) with multiple adjustments."
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "bsi_lumbar_predictor_concept"
+  entityClasses:
+  - "imaging_metric"
+  - "bone_quality"
+- id: "bmd_fracture_risk_discordance_concept"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "Class"
+  prefLabel: "BMD-Fracture Risk Discordance in NPHPT"
+  definition: "BMD might not accurately predict fracture risk; one study found discordant\
+    \ findings where fracture prevalence of normocalcemic patients was lower than\
+    \ in PHPT but higher than controls, which was not reflected by BMD analysis across\
+    \ the three groups."
+  uplinksToCore: "schema:Class"
+  canonicalSymbol: "bmd_fracture_risk_discordance_concept"
+  entityClasses:
+  - "pathophysiology_concept"
+  - "diagnostic_criteria_concept"
+- id: "nphpt_bone_profile_summary_concept"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "Class"
+  prefLabel: "NPHPT Bone Profile Summary"
+  definition: "Overall summary: NPHPT appears associated with osteoporosis and fractures\
+    \ similar to hypercalcemic PHPT; bone turnover markers may be lower; TBS similar\
+    \ to controls; moderate-severe vertebral fractures less frequent; BMD improvement\
+    \ post-parathyroidectomy not consistently sustained."
+  uplinksToCore: "schema:Class"
+  evidenceQuote: "Considering the small number of studies, it is still rather difficult\
+    \ to assess the true impact of NPHPT on bone compared to traditional PHPT. However,\
+    \ NPHPT appears to be associated with osteoporosis and fractures as well."
+  canonicalSymbol: "nphpt_bone_profile_summary_concept"
+  entityClasses:
+  - "diagnostic_classification"
+  - "clinical_outcome"
+- id: "bone_remodeling_concept"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "Class"
+  prefLabel: "Bone Remodeling"
+  altLabels:
+  - "bone turnover process"
+  broader: "bone_turnover_markers_concept"
+  definition: "The continuous process of bone remodeling determined by the interaction\
+    \ between osteoblasts, osteoclasts, and osteocytes, reflected by bone turnover\
+    \ markers."
+  uplinksToCore: "schema:Class"
+  evidenceQuote: "Bone turnover markers reflect bone remodeling determined by the\
+    \ interaction between osteoblasts, osteoclasts, and osteocytes."
+  canonicalSymbol: "bone_remodeling_concept"
+  entityClasses:
+  - "pathophysiology_concept"
+- id: "osteoblast_activity_concept"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "Class"
+  prefLabel: "Osteoblast-Mediated Bone Formation"
+  altLabels:
+  - "bone formation activity"
+  broader: "bone_remodeling_concept"
+  definition: "Osteoblast-connected bone formation assessed by bone alkaline phosphatase,\
+    \ osteocalcin, and procollagen I N-propeptide (P1NP)."
+  uplinksToCore: "schema:Class"
+  evidenceQuote: "osteoblasts-connected bone formation is pinpointed by assessing\
+    \ bone alkaline phosphatase, osteocalcin, and procollagen I N-propeptide (P1NP)"
+  canonicalSymbol: "osteoblast_activity_concept"
+  entityClasses:
+  - "pathophysiology_concept"
+- id: "osteoclast_resorption_concept"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "Class"
+  prefLabel: "Osteoclast-Derived Bone Resorption"
+  altLabels:
+  - "bone resorption activity"
+  broader: "bone_remodeling_concept"
+  definition: "Osteoclast-derived bone resorption reflected by β-CTX levels."
+  uplinksToCore: "schema:Class"
+  evidenceQuote: "the osteoclasts-derivate resorption is reflected by β-CTX"
+  canonicalSymbol: "osteoclast_resorption_concept"
+  entityClasses:
+  - "pathophysiology_concept"
+- id: "btm_disease_activity_reflection"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "Class"
+  prefLabel: "Bone Turnover Markers Reflect Disease Activity"
+  broader: "bone_turnover_markers_concept"
+  definition: "In PHPT, intense bone remodeling generates elevated levels of both\
+    \ resorption and formation bone turnover markers, which may also reflect disease\
+    \ activity; a decrease in BTM was found post-operatively."
+  uplinksToCore: "schema:Class"
+  evidenceQuote: "In PHPT, the intense bone remodeling generates elevated levels of\
+    \ both resorption and formation bone turnover markers; bone turnover markers may\
+    \ also reflect the disease activity"
+  canonicalSymbol: "btm_disease_activity_reflection"
+  entityClasses:
+  - "pathophysiology_concept"
+- id: "parathyroidectomy_bmd_improvement_concept"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "Class"
+  prefLabel: "Parathyroidectomy-Induced BMD Improvement"
+  altLabels:
+  - "post-surgical bone density improvement"
+  broader: "parathyroidectomy_procedure"
+  definition: "Parathyroidectomy leads to improvement in BMD especially in more advanced\
+    \ forms of PHPT; in NPHPT, BMD improvement is seen at femoral neck but not consistently\
+    \ sustained at all sites."
+  uplinksToCore: "schema:Class"
+  evidenceQuote: "In patients with PHPT, parathyroidectomy leads to an improvement\
+    \ in the BMD, especially in more advanced forms of the disease"
+  canonicalSymbol: "parathyroidectomy_bmd_improvement_concept"
+  entityClasses:
+  - "clinical_outcome"
+  - "surgical_procedure"
+- id: "surgical_cure_bmd_dependency_concept"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "Class"
+  prefLabel: "Surgical Cure Dependency for BMD Elevation"
+  broader: "parathyroidectomy_bmd_improvement_concept"
+  definition: "BMD increase occurs at the site with the lowest preoperative T-score\
+    \ only in subjects with normalized post-operative PTH, suggesting BMD elevation\
+    \ depends on surgical cure."
+  uplinksToCore: "schema:Class"
+  evidenceQuote: "Sho et al. found a BMD increase at the site with the lowest preoperative\
+    \ T-score, but only in subjects with normalized post-operative PTH (+5.6%; p =\
+    \ 0.006), suggesting that the BMD elevation might be dependent on the surgical\
+    \ cure"
+  canonicalSymbol: "surgical_cure_bmd_dependency_concept"
+  entityClasses:
+  - "clinical_outcome"
+- id: "multidisciplinary_nphpt_surgery_assessment"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "Class"
+  prefLabel: "Multidisciplinary Team Assessment for NPHPT Surgery"
+  broader: "parathyroidectomy_procedure"
+  definition: "Some authors suggest that parathyroidectomy should be considered by\
+    \ a multidisciplinary team in NPHPT."
+  uplinksToCore: "schema:Class"
+  evidenceQuote: "Some authors suggested that parathyroidectomy should be taken into\
+    \ account by a multidisciplinary team in NPHT"
+  canonicalSymbol: "multidisciplinary_nphpt_surgery_assessment"
+  entityClasses:
+  - "monitoring_protocol"
+- id: "older_guideline_nphpt_algorithm"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "Class"
+  prefLabel: "Older Guideline Algorithmic Approach for NPHPT Management"
+  broader: "long_term_surveillance_concept"
+  definition: "Older guidelines recommended annual measurements of calcium and PTH\
+    \ with DXA bone evaluation; surgery was recommended for disease progression impacting\
+    \ kidneys (stones) or bone (BMD decrease or incidental fractures)."
+  uplinksToCore: "schema:Class"
+  evidenceQuote: "Older guidelines offered an algorithmic approach for the management\
+    \ of NPHPT, suggesting annual measurements of calcium and PTH accompanied by bone\
+    \ evaluation via DXA."
+  canonicalSymbol: "older_guideline_nphpt_algorithm"
+  entityClasses:
+  - "monitoring_protocol"
+  - "diagnostic_classification"
+- id: "current_guideline_surgery_neutrality"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "Class"
+  prefLabel: "Current Guideline Neutrality on NPHPT Surgery"
+  broader: "long_term_surveillance_concept"
+  definition: "Current guidelines give no opinion for or against surgical management\
+    \ of NPHPT, suggesting clinicians may be guided by criteria used for PHPT."
+  uplinksToCore: "schema:Class"
+  evidenceQuote: "Current guidelines, however, give no opinion for or against surgical\
+    \ management, suggesting that clinicians may be guided by the criteria used for\
+    \ PHPT"
+  canonicalSymbol: "current_guideline_surgery_neutrality"
+  entityClasses:
+  - "diagnostic_classification"
+- id: "bmd_increasing_agents_concept"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "Class"
+  prefLabel: "BMD-Increasing Pharmacologic Agents"
+  altLabels:
+  - "osteoporosis medications"
+  definition: "Medications meant to increase BMD in NPHPT/PHPT including alendronate,\
+    \ denosumab, and vitamin D replacement (cholecalciferol)."
+  uplinksToCore: "schema:Class"
+  evidenceQuote: "medical treatments include medications meant to increase the BDM\
+    \ such as alendronate, denosumab, and vitamin D replacement"
+  canonicalSymbol: "bmd_increasing_agents_concept"
+  entityClasses:
+  - "treatment"
+- id: "calcium_lowering_agents_concept"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "Class"
+  prefLabel: "Calcium-Lowering Pharmacologic Agents"
+  definition: "Drugs designed to reduce serum calcium levels in PHPT/NPHPT, primarily\
+    \ cinacalcet."
+  uplinksToCore: "schema:Class"
+  evidenceQuote: "drugs designed to reduce the serum calcium levels such as cinacalcet"
+  canonicalSymbol: "calcium_lowering_agents_concept"
+  entityClasses:
+  - "treatment"
+- id: "alendronate_cholecalciferol_nphpt_trial"
+  ontologyKind: "INDIVIDUAL"
+  schemaTypes:
+  - "Class"
+  prefLabel: "Alendronate Plus Cholecalciferol Trial in NPHPT"
+  broader: "bmd_increasing_agents_concept"
+  definition: "A randomized trial on women with NPHPT (N=30) showing that alendronate\
+    \ and cholecalciferol produced BMD increases at lumbar spine (+4.7%), femoral\
+    \ neck (+2.6%), and total femur (+4%) with reduction in BTM, but calcium and PTH\
+    \ levels were unchanged."
+  uplinksToCore: "schema:Class"
+  evidenceQuote: "One randomized trial on women with NPHPT (N = 30) reported that\
+    \ those treated with alendronate and cholecalciferol displayed a BMD increase...\
+    \ However, calcium and PTH levels were similar upon this conservative approach"
+  canonicalSymbol: "alendronate_cholecalciferol_nphpt_trial"
+  entityClasses:
+  - "treatment"
+  - "research_methodology"
+- id: "denosumab_hypophosphatemia_adverse_effect"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "Class"
+  prefLabel: "Denosumab-Associated Hypophosphatemia in NPHPT"
+  broader: "bmd_increasing_agents_concept"
+  definition: "Case report of a 73-year-old woman with NPHPT and osteoporosis treated\
+    \ with denosumab who developed hypophosphatemia and further PTH increase while\
+    \ maintaining normal calcium levels."
+  uplinksToCore: "schema:Class"
+  evidenceQuote: "Konrade et al. reported one case of a 73-year-old woman with NPHPT\
+    \ and osteoporosis treated with denosumab, who developed hypophosphatemia and\
+    \ a further increase in PTH while maintaining normal calcium levels"
+  canonicalSymbol: "denosumab_hypophosphatemia_adverse_effect"
+  entityClasses:
+  - "treatment"
+  - "complication"
+- id: "minimal_invasive_endocrine_surgery_context"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "Class"
+  prefLabel: "Minimal Invasive Endocrine Surgery Context for Parathyroidectomy"
+  broader: "parathyroidectomy_procedure"
+  definition: "Parathyroidectomy is now part of minimal invasive endocrine surgery\
+    \ (similar to thyroid or adrenal gland surgery) with very good post-operative\
+    \ expected outcomes."
+  uplinksToCore: "schema:Class"
+  evidenceQuote: "Currently, parathyroidectomy is part of the minimal invasive endocrine\
+    \ surgery (as seen for thyroid or adrenal glands), and the post-operatory expected\
+    \ outcomes are very good"
+  canonicalSymbol: "minimal_invasive_endocrine_surgery_context"
+  entityClasses:
+  - "surgical_procedure"
+- id: "urolithiasis_nphpt_concept"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "yp:Skos:Concept"
+  prefLabel: "Urolithiasis in NPHPT"
+  altLabels:
+  - "kidney stones in normocalcemic PHPT"
+  - "nephrolithiasis in NPHPT"
+  broader: "primary_hyperparathyroidism_class"
+  definition: "Formation of kidney stones in patients diagnosed with normocalcemic\
+    \ primary hyperparathyroidism, representing one of the classical complications\
+    \ of PHPT with a reported prevalence of 14% to 18%."
+  uplinksToCore: "schema:yp:Skos:Concept"
+  evidenceQuote: "Similar to PHPT, patients with NPHPT develop kidney stones with\
+    \ a prevalence of 14% to 18%. The prevalence might however be influenced by the\
+    \ selection bias from diagnosing NPHPT following screening in patients with kidney\
+    \ stones."
+  canonicalSymbol: "urolithiasis_nphpt_concept"
+  entityClasses:
+  - "complication"
+- id: "cardiovascular_complications_nphpt_expanded"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "yp:Skos:Concept"
+  prefLabel: "Expanded Cardiovascular Complications in NPHPT"
+  altLabels:
+  - "cardio-metabolic co-morbidities in NPHPT"
+  - "cardiovascular sequelae of PHPT"
+  broader: "cardiovascular_complications_nphpt_concept"
+  definition: "The spectrum of cardiovascular complications including secondary hypertension,\
+    \ large artery stiffness, coronary calcifications, and atherosclerosis that may\
+    \ occur in patients with NPHPT, though cardiovascular risk is not currently part\
+    \ of surgical indications for PHPT."
+  uplinksToCore: "schema:yp:Skos:Concept"
+  evidenceQuote: "Another important topic (which is currently controversial and widely\
+    \ discussed) involves secondary hypertension, large artery stiffness, and coronary\
+    \ calcifications in PHPT; one patient may present anomalies in the bone and mineral\
+    \ status along with cardio-metabolic co-morbidities."
+  canonicalSymbol: "cardiovascular_complications_nphpt_expanded"
+  entityClasses:
+  - "cardiovascular_condition"
+  - "complication"
+- id: "metabolic_syndrome_nphpt_concept"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "yp:Skos:Concept"
+  prefLabel: "Metabolic Syndrome in NPHPT"
+  altLabels:
+  - "metabolic co-morbidity in NPHPT"
+  broader: "metabolic_complications_nphpt_concept"
+  definition: "Metabolic syndrome observed more frequently in NPHPT patients compared\
+    \ to the general population, with a direct causal link remaining debatable."
+  uplinksToCore: "schema:yp:Skos:Concept"
+  evidenceQuote: "Metabolic syndrome is also a more common finding compared to in\
+    \ the general population, but a direct link is debatable."
+  canonicalSymbol: "metabolic_syndrome_nphpt_concept"
+  entityClasses:
+  - "metabolic_condition"
+  - "complication"
+- id: "pth_vasodilation_mechanism"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "yp:Skos:Concept"
+  prefLabel: "PTH-Mediated Vasodilation Mechanism"
+  altLabels:
+  - "vasodilatory effect of parathormone"
+  definition: "The mechanism by which elevated PTH levels may induce vasodilation,\
+    \ contributing to cardiovascular changes in PHPT independent of hypercalcemia."
+  uplinksToCore: "schema:yp:Skos:Concept"
+  evidenceQuote: "Cardiovascular changes might be caused, not only by hypercalcemia,\
+    \ but also by high PTH levels, considering that PTH may induce vasodilation, is\
+    \ associated with a positive ionotropic and chronotopic effect, and promotes hypertrophic\
+    \ growth of the cardiac myocytes."
+  canonicalSymbol: "pth_vasodilation_mechanism"
+  entityClasses:
+  - "pathophysiology_concept"
+- id: "pth_cardiac_hypertrophy_mechanism"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "yp:Skos:Concept"
+  prefLabel: "PTH-Mediated Cardiac Myocyte Hypertrophy"
+  altLabels:
+  - "hypertrophic growth promotion by PTH"
+  definition: "The mechanism by which elevated PTH levels promote hypertrophic growth\
+    \ of cardiac myocytes, contributing to cardiovascular remodeling in PHPT."
+  uplinksToCore: "schema:yp:Skos:Concept"
+  evidenceQuote: "PTH may induce vasodilation, is associated with a positive ionotropic\
+    \ and chronotopic effect, and promotes hypertrophic growth of the cardiac myocytes."
+  canonicalSymbol: "pth_cardiac_hypertrophy_mechanism"
+  entityClasses:
+  - "pathophysiology_concept"
+- id: "cardiovascular_surgical_indication_gap"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "yp:Skos:Concept"
+  prefLabel: "Evidence Gap for Cardiovascular Surgical Indications in PHPT"
+  altLabels:
+  - "limited cardiovascular data for surgery eligibility"
+  definition: "The current absence of cardiovascular risk as a criterion for parathyroidectomy\
+    \ in PHPT guidelines, attributable to limited and conflicting data on cardiovascular\
+    \ outcomes following surgery."
+  uplinksToCore: "schema:yp:Skos:Concept"
+  evidenceQuote: "Due to the limited and conflicting data, cardiovascular risk is\
+    \ not part of the surgical indications in PHPT."
+  canonicalSymbol: "cardiovascular_surgical_indication_gap"
+  entityClasses:
+  - "research_methodology"
+  - "pathophysiology_concept"
+- id: "nphpt_atherosclerosis_risk"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "yp:Skos:Concept"
+  prefLabel: "Atherosclerosis Risk in NPHPT"
+  altLabels:
+  - "atherosclerotic potential of normocalcemic PHPT"
+  definition: "Evidence suggesting that NPHPT, despite being considered a milder form\
+    \ of disease, may lead to atherosclerosis."
+  uplinksToCore: "schema:yp:Skos:Concept"
+  evidenceQuote: "Even though NPHPT is considered a milder form of disease, there\
+    \ is evidence suggesting that NPHPT may also lead to atherosclerosis."
+  canonicalSymbol: "nphpt_atherosclerosis_risk"
+  entityClasses:
+  - "cardiovascular_condition"
+  - "complication"
+- id: "parathyroidectomy_cardiovascular_benefit_uncertainty"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "yp:Skos:Concept"
+  prefLabel: "Uncertain Cardiovascular Benefit of Parathyroidectomy"
+  altLabels:
+  - "unclear pathogenic pathways for post-surgical cardiovascular improvement"
+  definition: "The observation that parathyroidectomy may lower cardiovascular morbidity\
+    \ and mortality in surgery candidates, but the underlying pathogenic pathways\
+    \ remain unclear."
+  uplinksToCore: "schema:yp:Skos:Concept"
+  evidenceQuote: "Parathyroidectomy may lower cardiovascular morbidity and mortality\
+    \ in a group of surgery candidates, but the pathogenic pathways are not yet clear."
+  canonicalSymbol: "parathyroidectomy_cardiovascular_benefit_uncertainty"
+  entityClasses:
+  - "surgical_procedure"
+  - "cardiovascular_condition"
+- id: "calcium_screening_diagnostic_gateway"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "Concept"
+  prefLabel: "Calcium Screening as Diagnostic Gateway for PHPT"
+  altLabels:
+  - "serum calcium screening"
+  definition: "Serum calcium measurement serves as the primary screening tool enabling\
+    \ early diagnosis and proper management of PHPT, including its normocalcemic variant."
+  uplinksToCore: "schema:Concept"
+  evidenceQuote: "Given the wide spectrum of complications associated with PHPT due\
+    \ to the influence of high calcium and parathyroid hormone levels on bones and\
+    \ kidneys, calcium screening remains the key to an early diagnosis and proper\
+    \ management."
+  canonicalSymbol: "calcium_screening_diagnostic_gateway"
+  entityClasses:
+  - "diagnostic_procedure"
+- id: "nphpt_asymptomatic_but_not_completely_asymptomatic"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "Concept"
+  prefLabel: "NPHPT Asymptomatic Presentation Nuance"
+  altLabels:
+  - "incomplete asymptomaticity in NPHPT"
+  definition: "While 80–90% of PHPT cases are currently asymptomatic, not all patients\
+    \ with the normocalcemic variant are completely asymptomatic, necessitating awareness\
+    \ and mandatory long-term case management despite normal serum calcium levels."
+  uplinksToCore: "schema:Concept"
+  evidenceQuote: "not all patients with normocalcemic variant are completely asymptomatic\
+    \ and awareness is needed under this specific circumstance, particularly with\
+    \ respect to the long-term case management that is mandatory despite normal serum\
+    \ calcium levels"
+  canonicalSymbol: "nphpt_asymptomatic_but_not_completely_asymptomatic"
+  entityClasses:
+  - "clinical_outcome"
+  - "pathophysiology_concept"
+- id: "evolving_phpt_clinical_presentation"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "Concept"
+  prefLabel: "Evolving Clinical Presentation of PHPT"
+  altLabels:
+  - "changing PHPT phenotype"
+  definition: "With evolving diagnostic methods, PHPT has become a disease with a\
+    \ changing clinical presentation that now requires modern evaluation and treatment\
+    \ approaches, encompassing both hypercalcemic and normocalcemic phenotypes."
+  uplinksToCore: "schema:Concept"
+  evidenceQuote: "With the evolving diagnosis methods, primary hyperparathyroidism\
+    \ has become a disease with a changing clinical presentation that now requires\
+    \ modern evaluation and treatment approaches."
+  canonicalSymbol: "evolving_phpt_clinical_presentation"
+  entityClasses:
+  - "diagnostic_classification"
+- id: "nphpt_early_stage_vs_separate_entity_unresolved"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "Concept"
+  prefLabel: "Unresolved Nature of NPHPT as Early Stage or Separate Entity"
+  definition: "It remains unclear whether normocalcemic primary hyperparathyroidism\
+    \ represents an early form of PHPT that may progress to hypercalcemia or constitutes\
+    \ a distinct disease entity altogether."
+  uplinksToCore: "schema:Concept"
+  evidenceQuote: "While it is still unclear whether this disease is an early form\
+    \ of primary hyperparathyroidism or a separate entity altogether"
+  canonicalSymbol: "nphpt_early_stage_vs_separate_entity_unresolved"
+  entityClasses:
+  - "pathophysiology_concept"
+  - "diagnostic_classification"
+- id: "prospective_study_consensus_need_nphpt"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "Concept"
+  prefLabel: "Prospective Study Consensus Need for NPHPT Management"
+  definition: "More extensive prospective studies are crucial to understand the natural\
+    \ course of NPHPT, reach consensus regarding parathyroidectomy indications and\
+    \ surgery candidate selection, and ensure proper personalized management."
+  uplinksToCore: "schema:Concept"
+  evidenceQuote: "More extensive prospective studies are crucial to understand the\
+    \ natural course of this disease, to reach a consensus regarding parathyroidectomy\
+    \ indications and surgery candidates' selection, and to ensure proper personalized\
+    \ management for these patients."
+  canonicalSymbol: "prospective_study_consensus_need_nphpt"
+  entityClasses:
+  - "research_methodology"
+- id: "normocalcemic_primary_hyperparathyroidism"
+  uplinksToCore: "schema:MedicalEntity"
+- id: "hypercalcemic_primary_hyperparathyroidism"
+  uplinksToCore: "schema:MedicalEntity"
+- id: "secondary_hyperparathyroidism_vitamin_d"
+  uplinksToCore: "schema:MedicalEntity"
+- id: "vitamin_d_25ohd"
+  uplinksToCore: "schema:MedicalEntity"
+- id: "bsi_lumbar"
+  uplinksToCore: "schema:MedicalEntity"
+- id: "tbs_value"
+  uplinksToCore: "schema:MedicalEntity"
+- id: "osteocalcin"
+  uplinksToCore: "schema:MedicalEntity"
+- id: "p1np"
+  uplinksToCore: "schema:MedicalEntity"
 - id: "alkaline_phosphatase"
-  ontologyKind: "ATTRIBUTE_CONCEPT"
-  schemaTypes:
-  - "MedicalTest"
-  prefLabel: "Alkaline phosphatase"
-  altLabels:
-  - "ALP"
-  - "bone alkaline phosphatase"
-  broader: "bone_formation_marker"
-  subclassOf:
-  - "bone_formation_marker"
-  definition: "An enzyme reflecting osteoblast-connected bone formation assessed in\
-    \ PHPT and NPHPT cohorts."
-  uplinksToCore: "dimension:concentration"
-  evidenceQuote: "Out of these eight studies, six provided data with concern to the\
-    \ alkaline phosphatase (total enzyme, specific bone enzyme, or enzyme activity)"
-  canonicalSymbol: "alkaline_phosphatase"
-  entityClasses:
-  - "bone_formation_biomarker"
-- id: "serum_beta_ctx"
-  ontologyKind: "ATTRIBUTE_CONCEPT"
-  schemaTypes:
-  - "MedicalTest"
-  prefLabel: "Serum β-CTX"
-  altLabels:
-  - "β-CTX"
-  - "beta-crosslaps"
-  - "β-cross-linked telopeptide of type I collagen"
-  - "BCTX"
-  - "beta-CTX"
-  broader: "bone_resorption_marker"
-  subclassOf:
-  - "bone_resorption_marker"
-  definition: "Serum β-cross-linked telopeptide of type I collagen, a bone resorption\
-    \ marker that decreases after parathyroidectomy."
-  uplinksToCore: "dimension:concentration"
-  evidenceQuote: "β-CTX = β-cross-linked telopeptide of type I collagen"
-  canonicalSymbol: "serum_beta_ctx"
-  entityClasses:
-  - "bone_resorption_biomarker"
-  - "bone_resorption_marker"
-  - "bone_turnover_marker"
-- id: "normal_hormonal_primary_hyperparathyroidism"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Normal Hormonal Primary Hyperparathyroidism"
-  altLabels:
-  - "nhPHPT"
-  - "normal hormonal PHPT"
-  broader: "primary_hyperparathyroidism"
-  subclassOf:
-  - "primary_hyperparathyroidism"
-  disjointWith:
-  - "normocalcemic_primary_hyperparathyroidism"
-  definition: "Variant of primary hyperparathyroidism characterized by hypercalcemia\
-    \ with non-elevated (inappropriately normal) parathyroid hormone levels."
-  uplinksToCore: "verdict"
-  evidenceQuote: "N3 = 42 with nhPHPT"
-  canonicalSymbol: "normal_hormonal_primary_hyperparathyroidism"
-  entityClasses:
-  - "phpt_subtype"
-  - "phpt_classification"
-- id: "metabolic_bone_disease"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Metabolic Bone Disease"
-  altLabels:
-  - "bone status disorder"
-  - "skeletal fragility disorder"
-  definition: "Skeletal disorder characterized by impaired bone mineral density, bone\
-    \ microarchitecture, or mineral metabolism."
-  uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "We aimed to analyze the bone status and mineral metabolism in NPHPT\
-    \ amid conservative or surgical management."
-  canonicalSymbol: "metabolic_bone_disease"
-  entityClasses:
-  - "bone_status_classification"
-- id: "osteoporotic_fracture"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Osteoporotic Fracture"
-  altLabels:
-  - "fragility fracture"
-  - "low energy fracture"
-  - "prevalent fracture"
-  broader: "metabolic_bone_disease"
-  subclassOf:
-  - "metabolic_bone_disease"
-  definition: "Low-energy skeletal fracture associated with impaired bone strength\
-    \ in osteoporosis or primary hyperparathyroidism."
-  uplinksToCore: "finding"
-  evidenceQuote: "recent findings show similar osteoporosis and fracture occurrence,\
-    \ as well as an improvement in bone metabolism following parathyroidectomy"
-  canonicalSymbol: "osteoporotic_fracture"
-  entityClasses:
-  - "skeletal_complication"
-  - "fracture_event"
-- id: "kidney_stones"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Kidney Stones"
-  altLabels:
-  - "urolithiasis"
-  - "nephrolithiasis"
-  - "renal calculi"
-  definition: "Formation of mineral calculi in the urinary tract, a key renal complication\
-    \ associated with primary hyperparathyroidism."
-  uplinksToCore: "finding"
-  evidenceQuote: "N = 91 with PHPT and kidney stones and hypercalciuria"
-  canonicalSymbol: "kidney_stones"
-  entityClasses:
-  - "renal_complication"
-- id: "hypercalciuria"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Hypercalciuria"
-  altLabels:
-  - "elevated urinary calcium"
-  - "non-parathyroid hypercalciuria"
-  definition: "Excessive urinary calcium excretion observed in PHPT with nephrolithiasis\
-    \ or as a secondary cause of elevated PTH."
-  uplinksToCore: "finding"
-  evidenceQuote: "N = 91 with PHPT and kidney stones and hypercalciuria"
-  canonicalSymbol: "hypercalciuria"
-  entityClasses:
-  - "renal_complication"
-  - "secondary_hpt_confounder"
-- id: "mineral_metabolism_biomarker"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalTest"
-  prefLabel: "Mineral Metabolism Biomarker"
-  altLabels:
-  - "mineral metabolism panel"
-  - "biochemical marker"
-  definition: "Laboratory analyte measuring calcium, phosphate, vitamin D, or parathyroid\
-    \ hormone homeostasis."
-  uplinksToCore: "schema:MedicalTest"
-  evidenceQuote: "Table 2: Mineral metabolism panel amid included studies in NPHPT"
-  canonicalSymbol: "mineral_metabolism_biomarker"
-  entityClasses:
-  - "laboratory_biomarker"
-- id: "bone_alkaline_phosphatase"
-  ontologyKind: "ATTRIBUTE_CONCEPT"
-  schemaTypes:
-  - "MedicalTest"
-  prefLabel: "Bone Alkaline Phosphatase"
-  altLabels:
-  - "ALP"
-  - "BALP"
-  - "alkaline phosphatase activity"
-  broader: "bone_formation_marker"
-  subclassOf:
-  - "bone_formation_marker"
-  definition: "Alkaline phosphatase or bone-specific alkaline phosphatase enzyme activity\
-    \ reflecting osteoblastic bone formation."
-  uplinksToCore: "dimension:catalytic_concentration"
-  evidenceQuote: "BALP = bone alkaline phosphatase"
-  canonicalSymbol: "bone_alkaline_phosphatase"
-  entityClasses:
-  - "bone_formation_marker"
-  - "bone_turnover_marker"
-- id: "dxa_scan"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalTest"
-  prefLabel: "Dual-Energy X-Ray Absorptiometry"
-  altLabels:
-  - "DXA"
-  - "DXA-BMD"
-  definition: "Dual-energy X-ray absorptiometry imaging modality used to quantify\
-    \ areal bone mineral density, T-scores, Z-scores, TBS, and bone strain index."
-  uplinksToCore: "schema:MedicalTest"
-  evidenceQuote: "DXA = Dual-Energy X-Ray Absorptiometry"
-  canonicalSymbol: "dxa_scan"
-  entityClasses:
-  - "diagnostic_imaging_modality"
-- id: "bone_strain_index"
-  ontologyKind: "ATTRIBUTE_CONCEPT"
-  schemaTypes:
-  - "MedicalTest"
-  prefLabel: "Bone Strain Index"
-  altLabels:
-  - "BSI"
-  - "lumbar BSI"
-  - "Bone Strain Index: Lumbar Spine"
-  - "Bone Strain Index: Femoral Neck"
-  - "Bone Strain Index: Total Hip"
-  definition: "Finite-element DXA-derived index estimating bone deformation and mechanical\
-    \ strain at the lumbar spine, femoral neck, and total hip."
-  uplinksToCore: "finding"
-  evidenceQuote: "Bone Strain Index: Lumbar Spine | Bone Strain Index: Femoral Neck\
-    \ | Bone Strain Index: Total Hip"
-  canonicalSymbol: "bone_strain_index"
-  entityClasses:
-  - "bone_microarchitecture_metric"
+  uplinksToCore: "schema:MedicalEntity"
+- id: "beta_ctx"
+  uplinksToCore: "schema:MedicalEntity"
 - id: "medicine"
   schemaTypes:
   - "MedicalEntity"
@@ -1366,220 +1356,594 @@ entities:
   sameAs:
   - "openalex:T10516"
 relations:
-- id: "caused_by"
-  prefLabel: "caused_by"
-  altLabels:
-  - "secondary to"
-  - "induced by"
-  mapsToCoreRelation: "PRODUCED_BY"
-  domainClass: "secondary_hyperparathyroidism"
-  rangeClass: "malabsorption"
-  evidenceQuote: "Without other secondary causes (malabsorption, drugs)"
-- id: "must_exclude_confounder"
-  prefLabel: "must_exclude_confounder"
-  mapsToCoreRelation: "NEGATED_BY"
-  domainClass: "normocalcemic_primary_hyperparathyroidism"
-  rangeClass: "secondary_hyperparathyroidism"
-  evidenceQuote: "at the moment of the diagnosis, secondary causes of hyperparathyroidism\
-    \ such as vitamin D deficiency, chronic kidney disease, and (non-parathyroid tumor-related)\
-    \ hypercalciuria should be ruled out"
-- id: "induces_secondary_hpt"
-  prefLabel: "induces_secondary_hpt"
-  mapsToCoreRelation: "PRODUCED_BY"
-  domainClass: "secondary_hpt_inducing_medication"
-  rangeClass: "secondary_hyperparathyroidism"
-  evidenceQuote: "some medications such as citrate, foscarnet, EDTA, cisplatin, bisphosphonates,\
-    \ and denosumab may also cause secondary hyperparathyroidism (potentially via\
-    \ iatrogenic hypocalcemia); thus, they might interfere with the recognition of\
-    \ NPHPT"
-- id: "associated_with_complication"
-  prefLabel: "associated_with_complication"
+- id: "nphpt_is_subtype_of_phpt"
+  prefLabel: "NPHPT is a subtype of PHPT"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "normocalcemic_phpt_class"
+  rangeClass: "primary_hyperparathyroidism_class"
+  transitive: true
+  functional: true
+  evidenceQuote: "NPHPT is considered a less severe form of tumor-related PHPT."
+- id: "phpt_causes_osteoporosis"
+  prefLabel: "PHPT has osteoporosis as complication"
   mapsToCoreRelation: "HAS_CONDITION"
-  domainClass: "primary_hyperparathyroidism"
+  domainClass: "primary_hyperparathyroidism_class"
   rangeClass: "osteoporosis"
-  evidenceQuote: "patients diagnosed with PHPT frequently present with osteoporosis\
-    \ and/or urolithiasis due to the complications of long-term high PTH"
-- id: "characterized_by_biomarker"
-  prefLabel: "characterized_by_biomarker"
-  mapsToCoreRelation: "HAS_ATTRIBUTE"
-  domainClass: "primary_hyperparathyroidism"
-  rangeClass: "serum_pth"
-  evidenceQuote: "According to the current guidelines, NPHPT is characterized by elevated\
-    \ parathormone levels with normal albumin-adjusted total and ionized serum calcium."
-- id: "may_progress_to"
-  prefLabel: "may_progress_to"
-  mapsToCoreRelation: "PRECEDES"
-  domainClass: "normocalcemic_primary_hyperparathyroidism"
-  rangeClass: "hypercalcemic_primary_hyperparathyroidism"
-  evidenceQuote: "Moreover, the rate of the switch from normocalcemic to hypercalcemic\
-    \ PHPT (that might initially present an increased PTH level, but with a normal\
-    \ calcemic blood profile) is low"
-- id: "treats_condition"
-  prefLabel: "treats_condition"
-  altLabels:
-  - "manages"
-  - "indicated for"
+  evidenceQuote: "Patients diagnosed with PHPT frequently present with osteoporosis\
+    \ and/or urolithiasis due to the complications of long-term high PTH."
+- id: "parathyroidectomy_improves_bone_metabolism"
+  prefLabel: "improves bone metabolism"
   mapsToCoreRelation: "TARGETS"
-  domainClass: "parathyroidectomy"
-  rangeClass: "primary_hyperparathyroidism"
-  evidenceQuote: "N = 109 with PHPT and osteoporosis who underwent parathyroidectomy"
-- id: "improves_parameter"
-  prefLabel: "improves_parameter"
-  mapsToCoreRelation: "TARGETS"
-  domainClass: "parathyroidectomy"
-  rangeClass: "bone_mineral_density"
-  evidenceQuote: "With regard to the bone turnover biomarkers, both groups had them\
-    \ normalized 12 months following the removal of the parathyroid tumor"
-- id: "indication_for_surgery"
-  prefLabel: "indication_for_surgery"
-  mapsToCoreRelation: "PRECEDES"
-  domainClass: "osteoporosis"
-  rangeClass: "parathyroidectomy"
-  evidenceQuote: "Additionally, the presence of osteoporosis and a history of (osteoporotic)\
-    \ fragility fracture represent indications for surgery"
-- id: "measured_by"
-  prefLabel: "measured_by"
-  mapsToCoreRelation: "PRODUCED_BY"
-  domainClass: "bone_mineral_density"
-  rangeClass: "central_dxa"
-  evidenceQuote: "The TBS (as calculated based on lumbar spine DXA), a non-invasive\
-    \ method that strongly reflects the microarchitecture"
-- id: "uses_surveillance_modality"
-  prefLabel: "uses_surveillance_modality"
-  mapsToCoreRelation: "USES_TOOL"
-  domainClass: "conservative_management"
-  rangeClass: "central_dxa"
-  evidenceQuote: "Older guidelines offered an algorithmic approach for the management\
-    \ of NPHPT, suggesting annual measurements of calcium and PTH accompanied by bone\
-    \ evaluation via DXA."
-- id: "predicts_outcome"
-  prefLabel: "predicts_outcome"
+  domainClass: "parathyroidectomy_procedure"
+  rangeClass: "bone_turnover_markers_concept"
+  evidenceQuote: "Recent findings show similar osteoporosis and fracture occurrence,\
+    \ and an improvement in bone metabolism, following parathyroidectomy."
+- id: "secondary_hpt_blocks_nphpt_diagnosis"
+  prefLabel: "blocks NPHPT diagnosis"
+  mapsToCoreRelation: "MISSING_PRECONDITION"
+  domainClass: "normocalcemic_phpt_class"
+  rangeClass: "secondary_hyperparathyroidism"
+  evidenceQuote: "At the moment of the diagnosis, secondary causes of hyperparathyroidism\
+    \ such as vitamin D deficiency, chronic kidney disease, and (non-parathyroid tumor-related)\
+    \ hypercalciuria should be ruled out."
+- id: "elevated_pth_indicates_phpt"
+  prefLabel: "elevated PTH refers to PHPT condition"
   mapsToCoreRelation: "REFERS_TO"
-  domainClass: "lumbar_bsi"
-  rangeClass: "vertebral_fracture"
-  evidenceQuote: "Moreover, a lumbar BSI higher than 2.2 independently predicted vertebral\
-    \ fractures"
-- id: "suppresses_biomarker"
-  prefLabel: "suppresses_biomarker"
+  domainClass: "pth_level"
+  rangeClass: "primary_hyperparathyroidism_class"
+  evidenceQuote: "NPHPT is characterized by elevated parathormone levels with normal\
+    \ albumin-adjusted total and ionized serum calcium."
+- id: "vitamin_d_deficiency_causes_secondary_hpt"
+  prefLabel: "vitamin D deficiency causes secondary hyperparathyroidism"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "secondary_hyperparathyroidism_class"
+  rangeClass: "vitamin_d_threshold_heterogeneity_concept"
+  evidenceQuote: "Low levels of vitamin D therefore lead to the development of secondary\
+    \ hyperparathyroidism with elevated PTH secretion."
+- id: "ckd_causes_secondary_hpt"
+  prefLabel: "secondary hyperparathyroidism depends on CKD as cause"
+  mapsToCoreRelation: "DEPENDS_ON"
+  domainClass: "chronic_kidney_disease"
+  rangeClass: "secondary_hyperparathyroidism_class"
+  evidenceQuote: "Chronic kidney disease (stages higher than G3 that correspond to\
+    \ a glomerular filtration rate of <60 mL/min/1.73 m2 are usually associated with\
+    \ a secondary increase in PTH)."
+- id: "interfering_medications_cause_secondary_hpt"
+  prefLabel: "secondary hyperparathyroidism depends on interfering medications as\
+    \ cause"
+  mapsToCoreRelation: "DEPENDS_ON"
+  domainClass: "interfering_medications"
+  rangeClass: "secondary_hyperparathyroidism_class"
+  evidenceQuote: "Some medications such as citrate, foscarnet, EDTA, cisplatin, bisphosphonates,\
+    \ and denosumab may also cause secondary hyperparathyroidism (potentially via\
+    \ iatrogenic hypocalcemia)."
+- id: "malabsorption_causes_secondary_hpt"
+  prefLabel: "secondary hyperparathyroidism depends on malabsorption as cause"
+  mapsToCoreRelation: "DEPENDS_ON"
+  domainClass: "malabsorption_syndrome"
+  rangeClass: "secondary_hyperparathyroidism_class"
+  evidenceQuote: "Malabsorption also needs to be excluded in order to achieve an adequate\
+    \ confirmation of the mentioned parathyroid anomaly."
+- id: "phpt_causes_urolithiasis"
+  prefLabel: "PHPT has urolithiasis as complication"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "primary_hyperparathyroidism_class"
+  rangeClass: "urolithiasis"
+  evidenceQuote: "Patients diagnosed with PHPT frequently present with osteoporosis\
+    \ and/or urolithiasis due to the complications of long-term high PTH."
+- id: "parathyroidectomy_treats_phpt"
+  prefLabel: "parathyroidectomy targets PHPT"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "parathyroidectomy_procedure"
+  rangeClass: "primary_hyperparathyroidism_class"
+  evidenceQuote: "In patients with PHPT, parathyroidectomy leads to an improvement\
+    \ in the BMD, especially in more advanced forms of the disease."
+- id: "elevated_pth_causes_cardiovascular_complications"
+  prefLabel: "Elevated PTH may cause cardiovascular complications"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "primary_hyperparathyroidism_class"
+  rangeClass: "cardiovascular_complications_nphpt_concept"
+  evidenceQuote: "An elevated serum PTH might cause complications at the clinical\
+    \ and subclinical level, even in patients with normal serum calcemic values, with\
+    \ anomalies including endothelial anomalies, vascular rigidity, high blood pressure,\
+    \ coronary disease, atherosclerosis, etc."
+- id: "elevated_pth_causes_metabolic_complications"
+  prefLabel: "Elevated PTH may cause metabolic complications"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "primary_hyperparathyroidism_class"
+  rangeClass: "metabolic_complications_nphpt_concept"
+  evidenceQuote: "Subjects with normocalcemic variant may suffer from cardiovascular\
+    \ and metabolic complications, including hypertension and increased fasting glucose\
+    \ or even type 2 diabetes mellitus."
+- id: "secondary_hpt_mimics_nphpt"
+  prefLabel: "Secondary hyperparathyroidism mimics NPHPT presentation"
+  mapsToCoreRelation: "REFERS_TO"
+  domainClass: "secondary_hyperparathyroidism_class"
+  rangeClass: "normocalcemic_phpt_class"
+  evidenceQuote: "Secondary causes of hyperparathyroidism such as vitamin D deficiency,\
+    \ chronic kidney disease, and (non-parathyroid tumor-related) hypercalciuria should\
+    \ be ruled out."
+- id: "parathyroidectomy_improves_bone_status"
+  prefLabel: "Parathyroidectomy improves bone status in NPHPT"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "parathyroidectomy_procedure"
+  rangeClass: "bone_turnover_markers_concept"
+  evidenceQuote: "Recent findings show similar osteoporosis and fracture occurrence,\
+    \ and an improvement in bone metabolism, following parathyroidectomy."
+- id: "surveillance_governed_by_guidelines"
+  prefLabel: "Long-term surveillance governed by clinical guidelines"
+  mapsToCoreRelation: "GOVERNED_BY_RULE"
+  domainClass: "long_term_surveillance_concept"
+  rangeClass: "normocalcemic_phpt_class"
+- id: "bone_turnover_markers_parameter_of_phpt"
+  prefLabel: "Bone turnover markers are parameters of PHPT assessment"
+  mapsToCoreRelation: "PARAMETER_OF"
+  domainClass: "bone_turnover_markers_concept"
+  rangeClass: "primary_hyperparathyroidism_class"
+- id: "tbs_property_of_bone_quality"
+  prefLabel: "TBS is a property of bone quality assessment"
+  mapsToCoreRelation: "PROPERTY_OF"
+  domainClass: "trabecular_bone_score_concept"
+  rangeClass: "bone_turnover_markers_concept"
+- id: "mineral_panel_includes_calcium"
+  prefLabel: "mineral metabolism panel includes calcium measurement"
+  mapsToCoreRelation: "HAS_PART"
+  domainClass: "mineral_metabolism_panel_concept"
+  rangeClass: "albumin_adjusted_calcium"
+- id: "mineral_panel_includes_ionized_calcium"
+  prefLabel: "mineral metabolism panel includes ionized calcium measurement"
+  mapsToCoreRelation: "HAS_PART"
+  domainClass: "mineral_metabolism_panel_concept"
+  rangeClass: "ionized_calcium"
+- id: "mineral_panel_includes_pth"
+  prefLabel: "mineral metabolism panel includes parathormone measurement"
+  mapsToCoreRelation: "HAS_PART"
+  domainClass: "mineral_metabolism_panel_concept"
+  rangeClass: "pth_level"
+- id: "mineral_panel_includes_phosphorus"
+  prefLabel: "mineral metabolism panel includes serum phosphorus measurement"
+  mapsToCoreRelation: "HAS_PART"
+  domainClass: "mineral_metabolism_panel_concept"
+  rangeClass: "serum_phosphorus"
+- id: "mineral_panel_includes_urinary_calcium"
+  prefLabel: "mineral metabolism panel includes 24-hour urinary calcium measurement"
+  mapsToCoreRelation: "HAS_PART"
+  domainClass: "mineral_metabolism_panel_concept"
+  rangeClass: "urinary_calcium_24h"
+- id: "nphpt_requires_exclusion_secondary_hpt"
+  prefLabel: "NPHPT diagnosis requires exclusion of secondary hyperparathyroidism"
+  mapsToCoreRelation: "MISSING_PRECONDITION"
+  domainClass: "normocalcemic_primary_hyperparathyroidism"
+  rangeClass: "secondary_hyperparathyroidism_exclusion"
+- id: "calcium_load_test_nonstandard_for_nphpt"
+  prefLabel: "calcium load test is non-standard for NPHPT diagnosis"
   mapsToCoreRelation: "NEGATED_BY"
-  domainClass: "serum_1_25_oh2_vitamin_d"
-  rangeClass: "serum_pth"
+  domainClass: "calcium_load_test_concept"
+  rangeClass: "normocalcemic_primary_hyperparathyroidism"
+- id: "osteoporosis_indicates_parathyroidectomy"
+  prefLabel: "osteoporosis indicates parathyroidectomy candidacy"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "osteoporosis_classification"
+  rangeClass: "parathyroidectomy_procedure"
+  evidenceQuote: "The presence of osteoporosis and a history of (osteoporotic) fragility\
+    \ fracture represent indications for surgery."
+- id: "dxa_measures_t_score"
+  prefLabel: "DXA measures T-score"
+  mapsToCoreRelation: "PARAMETER_OF"
+  domainClass: "dxa_methodology"
+  rangeClass: "lumbar_t_score"
+  evidenceQuote: "Osteoporosis was defined as osteoporotic fracture and/or T-score\
+    \ lower than −2.5 SD at central DXA."
+- id: "cholecalciferol_precedes_nphpt_confirmation"
+  prefLabel: "cholecalciferol supplementation precedes NPHPT confirmation"
+  mapsToCoreRelation: "PRECEDES"
+  domainClass: "cholecalciferol_supplementation_protocol"
+  rangeClass: "normocalcemic_phpt_class"
+  evidenceQuote: "Surveillance after at least three months of vitamin D supplementation\
+    \ is suggested; but, in some cases, the normalization of PTH may take up to a\
+    \ year."
+- id: "selection_bias_affects_osteoporosis_prevalence"
+  prefLabel: "selection bias affects osteoporosis prevalence estimate"
+  mapsToCoreRelation: "CONDITION_MODIFIER"
+  domainClass: "osteoporosis_classification"
+  rangeClass: "selection_bias_surgery_candidates_concept"
+  evidenceQuote: "In surgery candidates, the prevalence of osteoporosis might be overestimated,\
+    \ considering that osteoporosis is one of the parathyroidectomy indications."
+- id: "dxa_measures_osteoporosis_status"
+  prefLabel: "DXA measures osteoporosis status"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "dxa_methodology"
+  rangeClass: "osteoporosis_classification"
+- id: "tbs_assesses_bone_microarchitecture"
+  prefLabel: "TBS assesses bone microarchitecture"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "trabecular_bone_score_concept"
+  rangeClass: "cortical_vs_trabecular_bone_phpt"
+- id: "bsi_reflects_bone_strength"
+  prefLabel: "BSI reflects bone strength"
+  mapsToCoreRelation: "PROPERTY_OF"
+  domainClass: "bone_strain_index_concept"
+  rangeClass: "bone_quality"
+- id: "t_score_classifies_osteoporosis"
+  prefLabel: "T-score classifies osteoporosis severity"
+  mapsToCoreRelation: "HAS_VALUE"
+  domainClass: "osteoporosis_classification"
+  rangeClass: "quantitative_boundary"
+- id: "dxa_contains_component_lumbar"
+  prefLabel: "DXA contains lumbar spine component"
+  mapsToCoreRelation: "CONTAINS_COMPONENT"
+  domainClass: "dxa_methodology"
+  rangeClass: "lumbar_t_score"
+- id: "dxa_contains_component_femoral_neck"
+  prefLabel: "DXA contains femoral neck component"
+  mapsToCoreRelation: "CONTAINS_COMPONENT"
+  domainClass: "dxa_methodology"
+  rangeClass: "femoral_neck_t_score"
+- id: "dxa_contains_component_distal_radius"
+  prefLabel: "DXA contains distal radius component"
+  mapsToCoreRelation: "CONTAINS_COMPONENT"
+  domainClass: "dxa_methodology"
+  rangeClass: "distal_radius_t_score"
+- id: "phpt_affects_cortical_and_trabecular"
+  prefLabel: "PHPT affects both cortical and trabecular bone compartments"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "cortical_vs_trabecular_bone_phpt"
+  rangeClass: "bone_quality"
+- id: "nphpt_has_similar_tbs_to_hypercalcemic"
+  prefLabel: "NPHPT has similar TBS to hypercalcemic PHPT"
+  mapsToCoreRelation: "SAME_AS"
+  domainClass: "trabecular_bone_score_concept"
+  rangeClass: "trabecular_bone_score_concept"
+  symmetric: true
+- id: "hypercalcemic_phpt_lower_tbs_than_controls"
+  prefLabel: "Hypercalcemic PHPT has lower TBS than controls"
+  mapsToCoreRelation: "HAS_ATTRIBUTE"
+  domainClass: "trabecular_bone_score_concept"
+  rangeClass: "bone_quality"
+- id: "nphpt_has_fracture_risk"
+  prefLabel: "NPHPT has fracture risk"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "normocalcemic_phpt_class"
+  rangeClass: "fracture_risk_assessment_concept"
+  evidenceQuote: "subjects with hypercalcemic PHPT had higher odds of fractures [OR\
+    \ = 5.87 (2.16–17.3)], of moderate–severe fractures [OR = 3.81 (1.15–15.12)],\
+    \ and of developing more than one fracture [relative risk of (RR) of 2.24 (1.22–\
+    4.32)] compared to controls, but the same risks were similar between controls\
+    \ and NPHPT"
+- id: "hphpt_has_elevated_fracture_risk_vs_controls"
+  prefLabel: "Hypercalcemic PHPT has elevated fracture risk versus controls"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "primary_hyperparathyroidism_class"
+  rangeClass: "fracture_risk_assessment_concept"
+  evidenceQuote: "subjects with hypercalcemic PHPT had higher odds of fractures [OR\
+    \ = 5.87 (2.16–17.3)], of moderate–severe fractures [OR = 3.81 (1.15–15.12)],\
+    \ and of developing more than one fracture [relative risk of (RR) of 2.24 (1.22–\
+    4.32)] compared to controls"
+- id: "moderate_severe_vf_is_specialization_of_vertebral_fracture"
+  prefLabel: "moderate-severe vertebral fracture is specialization of vertebral fracture"
+  mapsToCoreRelation: "SPECIALIZATION_OF"
+  domainClass: "moderate_severe_vertebral_fracture_concept"
+  rangeClass: "vertebral_fractures_only"
+- id: "fragility_fracture_is_a_osteoporotic_fracture"
+  prefLabel: "fragility fracture is a type of osteoporotic fracture"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "fragility_fracture_concept"
+  rangeClass: "fracture_prevalence_nphpt_concept"
+- id: "fracture_history_parameter_of_bone_involvement"
+  prefLabel: "fracture history is a parameter of bone involvement finding"
+  mapsToCoreRelation: "PARAMETER_OF"
+  domainClass: "fracture_prevalence_nphpt_concept"
+  rangeClass: "bone_involvement_finding"
+- id: "bone_formation_markers_is_a_btm"
+  prefLabel: "bone formation markers is a type of bone turnover marker"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "bone_formation_markers_concept"
+  rangeClass: "bone_turnover_markers_concept"
+- id: "bone_resorption_markers_is_a_btm"
+  prefLabel: "bone resorption markers is a type of bone turnover marker"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "bone_resorption_markers_concept"
+  rangeClass: "bone_turnover_markers_concept"
+- id: "parathyroidectomy_targets_bone_status"
+  prefLabel: "parathyroidectomy targets bone status improvement"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "parathyroidectomy_procedure"
+  rangeClass: "bone_turnover_markers_concept"
+- id: "parathyroidectomy_precedes_btm_normalization"
+  prefLabel: "parathyroidectomy precedes bone turnover marker normalization"
+  mapsToCoreRelation: "PRECEDES"
+  domainClass: "parathyroidectomy_procedure"
+  rangeClass: "btm_normalization_post_surgery_concept"
+- id: "biphasic_monitoring_is_subintent_of_surveillance"
+  prefLabel: "biphasic post-parathyroidectomy monitoring is a sub-intent of long-term\
+    \ surveillance"
+  mapsToCoreRelation: "SUBINTENT_OF"
+  domainClass: "biphasic_post_parathyroidectomy_monitoring_concept"
+  rangeClass: "long_term_surveillance_concept"
+- id: "osteocalcin_parameter_of_formation_markers"
+  prefLabel: "osteocalcin is a parameter of bone formation markers"
+  mapsToCoreRelation: "PARAMETER_OF"
+  domainClass: "bone_formation_markers_concept"
+  rangeClass: "bone_formation_markers_concept"
+- id: "p1np_parameter_of_formation_markers"
+  prefLabel: "P1NP is a parameter of bone formation markers"
+  mapsToCoreRelation: "PARAMETER_OF"
+  domainClass: "bone_formation_markers_concept"
+  rangeClass: "bone_formation_markers_concept"
+- id: "alkaline_phosphatase_parameter_of_formation_markers"
+  prefLabel: "alkaline phosphatase is a parameter of bone formation markers"
+  mapsToCoreRelation: "PARAMETER_OF"
+  domainClass: "bone_formation_markers_concept"
+  rangeClass: "bone_formation_markers_concept"
+- id: "beta_ctx_parameter_of_resorption_markers"
+  prefLabel: "β-CTX is a parameter of bone resorption markers"
+  mapsToCoreRelation: "PARAMETER_OF"
+  domainClass: "bone_resorption_markers_concept"
+  rangeClass: "bone_resorption_markers_concept"
+- id: "requires_albumin_adjustment"
+  prefLabel: "requires albumin adjustment"
+  mapsToCoreRelation: "DEPENDS_ON"
+  domainClass: "albumin_adjusted_calcium"
+  rangeClass: "albumin_level"
+  evidenceQuote: "Assessing albumin and adjusting it, especially for levels below\
+    \ 4 g/dL, is needed in order to avoid an underestimation of hypoalbuminemia."
+- id: "preferred_over_adjusted_calcium"
+  prefLabel: "preferred over albumin-adjusted calcium"
+  mapsToCoreRelation: "RESOLVED_TO"
+  domainClass: "ionized_calcium"
+  rangeClass: "albumin_adjusted_calcium"
+  evidenceQuote: "Considering pH influence on calcium determination and the variability\
+    \ of albumin-adjusting formulas, recent studies suggested the use of ionized calcium\
+    \ for establishing the calcium status."
+- id: "excludes_secondary_hpt_ckd"
+  prefLabel: "excludes secondary hyperparathyroidism due to CKD"
+  mapsToCoreRelation: "MISSING_PRECONDITION"
+  domainClass: "nphpt_diagnosis_pitfalls"
+  rangeClass: "secondary_hyperparathyroidism_ckd"
+  evidenceQuote: "Kidney function is mandatory to be evaluated in order to exclude\
+    \ secondary hyperparathyroidism in chronic kidney disease (stages higher than\
+    \ G3 that correspond to a glomerular filtration rate of <60 mL/min/1.73 m2 are\
+    \ usually associated with a secondary increase in PTH)."
+- id: "may_progress_to_hypercalcemic_phpt"
+  prefLabel: "may progress to hypercalcemic PHPT"
+  mapsToCoreRelation: "PRECEDES"
+  domainClass: "nphpt_to_hypercalcemic_conversion"
+  rangeClass: "hypercalcemic_phpt_class"
+  evidenceQuote: "After longer follow-ups (more than two to four years), some, but\
+    \ not all, patients progress to hypercalcemia."
+- id: "lsc_governs_calcium_change_detection"
+  prefLabel: "least significant change governs calcium change detection"
+  mapsToCoreRelation: "GOVERNED_BY_RULE"
+  domainClass: "albumin_adjusted_calcium"
+  rangeClass: "least_significant_change_calcium"
+  evidenceQuote: "Schini et al. proposed a least significant change for albumin-adjusted\
+    \ calcium of 0.25 mmol/L (1 mg/dL); this might come as a threshold to establish\
+    \ whether these calcium variations indicate a change in the overall presentation."
+- id: "assay_discordance_biases_nphpt"
+  prefLabel: "assay discordance biases NPHPT diagnosis"
+  mapsToCoreRelation: "NEGATED_BY"
+  domainClass: "nphpt_diagnosis_pitfalls"
+  rangeClass: "pth_assay_discordance_concept"
+  evidenceQuote: "Another diagnostic issue is the lack of concordance between different\
+    \ intact parathormone assays that might result in inclusion biases."
+- id: "vdr_binds_active_vitamin_d"
+  prefLabel: "VDR binds active vitamin D metabolite"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "vitamin_d_receptor_concept"
+  rangeClass: "dihydroxyvitamin_d_1_25_marker"
+  evidenceQuote: "1,25-dihydroxyvitamin D and 25-hydroxyvitamin D bind to the vitamin\
+    \ D receptor (VDR), which is present in many tissues including bone, kidney, and\
+    \ the parathyroid glands."
+- id: "active_vitamin_d_suppresses_pth"
+  prefLabel: "Active vitamin D suppresses PTH gene expression"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "dihydroxyvitamin_d_1_25_marker"
+  rangeClass: "pth_level"
   evidenceQuote: "In the parathyroid glands, 1,25-dihydroxyvitamin D suppresses PTH\
     \ gene expression and decreases parathyroid cell proliferation, leading to a decrease\
-    \ in PTH secretion"
-- id: "associated_with_condition"
-  prefLabel: "associated_with_condition"
-  altLabels:
-  - "complicates"
-  - "manifests with"
-  mapsToCoreRelation: "HAS_CONDITION"
-  domainClass: "primary_hyperparathyroidism"
-  rangeClass: "metabolic_bone_disease"
-  evidenceQuote: "recent findings show similar osteoporosis and fracture occurrence"
-- id: "excluded_by_condition"
-  prefLabel: "excluded_by_condition"
-  altLabels:
-  - "requires exclusion of"
-  - "ruled out by"
-  mapsToCoreRelation: "NEGATED_BY"
-  domainClass: "normocalcemic_primary_hyperparathyroidism"
-  rangeClass: "secondary_hyperparathyroidism"
-  evidenceQuote: "Without other secondary causes (malabsorption, drugs)"
-- id: "diagnosed_by_test"
-  prefLabel: "diagnosed_by_test"
-  altLabels:
-  - "evaluated by test"
-  - "assessed using"
+    \ in PTH secretion."
+- id: "low_vitamin_d_indicates_secondary_hpt"
+  prefLabel: "Low vitamin D refers to secondary hyperparathyroidism"
+  mapsToCoreRelation: "REFERS_TO"
+  domainClass: "vitamin_d_25ohd"
+  rangeClass: "secondary_hyperparathyroidism_class"
+- id: "cumulative_hpt_worsens_presentation"
+  prefLabel: "Cumulative HPT effect worsens clinical presentation"
+  mapsToCoreRelation: "CONDITION_MODIFIER"
+  domainClass: "cumulative_secondary_primary_hpt"
+  rangeClass: "normocalcemic_phpt_class"
+- id: "bsi_lumbar_predicts_vertebral_fracture"
+  prefLabel: "Lumbar BSI predicts vertebral fracture risk"
+  mapsToCoreRelation: "REFERS_TO"
+  domainClass: "bsi_lumbar_predictor_concept"
+  rangeClass: "fracture_history"
+- id: "hrpqct_assesses_bone_microarchitecture"
+  prefLabel: "HR-pQCT assesses cortical and trabecular bone microarchitecture"
   mapsToCoreRelation: "USES_TOOL"
-  domainClass: "primary_hyperparathyroidism"
-  rangeClass: "calcium_load_test"
-  evidenceQuote: "Calcium load test: increased ionized calcium with minimal reduction\
-    \ in PTH"
-- id: "measured_by_modality"
-  prefLabel: "measured_by_modality"
-  altLabels:
-  - "quantified by"
-  mapsToCoreRelation: "PRODUCED_BY"
-  domainClass: "bone_mineral_density"
-  rangeClass: "dxa_scan"
-  evidenceQuote: "Table 5: DXA-based findings in patients with NPHPT"
-- id: "requires_normal_biomarker"
-  prefLabel: "requires_normal_biomarker"
-  altLabels:
-  - "requires sufficiency of"
-  - "depends on normal"
-  mapsToCoreRelation: "DEPENDS_ON"
-  domainClass: "normocalcemic_primary_hyperparathyroidism"
-  rangeClass: "mineral_metabolism_biomarker"
-  evidenceQuote: "25OHD > 30 ng/mL (75 nmol/L) eGFR > 60 mL/min no malabsorption"
-- id: "characterizes_condition"
-  prefLabel: "characterizes_condition"
-  altLabels:
-  - "biochemical hallmark of"
+  domainClass: "cortical_vs_trabecular_bone_phpt"
+  rangeClass: "hrpqct_methodology"
+- id: "tbs_reflects_microarchitecture_phpt"
+  prefLabel: "TBS reflects trabecular bone microarchitecture in PHPT"
   mapsToCoreRelation: "PROPERTY_OF"
-  domainClass: "mineral_metabolism_biomarker"
-  rangeClass: "primary_hyperparathyroidism"
-  evidenceQuote: "High PTH and normal albumin-corrected and ionized serum calcium\
-    \ at ≥2 determinations"
-- id: "modulates_bone_outcome"
-  prefLabel: "modulates_bone_outcome"
-  altLabels:
-  - "modulates biomarker"
-  - "normalizes metric"
+  domainClass: "tbs_value"
+  rangeClass: "cortical_vs_trabecular_bone_phpt"
+- id: "frax_missing_precondition_phpt"
+  prefLabel: "FRAX lacks distinct PHPT input as precondition"
+  mapsToCoreRelation: "MISSING_PRECONDITION"
+  domainClass: "frax_limitation_phpt_concept"
+  rangeClass: "fracture_history"
+- id: "vitamin_d_correction_reveals_hphpt"
+  prefLabel: "Vitamin D correction may reveal true hypercalcemic PHPT"
+  mapsToCoreRelation: "RESOLVED_TO"
+  domainClass: "cholecalciferol_supplementation_protocol"
+  rangeClass: "primary_hyperparathyroidism_class"
+- id: "low_phosphate_predicts_parathyroidectomy"
+  prefLabel: "Low phosphate levels predict parathyroidectomy recommendation"
+  mapsToCoreRelation: "REFERS_TO"
+  domainClass: "serum_phosphorus"
+  rangeClass: "parathyroidectomy_procedure"
+- id: "osteoblast_markers_measure_formation"
+  prefLabel: "osteoblast markers measure bone formation"
+  mapsToCoreRelation: "PARAMETER_OF"
+  domainClass: "bone_formation_markers_concept"
+  rangeClass: "osteoblast_activity_concept"
+  evidenceQuote: "osteoblasts-connected bone formation is pinpointed by assessing\
+    \ bone alkaline phosphatase, osteocalcin, and procollagen I N-propeptide (P1NP)"
+- id: "osteoclast_marker_measures_resorption"
+  prefLabel: "osteoclast marker measures bone resorption"
+  mapsToCoreRelation: "PARAMETER_OF"
+  domainClass: "bone_resorption_markers_concept"
+  rangeClass: "osteoclast_resorption_concept"
+  evidenceQuote: "the osteoclasts-derivate resorption is reflected by β-CTX"
+- id: "parathyroidectomy_targets_bmd_improvement"
+  prefLabel: "parathyroidectomy targets BMD improvement"
   mapsToCoreRelation: "TARGETS"
-  domainClass: "parathyroidectomy"
-  rangeClass: "bone_mineral_density"
-  evidenceQuote: "Table 9: Changes in BMD and bone turnover markers following parathyroidectomy\
-    \ in NPHPT"
-- id: "repletes_biomarker"
-  prefLabel: "repletes_biomarker"
-  altLabels:
-  - "supplements"
+  domainClass: "parathyroidectomy_procedure"
+  rangeClass: "parathyroidectomy_bmd_improvement_concept"
+  evidenceQuote: "In patients with PHPT, parathyroidectomy leads to an improvement\
+    \ in the BMD"
+- id: "surgical_cure_enables_bmd_elevation"
+  prefLabel: "surgical cure enables BMD elevation"
+  mapsToCoreRelation: "DEPENDS_ON"
+  domainClass: "parathyroidectomy_bmd_improvement_concept"
+  rangeClass: "surgical_cure_bmd_dependency_concept"
+  evidenceQuote: "suggesting that the BMD elevation might be dependent on the surgical\
+    \ cure"
+- id: "alendronate_is_bmd_increasing_agent"
+  prefLabel: "alendronate is a BMD-increasing agent"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "bmd_increasing_agents_concept"
+  rangeClass: "bmd_increasing_agents_concept"
+- id: "denosumab_is_bmd_increasing_agent"
+  prefLabel: "denosumab is a BMD-increasing agent"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "bmd_increasing_agents_concept"
+  rangeClass: "bmd_increasing_agents_concept"
+- id: "cholecalciferol_is_bmd_increasing_agent"
+  prefLabel: "cholecalciferol is a BMD-increasing agent"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "bmd_increasing_agents_concept"
+  rangeClass: "bmd_increasing_agents_concept"
+- id: "cinacalcet_is_calcium_lowering_agent"
+  prefLabel: "cinacalcet is a calcium-lowering agent"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "calcium_lowering_agents_concept"
+  rangeClass: "calcium_lowering_agents_concept"
+- id: "denosumab_causes_hypophosphatemia_nphpt"
+  prefLabel: "denosumab can cause hypophosphatemia in NPHPT"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "bmd_increasing_agents_concept"
+  rangeClass: "denosumab_hypophosphatemia_adverse_effect"
+  evidenceQuote: "Konrade et al. reported one case of a 73-year-old woman with NPHPT\
+    \ and osteoporosis treated with denosumab, who developed hypophosphatemia and\
+    \ a further increase in PTH"
+- id: "btm_normalization_precedes_bmd_stabilization"
+  prefLabel: "BTM normalization precedes BMD stabilization post-surgery"
+  mapsToCoreRelation: "PRECEDES"
+  domainClass: "btm_normalization_post_surgery_concept"
+  rangeClass: "parathyroidectomy_bmd_improvement_concept"
+- id: "multidisciplinary_review_governs_surgery_decision"
+  prefLabel: "multidisciplinary review governs surgery decision in NPHPT"
+  mapsToCoreRelation: "GOVERNED_BY_RULE"
+  domainClass: "parathyroidectomy_procedure"
+  rangeClass: "multidisciplinary_nphpt_surgery_assessment"
+- id: "older_guideline_superseded_by_current_neutrality"
+  prefLabel: "older guideline algorithm superseded by current guideline neutrality"
+  mapsToCoreRelation: "REPLACES_VALUE"
+  domainClass: "older_guideline_nphpt_algorithm"
+  rangeClass: "current_guideline_surgery_neutrality"
+  evidenceQuote: "Current guidelines, however, give no opinion for or against surgical\
+    \ management"
+- id: "nphpt_causes_urolithiasis"
+  prefLabel: "NPHPT causes urolithiasis"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "normocalcemic_phpt_class"
+  rangeClass: "urolithiasis_nphpt_concept"
+  evidenceQuote: "Similar to PHPT, patients with NPHPT develop kidney stones with\
+    \ a prevalence of 14% to 18%."
+- id: "nphpt_may_cause_atherosclerosis"
+  prefLabel: "NPHPT may lead to atherosclerosis"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "normocalcemic_phpt_class"
+  rangeClass: "nphpt_atherosclerosis_risk"
+  evidenceQuote: "Even though NPHPT is considered a milder form of disease, there\
+    \ is evidence suggesting that NPHPT may also lead to atherosclerosis."
+- id: "pth_mediates_vasodilation"
+  prefLabel: "PTH mediates vasodilation"
   mapsToCoreRelation: "TARGETS"
-  domainClass: "cholecalciferol"
-  rangeClass: "serum_25_oh_vitamin_d"
-  evidenceQuote: "(Oral cholecalciferol supplementation in N2)"
+  domainClass: "pth_level"
+  rangeClass: "pth_vasodilation_mechanism"
+  evidenceQuote: "PTH may induce vasodilation"
+- id: "pth_promotes_cardiac_hypertrophy"
+  prefLabel: "PTH promotes cardiac myocyte hypertrophy"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "pth_level"
+  rangeClass: "pth_cardiac_hypertrophy_mechanism"
+  evidenceQuote: "promotes hypertrophic growth of the cardiac myocytes"
+- id: "cardiovascular_risk_excluded_from_surgery_criteria"
+  prefLabel: "Cardiovascular risk excluded from surgical indications"
+  mapsToCoreRelation: "NEGATED_BY"
+  domainClass: "cardiovascular_complications_nphpt_expanded"
+  rangeClass: "cardiovascular_surgical_indication_gap"
+  evidenceQuote: "Due to the limited and conflicting data, cardiovascular risk is\
+    \ not part of the surgical indications in PHPT."
+- id: "parathyroidectomy_targets_cardiovascular_outcomes"
+  prefLabel: "Parathyroidectomy may improve cardiovascular outcomes"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "parathyroidectomy_procedure"
+  rangeClass: "parathyroidectomy_cardiovascular_benefit_uncertainty"
+- id: "urolithiasis_is_part_of_phpt_complications"
+  prefLabel: "Urolithiasis is part of PHPT complication spectrum"
+  mapsToCoreRelation: "PART_OF"
+  domainClass: "urolithiasis_nphpt_concept"
+  rangeClass: "primary_hyperparathyroidism_class"
+- id: "metabolic_syndrome_associated_with_nphpt"
+  prefLabel: "Metabolic syndrome associated with NPHPT"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "normocalcemic_phpt_class"
+  rangeClass: "metabolic_syndrome_nphpt_concept"
+- id: "calcium_screening_indicates_phpt"
+  prefLabel: "calcium screening refers to PHPT"
+  mapsToCoreRelation: "REFERS_TO"
+  domainClass: "calcium_screening_diagnostic_gateway"
+  rangeClass: "primary_hyperparathyroidism_class"
+  evidenceQuote: "calcium screening remains the key to an early diagnosis and proper\
+    \ management"
+- id: "nphpt_requires_long_term_management"
+  prefLabel: "NPHPT requires long-term management"
+  mapsToCoreRelation: "DEPENDS_ON"
+  domainClass: "nphpt_asymptomatic_but_not_completely_asymptomatic"
+  rangeClass: "long_term_surveillance_concept"
+  evidenceQuote: "awareness is needed under this specific circumstance, particularly\
+    \ with respect to the long-term case management that is mandatory despite normal\
+    \ serum calcium levels"
+- id: "parathyroidectomy_improves_bone_metabolism_nphpt"
+  prefLabel: "parathyroidectomy improves bone metabolism in NPHPT"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "parathyroidectomy_procedure"
+  rangeClass: "bmd_increasing_agents_concept"
+  evidenceQuote: "recent findings show similar osteoporosis and fracture occurrence,\
+    \ as well as an improvement in bone metabolism following parathyroidectomy"
+- id: "screening_for_osteoporosis_discovers_nphpt"
+  prefLabel: "screening for osteoporosis discovers NPHPT"
+  mapsToCoreRelation: "PRODUCED_BY"
+  domainClass: "normocalcemic_phpt_class"
+  rangeClass: "calcium_screening_diagnostic_gateway"
+  evidenceQuote: "The more extensive screenings for underlying pathologies in patients\
+    \ with osteoporosis and kidney stones led to the discovery of normocalcemic primary\
+    \ hyperparathyroidism"
+- id: "evolving_methods_require_modern_evaluation"
+  prefLabel: "evolving diagnostic methods require modern evaluation"
+  mapsToCoreRelation: "GOVERNED_BY_RULE"
+  domainClass: "evolving_phpt_clinical_presentation"
+  rangeClass: "current_guideline_surgery_neutrality"
 taxonomies:
 - domainId: "endocrinology"
   parentDomain: "medical"
   jsonLdType: "schema:MedicalSpecialty"
-  definition: "Endocrine and metabolic disorders including parathyroid hormone regulation\
-    \ and calcium homeostasis."
-- domainId: "bone_and_mineral_metabolism"
-  parentDomain: "medical"
-  jsonLdType: "schema:MedicalSpecialty"
-  definition: "Clinical sub-specialty focused on skeletal mineral metabolism, osteoporosis,\
-    \ fragility fractures, bone microarchitecture, and bone turnover markers."
-- domainId: "nephrology"
-  parentDomain: "medical"
-  jsonLdType: "schema:MedicalSpecialty"
-  definition: "Renal physiology and pathology including estimated glomerular filtration\
-    \ rate, hypercalciuria, and nephrolithiasis."
-- domainId: "endocrine_surgery"
-  parentDomain: "medical"
-  jsonLdType: "schema:MedicalSpecialty"
-  definition: "Surgical sub-specialty encompassing minimally invasive parathyroidectomy\
-    \ for primary hyperparathyroidism."
-- domainId: "parathyroid_disorders"
-  parentDomain: "medical:pathology"
-  jsonLdType: "schema:MedicalCondition"
-  definition: "Pathological domain covering hypercalcemic and normocalcemic primary\
-    \ hyperparathyroidism and secondary hyperparathyroidism."
-- domainId: "medicine"
-  parentDomain: "medical"
-  jsonLdType: "schema:MedicalSpecialty"
-  definition: "Clinical medicine encompassing diagnosis, evaluation, and management\
-    \ of human disease."
-- domainId: "medical:parathyroid_disorders"
-  parentDomain: "medical:pathology"
-  jsonLdType: "schema:MedicalEntity"
-  definition: "Primary and secondary disorders of parathyroid gland function and calcium-parathormone\
-    \ axis dysregulation."
-- domainId: "medical:metabolic_bone_disease"
-  parentDomain: "medical:pathology"
-  jsonLdType: "schema:MedicalEntity"
-  definition: "Skeletal disorders involving altered bone mineral density, microarchitecture,\
-    \ turnover markers, and fragility fractures."
+  definition: "Medical specialty dealing with hormonal disorders including primary\
+    \ hyperparathyroidism and its normocalcemic variant, parathyroid gland function,\
+    \ and calcium-phosphate metabolism."
 triples:
 - subject: "yp:pack_osteoporosis-normocalcemic-primary-hyperparathyroidism-5745806913"
   predicate: "dc:subject"
@@ -1589,311 +1953,274 @@ triples:
   predicate: "dc:subject"
   object: "yp:entity_parathyroid_disorders_and_treatments"
   literal: false
-- subject: "yp:entity_primary_hyperparathyroidism"
-  predicate: "yp:pred_caused_by"
-  object: "yp:entity_parathyroid_tumor"
+- subject: "yp:entity_normocalcemic_phpt_class"
+  predicate: "yp:pred_is_a"
+  object: "yp:entity_primary_hyperparathyroidism_class"
   literal: false
-- subject: "yp:entity_primary_hyperparathyroidism"
-  predicate: "yp:pred_associated_with_condition"
-  object: "yp:entity_hypercalciuria"
+- subject: "yp:entity_normocalcemic_phpt_class"
+  predicate: "schema:description"
+  object: "Elevated parathormone levels with normal albumin-adjusted total and ionized\
+    \ serum calcium confirmed on at least two assays during three to six months"
+  literal: true
+- subject: "yp:entity_normocalcemic_phpt_class"
+  predicate: "yp:pred_has_condition"
+  object: "yp:entity_cardiovascular_complications_nphpt_concept"
+  literal: false
+- subject: "yp:entity_normocalcemic_phpt_class"
+  predicate: "yp:pred_has_condition"
+  object: "yp:entity_metabolic_complications_nphpt_concept"
+  literal: false
+- subject: "yp:entity_primary_hyperparathyroidism_class"
+  predicate: "yp:pred_has_condition"
+  object: "yp:entity_osteoporosis_nphpt"
+  literal: false
+- subject: "yp:entity_primary_hyperparathyroidism_class"
+  predicate: "schema:description"
+  object: "Endocrine disturbance caused by excessive tumor-related parathormone secretion\
+    \ with phenotypes ranging from classical symptomatic form to normocalcemic variant"
+  literal: true
+- subject: "yp:entity_trabecular_bone_score_concept"
+  predicate: "yp:pred_derived_from"
+  object: "yp:entity_dxa_methodology"
+  literal: false
+- subject: "yp:entity_parathyroidectomy_procedure"
+  predicate: "yp:pred_targets"
+  object: "yp:entity_bone_turnover_markers_concept"
+  literal: false
+- subject: "yp:entity_parathyroidectomy_procedure"
+  predicate: "yp:pred_precedes"
+  object: "yp:entity_btm_normalization_post_surgery_concept"
+  literal: false
+- subject: "yp:entity_parathyroidectomy_procedure"
+  predicate: "yp:pred_targets"
+  object: "yp:entity_parathyroidectomy_bmd_improvement_concept"
+  literal: false
+- subject: "yp:entity_secondary_hyperparathyroidism_class"
+  predicate: "yp:pred_negated_by"
+  object: "yp:entity_normocalcemic_phpt_class"
+  literal: false
+- subject: "yp:entity_osteoporosis_classification"
+  predicate: "yp:pred_defined_by"
+  object: "T-score ≤ −2.5 SD at central DXA or osteoporotic fragility fracture"
+  literal: true
+- subject: "yp:entity_osteoporosis_classification"
+  predicate: "yp:pred_threshold"
+  object: "T-score <= -2.5"
+  literal: true
+- subject: "yp:entity_osteopenia_classification"
+  predicate: "yp:pred_defined_by"
+  object: "T-score between −2.5 and −1.0 SD"
+  literal: true
+- subject: "yp:entity_osteopenia_classification"
+  predicate: "yp:pred_threshold"
+  object: "T-score between -1.0 and -2.5"
+  literal: true
+- subject: "yp:entity_dxa_methodology"
+  predicate: "yp:pred_produces"
+  object: "yp:entity_lumbar_t_score"
+  literal: false
+- subject: "yp:entity_dxa_methodology"
+  predicate: "yp:pred_produces"
+  object: "yp:entity_femoral_neck_t_score"
+  literal: false
+- subject: "yp:entity_dxa_methodology"
+  predicate: "yp:pred_produces"
+  object: "yp:entity_total_hip_t_score"
+  literal: false
+- subject: "yp:entity_dxa_methodology"
+  predicate: "yp:pred_produces"
+  object: "yp:entity_distal_radius_t_score"
+  literal: false
+- subject: "yp:entity_vitamin_d_threshold_heterogeneity_concept"
+  predicate: "yp:pred_has_variant_thresholds"
+  object: "20 ng/mL, 24 ng/mL, 30 ng/mL"
+  literal: true
+- subject: "yp:entity_dihydroxyvitamin_d_1_25_marker"
+  predicate: "yp:pred_suppresses"
+  object: "yp:entity_pth_gene_expression"
+  literal: false
+- subject: "yp:entity_dihydroxyvitamin_d_1_25_marker"
+  predicate: "yp:pred_decreases"
+  object: "yp:entity_parathyroid_cell_proliferation"
+  literal: false
+- subject: "yp:entity_bone_strain_index_concept"
+  predicate: "yp:pred_derived_from"
+  object: "yp:entity_dxa_methodology"
+  literal: false
+- subject: "yp:entity_hrpqct_methodology"
+  predicate: "yp:pred_assesses"
+  object: "yp:entity_cortical_and_trabecular_bone"
+  literal: false
+- subject: "yp:entity_fracture_prevalence_nphpt_concept"
+  predicate: "yp:pred_refers_to"
+  object: "7.4% to 42.8% prevalence range across nine studies"
+  literal: true
+- subject: "yp:entity_fracture_risk_assessment_concept"
+  predicate: "yp:pred_refers_to"
+  object: "hypercalcemic PHPT OR=5.87 (2.16-17.3) for any fracture vs controls; NPHPT\
+    \ OR=1.32 (0.48-3.72) vs controls"
+  literal: true
+- subject: "yp:entity_moderate_severe_vertebral_fracture_concept"
+  predicate: "yp:pred_refers_to"
+  object: "5% in NPHPT versus 20.4% in hypercalcemic PHPT (p<0.05)"
+  literal: true
+- subject: "yp:entity_bone_formation_markers_concept"
+  predicate: "yp:pred_is_a"
+  object: "yp:entity_bone_turnover_markers_concept"
+  literal: false
+- subject: "yp:entity_bone_resorption_markers_concept"
+  predicate: "yp:pred_is_a"
+  object: "yp:entity_bone_turnover_markers_concept"
+  literal: false
+- subject: "yp:entity_biphasic_post_parathyroidectomy_monitoring_concept"
+  predicate: "yp:pred_subintent_of"
+  object: "yp:entity_long_term_surveillance_concept"
+  literal: false
+- subject: "yp:entity_calcium_sensing_receptor_polymorphism"
+  predicate: "yp:pred_refers_to"
+  object: "yp:entity_nphpt_underlying_causes"
+  literal: false
+- subject: "yp:entity_partial_resistance_pth_kidney_bone"
+  predicate: "yp:pred_refers_to"
+  object: "yp:entity_nphpt_underlying_causes"
+  literal: false
+- subject: "yp:entity_nphpt_early_stage_hypothesis"
+  predicate: "yp:pred_refers_to"
+  object: "yp:entity_nphpt_natural_course_debate"
+  literal: false
+- subject: "yp:entity_schini_age_sex_calcium_reference"
+  predicate: "yp:pred_has_value"
+  object: "upper_limit_women_55_69_2_59_mmol_l"
+  literal: true
+- subject: "yp:entity_schini_age_sex_calcium_reference"
+  predicate: "yp:pred_has_value"
+  object: "upper_limit_women_40_55_2_57_mmol_l"
+  literal: true
+- subject: "yp:entity_schini_age_sex_calcium_reference"
+  predicate: "yp:pred_has_value"
+  object: "upper_limit_men_2_55_mmol_l"
+  literal: true
+- subject: "yp:entity_schini_age_sex_calcium_reference"
+  predicate: "yp:pred_has_value"
+  object: "least_significant_change_0_25_mmol_l"
+  literal: true
+- subject: "yp:entity_frax_limitation_phpt_concept"
+  predicate: "yp:pred_influences_results_only_without"
+  object: "yp:entity_bmd_measurements"
+  literal: false
+- subject: "yp:entity_nphpt_bone_profile_summary_concept"
+  predicate: "yp:pred_refers_to"
+  object: "yp:entity_normocalcemic_phpt_class"
+  literal: false
+- subject: "yp:entity_bone_remodeling_concept"
+  predicate: "yp:pred_contains_component"
+  object: "yp:entity_osteoblast_activity_concept"
+  literal: false
+- subject: "yp:entity_bone_remodeling_concept"
+  predicate: "yp:pred_contains_component"
+  object: "yp:entity_osteoclast_resorption_concept"
+  literal: false
+- subject: "yp:entity_parathyroidectomy_bmd_improvement_concept"
+  predicate: "yp:pred_depends_on"
+  object: "yp:entity_surgical_cure_bmd_dependency_concept"
+  literal: false
+- subject: "yp:entity_older_guideline_nphpt_algorithm"
+  predicate: "yp:pred_replaces_value"
+  object: "yp:entity_current_guideline_surgery_neutrality"
+  literal: false
+- subject: "yp:entity_alendronate_cholecalciferol_nphpt_trial"
+  predicate: "yp:pred_is_a"
+  object: "yp:entity_bmd_increasing_agents_concept"
+  literal: false
+- subject: "yp:entity_denosumab_hypophosphatemia_adverse_effect"
+  predicate: "yp:pred_has_condition"
+  object: "yp:entity_denosumab_induced_hypophosphatemia_nphpt"
+  literal: false
+- subject: "yp:entity_urolithiasis_nphpt_concept"
+  predicate: "yp:pred_is_a"
+  object: "yp:entity_complication"
+  literal: false
+- subject: "yp:entity_metabolic_syndrome_nphpt_concept"
+  predicate: "yp:pred_is_a"
+  object: "yp:entity_metabolic_complications_nphpt_concept"
+  literal: false
+- subject: "yp:entity_pth_vasodilation_mechanism"
+  predicate: "yp:pred_parameter_of"
+  object: "yp:entity_pth_level"
+  literal: false
+- subject: "yp:entity_pth_cardiac_hypertrophy_mechanism"
+  predicate: "yp:pred_parameter_of"
+  object: "yp:entity_pth_level"
+  literal: false
+- subject: "yp:entity_cardiovascular_surgical_indication_gap"
+  predicate: "yp:pred_refers_to"
+  object: "yp:entity_cardiovascular_complications_nphpt_expanded"
+  literal: false
+- subject: "yp:entity_nphpt_atherosclerosis_risk"
+  predicate: "yp:pred_is_a"
+  object: "yp:entity_cardiovascular_complications_nphpt_expanded"
+  literal: false
+- subject: "yp:entity_calcium_screening_diagnostic_gateway"
+  predicate: "yp:pred_refers_to"
+  object: "yp:entity_normocalcemic_phpt_class"
+  literal: false
+- subject: "yp:entity_nphpt_asymptomatic_but_not_completely_asymptomatic"
+  predicate: "yp:pred_depends_on"
+  object: "yp:entity_long_term_surveillance_concept"
+  literal: false
+- subject: "yp:entity_nphpt_early_stage_vs_separate_entity_unresolved"
+  predicate: "yp:pred_refers_to"
+  object: "yp:entity_normocalcemic_phpt_class"
+  literal: false
+- subject: "yp:entity_prospective_study_consensus_need_nphpt"
+  predicate: "yp:pred_refers_to"
+  object: "yp:entity_normocalcemic_phpt_class"
   literal: false
 - subject: "yp:entity_normocalcemic_primary_hyperparathyroidism"
-  predicate: "yp:pred_characterized_by_biomarker"
-  object: "yp:entity_serum_pth"
-  literal: false
+  predicate: "yp:pred_has_characteristic_finding"
+  object: "mean_serum_calcium_range_2.26_to_2.57_mmol_per_L_across_studies"
+  literal: true
 - subject: "yp:entity_normocalcemic_primary_hyperparathyroidism"
-  predicate: "yp:pred_characterized_by_biomarker"
-  object: "yp:entity_albumin_adjusted_serum_calcium"
-  literal: false
+  predicate: "yp:pred_has_characteristic_finding"
+  object: "higher_serum_phosphorus_than_hypercalcemic_phpt_in_seven_of_ten_cohorts"
+  literal: true
 - subject: "yp:entity_normocalcemic_primary_hyperparathyroidism"
-  predicate: "yp:pred_characterized_by_biomarker"
-  object: "yp:entity_ionized_serum_calcium"
-  literal: false
-- subject: "yp:entity_normocalcemic_primary_hyperparathyroidism"
-  predicate: "yp:pred_must_exclude_confounder"
-  object: "yp:entity_secondary_hyperparathyroidism"
-  literal: false
-- subject: "yp:entity_normocalcemic_primary_hyperparathyroidism"
-  predicate: "yp:pred_must_exclude_confounder"
-  object: "yp:entity_vitamin_d_deficiency"
-  literal: false
-- subject: "yp:entity_normocalcemic_primary_hyperparathyroidism"
-  predicate: "yp:pred_must_exclude_confounder"
-  object: "yp:entity_chronic_kidney_disease"
-  literal: false
-- subject: "yp:entity_normocalcemic_primary_hyperparathyroidism"
-  predicate: "yp:pred_must_exclude_confounder"
-  object: "yp:entity_malabsorption"
-  literal: false
-- subject: "yp:entity_normocalcemic_primary_hyperparathyroidism"
-  predicate: "yp:pred_must_exclude_confounder"
-  object: "yp:entity_non_parathyroid_hypercalciuria"
-  literal: false
-- subject: "yp:entity_normocalcemic_primary_hyperparathyroidism"
-  predicate: "yp:pred_must_exclude_confounder"
-  object: "yp:entity_secondary_hpt_inducing_medication"
-  literal: false
-- subject: "yp:entity_normocalcemic_primary_hyperparathyroidism"
-  predicate: "yp:pred_may_progress_to"
-  object: "yp:entity_hypercalcemic_primary_hyperparathyroidism"
-  literal: false
-- subject: "yp:entity_normocalcemic_primary_hyperparathyroidism"
-  predicate: "yp:pred_associated_with_complication"
-  object: "yp:entity_osteoporosis"
-  literal: false
-- subject: "yp:entity_normocalcemic_primary_hyperparathyroidism"
-  predicate: "yp:pred_associated_with_complication"
-  object: "yp:entity_fragility_fracture"
-  literal: false
-- subject: "yp:entity_normocalcemic_primary_hyperparathyroidism"
-  predicate: "yp:pred_associated_with_complication"
-  object: "yp:entity_vertebral_fracture"
-  literal: false
-- subject: "yp:entity_normocalcemic_primary_hyperparathyroidism"
-  predicate: "yp:pred_associated_with_complication"
-  object: "yp:entity_urolithiasis"
-  literal: false
-- subject: "yp:entity_normocalcemic_primary_hyperparathyroidism"
-  predicate: "yp:pred_associated_with_complication"
-  object: "yp:entity_cardiometabolic_complication"
-  literal: false
-- subject: "yp:entity_normocalcemic_primary_hyperparathyroidism"
-  predicate: "yp:pred_associated_with_complication"
-  object: "yp:entity_hypophosphatemia"
-  literal: false
-- subject: "yp:entity_normocalcemic_primary_hyperparathyroidism"
-  predicate: "yp:pred_associated_with_condition"
-  object: "yp:entity_osteoporosis"
-  literal: false
-- subject: "yp:entity_normocalcemic_primary_hyperparathyroidism"
-  predicate: "yp:pred_associated_with_condition"
-  object: "yp:entity_osteopenia"
-  literal: false
-- subject: "yp:entity_normocalcemic_primary_hyperparathyroidism"
-  predicate: "yp:pred_associated_with_condition"
-  object: "yp:entity_osteoporotic_fracture"
-  literal: false
-- subject: "yp:entity_normocalcemic_primary_hyperparathyroidism"
-  predicate: "yp:pred_associated_with_condition"
-  object: "yp:entity_vertebral_fracture"
-  literal: false
-- subject: "yp:entity_normocalcemic_primary_hyperparathyroidism"
-  predicate: "yp:pred_associated_with_condition"
-  object: "yp:entity_kidney_stones"
-  literal: false
-- subject: "yp:entity_normocalcemic_primary_hyperparathyroidism"
-  predicate: "yp:pred_excluded_by_condition"
-  object: "yp:entity_secondary_hyperparathyroidism"
-  literal: false
-- subject: "yp:entity_normocalcemic_primary_hyperparathyroidism"
-  predicate: "yp:pred_excluded_by_condition"
-  object: "yp:entity_malabsorption"
-  literal: false
-- subject: "yp:entity_normocalcemic_primary_hyperparathyroidism"
-  predicate: "yp:pred_diagnosed_by_test"
-  object: "yp:entity_calcium_load_test"
-  literal: false
-- subject: "yp:entity_normocalcemic_primary_hyperparathyroidism"
-  predicate: "yp:pred_requires_normal_biomarker"
-  object: "yp:entity_serum_25_oh_vitamin_d"
-  literal: false
-- subject: "yp:entity_normocalcemic_primary_hyperparathyroidism"
-  predicate: "yp:pred_requires_normal_biomarker"
-  object: "yp:entity_albumin_adjusted_serum_calcium"
-  literal: false
-- subject: "yp:entity_normocalcemic_primary_hyperparathyroidism"
-  predicate: "yp:pred_requires_normal_biomarker"
-  object: "yp:entity_ionized_serum_calcium"
-  literal: false
-- subject: "yp:entity_normocalcemic_primary_hyperparathyroidism"
-  predicate: "yp:pred_requires_normal_biomarker"
-  object: "yp:entity_egfr"
-  literal: false
+  predicate: "yp:pred_has_statistical_observation"
+  object: "most_studies_found_no_significant_difference_in_24h_urinary_calcium_vs_hypercalcemic_phpt"
+  literal: true
 - subject: "yp:entity_hypercalcemic_primary_hyperparathyroidism"
-  predicate: "yp:pred_associated_with_condition"
-  object: "yp:entity_vertebral_fracture"
+  predicate: "yp:pred_has_characteristic_finding"
+  object: "mean_serum_calcium_range_2.62_to_2.85_mmol_per_L_across_studies"
+  literal: true
+- subject: "yp:entity_secondary_hyperparathyroidism_vitamin_d"
+  predicate: "yp:pred_excluded_before"
+  object: "nphpt_confirmed"
+  literal: true
+- subject: "yp:entity_vitamin_d_25ohd"
+  predicate: "yp:pred_associated_with"
+  object: "yp:entity_pth_increase_below_30_ng_ml"
   literal: false
-- subject: "yp:entity_secondary_hyperparathyroidism"
-  predicate: "yp:pred_caused_by"
-  object: "yp:entity_malabsorption"
+- subject: "yp:entity_bsi_lumbar"
+  predicate: "yp:pred_predicts"
+  object: "yp:entity_vertebral_fractures_above_2_2"
   literal: false
-- subject: "yp:entity_osteoporosis"
-  predicate: "yp:pred_indication_for_surgery"
-  object: "yp:entity_parathyroidectomy"
+- subject: "yp:entity_tbs_value"
+  predicate: "yp:pred_reflects"
+  object: "yp:entity_trabecular_bone_microarchitecture"
   literal: false
-- subject: "yp:entity_osteoporosis"
-  predicate: "yp:pred_diagnosed_by_test"
-  object: "yp:entity_dxa_scan"
+- subject: "yp:entity_osteocalcin"
+  predicate: "yp:pred_parameter_of"
+  object: "yp:entity_osteoblast_activity_concept"
   literal: false
-- subject: "yp:entity_fragility_fracture"
-  predicate: "yp:pred_indication_for_surgery"
-  object: "yp:entity_parathyroidectomy"
+- subject: "yp:entity_p1np"
+  predicate: "yp:pred_parameter_of"
+  object: "yp:entity_osteoblast_activity_concept"
   literal: false
-- subject: "yp:entity_urolithiasis"
-  predicate: "yp:pred_indication_for_surgery"
-  object: "yp:entity_parathyroidectomy"
+- subject: "yp:entity_alkaline_phosphatase"
+  predicate: "yp:pred_parameter_of"
+  object: "yp:entity_osteoblast_activity_concept"
   literal: false
-- subject: "yp:entity_vitamin_d_deficiency"
-  predicate: "yp:pred_induces_secondary_hpt"
-  object: "yp:entity_secondary_hyperparathyroidism"
-  literal: false
-- subject: "yp:entity_chronic_kidney_disease"
-  predicate: "yp:pred_induces_secondary_hpt"
-  object: "yp:entity_secondary_hyperparathyroidism"
-  literal: false
-- subject: "yp:entity_malabsorption"
-  predicate: "yp:pred_induces_secondary_hpt"
-  object: "yp:entity_secondary_hyperparathyroidism"
-  literal: false
-- subject: "yp:entity_non_parathyroid_hypercalciuria"
-  predicate: "yp:pred_induces_secondary_hpt"
-  object: "yp:entity_secondary_hyperparathyroidism"
-  literal: false
-- subject: "yp:entity_hypophosphatemia"
-  predicate: "yp:pred_predicts_outcome"
-  object: "yp:entity_parathyroidectomy"
-  literal: false
-- subject: "yp:entity_bisphosphonate"
-  predicate: "yp:pred_induces_secondary_hpt"
-  object: "yp:entity_secondary_hyperparathyroidism"
-  literal: false
-- subject: "yp:entity_alendronate"
-  predicate: "yp:pred_treats_condition"
-  object: "yp:entity_osteoporosis"
-  literal: false
-- subject: "yp:entity_alendronate"
-  predicate: "yp:pred_improves_parameter"
-  object: "yp:entity_bone_mineral_density"
-  literal: false
-- subject: "yp:entity_alendronate"
-  predicate: "yp:pred_improves_parameter"
-  object: "yp:entity_serum_beta_ctx"
-  literal: false
-- subject: "yp:entity_alendronate"
-  predicate: "yp:pred_improves_parameter"
-  object: "yp:entity_serum_osteocalcin"
-  literal: false
-- subject: "yp:entity_denosumab"
-  predicate: "yp:pred_induces_secondary_hpt"
-  object: "yp:entity_secondary_hyperparathyroidism"
-  literal: false
-- subject: "yp:entity_denosumab"
-  predicate: "yp:pred_treats_condition"
-  object: "yp:entity_osteoporosis"
-  literal: false
-- subject: "yp:entity_cholecalciferol"
-  predicate: "yp:pred_treats_condition"
-  object: "yp:entity_vitamin_d_deficiency"
-  literal: false
-- subject: "yp:entity_cholecalciferol"
-  predicate: "yp:pred_repletes_biomarker"
-  object: "yp:entity_serum_25_oh_vitamin_d"
-  literal: false
-- subject: "yp:entity_cinacalcet"
-  predicate: "yp:pred_treats_condition"
-  object: "yp:entity_hypercalcemic_primary_hyperparathyroidism"
-  literal: false
-- subject: "yp:entity_citrate"
-  predicate: "yp:pred_induces_secondary_hpt"
-  object: "yp:entity_secondary_hyperparathyroidism"
-  literal: false
-- subject: "yp:entity_foscarnet"
-  predicate: "yp:pred_induces_secondary_hpt"
-  object: "yp:entity_secondary_hyperparathyroidism"
-  literal: false
-- subject: "yp:entity_edta"
-  predicate: "yp:pred_induces_secondary_hpt"
-  object: "yp:entity_secondary_hyperparathyroidism"
-  literal: false
-- subject: "yp:entity_cisplatin"
-  predicate: "yp:pred_induces_secondary_hpt"
-  object: "yp:entity_secondary_hyperparathyroidism"
-  literal: false
-- subject: "yp:entity_parathyroidectomy"
-  predicate: "yp:pred_treats_condition"
-  object: "yp:entity_primary_hyperparathyroidism"
-  literal: false
-- subject: "yp:entity_parathyroidectomy"
-  predicate: "yp:pred_treats_condition"
-  object: "yp:entity_normocalcemic_primary_hyperparathyroidism"
-  literal: false
-- subject: "yp:entity_parathyroidectomy"
-  predicate: "yp:pred_improves_parameter"
-  object: "yp:entity_bone_mineral_density"
-  literal: false
-- subject: "yp:entity_parathyroidectomy"
-  predicate: "yp:pred_improves_parameter"
-  object: "yp:entity_bone_turnover_marker"
-  literal: false
-- subject: "yp:entity_parathyroidectomy"
-  predicate: "yp:pred_treats_condition"
-  object: "yp:entity_hypercalcemic_primary_hyperparathyroidism"
-  literal: false
-- subject: "yp:entity_parathyroidectomy"
-  predicate: "yp:pred_modulates_bone_outcome"
-  object: "yp:entity_bone_mineral_density"
-  literal: false
-- subject: "yp:entity_parathyroidectomy"
-  predicate: "yp:pred_modulates_bone_outcome"
-  object: "yp:entity_serum_p1np"
-  literal: false
-- subject: "yp:entity_parathyroidectomy"
-  predicate: "yp:pred_modulates_bone_outcome"
-  object: "yp:entity_serum_osteocalcin"
-  literal: false
-- subject: "yp:entity_parathyroidectomy"
-  predicate: "yp:pred_modulates_bone_outcome"
-  object: "yp:entity_serum_beta_ctx"
-  literal: false
-- subject: "yp:entity_parathyroidectomy"
-  predicate: "yp:pred_modulates_bone_outcome"
-  object: "yp:entity_bone_alkaline_phosphatase"
-  literal: false
-- subject: "yp:entity_conservative_management"
-  predicate: "yp:pred_uses_surveillance_modality"
-  object: "yp:entity_central_dxa"
-  literal: false
-- subject: "yp:entity_conservative_management"
-  predicate: "yp:pred_treats_condition"
-  object: "yp:entity_normocalcemic_primary_hyperparathyroidism"
-  literal: false
-- subject: "yp:entity_serum_pth"
-  predicate: "yp:pred_characterizes_condition"
-  object: "yp:entity_normocalcemic_primary_hyperparathyroidism"
-  literal: false
-- subject: "yp:entity_serum_1_25_oh2_vitamin_d"
-  predicate: "yp:pred_suppresses_biomarker"
-  object: "yp:entity_serum_pth"
-  literal: false
-- subject: "yp:entity_bone_mineral_density"
-  predicate: "yp:pred_measured_by"
-  object: "yp:entity_central_dxa"
-  literal: false
-- subject: "yp:entity_bone_mineral_density"
-  predicate: "yp:pred_measured_by_modality"
-  object: "yp:entity_dxa_scan"
-  literal: false
-- subject: "yp:entity_dxa_lowest_t_score"
-  predicate: "yp:pred_measured_by"
-  object: "yp:entity_central_dxa"
-  literal: false
-- subject: "yp:entity_trabecular_bone_score"
-  predicate: "yp:pred_measured_by"
-  object: "yp:entity_central_dxa"
-  literal: false
-- subject: "yp:entity_trabecular_bone_score"
-  predicate: "yp:pred_measured_by_modality"
-  object: "yp:entity_dxa_scan"
-  literal: false
-- subject: "yp:entity_lumbar_bsi"
-  predicate: "yp:pred_measured_by"
-  object: "yp:entity_central_dxa"
-  literal: false
-- subject: "yp:entity_lumbar_bsi"
-  predicate: "yp:pred_predicts_outcome"
-  object: "yp:entity_vertebral_fracture"
-  literal: false
-- subject: "yp:entity_bone_strain_index"
-  predicate: "yp:pred_measured_by_modality"
-  object: "yp:entity_dxa_scan"
+- subject: "yp:entity_beta_ctx"
+  predicate: "yp:pred_parameter_of"
+  object: "yp:entity_osteoclast_resorption_concept"
   literal: false

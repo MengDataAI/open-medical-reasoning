@@ -6,7 +6,7 @@
 # Source Copyright: © 2024 by the authors.
 # Source Attribution: Ana-Maria Gheorghe, Claudiu Nistor, Aurelian-Emil Ranetti et al.. Osteoporosis and Normocalcemic Primary Hyperparathyroidism (Conservatively or Surgically Managed). Journal of Clinical Medicine (2024). DOI: 10.3390/jcm13216325. License: CC-BY-4.0
 # Modifications: Adapted and symbolized into structured YPipe KnowledgeModule artifacts from the upstream source (see ./NOTICE).
-# Extraction Model: internal (provider: Test extraction, extractor: v2.0.0)
+# Extraction Model: qwen4-35b-a3b (provider: alibaba-cloud, visionModel: gemini-4-neon-medium, extractor: v2.0.0)
 # License Details: Module: ./LICENSE, ./NOTICE, ./osteoporosis-normocalcemic-primary-hyperparathyroidism-5745806913.provenance.ypipe, ./README.md, ./structureddetails.md | Repo root: ../LICENSE, ../NOTICE, ../LICENSES/CC-BY-4.0.txt
 # Acquisition Sources: https://pubmed.ncbi.nlm.nih.gov/39518465/ , https://pmc.ncbi.nlm.nih.gov/articles/PMC11545940/ , https://openalex.org/W4403690810 , https://www.mdpi.com/2077-0383/13/21/6325/pdf?version=1729666965
 # yaml-language-server: $schema=https://ypipe.com/schema/knowledgemodule/rules.schema.json
@@ -20,684 +20,3293 @@ kind: "KnowledgeModuleRules"
 module: "osteoporosis-normocalcemic-primary-hyperparathyroidism-5745806913"
 knowledgeModuleId: "54cd935f-3631-40aa-b9ba-9b647ec8a98d"
 rules:
-- evidence:
-    quote: "Levels of 20 to 30 ng/mL (50 to 75 nmol/L) are associated with a PTH increase;\
-      \ patients with <30 ng/mL should be treated with cholecalciferol and be re-assessed\
-      \ for PTH after 3–6 months [79]."
-    section: "4.2. Vitamin D Interplay in NPHPT"
-    line: "95"
-  id: "exclude_secondary_hpt_vitamin_d"
-  modality: "CONSTRAINT"
-  priority: 35
-  then:
-    confidence: 0.95
-    predicate: "secondary_hpt_excluded"
-    subject: "patient"
-    value: false
+- id: "nphpt_biochemical_definition"
+  modality: "AXIOM"
+  priority: 28
+  intent: "diagnose_normocalcemic_phpt"
   when:
     all:
-    - op: "lt"
-      param: "serum_25_oh_vitamin_d"
-      value: 30
-    intents:
-    - "diagnose_nphpt"
-    - "recommend_nphpt_management"
-- evidence:
-    quote: "Kidney function is mandatory to be evaluated in order to exclude secondary\
-      \ hyperparathyroidism in chronic kidney disease (stages higher than G3 that\
-      \ correspond to a glomerular filtration rate of <60 mL/min/1.73 m2 are usually\
-      \ associated with a secondary increase in PTH [71,72]."
-    section: "4.1. Definition and Management Pitfalls in NPHPT"
-    line: "92"
-  id: "exclude_secondary_hpt_ckd"
-  modality: "CONSTRAINT"
-  priority: 35
+    - param: "pth_level"
+      op: "gt"
+      value: 65.0
+    - param: "albumin_adjusted_calcium"
+      op: "gte"
+      value: 2.2
+    - param: "albumin_adjusted_calcium"
+      op: "lte"
+      value: 2.6
+    - param: "ionized_calcium"
+      op: "gte"
+      value: 1.1
+    - param: "ionized_calcium"
+      op: "lte"
+      value: 1.32
+    - param: "number_of_calcium_assays"
+      op: "gte"
+      value: 2
+    - param: "assay_duration_months"
+      op: "gte"
+      value: 3
+    none:
+    - param: "vitamin_d_25ohd"
+      op: "lt"
+      value: 30.0
+    - param: "egfr"
+      op: "lt"
+      value: 60.0
+    - param: "malabsorption_history"
+      op: "eq"
+      value: true
+    - param: "current_medications"
+      op: "ne"
+      value: "none_relevant"
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_secondary_cause"
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_elevated_ionized_calcium"
   then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "confirmed_nphpt"
     confidence: 0.95
-    predicate: "secondary_hpt_excluded"
-    subject: "patient"
-    value: false
-  when:
-    all:
-    - op: "lt"
-      param: "egfr"
-      value: 60
-    intents:
-    - "diagnose_nphpt"
-    - "recommend_nphpt_management"
-- evidence:
-    quote: "In addition, at the moment of the diagnosis, secondary causes of hyperparathyroidism\
-      \ such as vitamin D deficiency, chronic kidney disease, and (non-parathyroid\
-      \ tumor-related) hypercalciuria should be ruled out [13,14,15], while some medications\
-      \ such as citrate, foscarnet, EDTA, cisplatin, bisphosphonates, and denosumab\
-      \ may also cause secondary hyperparathyroidism (potentially via iatrogenic hypocalcemia);\
-      \ thus, they might interfere with the recognition of NPHPT [16,17,18]. Furthermore,\
-      \ malabsorption also needs to be excluded in order to achieve an adequate confirmation\
-      \ of the mentioned parathyroid anomaly [19]."
-    section: "1. Introduction"
-    line: "11"
-  id: "exclude_secondary_hpt_other_causes"
-  modality: "CONSTRAINT"
-  priority: 35
-  then:
-    confidence: 0.95
-    predicate: "secondary_hpt_excluded"
-    subject: "patient"
-    value: false
-  when:
-    any:
-    - op: "eq"
-      param: "secondary_hpt_medication_use"
-      value: true
-    - op: "eq"
-      param: "malabsorption_present"
-      value: true
-    - op: "eq"
-      param: "non_parathyroid_hypercalciuria"
-      value: true
-    intents:
-    - "diagnose_nphpt"
-    - "recommend_nphpt_management"
-- evidence:
-    quote: "Assessing albumin and adjusting it, especially for levels below 4 g/dL,\
-      \ is needed in order to avoid an underestimation of hypoalbuminemia [13]."
-    section: "4.1. Definition and Management Pitfalls in NPHPT"
-    line: "90"
-  id: "alert_hypoalbuminemia_calcium_adjustment"
-  modality: "CONSTRAINT"
-  priority: 30
-  then:
-    confidence: 0.95
-    predicate: "clinical_alert"
-    subject: "patient"
-    value: "hypoalbuminemia_requires_albumin_adjusted_and_ionized_calcium"
-  when:
-    all:
-    - op: "lt"
-      param: "serum_albumin"
-      value: 4
-    intents:
-    - "diagnose_nphpt"
-- evidence:
-    quote: "In addition, at the moment of the diagnosis, secondary causes of hyperparathyroidism\
-      \ such as vitamin D deficiency, chronic kidney disease, and (non-parathyroid\
-      \ tumor-related) hypercalciuria should be ruled out [13,14,15], while some medications\
-      \ such as citrate, foscarnet, EDTA, cisplatin, bisphosphonates, and denosumab\
-      \ may also cause secondary hyperparathyroidism (potentially via iatrogenic hypocalcemia);\
-      \ thus, they might interfere with the recognition of NPHPT [16,17,18]. Furthermore,\
-      \ malabsorption also needs to be excluded in order to achieve an adequate confirmation\
-      \ of the mentioned parathyroid anomaly [19]."
-    section: "1. Introduction"
-    line: "11"
-  id: "confirm_secondary_hpt_excluded"
-  modality: "INFERENCE"
-  priority: 25
-  then:
-    confidence: 0.95
-    predicate: "secondary_hpt_excluded"
-    subject: "patient"
-    value: true
-  when:
-    all:
-    - op: "gte"
-      param: "serum_25_oh_vitamin_d"
-      value: 30
-    - op: "gte"
-      param: "egfr"
-      value: 60
-    - op: "eq"
-      param: "secondary_hpt_medication_use"
-      value: false
-    - op: "eq"
-      param: "malabsorption_present"
-      value: false
-    - op: "eq"
-      param: "non_parathyroid_hypercalciuria"
-      value: false
-    intents:
-    - "diagnose_nphpt"
-    - "recommend_nphpt_management"
-- evidence:
-    quote: "In addition, at the moment of the diagnosis, secondary causes of hyperparathyroidism\
-      \ such as vitamin D deficiency, chronic kidney disease, and (non-parathyroid\
-      \ tumor-related) hypercalciuria should be ruled out [13,14,15]"
-    section: "1. Introduction"
-    line: "11"
-  id: "classify_secondary_hpt_suspected"
-  modality: "INFERENCE"
-  priority: 20
-  then:
-    confidence: 0.9
-    predicate: "phpt_classification"
-    subject: "patient"
-    value: "secondary_hyperparathyroidism_suspected"
-  when:
-    any:
-    - predicate: "secondary_hpt_excluded"
-      subject: "patient"
-      value: false
-    - op: "lt"
-      param: "serum_25_oh_vitamin_d"
-      value: 30
-    - op: "lt"
-      param: "egfr"
-      value: 60
-    - op: "eq"
-      param: "secondary_hpt_medication_use"
-      value: true
-    - op: "eq"
-      param: "malabsorption_present"
-      value: true
-    - op: "eq"
-      param: "non_parathyroid_hypercalciuria"
-      value: true
-    intents:
-    - "diagnose_nphpt"
-- evidence:
+  evidence:
+    section: "1. Introduction (Part 1/2)"
     quote: "According to the current guidelines, NPHPT is characterized by elevated\
       \ parathormone levels with normal albumin-adjusted total and ionized serum calcium.\
       \ These findings need to appear in at least two assays during three to six months\
       \ [13]."
-    section: "1. Introduction"
+    cites:
+    - "ref_13"
     line: "11"
-  id: "classify_nphpt_confirmed"
-  modality: "INFERENCE"
-  priority: 20
-  then:
-    confidence: 0.9
-    predicate: "phpt_classification"
-    subject: "patient"
-    value: "normocalcemic_phpt"
+- id: "exclude_vitamin_d_deficiency"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "exclude_secondary_hyperparathyroidism"
   when:
     all:
-    - predicate: "secondary_hpt_excluded"
-      subject: "patient"
+    - param: "pth_level"
+      op: "gt"
+      value: 65.0
+    - param: "vitamin_d_25ohd"
+      op: "lt"
+      value: 30.0
+  then:
+    subject: "patient"
+    predicate: "clinical_exclusion_alert"
+    value: "vitamin_d_deficiency_blocks_nphpt"
+    confidence: 0.95
+  evidence:
+    section: "1. Introduction (Part 1/2)"
+    quote: "In addition, at the moment of the diagnosis, secondary causes of hyperparathyroidism\
+      \ such as vitamin D deficiency, chronic kidney disease, and (non-parathyroid\
+      \ tumor-related) hypercalciuria should be ruled out [13,14,15]"
+    line: "11"
+    cites:
+    - "ref_13"
+    - "ref_14"
+    - "ref_15"
+- id: "exclude_vitamin_d_deficiency_verdict"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "exclude_secondary_hyperparathyroidism"
+  when:
+    all:
+    - param: "pth_level"
+      op: "gt"
+      value: 65.0
+    - param: "vitamin_d_25ohd"
+      op: "lt"
+      value: 30.0
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "excluded_secondary_cause"
+    confidence: 0.95
+  evidence:
+    section: "1. Introduction (Part 1/2)"
+    quote: "In addition, at the moment of the diagnosis, secondary causes of hyperparathyroidism\
+      \ such as vitamin D deficiency, chronic kidney disease, and (non-parathyroid\
+      \ tumor-related) hypercalciuria should be ruled out [13,14,15]"
+    line: "11"
+    cites:
+    - "ref_13"
+    - "ref_14"
+    - "ref_15"
+- id: "exclude_ckd_secondary_hpt"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "exclude_secondary_hyperparathyroidism"
+  when:
+    all:
+    - param: "pth_level"
+      op: "gt"
+      value: 65.0
+    - param: "egfr"
+      op: "lt"
+      value: 60.0
+  then:
+    subject: "patient"
+    predicate: "clinical_exclusion_alert"
+    value: "ckd_secondary_hpt_blocks_nphpt"
+    confidence: 0.95
+  evidence:
+    section: "1. Introduction (Part 1/2)"
+    quote: "In addition, at the moment of the diagnosis, secondary causes of hyperparathyroidism\
+      \ such as vitamin D deficiency, chronic kidney disease, and (non-parathyroid\
+      \ tumor-related) hypercalciuria should be ruled out [13,14,15]"
+    line: "11"
+    cites:
+    - "ref_13"
+    - "ref_14"
+    - "ref_15"
+- id: "exclude_ckd_secondary_hpt_verdict"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "exclude_secondary_hyperparathyroidism"
+  when:
+    all:
+    - param: "pth_level"
+      op: "gt"
+      value: 65.0
+    - param: "egfr"
+      op: "lt"
+      value: 60.0
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "excluded_secondary_cause"
+    confidence: 0.95
+  evidence:
+    section: "1. Introduction (Part 1/2)"
+    quote: "In addition, at the moment of the diagnosis, secondary causes of hyperparathyroidism\
+      \ such as vitamin D deficiency, chronic kidney disease, and (non-parathyroid\
+      \ tumor-related) hypercalciuria should be ruled out [13,14,15]"
+    line: "11"
+    cites:
+    - "ref_13"
+    - "ref_14"
+    - "ref_15"
+- id: "exclude_interfering_medications"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "exclude_secondary_hyperparathyroidism"
+  when:
+    all:
+    - param: "pth_level"
+      op: "gt"
+      value: 65.0
+    - param: "current_medications"
+      op: "ne"
+      value: "none_relevant"
+  then:
+    subject: "patient"
+    predicate: "clinical_exclusion_alert"
+    value: "interfering_medication_blocks_nphpt"
+    confidence: 0.95
+  evidence:
+    section: "1. Introduction (Part 1/2)"
+    quote: "while some medications such as citrate, foscarnet, EDTA, cisplatin, bisphosphonates,\
+      \ and denosumab may also cause secondary hyperparathyroidism (potentially via\
+      \ iatrogenic hypocalcemia); thus, they might interfere with the recognition\
+      \ of NPHPT [16,17,18]."
+    line: "11"
+    cites:
+    - "ref_16"
+    - "ref_17"
+    - "ref_18"
+- id: "exclude_interfering_medications_verdict"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "exclude_secondary_hyperparathyroidism"
+  when:
+    all:
+    - param: "pth_level"
+      op: "gt"
+      value: 65.0
+    - param: "current_medications"
+      op: "ne"
+      value: "none_relevant"
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "excluded_secondary_cause"
+    confidence: 0.95
+  evidence:
+    section: "1. Introduction (Part 1/2)"
+    quote: "while some medications such as citrate, foscarnet, EDTA, cisplatin, bisphosphonates,\
+      \ and denosumab may also cause secondary hyperparathyroidism (potentially via\
+      \ iatrogenic hypocalcemia); thus, they might interfere with the recognition\
+      \ of NPHPT [16,17,18]."
+    line: "11"
+    cites:
+    - "ref_16"
+    - "ref_17"
+    - "ref_18"
+- id: "exclude_malabsorption"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "exclude_secondary_hyperparathyroidism"
+  when:
+    all:
+    - param: "pth_level"
+      op: "gt"
+      value: 65.0
+    - param: "malabsorption_history"
+      op: "eq"
       value: true
-    - op: "gte"
-      param: "confirmatory_assay_count"
-      value: 2
-    - op: "gte"
-      param: "confirmation_interval_months"
-      value: 3
-    - op: "lte"
-      param: "confirmation_interval_months"
-      value: 6
-    - op: "lte"
-      param: "albumin_adjusted_serum_calcium"
-      value: 2.59
-    intents:
-    - "diagnose_nphpt"
+  then:
+    subject: "patient"
+    predicate: "clinical_exclusion_alert"
+    value: "malabsorption_blocks_nphpt_confirmation"
+    confidence: 0.95
+  evidence:
+    section: "1. Introduction (Part 1/2)"
+    quote: "Furthermore, malabsorption also needs to be excluded in order to achieve\
+      \ an adequate confirmation of the mentioned parathyroid anomaly [19]."
+    line: "11"
+    cites:
+    - "ref_19"
+- id: "exclude_malabsorption_verdict"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "exclude_secondary_hyperparathyroidism"
+  when:
+    all:
+    - param: "pth_level"
+      op: "gt"
+      value: 65.0
+    - param: "malabsorption_history"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "excluded_secondary_cause"
+    confidence: 0.95
+  evidence:
+    section: "1. Introduction (Part 1/2)"
+    quote: "Furthermore, malabsorption also needs to be excluded in order to achieve\
+      \ an adequate confirmation of the mentioned parathyroid anomaly [19]."
+    line: "11"
+    cites:
+    - "ref_19"
+- id: "vitamin_d_correction_before_nphpt"
+  modality: "NORMATIVE"
+  priority: 20
+  intent: "exclude_secondary_hyperparathyroidism"
+  when:
+    all:
+    - param: "pth_level"
+      op: "gt"
+      value: 65.0
+    - param: "vitamin_d_25ohd"
+      op: "lt"
+      value: 30.0
+  then:
+    subject: "patient"
+    predicate: "vitamin_d_correction_alert"
+    value: "cholecalciferol_then_reassess_pth"
+    confidence: 0.9
+  evidence:
+    section: "1. Introduction (Part 1/2)"
+    quote: "In addition, at the moment of the diagnosis, secondary causes of hyperparathyroidism\
+      \ such as vitamin D deficiency, chronic kidney disease, and (non-parathyroid\
+      \ tumor-related) hypercalciuria should be ruled out [13,14,15]"
+    line: "11"
+    cites:
+    - "ref_13"
+    - "ref_14"
+    - "ref_15"
+- id: "nphpt_indeterminate_fallthrough"
+  modality: "INFERENCE"
+  priority: 10
+  intent: "diagnose_normocalcemic_phpt"
+  when:
+    any:
+    - param: "pth_level"
+      op: "lte"
+      value: 65.0
+    - param: "albumin_adjusted_calcium"
+      op: "gt"
+      value: 2.6
+    - param: "albumin_adjusted_calcium"
+      op: "lt"
+      value: 2.2
+    - param: "ionized_calcium"
+      op: "gt"
+      value: 1.32
+    - param: "ionized_calcium"
+      op: "lt"
+      value: 1.1
     none:
-    - predicate: "secondary_hpt_excluded"
-      subject: "patient"
-      value: false
-    - op: "lt"
-      param: "serum_25_oh_vitamin_d"
-      value: 30
-    - op: "lt"
-      param: "egfr"
-      value: 60
-    - op: "eq"
-      param: "secondary_hpt_medication_use"
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "confirmed_nphpt"
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_secondary_cause"
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_elevated_ionized_calcium"
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "indeterminate_pending_workup"
+    confidence: 0.8
+  evidence:
+    section: "1. Introduction (Part 1/2)"
+    quote: "According to the current guidelines, NPHPT is characterized by elevated\
+      \ parathormone levels with normal albumin-adjusted total and ionized serum calcium.\
+      \ These findings need to appear in at least two assays during three to six months\
+      \ [13]."
+    line: "11"
+    cites:
+    - "ref_13"
+- id: "mandatory_long_term_surveillance_conservative"
+  modality: "NORMATIVE"
+  priority: 18
+  intent: "long_term_surveillance_nphpt"
+  when:
+    all:
+    - param: "pth_level"
+      op: "gt"
+      value: 65.0
+    - param: "albumin_adjusted_calcium"
+      op: "gte"
+      value: 2.2
+    none:
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      op: "eq"
+      value: "excluded_secondary_cause"
+  then:
+    subject: "patient"
+    predicate: "surveillance_schedule_recommendation"
+    value: "mandatory_long_term_surveillance"
+    confidence: 0.95
+  evidence:
+    section: "1. Introduction (Part 2/2)"
+    quote: "In NPHPT, the exact level of calcium-PTH impact and the exact extent of\
+      \ their post-operatory improvement are still open issues, but long-term surveillance\
+      \ is mandatory in patients who are conservatively approached."
+    line: "17"
+- id: "assess_cardiovascular_metabolic_comorbidities_nphpt"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_bone_status_nphpt"
+  when:
+    all:
+    - param: "pth_level"
+      op: "gt"
+      value: 65.0
+    - param: "albumin_adjusted_calcium"
+      op: "gte"
+      value: 2.2
+    - param: "albumin_adjusted_calcium"
+      op: "lte"
+      value: 2.6
+    none:
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      op: "eq"
+      value: "excluded_secondary_cause"
+  then:
+    subject: "patient"
+    predicate: "bone_involvement_finding"
+    value: "assess_cv_metabolic_comorbidities"
+    confidence: 0.8
+  evidence:
+    section: "1. Introduction (Part 2/2)"
+    quote: "Apart from kidney and bone afflictions, subjects with normocalcemic variant\
+      \ may suffer from cardiovascular and metabolic complications, including hypertension\
+      \ and increased fasting glucose or even type 2 diabetes mellitus, and all of\
+      \ these should be taken into consideration and assessed in daily practice."
+    line: "17"
+- id: "elevated_pth_complications_normal_calcium"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_bone_status_nphpt"
+  when:
+    all:
+    - param: "pth_level"
+      op: "gt"
+      value: 65.0
+    - param: "albumin_adjusted_calcium"
+      op: "gte"
+      value: 2.2
+    - param: "albumin_adjusted_calcium"
+      op: "lte"
+      value: 2.6
+    none:
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      op: "eq"
+      value: "excluded_secondary_cause"
+  then:
+    subject: "patient"
+    predicate: "bone_involvement_finding"
+    value: "evaluate_subclinical_endothelial_vascular_risk"
+    confidence: 0.78
+  evidence:
+    section: "1. Introduction (Part 2/2)"
+    quote: "An elevated serum PTH might cause complications at the clinical and subclinical\
+      \ level, even in patients with normal serum calcemic values, with anomalies\
+      \ including endothelial anomalies, vascular rigidity, high blood pressure, coronary\
+      \ disease, atherosclerosis, etc."
+    line: "17"
+- id: "elevated_ionized_calcium_excludes_nphpt"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "diagnose_normocalcemic_phpt"
+  when:
+    all:
+    - param: "ionized_calcium"
+      op: "gt"
+      value: 1.32
+  then:
+    subject: "patient"
+    predicate: "clinical_exclusion_alert"
+    value: "elevated_ionized_calcium_excludes_nphpt"
+    confidence: 1.0
+  evidence:
+    section: "3. Results: Studies-Focused Analysis in NPHPT / 3.1. Analysis of the\
+      \ Serum Calcium, Phosphorus, PTH, and 24 h Urinary Calcium at NPHPT Diagnosis"
+    quote: "Notably, some studies included patients with elevated ionized calcium\
+      \ in the normocalcemic group [39,41], which is not currently recommended for\
+      \ NPHPT diagnosis [13]."
+    line: "30"
+    cites:
+    - "ref_39"
+    - "ref_41"
+    - "ref_13"
+- id: "elevated_ionized_calcium_disqualified_verdict"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "diagnose_normocalcemic_phpt"
+  when:
+    all:
+    - param: "ionized_calcium"
+      op: "gt"
+      value: 1.32
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "excluded_elevated_ionized_calcium"
+    confidence: 1.0
+  evidence:
+    section: "3. Results: Studies-Focused Analysis in NPHPT / 3.1. Analysis of the\
+      \ Serum Calcium, Phosphorus, PTH, and 24 h Urinary Calcium at NPHPT Diagnosis"
+    quote: "Notably, some studies included patients with elevated ionized calcium\
+      \ in the normocalcemic group [39,41], which is not currently recommended for\
+      \ NPHPT diagnosis [13]."
+    line: "30"
+    cites:
+    - "ref_39"
+    - "ref_41"
+    - "ref_13"
+- id: "calcium_load_test_not_standard_requirement"
+  modality: "NORMATIVE"
+  priority: 20
+  intent: "diagnose_normocalcemic_phpt"
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "calcium_load_test_not_required"
+    confidence: 0.9
+  evidence:
+    section: "3. Results: Studies-Focused Analysis in NPHPT / 3.1. Analysis of the\
+      \ Serum Calcium, Phosphorus, PTH, and 24 h Urinary Calcium at NPHPT Diagnosis"
+    quote: "However, Halimi et al. [35] diagnosed PHPT based on a calcium load test\
+      \ [35], which is not a standard requirement according to the guidelines for\
+      \ diagnosis in daily practice [13]"
+    line: "30"
+    cites:
+    - "ref_35"
+    - "ref_13"
+- id: "urinary_calcium_24h_not_standard_diagnostic"
+  modality: "DECOMPOSITION"
+  priority: 15
+  intent: "diagnose_normocalcemic_phpt"
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "urinary_calcium_24h_optional_parameter"
+    confidence: 0.9
+  evidence:
+    section: "3.1. Analysis of the Serum Calcium, Phosphorus, PTH, and 24 h Urinary\
+      \ Calcium at NPHPT Diagnosis"
+    quote: "Ten studies [35,36,37,38,39,41,42,43,46,48] reported an analysis of the\
+      \ 24 h (daily) urinary calcium, which is not a standard requirement for the\
+      \ diagnosis of PHPT [49]."
+    line: "37"
+    cites:
+    - "ref_35"
+    - "ref_36"
+    - "ref_37"
+    - "ref_38"
+    - "ref_39"
+    - "ref_41"
+    - "ref_42"
+    - "ref_43"
+    - "ref_46"
+    - "ref_48"
+    - "ref_49"
+- id: "serum_phosphorus_higher_in_nphpt_vs_hphpt"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_bone_status_nphpt"
+  when:
+    all:
+    - param: "albumin_adjusted_calcium"
+      inRange: "normal"
+    - param: "pth_level"
+      op: "gt"
+      value: 65.0
+    none:
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      op: "ne"
+      value: "excluded_secondary_cause"
+  then:
+    subject: "patient"
+    predicate: "bone_involvement_finding"
+    value: "serum_phosphorus_higher_than_hphpt"
+    confidence: 0.8
+  evidence:
+    section: "3.1. Analysis of the Serum Calcium, Phosphorus, PTH, and 24 h Urinary\
+      \ Calcium at NPHPT Diagnosis"
+    quote: "Then other studies provided a serum phosphorus-based analysis [35,36,38,39,40,41,45,46,47,48]\
+      \ and found higher values in individuals with NPHPT versus hypercalcemic PHPT\
+      \ in seven out the ten cohorts [36,38,39,40,41,46,47]"
+    line: "39"
+    cites:
+    - "ref_35"
+    - "ref_36"
+    - "ref_38"
+    - "ref_39"
+    - "ref_40"
+    - "ref_41"
+    - "ref_45"
+    - "ref_46"
+    - "ref_47"
+    - "ref_48"
+- id: "pth_generally_lower_in_nphpt_vs_hphpt"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "diagnose_normocalcemic_phpt"
+  when:
+    all:
+    - param: "albumin_adjusted_calcium"
+      inRange: "normal"
+    - param: "pth_level"
+      op: "gt"
+      value: 65.0
+    none:
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_secondary_cause"
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_elevated_ionized_calcium"
+  then:
+    subject: "patient"
+    predicate: "bone_involvement_finding"
+    value: "pth_generally_lower_in_nphpt_vs_hphpt"
+    confidence: 0.8
+  evidence:
+    section: "3.1. Analysis of the Serum Calcium, Phosphorus, PTH, and 24 h Urinary\
+      \ Calcium at NPHPT Diagnosis"
+    quote: "Most studies found higher PTH values in subjects with hypercalcemic PHPT\
+      \ compared to NPHPT [36,38,39,41,42,43,47], while two studies found opposite\
+      \ results, with higher PTH levels in NPHPT [40,45], and another two studies\
+      \ found no statistically significant differences in terms of PTH levels between\
+      \ the two subtypes of PHPT [46,48]."
+    line: "35"
+    cites:
+    - "ref_36"
+    - "ref_38"
+    - "ref_39"
+    - "ref_41"
+    - "ref_42"
+    - "ref_43"
+    - "ref_47"
+    - "ref_40"
+    - "ref_45"
+    - "ref_46"
+    - "ref_48"
+- id: "surgery_candidate_selection_bias_flag"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_bone_status_nphpt"
+  when:
+    all:
+    - param: "surgery_candidates_flag"
+      op: "eq"
       value: true
-    - op: "eq"
-      param: "malabsorption_present"
+  then:
+    subject: "patient"
+    predicate: "bone_involvement_finding"
+    value: "selection_bias_may_overestimate_severity"
+    confidence: 0.85
+  evidence:
+    section: "3. Results: Studies-Focused Analysis in NPHPT / 3.1. Analysis of the\
+      \ Serum Calcium, Phosphorus, PTH, and 24 h Urinary Calcium at NPHPT Diagnosis"
+    quote: "Moreover, there might be a selection bias in the studies (n = 5) that\
+      \ included subjects with indications for parathyroidectomy (surgery candidates),\
+      \ which may reflect a more advanced disease stage and thus a potentially more\
+      \ severe bone involvement [37,39,41,42,43]."
+    line: "30"
+    cites:
+    - "ref_37"
+    - "ref_39"
+    - "ref_41"
+    - "ref_42"
+    - "ref_43"
+- id: "vitamin_d_deficit_unverified_blocks_nphpt_confirmation"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "exclude_secondary_hyperparathyroidism"
+  when:
+    all:
+    - param: "vitamin_d_25ohd"
+      op: "lt"
+      value: 20.0
+  then:
+    subject: "patient"
+    predicate: "clinical_exclusion_alert"
+    value: "vitamin_d_deficit_unverified_blocks_nphpt"
+    confidence: 1.0
+  evidence:
+    section: "3. Results: Studies-Focused Analysis in NPHPT / 3.1. Analysis of the\
+      \ Serum Calcium, Phosphorus, PTH, and 24 h Urinary Calcium at NPHPT Diagnosis"
+    quote: "Choi et al. [41] did not provide data on whether vitamin D deficit was\
+      \ excluded, noting that this represents a major differential diagnosis in NPHPT\
+      \ confirmation [41]."
+    line: "30"
+    cites:
+    - "ref_41"
+- id: "vitamin_d_deficit_unverified_disqualified_verdict"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "exclude_secondary_hyperparathyroidism"
+  when:
+    all:
+    - param: "vitamin_d_25ohd"
+      op: "lt"
+      value: 20.0
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "excluded_secondary_cause"
+    confidence: 1.0
+  evidence:
+    section: "3. Results: Studies-Focused Analysis in NPHPT / 3.1. Analysis of the\
+      \ Serum Calcium, Phosphorus, PTH, and 24 h Urinary Calcium at NPHPT Diagnosis"
+    quote: "Choi et al. [41] did not provide data on whether vitamin D deficit was\
+      \ excluded, noting that this represents a major differential diagnosis in NPHPT\
+      \ confirmation [41]."
+    line: "30"
+    cites:
+    - "ref_41"
+- id: "urinary_calcium_similar_nphpt_vs_hphpt"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "diagnose_normocalcemic_phpt"
+  when:
+    all:
+    - param: "albumin_adjusted_calcium"
+      inRange: "normal"
+    - param: "pth_level"
+      op: "gt"
+      value: 65.0
+    none:
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_secondary_cause"
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_elevated_ionized_calcium"
+  then:
+    subject: "patient"
+    predicate: "bone_involvement_finding"
+    value: "urinary_calcium_similar_to_hphpt"
+    confidence: 0.78
+  evidence:
+    section: "3.1. Analysis of the Serum Calcium, Phosphorus, PTH, and 24 h Urinary\
+      \ Calcium at NPHPT Diagnosis"
+    quote: "Most studies did not find statistically significant differences between\
+      \ the normocalcemic and hypercalcemic variants of PHPT [35,41,42,43,48]."
+    cites:
+    - "ref_35"
+    - "ref_41"
+    - "ref_42"
+    - "ref_43"
+    - "ref_48"
+    line: "37"
+- id: "vitamin_d_threshold_heterogeneity_concept"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "exclude_secondary_hyperparathyroidism"
+  when:
+    all:
+    - param: "vitamin_d_25ohd"
+      op: "lt"
+      value: 30.0
+  then:
+    subject: "patient"
+    predicate: "clinical_exclusion_alert"
+    value: "vitamin_d_threshold_varies_across_studies"
+    confidence: 0.9
+  evidence:
+    section: "3.2. Vitamin D Status: Analysis of 25-Hydroxyvitamin D Levels in Patients\
+      \ with NPHPT"
+    quote: "The threshold for vitamin D levels (in terms of 25-hydroxyvitamin D assays)\
+      \ varied. Four studies used the 20 ng/mL (50 nmol/L) lower limit [36,44,45,47],\
+      \ one cohort defined vitamin D deficiency in subjects with values below 24 ng/mL\
+      \ (60 nmol/L) [38], while six other studies applied the cut-off of 30 ng/mL\
+      \ (75 nmol/L) [39,40,42,43,46,48]."
+    line: "42"
+    cites:
+    - "ref_36"
+    - "ref_44"
+    - "ref_45"
+    - "ref_47"
+    - "ref_38"
+    - "ref_39"
+    - "ref_40"
+    - "ref_42"
+    - "ref_43"
+    - "ref_46"
+    - "ref_48"
+- id: "cholecalciferol_supplementation_prerequisite_nphpt"
+  modality: "NORMATIVE"
+  priority: 20
+  intent: "exclude_secondary_hyperparathyroidism"
+  when:
+    all:
+    - param: "vitamin_d_25ohd"
+      op: "lt"
+      value: 30.0
+    - param: "vitamin_d_supplementation_duration_months"
+      op: "lt"
+      value: 3.0
+  then:
+    subject: "patient"
+    predicate: "vitamin_d_correction_alert"
+    value: "oral_cholecalciferol_required_before_nphpt_confirmation"
+    confidence: 0.95
+  evidence:
+    section: "3.2. Vitamin D Status: Analysis of 25-Hydroxyvitamin D Levels in Patients\
+      \ with NPHPT"
+    quote: "Of note, the normocalcemic patients included in the study conducted by\
+      \ Tabacco et al. [40] were under therapy with oral cholecalciferol in order\
+      \ to have normal vitamin D levels [40]."
+    line: "44"
+    cites:
+    - "ref_40"
+- id: "osteoporosis_surgical_indication_t_score"
+  modality: "NORMATIVE"
+  priority: 18
+  intent: "route_management_pathway"
+  when:
+    all:
+    - param: "lowest_bmd_t_score"
+      op: "lte"
+      value: -2.5
+    none:
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_secondary_cause"
+  then:
+    subject: "patient"
+    predicate: "management_pathway"
+    value: "parathyroidectomy_indicated_osteoporosis"
+    confidence: 0.95
+  evidence:
+    section: "3.3. Prevalence of Osteoporosis/Osteopenia Among Subjects with NPHPT"
+    quote: "Additionally, the presence of osteoporosis and a history of (osteoporotic)\
+      \ fragility fracture represent indications for surgery; thus, a more severe\
+      \ clinical presentation has been selected in this cohort that overestimates\
+      \ the rate of osteoporosis in NPHPT [13,41,50]."
+    line: "53"
+    cites:
+    - "ref_13"
+    - "ref_41"
+    - "ref_50"
+- id: "fragility_fracture_surgical_indication"
+  modality: "NORMATIVE"
+  priority: 18
+  intent: "route_management_pathway"
+  when:
+    all:
+    - param: "fracture_history"
+      op: "ne"
+      value: "none"
+    none:
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_secondary_cause"
+  then:
+    subject: "patient"
+    predicate: "management_pathway"
+    value: "parathyroidectomy_indicated_fragility_fracture"
+    confidence: 0.95
+  evidence:
+    section: "3.3. Prevalence of Osteoporosis/Osteopenia Among Subjects with NPHPT"
+    quote: "Additionally, the presence of osteoporosis and a history of (osteoporotic)\
+      \ fragility fracture represent indications for surgery; thus, a more severe\
+      \ clinical presentation has been selected in this cohort that overestimates\
+      \ the rate of osteoporosis in NPHPT [13,41,50]."
+    line: "53"
+    cites:
+    - "ref_13"
+    - "ref_41"
+    - "ref_50"
+- id: "surgery_candidate_selection_bias_overestimate"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_bone_status_nphpt"
+  when:
+    all:
+    - param: "surgery_candidates_flag"
+      op: "eq"
       value: true
-    - op: "eq"
-      param: "non_parathyroid_hypercalciuria"
-      value: true
-- evidence:
+  then:
+    subject: "patient"
+    predicate: "bone_involvement_finding"
+    value: "osteoporosis_prevalence_may_be_overestimated"
+    confidence: 0.9
+  evidence:
+    section: "3.3. Prevalence of Osteoporosis/Osteopenia Among Subjects with NPHPT"
+    quote: "In surgery candidates, the prevalence of osteoporosis might be overestimated,\
+      \ considering that osteoporosis is one of the parathyroidectomy indications\
+      \ [13]."
+    line: "47"
+    cites:
+    - "ref_13"
+- id: "higher_osteoporosis_rate_nphpt_vs_hphpt"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_bone_status_nphpt"
+  when:
+    all:
+    - param: "lowest_bmd_t_score"
+      op: "lte"
+      value: -2.5
+    none:
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_secondary_cause"
+  then:
+    subject: "patient"
+    predicate: "bone_involvement_finding"
+    value: "higher_osteoporosis_rate_than_hphpt"
+    confidence: 0.85
+  evidence:
+    section: "3.3. Prevalence of Osteoporosis/Osteopenia Among Subjects with NPHPT"
+    quote: "Three studies found statistically significant differences in patients\
+      \ with NPHPT versus hypercalcemic variant [39,41,45] in terms of identifying\
+      \ a higher rate of osteoporosis in NPHPT [39,41,45] and a lower prevalence of\
+      \ osteopenia in NPHPT [41]."
+    line: "53"
+    cites:
+    - "ref_39"
+    - "ref_41"
+    - "ref_45"
+- id: "lower_osteopenia_rate_nphpt_vs_hphpt"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_bone_status_nphpt"
+  when:
+    all:
+    - param: "lumbar_t_score"
+      op: "gt"
+      value: -2.5
+    - param: "lumbar_t_score"
+      op: "lte"
+      value: -1.0
+    none:
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_secondary_cause"
+  then:
+    subject: "patient"
+    predicate: "bone_involvement_finding"
+    value: "lower_osteopenia_prevalence_than_hphpt"
+    confidence: 0.8
+  evidence:
+    section: "3.3. Prevalence of Osteoporosis/Osteopenia Among Subjects with NPHPT"
+    quote: "Moreover, a particular subgroup of the subjects confirmed with NPHPT that\
+      \ presented a normal ionized calcium had a higher prevalence of osteoporosis,\
+      \ but a lower prevalence of osteopenia compared with hypercalcemic (traditional)\
+      \ PHPT (osteoporosis: 57.9% versus 50%, osteopenia: 10.5% versus 38.6%, p =\
+      \ 0.012)."
+    line: "53"
+- id: "similar_osteoporosis_prevalence_fallthrough"
+  modality: "INFERENCE"
+  priority: 10
+  intent: "assess_bone_status_nphpt"
+  when:
+    all:
+    - param: "lowest_bmd_t_score"
+      op: "lte"
+      value: -2.5
+    none:
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_secondary_cause"
+    - subject: "patient"
+      predicate: "bone_involvement_finding"
+      value: "higher_osteoporosis_rate_than_hphpt"
+  then:
+    subject: "patient"
+    predicate: "bone_involvement_finding"
+    value: "osteoporosis_prevalence_similar_to_hphpt"
+    confidence: 0.75
+  evidence:
+    section: "3.3. Prevalence of Osteoporosis/Osteopenia Among Subjects with NPHPT"
+    quote: "Half of these studies reporting data about osteoporosis prevalence (n\
+      \ = 3) did not find statistically significant differences in terms of osteoporosis\
+      \ prevalence between hypercalcemic and normocalcemic variants [36,37,48]. For\
+      \ instance, Yankova et al. [36] reported a similar prevalence of osteoporosis\
+      \ between hypercalcemic and normocalcemic PHPT (44.7% versus 41.7%, p = 0.575)\
+      \ [36], while Armstrong et al. [37] found that 58.8% of the subjects confirmed\
+      \ with NPHPT had osteoporosis, compared to 37.7% of the hypercalcemic subgroup\
+      \ (p = 0.19) [37]. Voss et al. [48] identified a prevalence of 57.1% (NPHPT)\
+      \ versus 53.8% in hypercalcemic PHPT (p = 0.848) [48]."
+    line: "51"
+    cites:
+    - "ref_36"
+    - "ref_37"
+    - "ref_48"
+- id: "elevated_ionized_calcium_outside_guidelines_nphpt"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "diagnose_normocalcemic_phpt"
+  when:
+    all:
+    - param: "ionized_calcium"
+      op: "gt"
+      value: 1.32
+  then:
+    subject: "patient"
+    predicate: "clinical_exclusion_alert"
+    value: "elevated_ionized_calcium_outside_current_guidelines"
+    confidence: 1.0
+  evidence:
+    section: "3.3. Prevalence of Osteoporosis/Osteopenia Among Subjects with NPHPT"
+    quote: "As mentioned, people with elevated ionized calcium were considered to\
+      \ have NPHPT, which is outside the current guidelines [13,50]."
+    line: "53"
+    cites:
+    - "ref_13"
+    - "ref_50"
+- id: "osteoporosis_dxa_definition_t_score_threshold"
+  modality: "AXIOM"
+  priority: 28
+  intent: "assess_bone_status_nphpt"
+  when:
+    all:
+    - param: "lowest_bmd_t_score"
+      op: "lte"
+      value: -2.5
+  then:
+    subject: "patient"
+    predicate: "bone_involvement_finding"
+    value: "osteoporosis_confirmed_by_dxa_t_score"
+    confidence: 1.0
+  evidence:
+    section: "3.3. Prevalence of Osteoporosis/Osteopenia Among Subjects with NPHPT"
     quote: "It is noteworthy that among these, one study from 2023 had osteoporosis,\
       \ defined as osteoporotic fracture and/or T-score lower than −2.5 SD at central\
       \ DXA (Dual-Energy X-Ray Absorptiometry) as an inclusion criteria for the enrolled\
       \ patients [39]"
-    section: "3.3. Prevalence of Osteoporosis/Osteopenia Among Subjects with NPHPT"
     line: "47"
-  id: "classify_nphpt_osteoporosis"
+    cites:
+    - "ref_39"
+- id: "no_significant_vitamin_d_difference_nphpt_hphpt"
   modality: "INFERENCE"
   priority: 20
-  then:
-    confidence: 0.95
-    predicate: "bone_status_classification"
-    subject: "patient"
-    value: "osteoporosis"
-  when:
-    any:
-    - op: "lte"
-      param: "dxa_lowest_t_score"
-      value: -2.5
-    - op: "eq"
-      param: "fragility_fracture_history"
-      value: true
-    intents:
-    - "assess_nphpt_bone_status"
-- evidence:
-    quote: "For instance, Jones et al. [99] reported a TBS ≤ 1.2 in 57.4% of the patients\
-      \ with PHPT, while only 20% of them had osteoporosis according to the BMD at\
-      \ DXA [99]."
-    section: "4.3. NPHPT Versus Hypercalcemic (Typical) PHPT: Sample-Focused Results\
-      \ in the Bone Profile"
-    line: "108"
-  id: "classify_degraded_trabecular_microarchitecture_tbs"
-  modality: "INFERENCE"
-  priority: 20
-  then:
-    confidence: 0.85
-    predicate: "bone_status_classification"
-    subject: "patient"
-    value: "degraded_trabecular_microarchitecture"
+  intent: "exclude_secondary_hyperparathyroidism"
   when:
     all:
-    - op: "lte"
-      param: "trabecular_bone_score"
+    - param: "vitamin_d_25ohd"
+      op: "gte"
+      value: 30.0
+  then:
+    subject: "patient"
+    predicate: "clinical_exclusion_alert"
+    value: "vitamin_d_sufficient_no_secondary_hpt_concern"
+    confidence: 0.85
+  evidence:
+    section: "3.2. Vitamin D Status: Analysis of 25-Hydroxyvitamin D Levels in Patients\
+      \ with NPHPT"
+    quote: "Six studies found higher vitamin D levels in subjects with NPHPT compared\
+      \ to hypercalcemic patients [35,36,39,40,42,43]. The other seven studies found\
+      \ no statistically significant difference with respect to 25-hydroxivitamin\
+      \ D between sub-groups [38,41,44,45,46,47,48]."
+    line: "44"
+    cites:
+    - "ref_35"
+    - "ref_36"
+    - "ref_39"
+    - "ref_40"
+    - "ref_42"
+    - "ref_43"
+    - "ref_38"
+    - "ref_41"
+    - "ref_44"
+    - "ref_45"
+    - "ref_46"
+    - "ref_47"
+    - "ref_48"
+- id: "dihydroxyvitamin_d_no_difference_nphpt_hphpt"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "exclude_secondary_hyperparathyroidism"
+  when:
+    all:
+    - param: "pth_level"
+      op: "gt"
+      value: 65.0
+  then:
+    subject: "patient"
+    predicate: "clinical_exclusion_alert"
+    value: "dihydroxyvitamin_d_levels_similar_between_variants"
+    confidence: 0.75
+  evidence:
+    section: "3.2. Vitamin D Status: Analysis of 25-Hydroxyvitamin D Levels in Patients\
+      \ with NPHPT"
+    quote: "Halimi et al. [35] also analyzed the levels of 1,25-dihydroxyvitamin D,\
+      \ but found no difference between normocalcemic and hypercalcemic patients:\
+      \ 77 (60–96) ng/mL versus 80 (62–101.5) ng/mL (p = 0.81) [35]"
+    line: "44"
+    cites:
+    - "ref_35"
+- id: "lower_lumbar_t_score_hphpt_vs_nphpt"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_bone_status_nphpt"
+  when:
+    all:
+    - param: "lumbar_t_score"
+      op: "lt"
+      value: -1.7
+    none:
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+  then:
+    subject: "patient"
+    predicate: "bone_involvement_finding"
+    value: "lower_lumbar_t_score_than_hphpt"
+    confidence: 0.85
+  evidence:
+    section: "3.4. Central DXA-Based BMD and T-Score in NPHPT"
+    quote: "Two studies [38,41] identified statistically significant differences in\
+      \ lumbar BMD: Chertok Shacham et al. [38] showed a lower T-score in hypercalcemic\
+      \ PHPT versus NPHPT (−1.9 ± 0.9 versus −1.7 ± 1, p = 0.04) [38], respectively,\
+      \ and Choi et al. [41] found similar results in a cross-sectional study (N =\
+      \ 280 subjects with indication for parathyroidectomy, including 122 individuals\
+      \ with NPHPT) with an average T-score of −2.4 ± 1.2 versus −2.0 ± 1.3 (p = 0.024)\
+      \ [41]."
+    line: "56"
+    cites:
+    - "ref_38"
+    - "ref_41"
+- id: "similar_lumbar_bmd_nphpt_vs_hphpt_fallthrough"
+  modality: "INFERENCE"
+  priority: 10
+  intent: "assess_bone_status_nphpt"
+  when:
+    all:
+    - param: "lumbar_t_score"
+      op: "gte"
+      value: -2.5
+    none:
+    - subject: "patient"
+      predicate: "bone_involvement_finding"
+      op: "eq"
+      value: "lower_lumbar_t_score_than_hphpt"
+  then:
+    subject: "patient"
+    predicate: "bone_involvement_finding"
+    value: "lumbar_bmd_similar_to_hphpt"
+    confidence: 0.8
+  evidence:
+    section: "3.4. Central DXA-Based BMD and T-Score in NPHPT"
+    quote: "The other five studies that provided a lumbar BMD/T-score analysis showed\
+      \ similar results in NPHPT versus hypercalcemic type [36,40,42,43,46], with\
+      \ regard to the femoral neck and total hip DXA assessment (n = 6 studies) [36,38,40,42,43,46]."
+    line: "56"
+    cites:
+    - "ref_36"
+    - "ref_40"
+    - "ref_42"
+    - "ref_43"
+    - "ref_46"
+    - "ref_38"
+- id: "higher_distal_radius_bmd_nphpt_vs_hphpt"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_bone_status_nphpt"
+  when:
+    all:
+    - param: "distal_radius_t_score"
+      op: "gt"
+      value: -2.3
+    none:
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+  then:
+    subject: "patient"
+    predicate: "bone_involvement_finding"
+    value: "higher_distal_radius_bmd_than_hphpt"
+    confidence: 0.8
+  evidence:
+    section: "3.4. Central DXA-Based BMD and T-Score in NPHPT"
+    quote: "in contrast, a multicenter, cross-sectional study conducted by Palermo\
+      \ et al. [46] found a higher BMD (0.605 ± 0.08 versus 0.563 ± 0.078, p < 0.05)\
+      \ and T-score (–1.6 ± 1.2 versus –2.3 ± 1.3, p < 0.05) in NPHT versus hypercalcemic\
+      \ PHPT [46]"
+    line: "56"
+    cites:
+    - "ref_46"
+- id: "similar_distal_radius_bmd_nphpt_vs_hphpt_fallthrough"
+  modality: "INFERENCE"
+  priority: 10
+  intent: "assess_bone_status_nphpt"
+  when:
+    all:
+    - param: "distal_radius_t_score"
+      op: "gte"
+      value: -2.5
+    none:
+    - subject: "patient"
+      predicate: "bone_involvement_finding"
+      op: "eq"
+      value: "higher_distal_radius_bmd_than_hphpt"
+  then:
+    subject: "patient"
+    predicate: "bone_involvement_finding"
+    value: "distal_radius_bmd_similar_to_hphpt"
+    confidence: 0.8
+  evidence:
+    section: "3.4. Central DXA-Based BMD and T-Score in NPHPT"
+    quote: "Only four studies reported data regarding DXA results at the third distal\
+      \ radius; three of them [36,42,43] confirmed a similar BMD and T-score in NPHPT\
+      \ versus hypercalcemic PHPT"
+    line: "56"
+    cites:
+    - "ref_36"
+    - "ref_42"
+    - "ref_43"
+- id: "tbs_similar_nphpt_vs_hphpt_and_controls"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_bone_status_nphpt"
+  when:
+    all:
+    - param: "tbs_value"
+      op: "gte"
       value: 1.2
-    intents:
-    - "assess_nphpt_bone_status"
-- evidence:
+    none:
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_secondary_cause"
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_elevated_ionized_calcium"
+  then:
+    subject: "patient"
+    predicate: "bone_involvement_finding"
+    value: "tbs_similar_to_hphpt_and_controls"
+    confidence: 0.85
+  evidence:
+    section: "3.5. Bone Quality Assessment: Trabecular Bone Score (TBS) and Bone Strain\
+      \ Index (BSI)"
+    quote: "The normocalcemic group had a similar TBS with both the hypercalcemic\
+      \ (1.29 ± 0.14 versus 1.24 ± 0.10, p > 0.05) and controls (1.29 ± 0.14 versus\
+      \ 1.3 ± 0.07, p > 0.05)."
+    line: "59"
+- id: "lower_tbs_hphpt_vs_controls"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_bone_status_nphpt"
+  when:
+    all:
+    - param: "tbs_value"
+      op: "lt"
+      value: 1.2
+    none:
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_secondary_cause"
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_elevated_ionized_calcium"
+  then:
+    subject: "patient"
+    predicate: "bone_involvement_finding"
+    value: "lower_tbs_indicates_compromised_microarchitecture"
+    confidence: 0.85
+  evidence:
+    section: "3.5. Bone Quality Assessment: Trabecular Bone Score (TBS) and Bone Strain\
+      \ Index (BSI)"
+    quote: "However, hypercalcemic subjects had a lower TBS than controls (p = 0.009)\
+      \ [46]."
+    cites:
+    - "ref_46"
+    line: "59"
+- id: "bsi_highest_in_hphpt_then_nphpt_controls_lowest"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_bone_status_nphpt"
+  when:
+    all:
+    - param: "bsi_lumbar"
+      op: "gt"
+      value: 2.2
+    none:
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_secondary_cause"
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_elevated_ionized_calcium"
+  then:
+    subject: "patient"
+    predicate: "bone_involvement_finding"
+    value: "elevated_bsi_lumbar_fracture_risk_indicator"
+    confidence: 0.85
+  evidence:
+    section: "3.5. Bone Quality Assessment: Trabecular Bone Score (TBS) and Bone Strain\
+      \ Index (BSI)"
+    quote: "The same study also analyzed the BSI, which was the highest in hypercalcemic\
+      \ PHPT, followed by NPHPT, with controls having the lowest value (at all sites).\
+      \ The differences were statistically significant pair-wise between PHPT and\
+      \ controls."
+    line: "59"
+- id: "lower_bsi_nphpt_vs_hphpt_femoral_neck_total_hip"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_bone_status_nphpt"
+  when:
+    all:
+    - param: "bsi_femoral_neck"
+      op: "lt"
+      value: 1.72
+    none:
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_secondary_cause"
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_elevated_ionized_calcium"
+  then:
+    subject: "patient"
+    predicate: "bone_involvement_finding"
+    value: "lower_bsi_femoral_neck_than_hphpt"
+    confidence: 0.85
+  evidence:
+    section: "3.5. Bone Quality Assessment: Trabecular Bone Score (TBS) and Bone Strain\
+      \ Index (BSI)"
+    quote: "In addition, subjects with NPHPT had a statistically significantly lower\
+      \ BSI than hypercalcemic PHPT at femoral neck and total hip."
+    line: "59"
+- id: "no_bsi_difference_nphpt_vs_controls"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_bone_status_nphpt"
+  when:
+    all:
+    - param: "bsi_femoral_neck"
+      op: "lte"
+      value: 1.47
+    none:
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_secondary_cause"
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_elevated_ionized_calcium"
+  then:
+    subject: "patient"
+    predicate: "bone_involvement_finding"
+    value: "bsi_similar_to_controls_no_excess_strain"
+    confidence: 0.85
+  evidence:
+    section: "3.5. Bone Quality Assessment: Trabecular Bone Score (TBS) and Bone Strain\
+      \ Index (BSI)"
+    quote: "There were no BSI differences between the individuals with NPHPT and controls\
+      \ at any site [46]"
+    cites:
+    - "ref_46"
+    line: "59"
+- id: "vertebral_fractures_20_to_28_pct_nphpt"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_bone_status_nphpt"
+  when:
+    all:
+    - param: "fracture_history"
+      op: "ne"
+      value: "none"
+  then:
+    subject: "patient"
+    predicate: "bone_involvement_finding"
+    value: "vertebral_fractures_prevalence_20_to_28_pct"
+    confidence: 0.85
+  evidence:
+    section: "3.6. Fractures and Normocalcemic PHPT"
+    quote: "Vertebral fractures occurred in 20–28% of the NPHPT subjects; a statistically\
+      \ significant lower prevalence of moderate–severe vertebral fractures in NPHPT\
+      \ versus hypercalcemic PHPT was confirmed (5% versus 20.4%, p < 0.05) [40,45]."
+    line: "64"
+    cites:
+    - "ref_40"
+    - "ref_45"
+- id: "lower_moderate_severe_vertebral_fractures_nphpt_vs_hphpt"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_bone_status_nphpt"
+  when:
+    all:
+    - param: "fracture_history"
+      op: "eq"
+      value: "moderate_severe_vertebral_fractures"
+  then:
+    subject: "patient"
+    predicate: "bone_involvement_finding"
+    value: "lower_moderate_severe_vertebral_fractures_than_hphpt"
+    confidence: 0.88
+  evidence:
+    section: "3.6. Fractures and Normocalcemic PHPT"
+    quote: "a statistically significant lower prevalence of moderate–severe vertebral\
+      \ fractures in NPHPT versus hypercalcemic PHPT was confirmed (5% versus 20.4%,\
+      \ p < 0.05) [40,45]."
+    line: "64"
+    cites:
+    - "ref_40"
+    - "ref_45"
+- id: "higher_fracture_prevalence_nphpt_vs_normal_hormonal_phpt"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_bone_status_nphpt"
+  when:
+    all:
+    - param: "fracture_history"
+      op: "ne"
+      value: "none"
+  then:
+    subject: "patient"
+    predicate: "bone_involvement_finding"
+    value: "higher_fracture_prevalence_than_normal_hormonal_phpt"
+    confidence: 0.8
+  evidence:
+    section: "3.6. Fractures and Normocalcemic PHPT"
+    quote: "The authors reported a higher prevalence of fractures among subjects with\
+      \ normocalcemic versus normal hormonal PHPT, compared to hypercalcemic PHPT\
+      \ (12.8% and 24.4% versus 9.8%, p = 0.02) [37]."
+    line: "66"
+    cites:
+    - "ref_37"
+- id: "similar_fracture_risk_nphpt_vs_controls"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_bone_status_nphpt"
+  when:
+    all:
+    - param: "pth_level"
+      op: "gt"
+      value: 65.0
+  then:
+    subject: "patient"
+    predicate: "bone_involvement_finding"
+    value: "fracture_risk_similar_to_controls_not_elevated"
+    confidence: 0.82
+  evidence:
+    section: "3.6. Fractures and Normocalcemic PHPT"
+    quote: "subjects with hypercalcemic PHPT had higher odds of fractures [OR = 5.87\
+      \ (2.16–17.3)], of moderate–severe fractures [OR = 3.81 (1.15–15.12)], and of\
+      \ developing more than one fracture [relative risk of (RR) of 2.24 (1.22–4.32)]\
+      \ compared to controls, but the same risks were similar between controls and\
+      \ NPHPT [46]."
+    line: "68"
+    cites:
+    - "ref_46"
+- id: "male_nphpt_no_excess_fracture_rate_long_term"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_bone_status_nphpt"
+  when:
+    all:
+    - param: "sex"
+      op: "eq"
+      value: "male"
+    - param: "fracture_history"
+      op: "ne"
+      value: "none"
+  then:
+    subject: "patient"
+    predicate: "bone_involvement_finding"
+    value: "no_excess_fracture_rate_vs_normal_males_long_term"
+    confidence: 0.78
+  evidence:
+    section: "3.6. Fractures and Normocalcemic PHPT"
+    quote: "After this period of surveillance (at age 71), 21 (2.8%) of them developed\
+      \ NPHPT, but this subgroup did not demonstrate a higher number of fractures\
+      \ than those with normal calcium and normal parathormone (5% versus 6%, p >\
+      \ 0.5) [44]."
+    line: "70"
+    cites:
+    - "ref_44"
+- id: "lower_bone_formation_markers_nphpt_vs_hphpt"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_bone_status_nphpt"
+  when:
+    all:
+    - param: "osteocalcin"
+      op: "lt"
+      value: 37.0
+    - param: "p1np"
+      op: "lt"
+      value: 71.2
+  then:
+    subject: "patient"
+    predicate: "bone_involvement_finding"
+    value: "lower_formation_markers_than_hphpt"
+    confidence: 0.85
+  evidence:
+    section: "3.7. Bone Turnover Markers"
+    quote: "Osorio-Silla et al. [42] performed a prospective study on 87 subjects\
+      \ with PHPT who were referred for surgery (osteocalcin: 24.4 ± 17.4 versus 37\
+      \ ± 17.4 ng/mL, p = 0.007, P1NP: 55.4 ± 30.2 versus 71.2 ± 30.6 ng/mL, p = 0.03,\
+      \ β-CTX: 0.4 ± 0.3 versus 0.7 ± 0.4 ng/mL, p = 0.01)"
+    line: "75"
+    cites:
+    - "ref_42"
+- id: "lower_beta_ctx_nphpt_vs_hphpt"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_bone_status_nphpt"
+  when:
+    all:
+    - param: "beta_ctx"
+      op: "lt"
+      value: 0.7
+  then:
+    subject: "patient"
+    predicate: "bone_involvement_finding"
+    value: "lower_resorption_marker_than_hphpt"
+    confidence: 0.85
+  evidence:
+    section: "3.7. Bone Turnover Markers"
+    quote: "specifically, two cohorts confirmed reduced bone formation markers osteocalcin,\
+      \ P1NP, and the bone resorption marker β-cross-linked telopeptide of type I\
+      \ collagen (β-CTX) in normocalcemic versus hypercalcemic PHPT"
+    line: "75"
+- id: "lower_alkaline_phosphatase_nphpt_vs_hphpt"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_bone_status_nphpt"
+  when:
+    all:
+    - param: "alkaline_phosphatase"
+      op: "lt"
+      value: 94.1
+  then:
+    subject: "patient"
+    predicate: "bone_involvement_finding"
+    value: "lower_alkaline_phosphatase_than_hphpt"
+    confidence: 0.8
+  evidence:
+    section: "3.7. Bone Turnover Markers"
+    quote: "The study conducted by Yankova et al. [36] was the only study (n = 1/6\
+      \ studies) reporting a statistically significant difference in terms of a lower\
+      \ serum level in normocalcemic versus hypercalcemic PHPT (p = 0.016)"
+    line: "75"
+    cites:
+    - "ref_36"
+- id: "overall_btm_lower_nphpt_with_variation_caveat"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_bone_status_nphpt"
+  when:
+    any:
+    - param: "osteocalcin"
+      op: "lt"
+      value: 37.0
+    - param: "p1np"
+      op: "lt"
+      value: 71.2
+    - param: "beta_ctx"
+      op: "lt"
+      value: 0.7
+    - param: "alkaline_phosphatase"
+      op: "lt"
+      value: 94.1
+  then:
+    subject: "patient"
+    predicate: "bone_involvement_finding"
+    value: "btm_lower_than_hphpt_individual_variation_limit"
+    confidence: 0.78
+  evidence:
+    section: "3.7. Bone Turnover Markers"
+    quote: "these findings suggest that bone turnover, as analyzed by the formation\
+      \ (alkaline phosphatase, osteocalcin, P1NP) and resorption (β-CTX) markers,\
+      \ might be lower in subjects with normocalcemic compared to hypercalcemic patients\
+      \ with PHPT diagnosis"
+    line: "77"
+- id: "post_parathyroidectomy_femoral_neck_bmd_improvement_nphpt"
+  modality: "REACTIVE"
+  priority: 22
+  intent: "monitor_post_parathyroidectomy_bone_recovery"
+  when:
+    all:
+    - param: "post_parathyroidectomy"
+      op: "eq"
+      value: true
+    - param: "therapy_duration_months"
+      op: "gte"
+      value: 12
+  then:
+    subject: "patient"
+    predicate: "post_surgical_recovery_finding"
+    value: "femoral_neck_bmd_improved_at_12_months"
+    confidence: 0.88
+  evidence:
+    section: "3.8. The Impact of Parathyroidectomy on the Bone Status in NPHPT"
+    quote: "Overall, patients with NPHPT seemed to have an improvement in the BMD\
+      \ at femoral neck"
+    line: "80"
+- id: "post_parathyroidectomy_btm_normalized_12_months"
+  modality: "REACTIVE"
+  priority: 22
+  intent: "monitor_post_parathyroidectomy_bone_recovery"
+  when:
+    all:
+    - param: "post_parathyroidectomy"
+      op: "eq"
+      value: true
+    - param: "therapy_duration_months"
+      op: "gte"
+      value: 12
+  then:
+    subject: "patient"
+    predicate: "post_surgical_recovery_finding"
+    value: "btm_normalized_within_12_months_post_surgery"
+    confidence: 0.9
+  evidence:
+    section: "3.8. The Impact of Parathyroidectomy on the Bone Status in NPHPT"
+    quote: "With regard to the bone turnover biomarkers, both groups had them normalized\
+      \ 12 months following the removal of the parathyroid tumor"
+    line: "82"
+- id: "post_parathyroidectomy_lumbar_bmd_no_further_improvement_nphpt_24mo"
+  modality: "REACTIVE"
+  priority: 22
+  intent: "monitor_post_parathyroidectomy_bone_recovery"
+  when:
+    all:
+    - param: "post_parathyroidectomy"
+      op: "eq"
+      value: true
+    - param: "therapy_duration_months"
+      op: "gte"
+      value: 24
+  then:
+    subject: "patient"
+    predicate: "post_surgical_recovery_finding"
+    value: "no_further_lumbar_bmd_improvement_at_24_months_nphpt"
+    confidence: 0.85
+  evidence:
+    section: "3.8. The Impact of Parathyroidectomy on the Bone Status in NPHPT"
+    quote: "Of note, after two years, only subjects with hypercalcemic PHPT showed\
+      \ a further improvement in the lumbar BMD (+1.1%, p = 0.02)."
+    line: "82"
+- id: "preoperative_btm_differences_converge_post_parathyroidectomy"
+  modality: "REACTIVE"
+  priority: 22
+  intent: "monitor_post_parathyroidectomy_bone_recovery"
+  when:
+    all:
+    - param: "post_parathyroidectomy"
+      op: "eq"
+      value: true
+    - param: "therapy_duration_months"
+      op: "gte"
+      value: 12
+  then:
+    subject: "patient"
+    predicate: "post_surgical_recovery_finding"
+    value: "preoperative_btm_differences_converged_post_surgery"
+    confidence: 0.87
+  evidence:
+    section: "3.8. The Impact of Parathyroidectomy on the Bone Status in NPHPT"
+    quote: "Gomez-Ramirez et al. [43] compared 88 individuals with hypercalcemic PHPT\
+      \ and 16 with NPHPT who underwent surgery and found no BMD difference between\
+      \ these groups, while pre-operatory statistically significant differences between\
+      \ bone turnover markers shifted into a similar profile after parathyroidectomy"
+    line: "82"
+    cites:
+    - "ref_43"
+- id: "post_surgical_studies_selection_bias_surgery_candidates_only"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "monitor_post_parathyroidectomy_bone_recovery"
+  when:
+    all:
+    - param: "post_parathyroidectomy"
+      op: "eq"
+      value: true
+    - param: "surgery_candidates_flag"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "post_surgical_recovery_finding"
+    value: "selection_bias_surgery_candidates_only_enrolled"
+    confidence: 0.82
+  evidence:
+    section: "3.8. The Impact of Parathyroidectomy on the Bone Status in NPHPT"
+    quote: "These two studies have some limitations in terms of a small sample size\
+      \ and a relatively short duration of surveillance amid surgery (one to two years\
+      \ after parathyroid tumor removal), while a selection bias comes from the fact\
+      \ that only surgery candidates were enrolled."
+    line: "84"
+- id: "parathyroidectomy_recommended_by_endocrinologist_all_cases"
+  modality: "NORMATIVE"
+  priority: 18
+  intent: "route_management_pathway"
+  when:
+    all:
+    - param: "pth_level"
+      op: "gt"
+      value: 65.0
+    - param: "albumin_adjusted_calcium"
+      inRange: "normal"
+    - param: "ionized_calcium"
+      inRange: "normal"
+  then:
+    subject: "patient"
+    predicate: "management_pathway"
+    value: "parathyroidectomy_considered_multidisciplinary"
+    confidence: 0.75
+  evidence:
+    section: "3.8. The Impact of Parathyroidectomy on the Bone Status in NPHPT"
+    quote: "a total of 161 patients, including 30 patients with NPHPT (mean ages over\
+      \ 60 years) were followed for at least one year after parathyroid surgery that\
+      \ was recommended by an endocrinologist in all cases"
+    line: "80"
+- id: "nphpt_post_surgical_classification_per_2022_guidelines"
+  modality: "AXIOM"
+  priority: 28
+  intent: "diagnose_normocalcemic_phpt"
+  when:
+    all:
+    - param: "pth_level"
+      op: "gt"
+      value: 65.0
+    - param: "albumin_adjusted_calcium"
+      inRange: "normal"
+    - param: "ionized_calcium"
+      inRange: "normal"
+    - param: "number_of_calcium_assays"
+      op: "gte"
+      value: 2
+    none:
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_secondary_cause"
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_elevated_ionized_calcium"
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "confirmed_nphpt"
+    confidence: 0.95
+  evidence:
+    section: "3.8. The Impact of Parathyroidectomy on the Bone Status in NPHPT"
+    quote: "Both studies classified NPHPT based on elevated PTH and normal albumin-adjusted\
+      \ serum calcium and ionized calcium on multiple assays, in accordance with the\
+      \ current guidelines released in 2022 by Bilezikian et al."
+    line: "80"
+- id: "require_both_albumin_adjusted_and_ionized_calcium"
+  modality: "NORMATIVE"
+  priority: 20
+  intent: "diagnose_normocalcemic_phpt"
+  when:
+    all:
+    - param: "pth_level"
+      op: "gt"
+      value: 65.0
+    none:
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_secondary_cause"
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_elevated_ionized_calcium"
+  then:
+    subject: "patient"
+    predicate: "clinical_exclusion_alert"
+    value: "both_calcium_measures_required_for_nphpt"
+    confidence: 0.95
+  evidence:
+    section: "4.1. Definition and Management Pitfalls in NPHPT"
+    quote: "When analyzing the serum calcium levels, both albumin-adjusted calcium\
+      \ and ionized calcium need to be measured [13]."
+    line: "90"
+    cites:
+    - "ref_13"
+- id: "albumin_adjustment_required_below_4_gdl"
+  modality: "COMPUTE"
+  priority: 22
+  intent: "diagnose_normocalcemic_phpt"
+  when:
+    all:
+    - param: "albumin_level"
+      op: "lt"
+      value: 4.0
+    none:
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_secondary_cause"
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_elevated_ionized_calcium"
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "albumin_adjustment_required_to_avoid_underestimation"
+    confidence: 0.95
+  evidence:
+    section: "4.1. Definition and Management Pitfalls in NPHPT"
+    quote: "Assessing albumin and adjusting it, especially for levels below 4 g/dL,\
+      \ is needed in order to avoid an underestimation of hypoalbuminemia [13]."
+    cites:
+    - "ref_13"
+    line: "90"
+- id: "ionized_calcium_preferred_at_high_pth"
+  modality: "NORMATIVE"
+  priority: 20
+  intent: "diagnose_normocalcemic_phpt"
+  when:
+    all:
+    - param: "pth_level"
+      op: "gt"
+      value: 65.0
+    none:
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_secondary_cause"
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_elevated_ionized_calcium"
+  then:
+    subject: "patient"
+    predicate: "clinical_exclusion_alert"
+    value: "ionized_calcium_preferred_over_albumin_adjusted"
+    confidence: 0.9
+  evidence:
+    section: "4.1. Definition and Management Pitfalls in NPHPT"
+    quote: "It is considered a much more accurate reflection of the calcium status,\
+      \ especially at high PTH levels, and determination by an analyzer is preferred\
+      \ [13,64,65]."
+    line: "90"
+    cites:
+    - "ref_13"
+    - "ref_64"
+    - "ref_65"
+- id: "schini_age_sex_dependent_calcium_upper_limits_women_55_69"
+  modality: "COMPUTE"
+  priority: 22
+  intent: "diagnose_normocalcemic_phpt"
+  when:
+    all:
+    - param: "sex"
+      op: "eq"
+      value: "female"
+    - param: "age"
+      op: "gte"
+      value: 55.0
+    - param: "age"
+      op: "lte"
+      value: 69.0
+    none:
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_secondary_cause"
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_elevated_ionized_calcium"
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "calcium_upper_limit_2_59_mmol_l_women_55_69"
+    confidence: 0.75
+  evidence:
+    section: "4.1. Definition and Management Pitfalls in NPHPT"
+    quote: "Schini et al. [66] suggested that current normal ranges should be updated\
+      \ and proposed age- and sex-dependent levels (upper limits: women of 55–69 years\
+      \ = 2.59 mmol/L, women of 40–55 years = 2.57 mmol/L, men = 2.55 mmol/L) based\
+      \ on findings from a large cross-sectional study (N = 502,524 subjects) [66]."
+    cites:
+    - "ref_66"
+    line: "90"
+- id: "schini_age_sex_dependent_calcium_upper_limits_women_40_55"
+  modality: "COMPUTE"
+  priority: 22
+  intent: "diagnose_normocalcemic_phpt"
+  when:
+    all:
+    - param: "sex"
+      op: "eq"
+      value: "female"
+    - param: "age"
+      op: "gte"
+      value: 40.0
+    - param: "age"
+      op: "lt"
+      value: 55.0
+    none:
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_secondary_cause"
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_elevated_ionized_calcium"
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "calcium_upper_limit_2_57_mmol_l_women_40_55"
+    confidence: 0.75
+  evidence:
+    section: "4.1. Definition and Management Pitfalls in NPHPT"
+    quote: "Schini et al. [66] suggested that current normal ranges should be updated\
+      \ and proposed age- and sex-dependent levels (upper limits: women of 55–69 years\
+      \ = 2.59 mmol/L, women of 40–55 years = 2.57 mmol/L, men = 2.55 mmol/L) based\
+      \ on findings from a large cross-sectional study (N = 502,524 subjects) [66]."
+    cites:
+    - "ref_66"
+    line: "90"
+- id: "schini_age_sex_dependent_calcium_upper_limits_men"
+  modality: "COMPUTE"
+  priority: 22
+  intent: "diagnose_normocalcemic_phpt"
+  when:
+    all:
+    - param: "sex"
+      op: "eq"
+      value: "male"
+    none:
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_secondary_cause"
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_elevated_ionized_calcium"
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "calcium_upper_limit_2_55_mmol_l_men"
+    confidence: 0.75
+  evidence:
+    section: "4.1. Definition and Management Pitfalls in NPHPT"
+    quote: "Schini et al. [66] suggested that current normal ranges should be updated\
+      \ and proposed age- and sex-dependent levels (upper limits: women of 55–69 years\
+      \ = 2.59 mmol/L, women of 40–55 years = 2.57 mmol/L, men = 2.55 mmol/L) based\
+      \ on findings from a large cross-sectional study (N = 502,524 subjects) [66]."
+    cites:
+    - "ref_66"
+    line: "90"
+- id: "least_significant_change_calcium_threshold"
+  modality: "COMPUTE"
+  priority: 22
+  intent: "diagnose_normocalcemic_phpt"
+  when:
+    all:
+    - param: "least_significant_change_calcium"
+      op: "gte"
+      value: 0.25
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "calcium_variation_indicates_meaningful_presentation_change"
+    confidence: 0.8
+  evidence:
+    section: "4.1. Definition and Management Pitfalls in NPHPT"
+    quote: "Since there is a potential of an intermittent normocalcemia and hypercalcemia,\
+      \ Schini et al. [66] proposed a least significant change for albumin-adjusted\
+      \ calcium of 0.25 mmol/L (1 mg/dL); this might come as a threshold to establish\
+      \ whether these calcium variations indicate a change in the overall presentation\
+      \ [66]."
+    line: "90"
+    cites:
+    - "ref_66"
+- id: "multiple_assays_required_due_to_calcium_variability"
+  modality: "NORMATIVE"
+  priority: 20
+  intent: "diagnose_normocalcemic_phpt"
+  when:
+    all:
+    - param: "number_of_calcium_assays"
+      op: "lt"
+      value: 2
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "multiple_assays_required_confirm_normocalcemia"
+    confidence: 0.9
+  evidence:
+    section: "4.1. Definition and Management Pitfalls in NPHPT"
+    quote: "Multiple assays are also important due to the variability of calcium levels\
+      \ and the physiological fluctuations of PTH [67,68]."
+    line: "90"
+    cites:
+    - "ref_67"
+    - "ref_68"
+- id: "pth_assay_discordance_inclusion_bias_risk"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "diagnose_normocalcemic_phpt"
+  then:
+    subject: "patient"
+    predicate: "clinical_exclusion_alert"
+    value: "pth_assay_discordance_may_cause_inclusion_bias"
+    confidence: 0.85
+  evidence:
+    section: "4.1. Definition and Management Pitfalls in NPHPT"
+    quote: "Another diagnostic issue is the lack of concordance between different\
+      \ intact parathormone assays that might result in inclusion biases [69,70]."
+    line: "90"
+    cites:
+    - "ref_69"
+    - "ref_70"
+- id: "nphpt_conversion_to_hypercalcemic_after_long_followup"
+  modality: "REACTIVE"
+  priority: 22
+  intent: "long_term_surveillance_nphpt"
+  when:
+    all:
+    - param: "surveillance_interval_months"
+      op: "gte"
+      value: 24
+  then:
+    subject: "patient"
+    predicate: "surveillance_schedule_recommendation"
+    value: "monitor_for_conversion_to_hypercalcemic_phpt"
+    confidence: 0.8
+  evidence:
+    section: "4.1. Definition and Management Pitfalls in NPHPT"
+    quote: "Last, but not least, the conversion to hypercalcemic forms remains another\
+      \ highly debated question, considering that, after longer follow-ups (more than\
+      \ two to four years), some, but not all, patients progress to hypercalcemia\
+      \ [73]."
+    line: "92"
+    cites:
+    - "ref_73"
+- id: "current_guidelines_do_not_recommend_parathyroidectomy_nphpt"
+  modality: "NORMATIVE"
+  priority: 18
+  intent: "route_management_pathway"
+  when:
+    none:
+    - param: "lumbar_t_score"
+      op: "lte"
+      value: -2.5
+    - param: "femoral_neck_t_score"
+      op: "lte"
+      value: -2.5
+    - param: "fracture_history"
+      op: "ne"
+      value: "none"
+    - param: "kidney_stones"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "management_pathway"
+    value: "parathyroidectomy_not_recommended_nphpt_alone"
+    confidence: 0.9
+  evidence:
+    section: "4. Discussion"
+    quote: "The current guidelines do not recommend parathyroidectomy in cases with\
+      \ the normocalcemic variant due to the inconsistent data we have so far [13]."
+    line: "87"
+    cites:
+    - "ref_13"
+- id: "albumin_adjustment_formula_laboratory_specific"
+  modality: "NORMATIVE"
+  priority: 20
+  intent: "diagnose_normocalcemic_phpt"
+  when:
+    all:
+    - param: "albumin_level"
+      op: "lt"
+      value: 4.0
+    none:
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_secondary_cause"
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_elevated_ionized_calcium"
+  then:
+    subject: "patient"
+    predicate: "clinical_exclusion_alert"
+    value: "use_laboratory_specific_albumin_adjustment_formula"
+    confidence: 0.85
+  evidence:
+    section: "4.1. Definition and Management Pitfalls in NPHPT"
+    quote: "Some authors suggested that the equation used to determine albumin-adjusted\
+      \ calcium should be determined by each laboratory, as it may differ depending\
+      \ on the technique and method used [61,62,63]."
+    line: "90"
+    cites:
+    - "ref_61"
+    - "ref_62"
+    - "ref_63"
+- id: "intermittent_normocalcemia_hypercalcemia_monitoring"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "long_term_surveillance_nphpt"
+  when:
+    all:
+    - param: "least_significant_change_calcium"
+      op: "gte"
+      value: 0.25
+  then:
+    subject: "patient"
+    predicate: "surveillance_schedule_recommendation"
+    value: "monitor_intermittent_normocalcemia_hypercalcemia_switch"
+    confidence: 0.8
+  evidence:
+    section: "4.1. Definition and Management Pitfalls in NPHPT"
+    quote: "Since there is a potential of an intermittent normocalcemia and hypercalcemia,\
+      \ Schini et al. [66] proposed a least significant change for albumin-adjusted\
+      \ calcium of 0.25 mmol/L (1 mg/dL); this might come as a threshold to establish\
+      \ whether these calcium variations indicate a change in the overall presentation\
+      \ [66]."
+    cites:
+    - "ref_66"
+    line: "90"
+- id: "vitamin_d_20_to_30_ngml_associated_pth_increase"
+  modality: "COMPUTE"
+  priority: 22
+  intent: "exclude_secondary_hyperparathyroidism"
+  when:
+    all:
+    - param: "vitamin_d_25ohd"
+      op: "gte"
+      value: 20.0
+    - param: "vitamin_d_25ohd"
+      op: "lt"
+      value: 30.0
+  then:
+    subject: "patient"
+    predicate: "clinical_exclusion_alert"
+    value: "vitamin_d_insufficient_range_pth_increase_risk"
+    confidence: 0.95
+  evidence:
+    section: "4.2. Vitamin D Interplay in NPHPT"
+    quote: "Levels of 20 to 30 ng/mL (50 to 75 nmol/L) are associated with a PTH increase;\
+      \ patients with <30 ng/mL should be treated with cholecalciferol and be re-assessed\
+      \ for PTH after 3–6 months [79]."
+    line: "95"
+    cites:
+    - "ref_79"
+- id: "vitamin_d_below_30_cholecalciferol_reassess_3_to_6_months"
+  modality: "NORMATIVE"
+  priority: 20
+  intent: "exclude_secondary_hyperparathyroidism"
+  when:
+    all:
+    - param: "vitamin_d_25ohd"
+      op: "lt"
+      value: 30.0
+  then:
+    subject: "patient"
+    predicate: "therapy_recommendation"
+    value: "cholecalciferol_then_reassess_pth_3_to_6_months"
+    confidence: 0.95
+  evidence:
+    section: "4.2. Vitamin D Interplay in NPHPT"
+    quote: "patients with <30 ng/mL should be treated with cholecalciferol and be\
+      \ re-assessed for PTH after 3–6 months [79]."
+    line: "95"
+    cites:
+    - "ref_79"
+- id: "vitamin_d_supplementation_surveillance_min_3_months_up_to_1_year"
+  modality: "REACTIVE"
+  priority: 22
+  intent: "exclude_secondary_hyperparathyroidism"
+  when:
+    all:
+    - param: "vitamin_d_supplementation_duration_months"
+      op: "gte"
+      value: 3
+  then:
+    subject: "patient"
+    predicate: "surveillance_schedule_recommendation"
+    value: "reassess_pth_after_3_months_may_take_up_to_1_year"
+    confidence: 0.85
+  evidence:
+    section: "4.2. Vitamin D Interplay in NPHPT"
+    quote: "In order to exclude this scenario of overlap, surveillance after at least\
+      \ three months of vitamin D supplementation is suggested; but, in some cases,\
+      \ the normalization of PTH may take up to a year [83,84]."
+    line: "97"
+    cites:
+    - "ref_83"
+    - "ref_84"
+- id: "vitamin_d_correction_may_reveal_hypercalcemic_phpt"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "diagnose_normocalcemic_phpt"
+  when:
+    all:
+    - param: "vitamin_d_supplementation_duration_months"
+      op: "gte"
+      value: 3
+    none:
+    - param: "albumin_adjusted_calcium"
+      inRange: "normal"
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "vitamin_d_correction_revealed_hypercalcemic_phpt"
+    confidence: 0.8
+  evidence:
+    section: "4.2. Vitamin D Interplay in NPHPT"
+    quote: "Sometimes, vitamin D correction may reveal a true hypercalcemic PHPT [84]."
+    line: "97"
+    cites:
+    - "ref_84"
+- id: "secondary_hpt_vitamin_d_cumulative_effect_with_phpt"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "exclude_secondary_hyperparathyroidism"
+  when:
+    all:
+    - param: "vitamin_d_25ohd"
+      op: "lt"
+      value: 30.0
+    - param: "pth_level"
+      op: "gt"
+      value: 65.0
+  then:
+    subject: "patient"
+    predicate: "clinical_exclusion_alert"
+    value: "cumulative_secondary_and_primary_hpt_possible"
+    confidence: 0.8
+  evidence:
+    section: "4.2. Vitamin D Interplay in NPHPT"
+    quote: "It should be taken into consideration that sometimes secondary hyperparathyroidism\
+      \ (due to vitamin D deficit) may not be a solitary condition and may exert a\
+      \ cumulative effect with PHPT, thus causing a more severe presentation [81,82]."
+    line: "97"
+    cites:
+    - "ref_81"
+    - "ref_82"
+- id: "low_phosphate_predicts_parathyroidectomy_recommendation"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "route_management_pathway"
+  when:
+    all:
+    - param: "serum_phosphorus"
+      op: "lt"
+      value: 0.81
+  then:
+    subject: "patient"
+    predicate: "management_pathway"
+    value: "low_phosphate_may_predict_parathyroidectomy"
+    confidence: 0.75
+  evidence:
+    section: "4.2. Vitamin D Interplay in NPHPT"
+    quote: "Recent data suggested that low phosphate levels may predict a recommendation\
+      \ of further parathyroidectomy [86]."
+    line: "99"
+    cites:
+    - "ref_86"
+- id: "hypophosphatemia_rare_complication_nphpt"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_bone_status_nphpt"
+  when:
+    all:
+    - param: "serum_phosphorus"
+      op: "lt"
+      value: 0.81
+  then:
+    subject: "patient"
+    predicate: "bone_involvement_finding"
+    value: "hypophosphatemia_rare_complication_nphpt"
+    confidence: 0.75
+  evidence:
+    section: "4.2. Vitamin D Interplay in NPHPT"
+    quote: "Although rare, hypophosphatemia might be part of the clinical picture\
+      \ in NPHPT in rare cases [87]."
+    line: "99"
+    cites:
+    - "ref_87"
+- id: "bmd_may_not_accurately_predict_fracture_risk_nphpt"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_bone_status_nphpt"
+  when:
+    all:
+    - param: "lumbar_t_score"
+      op: "gte"
+      value: -2.5
+    none:
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_secondary_cause"
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_elevated_ionized_calcium"
+  then:
+    subject: "patient"
+    predicate: "bone_involvement_finding"
+    value: "bmd_alone_may_not_predict_fracture_risk"
+    confidence: 0.85
+  evidence:
+    section: "4.3. NPHPT Versus Hypercalcemic (Typical) PHPT: Sample-Focused Results\
+      \ in the Bone Profile (Part 1/2)"
+    quote: "Even though the diagnosis of osteoporosis in the absence of fragility\
+      \ fractures is based on the BMD at a central DXA scan, the BMD might not accurately\
+      \ predict the fracture risk [88]."
+    line: "104"
+    cites:
+    - "ref_88"
+- id: "frax_secondary_osteoporosis_only_without_bmd_measurements"
+  modality: "DECOMPOSITION"
+  priority: 15
+  intent: "assess_bone_status_nphpt"
+  when:
+    all:
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "confirmed_nphpt"
+    none:
+    - param: "lumbar_t_score"
+      op: "gte"
+      value: -50.0
+    - param: "femoral_neck_t_score"
+      op: "gte"
+      value: -50.0
+    - param: "lowest_bmd_t_score"
+      op: "gte"
+      value: -50.0
+  then:
+    subject: "patient"
+    predicate: "bone_involvement_finding"
+    value: "frax_secondary_osteoporosis_applies_without_bmd"
+    confidence: 0.85
+  evidence:
+    section: "4.3. NPHPT Versus Hypercalcemic (Typical) PHPT: Sample-Focused Results\
+      \ in the Bone Profile (Part 1/2)"
+    quote: "However, secondary osteoporosis influences the results only in patients\
+      \ without BMD measurements [89,91,92,93]."
+    line: "106"
+    cites:
+    - "ref_89"
+    - "ref_91"
+    - "ref_92"
+    - "ref_93"
+- id: "phpt_fracture_risk_increased_not_distinct_frax_input"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_bone_status_nphpt"
+  when:
+    all:
+    - param: "pth_level"
+      op: "gt"
+      value: 65.0
+  then:
+    subject: "patient"
+    predicate: "bone_involvement_finding"
+    value: "phpt_fracture_risk_increased_not_frax_input"
+    confidence: 0.85
+  evidence:
+    section: "4.3. NPHPT Versus Hypercalcemic (Typical) PHPT: Sample-Focused Results\
+      \ in the Bone Profile (Part 1/2)"
+    quote: "In patients with PHPT, the osteoporotic fracture risk is increased [89,90];\
+      \ so far, this is not a distinct input in FRAX®, but it is taken into consideration\
+      \ as a secondary osteoporosis variable."
+    line: "106"
+    cites:
+    - "ref_89"
+    - "ref_90"
+- id: "nphpt_fracture_risk_similar_to_controls_or_1_32"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_bone_status_nphpt"
+  when:
+    all:
+    - param: "fracture_history"
+      op: "eq"
+      value: "none"
+  then:
+    subject: "patient"
+    predicate: "bone_involvement_finding"
+    value: "nphpt_fracture_risk_similar_to_controls_open_question"
+    confidence: 0.75
+  evidence:
+    section: "4.3. NPHPT Versus Hypercalcemic (Typical) PHPT: Sample-Focused Results\
+      \ in the Bone Profile (Part 1/2)"
+    quote: "A similar fracture risk between NPHPT and controls was found, with an\
+      \ odd ratio of 1.32 (0.48–3.72) in one study [46]. To what extent NPHPT influences\
+      \ fracture risk assessment remains an open question."
+    line: "106"
+    cites:
+    - "ref_46"
+- id: "lumbar_bsi_above_2_2_predicts_vertebral_fractures_phpt"
+  modality: "COMPUTE"
+  priority: 22
+  intent: "assess_bone_status_nphpt"
+  when:
+    all:
+    - param: "bsi_lumbar"
+      op: "gt"
+      value: 2.2
+  then:
+    subject: "patient"
+    predicate: "bone_involvement_finding"
+    value: "lumbar_bsi_above_2_2_predicts_vertebral_fractures"
+    confidence: 0.9
+  evidence:
+    section: "4.3. NPHPT Versus Hypercalcemic (Typical) PHPT: Sample-Focused Results\
+      \ in the Bone Profile (Part 1/2)"
     quote: "Moreover, a lumbar BSI higher than 2.2 independently predicted vertebral\
       \ fractures, with the odds ratio adjusted for sex and age being 6.887 (1.628–\
       29.138; p = 0.009) or, with multiple adjustments, 15.120 (1.059–215.786; p =\
       \ 0.045) [106]."
-    section: "4.3. NPHPT Versus Hypercalcemic (Typical) PHPT: Sample-Focused Results\
-      \ in the Bone Profile"
     line: "110"
-  id: "classify_elevated_vertebral_fracture_risk_lumbar_bsi"
+    cites:
+    - "ref_106"
+- id: "high_bsi_elevated_fragility_and_refracture_risk"
   modality: "INFERENCE"
   priority: 20
-  then:
-    confidence: 0.9
-    predicate: "bone_status_classification"
-    subject: "patient"
-    value: "elevated_vertebral_fracture_risk_high_bsi"
+  intent: "assess_bone_status_nphpt"
   when:
     all:
-    - op: "gt"
-      param: "lumbar_bsi"
+    - param: "bsi_lumbar"
+      op: "gt"
       value: 2.2
-    intents:
-    - "assess_nphpt_bone_status"
-- evidence:
-    quote: "Surgery was recommended in the case of disease progression with an impact\
-      \ on kidneys (stones) or bone (BMD decrease or incidental fractures) [50]. Current\
-      \ guidelines, however, give no opinion for or against surgical management, suggesting\
-      \ that clinicians may be guided by the criteria used for PHPT [13]."
-    section: "4.4. The Impact of Parathyroidectomy on Bone Status"
-    line: "119"
-  id: "recommend_multidisciplinary_parathyroidectomy_evaluation"
-  modality: "NORMATIVE"
-  priority: 10
   then:
-    confidence: 0.85
-    predicate: "management_recommendation"
     subject: "patient"
-    value: "multidisciplinary_parathyroidectomy_evaluation_or_medical_bone_therapy"
+    predicate: "bone_involvement_finding"
+    value: "high_bsi_elevated_fragility_and_refracture_risk"
+    confidence: 0.85
+  evidence:
+    section: "4.3. NPHPT Versus Hypercalcemic (Typical) PHPT: Sample-Focused Results\
+      \ in the Bone Profile (Part 1/2)"
+    quote: "igh BSI has been associated with an elevated fragility fracture risk,\
+      \ and it was also linked to an increased re-fracture risk in subjects with osteoporosis\
+      \ and previous fractures [104,105]."
+    line: "110"
+    cites:
+    - "ref_104"
+    - "ref_105"
+- id: "bone_strength_less_affected_nphpt_vs_hphpt_summary"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_bone_status_nphpt"
   when:
-    any:
-    - op: "lte"
-      param: "dxa_lowest_t_score"
-      value: -2.5
-    - op: "eq"
-      param: "fragility_fracture_history"
-      value: true
-    - op: "eq"
-      param: "urolithiasis_present"
-      value: true
-    - op: "eq"
-      param: "disease_progression_on_surveillance"
-      value: true
-    intents:
-    - "recommend_nphpt_management"
-    none:
-    - predicate: "secondary_hpt_excluded"
-      subject: "patient"
-      value: false
-    - op: "lt"
-      param: "serum_25_oh_vitamin_d"
-      value: 30
-    - op: "lt"
-      param: "egfr"
-      value: 60
-    - op: "eq"
-      param: "secondary_hpt_medication_use"
-      value: true
-    - op: "eq"
-      param: "malabsorption_present"
-      value: true
-    - op: "eq"
-      param: "non_parathyroid_hypercalciuria"
-      value: true
-- evidence:
-    quote: "Levels of 20 to 30 ng/mL (50 to 75 nmol/L) are associated with a PTH increase;\
-      \ patients with <30 ng/mL should be treated with cholecalciferol and be re-assessed\
-      \ for PTH after 3–6 months [79]."
-    section: "4.2. Vitamin D Interplay in NPHPT"
-    line: "95"
-  id: "workflow_vitamin_d_repletion_before_nphpt_confirmation"
-  modality: "PROCEDURAL"
-  priority: 10
-  steps:
-  - action: "Initiate oral cholecalciferol therapy to raise serum 25-hydroxyvitamin\
-      \ D to at least 30 ng/mL (75 nmol/L)."
-    id: "replete_vitamin_d"
-    inputs:
-    - "serum_25_oh_vitamin_d"
-    step: 1
-  - action: "Re-assess serum PTH, albumin-adjusted total calcium, and ionized serum\
-      \ calcium after 3 to 6 months (and up to 1 year if PTH normalization is delayed)."
-    dependsOn:
-    - "replete_vitamin_d"
-    id: "reassess_pth_and_calcium"
-    inputs:
-    - "serum_pth"
-    - "albumin_adjusted_serum_calcium"
-    - "ionized_serum_calcium"
-    step: 2
-  - action: "Reclassify as secondary hyperparathyroidism if PTH normalizes, hypercalcemic\
-      \ PHPT if hypercalcemia is unmasked, or confirmed NPHPT if elevated PTH persists\
-      \ with normal calcium."
-    dependsOn:
-    - "reassess_pth_and_calcium"
-    id: "reclassify_after_repletion"
-    outputs:
-    - "phpt_classification"
-    step: 3
-  trigger:
     all:
-    - op: "lt"
-      param: "serum_25_oh_vitamin_d"
-      value: 30
-    intents:
-    - "recommend_nphpt_management"
-    - "diagnose_nphpt"
-- evidence:
+    - param: "bsi_femoral_neck"
+      op: "lt"
+      value: 1.72
+  then:
+    subject: "patient"
+    predicate: "bone_involvement_finding"
+    value: "bone_strength_maybe_less_affected_nphpt"
+    confidence: 0.75
+  evidence:
+    section: "4.3. NPHPT Versus Hypercalcemic (Typical) PHPT: Sample-Focused Results\
+      \ in the Bone Profile (Part 1/2)"
+    quote: "All these findings suggested that bone strength might be less affected\
+      \ in NPHPT, but larger, prospective studies are needed [40]."
+    line: "110"
+    cites:
+    - "ref_40"
+- id: "tbs_low_in_phpt_helpful_as_diabetes_glucocorticoid_osteoporosis"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_bone_status_nphpt"
+  when:
+    all:
+    - param: "tbs_value"
+      op: "lte"
+      value: 1.2
+  then:
+    subject: "patient"
+    predicate: "bone_involvement_finding"
+    value: "low_tbs_reflects_compromised_microarchitecture_phpt"
+    confidence: 0.8
+  evidence:
+    section: "4.3. NPHPT Versus Hypercalcemic (Typical) PHPT: Sample-Focused Results\
+      \ in the Bone Profile (Part 1/2)"
+    quote: "The TBS (as calculated based on lumbar spine DXA), a non-invasive method\
+      \ that strongly reflects the microarchitecture, might be helpful in PHPT (low\
+      \ TBS) as seen in type 2 diabetes mellitus and glucocorticoid osteoporosis [96,97,98]."
+    line: "108"
+    cites:
+    - "ref_96"
+    - "ref_97"
+    - "ref_98"
+- id: "tbs_no_association_fracture_prevalence_phpt_jones"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_bone_status_nphpt"
+  when:
+    all:
+    - param: "tbs_value"
+      op: "lte"
+      value: 1.2
+  then:
+    subject: "patient"
+    predicate: "bone_involvement_finding"
+    value: "tbs_fracture_discordance_phpt_no_association"
+    confidence: 0.75
+  evidence:
+    section: "4.3. NPHPT Versus Hypercalcemic (Typical) PHPT: Sample-Focused Results\
+      \ in the Bone Profile (Part 1/2)"
+    quote: "Some studies did not find an association between TBS and fracture prevalence\
+      \ in PHPT. For instance, Jones et al. [99] reported a TBS ≤ 1.2 in 57.4% of\
+      \ the patients with PHPT, while only 20% of them had osteoporosis according\
+      \ to the BMD at DXA [99]."
+    line: "108"
+    cites:
+    - "ref_99"
+- id: "phpt_cortical_trabecular_microarchitecture_alterations_recent_data"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_bone_status_nphpt"
+  when:
+    all:
+    - param: "pth_level"
+      op: "gt"
+      value: 65.0
+  then:
+    subject: "patient"
+    predicate: "bone_involvement_finding"
+    value: "phpt_affects_both_cortical_and_trabecular_bone"
+    confidence: 0.8
+  evidence:
+    section: "4.3. NPHPT Versus Hypercalcemic (Typical) PHPT: Sample-Focused Results\
+      \ in the Bone Profile (Part 1/2)"
+    quote: "According to earlier studies, it was believed that PHPT mostly affects\
+      \ the cortical bone, while sparing trabecular bone. However, recent data reported\
+      \ alterations of the (trabecular) bone microarchitecture as part of the extensive\
+      \ changes in the bone metabolism [94]."
+    line: "108"
+    cites:
+    - "ref_94"
+- id: "nphpt_associated_osteoporosis_fractures_summary"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_bone_status_nphpt"
+  when:
+    all:
+    - param: "pth_level"
+      op: "gt"
+      value: 65.0
+    - param: "albumin_adjusted_calcium"
+      inRange: "normal"
+    none:
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_secondary_cause"
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_elevated_ionized_calcium"
+  then:
+    subject: "patient"
+    predicate: "bone_involvement_finding"
+    value: "nphpt_associated_osteoporosis_and_fractures"
+    confidence: 0.85
+  evidence:
+    section: "4.3. NPHPT Versus Hypercalcemic (Typical) PHPT: Sample-Focused Results\
+      \ in the Bone Profile (Part 1/2)"
+    quote: "Considering the small number of studies, it is still rather difficult\
+      \ to assess the true impact of NPHPT on bone compared to traditional PHPT. However,\
+      \ NPHPT appears to be associated with osteoporosis and fractures as well."
+    line: "102"
+- id: "discordant_fracture_bmd_findings_nphpt_palermo"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_bone_status_nphpt"
+  when:
+    all:
+    - param: "fracture_history"
+      op: "ne"
+      value: "none"
+    - param: "lumbar_t_score"
+      op: "gte"
+      value: -2.5
+    none:
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_secondary_cause"
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_elevated_ionized_calcium"
+  then:
+    subject: "patient"
+    predicate: "bone_involvement_finding"
+    value: "discordant_fracture_prevalence_with_preserved_bmd"
+    confidence: 0.75
+  evidence:
+    section: "4.3. NPHPT Versus Hypercalcemic (Typical) PHPT: Sample-Focused Results\
+      \ in the Bone Profile (Part 1/2)"
+    quote: "On the other hand, one study found discordant findings such as a fracture\
+      \ prevalence of normocalcemic patients lower than in PHPT, but higher than in\
+      \ controls, which was not reflected by the BMD analysis in the three groups\
+      \ [46]."
+    cites:
+    - "ref_46"
+    line: "104"
+- id: "btm_reflect_disease_activity_phpt"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_bone_status_nphpt"
+  when:
+    all:
+    - param: "pth_level"
+      op: "gt"
+      value: 65.0
+  then:
+    subject: "patient"
+    predicate: "bone_involvement_finding"
+    value: "btm_may_reflect_disease_activity_phpt"
+    confidence: 0.8
+  evidence:
+    section: "4.3. NPHPT Versus Hypercalcemic (Typical) PHPT: Sample-Focused Results\
+      \ in the Bone Profile (Part 2/2)"
+    quote: "In PHPT, the intense bone remodeling generates elevated levels of both\
+      \ resorption and formation bone turnover markers [109]; bone turnover markers\
+      \ may also reflect the disease activity [110], while a decrease in bone turnover\
+      \ markers was found post-operatively [111,112]."
+    line: "114"
+    cites:
+    - "ref_109"
+    - "ref_110"
+    - "ref_111"
+    - "ref_112"
+- id: "parathyroidectomy_improves_bmd_advanced_phpt"
+  modality: "REACTIVE"
+  priority: 22
+  intent: "monitor_post_parathyroidectomy_bone_recovery"
+  when:
+    all:
+    - param: "post_parathyroidectomy"
+      op: "eq"
+      value: true
+    - param: "therapy_duration_months"
+      op: "gte"
+      value: 12
+  then:
+    subject: "patient"
+    predicate: "post_surgical_recovery_finding"
+    value: "bmd_improved_post_parathyroidectomy_especially_advanced"
+    confidence: 0.85
+  evidence:
+    section: "4.4. The Impact of Parathyroidectomy on Bone Status"
+    quote: "In patients with PHPT, parathyroidectomy leads to an improvement in the\
+      \ BMD, especially in more advanced forms of the disease [114,115], while the\
+      \ post-operatory fracture risk reduction is less clear [13,116]."
+    line: "117"
+    cites:
+    - "ref_114"
+    - "ref_115"
+    - "ref_13"
+    - "ref_116"
+- id: "post_op_fracture_risk_reduction_less_clear"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "monitor_post_parathyroidectomy_bone_recovery"
+  when:
+    all:
+    - param: "post_parathyroidectomy"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "post_surgical_recovery_finding"
+    value: "fracture_risk_reduction_post_surgery_less_clear"
+    confidence: 0.8
+  evidence:
+    section: "4.4. The Impact of Parathyroidectomy on Bone Status"
+    quote: "In patients with PHPT, parathyroidectomy leads to an improvement in the\
+      \ BMD, especially in more advanced forms of the disease [114,115], while the\
+      \ post-operatory fracture risk reduction is less clear [13,116]."
+    line: "117"
+    cites:
+    - "ref_114"
+    - "ref_115"
+    - "ref_13"
+    - "ref_116"
+- id: "multidisciplinary_team_parathyroidectomy_nphpt"
+  modality: "NORMATIVE"
+  priority: 18
+  intent: "route_management_pathway"
+  when:
+    all:
+    - param: "multidisciplinary_review"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "management_pathway"
+    value: "parathyroidectomy_considered_multidisciplinary_nphpt"
+    confidence: 0.8
+  evidence:
+    section: "4.4. The Impact of Parathyroidectomy on Bone Status"
+    quote: "Some authors suggested that parathyroidectomy should be taken into account\
+      \ by a multidisciplinary team in NPHT [117]."
+    line: "117"
+    cites:
+    - "ref_117"
+- id: "bmd_increase_dependent_on_surgical_cure_normalized_pth"
+  modality: "REACTIVE"
+  priority: 22
+  intent: "monitor_post_parathyroidectomy_bone_recovery"
+  when:
+    all:
+    - param: "post_parathyroidectomy"
+      op: "eq"
+      value: true
+    - param: "pth_level"
+      op: "lte"
+      value: 65.0
+  then:
+    subject: "patient"
+    predicate: "post_surgical_recovery_finding"
+    value: "bmd_increase_at_lowest_t_score_site_if_pth_normalized"
+    confidence: 0.85
+  evidence:
+    section: "4.4. The Impact of Parathyroidectomy on Bone Status"
+    quote: "Sho et al. [121] found a BMD increase at the site with the lowest preoperative\
+      \ T-score, but only in subjects with normalized post-operative PTH (+5.6%; p\
+      \ = 0.006), suggesting that the BMD elevation might be dependent on the surgical\
+      \ cure [121]."
+    line: "117"
+    cites:
+    - "ref_121"
+- id: "bmd_improvement_not_consistently_sustained_nphpt"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "monitor_post_parathyroidectomy_bone_recovery"
+  when:
+    all:
+    - param: "post_parathyroidectomy"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "post_surgical_recovery_finding"
+    value: "bmd_improvement_not_consistently_sustained_nphpt"
+    confidence: 0.8
+  evidence:
+    section: "4.4. The Impact of Parathyroidectomy on Bone Status"
+    quote: "Overall, the latest findings do not stand against the benefit of parathyroidectomy,\
+      \ but the BMD improvement is not consistently sustained in NPHPT."
+    line: "117"
+- id: "older_guidelines_annual_calcium_pth_dxa_nphpt"
+  modality: "NORMATIVE"
+  priority: 18
+  intent: "long_term_surveillance_nphpt"
+  when:
+    all:
+    - param: "surveillance_interval_months"
+      op: "lte"
+      value: 12
+  then:
+    subject: "patient"
+    predicate: "surveillance_schedule_recommendation"
+    value: "annual_calcium_pth_and_dxa_older_guideline"
+    confidence: 0.9
+  evidence:
+    section: "4.4. The Impact of Parathyroidectomy on Bone Status"
     quote: "Older guidelines offered an algorithmic approach for the management of\
       \ NPHPT, suggesting annual measurements of calcium and PTH accompanied by bone\
-      \ evaluation via DXA. Surgery was recommended in the case of disease progression\
-      \ with an impact on kidneys (stones) or bone (BMD decrease or incidental fractures)\
-      \ [50]."
-    section: "4.4. The Impact of Parathyroidectomy on Bone Status"
+      \ evaluation via DXA."
     line: "119"
-  id: "workflow_conservative_surveillance_uncomplicated_nphpt"
-  modality: "PROCEDURAL"
-  priority: 10
-  steps:
-  - action: "Perform annual measurements of albumin-adjusted serum calcium, ionized\
-      \ serum calcium, and serum PTH."
-    id: "annual_biochemical_monitoring"
-    inputs:
-    - "albumin_adjusted_serum_calcium"
-    - "ionized_serum_calcium"
-    - "serum_pth"
-    step: 1
-  - action: "Perform periodic central DXA bone mineral density assessment and screen\
-      \ for incidental fragility fractures or urolithiasis."
-    dependsOn:
-    - "annual_biochemical_monitoring"
-    id: "periodic_bone_and_renal_monitoring"
-    inputs:
-    - "dxa_lowest_t_score"
-    - "fragility_fracture_history"
-    - "urolithiasis_present"
-    step: 2
-  - action: "Escalate to multidisciplinary parathyroidectomy evaluation if disease\
-      \ progression occurs (progressive BMD decrease, incidental fragility fracture,\
-      \ kidney stones, or conversion to hypercalcemic PHPT)."
-    dependsOn:
-    - "periodic_bone_and_renal_monitoring"
-    id: "escalate_on_progression"
-    inputs:
-    - "disease_progression_on_surveillance"
-    outputs:
-    - "management_recommendation"
-    step: 3
-  trigger:
+- id: "older_guidelines_surgery_kidney_stones_nphpt"
+  modality: "NORMATIVE"
+  priority: 18
+  intent: "route_management_pathway"
+  when:
     all:
-    - predicate: "secondary_hpt_excluded"
-      subject: "patient"
+    - param: "kidney_stones"
+      op: "eq"
       value: true
-    - op: "gt"
-      param: "dxa_lowest_t_score"
+  then:
+    subject: "patient"
+    predicate: "management_pathway"
+    value: "parathyroidectomy_indicated_kidney_stones_older_guideline"
+    confidence: 0.9
+  evidence:
+    section: "4.4. The Impact of Parathyroidectomy on Bone Status"
+    quote: "Surgery was recommended in the case of disease progression with an impact\
+      \ on kidneys (stones) or bone (BMD decrease or incidental fractures) [50]."
+    line: "119"
+    cites:
+    - "ref_50"
+- id: "older_guidelines_surgery_bmd_decrease_nphpt"
+  modality: "NORMATIVE"
+  priority: 18
+  intent: "route_management_pathway"
+  when:
+    all:
+    - param: "lowest_bmd_t_score"
+      op: "lte"
       value: -2.5
-    - op: "eq"
-      param: "fragility_fracture_history"
-      value: false
-    - op: "eq"
-      param: "urolithiasis_present"
-      value: false
-    - op: "eq"
-      param: "disease_progression_on_surveillance"
-      value: false
-    intents:
-    - "recommend_nphpt_management"
+  then:
+    subject: "patient"
+    predicate: "management_pathway"
+    value: "parathyroidectomy_indicated_bmd_decrease_older_guideline"
+    confidence: 0.9
+  evidence:
+    section: "4.4. The Impact of Parathyroidectomy on Bone Status"
+    quote: "Surgery was recommended in the case of disease progression with an impact\
+      \ on kidneys (stones) or bone (BMD decrease or incidental fractures) [50]."
+    line: "119"
+    cites:
+    - "ref_50"
+- id: "older_guidelines_surgery_incidental_fractures_nphpt"
+  modality: "NORMATIVE"
+  priority: 18
+  intent: "route_management_pathway"
+  when:
+    any:
+    - param: "fracture_history"
+      op: "ne"
+      value: "none"
+  then:
+    subject: "patient"
+    predicate: "management_pathway"
+    value: "parathyroidectomy_indicated_incidental_fractures_older_guideline"
+    confidence: 0.9
+  evidence:
+    section: "4.4. The Impact of Parathyroidectomy on Bone Status"
+    quote: "Surgery was recommended in the case of disease progression with an impact\
+      \ on kidneys (stones) or bone (BMD decrease or incidental fractures) [50]."
+    line: "119"
+    cites:
+    - "ref_50"
+- id: "current_guidelines_no_opinion_surgery_nphpt_use_phpt_criteria"
+  modality: "NORMATIVE"
+  priority: 18
+  intent: "route_management_pathway"
+  when:
     none:
-    - predicate: "secondary_hpt_excluded"
-      subject: "patient"
-      value: false
-    - op: "lt"
-      param: "serum_25_oh_vitamin_d"
-      value: 30
-    - op: "lt"
-      param: "egfr"
-      value: 60
-- evidence:
-    quote: "High PTH and normal albumin-corrected and ionized serum calcium at ≥2\
-      \ determinationsWithout secondary causes 25OHD > 30 ng/mL (75 nmol/L)"
-    section: "Table 1"
-    line: "145"
-  id: "alert_incomplete_repeat_assay_confirmation"
+    - param: "kidney_stones"
+      op: "eq"
+      value: true
+    - param: "fracture_history"
+      op: "ne"
+      value: "none"
+  then:
+    subject: "patient"
+    predicate: "management_pathway"
+    value: "apply_phpt_surgical_criteria_current_guidelines"
+    confidence: 0.9
+  evidence:
+    section: "4.4. The Impact of Parathyroidectomy on Bone Status"
+    quote: "Current guidelines, however, give no opinion for or against surgical management,\
+      \ suggesting that clinicians may be guided by the criteria used for PHPT [13]."
+    line: "119"
+    cites:
+    - "ref_13"
+- id: "medical_treatment_options_nphpt_decomposition"
+  modality: "DECOMPOSITION"
+  priority: 15
+  intent: "select_medical_management"
+  when:
+    all:
+    - param: "lumbar_t_score"
+      op: "lte"
+      value: -2.5
+    none:
+    - param: "current_medications"
+      op: "contains"
+      value: "denosumab"
+  then:
+    subject: "patient"
+    predicate: "therapy_recommendation"
+    value: "alendronate_denosumab_vitd_cinacalcet_options"
+    confidence: 0.9
+  evidence:
+    section: "4.4. The Impact of Parathyroidectomy on Bone Status"
+    quote: "There are no specific medical management-based recommendations for patients\
+      \ with NPHPT in general as opposed to PHPT, whereas medical treatments include\
+      \ medications meant to increase the BDM such as alendronate, denosumab, and\
+      \ vitamin D replacement, and drugs designed to reduce the serum calcium levels\
+      \ such as cinacalcet [127,128,129,130]."
+    cites:
+    - "ref_127"
+    - "ref_128"
+    - "ref_129"
+    - "ref_130"
+    line: "119"
+- id: "alendronate_cholecalciferol_trial_bmd_btm_improvement_nphpt"
+  modality: "REACTIVE"
+  priority: 22
+  intent: "select_medical_management"
+  when:
+    all:
+    - param: "current_medications"
+      op: "contains"
+      value: "bisphosphonate"
+  then:
+    subject: "patient"
+    predicate: "therapy_recommendation"
+    value: "alendronate_cholecalciferol_improves_bmd_btm_nphpt"
+    confidence: 0.85
+  evidence:
+    section: "4.4. The Impact of Parathyroidectomy on Bone Status"
+    quote: "One randomized trial on women with NPHPT (N = 30) reported that those\
+      \ treated with alendronate and cholecalciferol displayed a BMD increase (change\
+      \ in lumbar BMD was +4.7%; p = 0.001; change in femoral neck BMD was +2.6%;\
+      \ p = 0.001; change in total femur BMD was +4%; p = 0.001) and a reduction in\
+      \ bone turnover markers, beta-crosslaps, and osteocalcin (p < 0.001), unlike\
+      \ the control group."
+    line: "119"
+- id: "alendronate_cholecalciferol_no_change_calcium_pth_nphpt"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "select_medical_management"
+  when:
+    all:
+    - param: "current_medications"
+      op: "contains"
+      value: "bisphosphonate"
+  then:
+    subject: "patient"
+    predicate: "therapy_recommendation"
+    value: "conservative_rx_does_not_normalize_calcium_pth"
+    confidence: 0.85
+  evidence:
+    section: "4.4. The Impact of Parathyroidectomy on Bone Status"
+    quote: "However, calcium and PTH levels were similar upon this conservative approach\
+      \ [131]."
+    line: "119"
+    cites:
+    - "ref_131"
+- id: "denosumab_hypophosphatemia_adverse_effect_nphpt"
   modality: "CONSTRAINT"
   priority: 30
-  then:
-    confidence: 0.95
-    predicate: "clinical_alert"
-    subject: "patient"
-    value: "incomplete_repeat_assay_confirmation"
+  intent: "select_medical_management"
   when:
     all:
-    - op: "lt"
-      param: "confirmatory_assay_count"
-      value: 2
-- evidence:
-    quote: "High PTH and normal albumin-corrected and ionized calcium at ≥2 measurementsNo\
-      \ secondary causes25OHD > 30 ng/mL (75 nmol/L)"
-    section: "Table 1"
-    line: "151"
-  id: "classify_provisional_nphpt_pending_confirmation"
-  modality: "INFERENCE"
-  priority: 20
+    - param: "current_medications"
+      op: "contains"
+      value: "denosumab"
   then:
+    subject: "patient"
+    predicate: "clinical_exclusion_alert"
+    value: "denosumab_hypophosphatemia_pth_increase_nphpt"
+    confidence: 0.9
+  evidence:
+    section: "4.4. The Impact of Parathyroidectomy on Bone Status"
+    quote: "Konrade et al. [132] reported one case of a 73-year-old woman with NPHPT\
+      \ and osteoporosis treated with denosumab, who developed hypophosphatemia and\
+      \ a further increase in PTH while maintaining normal calcium levels [132]."
+    line: "119"
+    cites:
+    - "ref_132"
+- id: "denosumab_disqualified_verdict_nphpt"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "select_medical_management"
+  when:
+    all:
+    - param: "current_medications"
+      op: "contains"
+      value: "denosumab"
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "denosumab_adverse_effect_monitor_required"
+    confidence: 0.9
+  evidence:
+    section: "4.4. The Impact of Parathyroidectomy on Bone Status"
+    quote: "Konrade et al. [132] reported one case of a 73-year-old woman with NPHPT\
+      \ and osteoporosis treated with denosumab, who developed hypophosphatemia and\
+      \ a further increase in PTH while maintaining normal calcium levels [132]."
+    line: "119"
+    cites:
+    - "ref_132"
+- id: "no_specific_medical_mgmt_recommendations_nphpt_vs_phpt"
+  modality: "NORMATIVE"
+  priority: 18
+  intent: "select_medical_management"
+  when:
+    all:
+    - param: "lumbar_t_score"
+      op: "lte"
+      value: -2.5
+    none:
+    - param: "current_medications"
+      op: "contains"
+      value: "denosumab"
+  then:
+    subject: "patient"
+    predicate: "therapy_recommendation"
+    value: "no_specific_nphpt_medical_recommendations_evidence_limited"
     confidence: 0.85
-    predicate: "phpt_classification"
-    subject: "patient"
-    value: "provisional_nphpt_pending_confirmation"
+  evidence:
+    section: "4.4. The Impact of Parathyroidectomy on Bone Status"
+    quote: "There are no specific medical management-based recommendations for patients\
+      \ with NPHPT in general as opposed to PHPT, whereas medical treatments include\
+      \ medications meant to increase the BDM such as alendronate, denosumab, and\
+      \ vitamin D replacement, and drugs designed to reduce the serum calcium levels\
+      \ such as cinacalcet [127,128,129,130]."
+    line: "119"
+    cites:
+    - "ref_127"
+    - "ref_128"
+    - "ref_129"
+    - "ref_130"
+- id: "osteoclast_resorption_beta_ctx_formation_markers_definition"
+  modality: "AXIOM"
+  priority: 28
+  intent: "assess_bone_status_nphpt"
   when:
     all:
-    - op: "lt"
-      param: "ionized_serum_calcium"
-      value: 1.31
-    - op: "lt"
-      param: "confirmatory_assay_count"
-      value: 2
-    none:
-    - predicate: "secondary_hpt_excluded"
-      subject: "patient"
-      value: false
-- evidence:
-    quote: "PHPT: Serum iCa > 1.31 mmol/L and PTH > 30 pg/mL after Ca load testnPHPT:\
-      \ iCa < 1.31 mmol/L pre-test"
-    section: "Table 1"
-    line: "140"
-  id: "classify_nphpt_via_calcium_load_test"
+    - param: "beta_ctx"
+      op: "gt"
+      value: 0
+  then:
+    subject: "patient"
+    predicate: "bone_involvement_finding"
+    value: "beta_ctx_resorption_alp_osteocalcin_p1np_formation"
+    confidence: 0.95
+  evidence:
+    section: "4.3. NPHPT Versus Hypercalcemic (Typical) PHPT: Sample-Focused Results\
+      \ in the Bone Profile (Part 2/2)"
+    quote: "Bone turnover markers reflect bone remodeling determined by the interaction\
+      \ between osteoblasts, osteoclasts, and osteocytes; the osteoclasts-derivate\
+      \ resorption is reflected by β-CTX, while osteoblasts-connected bone formation\
+      \ is pinpointed by assessing bone alkaline phosphatase, osteocalcin, and procollagen\
+      \ I N-propeptide (P1NP) [107]."
+    line: "112"
+    cites:
+    - "ref_107"
+- id: "post_parathyroidectomy_bmd_all_sites_no_diff_nphpt_hphpt"
+  modality: "REACTIVE"
+  priority: 22
+  intent: "monitor_post_parathyroidectomy_bone_recovery"
+  when:
+    all:
+    - param: "post_parathyroidectomy"
+      op: "eq"
+      value: true
+    - param: "therapy_duration_months"
+      op: "gte"
+      value: 12
+  then:
+    subject: "patient"
+    predicate: "post_surgical_recovery_finding"
+    value: "post_surgery_bmd_all_sites_no_diff_nphpt_hphpt"
+    confidence: 0.8
+  evidence:
+    section: "4.4. The Impact of Parathyroidectomy on Bone Status"
+    quote: "We noticed a BMD increase at the femoral neck and not at the third distal\
+      \ radius in NPHPT [42], while post-parathyroidectomy BMD at all sites did not\
+      \ differ between hypercalcemic and normocalcemic subjects [43]."
+    line: "117"
+    cites:
+    - "ref_42"
+    - "ref_43"
+- id: "nphpt_urolithiasis_complication_prevalence"
   modality: "INFERENCE"
   priority: 20
-  then:
-    confidence: 0.92
-    predicate: "phpt_classification"
-    subject: "patient"
-    value: "normocalcemic_phpt"
+  intent: "assess_bone_status_nphpt"
   when:
     all:
-    - op: "lt"
-      param: "ionized_serum_calcium"
-      value: 1.31
-    - op: "gt"
-      param: "post_calcium_load_ionized_calcium"
-      value: 1.31
-    - op: "gt"
-      param: "post_calcium_load_pth"
-      value: 30
+    - param: "kidney_stones"
+      op: "eq"
+      value: true
     none:
-    - predicate: "secondary_hpt_excluded"
-      subject: "patient"
-      value: false
-- evidence:
-    quote: "PHPT: Serum iCa > 1.31 mmol/L and PTH > 30 pg/mL after Ca load testnPHPT:\
-      \ iCa < 1.31 mmol/L pre-test"
-    section: "Table 1"
-    line: "140"
-  id: "classify_hypercalcemic_phpt_via_calcium_load_test"
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_secondary_cause"
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_elevated_ionized_calcium"
+  then:
+    subject: "patient"
+    predicate: "bone_involvement_finding"
+    value: "urolithiasis_prevalence_14_to_18_pct_nphpt"
+    confidence: 0.85
+  evidence:
+    section: "4.5. Current Limits and Further Expansion"
+    quote: "Similar to PHPT, patients with NPHPT develop kidney stones with a prevalence\
+      \ of 14% to 18%."
+    line: "122"
+- id: "nphpt_kidney_stones_selection_bias_caveat"
   modality: "INFERENCE"
   priority: 20
-  then:
-    confidence: 0.92
-    predicate: "phpt_classification"
-    subject: "patient"
-    value: "hypercalcemic_phpt"
+  intent: "assess_bone_status_nphpt"
   when:
     all:
-    - op: "gte"
-      param: "ionized_serum_calcium"
-      value: 1.31
-    - op: "gt"
-      param: "post_calcium_load_ionized_calcium"
-      value: 1.31
-    - op: "gt"
-      param: "post_calcium_load_pth"
-      value: 30
+    - param: "kidney_stones"
+      op: "eq"
+      value: true
     none:
-    - predicate: "secondary_hpt_excluded"
-      subject: "patient"
-      value: false
-- evidence:
-    quote: "however, not all patients with normocalcemic variant are completely asymptomatic\
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_secondary_cause"
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_elevated_ionized_calcium"
+  then:
+    subject: "patient"
+    predicate: "bone_involvement_finding"
+    value: "kidney_stone_prevalence_may_reflect_screening_bias"
+    confidence: 0.8
+  evidence:
+    section: "4.5. Current Limits and Further Expansion"
+    quote: "The prevalence might however be influenced by the selection bias from\
+      \ diagnosing NPHPT following screening in patients with kidney stones"
+    line: "122"
+- id: "nphpt_cardiometabolic_comorbidity_assessment"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_bone_status_nphpt"
+  when:
+    all:
+    - param: "pth_level"
+      op: "gt"
+      value: 65.0
+    none:
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_secondary_cause"
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_elevated_ionized_calcium"
+  then:
+    subject: "patient"
+    predicate: "bone_involvement_finding"
+    value: "assess_hypertension_artery_stiffness_coronary_calcification"
+    confidence: 0.8
+  evidence:
+    section: "4.5. Current Limits and Further Expansion"
+    quote: "Another important topic (which is currently controversial and widely discussed)\
+      \ involves secondary hypertension, large artery stiffness, and coronary calcifications\
+      \ in PHPT; one patient may present anomalies in the bone and mineral status\
+      \ along with cardio-metabolic co-morbidities"
+    line: "124"
+- id: "metabolic_syndrome_more_common_nphpt_link_debatable"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_bone_status_nphpt"
+  when:
+    all:
+    - param: "pth_level"
+      op: "gt"
+      value: 65.0
+    none:
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_secondary_cause"
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_elevated_ionized_calcium"
+  then:
+    subject: "patient"
+    predicate: "bone_involvement_finding"
+    value: "metabolic_syndrome_more_common_direct_link_debatable"
+    confidence: 0.75
+  evidence:
+    section: "4.5. Current Limits and Further Expansion"
+    quote: "Metabolic syndrome is also a more common finding compared to in the general\
+      \ population, but a direct link is debatable"
+    line: "124"
+- id: "parathyroidectomy_cv_morbidity_uncertain_pathways"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "monitor_post_parathyroidectomy_bone_recovery"
+  when:
+    all:
+    - param: "post_parathyroidectomy"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "post_surgical_recovery_finding"
+    value: "cv_morbidity_reduction_possible_pathways_unclear"
+    confidence: 0.75
+  evidence:
+    section: "4.5. Current Limits and Further Expansion"
+    quote: "Parathyroidectomy may lower cardiovascular morbidity and mortality in\
+      \ a group of surgery candidates, but the pathogenic pathways are not yet clear"
+    line: "124"
+- id: "cardiovascular_risk_not_surgical_indication_phpt"
+  modality: "NORMATIVE"
+  priority: 18
+  intent: "route_management_pathway"
+  when:
+    none:
+    - subject: "patient"
+      predicate: "management_pathway"
+      value: "parathyroidectomy_indicated_osteoporosis"
+    - subject: "patient"
+      predicate: "management_pathway"
+      value: "parathyroidectomy_indicated_fragility_fracture"
+    - subject: "patient"
+      predicate: "management_pathway"
+      value: "parathyroidectomy_indicated_kidney_stones_older_guideline"
+  then:
+    subject: "patient"
+    predicate: "management_pathway"
+    value: "cardiovascular_risk_not_surgical_indication"
+    confidence: 0.95
+  evidence:
+    section: "4.5. Current Limits and Further Expansion"
+    quote: "Due to the limited and conflicting data, cardiovascular risk is not part\
+      \ of the surgical indications in PHPT"
+    line: "126"
+- id: "nphpt_may_lead_atherosclerosis_despite_milder_form"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_bone_status_nphpt"
+  when:
+    all:
+    - param: "pth_level"
+      op: "gt"
+      value: 65.0
+    none:
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_secondary_cause"
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_elevated_ionized_calcium"
+  then:
+    subject: "patient"
+    predicate: "bone_involvement_finding"
+    value: "nphpt_may_lead_atherosclerosis_despite_milder_disease"
+    confidence: 0.8
+  evidence:
+    section: "4.5. Current Limits and Further Expansion"
+    quote: "Even though NPHPT is considered a milder form of disease, there is evidence\
+      \ suggesting that NPHPT may also lead to atherosclerosis"
+    line: "126"
+- id: "pth_causes_cv_changes_via_vasodilation_and_hypertrophy"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_bone_status_nphpt"
+  when:
+    all:
+    - param: "pth_level"
+      op: "gt"
+      value: 65.0
+    none:
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_secondary_cause"
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_elevated_ionized_calcium"
+  then:
+    subject: "patient"
+    predicate: "bone_involvement_finding"
+    value: "pth_causes_cv_changes_independent_of_hypercalcemia"
+    confidence: 0.8
+  evidence:
+    section: "4.5. Current Limits and Further Expansion"
+    quote: "Cardiovascular changes might be caused, not only by hypercalcemia, but\
+      \ also by high PTH levels, considering that PTH may induce vasodilation, is\
+      \ associated with a positive ionotropic and chronotopic effect, and promotes\
+      \ hypertrophic growth of the cardiac myocytes"
+    line: "126"
+- id: "calcium_screening_gateway_osteoporosis_kidney_stones"
+  modality: "NORMATIVE"
+  priority: 18
+  intent: "diagnose_normocalcemic_phpt"
+  when:
+    any:
+    - param: "lumbar_t_score"
+      op: "lte"
+      value: -2.5
+    - param: "kidney_stones"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "calcium_pth_screening_indicated"
+    confidence: 0.95
+  evidence:
+    section: "5. Conclusions"
+    quote: "Given the wide spectrum of complications associated with PHPT due to the\
+      \ influence of high calcium and parathyroid hormone levels on bones and kidneys,\
+      \ calcium screening remains the key to an early diagnosis and proper management."
+    line: "129"
+- id: "mandatory_long_term_management_confirmed_nphpt_normal_calcium"
+  modality: "NORMATIVE"
+  priority: 18
+  intent: "long_term_surveillance_nphpt"
+  when:
+    all:
+    - param: "albumin_adjusted_calcium"
+      inRange: "normal"
+    - param: "pth_level"
+      op: "gt"
+      value: 65.0
+    none:
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_secondary_cause"
+  then:
+    subject: "patient"
+    predicate: "surveillance_schedule_recommendation"
+    value: "long_term_case_management_mandatory_despite_normal_calcium"
+    confidence: 0.95
+  evidence:
+    section: "Extracted Figure & Algorithm Captions / Figure 1"
+    quote: "not all patients with normocalcemic variant are completely asymptomatic\
       \ and awareness is needed under this specific circumstance, particularly with\
       \ respect to the long-term case management that is mandatory despite normal\
-      \ serum calcium levels [3,4,8,13]."
-    section: "Extracted Figure & Algorithm Captions"
+      \ serum calcium levels"
     line: "132"
-  id: "mandate_long_term_management_despite_normocalcemia"
+- id: "phosphate_assessment_required_mineral_metabolism_nphpt"
   modality: "NORMATIVE"
-  priority: 10
-  then:
-    confidence: 0.9
-    predicate: "management_recommendation"
-    subject: "patient"
-    value: "mandatory_long_term_case_management_despite_normocalcemia"
+  priority: 20
+  intent: "diagnose_normocalcemic_phpt"
   when:
     all:
-    - predicate: "phpt_classification"
-      subject: "patient"
-      value: "normocalcemic_phpt"
+    - param: "pth_level"
+      op: "gt"
+      value: 65
     none:
-    - predicate: "secondary_hpt_excluded"
-      subject: "patient"
-      value: false
-- evidence:
-    quote: "recent findings show similar osteoporosis and fracture occurrence, as\
-      \ well as an improvement in bone metabolism following parathyroidectomy, and\
-      \ argue for screening for this disease."
-    section: "Conclusion"
-    line: "129"
-  id: "workflow_screen_nphpt_in_osteoporosis_or_urolithiasis"
-  modality: "PROCEDURAL"
-  priority: 10
-  steps:
-  - action: "Measure intact serum PTH, albumin-adjusted total serum calcium, and ionized\
-      \ serum calcium to screen for normocalcemic primary hyperparathyroidism."
-    id: "screen_calcium_pth_panel"
-    inputs:
-    - "serum_pth"
-    - "albumin_adjusted_serum_calcium"
-    - "ionized_serum_calcium"
-    step: 1
-  - action: "Exclude secondary hyperparathyroidism by assessing serum 25-hydroxyvitamin\
-      \ D (> 30 ng/mL / 75 nmol/L), eGFR (> 60 mL/min/1.73 m2), 24-hour urinary calcium,\
-      \ intestinal malabsorption, and interfering medications."
-    dependsOn:
-    - "screen_calcium_pth_panel"
-    id: "exclude_secondary_hpt_causes"
-    inputs:
-    - "serum_25_oh_vitamin_d"
-    - "egfr"
-    - "urinary_calcium_24h"
-    - "malabsorption_present"
-    - "secondary_hpt_medication_use"
-    step: 2
-  - action: "Confirm persistent elevated PTH with normal albumin-adjusted and ionized\
-      \ calcium across at least 2 separate determinations, or perform a calcium load\
-      \ test (post-load ionized calcium > 1.31 mmol/L with PTH > 30 pg/mL) when indicated."
-    dependsOn:
-    - "exclude_secondary_hpt_causes"
-    id: "confirm_nphpt_biochemically"
-    inputs:
-    - "confirmatory_assay_count"
-    - "post_calcium_load_ionized_calcium"
-    - "post_calcium_load_pth"
-    outputs:
-    - "phpt_classification"
-    step: 3
-  trigger:
-    any:
-    - op: "lte"
-      param: "dxa_lowest_t_score"
-      value: -2.5
-    - op: "eq"
-      param: "fragility_fracture_history"
-      value: true
-    - op: "eq"
-      param: "urolithiasis_present"
-      value: true
-- evidence:
-    quote: "At 12 months:Lumbar spine—mean increaseN1: 3.6% (0.03 g/cm2, [0.018 to\
-      \ 0.042], p < 0.001)N2: 2.8% (0.024 g/cm2, [−0.016 to 0.063], p = 0.05)Femoral\
-      \ neck—mean increaseN1: 3.3% (0.022 g/cm2, [−0.004 to 0.0478], p < 0.001)N2:\
-      \ 4.2% (0.045 g/cm2, [−0.009 to 0.117], p < 0.001)"
-    section: "Table 9"
-    line: "248"
-  id: "workflow_post_parathyroidectomy_bmd_btm_monitoring"
-  modality: "PROCEDURAL"
-  priority: 10
-  steps:
-  - action: "Perform 12-month postoperative central DXA to assess expected BMD improvements\
-      \ at the lumbar spine (+2.8%, p = 0.05) and femoral neck (+4.2%, p < 0.001),\
-      \ noting that third distal radius BMD may not significantly improve."
-    id: "reassess_post_ptx_dxa_bmd"
-    inputs:
-    - "post_parathyroidectomy_months"
-    - "dxa_lowest_t_score"
-    step: 1
-  - action: "Measure bone turnover markers (osteocalcin, P1NP, and beta-CTX) at 12\
-      \ months post-parathyroidectomy to verify reduction and maintenance within the\
-      \ normal reference range."
-    dependsOn:
-    - "reassess_post_ptx_dxa_bmd"
-    id: "reassess_post_ptx_btm"
-    inputs:
-    - "serum_osteocalcin"
-    - "serum_p1np"
-    - "serum_beta_ctx"
-    step: 2
-  - action: "Continue long-term skeletal follow-up through 24 months, recognizing\
-      \ that additional lumbar spine BMD gains at 24 months were observed primarily\
-      \ in hypercalcemic PHPT rather than NPHPT."
-    dependsOn:
-    - "reassess_post_ptx_btm"
-    id: "plan_24_month_skeletal_surveillance"
-    outputs:
-    - "bone_status_classification"
-    step: 3
-  trigger:
-    all:
-    - op: "gte"
-      param: "post_parathyroidectomy_months"
-      value: 12
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_secondary_cause"
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_elevated_ionized_calcium"
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "serum_phosphorus_assessment_recommended_mineral_metabolism_panel"
+  evidence:
+    section: "4.2 Vitamin D Interplay in NPHPT"
+    quote: "Notably, with regard to mineral metabolism, we should also mention, not\
+      \ only the crossroads with calcium, PTH, and vitamin assays in NPHPT, but also\
+      \ the phosphate assessment, which is not always taken into account during the\
+      \ management of PHPT [85]."
+    cites:
+    - "ref_85"
+    line: "99"
