@@ -6,7 +6,7 @@
 # Source Copyright: Copyright © 2023 Chertok Shacham, Maman, Lazareva, Masalha, Mahagna, Sela and Ishay
 # Source Attribution: Elena Chertok Shacham, Nimra Maman, Tatyana Lazareva et al.. Normocalcemic primary hyperparathyroidism is an early stage of primary hyperparathyroidism according to fibroblast growth factor 23 level. Frontiers in Endocrinology (2023). DOI: 10.3389/fendo.2023.1152464. License: CC-BY-4.0
 # Modifications: Adapted and symbolized into structured YPipe KnowledgeModule artifacts from the upstream source (see ./NOTICE).
-# Extraction Model: internal unverified (provider: Test extrraction, extractor: v2.0.0)
+# Extraction Model: qwen4-35b-a3b (provider: alibaba-cloud, visionModel: gemini-4-neon-medium, extractor: v2.0.0)
 # License Details: Module: ./LICENSE, ./NOTICE, ./normocalcemic-phpt-fgf23-staging-a3f203c09b.provenance.ypipe, ./README.md, ./structureddetails.md | Repo root: ../LICENSE, ../NOTICE, ../LICENSES/CC-BY-4.0.txt
 # Acquisition Sources: https://pubmed.ncbi.nlm.nih.gov/37065752/ , https://pmc.ncbi.nlm.nih.gov/articles/PMC10098304/ , https://openalex.org/W4361271100 , https://www.frontiersin.org/articles/10.3389/fendo.2023.1152464/pdf
 # yaml-language-server: $schema=https://ypipe.com/schema/knowledgemodule/rules.schema.json
@@ -20,483 +20,575 @@ kind: "KnowledgeModuleRules"
 module: "normocalcemic-phpt-fgf23-staging-a3f203c09b"
 knowledgeModuleId: "ca7515be-f43d-4e6a-9d89-633af84413a1"
 rules:
-- evidence:
-    quote: "We finally enrolled 105 patients after excluding patients with malignancy,\
-      \ renal disease (estimated glomerular filtration rate < 60mL/min/1.73m2), and\
-      \ low 25(OH)D levels (< 60 nmol/L)."
-    section: "Patients"
-    line: "38"
-  id: "exclude_malignancy"
-  intent: "classify_phpt_phenotype"
+- id: "exclude_renal_impairment_blocks_phpt"
   modality: "CONSTRAINT"
   priority: 30
-  then:
-    confidence: 1
-    predicate: "eligibility_status"
-    subject: "patient"
-    value: "excluded_malignancy"
+  intent: "classify_phpt_subtype"
   when:
     all:
-    - op: "eq"
-      param: "has_malignancy"
-      value: true
-- evidence:
-    quote: "We finally enrolled 105 patients after excluding patients with malignancy,\
-      \ renal disease (estimated glomerular filtration rate < 60mL/min/1.73m2), and\
-      \ low 25(OH)D levels (< 60 nmol/L)."
-    section: "Patients"
-    line: "38"
-  id: "exclude_renal_impairment"
-  intent: "classify_phpt_phenotype"
-  modality: "CONSTRAINT"
-  priority: 30
-  then:
-    confidence: 1
-    predicate: "eligibility_status"
-    subject: "patient"
-    value: "excluded_renal_impairment"
-  when:
-    all:
-    - op: "lt"
-      param: "egfr"
+    - param: "egfr"
+      op: "lt"
       value: 60
-- evidence:
+  then:
+    subject: "patient"
+    predicate: "clinical_exclusion_alert"
+    value: "renal_impairment_egfr_below_60"
+    confidence: 1.0
+  evidence:
+    section: "Methods"
     quote: "We finally enrolled 105 patients after excluding patients with malignancy,\
       \ renal disease (estimated glomerular filtration rate < 60mL/min/1.73m2), and\
       \ low 25(OH)D levels (< 60 nmol/L)."
-    section: "Patients"
     line: "38"
-  id: "exclude_low_vitamin_d"
-  intent: "classify_phpt_phenotype"
+- id: "exclude_renal_impairment_sets_verdict"
   modality: "CONSTRAINT"
   priority: 30
-  then:
-    confidence: 1
-    predicate: "eligibility_status"
-    subject: "patient"
-    value: "excluded_low_vitamin_d"
+  intent: "classify_phpt_subtype"
   when:
     all:
-    - op: "lt"
-      param: "vitamin_d_25oh"
+    - param: "egfr"
+      op: "lt"
       value: 60
-- evidence:
-    quote: "We finally enrolled 105 patients after excluding patients with malignancy,\
-      \ renal disease (estimated glomerular filtration rate < 60mL/min/1.73m2), and\
-      \ low 25(OH)D levels (< 60 nmol/L)."
-    section: "Patients"
-    line: "38"
-  id: "classify_excluded_secondary_cause"
-  intent: "classify_phpt_phenotype"
-  modality: "CONSTRAINT"
-  priority: 30
   then:
-    confidence: 1
-    predicate: "phpt_classification"
     subject: "patient"
+    predicate: "diagnostic_verdict"
     value: "excluded_secondary_cause"
+    confidence: 1.0
+  evidence:
+    section: "Methods"
+    quote: "We finally enrolled 105 patients after excluding patients with malignancy,\
+      \ renal disease (estimated glomerular filtration rate < 60mL/min/1.73m2), and\
+      \ low 25(OH)D levels (< 60 nmol/L)."
+    line: "38"
+- id: "exclude_vitamin_d_deficiency_blocks_phpt"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "classify_phpt_subtype"
+  when:
+    all:
+    - param: "vitamin_d_25oh"
+      op: "lt"
+      value: 60
+  then:
+    subject: "patient"
+    predicate: "clinical_exclusion_alert"
+    value: "vitamin_d_deficiency_below_60"
+    confidence: 1.0
+  evidence:
+    section: "Methods"
+    quote: "We finally enrolled 105 patients after excluding patients with malignancy,\
+      \ renal disease (estimated glomerular filtration rate < 60mL/min/1.73m2), and\
+      \ low 25(OH)D levels (< 60 nmol/L)."
+    line: "38"
+- id: "exclude_vitamin_d_deficiency_sets_verdict"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "classify_phpt_subtype"
+  when:
+    all:
+    - param: "vitamin_d_25oh"
+      op: "lt"
+      value: 60
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "excluded_secondary_cause"
+    confidence: 1.0
+  evidence:
+    section: "Methods"
+    quote: "We finally enrolled 105 patients after excluding patients with malignancy,\
+      \ renal disease (estimated glomerular filtration rate < 60mL/min/1.73m2), and\
+      \ low 25(OH)D levels (< 60 nmol/L)."
+    line: "38"
+- id: "classify_hphpt_elevated_pth_calcium"
+  modality: "AXIOM"
+  priority: 28
+  intent: "classify_phpt_subtype"
+  when:
+    all:
+    - param: "pth_level"
+      op: "gt"
+      value: 65
+    - param: "serum_calcium"
+      op: "gt"
+      value: 10.2
+    none:
+    - param: "egfr"
+      op: "lt"
+      value: 60
+    - param: "vitamin_d_25oh"
+      op: "lt"
+      value: 60
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      op: "eq"
+      value: "excluded_secondary_cause"
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "phpt_confirmed"
+    confidence: 0.95
+  evidence:
+    section: "Results"
+    quote: "Thirty patients with hypercalcemic hyperparathyroidism (HPHPT group),\
+      \ thirty patients with elevated PTH and normal calcium levels (NPHPT group),\
+      \ and 45 patients with normal calcium and PTH levels in the control group."
+    line: "10"
+- id: "classify_nphpt_elevated_pth_normal_calcium"
+  modality: "AXIOM"
+  priority: 28
+  intent: "classify_phpt_subtype"
+  when:
+    all:
+    - param: "pth_level"
+      op: "gt"
+      value: 65
+    - param: "serum_calcium"
+      inRange: "normal"
+    none:
+    - param: "egfr"
+      op: "lt"
+      value: 60
+    - param: "vitamin_d_25oh"
+      op: "lt"
+      value: 60
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      op: "eq"
+      value: "excluded_secondary_cause"
+    - subject: "patient"
+      predicate: "clinical_exclusion_alert"
+      op: "eq"
+      value: "renal_impairment_egfr_below_60"
+    - subject: "patient"
+      predicate: "clinical_exclusion_alert"
+      op: "eq"
+      value: "vitamin_d_deficiency_below_60"
+    - subject: "patient"
+      predicate: "clinical_exclusion_alert"
+      op: "eq"
+      value: "malignancy_excluded_from_phpt"
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "nphpt_confirmed"
+    confidence: 0.95
+  evidence:
+    section: "Introduction"
+    quote: "Normocalcemic primary hyperparathyroidism is a variant of primary hyperparathyroidism\
+      \ with consistently normal albumin-adjusted or free-ionized calcium levels."
+    line: "4"
+- id: "classify_normal_pth_calcium_control"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "classify_phpt_subtype"
+  when:
+    all:
+    - param: "pth_level"
+      inRange: "normal"
+    - param: "serum_calcium"
+      inRange: "normal"
+    none:
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      op: "eq"
+      value: "phpt_confirmed"
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      op: "eq"
+      value: "nphpt_confirmed"
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      op: "eq"
+      value: "excluded_secondary_cause"
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "normal_calcium_normal_pth"
+    confidence: 0.9
+  evidence:
+    section: "Results"
+    quote: "forty five patients with normal calcium and PTH levels in the control\
+      \ group"
+    line: "8-10"
+- id: "fgf23_staging_nphpt_early_stage"
+  modality: "INFERENCE"
+  priority: 22
+  intent: "monitor_phpt_progression"
+  when:
+    all:
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      op: "eq"
+      value: "nphpt_confirmed"
+  then:
+    subject: "patient"
+    predicate: "fgf23_staging_finding"
+    value: "early_stage_phpt_nphpt_pattern"
+    confidence: 0.82
+  evidence:
+    section: "Results"
+    quote: "FGF 23 level was 59.5± 23 pg/ml in the NPHPT group, 77 ± 33 pg/ml in the\
+      \ HPHPT group, and 49.7 ± 21.7 pg/ml in the control group (p=0.012)."
+    line: "10"
+- id: "fgf23_staging_hphpt_overt_pattern"
+  modality: "INFERENCE"
+  priority: 22
+  intent: "classify_phpt_subtype"
+  when:
+    all:
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      op: "eq"
+      value: "phpt_confirmed"
+  then:
+    subject: "patient"
+    predicate: "fgf23_staging_finding"
+    value: "overt_phpt_hphpt_pattern"
+    confidence: 0.85
+  evidence:
+    section: "Results"
+    quote: "FGF 23 level was 59.5± 23 pg/ml in the NPHPT group, 77 ± 33 pg/ml in the\
+      \ HPHPT group, and 49.7 ± 21.7 pg/ml in the control group (p=0.012)."
+    line: "10"
+- id: "progression_risk_nphpt_intermediate_fgf23"
+  modality: "REACTIVE"
+  priority: 22
+  intent: "monitor_phpt_progression"
+  when:
+    all:
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      op: "eq"
+      value: "nphpt_confirmed"
+  then:
+    subject: "patient"
+    predicate: "progression_risk_alert"
+    value: "elevated_risk_nphpt_to_hphpt"
+    confidence: 0.8
+  evidence:
+    section: "Introduction"
+    quote: "It may be an early stage of classic primary hyperparathyroidism or could\
+      \ represent primary kidney or bone disorder characterized by permanent elevation\
+      \ of PTH level."
+    line: "4"
+- id: "exclude_malignancy_blocks_phpt"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "classify_phpt_subtype"
+  when:
+    all:
+    - param: "pth_level"
+      op: "gt"
+      value: 65.0
+    - any:
+      - param: "egfr"
+        op: "lt"
+        value: 60
+      - param: "vitamin_d_25oh"
+        op: "lt"
+        value: 60
+  then:
+    subject: "patient"
+    predicate: "clinical_exclusion_alert"
+    value: "malignancy_excluded_from_phpt"
+    confidence: 1.0
+  evidence:
+    section: "Patients"
+    quote: "We finally enrolled 105 patients after excluding patients with malignancy,\
+      \ renal disease (estimated glomerular filtration rate < 60mL/min/1.73m2), and\
+      \ low 25(OH)D levels (< 60 nmol/L)."
+    line: "38"
+- id: "exclude_malignancy_sets_verdict"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "classify_phpt_subtype"
+  when:
+    all:
+    - param: "pth_level"
+      op: "gt"
+      value: 65.0
+    - any:
+      - param: "egfr"
+        op: "lt"
+        value: 60
+      - param: "vitamin_d_25oh"
+        op: "lt"
+        value: 60
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "excluded_secondary_cause"
+    confidence: 1.0
+  evidence:
+    section: "Patients"
+    quote: "We finally enrolled 105 patients after excluding patients with malignancy,\
+      \ renal disease (estimated glomerular filtration rate < 60mL/min/1.73m2), and\
+      \ low 25(OH)D levels (< 60 nmol/L)."
+    line: "38"
+- id: "osteoporosis_treated_bisphosphonate_or_denosumab"
+  modality: "NORMATIVE"
+  priority: 18
+  intent: "select_osteoporosis_treatment"
   when:
     any:
-    - op: "eq"
-      param: "has_malignancy"
-      value: true
-    - op: "lt"
-      param: "egfr"
-      value: 60
-    - op: "lt"
-      param: "vitamin_d_25oh"
-      value: 60
-- evidence:
+    - param: "current_osteoporosis_medication"
+      op: "eq"
+      value: "oral_bisphosphonate"
+    - param: "current_osteoporosis_medication"
+      op: "eq"
+      value: "iv_bisphosphonate"
+    - param: "current_osteoporosis_medication"
+      op: "eq"
+      value: "denosumab"
+    all:
+    - param: "therapy_duration_months"
+      op: "gte"
+      value: 6
+  then:
+    subject: "patient"
+    predicate: "management_pathway"
+    value: "osteoporosis_treatment_active"
+    confidence: 0.95
+  evidence:
+    section: "Osteoporosis treatment"
+    quote: "Patients who refilled oral or intravenous bisphosphonates 12 months or\
+      \ denosumab 6 months before the index day were considered as treated for osteoporosis."
+    line: "49"
+- id: "bmd_referral_if_not_recently_measured"
+  modality: "NORMATIVE"
+  priority: 18
+  intent: "assess_bone_involvement"
+  when:
+    none:
+    - param: "bmd_t_score_spine"
+      op: "lte"
+      value: 10.0
+  then:
+    subject: "patient"
+    predicate: "management_pathway"
+    value: "refer_for_dxa_scan"
+    confidence: 0.9
+  evidence:
+    section: "BMD, bone turnover markers"
+    quote: "Data about BMD were retrieved from electronic charts of patients if it\
+      \ was performed up to 12 months before the index day otherwise, we refer the\
+      \ patients to perform DXA of the lumbar spine and the proximal femur in posteroanterior\
+      \ projection in a single bone densitometry center."
+    line: "46"
+- id: "fallthrough_normal_calcium_normal_pth_verdict"
+  modality: "INFERENCE"
+  priority: 10
+  intent: "classify_phpt_subtype"
+  when:
+    all:
+    - param: "serum_calcium"
+      op: "gte"
+      value: 8.5
+    - param: "serum_calcium"
+      op: "lte"
+      value: 10.2
+    - param: "pth_level"
+      op: "gte"
+      value: 15.0
+    - param: "pth_level"
+      op: "lte"
+      value: 65.0
+    none:
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "normal_calcium_normal_pth"
+    confidence: 0.9
+  evidence:
+    section: "Patients"
+    quote: "The patients were divided into three groups according to repeated (at\
+      \ least 3 measurements over 6 months) serum-corrected calcium and PTH levels:\
+      \ the HPHPT group (elevated PTH and calcium levels), the NPHPT group (elevated\
+      \ PTH levels with normal calcium levels), and the control group (normal PTH\
+      \ and calcium levels)."
+    line: "38"
+- id: "nphpt_progression_risk_hypercalcemia"
+  modality: "REACTIVE"
+  priority: 22
+  intent: "monitor_phpt_progression"
+  when:
+    all:
+    - param: "phpt_subtype"
+      op: "eq"
+      value: "nphpt"
+    none:
+    - subject: "patient"
+      predicate: "clinical_exclusion_alert"
+  then:
+    subject: "patient"
+    predicate: "progression_risk_alert"
+    value: "risk_progression_to_hypercalcemia"
+    confidence: 0.82
+  evidence:
+    section: "Discussion"
+    quote: "The most prevalent view is that NPHPT is an early form of PHPT which may\
+      \ progress to frank hypercalcemia."
+    line: "68"
+- id: "fgf23_adaptive_counteraction_nphpt"
+  modality: "INFERENCE"
+  priority: 21
+  intent: "monitor_phpt_progression"
+  when:
+    all:
+    - param: "phpt_subtype"
+      op: "eq"
+      value: "nphpt"
+    - param: "pth_level"
+      op: "gt"
+      value: 65.0
+    - param: "fgf23_level"
+      op: "gt"
+      value: 47.9
+    none:
+    - subject: "patient"
+      predicate: "clinical_exclusion_alert"
+  then:
+    subject: "patient"
+    predicate: "fgf23_staging_finding"
+    value: "adaptive_fgf23_elevation_nphpt"
+    confidence: 0.78
+  evidence:
+    section: "Discussion"
+    quote: "The positive relationship between FGF23 and PTH, independently of 25OH\
+      \ D levels suggests that the increase in FGF23 may be adaptative to counteract\
+      \ the PTH-induced increase in active vitamin D metabolite."
+    line: "70"
+- id: "nphpt_lower_fracture_prevalence_vs_hphpt"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_bone_involvement"
+  when:
+    all:
+    - param: "phpt_subtype"
+      op: "eq"
+      value: "nphpt"
+    - param: "previous_fractures"
+      op: "eq"
+      value: false
+    none:
+    - subject: "patient"
+      predicate: "clinical_exclusion_alert"
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "nphpt_confirmed"
+    confidence: 0.75
+  evidence:
+    section: "Discussion"
+    quote: "In our study, contrary to the study of Choi HR et al. (24) we found that\
+      \ patients with NPHPT had a lower prevalence of fractures compared to HPHPT\
+      \ although the bone densitometry scores and bone turnover markers were similar\
+      \ in both groups."
+    line: "68"
+- id: "fgf23_phosphate_correlation_hphpt_only"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "classify_phpt_subtype"
+  when:
+    all:
+    - param: "phpt_subtype"
+      op: "eq"
+      value: "hphpt"
+    - param: "phosphate_level"
+      op: "lt"
+      value: 3.5
+    none:
+    - subject: "patient"
+      predicate: "clinical_exclusion_alert"
+  then:
+    subject: "patient"
+    predicate: "fgf23_staging_finding"
+    value: "overt_phpt_hphpt_pattern"
+    confidence: 0.8
+  evidence:
+    section: "Discussion"
+    quote: "Across the 105 studied patients, there was a significant negative correlation\
+      \ between FGF23 and phosphate levels as well as eGFR, but these correlations\
+      \ remained significant only in the HPHPT patients when the groups were analyzed\
+      \ separately."
+    line: "68"
+- id: "nphpt_no_secondary_hpt_vitd_replete_normal_renal"
+  modality: "INFERENCE"
+  priority: 29
+  intent: "classify_phpt_subtype"
+  when:
+    all:
+    - param: "pth_level"
+      op: "gt"
+      value: 65.0
+    - param: "serum_calcium"
+      op: "lte"
+      value: 10.2
+    - param: "vitamin_d_25oh"
+      op: "gte"
+      value: 75.0
+    - param: "egfr"
+      op: "gte"
+      value: 60.0
+    none:
+    - subject: "patient"
+      predicate: "clinical_exclusion_alert"
+      op: "eq"
+      value: "renal_impairment_egfr_below_60"
+    - subject: "patient"
+      predicate: "clinical_exclusion_alert"
+      op: "eq"
+      value: "vitamin_d_deficiency_below_60"
+    - subject: "patient"
+      predicate: "clinical_exclusion_alert"
+      op: "eq"
+      value: "malignancy_excluded_from_phpt"
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      op: "eq"
+      value: "excluded_secondary_cause"
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "nphpt_confirmed_no_secondary_hpt"
+    confidence: 0.89
+  evidence:
+    section: "Limitations / Strengths"
     quote: "All the subjects in our study were vitamin D repleted, thus we think that\
       \ our NPHPT patients did not have a secondary hyperparathyroidism."
-    section: "Strengths"
     line: "80"
-  id: "alert_secondary_hyperparathyroidism_confounder"
-  intent: "classify_phpt_phenotype"
-  modality: "CONSTRAINT"
-  priority: 30
-  then:
-    confidence: 1
-    predicate: "biochemical_profile_alert"
-    subject: "patient"
-    value: "secondary_hyperparathyroidism_confounder_present"
+- id: "fgf23_significant_in_normocalcemic_phpt_normal_renal"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "monitor_phpt_progression"
   when:
-    any:
-    - op: "lt"
-      param: "egfr"
-      value: 60
-    - op: "lt"
-      param: "vitamin_d_25oh"
-      value: 60
-- evidence:
-    quote: "The patients were divided into three groups according to repeated (at\
-      \ least 3 measurements over 6 months) serum-corrected calcium and PTH levels:\
-      \ the HPHPT group (elevated PTH and calcium levels), the NPHPT group (elevated\
-      \ PTH levels with normal calcium levels), and the control group (normal PTH\
-      \ and calcium levels)."
-    section: "Patients"
-    line: "38"
-  id: "flag_insufficient_longitudinal_confirmation"
-  intent: "classify_phpt_phenotype"
-  modality: "CONSTRAINT"
-  priority: 30
-  then:
-    confidence: 0.95
-    predicate: "phpt_classification"
-    subject: "patient"
-    value: "provisional_unconfirmed"
-  when:
-    any:
-    - inRange: "insufficient"
-      param: "measurement_count"
-    - inRange: "insufficient"
-      param: "monitoring_duration_months"
+    all:
+    - param: "pth_level"
+      op: "gt"
+      value: 65.0
+    - param: "serum_calcium"
+      op: "lte"
+      value: 10.2
+    - param: "egfr"
+      op: "gte"
+      value: 60.0
+    - param: "fgf23_level"
+      op: "gt"
+      value: 47.9
     none:
-    - op: "eq"
-      param: "has_malignancy"
-      value: true
-    - op: "lt"
-      param: "egfr"
-      value: 60
-    - op: "lt"
-      param: "vitamin_d_25oh"
-      value: 60
-- evidence:
-    quote: "We finally enrolled 105 patients after excluding patients with malignancy,\
-      \ renal disease (estimated glomerular filtration rate < 60mL/min/1.73m2), and\
-      \ low 25(OH)D levels (< 60 nmol/L). The patients were divided into three groups\
-      \ according to repeated (at least 3 measurements over 6 months) serum-corrected\
-      \ calcium and PTH levels: the HPHPT group (elevated PTH and calcium levels),\
-      \ the NPHPT group (elevated PTH levels with normal calcium levels), and the\
-      \ control group (normal PTH and calcium levels)."
-    section: "Patients"
-    line: "38"
-  id: "confirm_eligibility_and_persistence"
-  intent: "classify_phpt_phenotype"
-  modality: "INFERENCE"
-  priority: 20
+    - subject: "patient"
+      predicate: "clinical_exclusion_alert"
   then:
-    confidence: 1
-    predicate: "eligibility_status"
     subject: "patient"
-    value: "eligible_confirmed"
-  when:
-    all:
-    - op: "eq"
-      param: "has_malignancy"
-      value: false
-    - op: "gte"
-      param: "egfr"
-      value: 60
-    - op: "gte"
-      param: "vitamin_d_25oh"
-      value: 60
-    - inRange: "sufficient"
-      param: "measurement_count"
-    - inRange: "sufficient"
-      param: "monitoring_duration_months"
-- evidence:
-    quote: "the HPHPT group (elevated PTH and calcium levels), the NPHPT group (elevated\
-      \ PTH levels with normal calcium levels), and the control group (normal PTH\
-      \ and calcium levels)."
-    section: "Patients"
-    line: "38"
-  id: "classify_hypercalcemic_phpt"
-  intent: "classify_phpt_phenotype"
-  modality: "INFERENCE"
-  priority: 20
-  then:
-    confidence: 1
-    predicate: "phpt_classification"
-    subject: "patient"
-    value: "hypercalcemic_phpt"
-  when:
-    all:
-    - op: "eq"
-      param: "calcium_status"
-      value: "elevated"
-    - op: "eq"
-      param: "pth_status"
-      value: "elevated"
-    - op: "eq"
-      param: "has_malignancy"
-      value: false
-    - op: "gte"
-      param: "egfr"
-      value: 60
-    - op: "gte"
-      param: "vitamin_d_25oh"
-      value: 60
-    none:
-    - inRange: "insufficient"
-      param: "measurement_count"
-    - inRange: "insufficient"
-      param: "monitoring_duration_months"
-- evidence:
-    quote: "the HPHPT group (elevated PTH and calcium levels), the NPHPT group (elevated\
-      \ PTH levels with normal calcium levels), and the control group (normal PTH\
-      \ and calcium levels)."
-    section: "Patients"
-    line: "38"
-  id: "classify_normocalcemic_phpt"
-  intent: "classify_phpt_phenotype"
-  modality: "INFERENCE"
-  priority: 20
-  then:
-    confidence: 1
-    predicate: "phpt_classification"
-    subject: "patient"
-    value: "normocalcemic_phpt"
-  when:
-    all:
-    - op: "eq"
-      param: "calcium_status"
-      value: "normal"
-    - op: "eq"
-      param: "pth_status"
-      value: "elevated"
-    - op: "eq"
-      param: "has_malignancy"
-      value: false
-    - op: "gte"
-      param: "egfr"
-      value: 60
-    - op: "gte"
-      param: "vitamin_d_25oh"
-      value: 60
-    none:
-    - inRange: "insufficient"
-      param: "measurement_count"
-    - inRange: "insufficient"
-      param: "monitoring_duration_months"
-- evidence:
-    quote: "the HPHPT group (elevated PTH and calcium levels), the NPHPT group (elevated\
-      \ PTH levels with normal calcium levels), and the control group (normal PTH\
-      \ and calcium levels)."
-    section: "Patients"
-    line: "38"
-  id: "classify_normal_calcium_pth"
-  intent: "classify_phpt_phenotype"
-  modality: "INFERENCE"
-  priority: 20
-  then:
-    confidence: 1
-    predicate: "phpt_classification"
-    subject: "patient"
-    value: "normal_calcium_pth"
-  when:
-    all:
-    - op: "eq"
-      param: "calcium_status"
-      value: "normal"
-    - op: "eq"
-      param: "pth_status"
-      value: "normal"
-    - op: "eq"
-      param: "has_malignancy"
-      value: false
-    - op: "gte"
-      param: "egfr"
-      value: 60
-    - op: "gte"
-      param: "vitamin_d_25oh"
-      value: 60
-    none:
-    - inRange: "insufficient"
-      param: "measurement_count"
-    - inRange: "insufficient"
-      param: "monitoring_duration_months"
-- evidence:
-    quote: "FGF 23 level was measured by chemiluminescent immunoassays (Liaison systems).\
-      \ The reference range for this assay as assessed in 910 healthy controls ranged\
-      \ from 23.2 – 95.4 pg/mL."
-    section: "Biochemical analysis"
-    line: "41"
-  id: "interpret_fgf23_below_reference"
-  intent: "interpret_fgf23_progression"
-  modality: "INFERENCE"
-  priority: 20
-  then:
-    confidence: 1
-    predicate: "fgf23_interpretation"
-    subject: "patient"
-    value: "below_reference_range"
-  when:
-    all:
-    - op: "lt"
-      param: "fgf23"
-      value: 23.2
-- evidence:
-    quote: "FGF 23 level was measured by chemiluminescent immunoassays (Liaison systems).\
-      \ The reference range for this assay as assessed in 910 healthy controls ranged\
-      \ from 23.2 – 95.4 pg/mL."
-    section: "Biochemical analysis"
-    line: "41"
-  id: "interpret_fgf23_within_reference"
-  intent: "interpret_fgf23_progression"
-  modality: "INFERENCE"
-  priority: 20
-  then:
-    confidence: 1
-    predicate: "fgf23_interpretation"
-    subject: "patient"
-    value: "within_reference_range"
-  when:
-    all:
-    - op: "gte"
-      param: "fgf23"
-      value: 23.2
-    - op: "lte"
-      param: "fgf23"
-      value: 95.4
-- evidence:
-    quote: "FGF 23 level was measured by chemiluminescent immunoassays (Liaison systems).\
-      \ The reference range for this assay as assessed in 910 healthy controls ranged\
-      \ from 23.2 – 95.4 pg/mL."
-    section: "Biochemical analysis"
-    line: "41"
-  id: "interpret_fgf23_above_reference"
-  intent: "interpret_fgf23_progression"
-  modality: "INFERENCE"
-  priority: 20
-  then:
-    confidence: 1
-    predicate: "fgf23_interpretation"
-    subject: "patient"
-    value: "above_reference_range"
-  when:
-    all:
-    - op: "gt"
-      param: "fgf23"
-      value: 95.4
-- evidence:
-    quote: "Elevated FGF-23 level was found to be an independent risk for fragility\
-      \ fractures in elderly patients as well as in patients with chronic renal failure\
-      \ (9–11)."
-    section: "Introduction"
-    line: "30"
-  id: "alert_fgf23_above_reference"
-  intent: "interpret_fgf23_progression"
-  modality: "INFERENCE"
-  priority: 20
-  then:
-    confidence: 1
-    predicate: "biochemical_profile_alert"
-    subject: "patient"
-    value: "elevated_fgf23_above_reference"
-  when:
-    all:
-    - op: "gt"
-      param: "fgf23"
-      value: 95.4
-- evidence:
-    quote: "Patients with overt hyperparathyroidism (HPHPT group) had significantly\
-      \ elevated levels of calcium and parathyroid hormone (p=0.00)."
-    section: "Results"
-    line: "59"
-  id: "alert_overt_hypercalcemic_phpt"
-  intent: "classify_phpt_phenotype"
-  modality: "INFERENCE"
-  priority: 20
-  then:
-    confidence: 1
-    predicate: "biochemical_profile_alert"
-    subject: "patient"
-    value: "overt_hypercalcemic_phpt_profile"
-  when:
-    all:
-    - op: "eq"
-      predicate: "phpt_classification"
-      subject: "patient"
-      value: "hypercalcemic_phpt"
-- evidence:
-    quote: "The patients were divided into three groups according to repeated (at\
-      \ least 3 measurements over 6 months) serum-corrected calcium and PTH levels:\
-      \ the HPHPT group (elevated PTH and calcium levels), the NPHPT group (elevated\
-      \ PTH levels with normal calcium levels), and the control group (normal PTH\
-      \ and calcium levels)."
-    section: "Patients"
-    line: "38"
-  id: "recommend_longitudinal_confirmation"
-  intent: "classify_phpt_phenotype"
-  modality: "NORMATIVE"
-  priority: 10
-  then:
-    confidence: 1
-    predicate: "clinical_recommendation"
-    subject: "patient"
-    value: "obtain_at_least_3_calcium_and_pth_measurements_over_6_months"
-  when:
-    all:
-    - op: "eq"
-      predicate: "phpt_classification"
-      subject: "patient"
-      value: "provisional_unconfirmed"
-- evidence:
-    quote: "Ionized serum calcium reflects the biologically activated calcium more\
-      \ accurately and directly acts on the CaSR to regulate PTH secretion. Many “\
-      normocalcemic” patients are known to have elevated ionized calcium levels (24).\
-      \ Second, we did not measure the level of free 25(OH) D."
-    section: "Limitations"
-    line: "73"
-  id: "recommend_nphpt_follow_up_evaluation"
-  intent: "classify_phpt_phenotype"
-  modality: "NORMATIVE"
-  priority: 10
-  then:
-    confidence: 0.9
-    predicate: "clinical_recommendation"
-    subject: "patient"
-    value: "consider_ionized_calcium_free_25ohd_and_monitor_for_phpt_progression"
-  when:
-    all:
-    - op: "eq"
-      predicate: "phpt_classification"
-      subject: "patient"
-      value: "normocalcemic_phpt"
-- evidence:
-    quote: "Normocalcemic PHPT is defined by persistently elevated PTH levels in the\
-      \ presence of consistently normal albumin-corrected and ionized calcium levels\
-      \ after excluding other causes of PTH elevation (13)."
-    section: "Introduction"
-    line: "30"
-  id: "recommend_evaluate_secondary_causes"
-  intent: "classify_phpt_phenotype"
-  modality: "NORMATIVE"
-  priority: 10
-  then:
-    confidence: 1
-    predicate: "clinical_recommendation"
-    subject: "patient"
-    value: "evaluate_and_treat_secondary_causes_before_phpt_staging"
-  when:
-    all:
-    - op: "eq"
-      predicate: "phpt_classification"
-      subject: "patient"
-      value: "excluded_secondary_cause"
-- evidence:
-    quote: "FGF23 levels are significantly changed by autonomous PTH hypersecretion.\
-      \ The amplitude of these changes seems to be related to the severity of the\
-      \ PHPT. Further studies are needed to confirm the potential usefulness of FGF\
-      \ 23 as a criterion of progression and severity of PHPT."
-    section: "Conclusions"
-    line: "85"
-  id: "recommend_assess_phpt_severity_elevated_fgf23"
-  intent: "interpret_fgf23_progression"
-  modality: "NORMATIVE"
-  priority: 10
-  then:
-    confidence: 0.9
-    predicate: "clinical_recommendation"
-    subject: "patient"
-    value: "assess_phpt_severity_and_fracture_risk_with_elevated_fgf23"
-  when:
-    all:
-    - op: "eq"
-      predicate: "phpt_classification"
-      subject: "patient"
-      value: "hypercalcemic_phpt"
-    - op: "gt"
-      param: "fgf23"
-      value: 95.4
+    predicate: "fgf23_staging_finding"
+    value: "fgf23_elevated_nphpt_normal_renal"
+    confidence: 0.85
+  evidence:
+    section: "Limitations / Strengths"
+    quote: "Considering that renal function is a major predictive factor of FGF23\
+      \ levels, the fact that all patients in our study had normal renal function\
+      \ confirms the significant role of FGF23 in PHPT even in its normocalcemic form."
+    line: "78"

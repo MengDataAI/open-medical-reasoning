@@ -1,10 +1,10 @@
 <!-- Risk & Liability: Automated neuro-symbolic symbolization provided "AS IS" FOR USE AT YOUR OWN RISK without warranty; not medical, legal, financial, or professional advice. | KnowledgeModuleID: ca7515be-f43d-4e6a-9d89-633af84413a1 | SPDX-FileCopyrightText: 2023 Elena Chertok Shacham, Nimra Maman, Tatyana Lazareva et al.. Normocalcemic primary hyperparathyroidism is an early stage of primary hyperparathyroidism according to fibroblast growth factor 23 level. Frontiers in Endocrinology (2023). DOI: 10.3389/fendo.2023.1152464. License: CC-BY-4.0 | SPDX-License-Identifier: CC-BY-4.0 | Source Attribution: Elena Chertok Shacham, Nimra Maman, Tatyana Lazareva et al.. Normocalcemic primary hyperparathyroidism is an early stage of primary hyperparathyroidism according to fibroblast growth factor 23 level. Frontiers in Endocrinology (2023). DOI: 10.3389/fendo.2023.1152464. License: CC-BY-4.0 | License Details: Module: ./LICENSE, ./NOTICE, ./normocalcemic-phpt-fgf23-staging-a3f203c09b.provenance.ypipe -->
 
-# FGF-23 Staging of Normocalcemic vs Hypercalcemic Primary Hyperparathyroidism (Chertok Shacham et al., 2023) — Neuro-Symbolic AI KnowledgeModule for YPipe
+# Normocalcemic Primary Hyperparathyroidism is an Early Stage of Primary Hyperparathyroidism According to Fibroblast Growth Factor 23 Level — Neuro-Symbolic AI KnowledgeModule for YPipe
 
-[![Run FGF-23 Staging of Normocalcemic vs Hypercalcemic Primary Hyperparathyroidism (Chertok Shacham et al., 2023) locally in YPipe](https://img.shields.io/badge/Run_Locally_in_YPipe-Launch_YAgent-0F62FE?style=for-the-badge&logo=rocket&logoColor=white)](https://ypipe.com/reasoning/?knowledgemodule=https://github.com/neurosymbolic-ai/open-medical-reasoning/blob/main/normocalcemic-phpt-fgf23-staging-a3f203c09b/normocalcemic-phpt-fgf23-staging-a3f203c09b.knowledgemodule.ypipe) [![FGF-23 Staging of Normocalcemic vs Hypercalcemic Primary Hyperparathyroidism (Chertok Shacham et al., 2023) — Study Detail Page on ypipe.com](https://img.shields.io/badge/Study_Detail_Page-ypipe.com%2Freasoning-1F2937?style=for-the-badge&logo=bookstack&logoColor=white)](https://ypipe.com/reasoning/open-medical-reasoning/normocalcemic-phpt-fgf23-staging-a3f203c09b/) [![Download YPipe Free for macOS, Windows, and Linux](https://img.shields.io/badge/Download_YPipe-macOS_%C2%B7_Win_%C2%B7_Linux-C7123A?style=for-the-badge&logo=download&logoColor=white)](https://ypipe.com/download)
+[![Run Normocalcemic Primary Hyperparathyroidism is an Early Stage of Primary Hyperparathyroidism According to Fibroblast Growth Factor 23 Level locally in YPipe](https://img.shields.io/badge/Run_Locally_in_YPipe-Launch_YAgent-0F62FE?style=for-the-badge&logo=rocket&logoColor=white)](https://ypipe.com/reasoning/?knowledgemodule=https://github.com/neurosymbolic-ai/open-medical-reasoning/blob/main/normocalcemic-phpt-fgf23-staging-a3f203c09b/normocalcemic-phpt-fgf23-staging-a3f203c09b.knowledgemodule.ypipe) [![Normocalcemic Primary Hyperparathyroidism is an Early Stage of Primary Hyperparathyroidism According to Fibroblast Growth Factor 23 Level — Study Detail Page on ypipe.com](https://img.shields.io/badge/Study_Detail_Page-ypipe.com%2Freasoning-1F2937?style=for-the-badge&logo=bookstack&logoColor=white)](https://ypipe.com/reasoning/open-medical-reasoning/normocalcemic-phpt-fgf23-staging-a3f203c09b/) [![Download YPipe Free for macOS, Windows, and Linux](https://img.shields.io/badge/Download_YPipe-macOS_%C2%B7_Win_%C2%B7_Linux-C7123A?style=for-the-badge&logo=download&logoColor=white)](https://ypipe.com/download)
 
-This repository directory contains the machine-verifiable **neuro-symbolic AI** symbolization of **FGF-23 Staging of Normocalcemic vs Hypercalcemic Primary Hyperparathyroidism (Chertok Shacham et al., 2023)** (_Frontiers in Endocrinology_, 2023, PMID: [37065752](https://pubmed.ncbi.nlm.nih.gov/37065752/), DOI: [10.3389/fendo.2023.1152464](https://doi.org/10.3389/fendo.2023.1152464)), packaged as an executable KnowledgeModule for **[YPipe](https://ypipe.com)** — **The Sovereign AI Platform**. Built for the **neuro-symbolic YPipe Manifold Engine**, this module combines local and on-premise **800M–32B** language models with deterministic symbolic rules, half-open parameter ranges, algebraic formulas, and RDF/SKOS ontology triples so domain thresholds execute with zero arithmetic or threshold hallucination.
+This repository directory contains the machine-verifiable **neuro-symbolic AI** symbolization of **Normocalcemic Primary Hyperparathyroidism is an Early Stage of Primary Hyperparathyroidism According to Fibroblast Growth Factor 23 Level** (_Frontiers in Endocrinology_, 2023, PMID: [37065752](https://pubmed.ncbi.nlm.nih.gov/37065752/), DOI: [10.3389/fendo.2023.1152464](https://doi.org/10.3389/fendo.2023.1152464)), packaged as an executable KnowledgeModule for **[YPipe](https://ypipe.com)** — **The Sovereign AI Platform**. Built for the **neuro-symbolic YPipe Manifold Engine**, this module combines local and on-premise **800M–32B** language models with deterministic symbolic rules, half-open parameter ranges, algebraic formulas, and RDF/SKOS ontology triples so domain thresholds execute with zero arithmetic or threshold hallucination.
 
 > [!CAUTION]
 > **USE AT YOUR OWN RISK — AUTOMATED NEURO-SYMBOLIC SYMBOLIZATION & NO MEDICAL, LEGAL, FINANCIAL, OR PROFESSIONAL ADVICE**
@@ -16,31 +16,31 @@ This repository directory contains the machine-verifiable **neuro-symbolic AI** 
 > [!NOTE]
 > **AI-Generated Content Notice:** All KnowledgeModules, symbolic rules, formulas, ontology triples, summaries, and documentation in this repository are **AI-generated** via automated symbolization of published medical studies and clinical guidelines. Always verify outputs against the authoritative primary publication.
 
-**KnowledgeModuleID:** `ca7515be-f43d-4e6a-9d89-633af84413a1` · **Slug:** `normocalcemic-phpt-fgf23-staging-a3f203c09b` · **Domain:** `medicine` · **Document Type:** `research_article` · **PMID:** [37065752](https://pubmed.ncbi.nlm.nih.gov/37065752/) · **DOI:** [10.3389/fendo.2023.1152464](https://doi.org/10.3389/fendo.2023.1152464) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `draft` · **Extracted:** `2026-12-12T11:35:02.466451185Z` (v2.0.0)
+**KnowledgeModuleID:** `ca7515be-f43d-4e6a-9d89-633af84413a1` · **Slug:** `normocalcemic-phpt-fgf23-staging-a3f203c09b` · **Domain:** `medicine` · **Document Type:** `research_article` · **PMID:** [37065752](https://pubmed.ncbi.nlm.nih.gov/37065752/) · **DOI:** [10.3389/fendo.2023.1152464](https://doi.org/10.3389/fendo.2023.1152464) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `draft` · **Extracted:** `2026-12-17T01:42:13.756956947Z` (v2.0.0)
 
-- **Classification Areas:** `endocrinology/hyperparathyroidism` · `endocrinology/mineral-metabolism` · `endocrinology/osteoporosis`
-- **Keywords:** `normocalcemic primary hyperparathyroidism` · `primary hyperparathyroidism` · `fibroblast growth factor 23` · `FGF-23` · `parathyroid hormone` · `albumin-corrected calcium` · `serum phosphate` · `25-hydroxyvitamin D` · `eGFR` · `urine calcium creatinine ratio` · `bone mineral density` · `osteoporosis`
+- **Classification Areas:** `endocrinology/hyperparathyroidism`
+- **Keywords:** `FGF-23` · `normocalcemic primary hyperparathyroidism` · `NPHPT` · `HPHPT` · `parathyroid hormone` · `serum calcium` · `phosphate` · `vitamin D` · `bone densitometry` · `osteoporosis` · `eGFR` · `urine calcium/creatinine ratio`
 
-> FGF-23 study in normocalcemic vs hypercalcemic PHPT (N=105): eGFR >= 60, 25(OH)D >= 60 nmol/L exclusions, and FGF-23 reference 23.2-95.4 pg/mL.
+> Study of 105 patients shows FGF-23 rises incrementally from control (47.9 pg/mL) through NPHPT (59.6 pg/mL) to HPHPT (77 pg/mL), supporting NPHPT as early-stage PHPT.
 
-Prospective observational study (N=105) comparing serum fibroblast growth factor 23 (FGF-23), calcium-phosphate homeostasis, bone turnover markers, and bone mineral density across hypercalcemic primary hyperparathyroidism (HPHPT), normocalcemic primary hyperparathyroidism (NPHPT), and normal calcium/PTH controls (NPTH). Demonstrates a stepwise increase in FGF-23 from controls to NPHPT to HPHPT alongside declining serum phosphate, supporting NPHPT as an early or milder stage of classic PHPT after excluding malignancy, CKD (eGFR < 60 mL/min/1.73m2), and low 25(OH)D (< 60 nmol/L).
+Prospective observational study comparing FGF-23 levels in 105 patients classified as hypercalcemic PHPT (HPHPT, n=30), normocalcemic PHPT (NPHPT, n=30), or controls with normal calcium and PTH (n=45). FGF-23 showed an incremental rise from control (47.9±22 pg/mL) through NPHPT (59.6±23.8 pg/mL) to HPHPT (77±33 pg/mL, p=0.000), supporting the hypothesis that NPHPT represents an early or milder form of classic PHPT. Patients were excluded if they had malignancy, eGFR<60 mL/min/1.73m², or 25(OH)D<60 nmol/L. Bone densitometry and turnover markers did not differ significantly between groups.
 
 ## Run & Reproduce Locally
 
 This neuro-symbolic AI study and its underlying knowledge module are indexed on the **[YPipe Reasoning Hub](https://ypipe.com/reasoning/open-medical-reasoning/normocalcemic-phpt-fgf23-staging-a3f203c09b/)**.
 
-- **Study Detail Page & Reasoning Trace:** Browse **[FGF-23 Staging of Normocalcemic vs Hypercalcemic Primary Hyperparathyroidism (Chertok Shacham et al., 2023) on ypipe.com/reasoning](https://ypipe.com/reasoning/open-medical-reasoning/normocalcemic-phpt-fgf23-staging-a3f203c09b/)** to inspect the hosted study overview, neuro-symbolic reasoning trace, and benchmark reproducibility notes.
-- **Direct Launch & Local Execution:** **[Run FGF-23 Staging of Normocalcemic vs Hypercalcemic Primary Hyperparathyroidism (Chertok Shacham et al., 2023) locally in YPipe / YAgent](https://ypipe.com/reasoning/?knowledgemodule=https://github.com/neurosymbolic-ai/open-medical-reasoning/blob/main/normocalcemic-phpt-fgf23-staging-a3f203c09b/normocalcemic-phpt-fgf23-staging-a3f203c09b.knowledgemodule.ypipe)** to pre-load and execute this module directly in the local YPipe desktop runtime (`llama.cpp` + deterministic symbolic verification) without sending data to external cloud APIs.
+- **Study Detail Page & Reasoning Trace:** Browse **[Normocalcemic Primary Hyperparathyroidism is an Early Stage of Primary Hyperparathyroidism According to Fibroblast Growth Factor 23 Level on ypipe.com/reasoning](https://ypipe.com/reasoning/open-medical-reasoning/normocalcemic-phpt-fgf23-staging-a3f203c09b/)** to inspect the hosted study overview, neuro-symbolic reasoning trace, and benchmark reproducibility notes.
+- **Direct Launch & Local Execution:** **[Run Normocalcemic Primary Hyperparathyroidism is an Early Stage of Primary Hyperparathyroidism According to Fibroblast Growth Factor 23 Level locally in YPipe / YAgent](https://ypipe.com/reasoning/?knowledgemodule=https://github.com/neurosymbolic-ai/open-medical-reasoning/blob/main/normocalcemic-phpt-fgf23-staging-a3f203c09b/normocalcemic-phpt-fgf23-staging-a3f203c09b.knowledgemodule.ypipe)** to pre-load and execute this module directly in the local YPipe desktop runtime (`llama.cpp` + deterministic symbolic verification) without sending data to external cloud APIs.
 - **Download YPipe (Free Community Edition):** Install **[YPipe for macOS, Windows, or Linux](https://ypipe.com/download)** to evaluate inputs 100% locally.
 - **Connect Claude, ChatGPT, Cursor & AI Agents (MCP):** Inspect `knowledgemodule: "normocalcemic-phpt-fgf23-staging-a3f203c09b"` via **[YPipe MCP Server (`https://ypipe.com/mcp`)](https://ypipe.com/mcp/)** (`ypipe_inspect_module`), and upgrade your `"ypipe"` MCP URL in-place to `http://127.0.0.1:12000/mcp` once YPipe is running locally for full deterministic `ypipe_evaluate` execution.
 
 ### Verification Summary
 
-- **Verification Gate:** **VERIFIED** (`6/6` simulation tests passed · `762` ontology triples · `19` symbolic rules)
+- **Verification Gate:** **VERIFIED** (`22/22` simulation tests passed · `1615` ontology triples · `21` symbolic rules)
 
 ## Neuro-Symbolic AI Execution in YPipe
 
-This KnowledgeModule encodes the diagnostic classification and biomarker progression framework from Chertok Shacham et al. (2023) comparing hypercalcemic PHPT, normocalcemic PHPT, and normal calcium/PTH controls. Deterministic rules enforce exclusion of malignancy, CKD (eGFR < 60 mL/min/1.73m2), and low 25(OH)D (< 60 nmol/L), verify longitudinal persistence (>= 3 measurements over >= 6 months), and interpret intact FGF-23 (Liaison reference 23.2-95.4 pg/mL) alongside phosphate and bone densitometry correlations.
+In 105 patients classified as HPHPT, NPHPT, or controls, FGF-23 levels increased stepwise (p=0.000) and correlated positively with PTH in both PHPT groups. No significant differences were found in eGFR, 25(OH)D, bone turnover markers, or BMD between groups. These findings support the concept that NPHPT represents an early or milder form of classic PHPT, with FGF-23 potentially serving as a severity marker.
 
 Unlike prompt-only RAG pipelines that approximate numeric cutoffs and multi-condition exclusions with token probabilities, **[YPipe](https://ypipe.com)** (*The Sovereign AI Platform*) executes this KnowledgeModule neuro-symbolically:
 
@@ -62,151 +62,168 @@ Download **[YPipe Free (macOS, Windows, Linux)](https://ypipe.com/download)** or
 
 Use these example prompts in **[YPipe](https://ypipe.com)** (`YAgent` or `SmartPipes`) with `normocalcemic-phpt-fgf23-staging-a3f203c09b.knowledgemodule.ypipe` loaded to test deterministic rule firing and verbatim source citations:
 
-### 1. Evaluate suspected NPHPT with FGF-23
+### 1. Classify Phpt Subtype
 
 ```text
-A 68-year-old woman has persistently elevated PTH (128 pg/mL) and normal albumin-corrected calcium (9.5 mg/dL) on 3 tests over 6 months, eGFR 79 mL/min/1.73m2, 25(OH)D 85 nmol/L, no malignancy, phosphate 3.4 mg/dL, and FGF-23 62 pg/mL. How should she be classified?
+Evaluate patient with serum calcium 17.6 mg/dL, pth level 75 pg/mL, fgf23 level 105.4 pg/mL.
 ```
 
-### 2. Rule out secondary hyperparathyroidism
+### 2. Assess Bone Involvement
 
 ```text
-A patient has elevated PTH (115 pg/mL) and normal calcium (9.3 mg/dL), but eGFR is 52 mL/min/1.73m2 and 25(OH)D is 45 nmol/L. Can normocalcemic primary hyperparathyroidism be diagnosed?
+Evaluate patient with bmd t score spine 4.5 T-score, bmd t score hip 4.5 T-score, ctx level 1 ng/mL.
 ```
 
-### 3. Compare HPHPT biochemical and FGF-23 profile
+### 3. Select Osteoporosis Treatment
 
 ```text
-A 70-year-old patient has elevated albumin-corrected calcium (11.0 mg/dL) and elevated PTH (168 pg/mL) over 8 months (4 measurements), eGFR 84 mL/min/1.73m2, 25(OH)D 89 nmol/L, phosphate 2.8 mg/dL, urine Ca/Cr ratio 0.26, and FGF-23 98 pg/mL. Interpret the phenotype and FGF-23 level.
+Evaluate patient with bmd t score spine 4.5 T-score, bmd t score hip 4.5 T-score, previous fractures present.
+```
+
+### 4. Monitor Phpt Progression
+
+```text
+Evaluate patient with fgf23 level 105.4 pg/mL, pth level 75 pg/mL, serum calcium 17.6 mg/dL.
 ```
 
 ## Diagnoses & Clinical Classifications
 
 | Condition / Classification | Role | Criteria & Threshold Summary | Key Parameters | Verified Codes |
 | --- | --- | --- | --- | --- |
-| **Normocalcemic Primary Hyperparathyroidism (NPHPT)** (`normocalcemic_primary_hyperparathyroidism`) | `primary` | Persistently elevated intact PTH with consistently normal albumin-corrected serum calcium across at least 3 measurements over 6 months, after excluding malignancy, renal impairment (eGFR < 60 mL/min/1.73m2), and low vitamin D (25(OH)D < 60 nmol/L). Associated with intermediate FGF-23 levels (mean 59.5-59.6 pg/mL) between controls and HPHPT. | `calcium_status`, `pth_status`, `egfr`, `vitamin_d_25oh`, `has_malignancy`, `measurement_count`, `monitoring_duration_months`, `fgf23` | — |
-| **Hypercalcemic Primary Hyperparathyroidism (HPHPT)** (`hypercalcemic_primary_hyperparathyroidism`) | `subtype` | Persistently elevated intact PTH and elevated albumin-corrected serum calcium across at least 3 measurements over 6 months after excluding secondary confounders. Characterized by the highest FGF-23 levels (mean 77 +/- 33 pg/mL), lowest serum phosphate (mean 2.9 +/- 0.6 mg/dL), and highest urine calcium/creatinine ratio (mean 0.25 +/- 0.19). | `calcium_status`, `pth_status`, `albumin_corrected_calcium`, `intact_pth`, `fgf23`, `serum_phosphate`, `urine_calcium_creatinine_ratio` | — |
-| **Normal Calcium and PTH Status (NPTH)** (`normal_calcium_pth_control`) | `target_state` | Normal albumin-corrected serum calcium and normal intact PTH with preserved renal function (eGFR >= 60 mL/min/1.73m2) and vitamin D repletion (25(OH)D >= 60 nmol/L). Exhibits baseline FGF-23 levels (mean 47.9-49.7 pg/mL) and highest serum phosphate (mean 3.8 +/- 0.5 mg/dL). | `calcium_status`, `pth_status`, `fgf23`, `serum_phosphate` | — |
-| **Secondary Hyperparathyroidism / Excluded Confounders** (`excluded_secondary_hyperparathyroidism`) | `differential_exclusion` | Presence of malignancy, chronic kidney disease (eGFR < 60 mL/min/1.73m2), or low 25-hydroxyvitamin D (< 60 nmol/L), which confound PTH and FGF-23 interpretation and must be excluded before diagnosing NPHPT or HPHPT. | `has_malignancy`, `egfr`, `vitamin_d_25oh` | — |
+| **Hypercalcemic Primary Hyperparathyroidism** (`hphpt`) | `subtype` | Elevated PTH and elevated albumin-adjusted serum calcium confirmed by at least 3 measurements over 6 months, after excluding malignancy, renal impairment (eGFR<60), and vitamin D deficiency (<60 nmol/L). | `serum_calcium`, `pth_level`, `fgf23_level`, `phosphate_level`, `egfr`, `vitamin_d_25oh` | `mesh:D049950` |
+| **Normocalcemic Primary Hyperparathyroidism** (`nphpt`) | `subtype` | Persistently elevated PTH with consistently normal albumin-adjusted or free-ionized calcium levels after excluding other causes of PTH elevation; interpreted as early stage of classic PHPT based on intermediate FGF-23 levels. | `serum_calcium`, `pth_level`, `fgf23_level`, `egfr`, `vitamin_d_25oh` | `mesh:D049950`, `sctid:190045361000119101` |
+| **Primary Hyperparathyroidism** (`primary_hyperparathyroidism`) | `primary` | Autonomous PTH hypersecretion manifesting as either hypercalcemic (HPHPT) or normocalcemic (NPHPT) form; FGF-23 levels incrementally rise from normal through NPHPT to HPHPT supporting disease continuum model. | `pth_level`, `serum_calcium`, `fgf23_level` | `mesh:D049950`, `wd:Q2919083`, `sctid:36348003`, `icd10:E21.0`, `wd:Q1344835` |
+| **Normal Calcium and PTH (Control State)** (`normal_calcium_normal_pth`) | `target_state` | Normal PTH and calcium levels on repeated measurements; serves as reference group for comparison with PHPT subtypes. | `serum_calcium`, `pth_level`, `fgf23_level` | — |
+| **Normocalcemic Primary Hyperparathyroidism as Early Stage of PHPT** (`nphpt_early_stage_phpt`) | `subtype` | NPHPT is classified as an early or milder form of classic PHPT based on incremental FGF-23 rise between normal controls, NPHPT, and HPHPT groups; supported by positive correlation between PTH and FGF-23 independent of 25(OH)D levels. | `fgf23_level`, `pth_level`, `serum_calcium` | — |
+| **Normal Calcium and PTH (Control Group)** (`normal_phpt_status`) | `target_state` | Normal PTH and normal albumin-adjusted calcium levels on repeated measurements over 6 months, after excluding secondary causes. | `serum_calcium`, `pth_level` | — |
+| **Active Malignancy** (`malignancy_exclusion`) | `differential_exclusion` | Exclusion criterion: active malignancy blocks PHPT classification due to potential humoral hypercalcemia or PTHrP-mediated paraneoplastic syndrome. | — | — |
+| **Renal Disease / CKD Stage 3b or Worse** (`renal_impairment_exclusion`) | `differential_exclusion` | Exclusion criterion: eGFR < 60 mL/min/1.73m² excludes patients because chronic kidney disease causes secondary hyperparathyroidism and alters FGF-23/phosphate homeostasis. | `egfr` | — |
+| **Vitamin D Deficiency** (`vitamin_d_deficiency_exclusion`) | `differential_exclusion` | Exclusion criterion: 25(OH)D < 60 nmol/L excludes patients because vitamin D deficiency causes secondary hyperparathyroidism confounding primary PHPT diagnosis. | `vitamin_d_25oh` | — |
+| **Vertebral Fragility Fracture** (`vertebral_fracture`) | `complication` | Previous vertebral fracture within 10 years; 9 cases reported among 105 study patients. | `previous_fractures`, `bmd_t_score_spine` | — |
+| **Hip Fragility Fracture** (`hip_fracture`) | `complication` | Previous hip fracture within 10 years; 5 cases reported among 105 study patients. | `previous_fractures` | — |
+| **Radius/Rib Fragility Fracture** (`peripheral_fracture`) | `complication` | Previous radius or rib fracture within 10 years; 23 cases reported among 105 study patients. | `previous_fractures` | — |
+| **Normocalcemic Primary Hyperparathyroidism as Early Stage of Classic PHPT** (`nphpt_as_early_phpt`) | `target_state` | Incremental rise in FGF23 levels across normal→NPHPT→HPHPT gradient; significant positive correlation between PTH and FGF23 in both NPHPT and HPHPT groups; FGF23 elevation in NPHPT significantly higher than controls but lower than HPHPT; supports notion that NPHPT represents an early or milder form of classic PHPT. | `fgf23_level`, `pth_level`, `serum_calcium` | — |
+| **NPHPT as Distinct Disease Entity (Alternative Hypothesis)** (`nphpt_distinct_entity_hypothesis`) | `differential_exclusion` | Per Choi HR et al., NPHPT could be a different disease entity, probably more severe compared to mild asymptomatic primary hyperparathyroidism; this study found NPHPT had lower prevalence of fractures compared to HPHPT despite similar bone densitometry scores and bone turnover markers. | `previous_fractures`, `bmd_t_score_spine` | — |
 
 ## Parameters, Ranges & Deterministic Formulas
 
 | Parameter | Type & Unit | Ranges / Enum / Formula | Description |
 | --- | --- | --- | --- |
-| `calcium_status` | string | Enum: `normal`, `elevated`, `low` | Qualitative classification of repeated albumin-corrected serum calcium measurements (normal vs elevated). |
-| `pth_status` | string | Enum: `normal`, `elevated`, `low` | Qualitative classification of repeated intact parathyroid hormone (PTH) measurements (normal vs elevated). |
-| `egfr` | number (mL/min/1.73m2) | `impaired`: [0.0, 60.0), `preserved`: [60.0, 200.0) | Estimated glomerular filtration rate calculated by the CKD-EPI equation (e.g., 84 mL/min/1.73m2). Values < 60 mL/min/1.73m2 indicate renal disease and exclude primary NPHPT/HPHPT classification. |
-| `vitamin_d_25oh` | number (nmol/L) | `low`: [0.0, 60.0), `replete`: [60.0, 500.0) | Serum 25-hydroxyvitamin D [25(OH)D] concentration measured by immunoassay (e.g., 87 nmol/L). Values < 60 nmol/L indicate vitamin D insufficiency/deficiency and exclude NPHPT classification. |
-| `has_malignancy` | boolean | — | Whether the patient has an active or confounding malignancy, which was an exclusion criterion in the study. |
-| `fgf23` | number (pg/mL) | `below_reference`: [0.0, 23.2), `within_reference`: [23.2, 95.4), `above_reference`: [95.4, 3000.0) | Serum intact fibroblast growth factor 23 (FGF-23) measured by Liaison chemiluminescent immunoassay (healthy reference range 23.2-95.4 pg/mL; study means: NPTH 47.9-49.7, NPHPT 59.5-59.6, HPHPT 77 pg/mL). |
-| `albumin_corrected_calcium` | number (mg/dL) | — | Albumin-adjusted serum calcium concentration (e.g., 9.5 mg/dL in NPHPT, 10.9 mg/dL in HPHPT, 9.4 mg/dL in controls). |
-| `intact_pth` | number (pg/mL) | — | Serum intact parathyroid hormone concentration measured by Advia Centaur XP immunoassay (e.g., 55 pg/mL in controls, 129 pg/mL in NPHPT, 164 pg/mL in HPHPT). |
-| `serum_phosphate` | number (mg/dL) | — | Serum inorganic phosphate concentration (e.g., 2.9 mg/dL in HPHPT, 3.4-3.5 mg/dL in NPHPT, 3.8 mg/dL in controls). Negatively correlates with FGF-23. |
-| `urine_calcium_creatinine_ratio` | number (mg/mg) | — | Spot urine calcium to creatinine ratio (e.g., 0.25 in HPHPT vs 0.14 in NPHPT and 0.15 in controls). |
-| `measurement_count` | number (count) | `insufficient`: [0.0, 3.0), `sufficient`: [3.0, 100.0) | Number of repeated serum-corrected calcium and PTH measurements obtained to verify persistence (study required at least 3 measurements). |
-| `monitoring_duration_months` | number (months) | `insufficient`: [0.0, 6.0), `sufficient`: [6.0, 240.0) | Duration in months over which repeated calcium and PTH measurements were confirmed (study required at least 6 months). |
-| `spine_t_score` | number (SD) | — | Lumbar spine DXA bone mineral density T-score (e.g., -1.9 in NPHPT, -1.7 in HPHPT, -2.3 in controls). Negatively correlates with FGF-23. |
-| `hip_t_score` | number (SD) | — | Proximal femur (hip) DXA bone mineral density T-score (e.g., -2.1 in NPHPT, -2.2 in HPHPT). |
-| `osteoporosis_therapy` | string | Enum: `none`, `bisphosphonate`, `denosumab`, `anabolic` | Recent osteoporosis pharmacotherapy status (oral/IV bisphosphonate within 12 months, denosumab within 6 months, or anabolic agents). |
+| `serum_calcium` | number (mg/dL) | `low`: [0.0, 8.5), `normal`: [8.5, 10.2), `elevated`: [10.2, 25.0) | Albumin-adjusted total serum calcium measured on index day at 9–11 a.m.; used to distinguish normocalcemic from hypercalcemic PHPT subtypes. |
+| `pth_level` | number (pg/mL) | `low`: [0.0, 15.0), `normal`: [15.0, 65.0), `elevated`: [65.0, 1000.0) | Intact parathyroid hormone concentration measured by Advia Centaur XP immunoassay; persistently elevated in both NPHPT and HPHPT. |
+| `fgf23_level` | number (pg/mL) | `deficient`: [0.0, 23.2), `reference_normal`: [23.2, 95.4), `elevated`: [95.4, 10000.0) | Fibroblast growth factor 23 measured by chemiluminescent immunoassay (Liaison systems); reference range 23.2–95.4 pg/mL assessed in 910 healthy controls. |
+| `phosphate_level` | number (mg/dL) | `low`: [0.0, 2.5), `normal`: [2.5, 4.5), `high`: [4.5, 20.0) | Serum inorganic phosphate concentration; lowest in HPHPT group (mean 2.9 mg/dL) compared to NPHPT (3.5 mg/dL) and controls (3.8 mg/dL). |
+| `vitamin_d_25oh` | number (nmol/L) | `deficient`: [0.0, 60.0), `insufficient`: [60.0, 75.0), `sufficient`: [75.0, 250.0) | 25-hydroxyvitamin D measured by Immunoassay system Advia Centaur XP (Siemens); deficiency threshold <60 nmol/L excludes patients from study. |
+| `egfr` | number (mL/min/1.73m²) | `impaired`: [0.0, 60.0), `normal`: [60.0, 200.0) | Estimated glomerular filtration rate calculated by CKD-EPI equation; eGFR<60 mL/min/1.73m² excludes patients due to secondary hyperparathyroidism risk. |
+| `bmd_t_score_spine` | number (T-score) | `osteoporosis`: [-10.0, -2.5), `osteopenia`: [-2.5, -1.0), `normal`: [-1.0, 10.0) | Bone mineral density T-score at lumbar spine by DXA; negative scale where osteoporosis ≤ -2.5, osteopenia [-2.5, -1.0), normal ≥ -1.0. |
+| `previous_fractures` | boolean | — | History of fragility fractures within 10 years prior to index day; reported in 28/105 patients overall. |
+| `current_osteoporosis_medication` | string | Enum: `none`, `oral_bisphosphonate`, `iv_bisphosphonate`, `denosumab`, `teriparatide`, `romosozumab` | Current pharmacologic treatment for osteoporosis classified by agent class and route. |
+| `phpt_subtype` | string | Enum: `hphpt`, `nphpt`, `normal_calcium_normal_pth` | Classification of primary hyperparathyroidism subtype based on repeated serum calcium and PTH measurements over at least 3 measurements across 6 months. |
+| `therapy_duration_months` | number (months) | — | Duration of current osteoporosis treatment in months prior to index day; bisphosphonates counted at ≥12 months refill, denosumab at ≥6 months refill. |
 
 ## Extracted Symbolic Rules & Evidence Provenance
 
-- **`exclude_malignancy`** (`CONSTRAINT`, priority `30`) → `eligibility_status = excluded_malignancy`
-  - _Section:_ Patients
+- **`exclude_renal_impairment_blocks_phpt`** (`CONSTRAINT`, priority `30`) → `clinical_exclusion_alert = renal_impairment_egfr_below_60`
+  - _Section:_ Methods
   > "We finally enrolled 105 patients after excluding patients with malignancy, renal disease (estimated glomerular filtration rate < 60mL/min/1.73m2), and low 25(OH)D levels (< 60 nmol/L)."
-- **`exclude_renal_impairment`** (`CONSTRAINT`, priority `30`) → `eligibility_status = excluded_renal_impairment`
-  - _Section:_ Patients
+- **`exclude_renal_impairment_sets_verdict`** (`CONSTRAINT`, priority `30`) → `diagnostic_verdict = excluded_secondary_cause`
+  - _Section:_ Methods
   > "We finally enrolled 105 patients after excluding patients with malignancy, renal disease (estimated glomerular filtration rate < 60mL/min/1.73m2), and low 25(OH)D levels (< 60 nmol/L)."
-- **`exclude_low_vitamin_d`** (`CONSTRAINT`, priority `30`) → `eligibility_status = excluded_low_vitamin_d`
-  - _Section:_ Patients
+- **`exclude_vitamin_d_deficiency_blocks_phpt`** (`CONSTRAINT`, priority `30`) → `clinical_exclusion_alert = vitamin_d_deficiency_below_60`
+  - _Section:_ Methods
   > "We finally enrolled 105 patients after excluding patients with malignancy, renal disease (estimated glomerular filtration rate < 60mL/min/1.73m2), and low 25(OH)D levels (< 60 nmol/L)."
-- **`classify_excluded_secondary_cause`** (`CONSTRAINT`, priority `30`) → `phpt_classification = excluded_secondary_cause`
-  - _Section:_ Patients
+- **`exclude_vitamin_d_deficiency_sets_verdict`** (`CONSTRAINT`, priority `30`) → `diagnostic_verdict = excluded_secondary_cause`
+  - _Section:_ Methods
   > "We finally enrolled 105 patients after excluding patients with malignancy, renal disease (estimated glomerular filtration rate < 60mL/min/1.73m2), and low 25(OH)D levels (< 60 nmol/L)."
-- **`alert_secondary_hyperparathyroidism_confounder`** (`CONSTRAINT`, priority `30`) → `biochemical_profile_alert = secondary_hyperparathyroidism_confounder_present`
-  - _Section:_ Strengths
-  > "All the subjects in our study were vitamin D repleted, thus we think that our NPHPT patients did not have a secondary hyperparathyroidism."
-- **`flag_insufficient_longitudinal_confirmation`** (`CONSTRAINT`, priority `30`) → `phpt_classification = provisional_unconfirmed`
-  - _Section:_ Patients
-  > "The patients were divided into three groups according to repeated (at least 3 measurements over 6 months) serum-corrected calcium and PTH levels: the HPHPT group (elevated PTH and calcium levels), the NPHPT group (elevated PTH levels with normal calcium levels), and the control group (normal PTH and calcium levels)."
-- **`confirm_eligibility_and_persistence`** (`INFERENCE`, priority `20`) → `eligibility_status = eligible_confirmed`
-  - _Section:_ Patients
-  > "We finally enrolled 105 patients after excluding patients with malignancy, renal disease (estimated glomerular filtration rate < 60mL/min/1.73m2), and low 25(OH)D levels (< 60 nmol/L). The patients were divided into three groups according to repeated (at least 3 measurements over 6 months) serum-corrected calcium and PTH levels: the HPHPT group (elevated PTH and calcium levels), the NPHPT group (elevated PTH levels with normal calcium levels), and the control group (normal PTH and calcium levels)."
-- **`classify_hypercalcemic_phpt`** (`INFERENCE`, priority `20`) → `phpt_classification = hypercalcemic_phpt`
-  - _Section:_ Patients
-  > "the HPHPT group (elevated PTH and calcium levels), the NPHPT group (elevated PTH levels with normal calcium levels), and the control group (normal PTH and calcium levels)."
-- **`classify_normocalcemic_phpt`** (`INFERENCE`, priority `20`) → `phpt_classification = normocalcemic_phpt`
-  - _Section:_ Patients
-  > "the HPHPT group (elevated PTH and calcium levels), the NPHPT group (elevated PTH levels with normal calcium levels), and the control group (normal PTH and calcium levels)."
-- **`classify_normal_calcium_pth`** (`INFERENCE`, priority `20`) → `phpt_classification = normal_calcium_pth`
-  - _Section:_ Patients
-  > "the HPHPT group (elevated PTH and calcium levels), the NPHPT group (elevated PTH levels with normal calcium levels), and the control group (normal PTH and calcium levels)."
-- **`interpret_fgf23_below_reference`** (`INFERENCE`, priority `20`) → `fgf23_interpretation = below_reference_range`
-  - _Section:_ Biochemical analysis
-  > "FGF 23 level was measured by chemiluminescent immunoassays (Liaison systems). The reference range for this assay as assessed in 910 healthy controls ranged from 23.2 – 95.4 pg/mL."
-- **`interpret_fgf23_within_reference`** (`INFERENCE`, priority `20`) → `fgf23_interpretation = within_reference_range`
-  - _Section:_ Biochemical analysis
-  > "FGF 23 level was measured by chemiluminescent immunoassays (Liaison systems). The reference range for this assay as assessed in 910 healthy controls ranged from 23.2 – 95.4 pg/mL."
-- **`interpret_fgf23_above_reference`** (`INFERENCE`, priority `20`) → `fgf23_interpretation = above_reference_range`
-  - _Section:_ Biochemical analysis
-  > "FGF 23 level was measured by chemiluminescent immunoassays (Liaison systems). The reference range for this assay as assessed in 910 healthy controls ranged from 23.2 – 95.4 pg/mL."
-- **`alert_fgf23_above_reference`** (`INFERENCE`, priority `20`) → `biochemical_profile_alert = elevated_fgf23_above_reference`
-  - _Section:_ Introduction
-  > "Elevated FGF-23 level was found to be an independent risk for fragility fractures in elderly patients as well as in patients with chronic renal failure (9–11)."
-- **`alert_overt_hypercalcemic_phpt`** (`INFERENCE`, priority `20`) → `biochemical_profile_alert = overt_hypercalcemic_phpt_profile`
+- **`classify_hphpt_elevated_pth_calcium`** (`AXIOM`, priority `28`) → `diagnostic_verdict = phpt_confirmed`
   - _Section:_ Results
-  > "Patients with overt hyperparathyroidism (HPHPT group) had significantly elevated levels of calcium and parathyroid hormone (p=0.00)."
-- **`recommend_longitudinal_confirmation`** (`NORMATIVE`, priority `10`) → `clinical_recommendation = obtain_at_least_3_calcium_and_pth_measurements_over_6_months`
+  > "Thirty patients with hypercalcemic hyperparathyroidism (HPHPT group), thirty patients with elevated PTH and normal calcium levels (NPHPT group), and 45 patients with normal calcium and PTH levels in the control group."
+- **`classify_nphpt_elevated_pth_normal_calcium`** (`AXIOM`, priority `28`) → `diagnostic_verdict = nphpt_confirmed`
+  - _Section:_ Introduction
+  > "Normocalcemic primary hyperparathyroidism is a variant of primary hyperparathyroidism with consistently normal albumin-adjusted or free-ionized calcium levels."
+- **`classify_normal_pth_calcium_control`** (`INFERENCE`, priority `20`) → `diagnostic_verdict = normal_calcium_normal_pth`
+  - _Section:_ Results
+  > "forty five patients with normal calcium and PTH levels in the control group"
+- **`fgf23_staging_nphpt_early_stage`** (`INFERENCE`, priority `22`) → `fgf23_staging_finding = early_stage_phpt_nphpt_pattern`
+  - _Section:_ Results
+  > "FGF 23 level was 59.5± 23 pg/ml in the NPHPT group, 77 ± 33 pg/ml in the HPHPT group, and 49.7 ± 21.7 pg/ml in the control group (p=0.012)."
+- **`fgf23_staging_hphpt_overt_pattern`** (`INFERENCE`, priority `22`) → `fgf23_staging_finding = overt_phpt_hphpt_pattern`
+  - _Section:_ Results
+  > "FGF 23 level was 59.5± 23 pg/ml in the NPHPT group, 77 ± 33 pg/ml in the HPHPT group, and 49.7 ± 21.7 pg/ml in the control group (p=0.012)."
+- **`progression_risk_nphpt_intermediate_fgf23`** (`REACTIVE`, priority `22`) → `progression_risk_alert = elevated_risk_nphpt_to_hphpt`
+  - _Section:_ Introduction
+  > "It may be an early stage of classic primary hyperparathyroidism or could represent primary kidney or bone disorder characterized by permanent elevation of PTH level."
+- **`exclude_malignancy_blocks_phpt`** (`CONSTRAINT`, priority `30`) → `clinical_exclusion_alert = malignancy_excluded_from_phpt`
+  - _Section:_ Patients
+  > "We finally enrolled 105 patients after excluding patients with malignancy, renal disease (estimated glomerular filtration rate < 60mL/min/1.73m2), and low 25(OH)D levels (< 60 nmol/L)."
+- **`exclude_malignancy_sets_verdict`** (`CONSTRAINT`, priority `30`) → `diagnostic_verdict = excluded_secondary_cause`
+  - _Section:_ Patients
+  > "We finally enrolled 105 patients after excluding patients with malignancy, renal disease (estimated glomerular filtration rate < 60mL/min/1.73m2), and low 25(OH)D levels (< 60 nmol/L)."
+- **`osteoporosis_treated_bisphosphonate_or_denosumab`** (`NORMATIVE`, priority `18`) → `management_pathway = osteoporosis_treatment_active`
+  - _Section:_ Osteoporosis treatment
+  > "Patients who refilled oral or intravenous bisphosphonates 12 months or denosumab 6 months before the index day were considered as treated for osteoporosis."
+- **`bmd_referral_if_not_recently_measured`** (`NORMATIVE`, priority `18`) → `management_pathway = refer_for_dxa_scan`
+  - _Section:_ BMD, bone turnover markers
+  > "Data about BMD were retrieved from electronic charts of patients if it was performed up to 12 months before the index day otherwise, we refer the patients to perform DXA of the lumbar spine and the proximal femur in posteroanterior projection in a single bone densitometry center."
+- **`fallthrough_normal_calcium_normal_pth_verdict`** (`INFERENCE`, priority `10`) → `diagnostic_verdict = normal_calcium_normal_pth`
   - _Section:_ Patients
   > "The patients were divided into three groups according to repeated (at least 3 measurements over 6 months) serum-corrected calcium and PTH levels: the HPHPT group (elevated PTH and calcium levels), the NPHPT group (elevated PTH levels with normal calcium levels), and the control group (normal PTH and calcium levels)."
-- **`recommend_nphpt_follow_up_evaluation`** (`NORMATIVE`, priority `10`) → `clinical_recommendation = consider_ionized_calcium_free_25ohd_and_monitor_for_phpt_progression`
-  - _Section:_ Limitations
-  > "Ionized serum calcium reflects the biologically activated calcium more accurately and directly acts on the CaSR to regulate PTH secretion. Many “normocalcemic” patients are known to have elevated ionized calcium levels (24). Second, we did not measure the level of free 25(OH) D."
-- **`recommend_evaluate_secondary_causes`** (`NORMATIVE`, priority `10`) → `clinical_recommendation = evaluate_and_treat_secondary_causes_before_phpt_staging`
-  - _Section:_ Introduction
-  > "Normocalcemic PHPT is defined by persistently elevated PTH levels in the presence of consistently normal albumin-corrected and ionized calcium levels after excluding other causes of PTH elevation (13)."
-- **`recommend_assess_phpt_severity_elevated_fgf23`** (`NORMATIVE`, priority `10`) → `clinical_recommendation = assess_phpt_severity_and_fracture_risk_with_elevated_fgf23`
-  - _Section:_ Conclusions
-  > "FGF23 levels are significantly changed by autonomous PTH hypersecretion. The amplitude of these changes seems to be related to the severity of the PHPT. Further studies are needed to confirm the potential usefulness of FGF 23 as a criterion of progression and severity of PHPT."
+- **`nphpt_progression_risk_hypercalcemia`** (`REACTIVE`, priority `22`) → `progression_risk_alert = risk_progression_to_hypercalcemia`
+  - _Section:_ Discussion
+  > "The most prevalent view is that NPHPT is an early form of PHPT which may progress to frank hypercalcemia."
+- **`fgf23_adaptive_counteraction_nphpt`** (`INFERENCE`, priority `21`) → `fgf23_staging_finding = adaptive_fgf23_elevation_nphpt`
+  - _Section:_ Discussion
+  > "The positive relationship between FGF23 and PTH, independently of 25OH D levels suggests that the increase in FGF23 may be adaptative to counteract the PTH-induced increase in active vitamin D metabolite."
+- **`nphpt_lower_fracture_prevalence_vs_hphpt`** (`INFERENCE`, priority `20`) → `diagnostic_verdict = nphpt_confirmed`
+  - _Section:_ Discussion
+  > "In our study, contrary to the study of Choi HR et al. (24) we found that patients with NPHPT had a lower prevalence of fractures compared to HPHPT although the bone densitometry scores and bone turnover markers were similar in both groups."
+- **`fgf23_phosphate_correlation_hphpt_only`** (`INFERENCE`, priority `20`) → `fgf23_staging_finding = overt_phpt_hphpt_pattern`
+  - _Section:_ Discussion
+  > "Across the 105 studied patients, there was a significant negative correlation between FGF23 and phosphate levels as well as eGFR, but these correlations remained significant only in the HPHPT patients when the groups were analyzed separately."
+- **`nphpt_no_secondary_hpt_vitd_replete_normal_renal`** (`INFERENCE`, priority `29`) → `diagnostic_verdict = nphpt_confirmed_no_secondary_hpt`
+  - _Section:_ Limitations / Strengths
+  > "All the subjects in our study were vitamin D repleted, thus we think that our NPHPT patients did not have a secondary hyperparathyroidism."
+- **`fgf23_significant_in_normocalcemic_phpt_normal_renal`** (`INFERENCE`, priority `20`) → `fgf23_staging_finding = fgf23_elevated_nphpt_normal_renal`
+  - _Section:_ Limitations / Strengths
+  > "Considering that renal function is a major predictive factor of FGF23 levels, the fact that all patients in our study had normal renal function confirms the significant role of FGF23 in PHPT even in its normocalcemic form."
 
 ## Ontology, Taxonomies & Grounded Concepts
 
 ### Domain Taxonomies (`yp:DomainTaxonomy`)
 
-- **`medicine`** (parent: `medical`) · `schema:MedicalSpecialty` — Clinical medicine encompassing internal medicine, endocrinology, and metabolic bone and mineral disorders.
-- **`medical:endocrinology`** (parent: `medical`) · `schema:MedicalSpecialty` — Endocrine and metabolic disorders including parathyroid hormone regulation, calcium-phosphate homeostasis, and metabolic bone disease.
-- **`medical:nephrology`** (parent: `medical`) · `schema:MedicalSpecialty` — Renal physiology and kidney disease, including glomerular filtration rate and renal tubular calcium and phosphate handling.
-- **`medical:parathyroid_disorders`** (parent: `medical:endocrinology`) · `schema:MedicalCondition` — Disorders of parathyroid hormone secretion including normocalcemic and hypercalcemic primary hyperparathyroidism and secondary hyperparathyroidism.
+- **`endocrinology`** (parent: `medical`) · `schema:MedicalSpecialty` — Medical specialty dealing with hormonal disorders including parathyroid disease, calcium and phosphate metabolism, and bone metabolic disorders.
+- **`medical:endocrinology`** (parent: `medical`) · `schema:MedicalSpecialty` — Branch of medicine dealing with hormonal glands, metabolism, and endocrine disorders including hyperparathyroidism.
+- **`medical:bone_health`** (parent: `medical`) · `schema:MedicalSpecialty` — Sub-specialty addressing bone mineral density, osteoporosis, fracture risk, and bone metabolism.
 
-### Grounded Entities (Top 25 of 47)
+### Grounded Entities (Top 25 of 105)
 
 | Entity ID | Label | Broader (`skos:broader`) | Verified External Codes / Links |
 | --- | --- | --- | --- |
-| `hyperparathyroidism` | Hyperparathyroidism | — | `mesh:D006961`, `sctid:66999008`, `icd10:E21.3`, `wd:Q1344835` |
-| `primary_hyperparathyroidism` | Primary Hyperparathyroidism | `hyperparathyroidism` | `mesh:D049950`, `sctid:36348003`, `icd10:E21.0`, `wd:Q2919083` |
-| `normocalcemic_primary_hyperparathyroidism` | Normocalcemic Primary Hyperparathyroidism | `primary_hyperparathyroidism` | `sctid:190045361000119101` |
-| `hypercalcemic_primary_hyperparathyroidism` | Hypercalcemic Primary Hyperparathyroidism | `primary_hyperparathyroidism` | — |
-| `normal_calcium_and_pth` | Normal Calcium and PTH | — | `wd:Q100725722` |
-| `secondary_hyperparathyroidism` | Secondary Hyperparathyroidism | `hyperparathyroidism` | `mesh:D006962`, `icd10:E21.1`, `sctid:91478007`, `wd:Q3622611` |
-| `hypercalcemia` | Hypercalcemia | — | `mesh:D006934`, `sctid:66931009`, `icd10:E83.52`, `wd:Q1474877` |
-| `osteoporosis` | Osteoporosis | — | `mesh:D010024`, `sctid:64859006`, `wd:Q165328` |
-| `fragility_fracture` | Fragility Fracture | — | — |
-| `chronic_kidney_disease` | Chronic Kidney Disease | — | `mesh:D051436`, `sctid:709044004`, `icd10:N18.9`, `wd:Q736715` |
-| `malignancy` | Malignancy | — | `wd:Q1483951` |
-| `vitamin_d_deficiency` | Vitamin D Deficiency | — | `mesh:D014808`, `icd10:E55`, `sctid:34713006`, `wd:Q4138762` |
-| `hereditary_hypophosphatemic_rickets` | Hereditary Hypophosphatemic Rickets | — | `wd:Q54945704` |
-| `tumor_induced_osteomalacia` | Tumor-Induced Osteomalacia | — | `wd:Q7852667` |
-| `fibroblast_growth_factor_23` | Fibroblast Growth Factor-23 | — | `mesh:D000089703`, `sctid:709148004`, `wd:Q14897899` |
-| `parathyroid_hormone` | Parathyroid Hormone | — | `mesh:D010281`, `sctid:4076007`, `wd:Q202476` |
-| `serum_calcium` | Serum Calcium | — | `mesh:D002118`, `sctid:166700005`, `wd:Q21028902` |
-| `serum_phosphate` | Serum Phosphate | — | `sctid:259296007` |
-| `vitamin_d` | Vitamin D | — | `mesh:D014807`, `sctid:1758321000168109`, `wd:Q175621` |
-| `vitamin_d_25oh` | 25-Hydroxyvitamin D | `vitamin_d` | `mesh:D002112`, `sctid:707053000` |
-| `calcitriol` | Calcitriol (1,25-Dihydroxyvitamin D) | `vitamin_d` | `sctid:259333003` |
-| `estimated_glomerular_filtration_rate` | Estimated Glomerular Filtration Rate | — | `wd:Q108377937` |
-| `creatinine` | Creatinine | — | `sctid:15373003`, `wd:Q426660` |
-| `urine_calcium_creatinine_ratio` | Urine Calcium/Creatinine Ratio | — | — |
-| `bone_turnover_marker` | Bone Turnover Marker | — | — |
+| `serum_calcium` | Albumin-Adjusted Serum Calcium | `biomarker` | `mesh:D002118` |
+| `pth_level` | Intact Parathyroid Hormone Level | `biomarker` | `mesh:D010281`, `wd:Q202476` |
+| `fgf23_level` | FGF-23 Level | `biomarker` | `mesh:D000089703`, `wd:Q14901305` |
+| `phosphate_level` | Serum Inorganic Phosphate | `biomarker` | `sctid:166703007` |
+| `vitamin_d_25oh` | 25-Hydroxyvitamin D | `biomarker` | `mesh:D002112`, `mesh:D014807`, `sctid:707053000`, `wd:Q141504366` |
+| `egfr` | Estimated Glomerular Filtration Rate | `biomarker` | `wd:Q424401` |
+| `ctx_level` | C-Terminal Telopeptide Type I Collagen | `bone_turnover_marker` | `sctid:1222604002`, `wd:Q2602467` |
+| `p1np_level` | Procollagen Type 1 N-Terminal Propeptide | `bone_turnover_marker` | — |
+| `bmd_t_score_spine` | BMD T-Score Lumbar Spine | `densitometry_measure` | — |
+| `bmd_t_score_hip` | BMD T-Score Hip | `densitometry_measure` | — |
+| `hphpt` | Hypercalcemic Primary Hyperparathyroidism | `primary_hyperparathyroidism` | `mesh:D049950` |
+| `nphpt` | Normocalcemic Primary Hyperparathyroidism | `primary_hyperparathyroidism` | `mesh:D049950`, `sctid:190045361000119101` |
+| `primary_hyperparathyroidism` | Primary Hyperparathyroidism | `parathyroid_disorders` | `mesh:D049950`, `sctid:36348003`, `icd10:E21.0`, `wd:Q2919083`, `wd:Q1344835` |
+| `fgf23_phpt_axis` | FGF-23 PHPT Regulatory Axis | `phosphate_homeostasis` | — |
+| `serum_calcium_entity` | Serum Calcium | `mineral_metabolism` | `mesh:D002118`, `loinc:17861-6`, `sctid:166700005`, `wd:Q21028902` |
+| `pth_level_entity` | Parathyroid Hormone | `parathyroid_function_test` | `mesh:D010281`, `sctid:4076007`, `wd:Q202476` |
+| `fgf23_entity` | Fibroblast Growth Factor 23 | `phosphate_regulating_hormone` | `mesh:D000089703`, `sctid:709148004`, `wd:Q14897899` |
+| `phosphate_entity` | Serum Phosphate | `mineral_metabolism` | — |
+| `vitamin_d_entity` | 25-Hydroxyvitamin D | `vitamin_metabolism` | `mesh:D014807`, `mesh:D002112`, `sctid:707053000`, `wd:Q141504366` |
+| `egfr_entity` | Estimated Glomerular Filtration Rate | `renal_function_test` | `wd:Q424401` |
+| `bone_turnover_marker` | Bone Turnover Marker | `biomarker` | — |
+| `nphpt_early_stage_concept` | NPHPT as Early Stage of Classic PHPT Concept | `pathophysiology_concept` | — |
+| `fgfr1_receptor` | FGFR1 Receptor | `receptor_protein` | — |
+| `klotho_coreceptor` | Klotho Co-Receptor | `co_receptor_protein` | — |
+| `trpv5_channel` | TRPV5 Calcium Channel | `ion_channel` | — |
 
 ## Module Files
 
@@ -223,16 +240,15 @@ A 70-year-old patient has elevated albumin-corrected calcium (11.0 mg/dL) and el
 ## Attribution, License & Acquisition Sources
 
 - **Required Source Attribution:** Elena Chertok Shacham, Nimra Maman, Tatyana Lazareva et al.. Normocalcemic primary hyperparathyroidism is an early stage of primary hyperparathyroidism according to fibroblast growth factor 23 level. Frontiers in Endocrinology (2023). DOI: 10.3389/fendo.2023.1152464. License: CC-BY-4.0
-- **Source Institutions:** Endocrine Unit, Haemek Medical Center (Afula, North District, Israel)
-- **Study Location:** Afula, North District, Israel
+- **Source Institutions:** [Emek Medical Center](https://ror.org/02b988t02) (Afula, Northern District, Israel) · [Technion – Israel Institute of Technology](https://ror.org/03qryx823) (Haifa, Israel) · Endocrine Unit, Haemek Medical Center (Afula, North District, Israel)
+- **Study Location:** Afula, Northern District, Israel
 - **Origin Study Language:** `en`
 - **Module Output License (`SPDX-License-Identifier`):** `CC-BY-4.0` — [License Terms](https://creativecommons.org/licenses/by/4.0/)
 - **Legal & Provenance Files:** [Module `./LICENSE`](./LICENSE) · [Module `./NOTICE`](./NOTICE) · [Module `./normocalcemic-phpt-fgf23-staging-a3f203c09b.provenance.ypipe`](./normocalcemic-phpt-fgf23-staging-a3f203c09b.provenance.ypipe)
 - **No Endorsement:** Attribution is provided solely to credit the original source(s). No endorsement of [YPipe](https://ypipe.com) or this derived KnowledgeModule by the original authors, medical societies, standards bodies, or publishers is implied.
 - **Domain Disclaimer:** USE AT YOUR OWN RISK — NOT MEDICAL ADVICE: Automated neuro-symbolic clinical symbolization provided "AS IS" without warranty of any kind; may contain extraction, formula, or threshold errors. Never use for patient diagnosis or treatment without independent verification against the primary clinical guideline by a qualified, licensed clinician.
 - **Governance & Review Status:** `draft`
-- **Jurisdiction:** IL
-- **Automated Extraction Provenance:** YPipe KnowledgeModule Extractor `v2.0.0` — model `internal unverified` (provider: `Test extrraction`)
+- **Automated Extraction Provenance:** YPipe KnowledgeModule Extractor `v2.0.0` — model `qwen4-35b-a3b` (provider: `alibaba-cloud`)
 
 ### Acquisition Sources
 
@@ -243,22 +259,22 @@ A 70-year-old patient has elevated albumin-corrected calcium (11.0 mg/dL) and el
 
 ## Frequently Asked Questions
 
-### What exclusion thresholds must be met before classifying NPHPT or HPHPT in this study?
+### What FGF-23 cutoff distinguishes NPHPT from controls?
 
-Patients were excluded if they had malignancy, renal disease defined as CKD-EPI eGFR < 60 mL/min/1.73m2, or low 25-hydroxyvitamin D defined as 25(OH)D < 60 nmol/L.
+Mean FGF-23 was 59.6±23.8 pg/mL in NPHPT vs 47.9±22 pg/mL in controls (p=0.000). No single validated cutoff is provided; the difference is statistically significant but overlapping ranges suggest FGF-23 alone is insufficient for diagnosis.
 
-### How many repeated biochemical measurements are required to confirm persistent PTH and calcium status?
+### Which patients are excluded from PHPT classification in this study?
 
-Group classification required at least 3 repeated measurements of albumin-corrected serum calcium and intact PTH over a period of at least 6 months.
+Patients with malignancy, eGFR<60 mL/min/1.73m², or 25(OH)D<60 nmol/L were excluded to rule out secondary causes of PTH elevation.
 
-### How do serum FGF-23 levels differ across NPTH, NPHPT, and HPHPT groups?
+### Does FGF-23 correlate with serum calcium or vitamin D in PHPT patients?
 
-FGF-23 increased significantly in a stepwise gradient: 47.9-49.7 pg/mL in normal calcium/PTH controls (NPTH), 59.5-59.6 pg/mL in NPHPT, and 77 +/- 33 pg/mL in HPHPT (p = 0.012 / p = 0.000), compared against the Liaison chemiluminescent assay reference range of 23.2-95.4 pg/mL.
+No significant correlations were found between FGF-23 and serum-corrected calcium or 25(OH)D concentrations in all three study groups.
 
-### Which biochemical and skeletal parameters correlated significantly with FGF-23?
+### Were bone densitometry or turnover markers different between NPHPT and HPHPT?
 
-Across the study cohort, FGF-23 correlated positively with intact PTH (p = 0.000) and negatively with eGFR (p = 0.023), serum phosphate (p = 0.02), and lumbar spine T-score, with no significant correlation to albumin-corrected calcium, 25(OH)D, CTX, or P1NP.
+No significant differences were found in BMD (hip or spine), CTX, or P1NP levels between the three study groups.
 
 ## Index Terms & Topics
 
-`neuro-symbolic AI` · `neurosymbolic AI` · `YPipe` · `ypipe.com` · `Sovereign AI Platform` · `YPipe Manifold Engine` · `local-first AI` · `on-premise AI` · `deterministic AI rules` · `verifiable AI` · `knowledge graph reasoning` · `FGF-23 Staging of Normocalcemic vs Hypercalcemic Primary Hyperparathyroidism (Chertok Shacham et al., 2023)` · `medicine` · `research article` · `PMID 37065752` · `10.3389/fendo.2023.1152464` · `normocalcemic primary hyperparathyroidism` · `primary hyperparathyroidism` · `fibroblast growth factor 23` · `FGF-23` · `parathyroid hormone` · `albumin-corrected calcium` · `serum phosphate` · `25-hydroxyvitamin D` · `eGFR` · `urine calcium creatinine ratio` · `bone mineral density` · `osteoporosis` · `calcium status` · `pth status` · `egfr` · `vitamin d 25oh` · `has malignancy` · `fgf23` · `phpt classification` · `eligibility status` · `fgf23 interpretation` · `biochemical profile alert`
+`neuro-symbolic AI` · `neurosymbolic AI` · `YPipe` · `ypipe.com` · `Sovereign AI Platform` · `YPipe Manifold Engine` · `local-first AI` · `on-premise AI` · `deterministic AI rules` · `verifiable AI` · `knowledge graph reasoning` · `Normocalcemic Primary Hyperparathyroidism is an Early Stage of Primary Hyperparathyroidism According to Fibroblast Growth Factor 23 Level` · `medicine` · `research article` · `PMID 37065752` · `10.3389/fendo.2023.1152464` · `FGF-23` · `normocalcemic primary hyperparathyroidism` · `NPHPT` · `HPHPT` · `parathyroid hormone` · `serum calcium` · `phosphate` · `vitamin D` · `bone densitometry` · `osteoporosis` · `eGFR` · `urine calcium/creatinine ratio` · `pth level` · `fgf23 level` · `phosphate level` · `vitamin d 25oh` · `egfr` · `diagnostic verdict` · `clinical exclusion alert` · `management pathway` · `fgf23 staging finding`
