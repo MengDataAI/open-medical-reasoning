@@ -6,7 +6,7 @@
 # Source Copyright: Copyright © 2023, Kang et al.
 # Source Attribution: James R Kang, Jacob Burlew, Andrew Paulus et al.. Recurrent Primary Hyperparathyroidism in Hyperparathyroid Jaw Tumor Syndrome: A Case Report. Cureus (2023). DOI: 10.7759/cureus.42732. License: CC-BY-3.0
 # Modifications: Adapted and symbolized into structured YPipe KnowledgeModule artifacts from the upstream source (see ./NOTICE).
-# Extraction Model: internal unverified (provider: Test extrraction, extractor: v2.0.0)
+# Extraction Model: qwen4-35b-a3b (provider: alibaba-cloud, visionModel: gemini-4-neon-medium, extractor: v2.0.0)
 # License Details: Module: ./LICENSE, ./NOTICE, ./hpt-jt-cdc73-recurrent-phpt-1012654130.provenance.ypipe, ./README.md, ./structureddetails.md | Repo root: ../LICENSE, ../NOTICE, ../LICENSES/CC-BY-4.0.txt
 # Acquisition Sources: https://pubmed.ncbi.nlm.nih.gov/37654924/ , https://pmc.ncbi.nlm.nih.gov/articles/PMC10466970/ , https://openalex.org/W4385425970 , https://www.cureus.com/articles/169667-recurrent-primary-hyperparathyroidism-in-hyperparathyroid-jaw-tumor-syndrome-a-case-report.pdf
 # yaml-language-server: $schema=https://ypipe.com/schema/knowledgemodule/triples.schema.json
@@ -23,836 +23,880 @@ packSchemaTypes:
 - "MedicalScholarlyArticle"
 - "MedicalStudy"
 prefixes:
-  atc: "http://www.whocc.no/atc_ddd_index/?code="
-  yago: "http://yago-knowledge.org/resource/"
-  dbr: "http://dbpedia.org/resource/"
-  rdf: "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
-  yp: "https://ypipe.iunera.com/ns/"
-  loinc: "https://loinc.org/"
-  skos: "http://www.w3.org/2004/02/skos/core#"
-  sctid: "http://snomed.info/id/"
-  dc: "http://purl.org/dc/terms/"
-  schema: "https://schema.org/"
-  rdfs: "http://www.w3.org/2000/01/rdf-schema#"
   owl: "http://www.w3.org/2002/07/owl#"
-  openalex: "https://openalex.org/"
-  icd10: "http://hl7.org/fhir/sid/icd-10/"
-  wd: "http://www.wikidata.org/entity/"
+  rdfs: "http://www.w3.org/2000/01/rdf-schema#"
+  schema: "https://schema.org/"
+  dc: "http://purl.org/dc/terms/"
+  sctid: "http://snomed.info/id/"
+  skos: "http://www.w3.org/2004/02/skos/core#"
+  loinc: "https://loinc.org/"
+  yp: "https://ypipe.iunera.com/ns/"
+  rdf: "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+  dbr: "http://dbpedia.org/resource/"
+  yago: "http://yago-knowledge.org/resource/"
+  atc: "http://www.whocc.no/atc_ddd_index/?code="
   mesh: "http://id.nlm.nih.gov/mesh/"
+  wd: "http://www.wikidata.org/entity/"
+  icd10: "http://hl7.org/fhir/sid/icd-10/"
+  openalex: "https://openalex.org/"
 entities:
-- id: "hyperparathyroidism"
+- id: "hpt_jt_syndrome"
   ontologyKind: "CLASS"
   schemaTypes:
   - "MedicalCondition"
-  prefLabel: "Hyperparathyroidism"
+  prefLabel: "Hyperparathyroid Jaw Tumor Syndrome"
   altLabels:
-  - "HPT"
-  definition: "An endocrine disorder characterized by excessive secretion of parathyroid\
-    \ hormone (PTH) through primary, secondary, or tertiary pathological mechanisms."
+  - "HPT-JT"
+  - "CDC73-related disease"
+  broader: "genetic_disorder"
+  subclassOf:
+  - "genetic_disorder"
   uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "Hyperparathyroidism (HPT) may develop through several different\
-    \ pathological mechanisms which are typically described as primary (overproduction\
-    \ of the parathyroid hormone, or PTH, at the level of the parathyroid glands),\
-    \ secondary (appropriately increased level of PTH in response to a stimulus),\
-    \ or tertiary (longstanding secondary HPT leading to excessive secretion of PTH)."
-  canonicalSymbol: "hyperparathyroidism"
+  canonicalSymbol: "hpt_jt_syndrome"
   entityClasses:
-  - "endocrine_disorder"
-  - "parathyroid_disorder"
+  - "genetic_syndrome"
   codes:
-  - "mesh:D006961"
-  - "sctid:66999008"
-  - "icd10:E21.3"
+  - "mesh:D049950"
+  - "sctid:36348003"
   sameAs:
-  - "wd:Q1344835"
-- id: "primary_hyperparathyroidism"
+  - "wd:Q2919083"
+- id: "cdc73_gene"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "Gene"
+  prefLabel: "CDC73 Gene"
+  altLabels:
+  - "HRPT2"
+  - "parafibromin gene"
+  broader: "tumor_suppressor_gene"
+  uplinksToCore: "schema:Gene"
+  canonicalSymbol: "cdc73_gene"
+  entityClasses:
+  - "gene"
+  codes:
+  - "sctid:395811000210101"
+  sameAs:
+  - "wd:Q18046180"
+- id: "parathyroid_adenoma"
   ontologyKind: "CLASS"
   schemaTypes:
   - "MedicalCondition"
-  prefLabel: "Primary hyperparathyroidism"
+  prefLabel: "Parathyroid Adenoma"
+  altLabels:
+  - "parathyroid tumor"
+  broader: "benign_neoplasm"
+  uplinksToCore: "schema:MedicalCondition"
+  canonicalSymbol: "parathyroid_adenoma"
+  entityClasses:
+  - "neoplasm"
+  codes:
+  - "icd10:D35.1"
+  - "sctid:128474007"
+  sameAs:
+  - "wd:Q4057495"
+- id: "jaw_tumor_hpt_jt"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "MedicalCondition"
+  prefLabel: "Jaw Tumor in HPT-JT"
+  altLabels:
+  - "fibro-osseous jaw lesion"
+  - "ossifying fibroma"
+  broader: "benign_neoplasm"
+  uplinksToCore: "schema:MedicalCondition"
+  canonicalSymbol: "jaw_tumor_hpt_jt"
+  entityClasses:
+  - "neoplasm"
+- id: "renal_cyst_hpt_jt"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "MedicalCondition"
+  prefLabel: "Renal Cyst in HPT-JT"
+  altLabels:
+  - "kidney cyst"
+  broader: "renal_abnormality"
+  uplinksToCore: "schema:MedicalCondition"
+  canonicalSymbol: "renal_cyst_hpt_jt"
+  entityClasses:
+  - "clinical_finding"
+  codes:
+  - "sctid:155872001"
+- id: "uterine_tumor_hpt_jt"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "MedicalCondition"
+  prefLabel: "Uterine Tumor in HPT-JT"
+  altLabels:
+  - "adenomyosis"
+  - "ovarian tumor"
+  broader: "genital_neoplasm"
+  uplinksToCore: "schema:MedicalCondition"
+  canonicalSymbol: "uterine_tumor_hpt_jt"
+  entityClasses:
+  - "neoplasm"
+- id: "atypical_parathyroid_pathology"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "MedicalCondition"
+  prefLabel: "Atypical Parathyroid Pathology"
+  altLabels:
+  - "atypical adenoma"
+  - "hypercellular parathyroid tissue"
+  broader: "pathology_finding"
+  uplinksToCore: "schema:MedicalCondition"
+  canonicalSymbol: "atypical_parathyroid_pathology"
+  entityClasses:
+  - "pathology"
+  codes:
+  - "sctid:24482001"
+  sameAs:
+  - "wd:Q19000543"
+- id: "autosomal_dominant_inheritance"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  prefLabel: "Autosomal Dominant Inheritance"
+  altLabels:
+  - "AD inheritance"
+  broader: "inheritance_pattern"
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "autosomal_dominant_inheritance"
+  entityClasses:
+  - "genetic_concept"
+  codes:
+  - "sctid:263681008"
+  sameAs:
+  - "wd:Q116406"
+- id: "primary_hpt"
+  ontologyKind: "CLASS"
+  prefLabel: "Primary Hyperparathyroidism"
   altLabels:
   - "PHPT"
   - "primary HPT"
   broader: "hyperparathyroidism"
   subclassOf:
   - "hyperparathyroidism"
-  disjointWith:
-  - "secondary_hyperparathyroidism"
-  - "tertiary_hyperparathyroidism"
-  definition: "Overproduction of parathyroid hormone (PTH) at the level of the parathyroid\
-    \ glands."
-  uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "Hyperparathyroidism (HPT) may develop through several different\
-    \ pathological mechanisms which are typically described as primary (overproduction\
-    \ of the parathyroid hormone, or PTH, at the level of the parathyroid glands),\
-    \ secondary (appropriately increased level of PTH in response to a stimulus),\
-    \ or tertiary (longstanding secondary HPT leading to excessive secretion of PTH)."
-  canonicalSymbol: "primary_hyperparathyroidism"
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "primary_hpt"
   entityClasses:
-  - "hpt_classification"
-  - "parathyroid_disorder"
+  - "disease"
+  - "endocrine_disorder"
   codes:
   - "mesh:D049950"
   - "sctid:36348003"
-  - "icd10:E21.0"
   sameAs:
   - "wd:Q2919083"
-- id: "secondary_hyperparathyroidism"
+- id: "secondary_hpt"
   ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Secondary hyperparathyroidism"
+  prefLabel: "Secondary Hyperparathyroidism"
   altLabels:
   - "secondary HPT"
   broader: "hyperparathyroidism"
   subclassOf:
   - "hyperparathyroidism"
-  disjointWith:
-  - "primary_hyperparathyroidism"
-  - "tertiary_hyperparathyroidism"
-  definition: "Appropriately increased level of parathyroid hormone (PTH) in response\
-    \ to a physiological stimulus such as vitamin D deficiency or renal dysfunction."
-  uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "secondary (appropriately increased level of PTH in response to a\
-    \ stimulus)"
-  canonicalSymbol: "secondary_hyperparathyroidism"
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "secondary_hpt"
   entityClasses:
-  - "hpt_classification"
-  - "parathyroid_disorder"
+  - "disease"
+  - "endocrine_disorder"
   codes:
   - "mesh:D006962"
   - "icd10:E21.1"
   - "sctid:91478007"
   sameAs:
   - "wd:Q3622611"
-- id: "tertiary_hyperparathyroidism"
+- id: "tertiary_hpt"
   ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Tertiary hyperparathyroidism"
+  prefLabel: "Tertiary Hyperparathyroidism"
   altLabels:
   - "tertiary HPT"
   broader: "hyperparathyroidism"
   subclassOf:
   - "hyperparathyroidism"
-  disjointWith:
-  - "primary_hyperparathyroidism"
-  - "secondary_hyperparathyroidism"
-  definition: "Longstanding secondary hyperparathyroidism leading to autonomous excessive\
-    \ secretion of parathyroid hormone (PTH)."
-  uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "tertiary (longstanding secondary HPT leading to excessive secretion\
-    \ of PTH)."
-  canonicalSymbol: "tertiary_hyperparathyroidism"
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "tertiary_hpt"
   entityClasses:
-  - "hpt_classification"
-  - "parathyroid_disorder"
+  - "disease"
+  - "endocrine_disorder"
   codes:
   - "icd10:E21"
   - "sctid:78200003"
   sameAs:
   - "wd:Q7705271"
-- id: "normocalcemic_hyperparathyroidism"
+- id: "hyperparathyroidism"
   ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Normocalcemic hyperparathyroidism"
+  prefLabel: "Hyperparathyroidism"
   altLabels:
-  - "normocalcemic PHPT"
-  - "normocalcemic primary hyperparathyroidism"
-  broader: "primary_hyperparathyroidism"
-  subclassOf:
-  - "primary_hyperparathyroidism"
-  definition: "A form of primary hyperparathyroidism characterized by elevated serum\
-    \ PTH levels with consistently normal serum calcium levels after excluding secondary\
-    \ causes."
-  uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "Renal function panels including serum calcium levels were within\
-    \ normal limits on both occasions. He subsequently underwent investigation of\
-    \ secondary causes of HPT, including a serum vitamin D level of 78.5 ng/mL and\
-    \ a 24-hour urine calcium of 179 mg/24 hr. He was given a diagnosis of normocalcemic\
-    \ hyperparathyroidism."
-  canonicalSymbol: "normocalcemic_hyperparathyroidism"
+  - "HPT"
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "hyperparathyroidism"
   entityClasses:
-  - "hpt_classification"
-  - "parathyroid_disorder"
-- id: "genetic_disorder"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Genetic disorder"
-  altLabels:
-  - "autosomal dominant genetic disorder"
-  - "hereditary syndrome"
-  definition: "A medical condition caused by pathogenic variants or mutations in one\
-    \ or more genes."
-  uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "Hyperparathyroidism occasionally develops secondary to genetic disorders,\
-    \ though CDC73-related diseases such as hyperparathyroid jaw tumor syndrome (HPT-JT)\
-    \ are among the least common."
-  canonicalSymbol: "genetic_disorder"
-  entityClasses:
-  - "hereditary_disorder"
+  - "disease"
+  - "endocrine_disorder"
+  codes:
+  - "mesh:D006961"
+  - "sctid:66999008"
   sameAs:
-  - "wd:Q200779"
-- id: "hpt_jt_syndrome"
+  - "wd:Q1344835"
+- id: "hpt_jt_syndrome_entity"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Hyperparathyroidism-jaw tumor syndrome"
+  - "DiseaseOrMedicalCondition"
+  prefLabel: "Hyperparathyroid Jaw Tumor Syndrome"
   altLabels:
   - "HPT-JT"
-  - "hyperparathyroid jaw tumor syndrome"
   - "CDC73-related disease"
-  - "CDC73-associated HPT-JT"
-  broader: "genetic_disorder"
+  broader: "autosomal_dominant_disorder"
   subclassOf:
-  - "genetic_disorder"
-  definition: "A rare autosomal dominant genetic disorder caused by a pathogenic mutation\
-    \ in the CDC73 gene, associated with parathyroid adenomas or carcinomas, fibro-osseous\
-    \ jaw tumors, renal cysts or tumors, and uterine tumors."
-  uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "Hyperparathyroidism jaw tumor syndrome (HPT-JT) is a rare autosomal\
-    \ dominant genetic disorder seen in individuals with a mutation of the CDC73 gene."
+  - "hyperparathyroidism"
+  uplinksToCore: "schema:DiseaseOrMedicalCondition"
   canonicalSymbol: "hpt_jt_syndrome"
   entityClasses:
-  - "syndromic_hpt"
-  - "hereditary_disorder"
-  sameAs:
-  - "wd:Q9390545"
-- id: "multiple_endocrine_neoplasia"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Multiple endocrine neoplasia"
-  altLabels:
-  - "MEN"
-  broader: "genetic_disorder"
-  subclassOf:
-  - "genetic_disorder"
-  definition: "Hereditary endocrine tumor syndromes evaluated as differential diagnoses\
-    \ in patients with severe or familial primary hyperparathyroidism."
-  uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "Preoperative PTH levels of over 600 pg/mL (lab reference range 7.5-53.5\
-    \ pg/mL) prompted genetic screenings for multiple endocrine neoplasia (MEN) and\
-    \ RET mutations, which were negative."
-  canonicalSymbol: "multiple_endocrine_neoplasia"
-  entityClasses:
-  - "syndromic_hpt"
-  - "hereditary_disorder"
-  sameAs:
-  - "wd:Q1553018"
-- id: "cdc73_gene"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "Gene"
-  prefLabel: "CDC73 gene"
-  altLabels:
-  - "CDC73"
-  - "CDC73 mutation"
-  definition: "A tumor suppressor gene whose pathogenic variants cause autosomal dominant\
-    \ hyperparathyroidism-jaw tumor syndrome (HPT-JT)."
-  uplinksToCore: "schema:Gene"
-  evidenceQuote: "Hyperparathyroidism jaw tumor syndrome (HPT-JT) is a rare autosomal\
-    \ dominant genetic disorder seen in individuals with a mutation of the CDC73 gene."
-  canonicalSymbol: "cdc73_gene"
-  entityClasses:
-  - "hpt_susceptibility_gene"
+  - "genetic_syndrome"
+  - "autosomal_dominant_disorder"
+  - "endocrine_disorder"
   codes:
-  - "sctid:395811000210101"
+  - "mesh:D049950"
+  - "sctid:36348003"
   sameAs:
-  - "wd:Q18046180"
-- id: "cdc73_c376c_t_p_arg126"
-  ontologyKind: "INDIVIDUAL"
-  schemaTypes:
-  - "MolecularEntity"
-  prefLabel: "CDC73 c.376C>T (p.Arg126) variant"
-  altLabels:
-  - "c.376C>T(p.Arg126)"
-  - "CDC73 c.376C>T"
-  broader: "cdc73_gene"
-  subclassOf:
-  - "cdc73_gene"
-  definition: "A specific pathogenic variant in the CDC73 gene identified in the index\
-    \ patient with late-onset HPT-JT."
-  uplinksToCore: "finding"
-  evidenceQuote: "In the setting of his family history of PHPT as well as the prior\
-    \ pathology demonstrating an atypical adenoma, he was referred to genetics evaluation\
-    \ which demonstrated a pathologic mutation at CDC73 (c.376C>T(p.Arg126))."
-  canonicalSymbol: "cdc73_c376c_t_p_arg126"
-  entityClasses:
-  - "pathogenic_genetic_variant"
-- id: "ret_gene"
+  - "wd:Q2919083"
+- id: "parathyroid_gland"
   ontologyKind: "CLASS"
-  schemaTypes:
-  - "Gene"
-  prefLabel: "RET gene"
+  prefLabel: "Parathyroid Gland"
   altLabels:
-  - "RET"
-  - "RET mutation"
-  definition: "A proto-oncogene screened in hereditary endocrine neoplasia workups\
-    \ for patients with primary hyperparathyroidism."
-  uplinksToCore: "schema:Gene"
-  evidenceQuote: "Preoperative PTH levels of over 600 pg/mL (lab reference range 7.5-53.5\
-    \ pg/mL) prompted genetic screenings for multiple endocrine neoplasia (MEN) and\
-    \ RET mutations, which were negative."
-  canonicalSymbol: "ret_gene"
+  - "parathyroid"
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "parathyroid_gland"
   entityClasses:
-  - "hpt_susceptibility_gene"
+  - "anatomical_structure"
+  - "endocrine_gland"
+  sameAs:
+  - "wd:Q650401"
+- id: "parathyroid_hormone"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  prefLabel: "Parathyroid Hormone"
+  altLabels:
+  - "PTH"
+  - "intact PTH"
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "parathyroid_hormone"
+  entityClasses:
+  - "hormone"
+  - "biomarker"
   codes:
-  - "sctid:1401573005"
+  - "mesh:D010281"
+  - "sctid:4076007"
   sameAs:
-  - "wd:Q839557"
-- id: "adenoma"
+  - "wd:Q202476"
+- id: "serum_calcium_concept"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  prefLabel: "Serum Calcium"
+  altLabels:
+  - "total serum calcium"
+  - "blood calcium"
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "serum_calcium_concept"
+  entityClasses:
+  - "biomarker"
+  - "electrolyte"
+  codes:
+  - "loinc:17861-6"
+  - "sctid:166700005"
+  sameAs:
+  - "wd:Q21028902"
+- id: "active_vitamin_d"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  prefLabel: "Active Vitamin D (1,25-dihydroxycholecalciferol)"
+  altLabels:
+  - "calcitriol"
+  - "1,25(OH)2D3"
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "active_vitamin_d"
+  entityClasses:
+  - "vitamin"
+  - "hormone"
+  codes:
+  - "sctid:259333003"
+- id: "alpha_1_hydroxylase"
+  ontologyKind: "CLASS"
+  prefLabel: "1alpha-Hydroxylase"
+  altLabels:
+  - "CYP27B1"
+  - "renal 1alpha-hydroxylase"
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "alpha_1_hydroxylase"
+  entityClasses:
+  - "enzyme"
+  sameAs:
+  - "wd:Q1149122"
+- id: "jaw_tumor_hpt_jt_entity"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Adenoma"
+  - "DiseaseOrMedicalCondition"
+  prefLabel: "Fibro-Osseous Jaw Lesions in HPT-JT"
   altLabels:
-  - "benign glandular neoplasm"
-  definition: "A benign epithelial tumor originating from glandular tissue."
-  uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "We report a case of a 60-year-old male who was identified as having\
-    \ hyperparathyroidism jaw tumor syndrome after presenting with recurrent hyperparathyroidism\
-    \ 10 years after parathyroid adenoma resection, which is likely the oldest age\
-    \ to date for diagnosis."
-  canonicalSymbol: "adenoma"
+  - "fibro-osseous jaw lesion"
+  - "ossifying fibroma of jaw"
+  - "ossifying fibroma"
+  - "jaw tumor"
+  - "mandibular ossifying fibroma"
+  broader: "bone_lesion"
+  uplinksToCore: "schema:DiseaseOrMedicalCondition"
+  canonicalSymbol: "jaw_tumor_hpt_jt"
   entityClasses:
   - "neoplasm"
-  codes:
-  - "sctid:1187375007"
+  - "benign_tumor"
+  - "bone_lesion"
+  - "clinical_finding"
   sameAs:
-  - "wd:Q272741"
-- id: "parathyroid_adenoma"
+  - "wd:Q4976425"
+- id: "renal_cyst_hpt_jt_entity"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Parathyroid adenoma"
+  - "DiseaseOrMedicalCondition"
+  prefLabel: "Renal Cysts in HPT-JT"
   altLabels:
-  - "parathyroid gland adenoma"
-  broader: "adenoma"
-  subclassOf:
-  - "adenoma"
-  disjointWith:
-  - "parathyroid_carcinoma"
-  definition: "A benign parathyroid neoplasm causing excessive parathyroid hormone\
-    \ secretion and primary hyperparathyroidism."
-  uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "Typically, patients are identified in the third decade of life by\
-    \ characteristically early development of hyperparathyroidism, atypical pathology\
-    \ on histologic evaluation of parathyroid adenomas, or presence of concomitant\
-    \ tumors in the jaw, renal, or uterine anatomy."
+  - "kidney cyst associated with CDC73"
+  - "bilateral renal cysts"
+  - "renal cystic disease"
+  - "kidney cysts"
+  broader: "cystic_lesion"
+  uplinksToCore: "schema:DiseaseOrMedicalCondition"
+  canonicalSymbol: "renal_cyst_hpt_jt"
+  entityClasses:
+  - "clinical_finding"
+  - "cystic_lesion"
+- id: "uterine_tumor_hpt_jt_entity"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "DiseaseOrMedicalCondition"
+  prefLabel: "Uterine Tumors in HPT-JT"
+  altLabels:
+  - "uterine pathology associated with CDC73"
+  - "adenomyosis"
+  - "uterine neoplasm"
+  broader: "neoplasm"
+  uplinksToCore: "schema:DiseaseOrMedicalCondition"
+  canonicalSymbol: "uterine_tumor_hpt_jt"
+  entityClasses:
+  - "neoplasm"
+  - "clinical_finding"
+- id: "parathyroid_adenoma_entity"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "DiseaseOrMedicalCondition"
+  prefLabel: "Parathyroid Adenoma"
+  altLabels:
+  - "parathyroid tumor"
+  - "parathyroid neoplasm"
+  broader: "hyperparathyroidism"
+  uplinksToCore: "schema:DiseaseOrMedicalCondition"
   canonicalSymbol: "parathyroid_adenoma"
   entityClasses:
-  - "parathyroid_pathology_classification"
-  - "parathyroid_neoplasm"
+  - "neoplasm"
+  - "benign_tumor"
   codes:
   - "icd10:D35.1"
   - "sctid:128474007"
   sameAs:
   - "wd:Q4057495"
-- id: "atypical_parathyroid_adenoma"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Atypical parathyroid adenoma"
-  altLabels:
-  - "atypical adenoma"
-  - "hypercellular parathyroid tissue with atypical features"
-  broader: "parathyroid_adenoma"
-  subclassOf:
-  - "parathyroid_adenoma"
-  disjointWith:
-  - "parathyroid_carcinoma"
-  definition: "A parathyroid neoplasm exhibiting concerning histologic features such\
-    \ as increased mitotic count, elevated proliferative index, perineural involvement,\
-    \ macronucleoli, or intralesional fibrosis, without definitive vascular invasion\
-    \ or metastasis."
-  uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "Despite these concerning features as well as the degree of preoperative\
-    \ hypercalcemia, there was no evidence of metastasis or definitive vascular invasion,\
-    \ and therefore insufficient evidence to classify the lesion as parathyroid carcinoma.\
-    \ The final pathologic diagnosis was hypercellular parathyroid tissue with atypical\
-    \ features most consistent with an atypical parathyroid adenoma."
-  canonicalSymbol: "atypical_parathyroid_adenoma"
-  entityClasses:
-  - "parathyroid_pathology_classification"
-  - "parathyroid_neoplasm"
-  - "genetic_screening_trigger"
-  codes:
-  - "sctid:24482001"
-  sameAs:
-  - "wd:Q19000543"
-- id: "parathyroid_carcinoma"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Parathyroid carcinoma"
-  altLabels:
-  - "parathyroid cancer"
-  disjointWith:
-  - "parathyroid_adenoma"
-  - "atypical_parathyroid_adenoma"
-  definition: "A malignant neoplasm of the parathyroid gland defined histopathologically\
-    \ by definitive vascular invasion or metastasis."
-  uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "Despite these concerning features as well as the degree of preoperative\
-    \ hypercalcemia, there was no evidence of metastasis or definitive vascular invasion,\
-    \ and therefore insufficient evidence to classify the lesion as parathyroid carcinoma."
-  canonicalSymbol: "parathyroid_carcinoma"
-  entityClasses:
-  - "parathyroid_pathology_classification"
-  - "parathyroid_neoplasm"
-  - "malignancy"
-  codes:
-  - "sctid:255037004"
-  sameAs:
-  - "wd:Q40301"
-- id: "multiglandular_parathyroid_disease"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Multiglandular parathyroid disease"
-  altLabels:
-  - "multiglandular disease"
-  definition: "Involvement of multiple parathyroid glands in primary hyperparathyroidism,\
-    \ serving as a guideline indication for genetic screening."
-  uplinksToCore: "finding"
-  evidenceQuote: "The current clinical practice guidelines suggest genetic screening\
-    \ for patients who either develop HPT before 30, have multiglandular disease,\
-    \ or have family history of hypercalcemia and/or syndromic disease [2]."
-  canonicalSymbol: "multiglandular_parathyroid_disease"
-  entityClasses:
-  - "genetic_screening_trigger"
-  - "parathyroid_finding"
-- id: "fibro_osseous_jaw_lesion"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Fibro-osseous jaw lesion"
-  altLabels:
-  - "jaw tumor"
-  - "ossifying fibroma of jaw"
-  - "mandibular ossifying fibroma"
-  - "maxillary ossifying fibroma"
-  definition: "A benign but locally destructive, often recurrent, bilateral, radiolucent\
-    \ fibro-osseous lesion of the mandible or maxilla occurring in approximately 30%\
-    \ of HPT-JT patients."
-  uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "Fibro-osseous jaw lesions associated with HPT-JT typically occur\
-    \ prior to the third decade of life and are benign, but they can cause significant\
-    \ functional limitations through destruction of local tissues and often prompt\
-    \ surgical removal."
-  canonicalSymbol: "fibro_osseous_jaw_lesion"
-  entityClasses:
-  - "hpt_jt_manifestation"
-  - "jaw_pathology"
-- id: "renal_cyst"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Renal cyst"
-  altLabels:
-  - "bilateral renal cysts"
-  - "kidney cyst"
-  definition: "Fluid-filled renal lesions frequently associated with pathogenic CDC73\
-    \ variants and HPT-JT syndrome."
-  uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "Additionally, pathologic variants of CDC73 have been associated\
-    \ with tumors of the kidneys, uterus, and parathyroids, as well as renal cysts."
-  canonicalSymbol: "renal_cyst"
-  entityClasses:
-  - "hpt_jt_manifestation"
-  - "renal_pathology"
-- id: "renal_tumor"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Renal tumor"
-  altLabels:
-  - "kidney tumor"
-  - "mixed epithelial and stromal tumor"
-  definition: "Renal neoplasms including mixed epithelial and stromal tumors associated\
-    \ with CDC73-related HPT-JT syndrome."
-  uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "The PubMed search resulted in a wide variety of described findings\
-    \ including renal cysts, mixed epithelial and stromal tumors, recurrent fibro-osseous\
-    \ jaw lesions, and parathyroid adenomas and carcinomas [6-9]."
-  canonicalSymbol: "renal_tumor"
-  entityClasses:
-  - "hpt_jt_manifestation"
-  - "renal_pathology"
-- id: "uterine_tumor"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Uterine tumor and adenomyosis"
-  altLabels:
-  - "uterine tumors"
-  - "adenomyosis"
-  - "uterine pathology"
-  definition: "Benign or malignant uterine abnormalities, including adenomyosis and\
-    \ uterine tumors, associated with female patients carrying pathogenic CDC73 variants."
-  uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "There did not appear to be a significant difference between male\
-    \ and female patients in the associated findings as related to their respective\
-    \ HPT-JT, with the obvious exception of abnormal female genitourinary pathologies\
-    \ such as adenomyosis and ovarian tumors."
-  canonicalSymbol: "uterine_tumor"
-  entityClasses:
-  - "hpt_jt_manifestation"
-  - "gynecologic_pathology"
-- id: "ovarian_tumor"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Ovarian tumor"
-  altLabels:
-  - "ovarian pathology"
-  definition: "Ovarian neoplasms reported as female genitourinary manifestations of\
-    \ CDC73-associated HPT-JT syndrome."
-  uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "There did not appear to be a significant difference between male\
-    \ and female patients in the associated findings as related to their respective\
-    \ HPT-JT, with the obvious exception of abnormal female genitourinary pathologies\
-    \ such as adenomyosis and ovarian tumors."
-  canonicalSymbol: "ovarian_tumor"
-  entityClasses:
-  - "hpt_jt_manifestation"
-  - "gynecologic_pathology"
 - id: "brown_tumor"
   ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Brown tumor"
+  prefLabel: "Brown Tumor"
   altLabels:
-  - "osteitis fibrosa cystica lesion"
-  definition: "A benign osteolytic bone lesion secondary to abnormal bone metabolism\
-    \ caused by hyperparathyroidism."
-  uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "the oldest reported male patient was 57 years old with brown tumors\
-    \ secondary to abnormal metabolism of the bone from HPT [11,12]."
+  - "osteitis fibrosa cystica"
+  uplinksToCore: "schema:MedicalEntity"
   canonicalSymbol: "brown_tumor"
   entityClasses:
-  - "skeletal_manifestation"
+  - "clinical_finding"
+  - "bone_lesion"
   sameAs:
   - "wd:Q4976425"
-- id: "hypercalcemia"
+- id: "autosomal_dominant_inheritance_entity"
   ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Hypercalcemia"
+  prefLabel: "Autosomal Dominant Inheritance"
   altLabels:
-  - "elevated serum calcium"
-  definition: "Abnormally elevated serum calcium concentration, a key biochemical\
-    \ feature and surgical criterion (>1 mg/dL above ULN) in primary hyperparathyroidism."
-  uplinksToCore: "finding"
-  evidenceQuote: "Provided there are no contraindications to surgery, parathyroidectomy\
-    \ can be considered in all PHPT patients who meet at least one of the following\
-    \ criteria regardless of the presence of symptoms: serum calcium >1 mg/dL above\
-    \ the upper limit of normal, skeletal involvement with vertebral fracture or decreased\
-    \ bone mineral density, renal involvement with decreased renal function (glomerular\
-    \ filtration rate (GFR) <60 mL/min), nephrocalcinosis/nephrolithiasis, hypercalciuria,\
-    \ or age <50 years [2]."
-  canonicalSymbol: "hypercalcemia"
+  - "AD inheritance"
+  - "autosomal dominant pattern"
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "autosomal_dominant_inheritance"
   entityClasses:
-  - "biochemical_finding"
-  - "surgical_criterion"
+  - "genetic_concept"
+  - "inheritance_pattern"
   codes:
-  - "mesh:D006934"
-  - "sctid:66931009"
-  - "icd10:E83.52"
+  - "sctid:263681008"
   sameAs:
-  - "wd:Q1474877"
-- id: "hypercalciuria"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Hypercalciuria"
-  altLabels:
-  - "elevated 24-hour urine calcium"
-  definition: "Excessive urinary excretion of calcium, serving as a renal surgical\
-    \ criterion for parathyroidectomy in primary hyperparathyroidism."
-  uplinksToCore: "finding"
-  evidenceQuote: "renal involvement with decreased renal function (glomerular filtration\
-    \ rate (GFR) <60 mL/min), nephrocalcinosis/nephrolithiasis, hypercalciuria, or\
-    \ age <50 years [2]."
-  canonicalSymbol: "hypercalciuria"
-  entityClasses:
-  - "renal_manifestation"
-  - "surgical_criterion"
-  codes:
-  - "sctid:71938000"
-  - "icd10:R82.994"
-  sameAs:
-  - "wd:Q2526358"
-- id: "nephrolithiasis_or_nephrocalcinosis"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Nephrolithiasis or nephrocalcinosis"
-  altLabels:
-  - "kidney stones"
-  - "nephrocalcinosis"
-  - "nephrocalcinosis/nephrolithiasis"
-  definition: "Renal stone formation or parenchymal calcium deposition constituting\
-    \ a renal indication for parathyroidectomy in primary hyperparathyroidism."
-  uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "renal involvement with decreased renal function (glomerular filtration\
-    \ rate (GFR) <60 mL/min), nephrocalcinosis/nephrolithiasis, hypercalciuria, or\
-    \ age <50 years [2]."
-  canonicalSymbol: "nephrolithiasis_or_nephrocalcinosis"
-  entityClasses:
-  - "renal_manifestation"
-  - "surgical_criterion"
-- id: "skeletal_involvement"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Skeletal involvement (osteoporosis or vertebral fracture)"
-  altLabels:
-  - "osteoporosis"
-  - "decreased bone mineral density"
-  - "vertebral fracture"
-  - "compression fracture"
-  definition: "Bone complications of primary hyperparathyroidism including vertebral\
-    \ fracture or decreased bone mineral density/osteoporosis, serving as a surgical\
-    \ criterion."
-  uplinksToCore: "finding"
-  evidenceQuote: "skeletal involvement with vertebral fracture or decreased bone mineral\
-    \ density"
-  canonicalSymbol: "skeletal_involvement"
-  entityClasses:
-  - "skeletal_manifestation"
-  - "surgical_criterion"
-- id: "serum_pth"
-  ontologyKind: "ATTRIBUTE_CONCEPT"
-  schemaTypes:
-  - "MedicalTest"
-  prefLabel: "Serum parathyroid hormone (PTH)"
-  altLabels:
-  - "PTH"
-  - "parathyroid hormone"
-  - "intact parathyroid hormone"
-  definition: "Peptide hormone secreted by the parathyroid glands that regulates serum\
-    \ calcium via bone resorption, renal calcium reabsorption, and renal 1alpha-hydroxylase\
-    \ activation."
-  uplinksToCore: "dimension:concentration"
-  evidenceQuote: "Secretion of PTH is normally regulated via a negative feedback loop\
-    \ in response to serum calcium levels."
-  canonicalSymbol: "serum_pth"
-  entityClasses:
-  - "endocrine_biomarker"
-  - "surveillance_lab"
-- id: "serum_calcium"
-  ontologyKind: "ATTRIBUTE_CONCEPT"
-  schemaTypes:
-  - "MedicalTest"
-  prefLabel: "Serum calcium"
-  altLabels:
-  - "calcium"
-  - "serum calcium level"
-  definition: "Concentration of calcium in blood serum, regulated by PTH via negative\
-    \ feedback and monitored annually in HPT-JT surveillance."
-  uplinksToCore: "dimension:concentration"
-  evidenceQuote: "Once patients have been identified, serial monitoring will be required\
-    \ subsequently via labs (annual serum calcium, intact parathyroid hormone, 25-(OH)\
-    \ vitamin D) and imaging every five years with dental panoramic X-rays and renal\
-    \ ultrasounds."
-  canonicalSymbol: "serum_calcium"
-  entityClasses:
-  - "biochemical_biomarker"
-  - "surveillance_lab"
-- id: "gfr"
-  ontologyKind: "ATTRIBUTE_CONCEPT"
-  schemaTypes:
-  - "MedicalTest"
-  prefLabel: "Glomerular filtration rate (GFR)"
-  altLabels:
-  - "GFR"
-  - "renal function"
-  definition: "Measure of kidney filtration capacity used to evaluate renal involvement\
-    \ (<60 mL/min) as a surgical criterion in primary hyperparathyroidism."
-  uplinksToCore: "dimension:rate"
-  evidenceQuote: "renal involvement with decreased renal function (glomerular filtration\
-    \ rate (GFR) <60 mL/min)"
-  canonicalSymbol: "gfr"
-  entityClasses:
-  - "renal_biomarker"
-- id: "serum_vitamin_d"
-  ontologyKind: "ATTRIBUTE_CONCEPT"
-  schemaTypes:
-  - "MedicalTest"
-  prefLabel: "Serum 25-(OH) vitamin D"
-  altLabels:
-  - "25-(OH) vitamin D"
-  - "vitamin D"
-  definition: "Serum concentration of 25-hydroxyvitamin D measured to exclude secondary\
-    \ hyperparathyroidism and monitored annually in HPT-JT surveillance."
-  uplinksToCore: "dimension:concentration"
-  evidenceQuote: "Once patients have been identified, serial monitoring will be required\
-    \ subsequently via labs (annual serum calcium, intact parathyroid hormone, 25-(OH)\
-    \ vitamin D)"
-  canonicalSymbol: "serum_vitamin_d"
-  entityClasses:
-  - "biochemical_biomarker"
-  - "surveillance_lab"
-- id: "active_vitamin_d"
-  ontologyKind: "ATTRIBUTE_CONCEPT"
-  schemaTypes:
-  - "MolecularEntity"
-  prefLabel: "Active vitamin D (1,25-dihydroxycholecalciferol)"
-  altLabels:
-  - "1,25-dihydroxycholecalciferol"
-  - "calcitriol"
-  definition: "Biologically active form of vitamin D produced via renal 1alpha-hydroxylase\
-    \ under PTH stimulation to promote small intestinal calcium absorption."
-  uplinksToCore: "dimension:concentration"
-  evidenceQuote: "Decreased PTH secretion also decreases 1alpha-hydroxylase production\
-    \ in the kidneys, leading to decreased active vitamin D (1,25-dihydroxycholecalciferol)\
-    \ and consequently reduced calcium absorption in the small intestines [1]."
-  canonicalSymbol: "active_vitamin_d"
-  entityClasses:
-  - "biochemical_biomarker"
-- id: "urine_calcium_24hr"
-  ontologyKind: "ATTRIBUTE_CONCEPT"
-  schemaTypes:
-  - "MedicalTest"
-  prefLabel: "24-hour urine calcium"
-  definition: "Total calcium excreted in urine over 24 hours, measured to evaluate\
-    \ hypercalciuria and exclude secondary causes of hyperparathyroidism."
-  uplinksToCore: "dimension:mass_rate"
-  evidenceQuote: "He subsequently underwent investigation of secondary causes of HPT,\
-    \ including a serum vitamin D level of 78.5 ng/mL and a 24-hour urine calcium\
-    \ of 179 mg/24 hr."
-  canonicalSymbol: "urine_calcium_24hr"
-  entityClasses:
-  - "renal_biomarker"
-- id: "parathyroidectomy"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "SurgicalProcedure"
-  prefLabel: "Parathyroidectomy"
-  altLabels:
-  - "parathyroid adenoma resection"
-  - "parathyroid surgery"
-  definition: "Surgical resection of one or more abnormal parathyroid glands, considered\
-    \ in primary hyperparathyroidism patients meeting guideline surgical criteria\
-    \ without contraindications."
-  uplinksToCore: "remedy"
-  evidenceQuote: "Provided there are no contraindications to surgery, parathyroidectomy\
-    \ can be considered in all PHPT patients who meet at least one of the following\
-    \ criteria regardless of the presence of symptoms: serum calcium >1 mg/dL above\
-    \ the upper limit of normal, skeletal involvement with vertebral fracture or decreased\
-    \ bone mineral density, renal involvement with decreased renal function (glomerular\
-    \ filtration rate (GFR) <60 mL/min), nephrocalcinosis/nephrolithiasis, hypercalciuria,\
-    \ or age <50 years [2]."
-  canonicalSymbol: "parathyroidectomy"
-  entityClasses:
-  - "surgical_procedure"
-  - "phpt_therapy"
-- id: "genetic_screening"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "DiagnosticProcedure"
-  prefLabel: "Genetic screening"
-  altLabels:
-  - "genetic testing"
-  - "genetics evaluation"
-  - "CDC73 genetic screening"
-  definition: "Molecular genetic testing and counseling recommended for patients with\
-    \ HPT onset before age 30, multiglandular disease, atypical parathyroid pathology,\
-    \ or family history of hypercalcemia/syndromic disease."
-  uplinksToCore: "schema:DiagnosticProcedure"
-  evidenceQuote: "The current clinical practice guidelines suggest genetic screening\
-    \ for patients who either develop HPT before 30, have multiglandular disease,\
-    \ or have family history of hypercalcemia and/or syndromic disease [2]."
-  canonicalSymbol: "genetic_screening"
-  entityClasses:
-  - "diagnostic_procedure"
-- id: "neck_ultrasound"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "ImagingTest"
-  prefLabel: "Neck ultrasound"
-  altLabels:
-  - "parathyroid ultrasound"
-  definition: "Ultrasonographic imaging of the neck used to evaluate for parathyroid\
-    \ adenomas or recurrent parathyroid lesions."
-  uplinksToCore: "schema:ImagingTest"
-  evidenceQuote: "A subsequent neck ultrasound demonstrated no evidence of a parathyroid\
-    \ adenoma, while renal ultrasound demonstrated bilateral renal cysts (Figures\
-    \ 1, 2)."
-  canonicalSymbol: "neck_ultrasound"
-  entityClasses:
-  - "imaging_modality"
-- id: "renal_ultrasound"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "ImagingTest"
-  prefLabel: "Renal ultrasound"
-  altLabels:
-  - "kidney ultrasound"
-  definition: "Ultrasonographic imaging of the kidneys performed every five years\
-    \ in HPT-JT patients to monitor for renal cysts and renal tumors."
-  uplinksToCore: "schema:ImagingTest"
-  evidenceQuote: "Once patients have been identified, serial monitoring will be required\
-    \ subsequently via labs (annual serum calcium, intact parathyroid hormone, 25-(OH)\
-    \ vitamin D) and imaging every five years with dental panoramic X-rays and renal\
-    \ ultrasounds."
-  canonicalSymbol: "renal_ultrasound"
-  entityClasses:
-  - "imaging_modality"
-  - "surveillance_imaging"
-- id: "dental_panoramic_xray"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "ImagingTest"
-  prefLabel: "Dental panoramic X-ray"
-  altLabels:
-  - "panoramic dental X-ray"
-  definition: "Panoramic radiographic imaging of the jaws performed every five years\
-    \ in HPT-JT patients to screen for fibro-osseous jaw lesions."
-  uplinksToCore: "schema:ImagingTest"
-  evidenceQuote: "The patient was ultimately referred to dentistry for panoramic dental\
-    \ X-rays which were normal (to be repeated every five years), and to urology for\
-    \ further revaluation of his renal cysts."
-  canonicalSymbol: "dental_panoramic_xray"
-  entityClasses:
-  - "imaging_modality"
-  - "surveillance_imaging"
-- id: "dexa_scan"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "ImagingTest"
-  prefLabel: "Dual X-ray absorptiometry (DEXA) scan"
-  altLabels:
-  - "DEXA scan"
-  - "dual X-ray absorptiometry"
-  definition: "Bone densitometry imaging used to assess for osteoporosis or decreased\
-    \ bone mineral density in patients with primary hyperparathyroidism."
-  uplinksToCore: "schema:ImagingTest"
-  evidenceQuote: "Dual X-ray absorptiometry (DEXA) scan and spine plain films were\
-    \ unremarkable for osteoporosis or compression fracture."
-  canonicalSymbol: "dexa_scan"
-  entityClasses:
-  - "imaging_modality"
-- id: "gynecologic_surveillance"
+  - "wd:Q116406"
+- id: "parathyroidectomy_procedure"
   ontologyKind: "CLASS"
   schemaTypes:
   - "MedicalProcedure"
-  prefLabel: "Routine gynecologic surveillance"
+  prefLabel: "Parathyroidectomy"
   altLabels:
-  - "routine gynecologic examination and screening"
-  definition: "Routine gynecologic examinations and screening following US Preventive\
-    \ Services Task Force schedules recommended for female patients with HPT-JT."
+  - "parathyroid gland resection"
+  - "surgical parathyroidectomy"
+  broader: "surgical_procedure"
   uplinksToCore: "schema:MedicalProcedure"
-  evidenceQuote: "For women, routine gynecologic examinations and screening suffice\
-    \ for surveillance on the standard schedule recommended by the US Preventive Services\
-    \ Task Force."
-  canonicalSymbol: "gynecologic_surveillance"
+  canonicalSymbol: "parathyroidectomy_procedure"
   entityClasses:
-  - "surveillance_procedure"
+  - "surgical_procedure"
+  - "treatment"
+  codes:
+  - "sctid:53304009"
+  sameAs:
+  - "wd:Q7136153"
+- id: "negative_feedback_loop_ptx_calcium"
+  ontologyKind: "CLASS"
+  prefLabel: "PTH-Calcium Negative Feedback Loop"
+  altLabels:
+  - "calcium-PTH homeostatic mechanism"
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "negative_feedback_loop_ptx_calcium"
+  entityClasses:
+  - "physiological_mechanism"
+  - "homeostatic_process"
+- id: "multiple_endocrine_neoplasia"
+  ontologyKind: "CLASS"
+  prefLabel: "Multiple Endocrine Neoplasia"
+  altLabels:
+  - "MEN syndrome"
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "multiple_endocrine_neoplasia"
+  entityClasses:
+  - "genetic_syndrome"
+  sameAs:
+  - "wd:Q1553018"
+- id: "bone_resorption"
+  ontologyKind: "CLASS"
+  prefLabel: "Bone Resorption"
+  altLabels:
+  - "osseous resorption"
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "bone_resorption"
+  entityClasses:
+  - "physiological_process"
+  codes:
+  - "sctid:22200009"
+- id: "calcium_reabsorption_kidney"
+  ontologyKind: "CLASS"
+  prefLabel: "Renal Calcium Reabsorption"
+  altLabels:
+  - "kidney calcium reabsorption"
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "calcium_reabsorption_kidney"
+  entityClasses:
+  - "physiological_process"
+- id: "intestinal_calcium_absorption"
+  ontologyKind: "CLASS"
+  prefLabel: "Intestinal Calcium Absorption"
+  altLabels:
+  - "small intestine calcium absorption"
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "intestinal_calcium_absorption"
+  entityClasses:
+  - "physiological_process"
+- id: "cdc73_gene_entity"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "Gene"
+  prefLabel: "CDC73 Gene"
+  altLabels:
+  - "HRPT2"
+  - "parafibromin gene"
+  uplinksToCore: "schema:Gene"
+  canonicalSymbol: "cdc73_gene"
+  entityClasses:
+  - "gene"
+  codes:
+  - "sctid:395811000210101"
+  sameAs:
+  - "wd:Q18046180"
+- id: "atypical_parathyroid_pathology_entity"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "DiseaseOrMedicalCondition"
+  prefLabel: "Atypical Parathyroid Adenoma"
+  altLabels:
+  - "hypercellular parathyroid tissue with atypical features"
+  broader: "parathyroid_adenoma_entity"
+  uplinksToCore: "schema:DiseaseOrMedicalCondition"
+  canonicalSymbol: "atypical_parathyroid_pathology"
+  entityClasses:
+  - "benign_tumor"
+  - "pathology"
+  codes:
+  - "sctid:24482001"
+- id: "brown_tumor_entity"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "DiseaseOrMedicalCondition"
+  prefLabel: "Brown Tumor"
+  altLabels:
+  - "osteitis fibrosa cystica"
+  - "brown tumor of hyperparathyroidism"
+  uplinksToCore: "schema:DiseaseOrMedicalCondition"
+  canonicalSymbol: "brown_tumor"
+  entityClasses:
+  - "bone_lesion"
+  - "clinical_finding"
+  sameAs:
+  - "wd:Q4976425"
+- id: "multiple_endocrine_neoplasia_entity"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "DiseaseOrMedicalCondition"
+  prefLabel: "Multiple Endocrine Neoplasia"
+  altLabels:
+  - "MEN"
+  - "MEN1"
+  - "MEN2"
+  uplinksToCore: "schema:DiseaseOrMedicalCondition"
+  canonicalSymbol: "multiple_endocrine_neoplasia"
+  entityClasses:
+  - "genetic_syndrome"
+  - "endocrine_disorder"
+  sameAs:
+  - "wd:Q1553018"
+- id: "parathyroidectomy_procedure_entity"
+  ontologyKind: "CLASS"
+  prefLabel: "Parathyroidectomy"
+  altLabels:
+  - "parathyroid gland resection"
+  - "surgical parathyroidectomy"
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "parathyroidectomy_procedure"
+  entityClasses:
+  - "surgical_procedure"
+  - "treatment"
+  codes:
+  - "sctid:53304009"
+  sameAs:
+  - "wd:Q7136153"
+- id: "dexa_scan_entity"
+  ontologyKind: "CLASS"
+  prefLabel: "Dual-Energy X-ray Absorptiometry Scan"
+  altLabels:
+  - "DEXA scan"
+  - "DXA scan"
+  - "bone density scan"
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "dexa_scan"
+  entityClasses:
+  - "diagnostic_imaging"
+- id: "panoramic_dental_xray_entity"
+  ontologyKind: "CLASS"
+  prefLabel: "Panoramic Dental X-ray"
+  altLabels:
+  - "dental panoramic radiograph"
+  - "panoramic radiograph"
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "panoramic_dental_xray"
+  entityClasses:
+  - "diagnostic_imaging"
+- id: "renal_ultrasound_entity"
+  ontologyKind: "CLASS"
+  prefLabel: "Renal Ultrasound"
+  altLabels:
+  - "kidney ultrasound"
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "renal_ultrasound"
+  entityClasses:
+  - "diagnostic_imaging"
+  codes:
+  - "sctid:241482008"
+- id: "neck_ultrasound_entity"
+  ontologyKind: "CLASS"
+  prefLabel: "Neck Ultrasound"
+  altLabels:
+  - "cervical ultrasound"
+  - "thyroid/parathyroid ultrasound"
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "neck_ultrasound"
+  entityClasses:
+  - "diagnostic_imaging"
+- id: "serum_calcium_concept_entity"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "QuantitativeValue"
+  prefLabel: "Serum Calcium Concentration"
+  altLabels:
+  - "total serum calcium"
+  - "serum Ca"
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "serum_calcium_concept"
+  entityClasses:
+  - "biomarker"
+  - "electrolyte"
+- id: "parathyroid_hormone_entity"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "QuantitativeValue"
+  prefLabel: "Parathyroid Hormone"
+  altLabels:
+  - "PTH"
+  - "intact PTH"
+  - "iPTH"
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "parathyroid_hormone"
+  entityClasses:
+  - "hormone"
+  - "biomarker"
+  codes:
+  - "mesh:D010281"
+  - "sctid:4076007"
+  sameAs:
+  - "wd:Q202476"
+- id: "active_vitamin_d_entity"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "QuantitativeValue"
+  prefLabel: "25-Hydroxyvitamin D"
+  altLabels:
+  - "25-OH vitamin D"
+  - "serum vitamin D"
+  - "calcifediol"
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "active_vitamin_d"
+  entityClasses:
+  - "vitamin"
+  - "biomarker"
+  codes:
+  - "sctid:707053000"
+  sameAs:
+  - "wd:Q141504366"
+- id: "alpha_1_hydroxylase_entity"
+  ontologyKind: "CLASS"
+  prefLabel: "1-alpha-Hydroxylase"
+  altLabels:
+  - "CYP27B1"
+  - "renal 1alpha-hydroxylase"
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "alpha_1_hydroxylase"
+  entityClasses:
+  - "enzyme"
+- id: "negative_feedback_loop_ptx_calcium_entity"
+  ontologyKind: "CLASS"
+  prefLabel: "Negative Feedback Loop of PTH and Serum Calcium"
+  altLabels:
+  - "PTH-calcium homeostasis"
+  - "calcium homeostatic loop"
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "negative_feedback_loop_ptx_calcium"
+  entityClasses:
+  - "homeostatic_process"
+  - "physiological_mechanism"
+- id: "primary_hpt_entity"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "DiseaseOrMedicalCondition"
+  prefLabel: "Primary Hyperparathyroidism"
+  altLabels:
+  - "PHPT"
+  - "primary HPT"
+  uplinksToCore: "schema:DiseaseOrMedicalCondition"
+  canonicalSymbol: "primary_hpt"
+  entityClasses:
+  - "endocrine_disorder"
+  codes:
+  - "mesh:D049950"
+  - "sctid:36348003"
+  - "icd10:E21.0"
+  sameAs:
+  - "wd:Q2919083"
+- id: "secondary_hpt_entity"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "DiseaseOrMedicalCondition"
+  prefLabel: "Secondary Hyperparathyroidism"
+  altLabels:
+  - "secondary HPT"
+  uplinksToCore: "schema:DiseaseOrMedicalCondition"
+  canonicalSymbol: "secondary_hpt"
+  entityClasses:
+  - "endocrine_disorder"
+  codes:
+  - "mesh:D006962"
+  - "icd10:E21.1"
+  - "sctid:91478007"
+  sameAs:
+  - "wd:Q3622611"
+- id: "tertiary_hpt_entity"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "DiseaseOrMedicalCondition"
+  prefLabel: "Tertiary Hyperparathyroidism"
+  altLabels:
+  - "tertiary HPT"
+  uplinksToCore: "schema:DiseaseOrMedicalCondition"
+  canonicalSymbol: "tertiary_hpt"
+  entityClasses:
+  - "endocrine_disorder"
+  codes:
+  - "icd10:E21"
+  - "sctid:78200003"
+  sameAs:
+  - "wd:Q7705271"
+- id: "hyperparathyroidism_entity"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "DiseaseOrMedicalCondition"
+  prefLabel: "Hyperparathyroidism"
+  altLabels:
+  - "HPT"
+  uplinksToCore: "schema:DiseaseOrMedicalCondition"
+  canonicalSymbol: "hyperparathyroidism"
+  entityClasses:
+  - "endocrine_disorder"
+  codes:
+  - "mesh:D006961"
+  - "sctid:66999008"
+  - "icd10:E21.3"
+  sameAs:
+  - "wd:Q1344835"
+- id: "parathyroid_gland_entity"
+  ontologyKind: "CLASS"
+  prefLabel: "Parathyroid Gland"
+  altLabels:
+  - "parathyroid"
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "parathyroid_gland"
+  entityClasses:
+  - "anatomical_structure"
+  - "endocrine_gland"
+  sameAs:
+  - "wd:Q650401"
+- id: "mixed_epithelial_stromal_tumor_entity"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "DiseaseOrMedicalCondition"
+  prefLabel: "Mixed Epithelial and Stromal Tumor"
+  altLabels:
+  - "MEST"
+  - "renal mixed epithelial and stromal tumor"
+  uplinksToCore: "schema:DiseaseOrMedicalCondition"
+  canonicalSymbol: "mixed_epithelial_stromal_tumor"
+  entityClasses:
+  - "neoplasm"
+- id: "ovarian_tumor_hpt_jt_entity"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "DiseaseOrMedicalCondition"
+  prefLabel: "Ovarian Tumor in HPT-JT"
+  altLabels:
+  - "ovarian neoplasm"
+  uplinksToCore: "schema:DiseaseOrMedicalCondition"
+  canonicalSymbol: "ovarian_tumor_hpt_jt"
+  entityClasses:
+  - "neoplasm"
+  - "clinical_finding"
+- id: "adenomyosis_entity"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "DiseaseOrMedicalCondition"
+  prefLabel: "Adenomyosis"
+  uplinksToCore: "schema:DiseaseOrMedicalCondition"
+  canonicalSymbol: "adenomyosis"
+  entityClasses:
+  - "clinical_finding"
+- id: "bone_resorption_entity"
+  ontologyKind: "CLASS"
+  prefLabel: "Bone Resorption"
+  altLabels:
+  - "osteoclastic resorption"
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "bone_resorption"
+  entityClasses:
+  - "physiological_process"
+  codes:
+  - "sctid:22200009"
+- id: "calcium_reabsorption_kidney_entity"
+  ontologyKind: "CLASS"
+  prefLabel: "Renal Calcium Reabsorption"
+  altLabels:
+  - "kidney calcium reabsorption"
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "calcium_reabsorption_kidney"
+  entityClasses:
+  - "physiological_process"
+- id: "intestinal_calcium_absorption_entity"
+  ontologyKind: "CLASS"
+  prefLabel: "Intestinal Calcium Absorption"
+  altLabels:
+  - "gut calcium absorption"
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "intestinal_calcium_absorption"
+  entityClasses:
+  - "physiological_process"
+- id: "cdc73_mutation_arg126_entity"
+  ontologyKind: "INDIVIDUAL"
+  prefLabel: "CDC73 c.376C>T (p.Arg126) Mutation"
+  altLabels:
+  - "CDC73 Arg126 variant"
+  - "R126 CDC73 mutation"
+  broader: "cdc73_gene_entity"
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "cdc73_mutation_arg126"
+  entityClasses:
+  - "genetic_concept"
+- id: "panoramic_dental_xray"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "MedicalImaging"
+  prefLabel: "Panoramic Dental X-Ray"
+  altLabels:
+  - "dental panoramic radiograph"
+  - "orthopantomogram"
+  broader: "diagnostic_imaging"
+  uplinksToCore: "schema:MedicalImaging"
+  canonicalSymbol: "panoramic_dental_xray"
+  entityClasses:
+  - "diagnostic_imaging"
+- id: "renal_ultrasound"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "MedicalImaging"
+  prefLabel: "Renal Ultrasound"
+  altLabels:
+  - "kidney ultrasound"
+  broader: "diagnostic_imaging"
+  uplinksToCore: "schema:MedicalImaging"
+  canonicalSymbol: "renal_ultrasound"
+  entityClasses:
+  - "diagnostic_imaging"
+  codes:
+  - "sctid:241482008"
+- id: "genetic_testing_concept"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "MedicalProcedure"
+  prefLabel: "Genetic Testing"
+  altLabels:
+  - "genetic screening"
+  - "molecular genetic testing"
+  uplinksToCore: "schema:MedicalProcedure"
+  canonicalSymbol: "genetic_testing"
+  entityClasses:
+  - "genetic_concept"
+- id: "cdc73_mutation_arg126"
+  ontologyKind: "INDIVIDUAL"
+  schemaTypes:
+  - "GeneticVariant"
+  prefLabel: "CDC73 c.376C>T (p.Arg126) Mutation"
+  altLabels:
+  - "Arg126 mutation"
+  - "R126 variant"
+  uplinksToCore: "schema:GeneticVariant"
+  canonicalSymbol: "cdc73_arg126"
+  entityClasses:
+  - "genetic_concept"
+- id: "parathyroidectomy_criteria"
+  uplinksToCore: "schema:MedicalEntity"
+- id: "genetic_screening_indications"
+  uplinksToCore: "schema:MedicalEntity"
+- id: "downregulated_pth"
+  uplinksToCore: "schema:MedicalEntity"
+- id: "decreased_1alpha_hydroxylase"
+  uplinksToCore: "schema:MedicalEntity"
+- id: "decreased_active_vitamin_d"
+  uplinksToCore: "schema:MedicalEntity"
 - id: "medicine"
   schemaTypes:
   - "MedicalEntity"
@@ -870,136 +914,327 @@ entities:
   sameAs:
   - "openalex:T10516"
 relations:
-- id: "caused_by_mutation_in"
-  prefLabel: "caused_by_mutation_in"
-  altLabels:
-  - "caused by mutation in"
+- id: "hpt_jt_caused_by_cdc73_mutation"
+  prefLabel: "caused by CDC73 mutation"
   mapsToCoreRelation: "PRODUCED_BY"
-  domainClass: "genetic_disorder"
+  domainClass: "hpt_jt_syndrome"
+  rangeClass: "cdc73_gene"
+- id: "hpt_jt_includes_jaw_tumor"
+  prefLabel: "HPT-JT includes jaw tumor"
+  mapsToCoreRelation: "CONTAINS_COMPONENT"
+  domainClass: "hpt_jt_syndrome_entity"
+  rangeClass: "jaw_tumor_hpt_jt_entity"
+- id: "hpt_jt_includes_renal_cyst"
+  prefLabel: "HPT-JT includes renal cysts"
+  mapsToCoreRelation: "CONTAINS_COMPONENT"
+  domainClass: "hpt_jt_syndrome_entity"
+  rangeClass: "renal_cyst_hpt_jt_entity"
+- id: "hpt_jt_includes_uterine_tumor"
+  prefLabel: "HPT-JT includes uterine tumors"
+  mapsToCoreRelation: "CONTAINS_COMPONENT"
+  domainClass: "hpt_jt_syndrome_entity"
+  rangeClass: "uterine_tumor_hpt_jt_entity"
+- id: "hpt_jt_has_autosomal_dominant_inheritance"
+  prefLabel: "has autosomal dominant inheritance"
+  mapsToCoreRelation: "HAS_ATTRIBUTE"
+  domainClass: "hpt_jt_syndrome"
+  rangeClass: "autosomal_dominant_inheritance"
+- id: "recurrent_phpt_indicates_hpt_jt"
+  prefLabel: "indicates HPT-JT"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "recurrent_phpt"
+  rangeClass: "hpt_jt_syndrome"
+- id: "parathyroid_adenoma_is_a"
+  prefLabel: "is a type of neoplasm"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "parathyroid_adenoma"
+  rangeClass: "benign_neoplasm"
+- id: "primary_hpt_is_a_hpt"
+  prefLabel: "Primary hyperparathyroidism is a type of hyperparathyroidism"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "primary_hpt_entity"
+  rangeClass: "hyperparathyroidism_entity"
+  evidenceQuote: "Hyperparathyroidism (HPT) may develop through several different\
+    \ pathological mechanisms which are typically described as primary"
+- id: "secondary_hpt_is_a_hpt"
+  prefLabel: "Secondary hyperparathyroidism is a type of hyperparathyroidism"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "secondary_hpt_entity"
+  rangeClass: "hyperparathyroidism_entity"
+- id: "tertiary_hpt_is_a_hpt"
+  prefLabel: "Tertiary hyperparathyroidism is a type of hyperparathyroidism"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "tertiary_hpt_entity"
+  rangeClass: "hyperparathyroidism_entity"
+- id: "hpt_jt_is_a_hpt"
+  prefLabel: "HPT-JT is a type of hyperparathyroidism-associated syndrome"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "hpt_jt_syndrome_entity"
+  rangeClass: "hyperparathyroidism"
+  evidenceQuote: "Hyperparathyroidism jaw tumor syndrome (HPT-JT) is a rare autosomal\
+    \ dominant genetic disorder seen in individuals with a mutation of the CDC73 gene."
+- id: "hpt_jt_caused_by_cdc73"
+  prefLabel: "HPT-JT is caused by mutation of CDC73 gene"
+  mapsToCoreRelation: "DEPENDS_ON"
+  domainClass: "hpt_jt_syndrome_entity"
   rangeClass: "cdc73_gene"
   evidenceQuote: "Hyperparathyroidism jaw tumor syndrome (HPT-JT) is a rare autosomal\
     \ dominant genetic disorder seen in individuals with a mutation of the CDC73 gene."
-- id: "associated_with_manifestation"
-  prefLabel: "associated_with_manifestation"
-  altLabels:
-  - "associated with manifestation"
-  mapsToCoreRelation: "HAS_CONDITION"
-  domainClass: "hpt_jt_syndrome"
-  rangeClass: "schema:MedicalCondition"
-  evidenceQuote: "Additionally, pathologic variants of CDC73 have been associated\
-    \ with tumors of the kidneys, uterus, and parathyroids, as well as renal cysts."
-- id: "treats_condition"
-  prefLabel: "treats_condition"
-  altLabels:
-  - "treats condition"
+- id: "hpt_jt_autosomal_dominant"
+  prefLabel: "HPT-JT follows autosomal dominant inheritance"
+  mapsToCoreRelation: "HAS_ATTRIBUTE"
+  domainClass: "hpt_jt_syndrome_entity"
+  rangeClass: "autosomal_dominant_inheritance_entity"
+  evidenceQuote: "Hyperparathyroidism jaw tumor syndrome (HPT-JT) is a rare autosomal\
+    \ dominant genetic disorder"
+- id: "hpt_jt_contains_jaw_tumor"
+  prefLabel: "HPT-JT may contain jaw tumors"
+  mapsToCoreRelation: "CONTAINS_COMPONENT"
+  domainClass: "hpt_jt_syndrome_entity"
+  rangeClass: "jaw_tumor_hpt_jt_entity"
+  evidenceQuote: "Among those who are affected by HPT-JT, only about 30% of them develop\
+    \ jaw tumors"
+- id: "hpt_jt_contains_renal_cyst"
+  prefLabel: "HPT-JT may contain renal cysts"
+  mapsToCoreRelation: "CONTAINS_COMPONENT"
+  domainClass: "hpt_jt_syndrome_entity"
+  rangeClass: "renal_cyst_hpt_jt_entity"
+  evidenceQuote: "pathologic variants of CDC73 have been associated with tumors of\
+    \ the kidneys, uterus, and parathyroids, as well as renal cysts"
+- id: "hpt_jt_contains_uterine_tumor"
+  prefLabel: "HPT-JT may contain uterine tumors"
+  mapsToCoreRelation: "CONTAINS_COMPONENT"
+  domainClass: "hpt_jt_syndrome_entity"
+  rangeClass: "uterine_tumor_hpt_jt_entity"
+  evidenceQuote: "pathologic variants of CDC73 have been associated with tumors of\
+    \ the kidneys, uterus, and parathyroids"
+- id: "pth_regulates_serum_calcium"
+  prefLabel: "PTH regulates serum calcium via negative feedback"
   mapsToCoreRelation: "TARGETS"
-  domainClass: "parathyroidectomy"
-  rangeClass: "primary_hyperparathyroidism"
-  inverseOf: "treated_by"
-  evidenceQuote: "Provided there are no contraindications to surgery, parathyroidectomy\
-    \ can be considered in all PHPT patients who meet at least one of the following\
-    \ criteria regardless of the presence of symptoms"
-- id: "treated_by"
-  prefLabel: "treated_by"
-  altLabels:
-  - "treated by"
-  mapsToCoreRelation: "TARGETS"
-  domainClass: "primary_hyperparathyroidism"
-  rangeClass: "parathyroidectomy"
-  inverseOf: "treats_condition"
-  evidenceQuote: "parathyroidectomy can be considered in all PHPT patients who meet\
-    \ at least one of the following criteria"
-- id: "triggers_genetic_screening"
-  prefLabel: "triggers_genetic_screening"
-  altLabels:
-  - "triggers genetic screening"
-  mapsToCoreRelation: "PRECEDES"
-  domainClass: "atypical_parathyroid_adenoma"
-  rangeClass: "genetic_screening"
-  evidenceQuote: "In this case, the patient’s family history of primary hyperparathyroidism\
-    \ and surgical pathology with atypical features were the trigger for genetic screening."
-- id: "monitored_by"
-  prefLabel: "monitored_by"
-  altLabels:
-  - "monitored by"
-  mapsToCoreRelation: "USES_TOOL"
-  domainClass: "hpt_jt_syndrome"
-  rangeClass: "schema:DiagnosticProcedure"
-  evidenceQuote: "Once patients have been identified, serial monitoring will be required\
-    \ subsequently via labs (annual serum calcium, intact parathyroid hormone, 25-(OH)\
-    \ vitamin D) and imaging every five years with dental panoramic X-rays and renal\
-    \ ultrasounds."
-- id: "evaluated_by"
-  prefLabel: "evaluated_by"
-  altLabels:
-  - "evaluated by"
-  mapsToCoreRelation: "USES_TOOL"
-  domainClass: "primary_hyperparathyroidism"
-  rangeClass: "schema:ImagingTest"
-  evidenceQuote: "A subsequent neck ultrasound demonstrated no evidence of a parathyroid\
-    \ adenoma, while renal ultrasound demonstrated bilateral renal cysts (Figures\
-    \ 1, 2). Dual X-ray absorptiometry (DEXA) scan and spine plain films were unremarkable\
-    \ for osteoporosis or compression fracture."
-- id: "regulates_biomarker"
-  prefLabel: "regulates_biomarker"
-  altLabels:
-  - "regulates biomarker"
-  mapsToCoreRelation: "PROPERTY_OF"
-  domainClass: "serum_pth"
-  rangeClass: "serum_calcium"
+  domainClass: "parathyroid_hormone_entity"
+  rangeClass: "serum_calcium_concept_entity"
   evidenceQuote: "Secretion of PTH is normally regulated via a negative feedback loop\
     \ in response to serum calcium levels."
-- id: "distinguished_from"
-  prefLabel: "distinguished_from"
-  altLabels:
-  - "distinguished from"
-  mapsToCoreRelation: "NEGATED_BY"
-  domainClass: "atypical_parathyroid_adenoma"
-  rangeClass: "parathyroid_carcinoma"
-  symmetric: true
-  evidenceQuote: "Despite these concerning features as well as the degree of preoperative\
-    \ hypercalcemia, there was no evidence of metastasis or definitive vascular invasion,\
-    \ and therefore insufficient evidence to classify the lesion as parathyroid carcinoma."
-- id: "surgical_criterion_for"
-  prefLabel: "surgical_criterion_for"
-  altLabels:
-  - "surgical criterion for"
-  mapsToCoreRelation: "GOVERNED_BY_RULE"
-  domainClass: "hypercalcemia"
-  rangeClass: "parathyroidectomy"
+- id: "pth_decreases_bone_resorption"
+  prefLabel: "PTH activity decreases bone resorption when downregulated"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "parathyroid_hormone"
+  rangeClass: "bone_resorption"
+  evidenceQuote: "Normal physiologic response to high serum calcium levels is a down-regulation\
+    \ of PTH secretion in order to decrease PTH activity in the bones, thereby decreasing\
+    \ bone resorption"
+- id: "pth_decreases_renal_calcium_reabsorption"
+  prefLabel: "PTH affects renal calcium reabsorption"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "parathyroid_hormone"
+  rangeClass: "calcium_reabsorption_kidney"
+  evidenceQuote: "in the kidneys, decreasing calcium reabsorption"
+- id: "pth_stimulates_alpha1_hydroxylase"
+  prefLabel: "PTH stimulates 1-alpha-hydroxylase production"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "parathyroid_hormone_entity"
+  rangeClass: "alpha_1_hydroxylase_entity"
+  evidenceQuote: "Decreased PTH secretion also decreases 1alpha-hydroxylase production\
+    \ in the kidneys"
+- id: "alpha1_hydroxylase_produces_active_vitd"
+  prefLabel: "1-alpha-hydroxylase produces active vitamin D"
+  mapsToCoreRelation: "PRODUCED_BY"
+  domainClass: "active_vitamin_d_entity"
+  rangeClass: "alpha_1_hydroxylase_entity"
+  evidenceQuote: "leading to decreased active vitamin D (1,25-dihydroxycholecalciferol)"
+- id: "active_vitd_regulates_intestinal_ca_absorption"
+  prefLabel: "Active vitamin D regulates intestinal calcium absorption"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "active_vitamin_d"
+  rangeClass: "intestinal_calcium_absorption"
+  evidenceQuote: "consequently reduced calcium absorption in the small intestines"
+- id: "parathyroid_gland_produces_pth"
+  prefLabel: "Parathyroid gland produces parathyroid hormone"
+  mapsToCoreRelation: "PRODUCED_BY"
+  domainClass: "parathyroid_hormone"
+  rangeClass: "parathyroid_gland"
+  evidenceQuote: "overproduction of the parathyroid hormone, or PTH, at the level\
+    \ of the parathyroid glands"
+- id: "parathyroidectomy_treats_primary_hpt"
+  prefLabel: "Parathyroidectomy treats primary hyperparathyroidism"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "parathyroidectomy_procedure"
+  rangeClass: "primary_hpt"
   evidenceQuote: "Provided there are no contraindications to surgery, parathyroidectomy\
-    \ can be considered in all PHPT patients who meet at least one of the following\
-    \ criteria regardless of the presence of symptoms: serum calcium >1 mg/dL above\
-    \ the upper limit of normal, skeletal involvement with vertebral fracture or decreased\
-    \ bone mineral density, renal involvement with decreased renal function (glomerular\
-    \ filtration rate (GFR) <60 mL/min), nephrocalcinosis/nephrolithiasis, hypercalciuria,\
-    \ or age <50 years [2]."
+    \ can be considered in all PHPT patients"
+- id: "primary_hpt_has_condition_serum_calcium_elevated"
+  prefLabel: "Primary hyperparathyroidism is associated with elevated serum calcium"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "primary_hpt"
+  rangeClass: "serum_calcium_concept"
+- id: "secondary_hpt_blocks_primary_hpt_dx"
+  prefLabel: "Secondary hyperparathyroidism must be excluded before diagnosing primary\
+    \ HPT"
+  mapsToCoreRelation: "NEGATED_BY"
+  domainClass: "primary_hpt"
+  rangeClass: "secondary_hpt"
+- id: "tertiary_hpt_derives_from_secondary_hpt"
+  prefLabel: "Tertiary hyperparathyroidism develops from longstanding secondary HPT"
+  mapsToCoreRelation: "PRECEDES"
+  domainClass: "secondary_hpt"
+  rangeClass: "tertiary_hpt"
+  evidenceQuote: "tertiary (longstanding secondary HPT leading to excessive secretion\
+    \ of PTH)"
+- id: "parathyroid_adenoma_is_a_hpt_cause"
+  prefLabel: "Parathyroid adenoma is a cause of primary hyperparathyroidism"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "primary_hpt"
+  rangeClass: "parathyroid_adenoma_entity"
+- id: "cdc73_associated_with_kidney_tumors"
+  prefLabel: "CDC73 variants associated with kidney tumors"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "cdc73_gene"
+  rangeClass: "renal_cyst_hpt_jt_entity"
+  evidenceQuote: "pathologic variants of CDC73 have been associated with tumors of\
+    \ the kidneys, uterus, and parathyroids, as well as renal cysts"
+- id: "brown_tumor_result_of_hpt"
+  prefLabel: "Brown tumor results from abnormal bone metabolism due to HPT"
+  mapsToCoreRelation: "PRODUCED_BY"
+  domainClass: "brown_tumor"
+  rangeClass: "hyperparathyroidism"
+- id: "cdc73_causes_hpt_jt"
+  prefLabel: "CDC73 mutation causes HPT-JT"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "cdc73_gene_entity"
+  rangeClass: "hpt_jt_syndrome_entity"
+- id: "hpt_jt_includes_parathyroid_adenoma"
+  prefLabel: "HPT-JT includes parathyroid adenoma"
+  mapsToCoreRelation: "CONTAINS_COMPONENT"
+  domainClass: "hpt_jt_syndrome_entity"
+  rangeClass: "parathyroid_adenoma_entity"
+- id: "active_vitd_drives_intestinal_ca_absorption"
+  prefLabel: "Active vitamin D drives intestinal calcium absorption"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "active_vitamin_d_entity"
+  rangeClass: "intestinal_calcium_absorption_entity"
+- id: "pth_promotes_bone_resorption"
+  prefLabel: "PTH promotes bone resorption"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "parathyroid_hormone_entity"
+  rangeClass: "bone_resorption_entity"
+- id: "pth_promotes_renal_ca_reabsorption"
+  prefLabel: "PTH promotes renal calcium reabsorption"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "parathyroid_hormone_entity"
+  rangeClass: "calcium_reabsorption_kidney_entity"
+- id: "parathyroid_adenoma_located_in_parathyroid_gland"
+  prefLabel: "Parathyroid adenoma located in parathyroid gland"
+  mapsToCoreRelation: "LOCATED_IN"
+  domainClass: "parathyroid_adenoma_entity"
+  rangeClass: "parathyroid_gland_entity"
+- id: "parathyroidectomy_treats_parathyroid_adenoma"
+  prefLabel: "Parathyroidectomy treats parathyroid adenoma"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "parathyroidectomy_procedure_entity"
+  rangeClass: "parathyroid_adenoma_entity"
+- id: "brown_tumor_secondary_to_hpt"
+  prefLabel: "Brown tumor secondary to hyperparathyroidism"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "brown_tumor_entity"
+  rangeClass: "hyperparathyroidism_entity"
+- id: "dexa_assesses_bmd"
+  prefLabel: "DEXA scan assesses bone mineral density"
+  mapsToCoreRelation: "USES_TOOL"
+  domainClass: "dexa_scan_entity"
+  rangeClass: "bmd_t_score"
+- id: "panoramic_dental_xray_surveils_jaw_tumors"
+  prefLabel: "Panoramic dental X-ray surveils jaw tumors in HPT-JT"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "panoramic_dental_xray_entity"
+  rangeClass: "jaw_tumor_hpt_jt_entity"
+- id: "renal_ultrasound_surveils_renal_cysts"
+  prefLabel: "Renal ultrasound surveils renal cysts in HPT-JT"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "renal_ultrasound_entity"
+  rangeClass: "renal_cyst_hpt_jt_entity"
+- id: "neck_ultrasound_localizes_parathyroid_lesion"
+  prefLabel: "Neck ultrasound localizes parathyroid lesion"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "neck_ultrasound_entity"
+  rangeClass: "parathyroid_adenoma_entity"
+- id: "hpt_jt_syndrome_specialization_of_primary_hpt"
+  prefLabel: "HPT-JT is a specialized form of primary hyperparathyroidism etiology"
+  mapsToCoreRelation: "SPECIALIZATION_OF"
+  domainClass: "hpt_jt_syndrome_entity"
+  rangeClass: "primary_hpt_entity"
+- id: "atypical_adenoma_specialization_of_parathyroid_adenoma"
+  prefLabel: "Atypical parathyroid adenoma is a subtype of parathyroid adenoma"
+  mapsToCoreRelation: "SPECIALIZATION_OF"
+  domainClass: "atypical_parathyroid_pathology_entity"
+  rangeClass: "parathyroid_adenoma_entity"
+- id: "elevated_pth_indicates_hpt"
+  prefLabel: "Elevated PTH indicates hyperparathyroidism"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "parathyroid_hormone_entity"
+  rangeClass: "hyperparathyroidism_entity"
+- id: "normocalcemic_hpt_requires_longitudinal_monitoring"
+  prefLabel: "Normocalcemic HPT requires longitudinal monitoring beyond electrolytes\
+    \ alone"
+  mapsToCoreRelation: "DEPENDS_ON"
+  domainClass: "primary_hpt_entity"
+  rangeClass: "serum_calcium_concept_entity"
+- id: "hpt_jt_governed_by_cdc73"
+  prefLabel: "HPT-JT governed by CDC73 mutation"
+  mapsToCoreRelation: "GOVERNED_BY_RULE"
+  domainClass: "hpt_jt_syndrome_entity"
+  rangeClass: "cdc73_gene"
+- id: "hpt_jt_contains_renal_cysts"
+  prefLabel: "HPT-JT contains renal cysts"
+  mapsToCoreRelation: "CONTAINS_COMPONENT"
+  domainClass: "hpt_jt_syndrome_entity"
+  rangeClass: "renal_cyst_hpt_jt_entity"
+- id: "hpt_jt_contains_jaw_tumors"
+  prefLabel: "HPT-JT contains jaw tumors"
+  mapsToCoreRelation: "CONTAINS_COMPONENT"
+  domainClass: "hpt_jt_syndrome_entity"
+  rangeClass: "jaw_tumor_hpt_jt_entity"
+- id: "hpt_jt_contains_uterine_tumors"
+  prefLabel: "HPT-JT contains uterine tumors"
+  mapsToCoreRelation: "CONTAINS_COMPONENT"
+  domainClass: "hpt_jt_syndrome_entity"
+  rangeClass: "uterine_tumor_hpt_jt_entity"
+- id: "genetic_testing_indicated_for_hpt_jt"
+  prefLabel: "Genetic testing indicated for HPT-JT diagnosis"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "genetic_testing_concept"
+  rangeClass: "hpt_jt_syndrome_entity"
+- id: "surveillance_includes_panoramic_xray"
+  prefLabel: "Surveillance includes panoramic dental X-ray"
+  mapsToCoreRelation: "USES_TOOL"
+  domainClass: "hpt_jt_syndrome_entity"
+  rangeClass: "panoramic_dental_xray"
+- id: "surveillance_includes_renal_ultrasound"
+  prefLabel: "Surveillance includes renal ultrasound"
+  mapsToCoreRelation: "USES_TOOL"
+  domainClass: "hpt_jt_syndrome_entity"
+  rangeClass: "renal_ultrasound"
+- id: "parathyroidectomy_treats_phpt"
+  prefLabel: "Parathyroidectomy treats primary hyperparathyroidism"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "parathyroidectomy_procedure"
+  rangeClass: "primary_hpt"
 taxonomies:
 - domainId: "endocrinology"
+  parentDomain: "medicine"
+  jsonLdType: "schema:MedicalSpecialty"
+  definition: "Medical specialty dealing with hormones, glands, and metabolic disorders\
+    \ including hyperparathyroidism."
+- domainId: "medical:endocrinology"
   parentDomain: "medical"
   jsonLdType: "schema:MedicalSpecialty"
-  definition: "Endocrine and metabolic disorders including parathyroid disease and\
-    \ calcium homeostasis."
-- domainId: "medical_genetics"
-  parentDomain: "medical"
-  jsonLdType: "schema:MedicalSpecialty"
-  definition: "Hereditary cancer and endocrine syndromes caused by germline genetic\
-    \ variants such as CDC73 mutations."
-- domainId: "parathyroid_pathology"
-  parentDomain: "medical:pathology"
-  jsonLdType: "schema:MedicalSpecialty"
-  definition: "Histopathologic evaluation and classification of parathyroid adenomas,\
-    \ atypical parathyroid adenomas, and parathyroid carcinomas."
-- domainId: "endocrine_surgery"
-  parentDomain: "medical"
-  jsonLdType: "schema:MedicalSpecialty"
-  definition: "Surgical management of endocrine gland neoplasms including parathyroidectomy\
-    \ for primary hyperparathyroidism."
-- domainId: "nephrology"
-  parentDomain: "medical"
-  jsonLdType: "schema:MedicalSpecialty"
-  definition: "Renal manifestations and functional assessment in parathyroid disorders,\
-    \ including GFR, nephrolithiasis, nephrocalcinosis, and renal cysts/tumors."
+  definition: "Medical specialty dealing with hormonal disorders including hyperparathyroidism,\
+    \ pituitary disorders, thyroid disease, diabetes, and adrenal disorders."
+- domainId: "medical:parathyroid_disorders"
+  parentDomain: "medical:endocrinology"
+  jsonLdType: "schema:MedicalEntity"
+  definition: "Sub-specialty focused on parathyroid gland dysfunction including primary,\
+    \ secondary, and tertiary hyperparathyroidism, parathyroid adenomas, carcinomas,\
+    \ and genetic syndromes such as HPT-JT."
 triples:
 - subject: "yp:pack_hpt-jt-cdc73-recurrent-phpt-1012654130"
   predicate: "dc:subject"
@@ -1009,127 +1244,196 @@ triples:
   predicate: "dc:subject"
   object: "yp:entity_parathyroid_disorders_and_treatments"
   literal: false
-- subject: "yp:entity_hyperparathyroidism"
-  predicate: "yp:pred_associated_with_manifestation"
-  object: "yp:entity_brown_tumor"
-  literal: false
-- subject: "yp:entity_primary_hyperparathyroidism"
-  predicate: "yp:pred_treated_by"
-  object: "yp:entity_parathyroidectomy"
-  literal: false
-- subject: "yp:entity_primary_hyperparathyroidism"
-  predicate: "yp:pred_evaluated_by"
-  object: "yp:entity_neck_ultrasound"
-  literal: false
-- subject: "yp:entity_primary_hyperparathyroidism"
-  predicate: "yp:pred_evaluated_by"
-  object: "yp:entity_dexa_scan"
-  literal: false
 - subject: "yp:entity_hpt_jt_syndrome"
-  predicate: "yp:pred_caused_by_mutation_in"
+  predicate: "schema:causativeAgent"
   object: "yp:entity_cdc73_gene"
   literal: false
 - subject: "yp:entity_hpt_jt_syndrome"
-  predicate: "yp:pred_caused_by_mutation_in"
-  object: "yp:entity_cdc73_c376c_t_p_arg126"
+  predicate: "schema:signSymptom"
+  object: "yp:entity_jaw_tumor_hpt_jt"
   literal: false
 - subject: "yp:entity_hpt_jt_syndrome"
-  predicate: "yp:pred_associated_with_manifestation"
-  object: "yp:entity_primary_hyperparathyroidism"
+  predicate: "schema:signSymptom"
+  object: "yp:entity_renal_cyst_hpt_jt"
   literal: false
 - subject: "yp:entity_hpt_jt_syndrome"
-  predicate: "yp:pred_associated_with_manifestation"
-  object: "yp:entity_parathyroid_adenoma"
+  predicate: "schema:signSymptom"
+  object: "yp:entity_uterine_tumor_hpt_jt"
   literal: false
-- subject: "yp:entity_hpt_jt_syndrome"
-  predicate: "yp:pred_associated_with_manifestation"
-  object: "yp:entity_atypical_parathyroid_adenoma"
-  literal: false
-- subject: "yp:entity_hpt_jt_syndrome"
-  predicate: "yp:pred_associated_with_manifestation"
-  object: "yp:entity_parathyroid_carcinoma"
-  literal: false
-- subject: "yp:entity_hpt_jt_syndrome"
-  predicate: "yp:pred_associated_with_manifestation"
-  object: "yp:entity_fibro_osseous_jaw_lesion"
-  literal: false
-- subject: "yp:entity_hpt_jt_syndrome"
-  predicate: "yp:pred_associated_with_manifestation"
-  object: "yp:entity_renal_cyst"
-  literal: false
-- subject: "yp:entity_hpt_jt_syndrome"
-  predicate: "yp:pred_associated_with_manifestation"
-  object: "yp:entity_renal_tumor"
-  literal: false
-- subject: "yp:entity_hpt_jt_syndrome"
-  predicate: "yp:pred_associated_with_manifestation"
-  object: "yp:entity_uterine_tumor"
-  literal: false
-- subject: "yp:entity_hpt_jt_syndrome"
-  predicate: "yp:pred_associated_with_manifestation"
-  object: "yp:entity_ovarian_tumor"
-  literal: false
-- subject: "yp:entity_hpt_jt_syndrome"
-  predicate: "yp:pred_monitored_by"
-  object: "yp:entity_serum_calcium"
-  literal: false
-- subject: "yp:entity_hpt_jt_syndrome"
-  predicate: "yp:pred_monitored_by"
-  object: "yp:entity_serum_pth"
-  literal: false
-- subject: "yp:entity_hpt_jt_syndrome"
-  predicate: "yp:pred_monitored_by"
-  object: "yp:entity_serum_vitamin_d"
-  literal: false
-- subject: "yp:entity_hpt_jt_syndrome"
-  predicate: "yp:pred_monitored_by"
-  object: "yp:entity_dental_panoramic_xray"
-  literal: false
-- subject: "yp:entity_hpt_jt_syndrome"
-  predicate: "yp:pred_monitored_by"
-  object: "yp:entity_renal_ultrasound"
-  literal: false
-- subject: "yp:entity_hpt_jt_syndrome"
-  predicate: "yp:pred_monitored_by"
-  object: "yp:entity_gynecologic_surveillance"
-  literal: false
-- subject: "yp:entity_atypical_parathyroid_adenoma"
-  predicate: "yp:pred_triggers_genetic_screening"
-  object: "yp:entity_genetic_screening"
-  literal: false
-- subject: "yp:entity_atypical_parathyroid_adenoma"
-  predicate: "yp:pred_distinguished_from"
-  object: "yp:entity_parathyroid_carcinoma"
-  literal: false
-- subject: "yp:entity_multiglandular_parathyroid_disease"
-  predicate: "yp:pred_triggers_genetic_screening"
-  object: "yp:entity_genetic_screening"
-  literal: false
-- subject: "yp:entity_hypercalcemia"
-  predicate: "yp:pred_surgical_criterion_for"
-  object: "yp:entity_parathyroidectomy"
-  literal: false
-- subject: "yp:entity_hypercalciuria"
-  predicate: "yp:pred_surgical_criterion_for"
-  object: "yp:entity_parathyroidectomy"
-  literal: false
-- subject: "yp:entity_nephrolithiasis_or_nephrocalcinosis"
-  predicate: "yp:pred_surgical_criterion_for"
-  object: "yp:entity_parathyroidectomy"
-  literal: false
-- subject: "yp:entity_skeletal_involvement"
-  predicate: "yp:pred_surgical_criterion_for"
-  object: "yp:entity_parathyroidectomy"
-  literal: false
-- subject: "yp:entity_serum_pth"
-  predicate: "yp:pred_regulates_biomarker"
-  object: "yp:entity_serum_calcium"
-  literal: false
-- subject: "yp:entity_serum_pth"
-  predicate: "yp:pred_regulates_biomarker"
-  object: "yp:entity_active_vitamin_d"
-  literal: false
-- subject: "yp:entity_parathyroidectomy"
-  predicate: "yp:pred_treats_condition"
-  object: "yp:entity_primary_hyperparathyroidism"
-  literal: false
+- subject: "yp:entity_primary_hpt"
+  predicate: "yp:pred_mechanism"
+  object: "overproduction of PTH at the level of the parathyroid glands"
+  literal: true
+- subject: "yp:entity_secondary_hpt"
+  predicate: "yp:pred_mechanism"
+  object: "appropriately increased level of PTH in response to a stimulus"
+  literal: true
+- subject: "yp:entity_tertiary_hpt"
+  predicate: "yp:pred_mechanism"
+  object: "longstanding secondary HPT leading to excessive secretion of PTH"
+  literal: true
+- subject: "yp:entity_hpt_jt_syndrome_entity"
+  predicate: "owl:equivalentClass"
+  object: "CDC73-related disease"
+  literal: true
+- subject: "yp:entity_hpt_jt_syndrome_entity"
+  predicate: "yp:pred_hasinheritancepattern"
+  object: "autosomal dominant"
+  literal: true
+- subject: "yp:entity_hpt_jt_syndrome_entity"
+  predicate: "yp:pred_causedbymutation"
+  object: "CDC73"
+  literal: true
+- subject: "yp:entity_hpt_jt_syndrome_entity"
+  predicate: "yp:pred_median_age_at_diagnosis_years"
+  object: "27"
+  literal: true
+- subject: "yp:entity_hpt_jt_syndrome_entity"
+  predicate: "yp:pred_mean_age_at_diagnosis_range_years"
+  object: "32-36"
+  literal: true
+- subject: "yp:entity_hpt_jt_syndrome_entity"
+  predicate: "yp:pred_estimated_reported_cases_since_1958"
+  object: "200"
+  literal: true
+- subject: "yp:entity_hpt_jt_syndrome_entity"
+  predicate: "yp:pred_proportion_with_jaw_tumors_pct"
+  object: "30"
+  literal: true
+- subject: "yp:entity_hpt_jt_syndrome_entity"
+  predicate: "yp:pred_first_diagnosed_year"
+  object: "1958"
+  literal: true
+- subject: "yp:entity_hpt_jt_syndrome_entity"
+  predicate: "yp:pred_genetic_screening_guideline_age_threshold_years"
+  object: "30"
+  literal: true
+- subject: "yp:entity_hpt_jt_syndrome_entity"
+  predicate: "yp:pred_surveillance_lab_frequency"
+  object: "annual"
+  literal: true
+- subject: "yp:entity_hpt_jt_syndrome_entity"
+  predicate: "yp:pred_surveillance_imaging_frequency_years"
+  object: "5"
+  literal: true
+- subject: "yp:entity_hpt_jt_syndrome_entity"
+  predicate: "yp:pred_has_prevalence_note"
+  object: "estimated 200 reported cases since 1958"
+  literal: true
+- subject: "yp:entity_hpt_jt_syndrome_entity"
+  predicate: "yp:pred_has_median_age_diagnosis"
+  object: "27 years"
+  literal: true
+- subject: "yp:entity_hpt_jt_syndrome_entity"
+  predicate: "yp:pred_has_mean_age_diagnosis_range"
+  object: "32-36 years"
+  literal: true
+- subject: "yp:entity_hpt_jt_syndrome_entity"
+  predicate: "yp:pred_has_penetrance_estimate"
+  object: "roughly 50% at 40 years of age"
+  literal: true
+- subject: "yp:entity_hpt_jt_syndrome_entity"
+  predicate: "yp:pred_has_inheritance_pattern"
+  object: "autosomal dominant"
+  literal: true
+- subject: "yp:entity_jaw_tumor_hpt_jt_entity"
+  predicate: "yp:pred_typical_onset_before_decade"
+  object: "third decade of life"
+  literal: true
+- subject: "yp:entity_jaw_tumor_hpt_jt_entity"
+  predicate: "yp:pred_radiographic_characteristic"
+  object: "radiolucency"
+  literal: true
+- subject: "yp:entity_jaw_tumor_hpt_jt_entity"
+  predicate: "yp:pred_distinguishing_features_vs_sporadic"
+  object: "recurrent nature, potential bilaterality, radiolucency"
+  literal: true
+- subject: "yp:entity_renal_cyst_hpt_jt_entity"
+  predicate: "yp:pred_largest_right_kidney_cyst_dimensions"
+  object: "2.39 cm x 2.63 cm x 2.46 cm"
+  literal: true
+- subject: "yp:entity_renal_cyst_hpt_jt_entity"
+  predicate: "yp:pred_largest_left_kidney_cyst_dimensions"
+  object: "1.5 cm x 1.31 cm x 1.27 cm"
+  literal: true
+- subject: "yp:entity_negative_feedback_loop_ptx_calcium"
+  predicate: "yp:pred_regulates"
+  object: "PTH secretion in response to serum calcium"
+  literal: true
+- subject: "yp:entity_cdc73_gene_entity"
+  predicate: "yp:pred_penetrance_estimate_pct_at_40_years"
+  object: "50"
+  literal: true
+- subject: "yp:entity_cdc73_gene_entity"
+  predicate: "yp:pred_offspring_inheritance_probability_pct"
+  object: "50"
+  literal: true
+- subject: "yp:entity_panoramic_dental_xray"
+  predicate: "yp:pred_recommended_surveillance_interval"
+  object: "every five years"
+  literal: true
+- subject: "yp:entity_renal_ultrasound"
+  predicate: "yp:pred_recommended_surveillance_interval"
+  object: "every five years"
+  literal: true
+- subject: "yp:entity_genetic_testing_concept"
+  predicate: "yp:pred_recommended_frequency_family_members"
+  object: "encouraged for all family members"
+  literal: true
+- subject: "yp:entity_parathyroidectomy_criteria"
+  predicate: "yp:pred_includescriterion"
+  object: "serum calcium >1 mg/dL above upper limit of normal"
+  literal: true
+- subject: "yp:entity_parathyroidectomy_criteria"
+  predicate: "yp:pred_includescriterion"
+  object: "skeletal involvement with vertebral fracture or decreased bone mineral\
+    \ density"
+  literal: true
+- subject: "yp:entity_parathyroidectomy_criteria"
+  predicate: "yp:pred_includescriterion"
+  object: "renal involvement with GFR <60 mL/min"
+  literal: true
+- subject: "yp:entity_parathyroidectomy_criteria"
+  predicate: "yp:pred_includescriterion"
+  object: "nephrocalcinosis or nephrolithiasis"
+  literal: true
+- subject: "yp:entity_parathyroidectomy_criteria"
+  predicate: "yp:pred_includescriterion"
+  object: "hypercalciuria"
+  literal: true
+- subject: "yp:entity_parathyroidectomy_criteria"
+  predicate: "yp:pred_includescriterion"
+  object: "age <50 years"
+  literal: true
+- subject: "yp:entity_genetic_screening_indications"
+  predicate: "yp:pred_includesindication"
+  object: "HPT before age 30"
+  literal: true
+- subject: "yp:entity_genetic_screening_indications"
+  predicate: "yp:pred_includesindication"
+  object: "multiglandular disease"
+  literal: true
+- subject: "yp:entity_genetic_screening_indications"
+  predicate: "yp:pred_includesindication"
+  object: "family history of hypercalcemia and/or syndromic disease"
+  literal: true
+- subject: "yp:entity_downregulated_pth"
+  predicate: "yp:pred_decreases"
+  object: "bone resorption"
+  literal: true
+- subject: "yp:entity_downregulated_pth"
+  predicate: "yp:pred_decreases"
+  object: "renal calcium reabsorption"
+  literal: true
+- subject: "yp:entity_downregulated_pth"
+  predicate: "yp:pred_decreases"
+  object: "1alpha-hydroxylase production in kidneys"
+  literal: true
+- subject: "yp:entity_decreased_1alpha_hydroxylase"
+  predicate: "yp:pred_leads_to"
+  object: "decreased active vitamin D (1,25-dihydroxycholecalciferol)"
+  literal: true
+- subject: "yp:entity_decreased_active_vitamin_d"
+  predicate: "yp:pred_leads_to"
+  object: "reduced calcium absorption in small intestines"
+  literal: true
