@@ -200,8 +200,6 @@ spec:
     - "MIBI SPECT/CT"
     - "ultrasonography"
     - "localisation"
-    triggerConditions:
-      imaging_strategy_recommendation: "imaging_strategy_selected"
     requiredParameters:
     - "serum_calcium"
     - "intact_pth"
@@ -223,7 +221,7 @@ spec:
     - "ioPTH"
     - "parathyroidectomy"
     triggerConditions:
-      surgical_pathway_verdict: "surgical_pathway_assigned"
+      diagnostic_verdict: "phpt_biochemically_confirmed"
     requiredParameters:
     - "serum_calcium"
     - "intact_pth"
@@ -246,7 +244,7 @@ spec:
     - "willingness to pay"
     - "tariff threshold"
     triggerConditions:
-      cost_effectiveness_verdict: "cost_effectiveness_assessed"
+      diagnostic_verdict: "phpt_biochemically_confirmed"
     requiredParameters:
     - "serum_calcium"
     - "intact_pth"
@@ -270,7 +268,7 @@ spec:
     - "denosumab"
     - "active surveillance"
     triggerConditions:
-      management_pathway: "medical_management"
+      surgical_pathway_verdict: "surgical_pathway_not_eligible"
     requiredParameters:
     - "serum_calcium"
     - "intact_pth"
@@ -294,7 +292,7 @@ spec:
     - "secondary disorders"
     - "repeat imaging"
     triggerConditions:
-      follow_up_alert: "longitudinal_monitoring_active"
+      diagnostic_verdict: "phpt_biochemically_confirmed"
     requiredParameters:
     - "serum_calcium"
     - "intact_pth"
