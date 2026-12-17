@@ -6,7 +6,7 @@
 # Source Copyright: Copyright © 2023 Chertok Shacham, Maman, Lazareva, Masalha, Mahagna, Sela and Ishay
 # Source Attribution: Elena Chertok Shacham, Nimra Maman, Tatyana Lazareva et al.. Normocalcemic primary hyperparathyroidism is an early stage of primary hyperparathyroidism according to fibroblast growth factor 23 level. Frontiers in Endocrinology (2023). DOI: 10.3389/fendo.2023.1152464. License: CC-BY-4.0
 # Modifications: Adapted and symbolized into structured YPipe KnowledgeModule artifacts from the upstream source (see ./NOTICE).
-# Extraction Model: internal unverified (provider: Test extrraction, extractor: v2.0.0)
+# Extraction Model: qwen4-35b-a3b (provider: alibaba-cloud, visionModel: gemini-4-neon-medium, extractor: v2.0.0)
 # License Details: Module: ./LICENSE, ./NOTICE, ./normocalcemic-phpt-fgf23-staging-a3f203c09b.provenance.ypipe, ./README.md, ./structureddetails.md | Repo root: ../LICENSE, ../NOTICE, ../LICENSES/CC-BY-4.0.txt
 # Acquisition Sources: https://pubmed.ncbi.nlm.nih.gov/37065752/ , https://pmc.ncbi.nlm.nih.gov/articles/PMC10098304/ , https://openalex.org/W4361271100 , https://www.frontiersin.org/articles/10.3389/fendo.2023.1152464/pdf
 # yaml-language-server: $schema=https://ypipe.com/schema/knowledgemodule/triples.schema.json
@@ -23,937 +23,1516 @@ packSchemaTypes:
 - "MedicalScholarlyArticle"
 - "MedicalStudy"
 prefixes:
-  atc: "http://www.whocc.no/atc_ddd_index/?code="
-  yago: "http://yago-knowledge.org/resource/"
-  dbr: "http://dbpedia.org/resource/"
-  rdf: "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
-  yp: "https://ypipe.iunera.com/ns/"
-  loinc: "https://loinc.org/"
-  skos: "http://www.w3.org/2004/02/skos/core#"
-  sctid: "http://snomed.info/id/"
-  dc: "http://purl.org/dc/terms/"
-  schema: "https://schema.org/"
-  rdfs: "http://www.w3.org/2000/01/rdf-schema#"
   owl: "http://www.w3.org/2002/07/owl#"
-  openalex: "https://openalex.org/"
-  icd10: "http://hl7.org/fhir/sid/icd-10/"
-  wd: "http://www.wikidata.org/entity/"
+  rdfs: "http://www.w3.org/2000/01/rdf-schema#"
+  schema: "https://schema.org/"
+  dc: "http://purl.org/dc/terms/"
+  sctid: "http://snomed.info/id/"
+  skos: "http://www.w3.org/2004/02/skos/core#"
+  loinc: "https://loinc.org/"
+  yp: "https://ypipe.iunera.com/ns/"
+  rdf: "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+  dbr: "http://dbpedia.org/resource/"
+  yago: "http://yago-knowledge.org/resource/"
+  atc: "http://www.whocc.no/atc_ddd_index/?code="
   mesh: "http://id.nlm.nih.gov/mesh/"
+  wd: "http://www.wikidata.org/entity/"
+  icd10: "http://hl7.org/fhir/sid/icd-10/"
+  openalex: "https://openalex.org/"
 entities:
-- id: "hyperparathyroidism"
+- id: "serum_calcium"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "QuantitativeValue"
+  prefLabel: "Albumin-Adjusted Serum Calcium"
+  altLabels:
+  - "albumin-adjusted calcium"
+  - "corrected calcium"
+  - "total calcium"
+  - "total serum calcium"
+  - "albumin_adjusted_calcium"
+  - "corrected_calcium"
+  broader: "biomarker"
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "serum_calcium"
+  entityClasses:
+  - "biomarker"
+  codes:
+  - "mesh:D002118"
+- id: "pth_level"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "QuantitativeValue"
+  prefLabel: "Intact Parathyroid Hormone Level"
+  altLabels:
+  - "intact PTH"
+  - "iPTH"
+  - "PTH"
+  - "intact_pth"
+  - "parathyroid_hormone"
+  broader: "biomarker"
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "pth_level"
+  entityClasses:
+  - "biomarker"
+  codes:
+  - "mesh:D010281"
+  sameAs:
+  - "wd:Q202476"
+- id: "fgf23_level"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "QuantitativeValue"
+  prefLabel: "FGF-23 Level"
+  altLabels:
+  - "FGF-23"
+  - "FGF23"
+  - "fibroblast_growth_factor_23"
+  - "7Q7P4S7RRE"
+  broader: "biomarker"
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "fgf23_level"
+  entityClasses:
+  - "biomarker"
+  codes:
+  - "mesh:D000089703"
+  sameAs:
+  - "wd:Q14901305"
+- id: "phosphate_level"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "QuantitativeValue"
+  prefLabel: "Serum Inorganic Phosphate"
+  altLabels:
+  - "serum phosphorus"
+  - "inorganic phosphate"
+  - "inorganic_phosphate"
+  broader: "biomarker"
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "phosphate_level"
+  entityClasses:
+  - "biomarker"
+  codes:
+  - "sctid:166703007"
+- id: "vitamin_d_25oh"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "QuantitativeValue"
+  prefLabel: "25-Hydroxyvitamin D"
+  altLabels:
+  - "25(OH)D"
+  - "calcifediol"
+  - "25ohd"
+  - "P6YZ13C99Q"
+  broader: "biomarker"
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "vitamin_d_25oh"
+  entityClasses:
+  - "biomarker"
+  codes:
+  - "mesh:D002112"
+  - "mesh:D014807"
+  - "sctid:707053000"
+  sameAs:
+  - "wd:Q141504366"
+- id: "egfr"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "QuantitativeValue"
+  prefLabel: "Estimated Glomerular Filtration Rate"
+  altLabels:
+  - "eGFR"
+  - "glomerular filtration rate"
+  - "GFR"
+  - "glomerular_filtration_rate"
+  broader: "biomarker"
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "egfr"
+  entityClasses:
+  - "biomarker"
+  sameAs:
+  - "wd:Q424401"
+- id: "ctx_level"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "QuantitativeValue"
+  prefLabel: "C-Terminal Telopeptide Type I Collagen"
+  altLabels:
+  - "CTX"
+  - "serum CTX"
+  - "beta_ctx"
+  - "bone_resorption_marker"
+  broader: "bone_turnover_marker"
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "ctx_level"
+  entityClasses:
+  - "biomarker"
+  codes:
+  - "sctid:1222604002"
+  sameAs:
+  - "wd:Q2602467"
+- id: "p1np_level"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "QuantitativeValue"
+  prefLabel: "Procollagen Type 1 N-Terminal Propeptide"
+  altLabels:
+  - "P1NP"
+  - "intact_p1np"
+  - "bone_formation_marker"
+  broader: "bone_turnover_marker"
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "p1np_level"
+  entityClasses:
+  - "biomarker"
+- id: "bmd_t_score_spine"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "QuantitativeValue"
+  prefLabel: "BMD T-Score Lumbar Spine"
+  altLabels:
+  - "lumbar spine T-score"
+  - "lumbar_spine_t_score"
+  broader: "densitometry_measure"
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "bmd_t_score_spine"
+  entityClasses:
+  - "biomarker"
+- id: "bmd_t_score_hip"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "QuantitativeValue"
+  prefLabel: "BMD T-Score Hip"
+  altLabels:
+  - "hip T-score"
+  - "femoral neck T-score"
+  - "femoral_neck_t_score"
+  - "total_hip_t_score"
+  broader: "densitometry_measure"
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "bmd_t_score_hip"
+  entityClasses:
+  - "biomarker"
+- id: "hphpt"
   ontologyKind: "CLASS"
   schemaTypes:
   - "MedicalCondition"
-  prefLabel: "Hyperparathyroidism"
+  - "yp:Schema:MedicalCondition"
+  prefLabel: "Hypercalcemic Primary Hyperparathyroidism"
   altLabels:
-  - "HPT"
-  - "parathyroid hypersecretion"
-  definition: "Endocrine disorder characterized by excessive secretion of parathyroid\
-    \ hormone (PTH)."
+  - "classic PHPT"
+  - "overt PHPT"
+  - "HPHPT"
+  broader: "primary_hyperparathyroidism"
+  definition: "Variant of PHPT with elevated PTH and elevated albumin-adjusted serum\
+    \ calcium."
   uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "Our study included 105 patients. Thirty patients with hypercalcemic\
-    \ hyperparathyroidism (HPHPT group), thirty patients with elevated PTH and normal\
-    \ calcium levels (NPHPT group), and 45 patients with normal calcium and PTH levels\
-    \ in the control group."
-  canonicalSymbol: "hyperparathyroidism"
+  canonicalSymbol: "hphpt"
   entityClasses:
-  - "endocrine_disorder"
-  - "parathyroid_disorder"
+  - "disease"
   codes:
-  - "mesh:D006961"
-  - "sctid:66999008"
-  - "icd10:E21.3"
-  sameAs:
-  - "wd:Q1344835"
+  - "mesh:D049950"
+- id: "nphpt"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "MedicalCondition"
+  - "yp:Schema:MedicalCondition"
+  prefLabel: "Normocalcemic Primary Hyperparathyroidism"
+  altLabels:
+  - "normocalcemic PHPT"
+  - "NPHPT"
+  broader: "primary_hyperparathyroidism"
+  definition: "Variant of PHPT with persistently elevated PTH levels and consistently\
+    \ normal albumin-corrected or free-ionized calcium levels after excluding other\
+    \ causes of PTH elevation."
+  uplinksToCore: "schema:MedicalCondition"
+  canonicalSymbol: "nphpt"
+  entityClasses:
+  - "disease"
+  codes:
+  - "mesh:D049950"
+  - "sctid:190045361000119101"
 - id: "primary_hyperparathyroidism"
   ontologyKind: "CLASS"
   schemaTypes:
   - "MedicalCondition"
+  - "yp:Schema:MedicalCondition"
   prefLabel: "Primary Hyperparathyroidism"
   altLabels:
   - "PHPT"
-  broader: "hyperparathyroidism"
-  subclassOf:
-  - "hyperparathyroidism"
-  disjointWith:
-  - "secondary_hyperparathyroidism"
-  definition: "Endocrine disorder caused by autonomous parathyroid hormone hypersecretion."
+  broader: "parathyroid_disorders"
+  definition: "Endocrine disorder characterized by autonomous PTH hypersecretion,\
+    \ encompassing both hypercalcemic and normocalcemic forms."
   uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "FGF23 levels are significantly changed by autonomous PTH hypersecretion.\
-    \ The amplitude of these changes seems to be related to the severity of the PHPT."
   canonicalSymbol: "primary_hyperparathyroidism"
   entityClasses:
-  - "parathyroid_disorder"
-  - "phpt_diagnosis"
+  - "disease"
   codes:
   - "mesh:D049950"
   - "sctid:36348003"
   - "icd10:E21.0"
   sameAs:
   - "wd:Q2919083"
-- id: "normocalcemic_primary_hyperparathyroidism"
+  - "wd:Q1344835"
+- id: "fgf23_phpt_axis"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Normocalcemic Primary Hyperparathyroidism"
+  - "PhysiologicalProcess"
+  - "MedicalEntity"
+  - "yp:Schema:MedicalEntity"
+  prefLabel: "FGF-23 PHPT Regulatory Axis"
   altLabels:
-  - "NPHPT"
-  - "normocalcemic PHPT"
-  broader: "primary_hyperparathyroidism"
-  subclassOf:
-  - "primary_hyperparathyroidism"
-  disjointWith:
-  - "hypercalcemic_primary_hyperparathyroidism"
-  - "normal_calcium_and_pth"
-  - "secondary_hyperparathyroidism"
-  definition: "Variant and putative early stage of primary hyperparathyroidism defined\
-    \ by persistently elevated PTH with consistently normal albumin-corrected and\
-    \ ionized calcium levels after excluding secondary causes."
-  uplinksToCore: "verdict"
-  evidenceQuote: "Normocalcemic PHPT is defined by persistently elevated PTH levels\
-    \ in the presence of consistently normal albumin-corrected and ionized calcium\
-    \ levels after excluding other causes of PTH elevation (13)."
-  canonicalSymbol: "normocalcemic_primary_hyperparathyroidism"
+  - "FGF23-PTH regulatory axis"
+  - "FGF23_progression_model"
+  - "FGF23-PTH axis"
+  - "fibroblast growth factor 23 parathyroid hormone axis"
+  - "FGF-23 in parathyroid disease"
+  broader: "phosphate_homeostasis"
+  definition: "Physiological relationship whereby FGF-23 levels increase incrementally\
+    \ from normal through NPHPT to HPHPT, positively correlated with PTH, suggesting\
+    \ adaptive counteraction of PTH-induced active vitamin D metabolite increase."
+  uplinksToCore: "schema:PhysiologicalProcess"
+  evidenceQuote: "FGF23 levels are significantly changed by autonomous PTH hypersecretion.\
+    \ The amplitude of these changes seems to be related to the severity of the PHPT."
+  canonicalSymbol: "fgf23_phpt_axis"
   entityClasses:
-  - "phpt_phenotype"
-  - "phpt_classification"
-  codes:
-  - "sctid:190045361000119101"
-- id: "hypercalcemic_primary_hyperparathyroidism"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Hypercalcemic Primary Hyperparathyroidism"
-  altLabels:
-  - "HPHPT"
-  - "classic primary hyperparathyroidism"
-  - "overt hyperparathyroidism"
-  - "hypercalcemic hyperparathyroidism"
-  - "classic PHPT"
-  broader: "primary_hyperparathyroidism"
-  subclassOf:
-  - "primary_hyperparathyroidism"
-  disjointWith:
-  - "normocalcemic_primary_hyperparathyroidism"
-  - "normal_calcium_and_pth"
-  - "secondary_hyperparathyroidism"
-  definition: "Classic overt primary hyperparathyroidism characterized by persistently\
-    \ elevated PTH and elevated serum-corrected calcium levels."
-  uplinksToCore: "verdict"
-  evidenceQuote: "the HPHPT group (elevated PTH and calcium levels), the NPHPT group\
-    \ (elevated PTH levels with normal calcium levels), and the control group (normal\
-    \ PTH and calcium levels)."
-  canonicalSymbol: "hypercalcemic_primary_hyperparathyroidism"
-  entityClasses:
-  - "phpt_phenotype"
-  - "phpt_classification"
-- id: "normal_calcium_and_pth"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Normal Calcium and PTH"
-  altLabels:
-  - "NPTH"
-  - "control group"
-  - "normocalcemic with normal PTH"
-  disjointWith:
-  - "normocalcemic_primary_hyperparathyroidism"
-  - "hypercalcemic_primary_hyperparathyroidism"
-  definition: "Reference clinical state with consistently normal serum-corrected calcium\
-    \ and normal parathyroid hormone levels."
-  uplinksToCore: "verdict"
-  evidenceQuote: "and 45 patients with normal calcium and PTH levels in the control\
-    \ group."
-  canonicalSymbol: "normal_calcium_and_pth"
-  entityClasses:
-  - "phpt_classification"
-  - "control_phenotype"
-  sameAs:
-  - "wd:Q100725722"
-- id: "secondary_hyperparathyroidism"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Secondary Hyperparathyroidism"
-  altLabels:
-  - "SHPT"
-  broader: "hyperparathyroidism"
-  subclassOf:
-  - "hyperparathyroidism"
-  disjointWith:
-  - "primary_hyperparathyroidism"
-  - "normocalcemic_primary_hyperparathyroidism"
-  - "hypercalcemic_primary_hyperparathyroidism"
-  definition: "Compensatory elevation of PTH secondary to hypocalcemia, vitamin D\
-    \ deficiency, or renal impairment rather than autonomous parathyroid hypersecretion."
-  uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "All the subjects in our study were vitamin D repleted, thus we think\
-    \ that our NPHPT patients did not have a secondary hyperparathyroidism."
-  canonicalSymbol: "secondary_hyperparathyroidism"
-  entityClasses:
-  - "parathyroid_disorder"
-  - "exclusion_criterion"
-  codes:
-  - "mesh:D006962"
-  - "icd10:E21.1"
-  - "sctid:91478007"
-  sameAs:
-  - "wd:Q3622611"
-- id: "hypercalcemia"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Hypercalcemia"
-  altLabels:
-  - "elevated serum calcium"
-  - "frank hypercalcemia"
-  definition: "Abnormally elevated serum calcium concentration above the normal reference\
-    \ range."
-  uplinksToCore: "finding"
-  evidenceQuote: "The most prevalent view is that NPHPT is an early form of PHPT which\
-    \ may progress to frank hypercalcemia."
-  canonicalSymbol: "hypercalcemia"
-  entityClasses:
-  - "biochemical_finding"
-  - "electrolyte_disorder"
-  codes:
-  - "mesh:D006934"
-  - "sctid:66931009"
-  - "icd10:E83.52"
-  sameAs:
-  - "wd:Q1474877"
-- id: "osteoporosis"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Osteoporosis"
-  altLabels:
-  - "reduced bone densitometry"
-  - "low bone mineral density"
-  definition: "Metabolic bone disorder characterized by reduced bone mineral density\
-    \ and increased risk of fragility fractures."
-  uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "We enrolled patients who were referred to the endocrinology clinic\
-    \ with a diagnosis of primary hyperparathyroidism, osteoporosis, or elevated PTH\
-    \ level with normal serum calcium between January 2020 and June 2022."
-  canonicalSymbol: "osteoporosis"
-  entityClasses:
-  - "metabolic_bone_disease"
-  - "referral_indication"
-  codes:
-  - "mesh:D010024"
-  - "sctid:64859006"
-  sameAs:
-  - "wd:Q165328"
-- id: "fragility_fracture"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Fragility Fracture"
-  altLabels:
-  - "previous fractures"
-  - "vertebral fracture"
-  - "hip fracture"
-  - "radius fracture"
-  - "rib fracture"
-  definition: "Low-trauma skeletal fracture affecting sites such as the spine, hip,\
-    \ radius, or ribs associated with metabolic bone disease or elevated FGF-23."
-  uplinksToCore: "alert"
-  evidenceQuote: "Elevated FGF-23 level was found to be an independent risk for fragility\
-    \ fractures in elderly patients as well as in patients with chronic renal failure\
-    \ (9–11)."
-  canonicalSymbol: "fragility_fracture"
-  entityClasses:
-  - "clinical_outcome"
-  - "bone_complication"
-- id: "chronic_kidney_disease"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Chronic Kidney Disease"
-  altLabels:
-  - "renal disease"
-  - "chronic renal failure"
-  - "CKD"
-  - "renal impairment"
-  definition: "Impaired renal function defined in this study as an estimated glomerular\
-    \ filtration rate below 60 mL/min/1.73m2."
-  uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "We finally enrolled 105 patients after excluding patients with malignancy,\
-    \ renal disease (estimated glomerular filtration rate < 60mL/min/1.73m2), and\
-    \ low 25(OH)D levels (< 60 nmol/L)."
-  canonicalSymbol: "chronic_kidney_disease"
-  entityClasses:
-  - "exclusion_criterion"
-  - "renal_disorder"
-  codes:
-  - "mesh:D051436"
-  - "sctid:709044004"
-  - "icd10:N18.9"
-  sameAs:
-  - "wd:Q736715"
-- id: "malignancy"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Malignancy"
-  altLabels:
-  - "cancer"
-  - "malignant neoplasm"
-  definition: "Malignant neoplastic disease excluded during PHPT diagnostic workup\
-    \ because it confounds calcium and PTH homeostasis."
-  uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "We finally enrolled 105 patients after excluding patients with malignancy,\
-    \ renal disease (estimated glomerular filtration rate < 60mL/min/1.73m2), and\
-    \ low 25(OH)D levels (< 60 nmol/L)."
-  canonicalSymbol: "malignancy"
-  entityClasses:
-  - "exclusion_criterion"
-  - "confounder"
-  sameAs:
-  - "wd:Q1483951"
-- id: "vitamin_d_deficiency"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Vitamin D Deficiency"
-  altLabels:
-  - "low 25(OH)D levels"
-  - "low vitamin D"
-  - "vitamin D insufficiency"
-  definition: "Suboptimal serum 25-hydroxyvitamin D concentration (< 60 nmol/L in\
-    \ this study) that must be excluded before diagnosing NPHPT."
-  uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "We finally enrolled 105 patients after excluding patients with malignancy,\
-    \ renal disease (estimated glomerular filtration rate < 60mL/min/1.73m2), and\
-    \ low 25(OH)D levels (< 60 nmol/L)."
-  canonicalSymbol: "vitamin_d_deficiency"
-  entityClasses:
-  - "exclusion_criterion"
-  - "confounder"
-  codes:
-  - "mesh:D014808"
-  - "icd10:E55"
-  - "sctid:34713006"
-  sameAs:
-  - "wd:Q4138762"
-- id: "hereditary_hypophosphatemic_rickets"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Hereditary Hypophosphatemic Rickets"
-  altLabels:
-  - "hypophosphatemic rickets"
-  definition: "Genetic phosphate-wasting disorder associated with elevated FGF-23\
-    \ levels."
-  uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "Increased FGF-23 level was found in hereditary hypophosphatemic\
-    \ rickets and tumor-induced osteomalacia (6–8)."
-  canonicalSymbol: "hereditary_hypophosphatemic_rickets"
-  entityClasses:
-  - "phosphate_wasting_disorder"
-  sameAs:
-  - "wd:Q54945704"
-- id: "tumor_induced_osteomalacia"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Tumor-Induced Osteomalacia"
-  altLabels:
-  - "TIO"
-  - "oncogenic osteomalacia"
-  definition: "Acquired phosphate-wasting syndrome caused by FGF-23-secreting tumors."
-  uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "Increased FGF-23 level was found in hereditary hypophosphatemic\
-    \ rickets and tumor-induced osteomalacia (6–8)."
-  canonicalSymbol: "tumor_induced_osteomalacia"
-  entityClasses:
-  - "phosphate_wasting_disorder"
-  sameAs:
-  - "wd:Q7852667"
-- id: "fibroblast_growth_factor_23"
+  - "physiological_mechanism"
+- id: "serum_calcium_entity"
   ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
-  - "MedicalTest"
-  - "ChemicalSubstance"
-  prefLabel: "Fibroblast Growth Factor-23"
+  - "QuantitativeValue"
+  prefLabel: "Serum Calcium"
   altLabels:
-  - "FGF-23"
-  - "FGF23"
-  - "FGF 23"
-  - "7Q7P4S7RRE"
-  definition: "Phosphaturic hormone secreted by mature osteoblasts and osteocytes\
-    \ that regulates phosphate, vitamin D, and renal calcium homeostasis and rises\
-    \ incrementally across NPTH, NPHPT, and HPHPT."
-  uplinksToCore: "dimension:concentration"
-  evidenceQuote: "FGF-23 is a protein secreted by mature osteoblasts and osteocytes\
-    \ (2)."
-  canonicalSymbol: "fibroblast_growth_factor_23"
+  - "albumin_adjusted_calcium"
+  - "corrected_calcium"
+  broader: "mineral_metabolism"
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "serum_calcium"
   entityClasses:
-  - "endocrine_biomarker"
-  - "mineral_homeostasis_hormone"
+  - "biomarker"
   codes:
-  - "mesh:D000089703"
-  - "sctid:709148004"
+  - "mesh:D002118"
+  - "loinc:17861-6"
+  - "sctid:166700005"
   sameAs:
-  - "wd:Q14897899"
-- id: "parathyroid_hormone"
+  - "wd:Q21028902"
+- id: "pth_level_entity"
   ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
-  - "MedicalTest"
-  - "ChemicalSubstance"
+  - "QuantitativeValue"
   prefLabel: "Parathyroid Hormone"
   altLabels:
   - "PTH"
-  - "intact PTH"
-  - "intact parathyroid hormone"
-  definition: "Key calcium- and phosphate-regulating hormone secreted by the parathyroid\
-    \ glands that is persistently elevated in NPHPT and HPHPT."
-  uplinksToCore: "dimension:concentration"
-  evidenceQuote: "Calcium and phosphate homeostasis is regulated by three key hormones:\
-    \ parathyroid hormone (PTH), vitamin D, and fibroblast growth factor (FGF)-23\
-    \ (1)."
-  canonicalSymbol: "parathyroid_hormone"
+  - "intact_PTH"
+  broader: "parathyroid_function_test"
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "pth_level"
   entityClasses:
-  - "endocrine_biomarker"
-  - "mineral_homeostasis_hormone"
+  - "biomarker"
   codes:
   - "mesh:D010281"
   - "sctid:4076007"
   sameAs:
   - "wd:Q202476"
-- id: "serum_calcium"
+- id: "fgf23_entity"
   ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
-  - "MedicalTest"
-  - "ChemicalSubstance"
-  prefLabel: "Serum Calcium"
+  - "QuantitativeValue"
+  prefLabel: "Fibroblast Growth Factor 23"
   altLabels:
-  - "calcium"
-  - "albumin-adjusted calcium"
-  - "albumin-corrected calcium"
-  - "serum-corrected calcium"
-  - "free-ionized calcium"
-  - "ionized serum calcium"
-  - "SY7Q814VUP"
-  definition: "Serum calcium concentration (albumin-adjusted or free-ionized) used\
-    \ to distinguish normocalcemic from hypercalcemic primary hyperparathyroidism."
-  uplinksToCore: "dimension:concentration"
-  evidenceQuote: "The albumin-adjusted calcium was used for this study."
-  canonicalSymbol: "serum_calcium"
+  - "FGF-23"
+  - "FGF23"
+  broader: "phosphate_regulating_hormone"
+  definition: "A protein secreted by mature osteoblasts and osteocytes that regulates\
+    \ phosphate homeostasis by downregulating sodium-phosphate co-transporters in\
+    \ the kidney and decreasing 1,25(OH)2D synthesis."
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "fgf23_level"
   entityClasses:
-  - "biochemical_marker"
-  - "mineral_homeostasis_analyte"
+  - "biomarker"
   codes:
-  - "mesh:D002118"
-  - "sctid:166700005"
+  - "mesh:D000089703"
+  - "sctid:709148004"
   sameAs:
-  - "wd:Q21028902"
-- id: "serum_phosphate"
+  - "wd:Q14897899"
+- id: "phosphate_entity"
   ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
-  - "MedicalTest"
-  - "ChemicalSubstance"
+  - "QuantitativeValue"
   prefLabel: "Serum Phosphate"
   altLabels:
-  - "phosphate"
-  - "phosphor"
-  - "serum phosphorus"
-  definition: "Serum inorganic phosphate concentration regulated by PTH and FGF-23,\
-    \ lowest in HPHPT and negatively correlated with FGF-23."
-  uplinksToCore: "dimension:concentration"
-  evidenceQuote: "The phosphate level was lowest in the HPHPT group: 2.9 ± 0.6 vs\
-    \ 3.5 ± 0.44 in the NPHPT and 3.8 ± 0.5 in the control groups (p=0.001)."
-  canonicalSymbol: "serum_phosphate"
+  - "inorganic_phosphate"
+  broader: "mineral_metabolism"
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "phosphate_level"
   entityClasses:
-  - "biochemical_marker"
-  - "mineral_homeostasis_analyte"
-  codes:
-  - "sctid:259296007"
-- id: "vitamin_d"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "ChemicalSubstance"
-  prefLabel: "Vitamin D"
-  altLabels:
-  - "1406-16-2"
-  definition: "Secosteroid hormone family that regulates intestinal calcium and phosphate\
-    \ absorption alongside PTH and FGF-23."
-  uplinksToCore: "schema:ChemicalSubstance"
-  evidenceQuote: "Calcium and phosphate homeostasis is regulated by three key hormones:\
-    \ parathyroid hormone (PTH), vitamin D, and fibroblast growth factor (FGF)-23\
-    \ (1)."
-  canonicalSymbol: "vitamin_d"
-  entityClasses:
-  - "mineral_homeostasis_hormone"
-  codes:
-  - "mesh:D014807"
-  - "sctid:1758321000168109"
-  sameAs:
-  - "wd:Q175621"
-- id: "vitamin_d_25oh"
+  - "biomarker"
+- id: "vitamin_d_entity"
   ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
-  - "MedicalTest"
-  - "ChemicalSubstance"
+  - "QuantitativeValue"
   prefLabel: "25-Hydroxyvitamin D"
   altLabels:
   - "25(OH)D"
-  - "25(OH)D3"
-  - "Calcifediol"
-  - "free 25(OH)D"
-  - "P6YZ13C99Q"
-  broader: "vitamin_d"
-  subclassOf:
-  - "vitamin_d"
-  definition: "Major circulating storage form of vitamin D measured to confirm vitamin\
-    \ D repletion (>= 60 nmol/L) before diagnosing NPHPT."
-  uplinksToCore: "dimension:concentration"
-  evidenceQuote: "Blood was drawn on the index day at 9-11 a.m. for FGF-23 level,\
-    \ calcium, phosphate, PTH, 25-hydroxyvitamin D (25(OH)D), and creatinine levels."
+  - "calcifediol"
+  broader: "vitamin_metabolism"
+  uplinksToCore: "schema:QuantitativeValue"
   canonicalSymbol: "vitamin_d_25oh"
   entityClasses:
-  - "biochemical_marker"
-  - "vitamin_d_metabolite"
+  - "biomarker"
   codes:
+  - "mesh:D014807"
   - "mesh:D002112"
   - "sctid:707053000"
-- id: "calcitriol"
+  sameAs:
+  - "wd:Q141504366"
+- id: "egfr_entity"
   ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
-  - "ChemicalSubstance"
-  prefLabel: "Calcitriol (1,25-Dihydroxyvitamin D)"
-  altLabels:
-  - "1,25(OH)2D"
-  - "1,25(OH)2D3"
-  - "active vitamin D metabolite"
-  broader: "vitamin_d"
-  subclassOf:
-  - "vitamin_d"
-  definition: "Biologically active vitamin D metabolite whose proximal tubular synthesis\
-    \ is inhibited by FGF-23 via 1-alpha-hydroxylase suppression."
-  uplinksToCore: "dimension:concentration"
-  evidenceQuote: "FGF-23 decreases 1,25(OH)2D synthesis in proximal tubules by direct\
-    \ inhibition of 1α-hydroxylase enzyme and reduces intestinal phosphate absorption\
-    \ (1, 2)."
-  canonicalSymbol: "calcitriol"
-  entityClasses:
-  - "biochemical_marker"
-  - "vitamin_d_metabolite"
-  codes:
-  - "sctid:259333003"
-- id: "estimated_glomerular_filtration_rate"
-  ontologyKind: "ATTRIBUTE_CONCEPT"
-  schemaTypes:
-  - "MedicalTest"
+  - "QuantitativeValue"
   prefLabel: "Estimated Glomerular Filtration Rate"
   altLabels:
   - "eGFR"
   - "GFR"
-  - "renal function"
-  definition: "Estimated rate of renal glomerular filtration calculated by CKD-EPI;\
-    \ values < 60 mL/min/1.73m2 indicate renal disease and exclude NPHPT."
-  uplinksToCore: "dimension:flow_rate"
-  evidenceQuote: "A significant negative correlation was found between FGF-23 level\
-    \ and eGFR when all study groups were analyzed together (p=0.023) ( Figure 2 )."
-  canonicalSymbol: "estimated_glomerular_filtration_rate"
+  broader: "renal_function_test"
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "egfr"
   entityClasses:
-  - "renal_function_marker"
-  - "biochemical_marker"
+  - "biomarker"
   sameAs:
-  - "wd:Q108377937"
-- id: "creatinine"
-  ontologyKind: "ATTRIBUTE_CONCEPT"
-  schemaTypes:
-  - "MedicalTest"
-  - "ChemicalSubstance"
-  prefLabel: "Creatinine"
-  altLabels:
-  - "serum creatinine"
-  - "urine creatinine"
-  definition: "Renal filtration byproduct measured in serum and urine to evaluate\
-    \ eGFR and urine calcium/creatinine ratio."
-  uplinksToCore: "dimension:concentration"
-  evidenceQuote: "Blood was drawn on the index day at 9-11 a.m. for FGF-23 level,\
-    \ calcium, phosphate, PTH, 25-hydroxyvitamin D (25(OH)D), and creatinine levels."
-  canonicalSymbol: "creatinine"
-  entityClasses:
-  - "renal_function_marker"
-  - "biochemical_marker"
-  codes:
-  - "sctid:15373003"
-  sameAs:
-  - "wd:Q426660"
-- id: "urine_calcium_creatinine_ratio"
-  ontologyKind: "ATTRIBUTE_CONCEPT"
-  schemaTypes:
-  - "MedicalTest"
-  prefLabel: "Urine Calcium/Creatinine Ratio"
-  altLabels:
-  - "urine calcium/creat ratio"
-  - "uCa/Cr"
-  definition: "Urinary calcium excretion normalized to creatinine, significantly higher\
-    \ in HPHPT compared to NPHPT and controls."
-  uplinksToCore: "dimension:ratio"
-  evidenceQuote: "The urine calcium/creatine ratio was significantly higher in the\
-    \ HPHPT group compared to the two other groups (p=0.01) ( Table 2 )."
-  canonicalSymbol: "urine_calcium_creatinine_ratio"
-  entityClasses:
-  - "biochemical_marker"
-  - "urinary_biomarker"
+  - "wd:Q424401"
 - id: "bone_turnover_marker"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "MedicalTest"
+  - "yp:Schema:MedicalEntity"
+  - "Class"
   prefLabel: "Bone Turnover Marker"
   altLabels:
-  - "bone turnover markers"
-  - "bone markers"
-  definition: "Biochemical indicators of bone resorption and bone formation measured\
-    \ in serum."
-  uplinksToCore: "schema:MedicalTest"
-  evidenceQuote: "The bone turnover markers, CTX, and P1NP were retrieved from electronic\
-    \ charts of patients if performed within 3 months of the index day."
+  - "bone_remodeling_marker"
+  - "bone remodeling marker"
+  broader: "biomarker"
+  definition: "Biochemical marker of bone remodeling encompassing resorption markers\
+    \ (CTX) and formation markers (P1NP)."
+  uplinksToCore: "schema:yp:Schema:MedicalEntity"
   canonicalSymbol: "bone_turnover_marker"
   entityClasses:
-  - "biochemical_marker"
-- id: "ctx"
-  ontologyKind: "ATTRIBUTE_CONCEPT"
-  schemaTypes:
-  - "MedicalTest"
-  prefLabel: "C-Terminal Telopeptide Type I Collagen (CTX)"
-  altLabels:
-  - "CTX"
-  - "C-terminal telopeptide type I collagen"
-  broader: "bone_turnover_marker"
-  subclassOf:
-  - "bone_turnover_marker"
-  definition: "Bone resorption marker measuring C-terminal telopeptide of type I collagen."
-  uplinksToCore: "dimension:concentration"
-  evidenceQuote: "No differences were found in eGFR, 25(OH)D3, C-terminal telopeptide\
-    \ type I collagen (CTX) and procollagen type 1 N-terminal propeptide (P1NP) levels,\
-    \ and bone densitometry scores between the three study groups."
-  canonicalSymbol: "ctx"
-  entityClasses:
-  - "bone_turnover_marker"
-  - "biochemical_marker"
-- id: "p1np"
-  ontologyKind: "ATTRIBUTE_CONCEPT"
-  schemaTypes:
-  - "MedicalTest"
-  prefLabel: "Procollagen Type 1 N-Terminal Propeptide (P1NP)"
-  altLabels:
-  - "P1NP"
-  - "procollagen type 1 N-terminal propeptide"
-  broader: "bone_turnover_marker"
-  subclassOf:
-  - "bone_turnover_marker"
-  definition: "Bone formation marker measuring procollagen type 1 N-terminal propeptide."
-  uplinksToCore: "dimension:concentration"
-  evidenceQuote: "No differences were found in eGFR, 25(OH)D3, C-terminal telopeptide\
-    \ type I collagen (CTX) and procollagen type 1 N-terminal propeptide (P1NP) levels,\
-    \ and bone densitometry scores between the three study groups."
-  canonicalSymbol: "p1np"
-  entityClasses:
-  - "bone_turnover_marker"
-  - "biochemical_marker"
-- id: "fgfr1_klotho_complex"
+  - "biomarker"
+  - "biomarker_class"
+- id: "nphpt_early_stage_concept"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "Protein"
-  prefLabel: "FGFR1-Klotho Receptor Complex"
+  - "MedicalEntity"
+  - "yp:Schema:MedicalEntity"
+  - "yp:statusn:Concept"
+  prefLabel: "NPHPT as Early Stage of Classic PHPT Concept"
   altLabels:
-  - "FGFR1 receptor"
-  - "klotho co-receptor"
-  - "FGFR1/klotho"
-  definition: "Renal receptor-coreceptor complex bound by FGF-23 to downregulate sodium-phosphate\
-    \ type II and III co-transporters."
-  uplinksToCore: "schema:Protein"
-  evidenceQuote: "In the kidney, FGF-23 binds to the FGFR1 receptor, and in presence\
-    \ of its co-receptor klotho, downregulates sodium phosphate type II and type III\
-    \ co-transporters."
-  canonicalSymbol: "fgfr1_klotho_complex"
+  - "normocalcemic PHPT early stage"
+  - "early-stage primary hyperparathyroidism"
+  - "NPHPT as early PHPT"
+  - "normocalcemic PHPT early form hypothesis"
+  broader: "pathophysiology_concept"
+  definition: "The most prevalent view that NPHPT is an early form of PHPT which may\
+    \ progress to frank hypercalcemia, supported by incremental FGF23 rise across\
+    \ normal→NPHPT→HPHPT gradient."
+  uplinksToCore: "finding"
+  evidenceQuote: "our data show an incremental rise in FGF23 levels between NPTH,\
+    \ NPHPT, and HPHPT which supports the notion that NPHPT represents an early or\
+    \ milder form of classic PHPT"
+  canonicalSymbol: "nphpt_early_stage_concept"
   entityClasses:
-  - "molecular_target"
+  - "disease"
+  - "physiological_mechanism"
+  - "pathophysiology_concept"
+  - "diagnostic_classification"
+- id: "fgfr1_receptor"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "yp:Schema:MedicalEntity"
+  prefLabel: "FGFR1 Receptor"
+  altLabels:
+  - "fibroblast growth factor receptor 1"
+  broader: "receptor_protein"
+  definition: "Receptor in the kidney that binds FGF-23 in the presence of its co-receptor\
+    \ klotho to downregulate sodium phosphate type II and III co-transporters."
+  uplinksToCore: "schema:yp:Schema:MedicalEntity"
+  canonicalSymbol: "fgfr1_receptor"
+  entityClasses:
+  - "protein"
   - "receptor"
-- id: "trpv5"
+- id: "klotho_coreceptor"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "Protein"
-  prefLabel: "TRPV5 Epithelial Calcium Channel"
+  - "yp:Schema:MedicalEntity"
+  prefLabel: "Klotho Co-Receptor"
   altLabels:
-  - "TRPV5"
+  - "alpha-klotho"
+  broader: "co_receptor_protein"
+  definition: "Co-receptor required for FGF-23 to bind FGFR1 in the kidney and exert\
+    \ phosphaturic effects."
+  uplinksToCore: "schema:yp:Schema:MedicalEntity"
+  canonicalSymbol: "klotho_coreceptor"
+  entityClasses:
+  - "protein"
+  - "co_receptor"
+- id: "trpv5_channel"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "yp:Schema:MedicalEntity"
+  prefLabel: "TRPV5 Calcium Channel"
+  altLabels:
   - "transient receptor potential vanilloid-5"
-  definition: "Epithelial calcium channel in distal renal tubules upregulated by FGF-23\
-    \ and PTH to increase calcium reabsorption."
-  uplinksToCore: "schema:Protein"
-  evidenceQuote: "Furthermore, in distal renal tubules, similarly to PTH, FGF23 increases\
-    \ the epithelial calcium channel transient receptor potential vanilloid-5 (TRPV5)\
-    \ mediated calcium reabsorption (3)."
-  canonicalSymbol: "trpv5"
+  broader: "ion_channel"
+  definition: "Epithelial calcium channel in distal renal tubules whose mediated calcium\
+    \ reabsorption is increased by both FGF-23 and PTH."
+  uplinksToCore: "schema:yp:Schema:MedicalEntity"
+  canonicalSymbol: "trpv5_channel"
   entityClasses:
-  - "molecular_target"
+  - "protein"
   - "ion_channel"
-- id: "calcium_sensing_receptor"
+- id: "casr_polymorphism"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "Protein"
-  prefLabel: "Calcium-Sensing Receptor (CaSR)"
+  - "yp:Schema:MedicalEntity"
+  prefLabel: "Calcium-Sensing Receptor Polymorphism"
   altLabels:
-  - "CaSR"
-  definition: "Cell-surface receptor sensing ionized serum calcium to regulate PTH\
-    \ secretion; polymorphisms may contribute to normocalcemic PHPT."
-  uplinksToCore: "schema:Protein"
-  evidenceQuote: "Ionized serum calcium reflects the biologically activated calcium\
-    \ more accurately and directly acts on the CaSR to regulate PTH secretion."
-  canonicalSymbol: "calcium_sensing_receptor"
+  - "CaSR polymorphism"
+  broader: "genetic_variant"
+  definition: "Genetic variation in the calcium-sensing receptor proposed as a mechanism\
+    \ maintaining normal ionized serum calcium in some PHPT patients through altered\
+    \ parathyroid sensing."
+  uplinksToCore: "schema:yp:Schema:MedicalEntity"
+  canonicalSymbol: "casr_polymorphism"
   entityClasses:
-  - "molecular_target"
-  - "receptor"
-- id: "one_alpha_hydroxylase"
+  - "genetic_mechanism"
+- id: "bone_kidney_axis"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "Protein"
-  prefLabel: "1-Alpha-Hydroxylase Enzyme"
+  - "yp:Schema:MedicalEntity"
+  prefLabel: "Bone-Kidney Axis"
   altLabels:
-  - "1α-hydroxylase enzyme"
-  - "1-alpha-hydroxylase"
-  definition: "Proximal renal tubular enzyme responsible for 1,25(OH)2D synthesis,\
-    \ directly inhibited by FGF-23."
-  uplinksToCore: "schema:Protein"
-  evidenceQuote: "FGF-23 decreases 1,25(OH)2D synthesis in proximal tubules by direct\
-    \ inhibition of 1α-hydroxylase enzyme and reduces intestinal phosphate absorption\
-    \ (1, 2)."
-  canonicalSymbol: "one_alpha_hydroxylase"
+  - "bone-kidney regulatory axis"
+  broader: "physiological_system"
+  definition: "Counter-regulatory axis whereby FGF-23 protects against hyperphosphatemia,\
+    \ vitamin D toxicity, and soft-tissue calcifications in chronic renal failure."
+  uplinksToCore: "schema:yp:Schema:MedicalEntity"
+  canonicalSymbol: "bone_kidney_axis"
   entityClasses:
-  - "molecular_target"
-  - "enzyme"
-- id: "osteocyte_osteoblast"
+  - "physiological_mechanism"
+- id: "partial_pth_resistance"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "AnatomicalStructure"
-  prefLabel: "Mature Osteoblasts and Osteocytes"
+  - "yp:Schema:MedicalEntity"
+  prefLabel: "Partial PTH Resistance"
   altLabels:
-  - "mature osteoblasts"
-  - "osteocytes"
-  definition: "Bone-lineage cells that synthesize and secrete FGF-23."
-  uplinksToCore: "schema:AnatomicalStructure"
-  evidenceQuote: "FGF-23 is a protein secreted by mature osteoblasts and osteocytes\
-    \ (2)."
-  canonicalSymbol: "osteocyte_osteoblast"
+  - "resistance to PTH in bone and kidney"
+  broader: "pathophysiological_mechanism"
+  definition: "Hypothesized mechanism whereby partial resistance to PTH in bone and\
+    \ kidney maintains normal ionized serum calcium in some patients with PHPT."
+  uplinksToCore: "schema:yp:Schema:MedicalEntity"
+  canonicalSymbol: "partial_pth_resistance"
   entityClasses:
-  - "anatomical_cell_type"
-- id: "dxa_bone_densitometry"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "ImagingTest"
-  prefLabel: "DXA Bone Densitometry"
-  altLabels:
-  - "DXA"
-  - "bone densitometry"
-  - "BMD"
-  - "spine T-score"
-  - "hip T-score"
-  definition: "Dual-energy X-ray absorptiometry imaging modality measuring lumbar\
-    \ spine and proximal femur bone mineral density and T-scores."
-  uplinksToCore: "schema:ImagingTest"
-  evidenceQuote: "we refer the patients to perform DXA of the lumbar spine and the\
-    \ proximal femur in posteroanterior projection in a single bone densitometry center."
-  canonicalSymbol: "dxa_bone_densitometry"
-  entityClasses:
-  - "imaging_modality"
-  - "diagnostic_procedure"
-  sameAs:
-  - "wd:Q1189807"
-- id: "chemiluminescent_immunoassay"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalTest"
-  prefLabel: "Chemiluminescent Immunoassay (FGF-23)"
-  altLabels:
-  - "Liaison systems"
-  - "CLIA"
-  - "chemiluminescent assay"
-  definition: "Automated chemiluminescent immunoassay (Liaison systems) measuring\
-    \ intact biologically active FGF-23 (reference range 23.2-95.4 pg/mL)."
-  uplinksToCore: "schema:MedicalTest"
-  evidenceQuote: "FGF 23 level was measured by chemiluminescent immunoassays (Liaison\
-    \ systems). The reference range for this assay as assessed in 910 healthy controls\
-    \ ranged from 23.2 – 95.4 pg/mL."
-  canonicalSymbol: "chemiluminescent_immunoassay"
-  entityClasses:
-  - "laboratory_assay"
-  - "diagnostic_procedure"
+  - "physiological_mechanism"
 - id: "ckd_epi_equation"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "MedicalTest"
+  - "yp:Schema:MedicalEntity"
   prefLabel: "CKD-EPI Equation"
   altLabels:
-  - "CKD-EPI"
-  - "Chronic Kidney Disease Epidemiology Collaboration"
-  definition: "Clinical equation used to estimate glomerular filtration rate (eGFR)\
-    \ from serum creatinine."
-  uplinksToCore: "schema:MedicalTest"
-  evidenceQuote: "The equation used to calculate eGFR was the Chronic Kidney Disease\
-    \ Epidemiology Collaboration (CKD-EPI)."
+  - "Chronic Kidney Disease Epidemiology Collaboration equation"
+  broader: "clinical_formula"
+  definition: "Equation used to calculate estimated glomerular filtration rate from\
+    \ serum creatinine, age, and sex."
+  uplinksToCore: "schema:yp:Schema:MedicalEntity"
   canonicalSymbol: "ckd_epi_equation"
   entityClasses:
   - "clinical_formula"
-- id: "parathyroidectomy"
+- id: "dxa_scan"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "SurgicalProcedure"
-  prefLabel: "Parathyroidectomy"
+  - "yp:Schema:MedicalEntity"
+  prefLabel: "Dual-Energy X-Ray Absorptiometry"
   altLabels:
-  - "PTX"
-  - "parathyroid surgery"
-  definition: "Surgical resection of hyperfunctioning parathyroid tissue to treat\
-    \ primary hyperparathyroidism."
-  uplinksToCore: "remedy"
-  evidenceQuote: "In contrast, other studies showed that increased FGF23 levels observed\
-    \ in PHPT significantly decreased after successful parathyroidectomy (19–22)."
-  canonicalSymbol: "parathyroidectomy"
+  - "DXA"
+  - "DEXA"
+  broader: "densitometry"
+  definition: "Bone densitometry technique measuring BMD at lumbar spine and proximal\
+    \ femur in posteroanterior projection."
+  uplinksToCore: "schema:yp:Schema:MedicalEntity"
+  canonicalSymbol: "dxa_scan"
   entityClasses:
-  - "surgical_procedure"
-  - "phpt_therapy"
-- id: "osteoporosis_therapy"
+  - "diagnostic_procedure"
+  codes:
+  - "sctid:241686001"
+  sameAs:
+  - "wd:Q27095064"
+- id: "fgf23_pth_positive_correlation"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "DrugClass"
-  prefLabel: "Osteoporosis Therapy"
+  - "Class"
+  - "yp:statusn:Concept"
+  prefLabel: "Positive Correlation Between FGF23 and PTH in PHPT"
   altLabels:
-  - "osteoporosis treatment"
-  - "medications for osteoporosis treatment"
-  definition: "Pharmacological therapy administered to prevent bone loss and fragility\
-    \ fractures in osteoporosis."
-  uplinksToCore: "remedy"
-  evidenceQuote: "We recorded all medications for osteoporosis treatment from the\
-    \ electronic charts of patients."
-  canonicalSymbol: "osteoporosis_therapy"
+  - "fgf23_pth_axis"
+  - "FGF23-PTH positive correlation"
+  broader: "clinical_finding"
+  definition: "Significant positive correlation between PTH and FGF23 levels in both\
+    \ NPHPT and HPHPT groups, more pronounced in HPHPT group, consistent with most\
+    \ but not all prior studies."
+  uplinksToCore: "finding"
+  evidenceQuote: "In both groups of patients with PHPT, there was a significant positive\
+    \ correlation (more pronounced in the HPHPT group) between PTH and FGF23 levels"
+  canonicalSymbol: "fgf23_pth_positive_correlation"
   entityClasses:
-  - "osteoporosis_therapy_class"
-  - "pharmacotherapy"
-- id: "antiresorptive_therapy"
+  - "physiological_mechanism"
+  - "clinical_finding"
+- id: "fgf23_egfr_negative_correlation"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "DrugClass"
+  - "Class"
+  - "yp:statusn:Concept"
+  prefLabel: "Negative Correlation Between FGF23 and eGFR"
+  broader: "clinical_finding"
+  definition: "Significant negative correlation between FGF23 and eGFR across all\
+    \ studied patients, remaining significant only in HPHPT patients when analyzed\
+    \ separately."
+  uplinksToCore: "finding"
+  evidenceQuote: "there was a significant negative correlation between FGF23 and phosphate\
+    \ levels as well as eGFR, but these correlations remained significant only in\
+    \ the HPHPT patients when the groups were analyzed separately"
+  canonicalSymbol: "fgf23_egfr_negative_correlation"
+  entityClasses:
+  - "physiological_mechanism"
+  - "clinical_finding"
+- id: "fgf23_phosphate_negative_correlation"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "Class"
+  - "yp:statusn:Concept"
+  prefLabel: "Negative Correlation Between FGF23 and Phosphate Levels"
+  broader: "clinical_finding"
+  definition: "Significant negative correlation between FGF23 and phosphate levels\
+    \ across all studied patients, remaining significant only in HPHPT patients when\
+    \ analyzed separately."
+  uplinksToCore: "finding"
+  evidenceQuote: "there was a significant negative correlation between FGF23 and phosphate\
+    \ levels as well as eGFR, but these correlations remained significant only in\
+    \ the HPHPT patients when the groups were analyzed separately"
+  canonicalSymbol: "fgf23_phosphate_negative_correlation"
+  entityClasses:
+  - "physiological_mechanism"
+  - "clinical_finding"
+- id: "fgf23_spine_tscore_negative_correlation"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "Class"
+  prefLabel: "Negative Correlation Between FGF-23 and Spine T-Score"
+  broader: "physiological_mechanism"
+  definition: "Significant negative correlation between T-score at the spine and FGF-23\
+    \ levels, suggesting higher FGF-23 associated with lower bone density at the lumbar\
+    \ spine."
+  uplinksToCore: "schema:Class"
+  evidenceQuote: "However, a significant negative correlation was found between the\
+    \ T score at the spine and FGF23 levels."
+  canonicalSymbol: "fgf23_spine_tscore_negative_correlation"
+  entityClasses:
+  - "physiological_mechanism"
+- id: "fgf23_no_correlation_calcium_vitd"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "Class"
+  - "yp:statusn:Concept"
+  prefLabel: "No Significant Correlation Between FGF23 and Serum Calcium or 25OHD"
+  broader: "clinical_finding"
+  definition: "Finding that no significant correlations exist between FGF23 levels\
+    \ and serum-corrected calcium or 25OHD concentrations across all three study groups."
+  uplinksToCore: "finding"
+  evidenceQuote: "We found no significant correlations between FGF23 levels and serum-corrected\
+    \ calcium or 25OHD concentrations in all three study groups"
+  canonicalSymbol: "fgf23_no_correlation_calcium_vitd"
+  entityClasses:
+  - "physiological_mechanism"
+  - "clinical_finding"
+- id: "fgf23_no_correlation_bone_markers"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "Class"
+  prefLabel: "No Significant Correlation Between FGF-23 and Bone Turnover Markers"
+  broader: "physiological_mechanism"
+  definition: "No significant correlations found between CTX and P1NP levels and FGF-23\
+    \ concentration."
+  uplinksToCore: "schema:Class"
+  evidenceQuote: "No significant correlations were found between the CTX and P1NP\
+    \ levels and FGF-23 concentration."
+  canonicalSymbol: "fgf23_no_correlation_bone_markers"
+  entityClasses:
+  - "physiological_mechanism"
+- id: "pth_not_correlated_with_osteoporosis_treatment"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "Class"
+  prefLabel: "PTH Not Correlated With Osteoporosis Treatment"
+  broader: "physiological_mechanism"
+  definition: "PTH level was not found to be correlated with osteoporosis treatment\
+    \ status."
+  uplinksToCore: "schema:Class"
+  evidenceQuote: "PTH level was not found to be correlated with osteoporosis treatment."
+  canonicalSymbol: "pth_not_correlated_with_osteoporosis_treatment"
+  entityClasses:
+  - "physiological_mechanism"
+- id: "fgf23_incremental_rise_concept"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "Class"
+  - "yp:statusn:Concept"
+  prefLabel: "Incremental FGF23 Rise Across PHPT Spectrum"
+  altLabels:
+  - "fgf23_staging_gradient"
+  - "FGF23 gradient concept"
+  broader: "physiological_mechanism"
+  definition: "Observation that FGF23 levels incrementally rise from normal controls\
+    \ through NPHPT to HPHPT, supporting disease severity continuum in primary hyperparathyroidism."
+  uplinksToCore: "finding"
+  evidenceQuote: "our data show an incremental rise in FGF23 levels between NPTH,\
+    \ NPHPT, and HPHPT"
+  canonicalSymbol: "fgf23_incremental_rise_concept"
+  entityClasses:
+  - "physiological_mechanism"
+  - "clinical_finding"
+- id: "fgf23_adaptive_vitamin_d_counteraction"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "Class"
+  - "yp:statusn:Concept"
+  prefLabel: "FGF23 Adaptive Counteraction of PTH-Induced Active Vitamin D Metabolite"
+  altLabels:
+  - "FGF23 compensatory mechanism"
+  broader: "physiological_mechanism"
+  definition: "Hypothesis that the increase in FGF23 may be adaptive to counteract\
+    \ the PTH-induced increase in active vitamin D metabolite, based on positive FGF23-PTH\
+    \ relationship independent of 25OHD levels."
+  uplinksToCore: "finding"
+  evidenceQuote: "The positive relationship between FGF23 and PTH, independently of\
+    \ 25OH D levels suggests that the increase in FGF23 may be adaptative to counteract\
+    \ the PTH-induced increase in active vitamin D metabolite"
+  canonicalSymbol: "fgf23_adaptive_vitamin_d_counteraction"
+  entityClasses:
+  - "physiological_mechanism"
+- id: "antiresorptive_therapy_class"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "Class"
   prefLabel: "Antiresorptive Therapy"
   altLabels:
-  - "antiresorptive agent"
-  broader: "osteoporosis_therapy"
-  subclassOf:
-  - "osteoporosis_therapy"
-  disjointWith:
-  - "anabolic_bone_therapy"
-  definition: "Osteoporosis pharmacotherapy class that inhibits osteoclastic bone\
-    \ resorption, including bisphosphonates and denosumab."
-  uplinksToCore: "remedy"
-  evidenceQuote: "Forty-seven out of 105 patients were treated with antiresorptive\
-    \ therapy. Among treated patients, 36 received oral or intravenous bisphosphonate,\
-    \ and 11 denosumab therapy (of whom four patients were in the NPHPT group)."
-  canonicalSymbol: "antiresorptive_therapy"
+  - "antiresorptive_agent"
+  broader: "osteoporosis_treatment"
+  definition: "Pharmacologic class including oral/IV bisphosphonates and denosumab\
+    \ that inhibits bone resorption."
+  uplinksToCore: "schema:Class"
+  canonicalSymbol: "antiresorptive_therapy_class"
   entityClasses:
-  - "osteoporosis_therapy_class"
-  - "antiresorptive_drug_class"
-- id: "anabolic_bone_therapy"
+  - "drug_class"
+- id: "anabolic_therapy_class"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "DrugClass"
-  prefLabel: "Anabolic Bone Therapy"
+  - "Class"
+  prefLabel: "Anabolic Therapy"
   altLabels:
-  - "anabolic therapy"
-  - "osteoblast-stimulating therapy"
-  broader: "osteoporosis_therapy"
-  subclassOf:
-  - "osteoporosis_therapy"
-  disjointWith:
-  - "antiresorptive_therapy"
-  definition: "Osteoporosis pharmacotherapy class that stimulates new bone formation,\
-    \ including teriparatide and romosozumab."
-  uplinksToCore: "remedy"
-  evidenceQuote: "Four patients were treated with anabolic therapy (2 with teriparatide\
-    \ and 2 with romososumab)."
-  canonicalSymbol: "anabolic_bone_therapy"
+  - "anabolic_agent"
+  broader: "osteoporosis_treatment"
+  definition: "Pharmacologic class including teriparatide (PTH analog) and romosozumab\
+    \ (sclerostin inhibitor) that stimulates bone formation."
+  uplinksToCore: "schema:Class"
+  canonicalSymbol: "anabolic_therapy_class"
   entityClasses:
-  - "osteoporosis_therapy_class"
-  - "anabolic_drug_class"
-- id: "bisphosphonate"
+  - "drug_class"
+- id: "multiple_fracture_pattern"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "DrugClass"
-  prefLabel: "Bisphosphonate"
-  altLabels:
-  - "oral bisphosphonate"
-  - "intravenous bisphosphonate"
-  - "bisphosphonates"
-  broader: "antiresorptive_therapy"
-  subclassOf:
-  - "antiresorptive_therapy"
-  definition: "Oral or intravenous antiresorptive drug class for osteoporosis treatment\
-    \ (counted as active if refilled within 12 months before index day)."
-  uplinksToCore: "schema:Drug"
-  evidenceQuote: "Patients who refilled oral or intravenous bisphosphonates 12 months\
-    \ or denosumab 6 months before the index day were considered as treated for osteoporosis."
-  canonicalSymbol: "bisphosphonate"
+  - "Class"
+  prefLabel: "Multiple Fracture Pattern"
+  broader: "fracture_complication"
+  definition: "Patients with multiple fractures (18 of 105): predominantly in the\
+    \ control/NPTH group (14), followed by NPHPT (3) and HPHPT (1)."
+  uplinksToCore: "schema:Class"
+  canonicalSymbol: "multiple_fracture_pattern"
   entityClasses:
-  - "antiresorptive_drug_class"
-  - "osteoporosis_therapy_class"
-- id: "denosumab"
+  - "clinical_finding"
+- id: "anova_test_method"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "Class"
+  prefLabel: "ANOVA Test"
+  altLabels:
+  - "analysis_of_variance"
+  broader: "statistical_method"
+  definition: "Statistical method used for comparison between study groups, with Tukey\
+    \ HSD for post-hoc pairwise comparisons."
+  uplinksToCore: "schema:Class"
+  canonicalSymbol: "anova_test_method"
+  entityClasses:
+  - "statistical_method"
+- id: "tukey_hsd_method"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "Class"
+  prefLabel: "Tukey HSD Method"
+  altLabels:
+  - "tukey_honest_significant_difference"
+  broader: "statistical_method"
+  definition: "Post-hoc test used to identify the source of difference between ANOVA-compared\
+    \ groups."
+  uplinksToCore: "schema:Class"
+  canonicalSymbol: "tukey_hsd_method"
+  entityClasses:
+  - "statistical_method"
+- id: "pearson_spearman_correlation_methods"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "Class"
+  prefLabel: "Pearson and Spearman Correlation Coefficients"
+  broader: "statistical_method"
+  definition: "Methods used to examine linear relationships between continuous variables\
+    \ (FGF23, PTH, GFR) according to assumption existence."
+  uplinksToCore: "schema:Class"
+  canonicalSymbol: "pearson_spearman_correlation_methods"
+  entityClasses:
+  - "statistical_method"
+- id: "chemiluminescent_immunoassay_fgf23"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "Class"
+  prefLabel: "Chemiluminescent Immunoassay for FGF-23"
+  altLabels:
+  - "liaison_fgf23_assay"
+  broader: "laboratory_assay"
+  definition: "Assay measuring whole FGF-23 molecule with 100% specificity; reference\
+    \ range 23.2–95.4 pg/mL in 910 healthy controls; CV 5.8%–7.1% at 18.2–2687.6 pg/mL."
+  uplinksToCore: "schema:Class"
+  canonicalSymbol: "chemiluminescent_immunoassay_fgf23"
+  entityClasses:
+  - "laboratory_assay"
+- id: "adva_centaur_xp_system"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "Class"
+  prefLabel: "Advia Centaur XP Immunoassay System"
+  altLabels:
+  - "siemens_adva_centaur"
+  broader: "laboratory_assay"
+  definition: "Immunoassay system (Siemens) used for measuring intact PTH and 25(OH)D;\
+    \ CV ≤ 8% for samples >20 ng/mL."
+  uplinksToCore: "schema:Class"
+  canonicalSymbol: "adva_centaur_xp_system"
+  entityClasses:
+  - "laboratory_assay"
+- id: "beckman_coulter_analyzer"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "Class"
+  prefLabel: "Beckman Coulter Automated Clinical Chemistry Analyzer"
+  broader: "laboratory_assay"
+  definition: "Analyzer used for serum calcium and albumin measurement."
+  uplinksToCore: "schema:Class"
+  canonicalSymbol: "beckman_coulter_analyzer"
+  entityClasses:
+  - "laboratory_assay"
+- id: "ibm_spss_statistics_v24"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "Class"
+  prefLabel: "IBM SPSS Statistics V24"
+  broader: "statistical_software"
+  definition: "Statistical software package used for all data analysis in this study."
+  uplinksToCore: "schema:Class"
+  canonicalSymbol: "ibm_spss_statistics_v24"
+  entityClasses:
+  - "software_tool"
+- id: "postmenopausal_estrogen_deficiency_hypothesis"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "Class"
+  - "yp:statusn:Concept"
+  prefLabel: "Aging and Low Estrogen Status Hypothesis for NPHPT"
+  altLabels:
+  - "aging_low_estrogen_hypothesis"
+  - "menopause-related PTH elevation hypothesis"
+  broader: "pathophysiology_concept"
+  definition: "Hypothesis that aging and low estrogen status (menopause) play a role\
+    \ in raising PTH levels through a negative calcium balance status; 93% of study\
+    \ patients were post-menopausal women."
+  uplinksToCore: "finding"
+  evidenceQuote: "Another hypothesis is that aging and low estrogen status (menopause)\
+    \ play a role in raising PTH levels through a negative calcium balance status"
+  canonicalSymbol: "postmenopausal_estrogen_deficiency_hypothesis"
+  entityClasses:
+  - "physiological_mechanism"
+  - "pathophysiology_concept"
+- id: "partial_pth_resistance_hypothesis"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "Class"
+  - "yp:statusn:Concept"
+  prefLabel: "Partial PTH Resistance Hypothesis for NPHPT"
+  altLabels:
+  - "partial PTH resistance in bone and kidney"
+  broader: "pathophysiology_concept"
+  definition: "Hypothesis that maintenance of normal ionized serum calcium in some\
+    \ patients with elevated PTH could be due to partial resistance to PTH in bone\
+    \ and kidney or altered parathyroid sensing."
+  uplinksToCore: "finding"
+  evidenceQuote: "Other hypotheses related to partial PTH resistance in bone and kidney\
+    \ or altered parathyroid sensing"
+  canonicalSymbol: "partial_pth_resistance_hypothesis"
+  entityClasses:
+  - "physiological_mechanism"
+  - "pathophysiology_concept"
+- id: "nphpt_heterogeneous_disease_concept"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "Class"
+  - "yp:statusn:Concept"
+  prefLabel: "NPHPT as Heterogeneous Disease Concept"
+  altLabels:
+  - "NPHPT pathophysiological heterogeneity"
+  broader: "pathophysiology_concept"
+  definition: "Recognition that the pathophysiology of NPHPT has not been clearly\
+    \ elucidated and NPHPT may be a heterogeneous disease with multiple putative mechanisms."
+  uplinksToCore: "finding"
+  evidenceQuote: "the pathophysiology of NPHPT has not been clearly elucidated and\
+    \ NPHPT may be a heterogeneous disease"
+  canonicalSymbol: "nphpt_heterogeneous_disease_concept"
+  entityClasses:
+  - "pathophysiology_concept"
+- id: "ionized_calcium_limitation"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "Class"
+  prefLabel: "Ionized Calcium Measurement Limitation"
+  broader: "study_limitation"
+  definition: "Study limitation: ionized serum calcium was not measured; many normocalcemic\
+    \ patients are known to have elevated ionized calcium levels, which more accurately\
+    \ reflects biologically active calcium acting on CaSR."
+  uplinksToCore: "schema:Class"
+  canonicalSymbol: "ionized_calcium_limitation"
+  entityClasses:
+  - "study_limitation"
+- id: "free_25ohd_measurement_gap"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "Class"
+  - "Observation"
+  prefLabel: "Free 25(OH)D Measurement Gap"
+  altLabels:
+  - "unmeasured free 25-hydroxyvitamin D"
+  broader: "free_25ohd_measurement_gap"
+  definition: "Study limitation: free 25(OH)D level was not measured; some NPHPT subjects\
+    \ with normal total 25(OH)D may have secondary hyperparathyroidism based on low\
+    \ free 25(OH)D levels, though prior evidence involved only 10 NPHPT patients vs\
+    \ 20 controls."
+  uplinksToCore: "schema:Class"
+  evidenceQuote: "Second, we did not measure the level of free 25(OH) D. The value\
+    \ of free 25(OH) D level has been recently highlighted by Wang X et al. who identified\
+    \ that some NPHPT subjects with a normal total of 25(OH)D levels may have secondary\
+    \ hyperparathyroidism based on their low free 25(OH) D levels."
+  canonicalSymbol: "free_25ohd_measurement_gap"
+  entityClasses:
+  - "study_limitation"
+- id: "125dih2d_measurement_gap"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "Class"
+  prefLabel: "1,25-Dihydroxyvitamin D Measurement Gap"
+  broader: "study_limitation"
+  definition: "Study limitation: 1,25(OH)2D level was not evaluated despite being\
+    \ regulated by FGF-23; assumed normal given normal 25(OH)D and eGFR."
+  uplinksToCore: "schema:Class"
+  canonicalSymbol: "125dih2d_measurement_gap"
+  entityClasses:
+  - "study_limitation"
+- id: "control_group_osteoporosis_limitation"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "Class"
+  prefLabel: "Control Group Osteoporosis Limitation"
+  broader: "study_limitation"
+  definition: "Study limitation: control group patients had osteoporosis which may\
+    \ have influenced calcium/phosphate homeostasis, though no significant difference\
+    \ in bone markers was found between groups."
+  uplinksToCore: "schema:Class"
+  canonicalSymbol: "control_group_osteoporosis_limitation"
+  entityClasses:
+  - "study_limitation"
+- id: "vitamin_d_repletion_strength"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "Class"
+  prefLabel: "Vitamin D Repletion Study Strength"
+  broader: "study_strength"
+  definition: "All subjects were vitamin D repleted, confirming NPHPT patients did\
+    \ not have secondary hyperparathyroidism."
+  uplinksToCore: "schema:Class"
+  canonicalSymbol: "vitamin_d_repletion_strength"
+  entityClasses:
+  - "study_strength"
+- id: "normal_renal_function_strength"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "Class"
+  prefLabel: "Normal Renal Function Study Strength"
+  broader: "study_strength"
+  definition: "All patients had normal renal function, confirming the significant\
+    \ role of FGF-23 in PHPT even in its normocalcemic form since renal function is\
+    \ a major predictive factor of FGF-23 levels."
+  uplinksToCore: "schema:Class"
+  canonicalSymbol: "normal_renal_function_strength"
+  entityClasses:
+  - "study_strength"
+- id: "chemiluminescent_assay_superiority_strength"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "Class"
+  prefLabel: "Chemiluminescent Assay Superiority Strength"
+  broader: "study_strength"
+  definition: "The chemiluminescent assay used measures with 100% specificity the\
+    \ whole FGF-23 molecule (biologically active), superior to ELISA assays used in\
+    \ previous studies."
+  uplinksToCore: "schema:Class"
+  canonicalSymbol: "chemiluminescent_assay_superiority_strength"
+  entityClasses:
+  - "study_strength"
+- id: "fgf23_severity_relationship_concept"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "Class"
+  - "yp:IAO:0000030"
+  prefLabel: "FGF23 Severity Relationship Concept"
+  altLabels:
+  - "FGF23-PHPT severity correlation"
+  broader: "pathophysiology_concept"
+  definition: "The concept that FGF23 levels are significantly changed by autonomous\
+    \ PTH hypersecretion and that the amplitude of these changes is related to the\
+    \ severity of primary hyperparathyroidism."
+  uplinksToCore: "finding"
+  evidenceQuote: "FGF23 levels are significantly changed by autonomous PTH hypersecretion.\
+    \ The amplitude of these changes seems to be related to the severity of the PHPT."
+  canonicalSymbol: "fgf23_severity_relationship_concept"
+  entityClasses:
+  - "physiological_mechanism"
+  - "pathophysiology_concept"
+- id: "urine_calcium_creatinine_ratio"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "QuantitativeValue"
+  prefLabel: "Urine Calcium/Creatinine Ratio"
+  altLabels:
+  - "urine_ca_cr"
+  broader: "biomarker"
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "urine_calcium_creatinine_ratio"
+  entityClasses:
+  - "biomarker"
+- id: "previous_fractures"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "Boolean"
+  prefLabel: "Previous Fractures"
+  altLabels:
+  - "fragility_fracture_history"
+  broader: "clinical_finding"
+  uplinksToCore: "schema:Boolean"
+  canonicalSymbol: "previous_fractures"
+  entityClasses:
+  - "clinical_finding"
+- id: "current_osteoporosis_medication"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "CodedValue"
+  prefLabel: "Current Osteoporosis Medication"
+  altLabels:
+  - "osteoporosis_drug"
+  broader: "medication_status"
+  uplinksToCore: "schema:CodedValue"
+  canonicalSymbol: "current_osteoporosis_medication"
+  entityClasses:
+  - "medication"
+- id: "phpt_subtype"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "CodedValue"
+  prefLabel: "PHPT Subtype Classification"
+  altLabels:
+  - "hyperparathyroidism_classification"
+  broader: "diagnostic_classification"
+  uplinksToCore: "schema:CodedValue"
+  canonicalSymbol: "phpt_subtype"
+  entityClasses:
+  - "diagnostic_classification"
+- id: "therapy_duration_months"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "QuantitativeValue"
+  prefLabel: "Therapy Duration"
+  altLabels:
+  - "treatment_duration"
+  broader: "temporal_parameter"
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "therapy_duration_months"
+  entityClasses:
+  - "temporal_parameter"
+- id: "densitometry_measure"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "Class"
+  prefLabel: "Densitometry Measure"
+  altLabels:
+  - "dxa_measurement"
+  broader: "diagnostic_procedure"
+  definition: "DXA-based bone mineral density measurement including T-scores at lumbar\
+    \ spine and hip."
+  uplinksToCore: "schema:Class"
+  canonicalSymbol: "densitometry_measure"
+  entityClasses:
+  - "diagnostic_procedure"
+- id: "osteoporosis_treatment"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "Class"
+  prefLabel: "Osteoporosis Treatment"
+  broader: "therapeutic_intervention"
+  definition: "Pharmacologic management of osteoporosis including antiresorptive agents\
+    \ (bisphosphonates, denosumab) and anabolic agents (teriparatide, romosozumab)."
+  uplinksToCore: "schema:Class"
+  canonicalSymbol: "osteoporosis_treatment"
+  entityClasses:
+  - "therapeutic_intervention"
+- id: "statistical_method"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "Class"
+  prefLabel: "Statistical Method"
+  broader: "research_methodology"
+  definition: "Statistical analysis technique used for hypothesis testing and data\
+    \ interpretation."
+  uplinksToCore: "schema:Class"
+  canonicalSymbol: "statistical_method"
+  entityClasses:
+  - "statistical_method"
+- id: "laboratory_assay"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "Class"
+  prefLabel: "Laboratory Assay"
+  broader: "diagnostic_procedure"
+  definition: "Analytical method used to measure biomarkers in blood or urine specimens."
+  uplinksToCore: "schema:Class"
+  canonicalSymbol: "laboratory_assay"
+  entityClasses:
+  - "diagnostic_procedure"
+- id: "study_limitation"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "Class"
+  prefLabel: "Study Limitation"
+  broader: "research_methodology"
+  definition: "Methodological constraint or gap acknowledged by study authors affecting\
+    \ interpretation of results."
+  uplinksToCore: "schema:Class"
+  canonicalSymbol: "study_limitation"
+  entityClasses:
+  - "research_methodology"
+- id: "study_strength"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "Class"
+  prefLabel: "Study Strength"
+  broader: "research_methodology"
+  definition: "Methodological feature enhancing validity or interpretability of study\
+    \ findings."
+  uplinksToCore: "schema:Class"
+  canonicalSymbol: "study_strength"
+  entityClasses:
+  - "research_methodology"
+- id: "pathophysiology_concept"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "Class"
+  prefLabel: "Pathophysiology Concept"
+  broader: "physiological_mechanism"
+  definition: "Conceptual framework explaining disease mechanism or etiology."
+  uplinksToCore: "schema:Class"
+  canonicalSymbol: "pathophysiology_concept"
+  entityClasses:
+  - "physiological_mechanism"
+- id: "fracture_complication"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "Class"
+  prefLabel: "Fracture Complication"
+  broader: "clinical_finding"
+  definition: "Fragility fracture as a complication of osteoporosis or metabolic bone\
+    \ disease."
+  uplinksToCore: "schema:Class"
+  canonicalSymbol: "fracture_complication"
+  entityClasses:
+  - "clinical_finding"
+- id: "drug_class"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "Class"
+  prefLabel: "Drug Class"
+  broader: "therapeutic_intervention"
+  definition: "Grouping of pharmacologic agents sharing a common mechanism of action."
+  uplinksToCore: "schema:Class"
+  canonicalSymbol: "drug_class"
+  entityClasses:
+  - "drug_class"
+- id: "diagnostic_classification"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "Class"
+  prefLabel: "Diagnostic Classification"
+  broader: "clinical_finding"
+  definition: "Systematic categorization of disease states based on clinical and laboratory\
+    \ criteria."
+  uplinksToCore: "schema:Class"
+  canonicalSymbol: "diagnostic_classification"
+  entityClasses:
+  - "diagnostic_classification"
+- id: "medication_status"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "Class"
+  prefLabel: "Medication Status"
+  broader: "clinical_finding"
+  definition: "Current pharmacologic treatment state of a patient."
+  uplinksToCore: "schema:Class"
+  canonicalSymbol: "medication_status"
+  entityClasses:
+  - "medication"
+- id: "temporal_parameter"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "Class"
+  prefLabel: "Temporal Parameter"
+  broader: "clinical_finding"
+  definition: "Time-based measurement relevant to clinical assessment."
+  uplinksToCore: "schema:Class"
+  canonicalSymbol: "temporal_parameter"
+  entityClasses:
+  - "temporal_parameter"
+- id: "software_tool"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "Class"
+  prefLabel: "Software Tool"
+  broader: "research_methodology"
+  definition: "Computational tool used for data processing or analysis."
+  uplinksToCore: "schema:Class"
+  canonicalSymbol: "software_tool"
+  entityClasses:
+  - "software_tool"
+- id: "research_methodology"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "Class"
+  prefLabel: "Research Methodology"
+  definition: "Methods, tools, and approaches used in scientific investigation."
+  uplinksToCore: "schema:Class"
+  canonicalSymbol: "research_methodology"
+  entityClasses:
+  - "research_methodology"
+- id: "therapeutic_intervention"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "Class"
+  prefLabel: "Therapeutic Intervention"
+  definition: "Any treatment modality administered to achieve a therapeutic goal."
+  uplinksToCore: "schema:Class"
+  canonicalSymbol: "therapeutic_intervention"
+  entityClasses:
+  - "therapeutic_intervention"
+- id: "clinical_finding"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "Class"
+  prefLabel: "Clinical Finding"
+  definition: "Observable or measurable finding relevant to clinical assessment."
+  uplinksToCore: "schema:Class"
+  canonicalSymbol: "clinical_finding"
+  entityClasses:
+  - "clinical_finding"
+- id: "biomarker"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "Class"
+  prefLabel: "Biomarker"
+  definition: "Biological molecule or parameter measured in clinical specimens for\
+    \ diagnostic or monitoring purposes."
+  uplinksToCore: "schema:Class"
+  canonicalSymbol: "biomarker"
+  entityClasses:
+  - "biomarker"
+- id: "physiological_mechanism"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "Class"
+  prefLabel: "Physiological Mechanism"
+  definition: "Biological process or regulatory pathway underlying a physiological\
+    \ or pathological state."
+  uplinksToCore: "schema:Class"
+  canonicalSymbol: "physiological_mechanism"
+  entityClasses:
+  - "physiological_mechanism"
+- id: "diagnostic_procedure"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "Class"
+  prefLabel: "Diagnostic Procedure"
+  definition: "Clinical procedure or assay used to obtain diagnostic information."
+  uplinksToCore: "schema:Class"
+  canonicalSymbol: "diagnostic_procedure"
+  entityClasses:
+  - "diagnostic_procedure"
+- id: "fgf23_phosphatemia_disorder_context"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "yp:statusn:Concept"
+  prefLabel: "FGF23 Role in Phosphate-Wasting Disorders and CKD Context"
+  broader: "physiological_mechanism"
+  definition: "Contextual framing that FGF23 importance is well-known in phosphate-wasting\
+    \ disorders and chronic kidney disease, while data on FGF23 regulation in PHPT\
+    \ remain discordant before and after parathyroidectomy."
+  uplinksToCore: "finding"
+  evidenceQuote: "While the importance of FGF23 is well-known in phosphate-wasting\
+    \ disorders and in chronic kidney disease, data on FGF23 levels and its regulation\
+    \ in PHPT are not concordant before and after successful parathyroidectomy"
+  canonicalSymbol: "fgf23_phosphatemia_disorder_context"
+  entityClasses:
+  - "physiological_mechanism"
+- id: "fgf23_postparathyroidectomy_discordance"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "yp:statusn:Concept"
+  prefLabel: "Discordant FGF23 Changes After Parathyroidectomy"
+  broader: "clinical_finding"
+  definition: "Literature observation that some studies failed to demonstrate change\
+    \ in FGF23 after parathyroidectomy while others showed significantly decreased\
+    \ FGF23 levels post-surgery, indicating unresolved controversy."
+  uplinksToCore: "finding"
+  evidenceQuote: "Several studies have failed to demonstrate significantly higher\
+    \ FGF23 levels in PHPT patients with normal renal function than in healthy controls\
+    \ as well as any change in FGF23 concentration after parathyroidectomy"
+  canonicalSymbol: "fgf23_postparathyroidectomy_discordance"
+  entityClasses:
+  - "clinical_finding"
+- id: "yamashita_predictors_fgf23"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "yp:statusn:Concept"
+  prefLabel: "Yamashita Predictors of FGF23 in PHPT"
+  broader: "clinical_finding"
+  definition: "Per Yamashita et al., after regression analysis only serum calcium\
+    \ and creatinine clearance appeared to be significant predictors of FGF23 levels\
+    \ in PHPT patients."
+  uplinksToCore: "finding"
+  evidenceQuote: "Yamashita H et al. also reported a positive correlation between\
+    \ FGF23 and PTH levels in PHPT patients after regression analysis, only serum\
+    \ calcium, and creatinine clearance appeared to be significant predictors of FGF23\
+    \ levels"
+  canonicalSymbol: "yamashita_predictors_fgf23"
+  entityClasses:
+  - "clinical_finding"
+- id: "nphpt_fracture_prevalence_finding"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "yp:statusn:Concept"
+  prefLabel: "Lower Fracture Prevalence in NPHPT vs HPHPT"
+  broader: "clinical_finding"
+  definition: "This study found that patients with NPHPT had a lower prevalence of\
+    \ fractures compared to HPHPT although bone densitometry scores and bone turnover\
+    \ markers were similar in both groups, contrary to Choi et al."
+  uplinksToCore: "finding"
+  evidenceQuote: "contrary to the study of Choi HR et al. we found that patients with\
+    \ NPHPT had a lower prevalence of fractures compared to HPHPT although the bone\
+    \ densitometry scores and bone turnover markers were similar in both groups"
+  canonicalSymbol: "nphpt_fracture_prevalence_finding"
+  entityClasses:
+  - "clinical_finding"
+- id: "ionized_calcium_measurement_gap"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "Observation"
+  prefLabel: "Ionized Serum Calcium Measurement Gap"
+  altLabels:
+  - "unmeasured ionized calcium"
+  broader: "ionized_calcium_limitation"
+  definition: "Study limitation: ionized serum calcium was not measured despite reflecting\
+    \ biologically activated calcium more accurately and directly acting on CaSR to\
+    \ regulate PTH secretion; many normocalcemic patients may have elevated ionized\
+    \ calcium levels."
+  uplinksToCore: "schema:Observation"
+  evidenceQuote: "First, we did not measure the ionized serum calcium. Ionized serum\
+    \ calcium reflects the biologically activated calcium more accurately and directly\
+    \ acts on the CaSR to regulate PTH secretion. Many 'normocalcemic' patients are\
+    \ known to have elevated ionized calcium levels."
+  canonicalSymbol: "ionized_calcium_measurement_gap"
+  entityClasses:
+  - "study_limitation"
+- id: "calcitriol_125dih2d_measurement_gap"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "Observation"
+  prefLabel: "1,25(OH)2D Measurement Gap"
+  altLabels:
+  - "unmeasured calcitriol"
+  - "unmeasured 1,25-dihydroxyvitamin D"
+  broader: "125dih2d_measurement_gap"
+  definition: "Study limitation: 1,25(OH)2D level was not evaluated despite being\
+    \ regulated by FGF-23; however, authors assumed normal concentration given normal\
+    \ 25(OH)D and eGFR levels in all patients."
+  uplinksToCore: "schema:Observation"
+  evidenceQuote: "We neither evaluate the 1,25(OH)2D level which is also regulated\
+    \ by FGF23. However, our patients had normal 25(OH) D and eGFR levels, so it is\
+    \ reasonable to assume that their 1,25(OH)2D concentration would be normal."
+  canonicalSymbol: "calcitriol_125dih2d_measurement_gap"
+  entityClasses:
+  - "study_limitation"
+- id: "control_group_osteoporosis_confounding"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "Observation"
+  prefLabel: "Control Group Osteoporosis Confounding Limitation"
+  altLabels:
+  - "osteoporotic control group bias"
+  broader: "control_group_osteoporosis_limitation"
+  definition: "Study limitation: the control group consisted of patients with osteoporosis,\
+    \ which may have influenced calcium/phosphate homeostasis; however, no significant\
+    \ difference in bone markers or correlation between bone markers and FGF-23 was\
+    \ found across groups."
+  uplinksToCore: "schema:Observation"
+  evidenceQuote: "Third, even though our control group included patients with normal\
+    \ calcium and PTH levels, these patients had osteoporosis which may have influenced\
+    \ the calcium/phosphate homeostasis."
+  canonicalSymbol: "control_group_osteoporosis_confounding"
+  entityClasses:
+  - "study_limitation"
+- id: "normal_renal_function_fgf23_strength"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "Observation"
+  prefLabel: "Normal Renal Function Confirms FGF-23 Role in PHPT Strength"
+  altLabels:
+  - "renal function controlled strength"
+  broader: "normal_renal_function_strength"
+  definition: "Study strength: all patients had normal renal function (eGFR ≥60),\
+    \ eliminating CKD as a confounder for FGF-23 elevation and confirming the significant\
+    \ role of FGF-23 in PHPT even in its normocalcemic form."
+  uplinksToCore: "schema:Observation"
+  evidenceQuote: "Considering that renal function is a major predictive factor of\
+    \ FGF23 levels, the fact that all patients in our study had normal renal function\
+    \ confirms the significant role of FGF23 in PHPT even in its normocalcemic form."
+  canonicalSymbol: "normal_renal_function_fgf23_strength"
+  entityClasses:
+  - "study_strength"
+- id: "vitamin_d_repletion_excludes_secondary_hpt_strength"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "Observation"
+  prefLabel: "Vitamin D Repletion Excludes Secondary Hyperparathyroidism Strength"
+  altLabels:
+  - "vitamin D sufficiency strength"
+  broader: "vitamin_d_repletion_strength"
+  definition: "Study strength: all subjects were vitamin D repleted (25(OH)D ≥60 nmol/L),\
+    \ supporting the conclusion that NPHPT patients did not have secondary hyperparathyroidism\
+    \ confounding the diagnosis."
+  uplinksToCore: "schema:Observation"
+  evidenceQuote: "All the subjects in our study were vitamin D repleted, thus we think\
+    \ that our NPHPT patients did not have a secondary hyperparathyroidism."
+  canonicalSymbol: "vitamin_d_repletion_excludes_secondary_hpt_strength"
+  entityClasses:
+  - "study_strength"
+- id: "chemiluminescent_assay_whole_fgf23_specificity_strength"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "Observation"
+  prefLabel: "Chemiluminescent Assay Whole FGF-23 Specificity Strength"
+  altLabels:
+  - "LIAISON FGF-23 assay superiority"
+  broader: "chemiluminescent_assay_superiority_strength"
+  definition: "Study strength: the chemiluminescent immunoassay (Liaison systems)\
+    \ used measures with 100% specificity the whole FGF-23 molecule representing the\
+    \ biologically active form, outperforming the ELISA assay used in previous studies."
+  uplinksToCore: "schema:Observation"
+  evidenceQuote: "Finally, the performance of the chemiluminescent assay we used was\
+    \ greater than the ELISA assay used in previous studies. It measures with 100%\
+    \ specificity the whole FGF23 molecule, which represents the biologically active\
+    \ molecule."
+  canonicalSymbol: "chemiluminescent_assay_whole_fgf23_specificity_strength"
+  entityClasses:
+  - "study_strength"
+  - "laboratory_assay"
+- id: "autonomous_pth_hypersecretion_driver"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "yp:IAO:0000030"
+  prefLabel: "Autonomous PTH Hypersecretion Driver"
+  altLabels:
+  - "autonomous parathyroid hormone overproduction"
+  broader: "physiological_mechanism"
+  definition: "The mechanism by which autonomous PTH hypersecretion drives significant\
+    \ changes in FGF23 levels, independent of calcium status."
+  uplinksToCore: "dimension:concentration"
+  evidenceQuote: "FGF23 levels are significantly changed by autonomous PTH hypersecretion."
+  canonicalSymbol: "autonomous_pth_hypersecretion_driver"
+  entityClasses:
+  - "physiological_mechanism"
+- id: "fgf23_progression_criterion_evidence_gap"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "yp:IAO:0000030"
+  prefLabel: "FGF23 Progression Criterion Evidence Gap"
+  altLabels:
+  - "FGF23 as PHPT progression marker - unconfirmed"
+  broader: "study_limitation"
+  definition: "The acknowledged evidence gap that further studies are needed to confirm\
+    \ the potential usefulness of FGF23 as a criterion of progression and severity\
+    \ of PHPT."
+  uplinksToCore: "finding"
+  evidenceQuote: "Further studies are needed to confirm the potential usefulness of\
+    \ FGF 23 as a criterion of progression and severity of PHPT."
+  canonicalSymbol: "fgf23_progression_criterion_evidence_gap"
+  entityClasses:
+  - "study_limitation"
+- id: "figure_1_linear_regression_fgf23_by_pth"
   ontologyKind: "INDIVIDUAL"
   schemaTypes:
-  - "Drug"
-  prefLabel: "Denosumab"
+  - "Dataset"
+  prefLabel: "Figure 1 Linear Regression FGF-23 Prediction by PTH"
   altLabels:
-  - "denosumab therapy"
-  broader: "antiresorptive_therapy"
-  subclassOf:
-  - "antiresorptive_therapy"
-  definition: "Monoclonal antibody antiresorptive agent for osteoporosis (counted\
-    \ as active if refilled within 6 months before index day)."
-  uplinksToCore: "schema:Drug"
-  evidenceQuote: "Patients who refilled oral or intravenous bisphosphonates 12 months\
-    \ or denosumab 6 months before the index day were considered as treated for osteoporosis."
-  canonicalSymbol: "denosumab"
+  - "FGF-23 prediction model from PTH across three study groups"
+  definition: "Linear regression analysis demonstrating the predictive relationship\
+    \ between PTH levels and FGF-23 levels across three study groups (HPHPT, NPHPT,\
+    \ control)."
+  uplinksToCore: "finding"
+  evidenceQuote: "Figure 1: Linear regression analysis for prediction FGF-23 level\
+    \ according to PTH in three study groups."
+  canonicalSymbol: "figure_1_linear_regression_fgf23_by_pth"
   entityClasses:
-  - "antiresorptive_drug_class"
-  - "osteoporosis_therapy_class"
-- id: "teriparatide"
+  - "statistical_method"
+- id: "figure_2_fgf23_egfr_relation"
   ontologyKind: "INDIVIDUAL"
   schemaTypes:
-  - "Drug"
-  prefLabel: "Teriparatide"
+  - "Dataset"
+  prefLabel: "Figure 2 FGF-23 to eGFR Relation Across Study Groups"
   altLabels:
-  - "teriparatide therapy"
-  broader: "anabolic_bone_therapy"
-  subclassOf:
-  - "anabolic_bone_therapy"
-  definition: "Recombinant PTH anabolic agent used for osteoporosis treatment."
-  uplinksToCore: "schema:Drug"
-  evidenceQuote: "Four patients were treated with anabolic therapy (2 with teriparatide\
-    \ and 2 with romososumab)."
-  canonicalSymbol: "teriparatide"
+  - "FGF-23 versus eGFR scatter plot in three study groups"
+  definition: "Analysis showing the negative correlation between FGF-23 levels and\
+    \ estimated glomerular filtration rate across three study groups."
+  uplinksToCore: "finding"
+  evidenceQuote: "Figure 2: Relation of FGF-23 to eGFR in the three study groups."
+  canonicalSymbol: "figure_2_fgf23_egfr_relation"
   entityClasses:
-  - "anabolic_drug_class"
-  - "osteoporosis_therapy_class"
-- id: "romosozumab"
-  ontologyKind: "INDIVIDUAL"
-  schemaTypes:
-  - "Drug"
-  prefLabel: "Romosozumab"
-  altLabels:
-  - "romososumab"
-  broader: "anabolic_bone_therapy"
-  subclassOf:
-  - "anabolic_bone_therapy"
-  definition: "Sclerostin inhibitor anabolic agent used for osteoporosis treatment."
-  uplinksToCore: "schema:Drug"
-  evidenceQuote: "Four patients were treated with anabolic therapy (2 with teriparatide\
-    \ and 2 with romososumab)."
-  canonicalSymbol: "romosozumab"
-  entityClasses:
-  - "anabolic_drug_class"
-  - "osteoporosis_therapy_class"
+  - "statistical_method"
 - id: "humans"
   schemaTypes:
   - "MedicalEntity"
@@ -962,6 +1541,34 @@ entities:
   canonicalSymbol: "humans"
   codes:
   - "mesh:D006801"
+- id: "sy7_q814_vup"
+  schemaTypes:
+  - "MedicalEntity"
+  prefLabel: "SY7Q814VUP"
+  altLabels:
+  - "Calcium"
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "sy7_q814_vup"
+  codes:
+  - "mesh:D002118"
+- id: "n_1406_16_2"
+  schemaTypes:
+  - "MedicalEntity"
+  prefLabel: "1406-16-2"
+  altLabels:
+  - "Vitamin D"
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "n_1406_16_2"
+  codes:
+  - "mesh:D014807"
+- id: "hypercalcemia"
+  schemaTypes:
+  - "MedicalEntity"
+  prefLabel: "Hypercalcemia"
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "hypercalcemia"
+  codes:
+  - "mesh:D006934"
 - id: "internal_medicine"
   schemaTypes:
   - "MedicalEntity"
@@ -987,170 +1594,676 @@ entities:
   sameAs:
   - "openalex:T10516"
 relations:
-- id: "early_stage_of"
-  prefLabel: "early_stage_of"
-  altLabels:
-  - "may progress to"
-  - "early form of"
-  mapsToCoreRelation: "PRECEDES"
-  domainClass: "normocalcemic_primary_hyperparathyroidism"
-  rangeClass: "hypercalcemic_primary_hyperparathyroidism"
-  transitive: true
+- id: "nphpt_is_early_stage_of_phpt"
+  prefLabel: "is early stage of"
+  mapsToCoreRelation: "SPECIALIZATION_OF"
+  domainClass: "nphpt_early_stage_concept"
+  rangeClass: "primary_hyperparathyroidism"
+  functional: true
   evidenceQuote: "Our findings suggest that NPHPT is an early stage of PHPT."
-- id: "excluded_for_diagnosis_of"
-  prefLabel: "excluded_for_diagnosis_of"
-  altLabels:
-  - "requires exclusion of"
-  - "excludes"
-  mapsToCoreRelation: "NEGATED_BY"
-  domainClass: "normocalcemic_primary_hyperparathyroidism"
-  rangeClass: "schema:MedicalCondition"
-  evidenceQuote: "We finally enrolled 105 patients after excluding patients with malignancy,\
-    \ renal disease (estimated glomerular filtration rate < 60mL/min/1.73m2), and\
-    \ low 25(OH)D levels (< 60 nmol/L)."
-- id: "secreted_by"
-  prefLabel: "secreted_by"
-  altLabels:
-  - "produced by"
-  mapsToCoreRelation: "PRODUCED_BY"
-  domainClass: "fibroblast_growth_factor_23"
-  rangeClass: "osteocyte_osteoblast"
-  evidenceQuote: "FGF-23 is a protein secreted by mature osteoblasts and osteocytes\
-    \ (2)."
-- id: "binds_to"
-  prefLabel: "binds_to"
-  altLabels:
-  - "binds receptor"
+- id: "hphpt_subclass_of_phpt"
+  prefLabel: "HPHPT is subtype of PHPT"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "hphpt"
+  rangeClass: "primary_hyperparathyroidism"
+  functional: true
+- id: "nphpt_subclass_of_phpt"
+  prefLabel: "NPHPT is subtype of PHPT"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "nphpt"
+  rangeClass: "primary_hyperparathyroidism"
+  functional: true
+- id: "fgf23_positive_correlation_with_pth"
+  prefLabel: "FGF-23 positively correlates with PTH"
+  mapsToCoreRelation: "DEPENDS_ON"
+  domainClass: "fgf23_level"
+  rangeClass: "pth_level"
+  evidenceQuote: "There was a significant positive relationship between PTH and FGF23\
+    \ levels in two out of three groups of patients (HPHPT and NPHPT groups)."
+- id: "fgf23_negative_correlation_with_egfr"
+  prefLabel: "FGF-23 negatively correlates with eGFR"
+  mapsToCoreRelation: "DEPENDS_ON"
+  domainClass: "fgf23_level"
+  rangeClass: "egfr"
+  evidenceQuote: "A significant negative correlation was found between FGF-23 level\
+    \ and eGFR when all study groups were analyzed together."
+- id: "fgf23_adaptive_counteraction_vitamin_d"
+  prefLabel: "FGF-23 elevation may adaptively counteract PTH-induced vitamin D metabolite\
+    \ increase"
+  mapsToCoreRelation: "REFERS_TO"
+  domainClass: "fgf23_phpt_axis"
+  rangeClass: "fgf23_level"
+  evidenceQuote: "The positive relationship between FGF23 and PTH, independently of\
+    \ 25OH D levels suggests that the increase in FGF23 may be adaptative to counteract\
+    \ the PTH-induced increase in active vitamin D metabolite."
+- id: "indicates_phpt_subtype"
+  prefLabel: "indicates PHPT subtype"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "patient"
+  rangeClass: "primary_hyperparathyroidism"
+- id: "hphpt_is_a_phpt"
+  prefLabel: "HPHPT is a subtype of PHPT"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "hphpt"
+  rangeClass: "primary_hyperparathyroidism"
+- id: "nphpt_is_a_phpt"
+  prefLabel: "NPHPT is a subtype of PHPT"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "nphpt"
+  rangeClass: "primary_hyperparathyroidism"
+- id: "nphpt_precedes_hphpt"
+  prefLabel: "NPHPT may precede HPHPT"
+  mapsToCoreRelation: "PRECEDES"
+  domainClass: "nphpt"
+  rangeClass: "hphpt"
+  evidenceQuote: "Our findings suggest that NPHPT is an early stage of PHPT."
+- id: "fgf23_indicates_phpt_severity"
+  prefLabel: "indicates PHPT severity"
+  mapsToCoreRelation: "REFERS_TO"
+  domainClass: "fgf23_level"
+  rangeClass: "phpt_subtype"
+  evidenceQuote: "The amplitude of these changes seems to be related to the severity\
+    \ of the PHPT."
+- id: "pth_correlates_with_fg23"
+  prefLabel: "PTH correlates positively with FGF-23"
+  mapsToCoreRelation: "DEPENDS_ON"
+  domainClass: "pth_level_entity"
+  rangeClass: "fgf23_entity"
+  evidenceQuote: "There was a significant positive relationship between PTH and FGF23\
+    \ levels in two out of three groups of patients (HPHPT and NPHPT groups)."
+- id: "fg23_negatively_correlated_egfr"
+  prefLabel: "FGF-23 negatively correlated with eGFR"
+  mapsToCoreRelation: "DEPENDS_ON"
+  domainClass: "fgf23_entity"
+  rangeClass: "egfr_entity"
+  evidenceQuote: "A significant negative correlation was found between FGF-23 level\
+    \ and eGFR when all study groups were analyzed together."
+- id: "fgf23_phpt_axis_contains_nphpt_stage"
+  prefLabel: "FGF-23 PHPT axis contains NPHPT stage"
+  mapsToCoreRelation: "CONTAINS_COMPONENT"
+  domainClass: "fgf23_phpt_axis"
+  rangeClass: "nphpt"
+- id: "fgf23_phpt_axis_contains_hphpt_stage"
+  prefLabel: "FGF-23 PHPT axis contains HPHPT stage"
+  mapsToCoreRelation: "CONTAINS_COMPONENT"
+  domainClass: "fgf23_phpt_axis"
+  rangeClass: "hphpt"
+- id: "serum_calcium_parameter_of_phpt"
+  prefLabel: "serum calcium is a parameter of PHPT classification"
+  mapsToCoreRelation: "PARAMETER_OF"
+  domainClass: "serum_calcium_entity"
+  rangeClass: "primary_hyperparathyroidism"
+- id: "pth_level_parameter_of_phpt"
+  prefLabel: "PTH level is a parameter of PHPT classification"
+  mapsToCoreRelation: "PARAMETER_OF"
+  domainClass: "pth_level_entity"
+  rangeClass: "primary_hyperparathyroidism"
+- id: "fgf23_parameter_of_phpt"
+  prefLabel: "FGF-23 is a parameter of PHPT staging"
+  mapsToCoreRelation: "PARAMETER_OF"
+  domainClass: "fgf23_entity"
+  rangeClass: "primary_hyperparathyroidism"
+- id: "fgf23_binds_fgfr1"
+  prefLabel: "FGF-23 binds FGFR1 receptor"
   mapsToCoreRelation: "TARGETS"
-  domainClass: "fibroblast_growth_factor_23"
-  rangeClass: "fgfr1_klotho_complex"
+  domainClass: "fgf23_level"
+  rangeClass: "fgfr1_receptor"
   evidenceQuote: "In the kidney, FGF-23 binds to the FGFR1 receptor, and in presence\
     \ of its co-receptor klotho, downregulates sodium phosphate type II and type III\
     \ co-transporters."
-- id: "inhibits"
-  prefLabel: "inhibits"
-  altLabels:
-  - "suppresses"
-  - "decreases synthesis of"
-  mapsToCoreRelation: "NEGATED_BY"
-  domainClass: "fibroblast_growth_factor_23"
-  rangeClass: "one_alpha_hydroxylase"
-  evidenceQuote: "FGF-23 decreases 1,25(OH)2D synthesis in proximal tubules by direct\
-    \ inhibition of 1α-hydroxylase enzyme and reduces intestinal phosphate absorption\
-    \ (1, 2)."
-- id: "upregulates"
-  prefLabel: "upregulates"
-  altLabels:
-  - "increases activity of"
+- id: "fgf23_requires_klotho"
+  prefLabel: "FGF-23 requires klotho co-receptor"
+  mapsToCoreRelation: "DEPENDS_ON"
+  domainClass: "fgf23_level"
+  rangeClass: "klotho_coreceptor"
+  evidenceQuote: "In the kidney, FGF-23 binds to the FGFR1 receptor, and in presence\
+    \ of its co-receptor klotho, downregulates sodium phosphate type II and type III\
+    \ co-transporters."
+- id: "fgf23_increases_trpv5_reabsorption"
+  prefLabel: "FGF-23 increases TRPV5-mediated calcium reabsorption"
   mapsToCoreRelation: "TARGETS"
-  domainClass: "fibroblast_growth_factor_23"
-  rangeClass: "trpv5"
+  domainClass: "fgf23_level"
+  rangeClass: "trpv5_channel"
   evidenceQuote: "Furthermore, in distal renal tubules, similarly to PTH, FGF23 increases\
     \ the epithelial calcium channel transient receptor potential vanilloid-5 (TRPV5)\
-    \ mediated calcium reabsorption (3)."
-- id: "positively_correlated_with"
-  prefLabel: "positively_correlated_with"
-  altLabels:
-  - "positively associated with"
+    \ mediated calcium reabsorption."
+- id: "fgf23_correlates_positive_pt"
+  prefLabel: "FGF-23 positively correlates with PTH"
   mapsToCoreRelation: "REFERS_TO"
-  domainClass: "fibroblast_growth_factor_23"
-  rangeClass: "parathyroid_hormone"
-  symmetric: true
-  evidenceQuote: "There was a significant positive relationship between PTH and FGF23\
-    \ levels in two out of three groups of patients (HPHPT and NPHPT groups) when\
-    \ all three groups of patients were analyzed together (p= 0.000) ( Figure 1 )."
-- id: "negatively_correlated_with"
-  prefLabel: "negatively_correlated_with"
-  altLabels:
-  - "inversely correlated with"
+  domainClass: "fgf23_phpt_axis"
+  rangeClass: "pth_level"
+  evidenceQuote: "FGF-23 levels were found elevated in patients with PHPT and correlated\
+    \ positively with serum calcium and PTH and negatively with GFR and 1,25(OH)2D3."
+- id: "fgf23_negatively_correlates_egfr"
+  prefLabel: "FGF-23 negatively correlates with eGFR"
   mapsToCoreRelation: "REFERS_TO"
-  domainClass: "fibroblast_growth_factor_23"
-  rangeClass: "serum_phosphate"
-  symmetric: true
-  evidenceQuote: "Significant negative correlations were found between the FGF-23\
-    \ level and the level of phosphate (p= 0.02)."
-- id: "measured_by"
-  prefLabel: "measured_by"
-  altLabels:
-  - "assayed by"
-  mapsToCoreRelation: "USES_TOOL"
-  domainClass: "fibroblast_growth_factor_23"
-  rangeClass: "chemiluminescent_immunoassay"
-  evidenceQuote: "FGF 23 level was measured by chemiluminescent immunoassays (Liaison\
-    \ systems)."
-- id: "calculated_by"
-  prefLabel: "calculated_by"
-  altLabels:
-  - "estimated by"
-  mapsToCoreRelation: "USES_TOOL"
-  domainClass: "estimated_glomerular_filtration_rate"
+  domainClass: "fgf23_phpt_axis"
+  rangeClass: "egfr"
+- id: "nphpt_early_stage_of_phpt"
+  prefLabel: "NPHPT represents early stage of PHPT"
+  mapsToCoreRelation: "PRECEDES"
+  domainClass: "nphpt"
+  rangeClass: "hphpt"
+  evidenceQuote: "The most accepted concept is that it is an early form of the classic\
+    \ PHPT."
+- id: "casr_polymorphism_maintains_normocalcemia"
+  prefLabel: "CaSR polymorphism may maintain normocalcemia in PHPT"
+  mapsToCoreRelation: "CONDITION_MODIFIER"
+  domainClass: "nphpt"
+  rangeClass: "casr_polymorphism"
+  evidenceQuote: "It was suggested that the maintenance of normal ionized serum calcium\
+    \ in some patients with PHPT could be due to partial resistance to PTH in bone\
+    \ and kidney as well as calcium-sensing receptor (CaSR) polymorphism."
+- id: "partial_pth_resistance_maintains_normocalcemia"
+  prefLabel: "Partial PTH resistance may maintain normocalcemia in PHPT"
+  mapsToCoreRelation: "CONDITION_MODIFIER"
+  domainClass: "nphpt"
+  rangeClass: "partial_pth_resistance"
+- id: "egfr_calculated_by_ckd_epi"
+  prefLabel: "eGFR calculated by CKD-EPI equation"
+  mapsToCoreRelation: "PRODUCED_BY"
+  domainClass: "egfr"
   rangeClass: "ckd_epi_equation"
-  functional: true
-  evidenceQuote: "The equation used to calculate eGFR was the Chronic Kidney Disease\
-    \ Epidemiology Collaboration (CKD-EPI)."
-- id: "treats_condition"
-  prefLabel: "treats_condition"
-  altLabels:
-  - "indicated for"
+- id: "ctx_is_bone_turnover_marker"
+  prefLabel: "CTX is a bone turnover marker"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "ctx_level"
+  rangeClass: "bone_turnover_marker"
+- id: "p1np_is_bone_turnover_marker"
+  prefLabel: "P1NP is a bone turnover marker"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "p1np_level"
+  rangeClass: "bone_turnover_marker"
+- id: "fgf23_secreted_by_osteoblasts"
+  prefLabel: "FGF-23 secreted by mature osteoblasts and osteocytes"
+  mapsToCoreRelation: "PRODUCED_BY"
+  domainClass: "fgf23_level"
+  rangeClass: "bone_kidney_axis"
+  evidenceQuote: "FGF-23 is a protein secreted by mature osteoblasts and osteocytes."
+- id: "bone_kidney_axis_protects_renal_failure"
+  prefLabel: "Bone-kidney axis counter-regulation protects in chronic renal failure"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "bone_kidney_axis"
+  rangeClass: "fgf23_phpt_axis"
+  evidenceQuote: "The counter-regulatory effect of FGF-23 on the bone-kidney axis\
+    \ in chronic renal failure protects against hyperphosphatemia, vitamin D toxicity,\
+    \ and related soft-tissue calcifications."
+- id: "fgf23_pth_positive_correlation_refers_to"
+  prefLabel: "FGF-23/PTH positive correlation refers to FGF-23 level"
+  mapsToCoreRelation: "REFERS_TO"
+  domainClass: "fgf23_pth_positive_correlation"
+  rangeClass: "fgf23_level"
+- id: "fgf23_pth_positive_correlation_target"
+  prefLabel: "FGF-23/PTH positive correlation targets PTH level"
   mapsToCoreRelation: "TARGETS"
-  domainClass: "osteoporosis_therapy"
-  rangeClass: "schema:MedicalCondition"
-  evidenceQuote: "We recorded all medications for osteoporosis treatment from the\
-    \ electronic charts of patients."
-- id: "elevated_in"
-  prefLabel: "elevated_in"
-  altLabels:
-  - "increased in"
+  domainClass: "fgf23_pth_positive_correlation"
+  rangeClass: "pth_level"
+- id: "fgf23_egfr_negative_correlation_refers_to"
+  prefLabel: "FGF-23/eGFR negative correlation refers to FGF-23 level"
+  mapsToCoreRelation: "REFERS_TO"
+  domainClass: "fgf23_egfr_negative_correlation"
+  rangeClass: "fgf23_level"
+- id: "fgf23_egfr_negative_correlation_targets"
+  prefLabel: "FGF-23/eGFR negative correlation targets eGFR"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "fgf23_egfr_negative_correlation"
+  rangeClass: "egfr"
+- id: "fgf23_phosphate_negative_correlation_refers_to"
+  prefLabel: "FGF-23/phosphate negative correlation refers to FGF-23 level"
+  mapsToCoreRelation: "REFERS_TO"
+  domainClass: "fgf23_phosphate_negative_correlation"
+  rangeClass: "fgf23_level"
+- id: "fgf23_phosphate_negative_correlation_targets"
+  prefLabel: "FGF-23/phosphate negative correlation targets phosphate level"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "fgf23_phosphate_negative_correlation"
+  rangeClass: "phosphate_level"
+- id: "fgf23_spine_tscore_negative_correlation_refers_to"
+  prefLabel: "FGF-23/spine T-score negative correlation refers to FGF-23 level"
+  mapsToCoreRelation: "REFERS_TO"
+  domainClass: "fgf23_spine_tscore_negative_correlation"
+  rangeClass: "fgf23_level"
+- id: "fgf23_spine_tscore_negative_correlation_targets"
+  prefLabel: "FGF-23/spine T-score negative correlation targets spine T-score"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "fgf23_spine_tscore_negative_correlation"
+  rangeClass: "bmd_t_score_spine"
+- id: "fgf23_no_correlation_calcium_vitd_negates"
+  prefLabel: "No FGF-23/calcium/vitamin D correlation negates association"
+  mapsToCoreRelation: "NEGATED_BY"
+  domainClass: "fgf23_no_correlation_calcium_vitd"
+  rangeClass: "physiological_mechanism"
+- id: "fgf23_no_correlation_bone_markers_negates"
+  prefLabel: "No FGF-23/bone markers correlation negates association"
+  mapsToCoreRelation: "NEGATED_BY"
+  domainClass: "fgf23_no_correlation_bone_markers"
+  rangeClass: "physiological_mechanism"
+- id: "pth_not_correlated_with_osteoporosis_treatment_negates"
+  prefLabel: "PTH/osteoporosis treatment non-correlation negates association"
+  mapsToCoreRelation: "NEGATED_BY"
+  domainClass: "pth_not_correlated_with_osteoporosis_treatment"
+  rangeClass: "physiological_mechanism"
+- id: "fgf23_incremental_rise_is_a"
+  prefLabel: "FGF-23 incremental rise is a physiological mechanism"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "fgf23_incremental_rise_concept"
+  rangeClass: "physiological_mechanism"
+- id: "fgf23_adaptive_vitamin_d_counteraction_is_a"
+  prefLabel: "FGF-23 adaptive vitamin D counteraction is a physiological mechanism"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "fgf23_adaptive_vitamin_d_counteraction"
+  rangeClass: "physiological_mechanism"
+- id: "fgf23_severity_relationship_is_a"
+  prefLabel: "FGF-23 severity relationship is a physiological mechanism"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "fgf23_severity_relationship_concept"
+  rangeClass: "physiological_mechanism"
+- id: "antiresorptive_therapy_is_a"
+  prefLabel: "Antiresorptive therapy is a therapeutic intervention"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "antiresorptive_therapy_class"
+  rangeClass: "therapeutic_intervention"
+- id: "anabolic_therapy_is_a"
+  prefLabel: "Anabolic therapy is a therapeutic intervention"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "anabolic_therapy_class"
+  rangeClass: "therapeutic_intervention"
+- id: "antiresorptive_therapy_part_of_osteoporosis_treatment"
+  prefLabel: "Antiresorptive therapy is part of osteoporosis treatment"
+  mapsToCoreRelation: "PART_OF"
+  domainClass: "antiresorptive_therapy_class"
+  rangeClass: "osteoporosis_treatment"
+- id: "anabolic_therapy_part_of_osteoporosis_treatment"
+  prefLabel: "Anabolic therapy is part of osteoporosis treatment"
+  mapsToCoreRelation: "PART_OF"
+  domainClass: "anabolic_therapy_class"
+  rangeClass: "osteoporosis_treatment"
+- id: "ctx_level_is_a"
+  prefLabel: "CTX is a bone turnover marker"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "ctx_level"
+  rangeClass: "bone_turnover_marker"
+- id: "p1np_level_is_a"
+  prefLabel: "P1NP is a bone turnover marker"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "p1np_level"
+  rangeClass: "bone_turnover_marker"
+- id: "bmd_t_score_spine_is_a"
+  prefLabel: "Spine T-score is a densitometry measure"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "bmd_t_score_spine"
+  rangeClass: "densitometry_measure"
+- id: "bmd_t_score_hip_is_a"
+  prefLabel: "Hip T-score is a densitometry measure"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "bmd_t_score_hip"
+  rangeClass: "densitometry_measure"
+- id: "anova_test_is_a"
+  prefLabel: "ANOVA is a statistical method"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "anova_test_method"
+  rangeClass: "statistical_method"
+- id: "tukey_hsd_is_a"
+  prefLabel: "Tukey HSD is a statistical method"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "tukey_hsd_method"
+  rangeClass: "statistical_method"
+- id: "pearson_spearman_is_a"
+  prefLabel: "Pearson/Spearman correlation is a statistical method"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "pearson_spearman_correlation_methods"
+  rangeClass: "statistical_method"
+- id: "chemiluminescent_assay_is_a"
+  prefLabel: "Chemiluminescent immunoassay is a laboratory assay"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "chemiluminescent_immunoassay_fgf23"
+  rangeClass: "laboratory_assay"
+- id: "adva_centaur_is_a"
+  prefLabel: "Advia Centaur XP is a laboratory assay"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "adva_centaur_xp_system"
+  rangeClass: "laboratory_assay"
+- id: "beckman_coulter_is_a"
+  prefLabel: "Beckman Coulter analyzer is a laboratory assay"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "beckman_coulter_analyzer"
+  rangeClass: "laboratory_assay"
+- id: "ibm_spss_is_a"
+  prefLabel: "IBM SPSS is a software tool"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "ibm_spss_statistics_v24"
+  rangeClass: "software_tool"
+- id: "ionized_calcium_limitation_is_a"
+  prefLabel: "Ionized calcium limitation is a study limitation"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "ionized_calcium_limitation"
+  rangeClass: "study_limitation"
+- id: "free_25ohd_gap_is_a"
+  prefLabel: "Free 25(OH)D gap is a study limitation"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "free_25ohd_measurement_gap"
+  rangeClass: "study_limitation"
+- id: "125dih2d_gap_is_a"
+  prefLabel: "1,25(OH)2D gap is a study limitation"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "125dih2d_measurement_gap"
+  rangeClass: "study_limitation"
+- id: "control_group_osteoporosis_limitation_is_a"
+  prefLabel: "Control group osteoporosis limitation is a study limitation"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "control_group_osteoporosis_limitation"
+  rangeClass: "study_limitation"
+- id: "vitamin_d_repletion_strength_is_a"
+  prefLabel: "Vitamin D repletion strength is a study strength"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "vitamin_d_repletion_strength"
+  rangeClass: "study_strength"
+- id: "normal_renal_function_strength_is_a"
+  prefLabel: "Normal renal function strength is a study strength"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "normal_renal_function_strength"
+  rangeClass: "study_strength"
+- id: "chemiluminescent_assay_superiority_strength_is_a"
+  prefLabel: "Chemiluminescent assay superiority is a study strength"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "chemiluminescent_assay_superiority_strength"
+  rangeClass: "study_strength"
+- id: "postmenopausal_hypothesis_is_a"
+  prefLabel: "Postmenopausal estrogen deficiency hypothesis is a physiological mechanism"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "postmenopausal_estrogen_deficiency_hypothesis"
+  rangeClass: "physiological_mechanism"
+- id: "partial_pth_resistance_hypothesis_is_a"
+  prefLabel: "Partial PTH resistance hypothesis is a physiological mechanism"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "partial_pth_resistance_hypothesis"
+  rangeClass: "physiological_mechanism"
+- id: "nphpt_heterogeneous_is_a"
+  prefLabel: "NPHPT heterogeneous disease concept is a pathophysiology concept"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "nphpt_heterogeneous_disease_concept"
+  rangeClass: "pathophysiology_concept"
+- id: "vertebral_fracture_is_a"
+  prefLabel: "Vertebral fracture is a fracture complication"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "vertebral_fracture"
+  rangeClass: "fracture_complication"
+- id: "hip_fracture_is_a"
+  prefLabel: "Hip fracture is a fracture complication"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "hip_fracture"
+  rangeClass: "fracture_complication"
+- id: "peripheral_fracture_is_a"
+  prefLabel: "Peripheral fracture is a fracture complication"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "peripheral_fracture"
+  rangeClass: "fracture_complication"
+- id: "multiple_fracture_pattern_is_a"
+  prefLabel: "Multiple fracture pattern is a fracture complication"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "multiple_fracture_pattern"
+  rangeClass: "fracture_complication"
+- id: "fgf23_level_has_metric_value"
+  prefLabel: "FGF-23 level has metric value"
+  mapsToCoreRelation: "HAS_METRIC_VALUE"
+  domainClass: "fgf23_level"
+  rangeClass: "fgf23_incremental_rise_concept"
+- id: "fgf23_adaptive_counteraction_depends_on"
+  prefLabel: "FGF-23 adaptive counteraction depends on PTH elevation"
+  mapsToCoreRelation: "DEPENDS_ON"
+  domainClass: "fgf23_adaptive_vitamin_d_counteraction"
+  rangeClass: "pth_level"
+- id: "fgf23_severity_relationship_depends_on"
+  prefLabel: "FGF-23 severity relationship depends on PHPT subtype"
+  mapsToCoreRelation: "DEPENDS_ON"
+  domainClass: "fgf23_severity_relationship_concept"
+  rangeClass: "phpt_subtype"
+- id: "fgf23_pth_positive_correlation_depends_on"
+  prefLabel: "FGF-23/PTH positive correlation depends on PTH level"
+  mapsToCoreRelation: "DEPENDS_ON"
+  domainClass: "fgf23_pth_positive_correlation"
+  rangeClass: "pth_level"
+- id: "fgf23_pth_positive_correlation_depends_on_fg"
+  prefLabel: "FGF-23/PTH positive correlation depends on FGF-23 level"
+  mapsToCoreRelation: "DEPENDS_ON"
+  domainClass: "fgf23_pth_positive_correlation"
+  rangeClass: "fgf23_level"
+- id: "fgf23_egfr_negative_correlation_depends_on_fg"
+  prefLabel: "FGF-23/eGFR negative correlation depends on FGF-23 level"
+  mapsToCoreRelation: "DEPENDS_ON"
+  domainClass: "fgf23_egfr_negative_correlation"
+  rangeClass: "fgf23_level"
+- id: "fgf23_egfr_negative_correlation_depends_on_egfr"
+  prefLabel: "FGF-23/eGFR negative correlation depends on eGFR"
+  mapsToCoreRelation: "DEPENDS_ON"
+  domainClass: "fgf23_egfr_negative_correlation"
+  rangeClass: "egfr"
+- id: "fgf23_phosphate_negative_correlation_depends_on_fg"
+  prefLabel: "FGF-23/phosphate negative correlation depends on FGF-23 level"
+  mapsToCoreRelation: "DEPENDS_ON"
+  domainClass: "fgf23_phosphate_negative_correlation"
+  rangeClass: "fgf23_level"
+- id: "fgf23_phosphate_negative_correlation_depends_on_phosphate"
+  prefLabel: "FGF-23/phosphate negative correlation depends on phosphate level"
+  mapsToCoreRelation: "DEPENDS_ON"
+  domainClass: "fgf23_phosphate_negative_correlation"
+  rangeClass: "phosphate_level"
+- id: "fgf23_spine_tscore_negative_correlation_depends_on_fg"
+  prefLabel: "FGF-23/spine T-score negative correlation depends on FGF-23 level"
+  mapsToCoreRelation: "DEPENDS_ON"
+  domainClass: "fgf23_spine_tscore_negative_correlation"
+  rangeClass: "fgf23_level"
+- id: "fgf23_spine_tscore_negative_correlation_depends_on_tscore"
+  prefLabel: "FGF-23/spine T-score negative correlation depends on spine T-score"
+  mapsToCoreRelation: "DEPENDS_ON"
+  domainClass: "fgf23_spine_tscore_negative_correlation"
+  rangeClass: "bmd_t_score_spine"
+- id: "serum_calcium_is_a"
+  prefLabel: "Serum calcium is a biomarker"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "serum_calcium"
+  rangeClass: "biomarker"
+- id: "pth_level_is_a"
+  prefLabel: "PTH level is a biomarker"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "pth_level"
+  rangeClass: "biomarker"
+- id: "fgf23_level_is_a"
+  prefLabel: "FGF-23 level is a biomarker"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "fgf23_level"
+  rangeClass: "biomarker"
+- id: "phosphate_level_is_a"
+  prefLabel: "Phosphate level is a biomarker"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "phosphate_level"
+  rangeClass: "biomarker"
+- id: "vitamin_d_25oh_is_a"
+  prefLabel: "25(OH)D is a biomarker"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "vitamin_d_25oh"
+  rangeClass: "biomarker"
+- id: "egfr_is_a"
+  prefLabel: "eGFR is a biomarker"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "egfr"
+  rangeClass: "biomarker"
+- id: "urine_calcium_creatinine_ratio_is_a"
+  prefLabel: "Urine calcium/creatinine ratio is a biomarker"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "urine_calcium_creatinine_ratio"
+  rangeClass: "biomarker"
+- id: "previous_fractures_is_a"
+  prefLabel: "Previous fractures is a clinical finding"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "previous_fractures"
+  rangeClass: "clinical_finding"
+- id: "current_osteoporosis_medication_is_a"
+  prefLabel: "Current osteoporosis medication is a medication status"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "current_osteoporosis_medication"
+  rangeClass: "medication_status"
+- id: "phpt_subtype_is_a"
+  prefLabel: "PHPT subtype is a diagnostic classification"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "phpt_subtype"
+  rangeClass: "diagnostic_classification"
+- id: "therapy_duration_months_is_a"
+  prefLabel: "Therapy duration is a temporal parameter"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "therapy_duration_months"
+  rangeClass: "temporal_parameter"
+- id: "fgf23_indicates_phpt_severity_maps_correctly"
+  prefLabel: "FGF-23 indicates condition relation for PHPT severity"
   mapsToCoreRelation: "HAS_CONDITION"
-  domainClass: "fibroblast_growth_factor_23"
-  rangeClass: "schema:MedicalCondition"
-  evidenceQuote: "In the present study, we found that in patients with NPHPT the FGF23\
-    \ levels are significantly higher than in the controls, albeit to a lesser extent\
-    \ than in patients with HPHPT."
-- id: "risk_factor_for"
-  prefLabel: "risk_factor_for"
-  altLabels:
-  - "independent risk factor for"
+  domainClass: "fgf23_level"
+  rangeClass: "phpt_subtype"
+- id: "nphpt_early_stage_supports_fgf23_gradient"
+  prefLabel: "NPHPT early stage concept supported by FGF23 gradient"
+  mapsToCoreRelation: "DEPENDS_ON"
+  domainClass: "nphpt_early_stage_concept"
+  rangeClass: "fgf23_incremental_rise_concept"
+  evidenceQuote: "our data show an incremental rise in FGF23 levels between NPTH,\
+    \ NPHPT, and HPHPT which supports the notion that NPHPT represents an early or\
+    \ milder form of classic PHPT"
+- id: "fgf23_pth_correlation_independent_of_vitd"
+  prefLabel: "FGF23-PTH positive correlation independent of vitamin D"
+  mapsToCoreRelation: "PROPERTY_OF"
+  domainClass: "fgf23_pth_positive_correlation"
+  rangeClass: "fgf23_adaptive_vitamin_d_counteraction"
+  evidenceQuote: "The positive relationship between FGF23 and PTH, independently of\
+    \ 25OH D levels suggests that the increase in FGF23 may be adaptative to counteract\
+    \ the PTH-induced increase in active vitamin D metabolite"
+- id: "nphpt_heterogeneous_encompasses_hypotheses"
+  prefLabel: "NPHPT heterogeneity encompasses competing pathophysiological hypotheses"
+  mapsToCoreRelation: "CONTAINS_COMPONENT"
+  domainClass: "nphpt_heterogeneous_disease_concept"
+  rangeClass: "pathophysiology_concept"
+  evidenceQuote: "The multiplicity of putative pathophysiological mechanisms underscores\
+    \ the difficulty to establish a unifying theory regarding the pathogenesis of\
+    \ this disorder"
+- id: "partial_pth_resistance_is_a_component"
+  prefLabel: "Partial PTH resistance is a component of NPHPT heterogeneity"
+  mapsToCoreRelation: "MEMBER_OF"
+  domainClass: "partial_pth_resistance_hypothesis"
+  rangeClass: "nphpt_heterogeneous_disease_concept"
+  evidenceQuote: "Other hypotheses related to partial PTH resistance in bone and kidney\
+    \ or altered parathyroid sensing"
+- id: "postmenopausal_hypothesis_is_a_component"
+  prefLabel: "Postmenopausal estrogen deficiency hypothesis is a component of NPHPT\
+    \ heterogeneity"
+  mapsToCoreRelation: "MEMBER_OF"
+  domainClass: "postmenopausal_estrogen_deficiency_hypothesis"
+  rangeClass: "nphpt_heterogeneous_disease_concept"
+  evidenceQuote: "Another hypothesis is that aging and low estrogen status (menopause)\
+    \ play a role in raising PTH levels through a negative calcium balance status"
+- id: "fgf23_phosphatemia_context_refers_to"
+  prefLabel: "Phosphate-wasting/CKD context refers to FGF23 physiological role"
+  mapsToCoreRelation: "REFERS_TO"
+  domainClass: "fgf23_phosphatemia_disorder_context"
+  rangeClass: "fgf23_postparathyroidectomy_discordance"
+  evidenceQuote: "data on FGF23 levels and its regulation in PHPT are not concordant\
+    \ before and after successful parathyroidectomy"
+- id: "nphpt_fracture_finding_negates_choi"
+  prefLabel: "NPHPT fracture prevalence finding contradicts Choi et al."
+  mapsToCoreRelation: "NEGATED_BY"
+  domainClass: "nphpt_fracture_prevalence_finding"
+  rangeClass: "nphpt_distinct_entity_hypothesis"
+  evidenceQuote: "contrary to the study of Choi HR et al. we found that patients with\
+    \ NPHPT had a lower prevalence of fractures compared to HPHPT"
+- id: "measurement_gap_limits_classification"
+  prefLabel: "measurement gap limits classification"
+  mapsToCoreRelation: "MISSING_PRECONDITION"
+  domainClass: "study_limitation"
+  rangeClass: "diagnostic_classification"
+  evidenceQuote: "First, we did not measure the ionized serum calcium."
+- id: "strength_supports_fgf23_phpt_role"
+  prefLabel: "strength supports FGF-23 role in PHPT"
+  mapsToCoreRelation: "SATISFIES_REQUIREMENT"
+  domainClass: "study_strength"
+  rangeClass: "physiological_mechanism"
+  evidenceQuote: "the fact that all patients in our study had normal renal function\
+    \ confirms the significant role of FGF23 in PHPT even in its normocalcemic form."
+- id: "vitamin_d_repletion_rules_out_secondary_hpt"
+  prefLabel: "vitamin D repletion rules out secondary hyperparathyroidism"
+  mapsToCoreRelation: "NEGATED_BY"
+  domainClass: "pathophysiology_concept"
+  rangeClass: "study_strength"
+  evidenceQuote: "All the subjects in our study were vitamin D repleted, thus we think\
+    \ that our NPHPT patients did not have a secondary hyperparathyroidism."
+- id: "chemiluminescent_assay_measures_whole_fgf23"
+  prefLabel: "chemiluminescent assay measures whole FGF-23"
+  mapsToCoreRelation: "USES_TOOL"
+  domainClass: "laboratory_assay"
+  rangeClass: "protein"
+  evidenceQuote: "It measures with 100% specificity the whole FGF23 molecule, which\
+    \ represents the biologically active molecule."
+- id: "fgf23_severity_driven_by_pth_hypersecretion"
+  prefLabel: "FGF23 severity driven by autonomous PTH hypersecretion"
+  mapsToCoreRelation: "DEPENDS_ON"
+  domainClass: "fgf23_severity_relationship_concept"
+  rangeClass: "autonomous_pth_hypersecretion_driver"
+  functional: true
+  evidenceQuote: "FGF23 levels are significantly changed by autonomous PTH hypersecretion."
+- id: "fgf23_severity_indicates_phpt_stage"
+  prefLabel: "FGF23 severity indicates PHPT stage"
   mapsToCoreRelation: "HAS_CONDITION"
-  domainClass: "fibroblast_growth_factor_23"
-  rangeClass: "fragility_fracture"
-  evidenceQuote: "Elevated FGF-23 level was found to be an independent risk for fragility\
-    \ fractures in elderly patients as well as in patients with chronic renal failure\
-    \ (9–11)."
-- id: "characterized_by_biomarker"
-  prefLabel: "characterized_by_biomarker"
-  altLabels:
-  - "presents with biomarker"
-  mapsToCoreRelation: "HAS_ATTRIBUTE"
-  domainClass: "primary_hyperparathyroidism"
-  rangeClass: "schema:MedicalTest"
-  evidenceQuote: "Patients with overt hyperparathyroidism (HPHPT group) had significantly\
-    \ elevated levels of calcium and parathyroid hormone (p=0.00)."
+  domainClass: "fgf23_severity_relationship_concept"
+  rangeClass: "nphpt_early_stage_concept"
+  evidenceQuote: "The amplitude of these changes seems to be related to the severity\
+    \ of the PHPT."
+- id: "fgf23_progression_criterion_requires_confirmation"
+  prefLabel: "FGF23 progression criterion requires further confirmation"
+  mapsToCoreRelation: "MISSING_PRECONDITION"
+  domainClass: "fgf23_progression_criterion_evidence_gap"
+  rangeClass: "fgf23_severity_relationship_concept"
+  evidenceQuote: "Further studies are needed to confirm the potential usefulness of\
+    \ FGF 23 as a criterion of progression and severity of PHPT."
+- id: "figure_1_predicts_fgf23_from_pth"
+  prefLabel: "Figure 1 predicts FGF-23 from PTH"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "figure_1_linear_regression_fgf23_by_pth"
+  rangeClass: "fgf23_level"
+  evidenceQuote: "Figure 1: Linear regression analysis for prediction FGF-23 level\
+    \ according to PTH in three study groups."
+- id: "figure_2_shows_fgf23_egfr_correlation"
+  prefLabel: "Figure 2 shows FGF-23 to eGFR correlation"
+  mapsToCoreRelation: "REFERS_TO"
+  domainClass: "figure_2_fgf23_egfr_relation"
+  rangeClass: "fgf23_egfr_negative_correlation"
+  evidenceQuote: "Figure 2: Relation of FGF-23 to eGFR in the three study groups."
 taxonomies:
-- domainId: "medicine"
+- domainId: "endocrinology"
   parentDomain: "medical"
   jsonLdType: "schema:MedicalSpecialty"
-  definition: "Clinical medicine encompassing internal medicine, endocrinology, and\
-    \ metabolic bone and mineral disorders."
+  definition: "Medical specialty dealing with hormonal disorders including parathyroid\
+    \ disease, calcium and phosphate metabolism, and bone metabolic disorders."
 - domainId: "medical:endocrinology"
   parentDomain: "medical"
   jsonLdType: "schema:MedicalSpecialty"
-  definition: "Endocrine and metabolic disorders including parathyroid hormone regulation,\
-    \ calcium-phosphate homeostasis, and metabolic bone disease."
-- domainId: "medical:nephrology"
+  definition: "Branch of medicine dealing with hormonal glands, metabolism, and endocrine\
+    \ disorders including hyperparathyroidism."
+- domainId: "medical:bone_health"
   parentDomain: "medical"
   jsonLdType: "schema:MedicalSpecialty"
-  definition: "Renal physiology and kidney disease, including glomerular filtration\
-    \ rate and renal tubular calcium and phosphate handling."
-- domainId: "medical:parathyroid_disorders"
-  parentDomain: "medical:endocrinology"
-  jsonLdType: "schema:MedicalCondition"
-  definition: "Disorders of parathyroid hormone secretion including normocalcemic\
-    \ and hypercalcemic primary hyperparathyroidism and secondary hyperparathyroidism."
+  definition: "Sub-specialty addressing bone mineral density, osteoporosis, fracture\
+    \ risk, and bone metabolism."
 triples:
 - subject: "yp:pack_normocalcemic-phpt-fgf23-staging-a3f203c09b"
   predicate: "dc:subject"
   object: "yp:entity_humans"
+  literal: false
+- subject: "yp:pack_normocalcemic-phpt-fgf23-staging-a3f203c09b"
+  predicate: "dc:subject"
+  object: "yp:entity_sy7_q814_vup"
+  literal: false
+- subject: "yp:pack_normocalcemic-phpt-fgf23-staging-a3f203c09b"
+  predicate: "dc:subject"
+  object: "yp:entity_n_1406_16_2"
+  literal: false
+- subject: "yp:pack_normocalcemic-phpt-fgf23-staging-a3f203c09b"
+  predicate: "dc:subject"
+  object: "yp:entity_hypercalcemia"
   literal: false
 - subject: "yp:pack_normocalcemic-phpt-fgf23-staging-a3f203c09b"
   predicate: "dc:subject"
@@ -1164,131 +2277,376 @@ triples:
   predicate: "dc:subject"
   object: "yp:entity_parathyroid_disorders_and_treatments"
   literal: false
-- subject: "yp:entity_normocalcemic_primary_hyperparathyroidism"
-  predicate: "yp:pred_early_stage_of"
-  object: "yp:entity_hypercalcemic_primary_hyperparathyroidism"
+- subject: "yp:entity_serum_calcium"
+  predicate: "yp:pred_measured_by"
+  object: "yp:entity_beckman_coulter_analyzer"
   literal: false
-- subject: "yp:entity_normocalcemic_primary_hyperparathyroidism"
-  predicate: "yp:pred_excluded_for_diagnosis_of"
-  object: "yp:entity_chronic_kidney_disease"
+- subject: "yp:entity_pth_level"
+  predicate: "yp:pred_no_significant_correlation_with"
+  object: "yp:entity_current_osteoporosis_medication"
   literal: false
-- subject: "yp:entity_normocalcemic_primary_hyperparathyroidism"
-  predicate: "yp:pred_excluded_for_diagnosis_of"
-  object: "yp:entity_vitamin_d_deficiency"
+- subject: "yp:entity_pth_level"
+  predicate: "yp:pred_measured_by"
+  object: "yp:entity_adva_centaur_xp_system"
   literal: false
-- subject: "yp:entity_normocalcemic_primary_hyperparathyroidism"
-  predicate: "yp:pred_excluded_for_diagnosis_of"
-  object: "yp:entity_malignancy"
+- subject: "yp:entity_pth_level"
+  predicate: "yp:pred_does_not_correlate_with"
+  object: "yp:entity_current_osteoporosis_medication"
   literal: false
-- subject: "yp:entity_normocalcemic_primary_hyperparathyroidism"
-  predicate: "yp:pred_excluded_for_diagnosis_of"
+- subject: "yp:entity_fgf23_level"
+  predicate: "yp:pred_indicates_phpt_subtype"
+  object: "yp:entity_nphpt"
+  literal: false
+- subject: "yp:entity_fgf23_level"
+  predicate: "yp:pred_indicates_phpt_subtype"
+  object: "yp:entity_hphpt"
+  literal: false
+- subject: "yp:entity_fgf23_level"
+  predicate: "yp:pred_refers_to"
+  object: "fgf23_phpt_axis"
+  literal: true
+- subject: "yp:entity_fgf23_level"
+  predicate: "yp:pred_correlates_positive_with"
+  object: "yp:entity_pth_level"
+  literal: false
+- subject: "yp:entity_fgf23_level"
+  predicate: "yp:pred_correlates_negative_with"
+  object: "yp:entity_egfr"
+  literal: false
+- subject: "yp:entity_fgf23_level"
+  predicate: "yp:pred_correlates_negative_with"
+  object: "yp:entity_phosphate_level"
+  literal: false
+- subject: "yp:entity_fgf23_level"
+  predicate: "yp:pred_incremental_rise_pattern"
+  object: "yp:entity_nphpt_early_stage_concept"
+  literal: false
+- subject: "yp:entity_fgf23_level"
+  predicate: "yp:pred_fgf23_pth_positive_correlation"
+  object: "yp:entity_pth_level"
+  literal: false
+- subject: "yp:entity_fgf23_level"
+  predicate: "yp:pred_fgf23_egfr_negative_correlation"
+  object: "yp:entity_egfr"
+  literal: false
+- subject: "yp:entity_fgf23_level"
+  predicate: "yp:pred_fgf23_phosphate_negative_correlation"
+  object: "yp:entity_phosphate_level"
+  literal: false
+- subject: "yp:entity_fgf23_level"
+  predicate: "yp:pred_fgf23_spine_tscore_negative_correlation"
+  object: "yp:entity_bmd_t_score_spine"
+  literal: false
+- subject: "yp:entity_fgf23_level"
+  predicate: "yp:pred_no_significant_correlation_with"
+  object: "yp:entity_serum_calcium"
+  literal: false
+- subject: "yp:entity_fgf23_level"
+  predicate: "yp:pred_no_significant_correlation_with"
+  object: "yp:entity_vitamin_d_25oh"
+  literal: false
+- subject: "yp:entity_fgf23_level"
+  predicate: "yp:pred_no_significant_correlation_with"
+  object: "yp:entity_ctx_level"
+  literal: false
+- subject: "yp:entity_fgf23_level"
+  predicate: "yp:pred_no_significant_correlation_with"
+  object: "yp:entity_p1np_level"
+  literal: false
+- subject: "yp:entity_fgf23_level"
+  predicate: "yp:pred_measured_by"
+  object: "yp:entity_chemiluminescent_immunoassay_fgf23"
+  literal: false
+- subject: "yp:entity_fgf23_level"
+  predicate: "yp:pred_group_mean_nphpt_pg_ml"
+  object: "59.6"
+  literal: true
+  datatype: "yp:xsd:decimal"
+- subject: "yp:entity_fgf23_level"
+  predicate: "yp:pred_group_mean_hphpt_pg_ml"
+  object: "77"
+  literal: true
+  datatype: "yp:xsd:decimal"
+- subject: "yp:entity_fgf23_level"
+  predicate: "yp:pred_group_mean_control_pg_ml"
+  object: "47.9"
+  literal: true
+  datatype: "yp:xsd:decimal"
+- subject: "yp:entity_fgf23_level"
+  predicate: "yp:pred_reference_range_lower_pg_ml"
+  object: "23.2"
+  literal: true
+  datatype: "yp:xsd:decimal"
+- subject: "yp:entity_fgf23_level"
+  predicate: "yp:pred_reference_range_upper_pg_ml"
+  object: "95.4"
+  literal: true
+  datatype: "yp:xsd:decimal"
+- subject: "yp:entity_fgf23_level"
+  predicate: "yp:pred_assay_cv_percent_range"
+  object: "5.8_to_7.1"
+  literal: true
+- subject: "yp:entity_fgf23_level"
+  predicate: "yp:pred_assay_measuring_range_pg_ml"
+  object: "18.2_to_2687.6"
+  literal: true
+- subject: "yp:entity_fgf23_level"
+  predicate: "yp:pred_assay_specificity"
+  object: "100_percent_whole_molecule"
+  literal: true
+- subject: "yp:entity_fgf23_level"
+  predicate: "yp:pred_correlates_with"
+  object: "yp:entity_fgf23_spine_tscore_negative_correlation"
+  literal: false
+- subject: "yp:entity_fgf23_level"
+  predicate: "yp:pred_does_not_correlate_with"
+  object: "yp:entity_serum_calcium"
+  literal: false
+- subject: "yp:entity_fgf23_level"
+  predicate: "yp:pred_does_not_correlate_with"
+  object: "yp:entity_vitamin_d_25oh"
+  literal: false
+- subject: "yp:entity_fgf23_level"
+  predicate: "yp:pred_does_not_correlate_with"
+  object: "yp:entity_ctx_level"
+  literal: false
+- subject: "yp:entity_fgf23_level"
+  predicate: "yp:pred_does_not_correlate_with"
+  object: "yp:entity_p1np_level"
+  literal: false
+- subject: "yp:entity_fgf23_level"
+  predicate: "yp:pred_highest_in"
+  object: "yp:entity_hphpt_group"
+  literal: false
+- subject: "yp:entity_fgf23_level"
+  predicate: "yp:pred_lowest_in"
+  object: "yp:entity_npth_group"
+  literal: false
+- subject: "yp:entity_fgf23_level"
+  predicate: "yp:pred_intermediate_in"
+  object: "yp:entity_nphpt_group"
+  literal: false
+- subject: "yp:entity_fgf23_level"
+  predicate: "yp:pred_further_studies_needed_for"
+  object: "yp:entity_potential_usefulness_as_criterion_of_progression_and_severity_of_phpt"
+  literal: false
+- subject: "yp:entity_fgf23_level"
+  predicate: "yp:pred_never_previously_evaluated_in"
+  object: "yp:entity_nphpt_phenotype"
+  literal: false
+- subject: "yp:entity_fgf23_level"
+  predicate: "yp:pred_significantly_higher_than_controls_in"
+  object: "yp:entity_nphpt_patients"
+  literal: false
+- subject: "yp:entity_fgf23_level"
+  predicate: "yp:pred_significantly_higher_than_controls_in"
+  object: "yp:entity_hphpt_patients"
+  literal: false
+- subject: "yp:entity_fgf23_level"
+  predicate: "yp:pred_incremental_rise_between"
+  object: "nPTH_then_NPHPT_then_HPHPT"
+  literal: true
+- subject: "yp:entity_fgf23_level"
+  predicate: "yp:pred_changed_by"
+  object: "yp:entity_autonomous_pth_hypersecretion"
+  literal: false
+- subject: "yp:entity_fgf23_level"
+  predicate: "yp:pred_significant_role_confirmed_in"
+  object: "yp:entity_phpt_including_normocalcemic_form"
+  literal: false
+- subject: "yp:entity_fgf23_level"
+  predicate: "yp:pred_renal_function_major_predictive_factor_of"
+  object: "yp:entity_fgf23_level"
+  literal: false
+- subject: "yp:entity_fgf23_level"
+  predicate: "yp:pred_confirmed_significant_even_when"
+  object: "yp:entity_all_patients_normal_renal_function"
+  literal: false
+- subject: "yp:entity_fgf23_level"
+  predicate: "yp:pred_nphpt_patients_did_not_have"
   object: "yp:entity_secondary_hyperparathyroidism"
   literal: false
-- subject: "yp:entity_normocalcemic_primary_hyperparathyroidism"
-  predicate: "yp:pred_characterized_by_biomarker"
-  object: "yp:entity_parathyroid_hormone"
+- subject: "yp:entity_fgf23_level"
+  predicate: "yp:pred_superior_to"
+  object: "yp:entity_elisa_assay_used_in_previous_studies"
   literal: false
-- subject: "yp:entity_hypercalcemic_primary_hyperparathyroidism"
-  predicate: "yp:pred_characterized_by_biomarker"
-  object: "yp:entity_hypercalcemia"
+- subject: "yp:entity_fgf23_level"
+  predicate: "yp:pred_measures_with_100_percent_specificity"
+  object: "yp:entity_whole_fgf23_molecule_biologically_active"
   literal: false
-- subject: "yp:entity_hypercalcemic_primary_hyperparathyroidism"
-  predicate: "yp:pred_characterized_by_biomarker"
-  object: "yp:entity_parathyroid_hormone"
+- subject: "yp:entity_fgf23_level"
+  predicate: "yp:pred_further_studies_needed_to_confirm"
+  object: "yp:entity_potential_usefulness_as_criterion_of_progression_and_severity_of_phpt"
   literal: false
-- subject: "yp:entity_hypercalcemic_primary_hyperparathyroidism"
-  predicate: "yp:pred_characterized_by_biomarker"
-  object: "yp:entity_urine_calcium_creatinine_ratio"
-  literal: false
-- subject: "yp:entity_fibroblast_growth_factor_23"
-  predicate: "yp:pred_secreted_by"
-  object: "yp:entity_osteocyte_osteoblast"
-  literal: false
-- subject: "yp:entity_fibroblast_growth_factor_23"
-  predicate: "yp:pred_binds_to"
-  object: "yp:entity_fgfr1_klotho_complex"
-  literal: false
-- subject: "yp:entity_fibroblast_growth_factor_23"
-  predicate: "yp:pred_inhibits"
-  object: "yp:entity_one_alpha_hydroxylase"
-  literal: false
-- subject: "yp:entity_fibroblast_growth_factor_23"
-  predicate: "yp:pred_inhibits"
-  object: "yp:entity_calcitriol"
-  literal: false
-- subject: "yp:entity_fibroblast_growth_factor_23"
-  predicate: "yp:pred_upregulates"
-  object: "yp:entity_trpv5"
-  literal: false
-- subject: "yp:entity_fibroblast_growth_factor_23"
-  predicate: "yp:pred_positively_correlated_with"
-  object: "yp:entity_parathyroid_hormone"
-  literal: false
-- subject: "yp:entity_fibroblast_growth_factor_23"
-  predicate: "yp:pred_negatively_correlated_with"
-  object: "yp:entity_serum_phosphate"
-  literal: false
-- subject: "yp:entity_fibroblast_growth_factor_23"
-  predicate: "yp:pred_negatively_correlated_with"
-  object: "yp:entity_estimated_glomerular_filtration_rate"
-  literal: false
-- subject: "yp:entity_fibroblast_growth_factor_23"
-  predicate: "yp:pred_negatively_correlated_with"
-  object: "yp:entity_dxa_bone_densitometry"
-  literal: false
-- subject: "yp:entity_fibroblast_growth_factor_23"
-  predicate: "yp:pred_elevated_in"
-  object: "yp:entity_normocalcemic_primary_hyperparathyroidism"
-  literal: false
-- subject: "yp:entity_fibroblast_growth_factor_23"
-  predicate: "yp:pred_elevated_in"
-  object: "yp:entity_hypercalcemic_primary_hyperparathyroidism"
-  literal: false
-- subject: "yp:entity_fibroblast_growth_factor_23"
-  predicate: "yp:pred_elevated_in"
-  object: "yp:entity_hereditary_hypophosphatemic_rickets"
-  literal: false
-- subject: "yp:entity_fibroblast_growth_factor_23"
-  predicate: "yp:pred_elevated_in"
-  object: "yp:entity_tumor_induced_osteomalacia"
-  literal: false
-- subject: "yp:entity_fibroblast_growth_factor_23"
-  predicate: "yp:pred_risk_factor_for"
-  object: "yp:entity_fragility_fracture"
-  literal: false
-- subject: "yp:entity_fibroblast_growth_factor_23"
+- subject: "yp:entity_vitamin_d_25oh"
   predicate: "yp:pred_measured_by"
-  object: "yp:entity_chemiluminescent_immunoassay"
+  object: "yp:entity_adva_centaur_xp_system"
   literal: false
-- subject: "yp:entity_estimated_glomerular_filtration_rate"
-  predicate: "yp:pred_calculated_by"
-  object: "yp:entity_ckd_epi_equation"
+- subject: "yp:entity_hphpt"
+  predicate: "yp:pred_fgf23_positive_correlation_with_pth"
+  object: "yp:entity_fgf23_level"
   literal: false
-- subject: "yp:entity_parathyroidectomy"
-  predicate: "yp:pred_treats_condition"
+- subject: "yp:entity_hphpt"
+  predicate: "yp:pred_has_attribute"
+  object: "elevated_pth_elevated_calcium"
+  literal: true
+- subject: "yp:entity_hphpt"
+  predicate: "yp:pred_has_elevated_parameter"
+  object: "yp:entity_pth_level"
+  literal: false
+- subject: "yp:entity_hphpt"
+  predicate: "yp:pred_has_elevated_parameter"
+  object: "yp:entity_serum_calcium"
+  literal: false
+- subject: "yp:entity_nphpt"
+  predicate: "yp:pred_fgf23_positive_correlation_with_pth"
+  object: "yp:entity_fgf23_level"
+  literal: false
+- subject: "yp:entity_nphpt"
+  predicate: "yp:pred_has_attribute"
+  object: "elevated_pth_normal_calcium"
+  literal: true
+- subject: "yp:entity_nphpt"
+  predicate: "yp:pred_precedes"
+  object: "hphpt"
+  literal: true
+- subject: "yp:entity_nphpt"
+  predicate: "yp:pred_has_elevated_parameter"
+  object: "yp:entity_pth_level"
+  literal: false
+- subject: "yp:entity_nphpt"
+  predicate: "yp:pred_has_normal_parameter"
+  object: "yp:entity_serum_calcium"
+  literal: false
+- subject: "yp:entity_fgf23_phpt_axis"
+  predicate: "yp:pred_refers_to"
   object: "yp:entity_primary_hyperparathyroidism"
   literal: false
-- subject: "yp:entity_antiresorptive_therapy"
-  predicate: "yp:pred_treats_condition"
-  object: "yp:entity_osteoporosis"
+- subject: "yp:entity_nphpt_early_stage_concept"
+  predicate: "yp:pred_specialization_of"
+  object: "yp:entity_primary_hyperparathyroidism"
   literal: false
-- subject: "yp:entity_anabolic_bone_therapy"
-  predicate: "yp:pred_treats_condition"
-  object: "yp:entity_osteoporosis"
+- subject: "yp:entity_nphpt_early_stage_concept"
+  predicate: "yp:pred_depends_on"
+  object: "yp:entity_fgf23_incremental_rise_concept"
   literal: false
-- subject: "yp:entity_bisphosphonate"
-  predicate: "yp:pred_treats_condition"
-  object: "yp:entity_osteoporosis"
+- subject: "yp:entity_fgf23_pth_positive_correlation"
+  predicate: "yp:pred_observed_in_groups"
+  object: "hphpt_and_nphpt"
+  literal: true
+- subject: "yp:entity_fgf23_pth_positive_correlation"
+  predicate: "yp:pred_refers_to"
+  object: "yp:entity_fgf23_adaptive_vitamin_d_counteraction"
   literal: false
-- subject: "yp:entity_denosumab"
-  predicate: "yp:pred_treats_condition"
-  object: "yp:entity_osteoporosis"
+- subject: "yp:entity_fgf23_egfr_negative_correlation"
+  predicate: "yp:pred_observed_in_groups"
+  object: "all_three_groups_combined"
+  literal: true
+- subject: "yp:entity_fgf23_phosphate_negative_correlation"
+  predicate: "yp:pred_observed_in_groups"
+  object: "all_three_groups_combined"
+  literal: true
+- subject: "yp:entity_fgf23_spine_tscore_negative_correlation"
+  predicate: "yp:pred_observed_in_groups"
+  object: "all_three_groups_combined"
+  literal: true
+- subject: "yp:entity_fgf23_incremental_rise_concept"
+  predicate: "yp:pred_supports"
+  object: "yp:entity_nphpt_early_stage_concept"
   literal: false
-- subject: "yp:entity_teriparatide"
-  predicate: "yp:pred_treats_condition"
-  object: "yp:entity_osteoporosis"
+- subject: "yp:entity_fgf23_incremental_rise_concept"
+  predicate: "yp:pred_has_ordering"
+  object: "nPTH_lt_NPHPT_lt_HPHPT"
+  literal: true
+- subject: "yp:entity_fgf23_incremental_rise_concept"
+  predicate: "yp:pred_supports_concept"
+  object: "yp:entity_nphpt_represents_early_or_milder_form_of_classic_phpt"
   literal: false
-- subject: "yp:entity_romosozumab"
-  predicate: "yp:pred_treats_condition"
-  object: "yp:entity_osteoporosis"
+- subject: "yp:entity_fgf23_adaptive_vitamin_d_counteraction"
+  predicate: "yp:pred_explains"
+  object: "yp:entity_fgf23_pth_positive_correlation"
+  literal: false
+- subject: "yp:entity_fgf23_adaptive_vitamin_d_counteraction"
+  predicate: "yp:pred_independent_of"
+  object: "yp:entity_vitamin_d_25oh"
+  literal: false
+- subject: "yp:entity_fgf23_adaptive_vitamin_d_counteraction"
+  predicate: "yp:pred_counteracts"
+  object: "yp:entity_pth_induced_increase_in_active_vitamin_d_metabolite"
+  literal: false
+- subject: "yp:entity_fgf23_adaptive_vitamin_d_counteraction"
+  predicate: "yp:pred_property_of"
+  object: "yp:entity_fgf23_pth_positive_correlation"
+  literal: false
+- subject: "yp:entity_chemiluminescent_immunoassay_fgf23"
+  predicate: "yp:pred_measures_with_specificity"
+  object: "whole_fgf23_molecule"
+  literal: true
+- subject: "yp:entity_nphpt_heterogeneous_disease_concept"
+  predicate: "yp:pred_contains_component"
+  object: "yp:entity_partial_pth_resistance_hypothesis"
+  literal: false
+- subject: "yp:entity_nphpt_heterogeneous_disease_concept"
+  predicate: "yp:pred_contains_component"
+  object: "yp:entity_postmenopausal_estrogen_deficiency_hypothesis"
+  literal: false
+- subject: "yp:entity_nphpt_heterogeneous_disease_concept"
+  predicate: "yp:pred_contains_component"
+  object: "yp:entity_nphpt_early_stage_concept"
+  literal: false
+- subject: "yp:entity_free_25ohd_measurement_gap"
+  predicate: "yp:pred_refers_to"
+  object: "yp:entity_free_25ohd_measurement_gap"
+  literal: false
+- subject: "yp:entity_fgf23_severity_relationship_concept"
+  predicate: "yp:pred_suggests_usefulness_of"
+  object: "yp:entity_fgf23_level"
+  literal: false
+- subject: "yp:entity_fgf23_severity_relationship_concept"
+  predicate: "yp:pred_caused_by"
+  object: "yp:entity_autonomous_pth_hypersecretion"
+  literal: false
+- subject: "yp:entity_fgf23_severity_relationship_concept"
+  predicate: "yp:pred_amplitude_related_to"
+  object: "yp:entity_severity_of_phpt"
+  literal: false
+- subject: "yp:entity_fgf23_severity_relationship_concept"
+  predicate: "yp:pred_fgf23_severity_driven_by_pth_hypersecretion"
+  object: "yp:entity_autonomous_pth_hypersecretion_driver"
+  literal: false
+- subject: "yp:entity_fgf23_severity_relationship_concept"
+  predicate: "yp:pred_fgf23_severity_indicates_phpt_stage"
+  object: "yp:entity_nphpt_early_stage_concept"
+  literal: false
+- subject: "yp:entity_nphpt_fracture_prevalence_finding"
+  predicate: "yp:pred_negated_by"
+  object: "yp:entity_nphpt_distinct_entity_hypothesis"
+  literal: false
+- subject: "yp:entity_ionized_calcium_measurement_gap"
+  predicate: "yp:pred_refers_to"
+  object: "yp:entity_ionized_calcium_limitation"
+  literal: false
+- subject: "yp:entity_calcitriol_125dih2d_measurement_gap"
+  predicate: "yp:pred_refers_to"
+  object: "yp:entity_125dih2d_measurement_gap"
+  literal: false
+- subject: "yp:entity_control_group_osteoporosis_confounding"
+  predicate: "yp:pred_refers_to"
+  object: "yp:entity_control_group_osteoporosis_limitation"
+  literal: false
+- subject: "yp:entity_normal_renal_function_fgf23_strength"
+  predicate: "yp:pred_supports"
+  object: "yp:entity_fgf23_phpt_axis"
+  literal: false
+- subject: "yp:entity_vitamin_d_repletion_excludes_secondary_hpt_strength"
+  predicate: "yp:pred_negates"
+  object: "yp:entity_secondary_hyperparathyroidism_in_nphpt"
+  literal: false
+- subject: "yp:entity_chemiluminescent_assay_whole_fgf23_specificity_strength"
+  predicate: "yp:pred_uses_tool"
+  object: "yp:entity_chemiluminescent_immunoassay_fgf23"
+  literal: false
+- subject: "yp:entity_fgf23_progression_criterion_evidence_gap"
+  predicate: "yp:pred_fgf23_progression_criterion_requires_confirmation"
+  object: "yp:entity_fgf23_severity_relationship_concept"
   literal: false
