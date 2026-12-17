@@ -6,7 +6,7 @@
 # Source Copyright: © Endocrine Society 2020.
 # Source Attribution: Marian Schini, Richard M Jacques, Eleanor Oakes et al.. Normocalcemic Hyperparathyroidism: Study of its Prevalence and Natural History. The Journal of Clinical Endocrinology & Metabolism (2021). DOI: 10.1210/clinem/dgaa084. License: CC-BY-4.0
 # Modifications: Adapted and symbolized into structured YPipe KnowledgeModule artifacts from the upstream source (see ./NOTICE).
-# Extraction Model: internal (provider: Test extraction, extractor: v2.0.0)
+# Extraction Model: qwen4-35b-a3b (provider: alibaba-cloud, visionModel: gemini-4-neon-medium, extractor: v2.0.0)
 # License Details: Module: ./LICENSE, ./NOTICE, ./normocalcemic-hyperparathyroidism-prevalence-natural-history-e322178dac.provenance.ypipe, ./README.md, ./structureddetails.md | Repo root: ../LICENSE, ../NOTICE, ../LICENSES/CC-BY-4.0.txt
 # Acquisition Sources: https://pubmed.ncbi.nlm.nih.gov/32072184/ , https://pmc.ncbi.nlm.nih.gov/articles/PMC7069345/ , https://openalex.org/W3008087201 , https://eprints.whiterose.ac.uk/157483/3/dgaa084.pdf
 # yaml-language-server: $schema=https://ypipe.com/schema/knowledgemodule/triples.schema.json
@@ -23,1172 +23,1087 @@ packSchemaTypes:
 - "MedicalScholarlyArticle"
 - "MedicalStudy"
 prefixes:
-  atc: "http://www.whocc.no/atc_ddd_index/?code="
-  yago: "http://yago-knowledge.org/resource/"
-  dbr: "http://dbpedia.org/resource/"
-  rdf: "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
-  yp: "https://ypipe.iunera.com/ns/"
-  loinc: "https://loinc.org/"
-  skos: "http://www.w3.org/2004/02/skos/core#"
-  sctid: "http://snomed.info/id/"
-  dc: "http://purl.org/dc/terms/"
-  schema: "https://schema.org/"
-  rdfs: "http://www.w3.org/2000/01/rdf-schema#"
   owl: "http://www.w3.org/2002/07/owl#"
-  openalex: "https://openalex.org/"
-  icd10: "http://hl7.org/fhir/sid/icd-10/"
-  wd: "http://www.wikidata.org/entity/"
+  rdfs: "http://www.w3.org/2000/01/rdf-schema#"
+  schema: "https://schema.org/"
+  dc: "http://purl.org/dc/terms/"
+  sctid: "http://snomed.info/id/"
+  skos: "http://www.w3.org/2004/02/skos/core#"
+  loinc: "https://loinc.org/"
+  yp: "https://ypipe.iunera.com/ns/"
+  rdf: "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+  dbr: "http://dbpedia.org/resource/"
+  yago: "http://yago-knowledge.org/resource/"
+  atc: "http://www.whocc.no/atc_ddd_index/?code="
   mesh: "http://id.nlm.nih.gov/mesh/"
+  wd: "http://www.wikidata.org/entity/"
+  icd10: "http://hl7.org/fhir/sid/icd-10/"
+  openalex: "https://openalex.org/"
 entities:
-- id: "calcium_metabolism_disorder"
+- id: "nphpt"
   ontologyKind: "CLASS"
   schemaTypes:
   - "MedicalCondition"
-  prefLabel: "Calcium Metabolism Disorder"
+  - "DiseaseOrSyndrome"
+  prefLabel: "Normocalcemic Hyperparathyroidism"
   altLabels:
-  - "disorder of calcium metabolism"
-  - "calcium-PTH disorder"
-  disjointWith:
-  - "normal_calcium_pth_status"
-  definition: "Any biochemical or clinical disorder characterized by abnormal serum\
-    \ calcium and/or parathyroid hormone homeostasis."
-  uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "Table 1.: Different patient categories based on calcium metabolism\
-    \ disorders"
-  canonicalSymbol: "calcium_metabolism_disorder"
-  entityClasses:
-  - "biochemical_category"
-  - "calcium_metabolism_disorder"
-  codes:
-  - "sctid:71638002"
-- id: "normal_calcium_pth_status"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Normal Calcium-PTH Status"
-  altLabels:
-  - "normal calcium-PTH homeostasis"
-  - "control population"
-  disjointWith:
-  - "calcium_metabolism_disorder"
-  - "hyperparathyroid_hypercalcemia"
-  - "normocalcemic_hyperparathyroidism"
-  - "secondary_hyperparathyroidism"
-  - "hypoparathyroidism"
-  - "non_pth_hypercalcemia"
-  - "normocalcemic_hypoparathyroidism"
-  - "normoparathyroid_hypercalcemia"
-  - "normoparathyroid_hypocalcemia"
-  - "unclassified_abnormal_calcium_pth"
-  definition: "Biochemical status of individuals falling inside the bivariate Mahalanobis\
-    \ distance ellipse for adjusted calcium and PTH."
-  uplinksToCore: "finding"
-  evidenceQuote: "Normal: anyone inside the ellipse; the rest of the groups described\
-    \ were outside the ellipse."
-  canonicalSymbol: "normal_calcium_pth_status"
-  entityClasses:
-  - "biochemical_category"
-- id: "hyperparathyroidism"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Hyperparathyroidism"
-  altLabels:
-  - "HPT"
-  - "elevated PTH disorder"
-  broader: "calcium_metabolism_disorder"
-  subclassOf:
-  - "calcium_metabolism_disorder"
-  disjointWith:
-  - "hypoparathyroidism"
-  - "normocalcemic_hypoparathyroidism"
-  definition: "Endocrine disorder characterized by elevated parathyroid hormone secretion,\
-    \ encompassing primary, secondary, tertiary, and normocalcemic forms."
+  - "NPHPT"
+  - "normocalcemic primary hyperparathyroidism"
+  broader: "endocrine_disorder"
+  definition: "A condition characterized by persistently normal albumin-adjusted calcium\
+    \ levels and elevated PTH values after excluding secondary causes including vitamin\
+    \ D deficiency and chronic kidney disease."
   uplinksToCore: "schema:MedicalCondition"
   evidenceQuote: "Normocalcemic hyperparathyroidism (NPHPT) is characterized by persistently\
     \ normal calcium levels and elevated parathyroid hormone (PTH) values, after excluding\
     \ other causes of secondary hyperparathyroidism."
-  canonicalSymbol: "hyperparathyroidism"
+  canonicalSymbol: "nphpt"
   entityClasses:
-  - "calcium_metabolism_disorder"
-  - "parathyroid_disorder"
+  - "condition"
+  - "endocrine_disorder"
+  - "disease_classification"
   codes:
   - "mesh:D006961"
-  - "sctid:66999008"
-  - "icd10:E21.3"
   sameAs:
   - "wd:Q1344835"
-- id: "hyperparathyroid_hypercalcemia"
+- id: "phpt"
   ontologyKind: "CLASS"
   schemaTypes:
   - "MedicalCondition"
-  prefLabel: "Hyperparathyroid Hypercalcemia"
+  - "DiseaseOrSyndrome"
+  prefLabel: "Primary Hyperparathyroidism"
   altLabels:
-  - "HH"
-  - "hypercalcemic hyperparathyroidism"
-  broader: "hyperparathyroidism"
-  subclassOf:
-  - "hyperparathyroidism"
-  disjointWith:
-  - "normocalcemic_hyperparathyroidism"
-  - "secondary_hyperparathyroidism"
-  - "hypoparathyroidism"
-  - "non_pth_hypercalcemia"
-  - "normocalcemic_hypoparathyroidism"
-  - "normoparathyroid_hypercalcemia"
-  - "normoparathyroid_hypocalcemia"
-  - "normal_calcium_pth_status"
-  definition: "Outlier biochemical category defined by high adjusted calcium and high\
-    \ PTH, encompassing primary hyperparathyroidism (PHPT) and familial hypocalciuric\
-    \ hypercalcemia (FHH)."
+  - "PHPT"
+  broader: "endocrine_disorder"
+  definition: "A condition caused by excessive secretion of parathyroid hormone leading\
+    \ to hypercalcemia, typically from a parathyroid adenoma."
   uplinksToCore: "schema:MedicalCondition"
   evidenceQuote: "Hyperparathyroid hypercalcemia (HH) included patients with PHPT,\
     \ and familial hypocalciuric hypercalcemia (FHH) and was defined as anyone outside\
     \ the ellipse having high adjusted calcium and high PTH."
-  canonicalSymbol: "hyperparathyroid_hypercalcemia"
+  canonicalSymbol: "phpt"
   entityClasses:
-  - "biochemical_category"
-  - "parathyroid_disorder"
-- id: "primary_hyperparathyroidism"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Primary Hyperparathyroidism"
-  altLabels:
-  - "PHPT"
-  - "hypercalcemic PHPT"
-  - "asymptomatic PHPT"
-  broader: "hyperparathyroid_hypercalcemia"
-  subclassOf:
-  - "hyperparathyroid_hypercalcemia"
-  - "hyperparathyroidism"
-  disjointWith:
-  - "familial_hypocalciuric_hypercalcemia"
-  - "secondary_hyperparathyroidism"
-  - "hypoparathyroidism"
-  definition: "Autonomous parathyroid disorder characterized by consistently high\
-    \ adjusted calcium and elevated PTH after excluding FHH, renal transplant, and\
-    \ secondary causes."
-  uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "To include only patients with PHPT in this group, one or more of\
-    \ the following criteria were used: 24-hour urine calcium greater than 2.5 mmol/24\
-    \ h or fractional excretion greater than 0.02; or surgically proven PHPT (correction\
-    \ of high calcium after parathyroid surgery). This was performed to exclude FHH.\
-    \ At this point, all remaining patients in this group were defined as PHPT."
-  canonicalSymbol: "primary_hyperparathyroidism"
-  entityClasses:
-  - "confirmed_diagnosis"
-  - "parathyroid_disorder"
+  - "condition"
+  - "endocrine_disorder"
+  - "disease_classification"
   codes:
   - "mesh:D049950"
   - "sctid:36348003"
   - "icd10:E21.0"
   sameAs:
   - "wd:Q2919083"
-- id: "normocalcemic_hyperparathyroidism"
+- id: "intermittent_hypercalcemia"
   ontologyKind: "CLASS"
   schemaTypes:
+  - "Observation"
+  - "QuantitativeValue"
+  - "ClinicalPattern"
   - "MedicalCondition"
-  prefLabel: "Normocalcemic Hyperparathyroidism"
+  - "ClinicalFinding"
+  prefLabel: "Intermittent Hypercalcemia"
   altLabels:
-  - "NPHPT"
-  - "normocalcemic primary hyperparathyroidism"
-  broader: "hyperparathyroidism"
-  subclassOf:
-  - "hyperparathyroidism"
-  - "primary_hyperparathyroidism"
-  disjointWith:
-  - "secondary_hyperparathyroidism"
-  - "hypoparathyroidism"
-  - "non_pth_hypercalcemia"
-  - "normocalcemic_hypoparathyroidism"
-  - "normoparathyroid_hypercalcemia"
-  - "normoparathyroid_hypocalcemia"
-  - "normal_calcium_pth_status"
-  definition: "Parathyroid disorder characterized by normal albumin-adjusted calcium\
-    \ and elevated PTH on at least 2 consecutive occasions with 25(OH)D >= 50 nmol/L\
-    \ and eGFR >= 60 mL/min/1.73m2 after excluding secondary causes and confounding\
-    \ medications; proposed as a mild variant of PHPT."
+  - "episodic hypercalcemia"
+  - "variable hypercalcemia"
+  broader: "clinical_pattern"
+  definition: "Pattern of calcium elevation occurring episodically rather than persistently,\
+    \ observed in both NPHPT and PHPT patients and complicating monitoring and surgical\
+    \ decision-making."
   uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "NPHPT: normal adjusted calcium and high PTH, given that 25(OH)D\
-    \ >= 50 nmol/L and eGFR >= 60 ml/min/1.73 m2."
-  canonicalSymbol: "normocalcemic_hyperparathyroidism"
+  evidenceQuote: "Intermittent hypercalcemia occurred in 7 patients... Twelve patients\
+    \ had persistent hypercalcemia (70%), whereas the remaining 6 had intermittent\
+    \ hypercalcemia, a pattern also seen in patients with NPHPT."
+  canonicalSymbol: "intermittent_hypercalcemia"
   entityClasses:
-  - "biochemical_category"
-  - "confirmed_diagnosis"
-  - "parathyroid_disorder"
-- id: "familial_hypocalciuric_hypercalcemia"
+  - "clinical_pattern"
+  - "finding"
+  - "clinical_event"
+- id: "persistent_normocalcemia"
   ontologyKind: "CLASS"
   schemaTypes:
+  - "Observation"
+  - "QuantitativeValue"
+  - "ClinicalPattern"
   - "MedicalCondition"
-  prefLabel: "Familial Hypocalciuric Hypercalcemia"
+  - "ClinicalFinding"
+  prefLabel: "Persistent Normocalcemia"
   altLabels:
-  - "FHH"
-  broader: "hyperparathyroid_hypercalcemia"
-  subclassOf:
-  - "hyperparathyroid_hypercalcemia"
-  disjointWith:
-  - "primary_hyperparathyroidism"
-  definition: "Benign inherited disorder presenting with hyperparathyroid hypercalcemia\
-    \ and low urinary calcium excretion, excluded from PHPT by 24-hour urine calcium\
-    \ > 2.5 mmol/24h or fractional excretion > 0.02."
+  - "consistent normocalcemia"
+  - "sustained normal calcium"
+  - "consistently normal calcium"
+  broader: "clinical_pattern"
+  definition: "Pattern of consistently normal adjusted calcium throughout follow-up\
+    \ in patients with elevated PTH; rare finding occurring in only 4 of 11 NPHPT\
+    \ patients in this study."
   uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "Hyperparathyroid hypercalcemia (HH) included patients with PHPT,\
-    \ and familial hypocalciuric hypercalcemia (FHH) and was defined as anyone outside\
-    \ the ellipse having high adjusted calcium and high PTH."
-  canonicalSymbol: "familial_hypocalciuric_hypercalcemia"
+  evidenceQuote: "Only 4 patients had consistent normocalcemia throughout their follow-up."
+  canonicalSymbol: "persistent_normocalcemia"
   entityClasses:
-  - "parathyroid_disorder"
-  - "differential_diagnosis"
+  - "clinical_pattern"
+  - "finding"
+  - "clinical_event"
+- id: "serum_calcium_adjusted"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "QuantitativeValue"
+  prefLabel: "Albumin-Adjusted Serum Calcium"
+  altLabels:
+  - "adjusted calcium"
+  - "corrected calcium"
+  broader: "biomarker"
+  definition: "Serum calcium concentration corrected for albumin level using the formula:\
+    \ Adjusted Ca = Measured Ca + 0.02 × (40 - albumin g/L). Reference interval 2.20–\
+    2.60 mmol/L."
+  uplinksToCore: "dimension:concentration"
+  evidenceQuote: "The albumin-adjusted calcium was used for this study and was calculated\
+    \ using the following equation based on data from the local laboratory. The method\
+    \ by which the laboratory established its equation was based on a protocol published\
+    \ by Barth et al."
+  canonicalSymbol: "serum_calcium_adjusted"
+  entityClasses:
+  - "biomarker"
+  - "laboratory_measurement"
+  codes:
+  - "mesh:D002118"
+  - "sctid:259294005"
+- id: "pth_level"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "QuantitativeValue"
+  prefLabel: "Intact Parathyroid Hormone Level"
+  altLabels:
+  - "intact PTH"
+  - "PTH"
+  - "parathyroid hormone"
+  - "serum PTH"
+  broader: "biomarker"
+  definition: "Intact parathyroid hormone concentration measured by second-generation\
+    \ immunoassay. Reference interval 15–65 ng/L."
+  uplinksToCore: "dimension:concentration"
+  evidenceQuote: "Intact PTH (second generation) was measured using an immunoassay\
+    \ method by the Roche Cobas 8000 e602 (Roche Diagnostics GmbH). The interassay\
+    \ coefficient of variation (CV) measured in the laboratory is 2.2% to 3.2% at\
+    \ 34 ng/L, 1.6% to 1.7% at 94 ng/L, and 1.4% to 1.8% at 839 ng/L, and the reported\
+    \ reference interval is 15 to 65 ng/L (1.6-6.9 pmol/L)."
+  canonicalSymbol: "pth_level"
+  entityClasses:
+  - "biomarker"
+  - "laboratory_measurement"
+  codes:
+  - "mesh:D010281"
   sameAs:
-  - "wd:Q1395332"
+  - "wd:Q202476"
 - id: "secondary_hyperparathyroidism"
   ontologyKind: "CLASS"
   schemaTypes:
   - "MedicalCondition"
+  - "DiseaseOrSyndrome"
   prefLabel: "Secondary Hyperparathyroidism"
   altLabels:
-  - "SHPT"
-  broader: "hyperparathyroidism"
-  subclassOf:
-  - "hyperparathyroidism"
-  disjointWith:
-  - "normocalcemic_hyperparathyroidism"
-  - "primary_hyperparathyroidism"
-  - "hyperparathyroid_hypercalcemia"
-  - "hypoparathyroidism"
-  - "normal_calcium_pth_status"
-  definition: "Compensatory elevation of PTH defined by either low adjusted calcium\
-    \ with high PTH, or normal adjusted calcium with high PTH accompanied by 25(OH)D\
-    \ < 50 nmol/L, eGFR < 60 mL/min/1.73m2, or other secondary causes."
+  - "secondary HPT"
+  broader: "endocrine_disorder"
+  definition: "Compensatory elevation of PTH due to vitamin D deficiency or chronic\
+    \ kidney disease, which must be excluded before diagnosing primary hyperparathyroidism\
+    \ or NPHPT."
   uplinksToCore: "schema:MedicalCondition"
   evidenceQuote: "Secondary hyperparathyroidism: a) low adjusted calcium and high\
     \ PTH or, b) normal adjusted calcium and high PTH with 25(OH)D less than 50 nmol/L\
     \ or eGFR less than 60 mL/min/1.73 m2."
   canonicalSymbol: "secondary_hyperparathyroidism"
   entityClasses:
-  - "biochemical_category"
-  - "confirmed_diagnosis"
-  - "parathyroid_disorder"
+  - "condition"
+  - "endocrine_disorder"
   codes:
   - "mesh:D006962"
   - "icd10:E21.1"
   - "sctid:91478007"
   sameAs:
   - "wd:Q3622611"
-- id: "tertiary_hyperparathyroidism"
+- id: "nphpt_mild_phpt_hypothesis"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Tertiary Hyperparathyroidism"
+  - "Class"
+  - "ScientificHypothesis"
+  - "MedicalEntity"
+  prefLabel: "NPHPT as Mild Form of PHPT Hypothesis"
   altLabels:
-  - "THPT"
-  broader: "hyperparathyroidism"
-  subclassOf:
-  - "hyperparathyroidism"
-  - "secondary_hyperparathyroidism_cause"
-  disjointWith:
-  - "normocalcemic_hyperparathyroidism"
-  definition: "Autonomous hyperparathyroidism arising after prolonged secondary hyperparathyroidism\
-    \ such as following renal transplantation, serving as an exclusion criterion for\
-    \ NPHPT."
-  uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "S0567 | 72 | F | Excluded—tertiary hyperparathyroidism-renal transplant"
-  canonicalSymbol: "tertiary_hyperparathyroidism"
+  - "normocalcemic hyperparathyroidism is a mild form of primary hyperparathyroidism"
+  - "NPHPT variant of PHPT"
+  - "NPHPT variant of PHPT hypothesis"
+  broader: "hypothesis"
+  definition: "Hypothesis that normocalcemic hyperparathyroidism represents a mild\
+    \ form of primary hyperparathyroidism supported by similar calcium variability,\
+    \ similar underlying pathology, and PARAT consensus statement."
+  uplinksToCore: "schema:MedicalEntity"
+  evidenceQuote: "We believe that NPHPT is a variant of PHPT. This issue has been\
+    \ recently addressed by the first European Society of Endocrinology Workshop (PARAT)."
+  canonicalSymbol: "nphpt_mild_phpt_hypothesis"
   entityClasses:
-  - "parathyroid_disorder"
-  - "secondary_cause_medical_history"
-  codes:
-  - "icd10:E21"
-  - "sctid:78200003"
-  sameAs:
-  - "wd:Q7705271"
-- id: "hypoparathyroidism"
+  - "endocrine_disorder"
+  - "disease_classification"
+  - "hypothesis"
+  - "pathophysiological_concept"
+- id: "intermittent_hypercalcemia_in_nphpt"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Hypoparathyroidism"
+  - "Observation"
+  prefLabel: "Intermittent Hypercalcemia Pattern in NPHPT"
   altLabels:
-  - "hypocalcemic hypoparathyroidism"
-  broader: "calcium_metabolism_disorder"
-  subclassOf:
-  - "calcium_metabolism_disorder"
-  disjointWith:
-  - "hyperparathyroidism"
-  - "hyperparathyroid_hypercalcemia"
-  - "normocalcemic_hyperparathyroidism"
-  - "secondary_hyperparathyroidism"
-  - "normal_calcium_pth_status"
-  definition: "Outlier calcium metabolism disorder defined by low adjusted calcium\
-    \ and low PTH."
-  uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "Hypoparathyroidism: low adjusted calcium and low PTH."
-  canonicalSymbol: "hypoparathyroidism"
+  - "intermittent hypercalcemia episodes"
+  - "episodic hypercalcemia in NPHPT"
+  broader: "clinical_pattern"
+  definition: "The finding that most NPHPT patients exhibit intermittent episodes\
+    \ of hypercalcemia rather than persistent normocalcemia, mirroring the pattern\
+    \ seen in PHPT patients."
+  uplinksToCore: "schema:Observation"
+  evidenceQuote: "Patients with NPHPT usually have intermittent hypercalcemia as do\
+    \ PHPT patients"
+  canonicalSymbol: "intermittent_hypercalcemia_in_nphpt"
   entityClasses:
-  - "biochemical_category"
-  - "parathyroid_disorder"
-  codes:
-  - "mesh:D007011"
-  - "sctid:36976004"
-  - "icd10:E20.9"
-  sameAs:
-  - "wd:Q1586088"
-- id: "non_pth_hypercalcemia"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Non-PTH Hypercalcemia"
-  altLabels:
-  - "PTH-independent hypercalcemia"
-  broader: "calcium_metabolism_disorder"
-  subclassOf:
-  - "calcium_metabolism_disorder"
-  disjointWith:
-  - "hyperparathyroid_hypercalcemia"
-  - "normocalcemic_hyperparathyroidism"
-  - "normal_calcium_pth_status"
-  definition: "Outlier calcium metabolism disorder defined by high adjusted calcium\
-    \ and low PTH."
-  uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "Non-PTH hypercalcemia: high adjusted calcium and low PTH."
-  canonicalSymbol: "non_pth_hypercalcemia"
-  entityClasses:
-  - "biochemical_category"
-  - "calcium_metabolism_disorder"
-- id: "normocalcemic_hypoparathyroidism"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Normocalcemic Hypoparathyroidism"
-  altLabels:
-  - "NHYPO"
-  broader: "calcium_metabolism_disorder"
-  subclassOf:
-  - "calcium_metabolism_disorder"
-  disjointWith:
-  - "hyperparathyroidism"
-  - "normocalcemic_hyperparathyroidism"
-  - "hyperparathyroid_hypercalcemia"
-  - "normal_calcium_pth_status"
-  definition: "Outlier calcium metabolism disorder defined by normal adjusted calcium\
-    \ and low PTH."
-  uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "Normocalcemic hypoparathyroidism: normal adjusted calcium and low\
-    \ PTH."
-  canonicalSymbol: "normocalcemic_hypoparathyroidism"
-  entityClasses:
-  - "biochemical_category"
-  - "parathyroid_disorder"
-- id: "normoparathyroid_hypercalcemia"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Normoparathyroid Hypercalcemia"
-  altLabels:
-  - "hypercalcemia with normal PTH"
-  broader: "calcium_metabolism_disorder"
-  subclassOf:
-  - "calcium_metabolism_disorder"
-  disjointWith:
-  - "hyperparathyroid_hypercalcemia"
-  - "normocalcemic_hyperparathyroidism"
-  - "normal_calcium_pth_status"
-  definition: "Outlier calcium metabolism disorder defined by high adjusted calcium\
-    \ and normal PTH, previously described as potentially progressing to PHPT."
-  uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "Normoparathyroid hypercalcemia: high adjusted calcium and normal\
-    \ PTH."
-  canonicalSymbol: "normoparathyroid_hypercalcemia"
-  entityClasses:
-  - "biochemical_category"
-  - "calcium_metabolism_disorder"
-- id: "normoparathyroid_hypocalcemia"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Normoparathyroid Hypocalcemia"
-  altLabels:
-  - "hypocalcemia with normal PTH"
-  broader: "calcium_metabolism_disorder"
-  subclassOf:
-  - "calcium_metabolism_disorder"
-  disjointWith:
-  - "hyperparathyroid_hypercalcemia"
-  - "normocalcemic_hyperparathyroidism"
-  - "normal_calcium_pth_status"
-  definition: "Outlier calcium metabolism disorder defined by low adjusted calcium\
-    \ and normal PTH."
-  uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "Normoparathyroid hypocalcemia: low adjusted calcium and normal PTH."
-  canonicalSymbol: "normoparathyroid_hypocalcemia"
-  entityClasses:
-  - "biochemical_category"
-  - "calcium_metabolism_disorder"
-- id: "unclassified_abnormal_calcium_pth"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Unclassified Abnormal Calcium-PTH"
-  altLabels:
-  - "unidentified"
-  - "unclassified abnormal"
-  broader: "calcium_metabolism_disorder"
-  subclassOf:
-  - "calcium_metabolism_disorder"
-  disjointWith:
-  - "normal_calcium_pth_status"
-  definition: "Outlier biochemical category defined by normal adjusted calcium and\
-    \ normal PTH while lying outside the bivariate Mahalanobis distance ellipse."
-  uplinksToCore: "finding"
-  evidenceQuote: "Unidentified: normal adjusted calcium and normal PTH but being outside\
-    \ the ellipse."
-  canonicalSymbol: "unclassified_abnormal_calcium_pth"
-  entityClasses:
-  - "biochemical_category"
-  codes:
-  - "sctid:69910005"
-- id: "secondary_hyperparathyroidism_cause"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Secondary Hyperparathyroidism Cause"
-  altLabels:
-  - "secondary cause of hyperparathyroidism"
-  - "NPHPT exclusion condition"
-  definition: "Medical condition or physiological abnormality causing secondary elevation\
-    \ of PTH that must be excluded before diagnosing NPHPT."
-  uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "Normocalcemic hyperparathyroidism (NPHPT) is characterized by persistently\
-    \ normal calcium levels and elevated parathyroid hormone (PTH) values, after excluding\
-    \ other causes of secondary hyperparathyroidism."
-  canonicalSymbol: "secondary_hyperparathyroidism_cause"
-  entityClasses:
-  - "secondary_cause_medical_history"
-- id: "vitamin_d_deficiency"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Vitamin D Deficiency"
-  altLabels:
-  - "hypovitaminosis D"
-  - "low 25(OH)D"
-  broader: "secondary_hyperparathyroidism_cause"
-  subclassOf:
-  - "secondary_hyperparathyroidism_cause"
-  definition: "Deficiency of 25-hydroxyvitamin D (< 50 nmol/L per Royal Osteoporosis\
-    \ Society guidelines) causing secondary hyperparathyroidism and excluding NPHPT."
-  uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "The cutoff for normal vitamin D was 50 nmol/L according to the Royal\
-    \ Osteoporosis Society guidelines (13)."
-  canonicalSymbol: "vitamin_d_deficiency"
-  entityClasses:
-  - "secondary_cause_medical_history"
-  codes:
-  - "mesh:D014808"
-  - "icd10:E55"
-  - "sctid:34713006"
-  sameAs:
-  - "wd:Q4138762"
-- id: "chronic_kidney_disease"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Chronic Kidney Disease"
-  altLabels:
-  - "CKD"
-  - "renal insufficiency"
-  - "low eGFR"
-  broader: "secondary_hyperparathyroidism_cause"
-  subclassOf:
-  - "secondary_hyperparathyroidism_cause"
-  definition: "Impaired renal function defined by eGFR < 60 mL/min/1.73 m2 causing\
-    \ secondary hyperparathyroidism and excluding NPHPT."
-  uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "Secondary hyperparathyroidism: a) low adjusted calcium and high\
-    \ PTH or, b) normal adjusted calcium and high PTH with 25(OH)D less than 50 nmol/L\
-    \ or eGFR less than 60 mL/min/1.73 m2."
-  canonicalSymbol: "chronic_kidney_disease"
-  entityClasses:
-  - "secondary_cause_medical_history"
-  codes:
-  - "mesh:D051436"
-  - "sctid:709044004"
-  - "icd10:N18.9"
-  sameAs:
-  - "wd:Q736715"
-- id: "renal_calcium_loss"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Renal Calcium Loss"
-  altLabels:
-  - "hypercalciuria"
-  - "renal hypercalciuria"
-  broader: "secondary_hyperparathyroidism_cause"
-  subclassOf:
-  - "secondary_hyperparathyroidism_cause"
-  definition: "Excessive urinary calcium excretion defined as 24-hour urine calcium\
-    \ >= 6.25 mmol/24 h in women, >= 7.5 mmol/24 h in men, and/or >= 0.1 mmol/kg/24\
-    \ h, excluding NPHPT."
-  uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "Renal calcium loss was defined as having 24-hour urine calcium greater\
-    \ than or equal to 6.25 mmol/24 h for women or 7.5 mmol/24 h for men and/or 0.1\
-    \ mmol/kg/24 h or greater (14)."
-  canonicalSymbol: "renal_calcium_loss"
-  entityClasses:
-  - "secondary_cause_medical_history"
-  - "hypercalciuria_present"
-  codes:
-  - "sctid:71938000"
-  - "icd10:R82.994"
-  sameAs:
-  - "wd:Q2526358"
-- id: "renal_transplant"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalProcedure"
-  prefLabel: "Renal Transplant"
-  altLabels:
-  - "kidney transplant"
-  - "previous renal transplant"
-  broader: "secondary_hyperparathyroidism_cause"
-  subclassOf:
-  - "secondary_hyperparathyroidism_cause"
-  definition: "History of kidney transplantation, an exclusion criterion for both\
-    \ NPHPT and PHPT cohorts due to potential tertiary or secondary hyperparathyroidism."
-  uplinksToCore: "schema:MedicalProcedure"
-  evidenceQuote: "An evaluation of their medical files excluded patients with other\
-    \ diseases such as renal transplant."
-  canonicalSymbol: "renal_transplant"
-  entityClasses:
-  - "secondary_cause_medical_history"
-  codes:
-  - "sctid:149586006"
-- id: "pseudohypoparathyroidism"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Pseudohypoparathyroidism"
-  altLabels:
-  - "treated pseudohypoparathyroidism"
-  broader: "secondary_hyperparathyroidism_cause"
-  subclassOf:
-  - "secondary_hyperparathyroidism_cause"
-  definition: "End-organ PTH resistance disorder causing elevated PTH, excluded during\
-    \ NPHPT medical record review."
-  uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "S0449 | 65 | F | Excluded—treated pseudohypoparathyroidism"
-  canonicalSymbol: "pseudohypoparathyroidism"
-  entityClasses:
-  - "secondary_cause_medical_history"
-  codes:
-  - "sctid:58976002"
-  - "icd10:E20.1"
-- id: "crohn_disease"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Crohn Disease"
-  altLabels:
-  - "Crohn's disease"
-  - "gastrointestinal malabsorption"
-  - "calcium malabsorption"
-  broader: "secondary_hyperparathyroidism_cause"
-  subclassOf:
-  - "secondary_hyperparathyroidism_cause"
-  definition: "Inflammatory bowel disease causing gastrointestinal calcium malabsorption\
-    \ and secondary hyperparathyroidism, excluding NPHPT."
-  uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "S2654 | 88 | F | Excluded—Crohn— bisphosphonates—furosemide"
-  canonicalSymbol: "crohn_disease"
-  entityClasses:
-  - "secondary_cause_medical_history"
-  codes:
-  - "sctid:34000006"
-- id: "secondary_osteoporosis"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Secondary Osteoporosis"
-  altLabels:
-  - "osteoporosis workup"
-  definition: "Osteoporosis secondary to an underlying metabolic or endocrine cause,\
-    \ evaluated by laboratory workup in patients with low BMD for age, vertebral fracture,\
-    \ or unexplained bone loss."
-  uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "a laboratory workup for secondary osteoporosis was performed in\
-    \ patients having any of the following findings: low BMD for age (Z score < -2.0),\
-    \ vertebral fracture, or unexplained bone loss since the previous scan."
-  canonicalSymbol: "secondary_osteoporosis"
-  entityClasses:
-  - "clinical_indication"
-  codes:
-  - "sctid:703264005"
-- id: "vertebral_fracture"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Vertebral Fracture"
-  altLabels:
-  - "spinal fracture"
-  definition: "Clinical or radiographic fracture of a vertebra serving as an indication\
-    \ for secondary osteoporosis laboratory evaluation."
-  uplinksToCore: "finding"
-  evidenceQuote: "a laboratory workup for secondary osteoporosis was performed in\
-    \ patients having any of the following findings: low BMD for age (Z score < -2.0),\
-    \ vertebral fracture, or unexplained bone loss since the previous scan."
-  canonicalSymbol: "vertebral_fracture"
-  entityClasses:
-  - "clinical_finding"
-- id: "parathyroid_adenoma"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Parathyroid Adenoma"
-  altLabels:
-  - "parathyroid tumor"
-  - "multiglandular parathyroid disease"
-  definition: "Benign parathyroid gland neoplasm underlying PHPT and NPHPT, with lower\
-    \ average adenoma weight reported in NPHPT than in PHPT."
-  uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "Most studies report that the average adenoma weight was lower in\
-    \ the NPHPT group compared to the PHPT group of patients (31, 35, 38)."
-  canonicalSymbol: "parathyroid_adenoma"
-  entityClasses:
-  - "pathology"
-  codes:
-  - "icd10:D35.1"
-  - "sctid:128474007"
-  sameAs:
-  - "wd:Q4057495"
-- id: "confounding_medication"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "DrugClass"
-  prefLabel: "Confounding Medication"
-  altLabels:
-  - "calcium-altering medication"
-  - "PTH-elevating medication"
-  definition: "Pharmacological agent known to alter serum calcium or elevate PTH and\
-    \ cause secondary hyperparathyroidism, excluding a diagnosis of NPHPT."
-  uplinksToCore: "schema:Drug"
-  evidenceQuote: "Did not exclude patients on medications known to cause secondary\
-    \ hyperparathyroidism."
-  canonicalSymbol: "confounding_medication"
-  entityClasses:
-  - "confounding_medication_use"
-- id: "bisphosphonate"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "DrugClass"
-  prefLabel: "Bisphosphonate"
-  altLabels:
-  - "bisphosphonates"
-  - "antiresorptive agent"
-  broader: "confounding_medication"
-  subclassOf:
-  - "confounding_medication"
-  definition: "Antiresorptive bone drug class that can elevate PTH and excludes patients\
-    \ from NPHPT diagnosis."
-  uplinksToCore: "schema:Drug"
-  evidenceQuote: "S0696 | 75 | F | Excluded—bisphosphonates"
-  canonicalSymbol: "bisphosphonate"
-  entityClasses:
-  - "confounding_medication_use"
-- id: "anticonvulsant"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "DrugClass"
-  prefLabel: "Anticonvulsant"
-  altLabels:
-  - "anticonvulsants"
-  - "antiepileptic drug"
-  - "phenytoin"
-  broader: "confounding_medication"
-  subclassOf:
-  - "confounding_medication"
-  definition: "Antiepileptic drug class that interferes with vitamin D and calcium\
-    \ metabolism and excludes NPHPT."
-  uplinksToCore: "schema:Drug"
-  evidenceQuote: "S0189 | 65 | F | Excluded—anticonvulsants"
-  canonicalSymbol: "anticonvulsant"
-  entityClasses:
-  - "confounding_medication_use"
-- id: "loop_diuretic"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "DrugClass"
-  prefLabel: "Loop Diuretic"
-  altLabels:
-  - "loop diuretics"
-  broader: "confounding_medication"
-  subclassOf:
-  - "confounding_medication"
-  definition: "Diuretic class promoting renal calcium excretion and secondary PTH\
-    \ elevation, excluding NPHPT."
-  uplinksToCore: "schema:Drug"
-  evidenceQuote: "No treatments with thiazide and loop diuretics, phenytoin, lithium,\
-    \ glucocorticoids, or oral contraceptives during study"
-  canonicalSymbol: "loop_diuretic"
-  entityClasses:
-  - "confounding_medication_use"
-- id: "furosemide"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "Drug"
-  prefLabel: "Furosemide"
-  altLabels:
-  - "frusemide"
-  broader: "loop_diuretic"
-  subclassOf:
-  - "loop_diuretic"
-  - "confounding_medication"
-  definition: "Loop diuretic agent that increases urinary calcium loss and was an\
-    \ explicit exclusion criterion in the NPHPT cohort."
-  uplinksToCore: "schema:Drug"
-  evidenceQuote: "S5408 | 82 | F | Excluded—furosemide"
-  canonicalSymbol: "furosemide"
-  entityClasses:
-  - "confounding_medication_use"
-- id: "thiazide_diuretic"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "DrugClass"
-  prefLabel: "Thiazide Diuretic"
-  altLabels:
-  - "thiazides"
-  - "thiazide diuretics"
-  broader: "confounding_medication"
-  subclassOf:
-  - "confounding_medication"
-  definition: "Diuretic class reducing renal calcium excretion and confounding serum\
-    \ calcium and PTH interpretation in NPHPT screening."
-  uplinksToCore: "schema:Drug"
-  evidenceQuote: "Excluded renal insufficiency (GFR < 60 mL/min), 25(OH)D <= 20 ng/mL,\
-    \ thiazide, or lithium use"
-  canonicalSymbol: "thiazide_diuretic"
-  entityClasses:
-  - "confounding_medication_use"
-- id: "lithium"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "Drug"
-  prefLabel: "Lithium"
-  altLabels:
-  - "lithium carbonate"
-  broader: "confounding_medication"
-  subclassOf:
-  - "confounding_medication"
-  definition: "Mood-stabilizing agent known to alter parathyroid calcium-sensing and\
-    \ elevate PTH, excluding NPHPT."
-  uplinksToCore: "schema:Drug"
-  evidenceQuote: "Excluded renal insufficiency (GFR < 60 mL/min), 25(OH)D <= 20 ng/mL,\
-    \ thiazide, or lithium use"
-  canonicalSymbol: "lithium"
-  entityClasses:
-  - "confounding_medication_use"
-- id: "biomarker"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalTest"
-  prefLabel: "Biomarker"
-  altLabels:
-  - "laboratory analyte"
-  - "biochemical marker"
-  definition: "Quantitative laboratory or densitometric measurement used to classify\
-    \ calcium metabolism disorders and monitor disease progression."
-  uplinksToCore: "schema:MedicalTest"
-  evidenceQuote: "Patients were included in the database if they had a laboratory\
-    \ evaluation, including calcium and PTH, performed within 28 days of their scan."
-  canonicalSymbol: "biomarker"
-  entityClasses:
-  - "biomarker"
-  codes:
-  - "mesh:D015415"
-- id: "parathyroid_hormone"
+  - "clinical_pattern"
+  - "finding"
+- id: "vitamin_d_25oh"
   ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
-  - "MedicalTest"
-  - "Substance"
-  prefLabel: "Parathyroid Hormone"
+  - "QuantitativeValue"
+  prefLabel: "25-Hydroxyvitamin D"
+  altLabels:
+  - "25(OH)D"
+  - "serum vitamin D"
+  - "calcifediol"
+  broader: "biomarker"
+  definition: "Serum 25-hydroxyvitamin D concentration. Threshold for sufficiency\
+    \ ≥50 nmol/L per Royal Osteoporosis Society guidelines."
+  uplinksToCore: "schema:QuantitativeValue"
+  evidenceQuote: "25-hydroxyvitamin D (25(OH)D) was measured using the IDS-iSYS automated\
+    \ immunoassays (Immunodiagnostic Systems) until May 2013. The assay then changed\
+    \ to competitive binding protein and was performed by Roche modular analytics\
+    \ Cobas E170 (Roche)."
+  canonicalSymbol: "vitamin_d_25oh"
+  entityClasses:
+  - "biomarker"
+  - "laboratory_measurement"
+  codes:
+  - "sctid:707053000"
+  sameAs:
+  - "wd:Q141504366"
+- id: "egfr_ckd_epi"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "QuantitativeValue"
+  prefLabel: "Estimated Glomerular Filtration Rate (CKD-EPI)"
+  altLabels:
+  - "eGFR"
+  - "CKD-EPI eGFR"
+  broader: "biomarker"
+  definition: "Estimated glomerular filtration rate calculated using CKD-EPI equation\
+    \ (from August 2015) or MDRD equation (before August 2015), incorporating serum\
+    \ creatinine, age, and sex."
+  uplinksToCore: "schema:QuantitativeValue"
+  evidenceQuote: "The equation used to calculate eGFR was the Modification of Diet\
+    \ in Renal Disease Study equation... This equation changed in August 2015; the\
+    \ Chronic Kidney Disease Epidemiology Collaboration (CKD-EPI) equation has been\
+    \ in use since then."
+  canonicalSymbol: "egfr"
+  entityClasses:
+  - "biomarker"
+  - "clinical_formula"
+  sameAs:
+  - "wd:Q424401"
+- id: "index_day"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "Event"
+  - "NamedDay"
+  prefLabel: "Index Day"
+  altLabels:
+  - "baseline date"
+  - "reference date"
+  - "BMD scan date"
+  broader: "temporal_reference"
+  definition: "The day of initial laboratory investigations (calcium and PTH) performed\
+    \ within 28 days of the bone mineral density scan, serving as the reference point\
+    \ for all longitudinal follow-up measurements."
+  uplinksToCore: "schema:Event"
+  evidenceQuote: "The day of the laboratory investigations was defined to be the index\
+    \ day."
+  canonicalSymbol: "index_day"
+  entityClasses:
+  - "clinical_event"
+  - "temporal_reference"
+- id: "metabolic_bone_centre"
+  ontologyKind: "INDIVIDUAL"
+  schemaTypes:
+  - "Hospital"
+  - "MedicalOrganization"
+  prefLabel: "Metabolic Bone Centre Sheffield"
+  altLabels:
+  - "MBC"
+  - "Sheffield Teaching Hospitals MBC"
+  - "Sheffield Teaching Hospitals Metabolic Bone Centre"
+  broader: "healthcare_facility"
+  definition: "The metabolic bone referral center at Sheffield Teaching Hospitals\
+    \ NHS Foundation Trust, United Kingdom, where this retrospective study was conducted,\
+    \ evaluating approximately 650 patients per month."
+  uplinksToCore: "schema:Hospital"
+  evidenceQuote: "This work was performed at the Metabolic Bone Centre (MBC) at Sheffield\
+    \ Teaching Hospitals National Health Service Foundation Trust (STH NHS FT) in\
+    \ the United Kingdom."
+  canonicalSymbol: "metabolic_bone_centre"
+  entityClasses:
+  - "healthcare_facility"
+  - "referral_center"
+  sameAs:
+  - "wd:Q12859063"
+- id: "dxa_scanner_hologic"
+  ontologyKind: "INDIVIDUAL"
+  schemaTypes:
+  - "Device"
+  - "MedicalDevice"
+  prefLabel: "Hologic DXA Scanner"
+  altLabels:
+  - "DXA scanner"
+  - "dual-energy X-ray absorptiometry scanner"
+  - "Hologic Discovery A"
+  - "Hologic QDR4500A"
+  - "Hologic Delphi C"
+  - "Hologic Horizon A"
+  - "Hologic Discovery SL"
+  broader: "medical_device"
+  definition: "Three Hologic dual-energy X-ray absorptiometry scanners used at the\
+    \ Metabolic Bone Centre for BMD measurement of lumbar spine and proximal femur,\
+    \ cross-calibrated at installation, with LSC of 4.5%."
+  uplinksToCore: "schema:Device"
+  evidenceQuote: "BMD was performed using dual-energy X-ray absorptiometry (DXA) of\
+    \ the lumbar spine and the proximal femur in posteroanterior projection. At the\
+    \ time of the study, there were 3 Hologic DXA scanners within the center."
+  canonicalSymbol: "dxa_scanner_hologic"
+  entityClasses:
+  - "medical_device"
+  - "imaging_equipment"
+- id: "egfr"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "QuantitativeValue"
+  prefLabel: "Estimated Glomerular Filtration Rate"
+  altLabels:
+  - "eGFR"
+  broader: "biomarker"
+  definition: "Estimated glomerular filtration rate calculated using MDRD or CKD-EPI\
+    \ equations. Normal threshold ≥60 mL/min/1.73m²."
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "egfr"
+  entityClasses:
+  - "biomarker"
+  - "laboratory_measurement"
+  sameAs:
+  - "wd:Q424401"
+- id: "mahalanobis_distance_classification"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "ClinicalFormula"
+  - "Thing"
+  - "StatisticalMethod"
+  prefLabel: "Mahalanobis Distance Classification Method"
+  altLabels:
+  - "bivariate statistical approach"
+  - "Mahalanobis distance method"
+  - "multivariate outlier detection"
+  - "Mahalanobis ellipse method"
+  broader: "statistical_method"
+  definition: "A multivariate statistical approach using Mahalanobis distance to define\
+    \ an ellipse boundary separating 'normal' individuals from outliers in bivariate\
+    \ adjusted calcium and PTH space, with outlier threshold MD² > χ²₂,₀.₉₇₅ = 7.378."
+  uplinksToCore: "schema:Thing"
+  evidenceQuote: "Mahalanobis distance is a multidimensional generalization of the\
+    \ concept of measuring the number of SDs away an observation is from the mean\
+    \ of a distribution."
+  canonicalSymbol: "mahalanobis_distance_classification"
+  entityClasses:
+  - "clinical_formula"
+  - "statistical_method"
+  - "clinical_classification_boundary"
+- id: "chi_squared_outlier_threshold"
+  ontologyKind: "UNIT"
+  schemaTypes:
+  - "QuantitativeValue"
+  prefLabel: "Chi-Squared Outlier Threshold (MD² > 7.378)"
+  altLabels:
+  - "MD squared threshold"
+  - "outlier cutoff"
+  - "Mahalanobis outlier cutoff"
+  broader: "statistical_threshold"
+  definition: "The 97.5th percentile of the chi-squared distribution with 2 degrees\
+    \ of freedom (χ²₂,₀.₉₇₅ = 7.378), used as the cutoff for classifying observations\
+    \ as outliers in the Mahalanobis distance method."
+  uplinksToCore: "verdict"
+  evidenceQuote: "Observations are considered outliers if MD2 > Χ 22;0.975 = 7.378\
+    \ (97.5th percentile of chi-squared distribution with 2 degrees of freedom)."
+  canonicalSymbol: "chi_squared_outlier_threshold"
+  entityClasses:
+  - "clinical_formula"
+  - "statistical_threshold"
+- id: "log10_transformation_ca_pth"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "ClinicalFormula"
+  - "StatisticalMethod"
+  prefLabel: "Log10 Transformation of Calcium and PTH"
+  altLabels:
+  - "log transformation"
+  - "logarithmic transformation"
+  - "log-transformed correlation analysis"
+  broader: "statistical_method"
+  definition: "A log10 transformation applied to adjusted calcium and PTH variables\
+    \ before correlation analysis, following a previously published approach for evaluating\
+    \ NPHPT prevalence."
+  uplinksToCore: "verdict"
+  evidenceQuote: "The correlation analysis of adjusted calcium and PTH was performed\
+    \ based on a log10 transformation of the 2 variables."
+  canonicalSymbol: "log10_transformation_ca_pth"
+  entityClasses:
+  - "clinical_formula"
+  - "statistical_method"
+- id: "within_subject_variability_anova"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "ClinicalFormula"
+  - "StatisticalMethod"
+  prefLabel: "Within-Subject Variability ANOVA Method"
+  altLabels:
+  - "pooled within-subject SD"
+  - "ANOVA variability method"
+  - "pooled within-subject SD calculation"
+  broader: "statistical_method"
+  definition: "An ANOVA-based method to calculate within-subject variance and pooled\
+    \ SD for comparing calcium variability across groups, accommodating participants\
+    \ with different numbers of observations."
+  uplinksToCore: "finding"
+  evidenceQuote: "The ANOVA method was used to calculate the within-subject variance\
+    \ because this method addresses the case of participants having different numbers\
+    \ of observations."
+  canonicalSymbol: "within_subject_variability_anova"
+  entityClasses:
+  - "clinical_formula"
+  - "statistical_method"
+- id: "mixed_linear_model_followup"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "ClinicalFormula"
+  - "StatisticalMethod"
+  prefLabel: "Mixed Linear Model for Follow-Up Analysis"
+  altLabels:
+  - "mixed effects model"
+  - "random-fixed effects model"
+  - "random-effects model for longitudinal comparison"
+  broader: "statistical_method"
+  definition: "A mixed linear model used to compare overall measurements of PTH and\
+    \ adjusted calcium from follow-up, modeling individual variability as a random\
+    \ effect and between-group differences as a fixed effect."
+  uplinksToCore: "finding"
+  evidenceQuote: "For the comparison of the overall measurements of PTH and adjusted\
+    \ calcium resulting from follow-up, we used a mixed linear model. Individual variability\
+    \ was modeled using a random effect and the difference between groups was estimated\
+    \ using a fixed effect."
+  canonicalSymbol: "mixed_linear_model_followup"
+  entityClasses:
+  - "clinical_formula"
+  - "statistical_method"
+- id: "mann_whitney_urine_calcium_test"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "ClinicalFormula"
+  - "StatisticalMethod"
+  prefLabel: "Mann-Whitney Test for Urine Calcium Comparison"
+  altLabels:
+  - "Mann-Whitney U test"
+  broader: "statistical_method"
+  definition: "The Mann-Whitney U test used to compare 24-hour urine calcium between\
+    \ the NPHPT and PHPT groups (mean 4.25 vs 7.51 mmol/24h, P=0.063, not significant)."
+  uplinksToCore: "finding"
+  evidenceQuote: "The Mann-Whitney test was used to compare the 24-hour urine calcium\
+    \ between the NPHPT and PHPT groups."
+  canonicalSymbol: "mann_whitney_urine_calcium_test"
+  entityClasses:
+  - "clinical_formula"
+  - "statistical_method"
+- id: "r_studio_software"
+  ontologyKind: "INDIVIDUAL"
+  schemaTypes:
+  - "SoftwareApplication"
+  prefLabel: "RStudio Statistical Software"
+  altLabels:
+  - "R studio"
+  - "RStudio"
+  broader: "software_tool"
+  definition: "RStudio statistical software version 1.1.442 (RStudio, Inc) used to\
+    \ perform all statistical analyses in this study."
+  uplinksToCore: "finding"
+  evidenceQuote: "The statistical analyses have been performed using R studio statistical\
+    \ software, version 1.1.442 (RStudio, Inc)."
+  canonicalSymbol: "r_studio_software"
+  entityClasses:
+  - "medical_device"
+  - "software_tool"
+- id: "ellipse_normal_boundary"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "ClinicalClassificationBoundary"
+  prefLabel: "Mahalanobis Ellipse Normal Boundary"
+  altLabels:
+  - "normal ellipse"
+  - "bivariate ellipse boundary"
+  - "normal ellipse boundary"
+  broader: "clinical_classification_boundary"
+  definition: "The elliptical boundary formed using Mahalanobis distance in bivariate\
+    \ adjusted calcium and PTH space, separating 5574 'normal' patients (inside) from\
+    \ outliers (outside) in the study population of 6280."
+  uplinksToCore: "verdict"
+  evidenceQuote: "According to this method, participants were identified as 'normal'\
+    \ if they were inside the ellipse and 'abnormal' if they were outside."
+  canonicalSymbol: "ellipse_normal_boundary"
+  entityClasses:
+  - "clinical_classification_boundary"
+  - "statistical_method"
+- id: "ten_category_biochemical_classification"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "Class"
+  - "MedicalClassificationSystem"
+  - "ClinicalClassificationSystem"
+  prefLabel: "Ten Category Biochemical Classification System"
+  altLabels:
+  - "10-category system"
+  - "biochemical patient categories"
+  - "10-category patient classification"
+  - "10-category calcium metabolism classification"
+  broader: "disease_classification"
+  definition: "A classification system dividing patients into 10 categories (normal,\
+    \ HH, hypoparathyroidism, secondary HPT, non-PTH hypercalcemia, NPHPT, NHYPO,\
+    \ normoparathyroid hypercalcemia, normoparathyroid hypocalcemia, unclassified\
+    \ abnormal) based on Mahalanobis ellipse membership and laboratory reference intervals\
+    \ for adjusted calcium and PTH."
+  uplinksToCore: "schema:MedicalClassificationSystem"
+  evidenceQuote: "Patients were divided into 10 categories based on their laboratory\
+    \ intervals for adjusted calcium and PTH."
+  canonicalSymbol: "ten_category_biochemical_classification"
+  entityClasses:
+  - "disease_classification"
+  - "clinical_classification_system"
+- id: "renal_calcium_loss_threshold"
+  ontologyKind: "UNIT"
+  schemaTypes:
+  - "QuantitativeValue"
+  prefLabel: "Renal Calcium Loss Threshold"
+  altLabels:
+  - "significant hypercalciuria"
+  - "hypercalciuria cutoff"
+  broader: "statistical_threshold"
+  definition: "Threshold defining renal calcium loss: 24-hour urine calcium ≥6.25\
+    \ mmol/24h for women or ≥7.5 mmol/24h for men, and/or ≥0.1 mmol/kg/24h."
+  uplinksToCore: "dimension:concentration"
+  evidenceQuote: "Renal calcium loss was defined as having 24-hour urine calcium greater\
+    \ than or equal to 6.25 mmol/24 h for women or 7.5 mmol/24 h for men and/or 0.1\
+    \ mmol/kg/24 h or greater."
+  canonicalSymbol: "renal_calcium_loss_threshold"
+  entityClasses:
+  - "biomarker"
+  - "laboratory_measurement"
+  - "statistical_threshold"
+- id: "fhh_exclusion_criteria"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "QuantitativeValue"
+  - "ClinicalCriterion"
+  prefLabel: "FHH Exclusion Criteria"
+  altLabels:
+  - "familial hypocalciuric hypercalcemia rule-out"
+  - "familial hypocalciuric hypercalcemia exclusion"
+  broader: "clinical_classification_boundary"
+  definition: "Criteria to exclude FHH from PHPT diagnosis: 24-hour urine calcium\
+    \ >2.5 mmol/24h or fractional excretion >0.02, or surgically proven PHPT with\
+    \ correction of hypercalcemia after parathyroidectomy."
+  uplinksToCore: "schema:MedicalEntity"
+  evidenceQuote: "To include only patients with PHPT in this group, one or more of\
+    \ the following criteria were used: 24-hour urine calcium greater than 2.5 mmol/24\
+    \ h or fractional excretion greater than 0.02; or surgically proven PHPT."
+  canonicalSymbol: "fhh_exclusion_criteria"
+  entityClasses:
+  - "clinical_classification_boundary"
+- id: "serum_calcium_adjusted_entity"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "QuantitativeValue"
+  prefLabel: "Albumin-Adjusted Serum Calcium"
+  altLabels:
+  - "adjusted calcium"
+  - "corrected calcium"
+  broader: "biomarker"
+  definition: "Serum calcium concentration corrected for albumin level using the formula\
+    \ Adjusted Ca = Measured Ca + 0.02 × (40 − albumin g/L), with reference interval\
+    \ 2.20–2.60 mmol/L."
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "serum_calcium_adjusted"
+  entityClasses:
+  - "biomarker"
+  - "laboratory_measurement"
+  codes:
+  - "mesh:D002118"
+  - "sctid:259294005"
+- id: "pth_level_entity"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "QuantitativeValue"
+  prefLabel: "Intact Parathyroid Hormone Level"
   altLabels:
   - "PTH"
   - "intact PTH"
-  - "second-generation intact PTH"
   broader: "biomarker"
-  subclassOf:
-  - "biomarker"
-  definition: "Second-generation intact parathyroid hormone measured by immunoassay\
-    \ with laboratory reference interval 15 to 65 ng/L (1.6-6.9 pmol/L)."
-  uplinksToCore: "dimension:concentration"
-  evidenceQuote: "Intact PTH (second generation) was measured using an immunoassay\
-    \ method by the Roche Cobas 8000 e602 (Roche Diagnostics GmbH). ... and the reported\
-    \ reference interval is 15 to 65 ng/L (1.6-6.9 pmol/L)."
-  canonicalSymbol: "parathyroid_hormone"
+  definition: "Intact parathyroid hormone concentration measured by second-generation\
+    \ immunoassay (Roche Cobas 8000 e602), with reference interval 15–65 ng/L."
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "pth_level"
   entityClasses:
   - "biomarker"
+  - "laboratory_measurement"
   codes:
   - "mesh:D010281"
   sameAs:
   - "wd:Q202476"
-- id: "adjusted_calcium"
+- id: "vitamin_d_25oh_entity"
   ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
-  - "MedicalTest"
-  - "Substance"
-  prefLabel: "Albumin-Adjusted Calcium"
-  altLabels:
-  - "Adj.Ca"
-  - "serum calcium"
-  - "corrected calcium"
-  broader: "biomarker"
-  subclassOf:
-  - "biomarker"
-  definition: "Albumin-adjusted serum calcium concentration with local reference interval\
-    \ 2.20 to 2.60 mmol/L (8.8-10.4 mg/dL)."
-  uplinksToCore: "dimension:concentration"
-  evidenceQuote: "The reference interval for adjusted calcium is 2.20 to 2.60 nmol/L\
-    \ (8.8-10.4 mg/dL)."
-  canonicalSymbol: "adjusted_calcium"
-  entityClasses:
-  - "biomarker"
-  codes:
-  - "mesh:D002118"
-- id: "vitamin_d_25oh"
-  ontologyKind: "ATTRIBUTE_CONCEPT"
-  schemaTypes:
-  - "MedicalTest"
-  - "Substance"
-  prefLabel: "25-Hydroxyvitamin D"
+  - "QuantitativeValue"
+  prefLabel: "Serum 25-Hydroxyvitamin D"
   altLabels:
   - "25(OH)D"
   - "vitamin D"
   broader: "biomarker"
-  subclassOf:
-  - "biomarker"
-  definition: "Serum 25-hydroxyvitamin D concentration with repletion threshold >=\
-    \ 50 nmol/L used to exclude secondary hyperparathyroidism."
-  uplinksToCore: "dimension:concentration"
-  evidenceQuote: "The cutoff for normal vitamin D was 50 nmol/L according to the Royal\
-    \ Osteoporosis Society guidelines (13)."
+  definition: "Serum 25-hydroxyvitamin D concentration with sufficiency threshold\
+    \ ≥50 nmol/L per Royal Osteoporosis Society guidelines."
+  uplinksToCore: "schema:QuantitativeValue"
   canonicalSymbol: "vitamin_d_25oh"
   entityClasses:
   - "biomarker"
-- id: "egfr"
+  - "laboratory_measurement"
+- id: "egfr_entity"
   ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
-  - "MedicalTest"
+  - "QuantitativeValue"
   prefLabel: "Estimated Glomerular Filtration Rate"
   altLabels:
   - "eGFR"
-  - "GFR"
   broader: "biomarker"
-  subclassOf:
-  - "biomarker"
-  definition: "Estimated glomerular filtration rate calculated by MDRD or CKD-EPI\
-    \ equations with threshold >= 60 mL/min/1.73 m2 to exclude renal secondary hyperparathyroidism."
-  uplinksToCore: "dimension:flow_rate"
-  evidenceQuote: "The equation used to calculate eGFR was the Modification of Diet\
-    \ in Renal Disease Study equation: This equation changed in August 2015; the Chronic\
-    \ Kidney Disease Epidemiology Collaboration (CKD-EPI) equation has been in use\
-    \ since then."
+  definition: "Estimated glomerular filtration rate calculated using MDRD or CKD-EPI\
+    \ equations, with normal function threshold ≥60 mL/min/1.73m²."
+  uplinksToCore: "schema:QuantitativeValue"
   canonicalSymbol: "egfr"
   entityClasses:
   - "biomarker"
-- id: "urine_calcium_24h"
-  ontologyKind: "ATTRIBUTE_CONCEPT"
-  schemaTypes:
-  - "MedicalTest"
-  prefLabel: "24-Hour Urine Calcium"
-  altLabels:
-  - "24h urinary calcium"
-  - "urinary calcium excretion"
-  broader: "biomarker"
-  subclassOf:
-  - "biomarker"
-  definition: "24-hour urinary calcium excretion used both to identify renal calcium\
-    \ loss (>= 6.25 mmol/24h women, >= 7.5 mmol/24h men) and to exclude FHH (> 2.5\
-    \ mmol/24h)."
-  uplinksToCore: "dimension:molar_rate"
-  evidenceQuote: "To include only patients with PHPT in this group, one or more of\
-    \ the following criteria were used: 24-hour urine calcium greater than 2.5 mmol/24\
-    \ h or fractional excretion greater than 0.02; or surgically proven PHPT (correction\
-    \ of high calcium after parathyroid surgery)."
-  canonicalSymbol: "urine_calcium_24h"
-  entityClasses:
-  - "biomarker"
-- id: "calcium_creatinine_clearance_ratio"
-  ontologyKind: "ATTRIBUTE_CONCEPT"
-  schemaTypes:
-  - "MedicalTest"
-  prefLabel: "Calcium-Creatinine Clearance Ratio"
-  altLabels:
-  - "CCCR"
-  - "fractional excretion of calcium"
-  broader: "biomarker"
-  subclassOf:
-  - "biomarker"
-  definition: "Fractional excretion of calcium (> 0.02) used to differentiate PHPT\
-    \ from familial hypocalciuric hypercalcemia (FHH)."
-  uplinksToCore: "dimension:dimensionless"
-  evidenceQuote: "24-hour urine calcium greater than 2.5 mmol/24 h or fractional excretion\
-    \ greater than 0.02; or surgically proven PHPT (correction of high calcium after\
-    \ parathyroid surgery). This was performed to exclude FHH."
-  canonicalSymbol: "calcium_creatinine_clearance_ratio"
-  entityClasses:
-  - "biomarker"
-- id: "serum_phosphate"
-  ontologyKind: "ATTRIBUTE_CONCEPT"
-  schemaTypes:
-  - "MedicalTest"
-  prefLabel: "Serum Phosphate"
-  altLabels:
-  - "phosphate"
-  - "inorganic phosphate"
-  broader: "biomarker"
-  subclassOf:
-  - "biomarker"
-  definition: "Serum inorganic phosphate concentration, found to be significantly\
-    \ lower in PHPT compared with control patients."
-  uplinksToCore: "dimension:concentration"
-  evidenceQuote: "Phosphate was significantly lower in the PHPT group compared to\
-    \ the control group."
-  canonicalSymbol: "serum_phosphate"
-  entityClasses:
-  - "biomarker"
-- id: "alkaline_phosphatase"
-  ontologyKind: "ATTRIBUTE_CONCEPT"
-  schemaTypes:
-  - "MedicalTest"
-  prefLabel: "Alkaline Phosphatase"
-  altLabels:
-  - "ALP"
-  broader: "biomarker"
-  subclassOf:
-  - "biomarker"
-  definition: "Serum alkaline phosphatase enzyme activity measured as part of metabolic\
-    \ bone laboratory evaluation."
-  uplinksToCore: "dimension:concentration"
-  evidenceQuote: "Alkaline phosphatase was measured using a Roche/Hitachi Cobas c8000\
-    \ e702 analyzer."
-  canonicalSymbol: "alkaline_phosphatase"
-  entityClasses:
-  - "biomarker"
-- id: "serum_creatinine"
-  ontologyKind: "ATTRIBUTE_CONCEPT"
-  schemaTypes:
-  - "MedicalTest"
-  prefLabel: "Serum Creatinine"
-  altLabels:
-  - "creatinine"
-  - "Scr"
-  broader: "biomarker"
-  subclassOf:
-  - "biomarker"
-  definition: "Serum creatinine concentration used to compute eGFR via MDRD and CKD-EPI\
-    \ equations."
-  uplinksToCore: "dimension:concentration"
-  evidenceQuote: "Creatinine was measured using a Roche/Hitachi Cobas c8000 e702 analyzer\
-    \ (Roche)."
-  canonicalSymbol: "serum_creatinine"
-  entityClasses:
-  - "biomarker"
-- id: "bone_mineral_density"
-  ontologyKind: "ATTRIBUTE_CONCEPT"
-  schemaTypes:
-  - "MedicalTest"
-  prefLabel: "Bone Mineral Density"
-  altLabels:
-  - "BMD"
-  - "bone density"
-  - "BMD Z score"
-  broader: "biomarker"
-  subclassOf:
-  - "biomarker"
-  definition: "Areal bone mineral density of the lumbar spine and proximal femur measured\
-    \ by DXA, with Z score < -2.0 triggering secondary osteoporosis workup."
-  uplinksToCore: "dimension:surface_density"
-  evidenceQuote: "BMD was performed using dual-energy X-ray absorptiometry (DXA) of\
-    \ the lumbar spine and the proximal femur in posteroanterior projection."
-  canonicalSymbol: "bone_mineral_density"
-  entityClasses:
-  - "biomarker"
-  codes:
-  - "mesh:D015519"
-- id: "dxa_scan"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "DiagnosticProcedure"
-  prefLabel: "Dual-Energy X-Ray Absorptiometry"
-  altLabels:
-  - "DXA"
-  - "DEXA"
-  definition: "Imaging modality used to measure lumbar spine and proximal femur bone\
-    \ mineral density with a least significant change of 4.5%."
-  uplinksToCore: "schema:MedicalTest"
-  evidenceQuote: "BMD was performed using dual-energy X-ray absorptiometry (DXA) of\
-    \ the lumbar spine and the proximal femur in posteroanterior projection."
-  canonicalSymbol: "dxa_scan"
-  entityClasses:
-  - "diagnostic_modality"
-- id: "mahalanobis_distance"
-  ontologyKind: "ATTRIBUTE_CONCEPT"
-  schemaTypes:
-  - "MedicalTest"
-  prefLabel: "Mahalanobis Distance"
-  altLabels:
-  - "MD"
-  - "Mahalanobis distance squared"
-  - "bivariate outlier ellipse"
-  definition: "Multivariate distance metric on log10-transformed adjusted calcium\
-    \ and PTH classifying observations as abnormal outliers when MD^2 > 7.378 (97.5th\
-    \ percentile of chi-squared with 2 df)."
-  uplinksToCore: "dimension:dimensionless"
-  evidenceQuote: "Observations are considered outliers if MD2 > Χ22;0.975 = 7.378\
-    \ (97.5th percentile of chi-squared distribution with 2 degrees of freedom) (9,\
-    \ 10)."
-  canonicalSymbol: "mahalanobis_distance"
-  entityClasses:
-  - "statistical_classifier"
-- id: "casr_a986s_polymorphism"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalEntity"
-  prefLabel: "CaSR A986S Polymorphism"
-  altLabels:
-  - "rs17251221"
-  - "A986S"
-  definition: "Single-nucleotide polymorphism rs17251221 (A986S) in the calcium-sensing\
-    \ receptor gene linked to PTH resistance and higher intact PTH in NPHPT S-allele\
-    \ carriers."
-  uplinksToCore: "finding"
-  evidenceQuote: "Based on the hypothesis that NPHPT can be caused by PTH resistance\
-    \ (38), and the fact that the single-nucleotide polymorphism rs17251221 (A986S)\
-    \ in the calcium sensing receptor has been linked to PTH resistance, researchers\
-    \ in Spain recently investigated the effect of this single-nucleotide polymorphism\
-    \ in NPHPT patients."
-  canonicalSymbol: "casr_a986s_polymorphism"
-  entityClasses:
-  - "genetic_variant"
-- id: "natural_history_pattern"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalEntity"
-  prefLabel: "Natural History Pattern"
-  altLabels:
-  - "longitudinal calcium trajectory"
-  - "follow-up calcium pattern"
-  definition: "Longitudinal trajectory of albumin-adjusted serum calcium observed\
-    \ over follow-up in hyperparathyroidism patients."
-  uplinksToCore: "finding"
-  evidenceQuote: "Two patterns were identified while studying the natural history:\
-    \ persistent normocalcemia and intermittent hypercalcemia."
-  canonicalSymbol: "natural_history_pattern"
-  entityClasses:
-  - "natural_history_classification"
+  - "laboratory_measurement"
   sameAs:
-  - "wd:Q484591"
-- id: "persistent_normocalcemia"
-  ontologyKind: "CLASS"
+  - "wd:Q424401"
+- id: "least_significant_change_pct"
+  ontologyKind: "UNIT"
   schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Persistent Normocalcemia"
+  - "QuantitativeValue"
+  prefLabel: "Least Significant Change (LSC) 4.5%"
   altLabels:
-  - "consistent normocalcemia"
-  broader: "natural_history_pattern"
-  subclassOf:
-  - "natural_history_pattern"
-  disjointWith:
-  - "intermittent_hypercalcemia"
-  - "persistent_hypercalcemia"
-  definition: "Longitudinal pattern in which all follow-up adjusted calcium measurements\
-    \ remain within the normal reference interval (observed in 4 of 11 NPHPT patients)."
-  uplinksToCore: "finding"
-  evidenceQuote: "Persistent normocalcemia was rare and occurred in only 4 patients\
-    \ (0.06% of the whole population) (Fig. 2, upper panel)."
-  canonicalSymbol: "persistent_normocalcemia"
+  - "LSC"
+  broader: "statistical_threshold"
+  definition: "The least significant change threshold of 4.5% used in the Metabolic\
+    \ Bone Centre for both spine and hip BMD measurements."
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "least_significant_change_pct"
   entityClasses:
-  - "natural_history_classification"
-- id: "intermittent_hypercalcemia"
+  - "statistical_threshold"
+- id: "biphasic_disease_course"
   ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Intermittent Hypercalcemia"
+  prefLabel: "Biphasic Disease Course in Parathyroid Disorders"
   altLabels:
-  - "episodic hypercalcemia"
-  broader: "natural_history_pattern"
-  subclassOf:
-  - "natural_history_pattern"
-  disjointWith:
-  - "persistent_normocalcemia"
-  - "persistent_hypercalcemia"
-  definition: "Longitudinal pattern characterized by episodes of elevated adjusted\
-    \ calcium interspersed with normal values, observed in 7 of 11 NPHPT patients\
-    \ and 6 of 17 PHPT patients."
-  uplinksToCore: "finding"
-  evidenceQuote: "Intermittent hypercalcemia was present in 7 of the 11 NPHPT patients."
-  canonicalSymbol: "intermittent_hypercalcemia"
+  - "biphasic NPHPT-PHPT progression"
+  broader: "pathophysiological_concept"
+  definition: "The proposed model where NPHPT represents the first phase of disease\
+    \ that can be followed by hypercalcemic hyperparathyroidism (PHPT) as a second\
+    \ phase."
+  uplinksToCore: "schema:MedicalEntity"
+  evidenceQuote: "The researchers from this paper first proposed that NPHPT is the\
+    \ first phase of a biphasic disease course, which can be followed by hypercalcemic\
+    \ hyperparathyroidism."
+  canonicalSymbol: "biphasic_disease_course"
   entityClasses:
-  - "natural_history_classification"
-- id: "persistent_hypercalcemia"
-  ontologyKind: "CLASS"
+  - "pathophysiological_concept"
+  - "clinical_pattern"
+- id: "individual_calcium_variability_range"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Persistent Hypercalcemia"
+  - "QuantitativeValue"
+  prefLabel: "Individual Calcium Variability Range"
   altLabels:
-  - "sustained hypercalcemia"
-  - "consistent hypercalcemia"
-  broader: "natural_history_pattern"
-  subclassOf:
-  - "natural_history_pattern"
-  disjointWith:
-  - "persistent_normocalcemia"
-  - "intermittent_hypercalcemia"
-  definition: "Longitudinal pattern of consistently elevated adjusted calcium levels\
-    \ (observed in 12 of 17 PHPT patients and 0 of 11 NPHPT patients), required before\
-    \ recommending parathyroid surgery."
-  uplinksToCore: "finding"
-  evidenceQuote: "Subsequent hypercalcemia in these patients should be treated with\
-    \ caution, and any decisions for surgery should be made after persistently high\
-    \ levels of calcium have been confirmed."
-  canonicalSymbol: "persistent_hypercalcemia"
+  - "individual range of variability"
+  broader: "biomarker"
+  definition: "The individual-specific range within which a person's total calcium\
+    \ varies, noted by PARAT consensus to be approximately 4 times narrower than the\
+    \ population reference interval."
+  uplinksToCore: "schema:QuantitativeValue"
+  evidenceQuote: "the individual variation in total calcium is 4 times narrower than\
+    \ the population reference interval and the interindividual variability"
+  canonicalSymbol: "individual_calcium_variability_range"
   entityClasses:
-  - "natural_history_classification"
-- id: "parathyroidectomy"
+  - "biomarker"
+  - "statistical_threshold"
+- id: "parat_consensus"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "SurgicalProcedure"
-  prefLabel: "Parathyroidectomy"
+  - "ConsensusStatement"
+  prefLabel: "First PARAT Consensus Statement"
   altLabels:
-  - "parathyroid surgery"
-  definition: "Surgical removal of abnormal parathyroid gland tissue for PHPT, recommended\
-    \ only after persistently high serum calcium levels have been confirmed."
-  uplinksToCore: "remedy"
-  evidenceQuote: "Subsequent hypercalcemia in these patients should be treated with\
-    \ caution, and any decisions for surgery should be made after persistently high\
-    \ levels of calcium have been confirmed."
-  canonicalSymbol: "parathyroidectomy"
+  - "PARAT workshop"
+  - "PARAT workshop consensus"
+  - "European Society of Endocrinology PARAT"
+  broader: "clinical_guideline"
+  definition: "Consensus statement from the first European Society of Endocrinology\
+    \ Workshop on Asymptomatic Primary Hyperparathyroidism noting that individual\
+    \ variation in total calcium is 4 times narrower than the population reference\
+    \ interval."
+  uplinksToCore: "schema:ConsensusStatement"
+  canonicalSymbol: "parat_consensus"
   entityClasses:
-  - "management_recommendation"
-  - "surgical_procedure"
-- id: "continuous_observation"
+  - "clinical_classification_system"
+  - "clinical_guideline"
+- id: "multiglandular_disease_nphpt_association"
+  ontologyKind: "CLASS"
+  prefLabel: "Multiglandular Disease Association with NPHPT"
+  broader: "pathophysiological_concept"
+  definition: "Observation from several studies that multiglandular disease is more\
+    \ common in NPHPT patients compared to PHPT patients, though not all studies reach\
+    \ statistical significance."
+  uplinksToCore: "schema:MedicalEntity"
+  evidenceQuote: "A few studies report that multiglandular disease is more common\
+    \ in NPHPT but not all reach statistical significance."
+  canonicalSymbol: "multiglandular_disease_nphpt_association"
+  entityClasses:
+  - "pathophysiological_concept"
+- id: "adenoma_weight_nphpt_vs_phpt"
+  ontologyKind: "CLASS"
+  prefLabel: "Lower Adenoma Weight in NPHPT Compared to PHPT"
+  broader: "pathophysiological_concept"
+  definition: "Most studies report that the average parathyroid adenoma weight was\
+    \ lower in the NPHPT group compared to the PHPT group of patients."
+  uplinksToCore: "schema:MedicalEntity"
+  evidenceQuote: "Most studies report that the average adenoma weight was lower in\
+    \ the NPHPT group compared to the PHPT group of patients."
+  canonicalSymbol: "adenoma_weight_nphpt_vs_phpt"
+  entityClasses:
+  - "pathophysiological_concept"
+- id: "persistent_normocalcemia_rare_finding"
+  ontologyKind: "CLASS"
+  prefLabel: "Rarity of Persistent Normocalcemia in NPHPT"
+  broader: "clinical_pattern"
+  definition: "Finding that truly persistent normocalcemia throughout follow-up is\
+    \ rare in NPHPT patients; if international guidelines were strictly applied requiring\
+    \ consistent normocalcemia, the prevalence would be zero."
+  uplinksToCore: "schema:MedicalEntity"
+  evidenceQuote: "If the international guidelines were strictly applied, the prevalence\
+    \ of NPHPT in this population would be zero."
+  canonicalSymbol: "persistent_normocalcemia_rare_finding"
+  entityClasses:
+  - "clinical_pattern"
+  - "finding"
+- id: "baseline_calcium_predictor_progression"
+  ontologyKind: "CLASS"
+  prefLabel: "Baseline Calcium as Predictor of NPHPT Progression"
+  broader: "finding"
+  definition: "Finding from Czech Republic study that mean baseline calcium of patients\
+    \ who remained normocalcemic was significantly lower than those who became hypercalcemic,\
+    \ suggesting baseline calcium level predicts disease progression."
+  uplinksToCore: "schema:MedicalEntity"
+  evidenceQuote: "The mean baseline calcium of patients who remained normocalcemic\
+    \ was significantly lower than the ones that became hypercalcemic."
+  canonicalSymbol: "baseline_calcium_predictor_progression"
+  entityClasses:
+  - "finding"
+  - "clinical_pattern"
+- id: "calcium_sensing_receptor_snp_rs17251221"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "GeneticVariant"
+  prefLabel: "Calcium Sensing Receptor SNP rs17251221 (A986S)"
+  altLabels:
+  - "CASR A986S"
+  - "rs17251221"
+  broader: "genetic_variant"
+  definition: "Single-nucleotide polymorphism in the calcium sensing receptor gene\
+    \ linked to PTH resistance; the S allele is associated with higher PTH levels\
+    \ in NPHPT patients."
+  uplinksToCore: "schema:GeneticVariant"
+  evidenceQuote: "the fact that the single-nucleotide polymorphism rs17251221 (A986S)\
+    \ in the calcium sensing receptor has been linked to PTH resistance"
+  canonicalSymbol: "calcium_sensing_receptor_snp_rs17251221"
+  entityClasses:
+  - "biomarker"
+  - "genetic_variant"
+  codes:
+  - "rs17251221"
+- id: "pth_resistance"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "MedicalTherapy"
-  prefLabel: "Continuous Observation"
+  - "PathophiologicalProcess"
+  prefLabel: "Parathyroid Hormone Resistance"
   altLabels:
-  - "conservative monitoring"
-  - "periodic surveillance"
-  definition: "Recommended clinical management for NPHPT consisting of annual calcium\
-    \ and PTH monitoring and BMD checks every 1 to 2 years to observe for progression\
-    \ to persistent hypercalcemic hyperparathyroidism."
-  uplinksToCore: "remedy"
+  - "PTH resistance"
+  broader: "endocrine_disorder"
+  definition: "Reduced biological response to parathyroid hormone, potentially caused\
+    \ by calcium sensing receptor mutations, proposed as an underlying mechanism for\
+    \ NPHPT."
+  uplinksToCore: "schema:PathophiologicalProcess"
+  evidenceQuote: "Based on the hypothesis that NPHPT can be caused by PTH resistance"
+  canonicalSymbol: "pth_resistance"
+  entityClasses:
+  - "pathophysiological_concept"
+- id: "age_related_pth_reference_interval"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "ClinicalReferenceInterval"
+  prefLabel: "Age-Related PTH Reference Interval"
+  altLabels:
+  - "age-adjusted PTH reference range"
+  broader: "clinical_classification_boundary"
+  definition: "Proposed age-specific upper limit for PTH reference interval, since\
+    \ PTH increases with age independent of 25(OH)D, ionized calcium, phosphate, and\
+    \ renal function."
+  uplinksToCore: "schema:ClinicalReferenceInterval"
+  evidenceQuote: "It has been previously suggested that age-related PTH reference\
+    \ intervals should be established"
+  canonicalSymbol: "age_related_pth_reference_interval"
+  entityClasses:
+  - "clinical_classification_boundary"
+  - "statistical_threshold"
+- id: "loss_of_calcium_homeostasis_parathyroid_tumor"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "PathophysiologicalProcess"
+  prefLabel: "Loss of Calcium Homeostasis by Parathyroid Tumor"
+  altLabels:
+  - "parathyroid tumor calcium homeostasis loss"
+  broader: "pathophysiological_concept"
+  definition: "Mechanism whereby a parathyroid tumor causes increased variability\
+    \ of serum calcium, with calcium varying by more than 0.25 mmol/L from month to\
+    \ month after conversion to PHPT."
+  uplinksToCore: "schema:PathophysiologicalProcess"
+  evidenceQuote: "The authors suggested this could be a loss of calcium homeostasis\
+    \ by a parathyroid tumor."
+  canonicalSymbol: "loss_of_calcium_homeostasis_parathyroid_tumor"
+  entityClasses:
+  - "pathophysiological_concept"
+- id: "international_guidelines_monitoring"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "ClinicalPracticeGuideline"
+  prefLabel: "International Guidelines for NPHPT/PHPT Monitoring"
+  altLabels:
+  - "guidelines on asymptomatic PHPT monitoring"
+  broader: "clinical_guideline"
+  definition: "Recommendations that calcium and PTH should be tested every year and\
+    \ BMD check performed every 1 to 2 years; progression to hypercalcemia warrants\
+    \ treatment per asymptomatic PHPT guidelines."
+  uplinksToCore: "schema:ClinicalPracticeGuideline"
+  canonicalSymbol: "international_guidelines_monitoring"
+  entityClasses:
+  - "clinical_guideline"
+- id: "overdiagnosis_nphpt_age"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "ClinicalRisk"
+  prefLabel: "Overdiagnosis of NPHPT Due to Current PTH Reference Interval"
+  altLabels:
+  - "NPHPT overdiagnosis older individuals"
+  broader: "clinical_risk"
+  definition: "Risk that using current non-age-adjusted PTH reference intervals leads\
+    \ to overdiagnosis of NPHPT in older individuals who may have age-appropriate\
+    \ PTH elevations."
+  uplinksToCore: "schema:ClinicalRisk"
+  canonicalSymbol: "overdiagnosis_nphpt_age"
+  entityClasses:
+  - "clinical_risk"
+  - "finding"
+- id: "nphpt_age_adjusted_definition_proposal"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "ClassificationMethod"
+  prefLabel: "Age-Adjusted PTH Reference Interval Definition for NPHPT"
+  altLabels:
+  - "age-adjusted PTH approach"
+  broader: "nphpt"
+  definition: "Proposed definitional framework where PTH reference intervals are adjusted\
+    \ for age, which may eliminate the NPHPT diagnosis entirely since PTH increases\
+    \ with age independent of calcium, vitamin D, phosphate, and renal function."
+  uplinksToCore: "schema:ClassificationMethod"
+  evidenceQuote: "If we adjust the reference interval for PTH for age and use the\
+    \ current definition, NPHPT may not exist, as shown in this study."
+  canonicalSymbol: "nphpt_age_adjusted_definition_proposal"
+  entityClasses:
+  - "clinical_classification_boundary"
+- id: "nphpt_average_calcium_definition_proposal"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "ClassificationMethod"
+  prefLabel: "Average Calcium Definition for NPHPT"
+  altLabels:
+  - "mean calcium approach"
+  - "non-persistent normal calcium definition"
+  broader: "nphpt"
+  definition: "Proposed definitional framework where NPHPT is defined as having the\
+    \ average calcium within normal limits rather than requiring persistently normal\
+    \ values, relaxing the strict persistence criterion."
+  uplinksToCore: "schema:ClassificationMethod"
+  evidenceQuote: "Another approach would be to revisit the current definition, and\
+    \ NPHPT should be defined as having the average calcium within normal limits (and\
+    \ not requiring it to be persistently normal)."
+  canonicalSymbol: "nphpt_average_calcium_definition_proposal"
+  entityClasses:
+  - "clinical_classification_boundary"
+- id: "nphpt_as_phpt_variant_model"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "DiseaseClassificationModel"
+  prefLabel: "NPHPT as Mild Variant of PHPT Model"
+  altLabels:
+  - "PARAT consensus model"
+  - "NPHPT-PHPT continuum"
+  broader: "nphpt"
+  definition: "Clinical model proposing that NPHPT should be considered a variant\
+    \ of PHPT and managed according to current PHPT guidelines, supported by similar\
+    \ pathology, adenoma characteristics, and calcium variability patterns between\
+    \ the two conditions."
+  uplinksToCore: "schema:DiseaseClassificationModel"
+  evidenceQuote: "Another way forward would be to consider NPHPT as a variant of PHPT\
+    \ and follow-up and treat according to the current guidelines as suggested in\
+    \ the consensus statement of the first PARAT."
+  canonicalSymbol: "nphpt_as_phpt_variant_model"
+  entityClasses:
+  - "hypothesis"
+  - "disease_classification"
+- id: "vitamin_d_threshold_75_nmol_l"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "QuantitativeValue"
+  prefLabel: "Alternative Vitamin D Threshold 75 nmol/L"
+  altLabels:
+  - "higher vitamin D cutoff"
+  broader: "vitamin_d_25oh"
+  definition: "Alternative 25(OH)D threshold of 75 nmol/L recommended by many researchers,\
+    \ as values between 50 and 75 nmol/L might be associated with slight elevations\
+    \ of PTH, potentially causing overdiagnosis of NPHPT when using the 50 nmol/L\
+    \ cutoff."
+  uplinksToCore: "schema:QuantitativeValue"
+  evidenceQuote: "We have used a 25(OH)D threshold of 50 nmol/L for identifying high\
+    \ PTH due to D deficiency, but the cross-sectional data indicate that values between\
+    \ 50 and 75 nmol/L might be associated with slight elevations of PTH, thus resulting\
+    \ in overdiagnosis of NPHPT. Many researchers recommend using a higher cutoff\
+    \ of 75 nmol/L."
+  canonicalSymbol: "vitamin_d_threshold_75_nmol_l"
+  entityClasses:
+  - "statistical_threshold"
+- id: "ckd_epi_equation_accuracy_impact"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "MeasurementMethodology"
+  prefLabel: "CKD-EPI Equation Accuracy Impact on Borderline eGFR"
+  broader: "egfr"
+  definition: "The implementation of the CKD-EPI equation may improve accuracy in\
+    \ patients with eGFR of 50-60 mL/min/1.73m², potentially reducing clustering as\
+    \ CKD but increasing identification of older individuals with CKD."
+  uplinksToCore: "schema:MeasurementMethodology"
+  evidenceQuote: "The impact of implementing the CKD-EPI equation is that it may have\
+    \ improved the accuracy in patients with an eGFR of 50 to 60 mL/min/1.73 m2 and\
+    \ might have resulted in fewer people being clustered as CKD. However, it might\
+    \ have increased the number of older people having CKD."
+  canonicalSymbol: "ckd_epi_equation_accuracy_impact"
+  entityClasses:
+  - "clinical_formula"
+- id: "continuous_observation_recommendation"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "ClinicalManagementProtocol"
+  prefLabel: "Continuous Observation for Persistent Hypercalcemic Hyperparathyroidism"
+  altLabels:
+  - "watchful waiting protocol"
+  definition: "Recommended management strategy for patients with high PTH and normal\
+    \ calcium: continuous observation for development of persistent hypercalcemic\
+    \ hyperparathyroidism, with surgery decisions deferred until persistently high\
+    \ calcium levels are confirmed."
+  uplinksToCore: "schema:ClinicalManagementProtocol"
   evidenceQuote: "Our recommendation for managing a patient with high PTH and normal\
     \ calcium is continuous observation for the development of persistent hypercalcemic\
     \ hyperparathyroidism."
-  canonicalSymbol: "continuous_observation"
+  canonicalSymbol: "continuous_observation_recommendation"
   entityClasses:
-  - "management_recommendation"
+  - "clinical_guideline"
+- id: "mean_calcium_classification_proposal"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "Class"
+  prefLabel: "Mean Calcium Classification Proposal"
+  altLabels:
+  - "average calcium definition"
+  - "nphpt_average_calcium_definition_proposal"
+  broader: "clinical_classification_boundary"
+  definition: "A proposed alternative diagnostic approach where NPHPT is defined by\
+    \ having the average (mean) adjusted calcium within normal limits rather than\
+    \ requiring every individual measurement to be persistently normal, and PHPT is\
+    \ defined by having a high average calcium."
+  uplinksToCore: "schema:Class"
+  canonicalSymbol: "mean_calcium_classification_proposal"
+  entityClasses:
+  - "clinical_classification_boundary"
+- id: "figure_five_mean_calcium_groups"
+  ontologyKind: "INDIVIDUAL"
+  schemaTypes:
+  - "NamedIndividual"
+  prefLabel: "Figure 5 Mean Calcium Grouping"
+  definition: "Figure demonstrating that if mean calcium were used instead of individual\
+    \ measurements, 10 of 11 NPHPT patients and 16 of 17 PHPT patients would retain\
+    \ their respective classifications."
+  uplinksToCore: "schema:NamedIndividual"
+  canonicalSymbol: "figure_five_mean_calcium_groups"
+  entityClasses:
+  - "clinical_classification_boundary"
+- id: "nphpt_mean_followup_calcium"
+  uplinksToCore: "schema:MedicalEntity"
+- id: "phpt_mean_followup_calcium"
+  uplinksToCore: "schema:MedicalEntity"
+- id: "control_mean_followup_calcium"
+  uplinksToCore: "schema:MedicalEntity"
+- id: "nphpt_mean_followup_pth"
+  uplinksToCore: "schema:MedicalEntity"
+- id: "phpt_mean_followup_pth"
+  uplinksToCore: "schema:MedicalEntity"
+- id: "control_mean_followup_pth"
+  uplinksToCore: "schema:MedicalEntity"
+- id: "nphpt_within_subject_sd_calcium"
+  uplinksToCore: "schema:MedicalEntity"
+- id: "phpt_within_subject_sd_calcium"
+  uplinksToCore: "schema:MedicalEntity"
+- id: "control_within_subject_sd_calcium"
+  uplinksToCore: "schema:MedicalEntity"
+- id: "nphpt_mean_urine_calcium_24h"
+  uplinksToCore: "schema:MedicalEntity"
+- id: "phpt_mean_urine_calcium_24h"
+  uplinksToCore: "schema:MedicalEntity"
+- id: "nphpt_strict_guideline_prevalence"
+  uplinksToCore: "schema:MedicalEntity"
+- id: "s_allele_carriers_nphpt"
+  uplinksToCore: "schema:MedicalEntity"
+- id: "no_association_s_allele_phpt"
+  uplinksToCore: "schema:MedicalEntity"
+- id: "pth_increase_with_age"
+  uplinksToCore: "schema:MedicalEntity"
+- id: "nphpt_and_phpt"
+  uplinksToCore: "schema:MedicalEntity"
+- id: "phpt_after_conversion"
+  uplinksToCore: "schema:MedicalEntity"
+- id: "normoparathyroid_hypercalcemia_progression"
+  uplinksToCore: "schema:MedicalEntity"
 - id: "adolescent"
   schemaTypes:
   - "MedicalEntity"
@@ -1231,6 +1146,14 @@ entities:
   canonicalSymbol: "biomarkers"
   codes:
   - "mesh:D015415"
+- id: "bone_density"
+  schemaTypes:
+  - "MedicalEntity"
+  prefLabel: "Bone Density"
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "bone_density"
+  codes:
+  - "mesh:D015519"
 - id: "sy7_q814_vup"
   schemaTypes:
   - "MedicalEntity"
@@ -1273,6 +1196,16 @@ entities:
   canonicalSymbol: "humans"
   codes:
   - "mesh:D006801"
+- id: "hyperparathyroidism"
+  schemaTypes:
+  - "MedicalEntity"
+  prefLabel: "Hyperparathyroidism"
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "hyperparathyroidism"
+  codes:
+  - "mesh:D006961"
+  sameAs:
+  - "wd:Q1344835"
 - id: "male"
   schemaTypes:
   - "MedicalEntity"
@@ -1313,151 +1246,577 @@ entities:
   canonicalSymbol: "retrospective_studies"
   codes:
   - "mesh:D012189"
+- id: "united_kingdom"
+  schemaTypes:
+  - "MedicalEntity"
+  prefLabel: "United Kingdom"
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "united_kingdom"
+  codes:
+  - "mesh:D006113"
+- id: "young_adult"
+  schemaTypes:
+  - "MedicalEntity"
+  prefLabel: "Young Adult"
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "young_adult"
+  codes:
+  - "mesh:D055815"
+- id: "medicine"
+  schemaTypes:
+  - "MedicalEntity"
+  prefLabel: "Medicine"
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "medicine"
+  sameAs:
+  - "wd:Q11190"
+- id: "parathyroid_disorders_and_treatments"
+  schemaTypes:
+  - "MedicalEntity"
+  prefLabel: "Parathyroid Disorders and Treatments"
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "parathyroid_disorders_and_treatments"
+  sameAs:
+  - "openalex:T10516"
 relations:
-- id: "variant_of"
-  prefLabel: "variant_of"
+- id: "nphpt_is_variant_of_phpt"
+  prefLabel: "NPHPT hypothesized as variant of PHPT"
   altLabels:
-  - "mild form of"
-  - "subtype of"
+  - "NPHPT is a mild form of PHPT"
   mapsToCoreRelation: "SPECIALIZATION_OF"
-  domainClass: "normocalcemic_hyperparathyroidism"
-  rangeClass: "primary_hyperparathyroidism"
-  transitive: true
-  evidenceQuote: "We believe that NPHPT is a mild form of PHPT."
-- id: "characterized_by_biomarker"
-  prefLabel: "characterized_by_biomarker"
-  altLabels:
-  - "defined by biomarker"
+  domainClass: "nphpt"
+  rangeClass: "phpt"
+  functional: true
+  evidenceQuote: "We believe that NPHPT is a variant of PHPT."
+- id: "elevated_pth_indicates_hpt"
+  prefLabel: "elevated PTH indicates hyperparathyroidism"
   mapsToCoreRelation: "HAS_ATTRIBUTE"
-  domainClass: "calcium_metabolism_disorder"
-  rangeClass: "biomarker"
-  evidenceQuote: "patients were divided into 10 categories based on their laboratory\
-    \ intervals for adjusted calcium and PTH."
-- id: "excluded_by"
-  prefLabel: "excluded_by"
-  altLabels:
-  - "ruled out by"
-  - "excluded by"
-  mapsToCoreRelation: "NEGATED_BY"
-  domainClass: "normocalcemic_hyperparathyroidism"
-  rangeClass: "secondary_hyperparathyroidism_cause"
+  domainClass: "pth_level"
+  rangeClass: "nphpt"
   evidenceQuote: "Normocalcemic hyperparathyroidism (NPHPT) is characterized by persistently\
-    \ normal calcium levels and elevated parathyroid hormone (PTH) values, after excluding\
-    \ other causes of secondary hyperparathyroidism."
-- id: "confounded_by_medication"
-  prefLabel: "confounded_by_medication"
-  altLabels:
-  - "confounded by drug"
-  mapsToCoreRelation: "NEGATED_BY"
-  domainClass: "normocalcemic_hyperparathyroidism"
-  rangeClass: "confounding_medication"
-  evidenceQuote: "A careful evaluation of their medical records and their medical\
-    \ history excluded 17 patients (Table 2)."
-- id: "caused_by"
-  prefLabel: "caused_by"
-  altLabels:
-  - "caused by"
-  - "induced by"
+    \ normal calcium levels and elevated parathyroid hormone (PTH) values."
+- id: "nphpt_exhibits_intermittent_hypercalcemia"
+  prefLabel: "NPHPT exhibits intermittent hypercalcemia"
+  mapsToCoreRelation: "HAS_ATTRIBUTE"
+  domainClass: "nphpt"
+  rangeClass: "intermittent_hypercalcemia_in_nphpt"
+  evidenceQuote: "NPHPT patients often have episodes of hypercalcemia."
+- id: "secondary_hpt_excludes_nphpt"
+  prefLabel: "secondary hyperparathyroidism must be excluded before NPHPT diagnosis"
+  mapsToCoreRelation: "MISSING_PRECONDITION"
+  domainClass: "nphpt"
+  rangeClass: "secondary_hyperparathyroidism"
+  evidenceQuote: "after excluding other causes of secondary hyperparathyroidism"
+- id: "nphpt_indicates_condition"
+  prefLabel: "NPHPT indicates condition"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "patient"
+  rangeClass: "nphpt"
+- id: "intermittent_hypercalcemia_observed_in_nphpt"
+  prefLabel: "intermittent hypercalcemia observed in NPHPT"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "nphpt"
+  rangeClass: "intermittent_hypercalcemia"
+  evidenceQuote: "Intermittent hypercalcemia was present in 7 of the 11 NPHPT patients."
+- id: "serum_calcium_adjusted_parameter_of_nphpt"
+  prefLabel: "adjusted calcium is parameter of NPHPT diagnosis"
+  mapsToCoreRelation: "PARAMETER_OF"
+  domainClass: "serum_calcium_adjusted"
+  rangeClass: "nphpt"
+- id: "pth_level_parameter_of_nphpt"
+  prefLabel: "PTH level is parameter of NPHPT diagnosis"
+  mapsToCoreRelation: "PARAMETER_OF"
+  domainClass: "pth_level"
+  rangeClass: "nphpt"
+- id: "vitamin_d_deficiency_blocks_nphpt_diagnosis"
+  prefLabel: "vitamin D deficiency blocks NPHPT diagnosis"
+  mapsToCoreRelation: "MISSING_PRECONDITION"
+  domainClass: "nphpt"
+  rangeClass: "secondary_hyperparathyroidism"
+- id: "ckd_blocks_nphpt_diagnosis"
+  prefLabel: "chronic kidney disease blocks NPHPT diagnosis"
+  mapsToCoreRelation: "MISSING_PRECONDITION"
+  domainClass: "nphpt"
+  rangeClass: "secondary_hyperparathyroidism"
+- id: "nphpt_is_mild_form_of_phpt"
+  prefLabel: "NPHPT is a mild form of PHPT"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "nphpt"
+  rangeClass: "phpt"
+  evidenceQuote: "We believe that NPHPT is a mild form of PHPT."
+- id: "serum_calcium_adjusted_parameter_of_nphpt_diagnosis"
+  prefLabel: "serum calcium adjusted is parameter of NPHPT diagnosis"
+  mapsToCoreRelation: "PARAMETER_OF"
+  domainClass: "serum_calcium_adjusted"
+  rangeClass: "nphpt"
+  evidenceQuote: "NPHPT: normal adjusted calcium and high PTH, given that 25(OH)D\
+    \ ≥ 50 nmol/L and eGFR ≥ 60 ml/min/1.73 m2."
+- id: "pth_level_parameter_of_nphpt_diagnosis"
+  prefLabel: "PTH level is parameter of NPHPT diagnosis"
+  mapsToCoreRelation: "PARAMETER_OF"
+  domainClass: "pth_level"
+  rangeClass: "nphpt"
+  evidenceQuote: "NPHPT: normal adjusted calcium and high PTH, given that 25(OH)D\
+    \ ≥ 50 nmol/L and eGFR ≥ 60 ml/min/1.73 m2."
+- id: "vitamin_d_threshold_governs_secondary_exclusion"
+  prefLabel: "vitamin D threshold governs secondary hyperparathyroidism exclusion"
+  mapsToCoreRelation: "GOVERNED_BY_RULE"
+  domainClass: "vitamin_d_25oh"
+  rangeClass: "secondary_hyperparathyroidism"
+  evidenceQuote: "Secondary hyperparathyroidism: ... normal adjusted calcium and high\
+    \ PTH with 25(OH)D less than 50 nmol/L or eGFR less than 60 mL/min/1.73 m2."
+- id: "egfr_threshold_governs_secondary_exclusion"
+  prefLabel: "eGFR threshold governs secondary hyperparathyroidism exclusion"
+  mapsToCoreRelation: "GOVERNED_BY_RULE"
+  domainClass: "egfr_ckd_epi"
+  rangeClass: "secondary_hyperparathyroidism"
+  evidenceQuote: "Secondary hyperparathyroidism: ... normal adjusted calcium and high\
+    \ PTH with 25(OH)D less than 50 nmol/L or eGFR less than 60 mL/min/1.73 m2."
+- id: "index_day_precedes_followup_measurements"
+  prefLabel: "index day precedes follow-up measurements"
+  mapsToCoreRelation: "PRECEDES"
+  domainClass: "index_day"
+  rangeClass: "followup_measurements"
+  evidenceQuote: "More results of calcium and PTH before and after the index day were\
+    \ retrieved from hospital records and were used to study the natural history of\
+    \ the disease."
+- id: "bmd_zscore_triggers_secondary_workup"
+  prefLabel: "BMD Z-score triggers secondary osteoporosis workup"
+  mapsToCoreRelation: "GOVERNED_BY_RULE"
+  domainClass: "bmd_z_score_spine"
+  rangeClass: "secondary_osteoporosis_workup_trigger"
+  evidenceQuote: "a laboratory workup for secondary osteoporosis was performed in\
+    \ patients having any of the following findings: low BMD for age (Z score < –\
+    \ 2.0), vertebral fracture, or unexplained bone loss since the previous scan."
+- id: "dxa_scanner_produced_by_metabolic_bone_centre"
+  prefLabel: "DXA scanner located in metabolic bone centre"
+  mapsToCoreRelation: "LOCATED_IN"
+  domainClass: "dxa_scanner_hologic"
+  rangeClass: "metabolic_bone_centre"
+  evidenceQuote: "At the time of the study, there were 3 Hologic DXA scanners within\
+    \ the center."
+- id: "mahalanobis_classifies_patient_category"
+  prefLabel: "Mahalanobis distance classifies patient into biochemical category"
+  mapsToCoreRelation: "GOVERNED_BY_RULE"
+  domainClass: "mahalanobis_distance_classification"
+  rangeClass: "ten_category_biochemical_classification"
+  evidenceQuote: "Because calcium and PTH are not independent variables, a bivariate\
+    \ statistical approach was used to define the different categories of patients."
+- id: "ellipse_membership_determines_normality"
+  prefLabel: "Ellipse membership determines normal classification"
+  mapsToCoreRelation: "GOVERNED_BY_RULE"
+  domainClass: "ellipse_normal_boundary"
+  rangeClass: "diagnostic_category"
+  evidenceQuote: "Participants were identified as 'normal' if they were inside the\
+    \ ellipse and 'abnormal' if they were outside."
+- id: "log10_prep_mahalanobis"
+  prefLabel: "Log10 transformation precedes Mahalanobis distance computation"
+  mapsToCoreRelation: "PRECEDES"
+  domainClass: "log10_transformation_ca_pth"
+  rangeClass: "mahalanobis_distance_classification"
+  evidenceQuote: "The correlation analysis of adjusted calcium and PTH was performed\
+    \ based on a log10 transformation of the 2 variables."
+- id: "anova_produces_within_subject_sd"
+  prefLabel: "ANOVA method produces within-subject standard deviation"
   mapsToCoreRelation: "PRODUCED_BY"
+  domainClass: "within_subject_variability_anova"
+  rangeClass: "natural_history_pattern"
+  evidenceQuote: "The ANOVA method was used to calculate the within-subject variance\
+    \ because this method addresses the case of participants having different numbers\
+    \ of observations."
+- id: "mixed_model_compares_followup_groups"
+  prefLabel: "Mixed linear model compares follow-up measurements between groups"
+  mapsToCoreRelation: "USES_TOOL"
+  domainClass: "mixed_linear_model_followup"
+  rangeClass: "natural_history_pattern"
+  evidenceQuote: "For the comparison of the overall measurements of PTH and adjusted\
+    \ calcium resulting from follow-up, we used a mixed linear model."
+- id: "mann_whitney_compares_urine_calcium"
+  prefLabel: "Mann-Whitney test compares urine calcium between NPHPT and PHPT"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "mann_whitney_urine_calcium_test"
+  rangeClass: "urine_calcium_24h"
+  evidenceQuote: "The Mann-Whitney test was used to compare the 24-hour urine calcium\
+    \ between the NPHPT and PHPT groups."
+- id: "chi_squared_threshold_governs_outlier_detection"
+  prefLabel: "Chi-squared threshold governs outlier detection in Mahalanobis method"
+  mapsToCoreRelation: "GOVERNED_BY_RULE"
+  domainClass: "chi_squared_outlier_threshold"
+  rangeClass: "mahalanobis_distance_classification"
+  evidenceQuote: "Observations are considered outliers if MD2 > Χ 22;0.975 = 7.378\
+    \ (97.5th percentile of chi-squared distribution with 2 degrees of freedom)."
+- id: "r_studio_performs_all_analyses"
+  prefLabel: "RStudio performs all statistical analyses"
+  mapsToCoreRelation: "USES_TOOL"
+  domainClass: "mahalanobis_distance_classification"
+  rangeClass: "r_studio_software"
+  evidenceQuote: "The statistical analyses have been performed using R studio statistical\
+    \ software, version 1.1.442 (RStudio, Inc)."
+- id: "ten_category_is_specialization_of_mahalanobis"
+  prefLabel: "Ten-category classification is a specialization of Mahalanobis distance\
+    \ method"
+  mapsToCoreRelation: "SPECIALIZATION_OF"
+  domainClass: "ten_category_biochemical_classification"
+  rangeClass: "mahalanobis_distance_classification"
+  evidenceQuote: "We have adjusted this method and brought it closer to everyday clinical\
+    \ practice by using the clinical reference intervals both for adjusted calcium\
+    \ and PTH. Doing so, patients were divided into 10 categories."
+- id: "nphpt_indicates_elevated_pth"
+  prefLabel: "NPHPT indicates elevated PTH"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "nphpt"
+  rangeClass: "pth_level"
+  evidenceQuote: "NPHPT: normal adjusted calcium and high PTH, given that 25(OH)D\
+    \ ≥50 nmol/L and eGFR ≥60 ml/min/1.73 m2."
+- id: "secondary_hpt_requires_vitamin_d_deficiency_or_ckd"
+  prefLabel: "Secondary HPT requires vitamin D deficiency or CKD"
+  mapsToCoreRelation: "MISSING_PRECONDITION"
   domainClass: "secondary_hyperparathyroidism"
-  rangeClass: "secondary_hyperparathyroidism_cause"
+  rangeClass: "vitamin_d_25oh"
   evidenceQuote: "Secondary hyperparathyroidism: a) low adjusted calcium and high\
     \ PTH or, b) normal adjusted calcium and high PTH with 25(OH)D less than 50 nmol/L\
     \ or eGFR less than 60 mL/min/1.73 m2."
-- id: "measured_by"
-  prefLabel: "measured_by"
-  altLabels:
-  - "measured with"
-  - "evaluated using"
+- id: "fhh_excluded_by_urine_calcium"
+  prefLabel: "FHH excluded by urine calcium measurement"
+  mapsToCoreRelation: "NEGATED_BY"
+  domainClass: "familial_hypocalciuric_hypercalcemia"
+  rangeClass: "urine_calcium_24h"
+  evidenceQuote: "This was performed to exclude FHH."
+- id: "nphpt_shows_intermittent_hypercalcemia"
+  prefLabel: "NPHPT shows intermittent hypercalcemia pattern"
+  mapsToCoreRelation: "HAS_STATUS"
+  domainClass: "nphpt"
+  rangeClass: "intermittent_hypercalcemia"
+  evidenceQuote: "Intermittent hypercalcemia occurred in 7 patients."
+- id: "classification_uses_mahalanobis_distance"
+  prefLabel: "Classification uses Mahalanobis distance method"
   mapsToCoreRelation: "USES_TOOL"
-  domainClass: "biomarker"
-  rangeClass: "dxa_scan"
+  domainClass: "ten_category_biochemical_classification"
+  rangeClass: "mahalanobis_distance_classification"
+  evidenceQuote: "After applying the Mahalanobis distance, the ellipse seen in Fig.\
+    \ 1 was drawn."
+- id: "persistence_required_for_nphpt_diagnosis"
+  prefLabel: "Persistence required for NPHPT diagnosis"
+  mapsToCoreRelation: "SATISFIES_REQUIREMENT"
+  domainClass: "nphpt"
+  rangeClass: "calcium_persistence_status"
+  evidenceQuote: "Only patients with persistently normal adjusted calcium and elevated\
+    \ PTH on 2 consecutive occasions were included."
+- id: "nphpt_indicates_intermittent_hypercalcemia"
+  prefLabel: "NPHPT indicates intermittent hypercalcemia pattern"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "nphpt"
+  rangeClass: "intermittent_hypercalcemia"
+  evidenceQuote: "Intermittent hypercalcemia occurred in 7 patients."
+- id: "nphpt_requires_vitamin_d_sufficiency"
+  prefLabel: "NPHPT requires vitamin D sufficiency"
+  mapsToCoreRelation: "MISSING_PRECONDITION"
+  domainClass: "nphpt"
+  rangeClass: "vitamin_d_25oh_entity"
+  evidenceQuote: "NPHPT: normal adjusted calcium and high PTH, given that 25(OH)D\
+    \ ≥50 nmol/L and eGFR ≥60 ml/min/1.73 m2."
+- id: "nphpt_requires_normal_egfr"
+  prefLabel: "NPHPT requires normal eGFR"
+  mapsToCoreRelation: "MISSING_PRECONDITION"
+  domainClass: "nphpt"
+  rangeClass: "egfr_entity"
+  evidenceQuote: "NPHPT: normal adjusted calcium and high PTH, given that 25(OH)D\
+    \ ≥50 nmol/L and eGFR ≥60 ml/min/1.73 m2."
+- id: "phpt_requires_fhh_exclusion"
+  prefLabel: "PHPT requires FHH exclusion"
+  mapsToCoreRelation: "MISSING_PRECONDITION"
+  domainClass: "phpt"
+  rangeClass: "fhh_exclusion_criteria"
+  evidenceQuote: "One patient was excluded because FHH could not be ruled out because\
+    \ of lack of urine calcium."
+- id: "secondary_hpt_blocks_nphpt_diagnosis"
+  prefLabel: "Secondary hyperparathyroidism blocks NPHPT diagnosis"
+  mapsToCoreRelation: "MISSING_PRECONDITION"
+  domainClass: "nphpt"
+  rangeClass: "secondary_hyperparathyroidism"
+  evidenceQuote: "Secondary hyperparathyroidism: a) low adjusted calcium and high\
+    \ PTH or, b) normal adjusted calcium and high PTH with 25(OH)D <50 nmol/L or eGFR\
+    \ <60 ml/min/1.73 m2."
+- id: "mahalanobis_classifies_patients"
+  prefLabel: "Mahalanobis distance classifies patients into categories"
+  mapsToCoreRelation: "USES_TOOL"
+  domainClass: "ten_category_biochemical_classification"
+  rangeClass: "mahalanobis_distance_classification"
+  evidenceQuote: "After applying the Mahalanobis distance, the ellipse seen in Fig.\
+    \ 1 was drawn."
+- id: "nphpt_has_serum_calcium_parameter"
+  prefLabel: "NPHPT evaluated by adjusted serum calcium"
+  mapsToCoreRelation: "PARAMETER_OF"
+  domainClass: "serum_calcium_adjusted_entity"
+  rangeClass: "nphpt"
+  evidenceQuote: "The mean adjusted calcium was found to be significantly lower in\
+    \ the NPHPT group compared with the PHPT group."
+- id: "nphpt_has_pth_parameter"
+  prefLabel: "NPHPT evaluated by PTH level"
+  mapsToCoreRelation: "PARAMETER_OF"
+  domainClass: "pth_level_entity"
+  rangeClass: "nphpt"
+  evidenceQuote: "PTH did not differ significantly between NPHPT and PHPT (115.4 and\
+    \ 116.0 ng/L, respectively)."
+- id: "intermittent_hypercalcemia_precedes_persistent"
+  prefLabel: "Intermittent hypercalcemia may precede persistent hypercalcemia"
+  mapsToCoreRelation: "PRECEDES"
+  domainClass: "intermittent_hypercalcemia"
+  rangeClass: "phpt"
+  evidenceQuote: "Silverberg and Bilezikian found hypercalcemia in 3 patients after\
+    \ 1 year of follow-up. The researchers from this paper first proposed that NPHPT\
+    \ is the first phase of a biphasic disease course."
+- id: "ten_category_includes_nphpt"
+  prefLabel: "Ten-category classification includes NPHPT"
+  mapsToCoreRelation: "CONTAINS_COMPONENT"
+  domainClass: "ten_category_biochemical_classification"
+  rangeClass: "nphpt"
+  evidenceQuote: "patients were divided into 10 categories as described as follows."
+- id: "ten_category_includes_phpt"
+  prefLabel: "Ten-category classification includes PHPT"
+  mapsToCoreRelation: "CONTAINS_COMPONENT"
+  domainClass: "ten_category_biochemical_classification"
+  rangeClass: "phpt"
+  evidenceQuote: "patients were divided into 10 categories as described as follows."
+- id: "ten_category_includes_secondary_hpt"
+  prefLabel: "Ten-category classification includes secondary hyperparathyroidism"
+  mapsToCoreRelation: "CONTAINS_COMPONENT"
+  domainClass: "ten_category_biochemical_classification"
+  rangeClass: "secondary_hyperparathyroidism"
+  evidenceQuote: "patients were divided into 10 categories as described as follows."
+- id: "ellipse_defines_normal_boundary"
+  prefLabel: "Mahalanobis ellipse defines normal boundary"
+  mapsToCoreRelation: "ARCHETYPE"
+  domainClass: "ellipse_normal_boundary"
+  rangeClass: "mahalanobis_distance_classification"
+  evidenceQuote: "In total, 5574 patients were inside the ellipse and were considered\
+    \ 'normal,' whereas the rest were outliers."
+- id: "within_subject_anova_measures_calcium_variability"
+  prefLabel: "Within-subject ANOVA measures calcium variability"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "within_subject_variability_anova"
+  rangeClass: "serum_calcium_adjusted_entity"
+  evidenceQuote: "The ANOVA method was used to calculate the within-subject variance\
+    \ because this method addresses the case of participants having different numbers\
+    \ of observations."
+- id: "mixed_linear_model_compares_groups"
+  prefLabel: "Mixed linear model compares follow-up measurements between groups"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "mixed_linear_model_followup"
+  rangeClass: "pth_level_entity"
+  evidenceQuote: "For the comparison of the overall measurements of PTH and adjusted\
+    \ calcium resulting from follow-up, we used a mixed linear model."
+- id: "nphpt_study_at_metabolic_bone_centre"
+  prefLabel: "NPHPT study conducted at Metabolic Bone Centre"
+  mapsToCoreRelation: "LOCATED_IN"
+  domainClass: "nphpt"
+  rangeClass: "metabolic_bone_centre"
+  evidenceQuote: "This work was performed at the Metabolic Bone Centre (MBC) at Sheffield\
+    \ Teaching Hospitals National Health Service Foundation Trust."
+- id: "bmd_measured_by_hologic_dxa"
+  prefLabel: "BMD measured by Hologic DXA scanner"
+  mapsToCoreRelation: "PRODUCED_BY"
+  domainClass: "bmd_z_score_spine"
+  rangeClass: "dxa_scanner_hologic"
   evidenceQuote: "BMD was performed using dual-energy X-ray absorptiometry (DXA) of\
     \ the lumbar spine and the proximal femur in posteroanterior projection."
-- id: "differentiated_by_test"
-  prefLabel: "differentiated_by_test"
-  altLabels:
-  - "differentiated using test"
+- id: "analyses_performed_in_r_studio"
+  prefLabel: "Statistical analyses performed in RStudio"
   mapsToCoreRelation: "USES_TOOL"
-  domainClass: "primary_hyperparathyroidism"
-  rangeClass: "biomarker"
-  evidenceQuote: "To include only patients with PHPT in this group, one or more of\
-    \ the following criteria were used: 24-hour urine calcium greater than 2.5 mmol/24\
-    \ h or fractional excretion greater than 0.02; or surgically proven PHPT. This\
-    \ was performed to exclude FHH."
-- id: "exhibits_natural_history"
-  prefLabel: "exhibits_natural_history"
-  altLabels:
-  - "exhibits trajectory"
-  mapsToCoreRelation: "HAS_CONDITION"
-  domainClass: "hyperparathyroidism"
-  rangeClass: "natural_history_pattern"
-  evidenceQuote: "Two patterns were identified while studying the natural history:\
-    \ persistent normocalcemia and intermittent hypercalcemia."
-- id: "manages_condition"
-  prefLabel: "manages_condition"
-  altLabels:
-  - "manages condition"
-  - "treats"
+  domainClass: "ten_category_biochemical_classification"
+  rangeClass: "r_studio_software"
+  evidenceQuote: "The statistical analyses have been performed using R studio statistical\
+    \ software, version 1.1.442."
+- id: "nphpt_can_progress_to_phpt"
+  prefLabel: "NPHPT can progress to hypercalcemic PHPT"
+  mapsToCoreRelation: "PRECEDES"
+  domainClass: "nphpt"
+  rangeClass: "phpt"
+  evidenceQuote: "NPHPT is the first phase of a biphasic disease course, which can\
+    \ be followed by hypercalcemic hyperparathyroidism."
+- id: "fhh_blocks_phpt_diagnosis"
+  prefLabel: "FHH must be excluded before PHPT diagnosis"
+  mapsToCoreRelation: "MISSING_PRECONDITION"
+  domainClass: "phpt"
+  rangeClass: "familial_hypocalciuric_hypercalcemia"
+- id: "individual_variability_governs_calcium_assessment"
+  prefLabel: "Individual calcium variability range governs assessment of true normocalcemia"
+  mapsToCoreRelation: "GOVERNED_BY_RULE"
+  domainClass: "serum_calcium_adjusted"
+  rangeClass: "individual_calcium_variability_range"
+  evidenceQuote: "To ensure that a person has normal calcium, we need to know his\
+    \ or her individual range of variability."
+- id: "nphpt_has_intermittent_hypercalcemia_pattern"
+  prefLabel: "NPHPT commonly exhibits intermittent hypercalcemia"
+  mapsToCoreRelation: "HAS_ATTRIBUTE"
+  domainClass: "nphpt"
+  rangeClass: "intermittent_hypercalcemia_in_nphpt"
+- id: "nphpt_associated_with_multiglandular_disease"
+  prefLabel: "NPHPT associated with multiglandular disease"
+  mapsToCoreRelation: "REFERS_TO"
+  domainClass: "nphpt"
+  rangeClass: "multiglandular_disease_nphpt_association"
+- id: "nphpt_associated_with_lower_adenoma_weight"
+  prefLabel: "NPHPT associated with lower adenoma weight"
+  mapsToCoreRelation: "REFERS_TO"
+  domainClass: "nphpt"
+  rangeClass: "adenoma_weight_nphpt_vs_phpt"
+- id: "baseline_calcium_indicates_progression"
+  prefLabel: "Baseline calcium level indicates likelihood of progression"
   mapsToCoreRelation: "TARGETS"
-  domainClass: "continuous_observation"
-  rangeClass: "hyperparathyroidism"
+  domainClass: "baseline_calcium_predictor_progression"
+  rangeClass: "biphasic_disease_course"
+- id: "parat_addresses_nphpt_phpt_relationship"
+  prefLabel: "PARAT consensus addresses NPHPT-PHPT relationship"
+  mapsToCoreRelation: "REFERS_TO"
+  domainClass: "parat_consensus"
+  rangeClass: "nphpt_mild_phpt_hypothesis"
+- id: "snp_rs17251221_indicates_pth_resistance"
+  prefLabel: "SNP rs17251221 indicates PTH resistance"
+  mapsToCoreRelation: "REFERS_TO"
+  domainClass: "calcium_sensing_receptor_snp_rs17251221"
+  rangeClass: "pth_resistance"
+  evidenceQuote: "the single-nucleotide polymorphism rs17251221 (A986S) in the calcium\
+    \ sensing receptor has been linked to PTH resistance"
+- id: "s_allele_associated_higher_pth"
+  prefLabel: "S allele associated with higher PTH in NPHPT"
+  mapsToCoreRelation: "HAS_ATTRIBUTE"
+  domainClass: "calcium_sensing_receptor_snp_rs17251221"
+  rangeClass: "pth_level"
+  evidenceQuote: "In these patients, the S allele was associated with significantly\
+    \ higher levels of serum-intact PTH (P = .024) after adjusting for factors such\
+    \ as vitamin D and calcium concentrations."
+- id: "nphpt_is_specialization_of_phpt"
+  prefLabel: "NPHPT is a variant of PHPT"
+  mapsToCoreRelation: "SPECIALIZATION_OF"
+  domainClass: "nphpt"
+  rangeClass: "phpt"
+  evidenceQuote: "We believe that NPHPT is a variant of PHPT."
+- id: "intermittent_hypercalcemia_complicates_monitoring"
+  prefLabel: "Intermittent hypercalcemia complicates monitoring"
+  mapsToCoreRelation: "CONDITION_MODIFIER"
+  domainClass: "international_guidelines_monitoring"
+  rangeClass: "intermittent_hypercalcemia"
+  evidenceQuote: "However, a majority of these patients have intermittent hypercalcemia;\
+    \ the subsequent results might be confusing both for the care provider and the\
+    \ patient as to whether surgery would be recommended."
+- id: "age_increases_pth_independent_factors"
+  prefLabel: "Age increases PTH independent of confounders"
+  mapsToCoreRelation: "PROPERTY_OF"
+  domainClass: "pth_level"
+  rangeClass: "age_related_pth_reference_interval"
+  evidenceQuote: "These results align well with the fact that PTH is known to increase\
+    \ with age. This increase was recently found to be independent of 25(OH)D, ionized\
+    \ calcium, phosphate, and renal function."
+- id: "parathyroid_tumor_causes_calcium_variability"
+  prefLabel: "Parathyroid tumor causes loss of calcium homeostasis"
+  mapsToCoreRelation: "PRODUCED_BY"
+  domainClass: "intermittent_hypercalcemia"
+  rangeClass: "loss_of_calcium_homeostasis_parathyroid_tumor"
+  evidenceQuote: "The authors suggested this could be a loss of calcium homeostasis\
+    \ by a parathyroid tumor."
+- id: "current_pth_ref_overdiagnoses_nphpt"
+  prefLabel: "Current PTH reference interval overdiagnoses NPHPT"
+  mapsToCoreRelation: "GOVERNED_BY_RULE"
+  domainClass: "nphpt"
+  rangeClass: "overdiagnosis_nphpt_age"
+  evidenceQuote: "By using the current reference interval in everyday practice, we\
+    \ are probably overdiagnosing NPHPT and may be subjecting older individuals to\
+    \ unnecessary testing."
+- id: "guidelines_recommend_annual_ca_pth"
+  prefLabel: "Guidelines recommend annual calcium and PTH testing"
+  mapsToCoreRelation: "HAS_FREQUENCY"
+  domainClass: "international_guidelines_monitoring"
+  rangeClass: "monitoring_interval_months"
+  evidenceQuote: "According to the international guidelines, calcium and PTH should\
+    \ be tested every year"
+- id: "guidelines_recommend_bmd_every_1_2_years"
+  prefLabel: "Guidelines recommend BMD every 1 to 2 years"
+  mapsToCoreRelation: "HAS_FREQUENCY"
+  domainClass: "international_guidelines_monitoring"
+  rangeClass: "bmd_monitoring_interval_years"
+  evidenceQuote: "whereas a BMD check should be performed every 1 to 2 years"
+- id: "nphpt_age_adjusted_definition_may_eliminate_diagnosis"
+  prefLabel: "age-adjusted PTH definition may eliminate NPHPT diagnosis"
+  mapsToCoreRelation: "RESOLVED_TO"
+  domainClass: "nphpt_age_adjusted_definition_proposal"
+  rangeClass: "nphpt"
+  evidenceQuote: "If we adjust the reference interval for PTH for age and use the\
+    \ current definition, NPHPT may not exist, as shown in this study."
+- id: "nphpt_average_calcium_definition_replaces_persistence_requirement"
+  prefLabel: "average calcium definition replaces persistence requirement"
+  mapsToCoreRelation: "REPLACES_VALUE"
+  domainClass: "nphpt_average_calcium_definition_proposal"
+  rangeClass: "persistent_normocalcemia"
+  evidenceQuote: "NPHPT should be defined as having the average calcium within normal\
+    \ limits (and not requiring it to be persistently normal)."
+- id: "nphpt_variant_model_specializes_phpt"
+  prefLabel: "NPHPT variant model specializes PHPT classification"
+  mapsToCoreRelation: "SPECIALIZATION_OF"
+  domainClass: "nphpt_as_phpt_variant_model"
+  rangeClass: "phpt"
+  evidenceQuote: "Another way forward would be to consider NPHPT as a variant of PHPT\
+    \ and follow-up and treat according to the current guidelines."
+- id: "vitamin_d_75_threshold_governs_overdiagnosis_risk"
+  prefLabel: "75 nmol/L vitamin D threshold governs overdiagnosis risk"
+  mapsToCoreRelation: "GOVERNED_BY_RULE"
+  domainClass: "vitamin_d_threshold_75_nmol_l"
+  rangeClass: "nphpt"
+  evidenceQuote: "values between 50 and 75 nmol/L might be associated with slight\
+    \ elevations of PTH, thus resulting in overdiagnosis of NPHPT."
+- id: "continuous_observation_targets_persistent_hypercalcemia"
+  prefLabel: "continuous observation targets persistent hypercalcemic hyperparathyroidism"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "continuous_observation_recommendation"
+  rangeClass: "phpt"
   evidenceQuote: "Our recommendation for managing a patient with high PTH and normal\
     \ calcium is continuous observation for the development of persistent hypercalcemic\
     \ hyperparathyroidism."
-- id: "precedes_intervention"
-  prefLabel: "precedes_intervention"
-  altLabels:
-  - "required before intervention"
-  - "precedes surgery"
+- id: "normoparathyroid_hypercalcemia_precedes_phpt_progression"
+  prefLabel: "normoparathyroid hypercalcemia precedes PHPT progression"
   mapsToCoreRelation: "PRECEDES"
-  domainClass: "persistent_hypercalcemia"
-  rangeClass: "parathyroidectomy"
-  evidenceQuote: "Subsequent hypercalcemia in these patients should be treated with\
-    \ caution, and any decisions for surgery should be made after persistently high\
-    \ levels of calcium have been confirmed."
-- id: "triggers_workup_for"
-  prefLabel: "triggers_workup_for"
-  altLabels:
-  - "indicates workup for"
-  mapsToCoreRelation: "REFERS_TO"
-  domainClass: "vertebral_fracture"
-  rangeClass: "secondary_osteoporosis"
-  evidenceQuote: "a laboratory workup for secondary osteoporosis was performed in\
-    \ patients having any of the following findings: low BMD for age (Z score < -2.0),\
-    \ vertebral fracture, or unexplained bone loss since the previous scan."
-- id: "classified_using"
-  prefLabel: "classified_using"
-  altLabels:
-  - "classified using metric"
-  mapsToCoreRelation: "DEPENDS_ON"
-  domainClass: "calcium_metabolism_disorder"
-  rangeClass: "mahalanobis_distance"
-  evidenceQuote: "Because calcium and PTH are not independent variables, a bivariate\
-    \ statistical approach was used to define the different categories of patients.\
-    \ Mahalanobis distance is a multidimensional generalization of the concept of\
-    \ measuring the number of SDs away an observation is from the mean of a distribution."
+  domainClass: "normoparathyroid_hypercalcemia_progression"
+  rangeClass: "phpt"
+  evidenceQuote: "These patients were previously been described to progress to PHPT."
+- id: "mean_calcium_classifies_nphpt"
+  prefLabel: "mean calcium classifies as NPHPT"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "mean_calcium_classification_proposal"
+  rangeClass: "nphpt"
+- id: "mean_calcium_classifies_phpt"
+  prefLabel: "mean calcium classifies as PHPT"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "mean_calcium_classification_proposal"
+  rangeClass: "phpt"
 taxonomies:
-- domainId: "medicine"
+- domainId: "metabolic_bone_medicine"
   parentDomain: "medical"
   jsonLdType: "schema:MedicalSpecialty"
-  definition: "Clinical medicine encompassing diagnosis, epidemiology, natural history,\
-    \ and management of human diseases."
-- domainId: "endocrinology"
-  parentDomain: "medical"
-  jsonLdType: "schema:MedicalSpecialty"
-  definition: "Medical sub-specialty addressing endocrine glands and hormonal homeostasis\
-    \ including parathyroid and calcium regulation."
+  definition: "Specialty focused on metabolic bone diseases including hyperparathyroidism,\
+    \ osteoporosis, and disorders of calcium and bone metabolism."
 - domainId: "metabolic_bone_disease"
   parentDomain: "medical"
   jsonLdType: "schema:MedicalSpecialty"
-  definition: "Clinical sub-specialty focused on osteoporosis, bone mineral density,\
-    \ fractures, and mineral metabolism disorders."
-- domainId: "chemical_pathology"
-  parentDomain: "medical:pathology"
+  definition: "Clinical specialty focused on diagnosis and management of metabolic\
+    \ bone disorders including hyperparathyroidism, osteoporosis, and mineral metabolism\
+    \ diseases."
+- domainId: "medical:endocrinology"
+  parentDomain: "medical"
   jsonLdType: "schema:MedicalSpecialty"
-  definition: "Clinical laboratory pathology specialty performing biochemical assays\
-    \ for calcium, PTH, vitamin D, renal function, and bone turnover markers."
+  definition: "Endocrinology sub-specialty covering parathyroid disorders including\
+    \ NPHPT and PHPT."
+- domainId: "medical:clinical_pathology"
+  parentDomain: "medical"
+  jsonLdType: "schema:MedicalSpecialty"
+  definition: "Clinical pathology specialty responsible for biochemical measurement\
+    \ of calcium, PTH, vitamin D, creatinine, phosphate, and alkaline phosphatase\
+    \ using automated analyzers with quality assurance through external assessment\
+    \ schemes."
+- domainId: "endocrinology"
+  parentDomain: "medical"
+  jsonLdType: "schema:MedicalSpecialty"
+  definition: "The branch of medicine dealing with hormones, glands, and metabolic\
+    \ disorders including hyperparathyroidism and calcium metabolism."
 triples:
 - subject: "yp:pack_normocalcemic-hyperparathyroidism-prevalence-natural-history-e322178dac"
   predicate: "dc:subject"
@@ -1481,6 +1840,10 @@ triples:
   literal: false
 - subject: "yp:pack_normocalcemic-hyperparathyroidism-prevalence-natural-history-e322178dac"
   predicate: "dc:subject"
+  object: "yp:entity_bone_density"
+  literal: false
+- subject: "yp:pack_normocalcemic-hyperparathyroidism-prevalence-natural-history-e322178dac"
+  predicate: "dc:subject"
   object: "yp:entity_sy7_q814_vup"
   literal: false
 - subject: "yp:pack_normocalcemic-hyperparathyroidism-prevalence-natural-history-e322178dac"
@@ -1498,6 +1861,10 @@ triples:
 - subject: "yp:pack_normocalcemic-hyperparathyroidism-prevalence-natural-history-e322178dac"
   predicate: "dc:subject"
   object: "yp:entity_humans"
+  literal: false
+- subject: "yp:pack_normocalcemic-hyperparathyroidism-prevalence-natural-history-e322178dac"
+  predicate: "dc:subject"
+  object: "yp:entity_hyperparathyroidism"
   literal: false
 - subject: "yp:pack_normocalcemic-hyperparathyroidism-prevalence-natural-history-e322178dac"
   predicate: "dc:subject"
@@ -1519,200 +1886,313 @@ triples:
   predicate: "dc:subject"
   object: "yp:entity_retrospective_studies"
   literal: false
-- subject: "yp:entity_calcium_metabolism_disorder"
-  predicate: "yp:pred_classified_using"
-  object: "yp:entity_mahalanobis_distance"
+- subject: "yp:pack_normocalcemic-hyperparathyroidism-prevalence-natural-history-e322178dac"
+  predicate: "dc:subject"
+  object: "yp:entity_united_kingdom"
   literal: false
-- subject: "yp:entity_calcium_metabolism_disorder"
-  predicate: "yp:pred_characterized_by_biomarker"
-  object: "yp:entity_adjusted_calcium"
+- subject: "yp:pack_normocalcemic-hyperparathyroidism-prevalence-natural-history-e322178dac"
+  predicate: "dc:subject"
+  object: "yp:entity_young_adult"
   literal: false
-- subject: "yp:entity_calcium_metabolism_disorder"
-  predicate: "yp:pred_characterized_by_biomarker"
-  object: "yp:entity_parathyroid_hormone"
+- subject: "yp:pack_normocalcemic-hyperparathyroidism-prevalence-natural-history-e322178dac"
+  predicate: "dc:subject"
+  object: "yp:entity_medicine"
   literal: false
-- subject: "yp:entity_primary_hyperparathyroidism"
-  predicate: "yp:pred_characterized_by_biomarker"
-  object: "yp:entity_adjusted_calcium"
+- subject: "yp:pack_normocalcemic-hyperparathyroidism-prevalence-natural-history-e322178dac"
+  predicate: "dc:subject"
+  object: "yp:entity_parathyroid_disorders_and_treatments"
   literal: false
-- subject: "yp:entity_primary_hyperparathyroidism"
-  predicate: "yp:pred_characterized_by_biomarker"
-  object: "yp:entity_parathyroid_hormone"
+- subject: "yp:entity_nphpt"
+  predicate: "yp:pred_is_a"
+  object: "yp:entity_phpt"
   literal: false
-- subject: "yp:entity_primary_hyperparathyroidism"
-  predicate: "yp:pred_characterized_by_biomarker"
-  object: "yp:entity_serum_phosphate"
+- subject: "yp:entity_nphpt"
+  predicate: "yp:pred_characterized_by"
+  object: "persistently_normal_calcium_and_elevated_pth"
+  literal: true
+- subject: "yp:entity_nphpt"
+  predicate: "yp:pred_requires_exclusion_of"
+  object: "yp:entity_secondary_hyperparathyroidism"
   literal: false
-- subject: "yp:entity_primary_hyperparathyroidism"
-  predicate: "yp:pred_caused_by"
-  object: "yp:entity_parathyroid_adenoma"
+- subject: "yp:entity_nphpt"
+  predicate: "yp:pred_is_a"
+  object: "yp:entity_variant_of_phpt"
   literal: false
-- subject: "yp:entity_primary_hyperparathyroidism"
-  predicate: "yp:pred_excluded_by"
-  object: "yp:entity_renal_transplant"
+- subject: "yp:entity_nphpt"
+  predicate: "yp:pred_nphpt_is_mild_form_of_phpt"
+  object: "yp:entity_phpt"
   literal: false
-- subject: "yp:entity_primary_hyperparathyroidism"
-  predicate: "yp:pred_differentiated_by_test"
-  object: "yp:entity_urine_calcium_24h"
+- subject: "yp:entity_nphpt"
+  predicate: "yp:pred_nphpt_exhibits_intermittent_hypercalcemia"
+  object: "yp:entity_intermittent_hypercalcemia_in_nphpt"
   literal: false
-- subject: "yp:entity_primary_hyperparathyroidism"
-  predicate: "yp:pred_differentiated_by_test"
-  object: "yp:entity_calcium_creatinine_clearance_ratio"
-  literal: false
-- subject: "yp:entity_primary_hyperparathyroidism"
-  predicate: "yp:pred_exhibits_natural_history"
-  object: "yp:entity_persistent_hypercalcemia"
-  literal: false
-- subject: "yp:entity_primary_hyperparathyroidism"
-  predicate: "yp:pred_exhibits_natural_history"
+- subject: "yp:entity_nphpt"
+  predicate: "yp:pred_has_characteristic"
+  object: "persistently normal calcium levels"
+  literal: true
+- subject: "yp:entity_nphpt"
+  predicate: "yp:pred_has_characteristic"
+  object: "elevated parathyroid hormone values"
+  literal: true
+- subject: "yp:entity_nphpt"
+  predicate: "yp:pred_requires_exclusion"
+  object: "secondary hyperparathyroidism causes"
+  literal: true
+- subject: "yp:entity_nphpt"
+  predicate: "yp:pred_hascharacteristic"
+  object: "normal adjusted calcium and elevated PTH"
+  literal: true
+- subject: "yp:entity_nphpt"
+  predicate: "yp:pred_requiresexclusion"
+  object: "secondary causes of hyperparathyroidism"
+  literal: true
+- subject: "yp:entity_nphpt"
+  predicate: "yp:pred_maypresentas"
+  object: "intermittent hypercalcemia"
+  literal: true
+- subject: "yp:entity_nphpt"
+  predicate: "yp:pred_rarelypresentsas"
+  object: "persistent normocalcemia"
+  literal: true
+- subject: "yp:entity_nphpt"
+  predicate: "yp:pred_has_typical_calcium_pattern"
   object: "yp:entity_intermittent_hypercalcemia"
   literal: false
-- subject: "yp:entity_normocalcemic_hyperparathyroidism"
-  predicate: "yp:pred_variant_of"
-  object: "yp:entity_primary_hyperparathyroidism"
+- subject: "yp:entity_nphpt"
+  predicate: "yp:pred_requires"
+  object: "vitamin_d_25oh_gte_50_nmol_l"
+  literal: true
+- subject: "yp:entity_nphpt"
+  predicate: "yp:pred_requires"
+  object: "egfr_gte_60_ml_min_1_73m2"
+  literal: true
+- subject: "yp:entity_nphpt"
+  predicate: "yp:pred_characterized_by"
+  object: "normal_adjusted_calcium_and_high_pth"
+  literal: true
+- subject: "yp:entity_nphpt"
+  predicate: "yp:pred_specialization_of"
+  object: "yp:entity_phpt"
   literal: false
-- subject: "yp:entity_normocalcemic_hyperparathyroidism"
-  predicate: "yp:pred_characterized_by_biomarker"
-  object: "yp:entity_adjusted_calcium"
+- subject: "yp:entity_nphpt"
+  predicate: "yp:pred_precedes"
+  object: "yp:entity_phpt"
   literal: false
-- subject: "yp:entity_normocalcemic_hyperparathyroidism"
-  predicate: "yp:pred_characterized_by_biomarker"
-  object: "yp:entity_parathyroid_hormone"
+- subject: "yp:entity_nphpt"
+  predicate: "yp:pred_commonly_exhibits"
+  object: "yp:entity_intermittent_hypercalcemia"
   literal: false
-- subject: "yp:entity_normocalcemic_hyperparathyroidism"
-  predicate: "yp:pred_characterized_by_biomarker"
-  object: "yp:entity_vitamin_d_25oh"
+- subject: "yp:entity_phpt"
+  predicate: "yp:pred_excludesdiagnosis"
+  object: "familial hypocalciuric hypercalcemia"
+  literal: true
+- subject: "yp:entity_phpt"
+  predicate: "yp:pred_characterized_by"
+  object: "high_adjusted_calcium_and_high_pth"
+  literal: true
+- subject: "yp:entity_phpt"
+  predicate: "yp:pred_requires_exclusion_of"
+  object: "yp:entity_fhh"
   literal: false
-- subject: "yp:entity_normocalcemic_hyperparathyroidism"
-  predicate: "yp:pred_characterized_by_biomarker"
-  object: "yp:entity_egfr"
+- subject: "yp:entity_phpt"
+  predicate: "yp:pred_requires_exclusion_of"
+  object: "yp:entity_familial_hypocalciuric_hypercalcemia"
   literal: false
-- subject: "yp:entity_normocalcemic_hyperparathyroidism"
-  predicate: "yp:pred_characterized_by_biomarker"
-  object: "yp:entity_casr_a986s_polymorphism"
-  literal: false
-- subject: "yp:entity_normocalcemic_hyperparathyroidism"
-  predicate: "yp:pred_caused_by"
-  object: "yp:entity_parathyroid_adenoma"
-  literal: false
-- subject: "yp:entity_normocalcemic_hyperparathyroidism"
-  predicate: "yp:pred_excluded_by"
-  object: "yp:entity_vitamin_d_deficiency"
-  literal: false
-  literal: false
-- subject: "yp:entity_normocalcemic_hyperparathyroidism"
-  predicate: "yp:pred_excluded_by"
-  object: "yp:entity_chronic_kidney_disease"
-  literal: false
-- subject: "yp:entity_normocalcemic_hyperparathyroidism"
-  predicate: "yp:pred_excluded_by"
-  object: "yp:entity_renal_calcium_loss"
-  literal: false
-- subject: "yp:entity_normocalcemic_hyperparathyroidism"
-  predicate: "yp:pred_excluded_by"
-  object: "yp:entity_renal_transplant"
-  literal: false
-- subject: "yp:entity_normocalcemic_hyperparathyroidism"
-  predicate: "yp:pred_excluded_by"
-  object: "yp:entity_tertiary_hyperparathyroidism"
-  literal: false
-- subject: "yp:entity_normocalcemic_hyperparathyroidism"
-  predicate: "yp:pred_excluded_by"
-  object: "yp:entity_pseudohypoparathyroidism"
-  literal: false
-- subject: "yp:entity_normocalcemic_hyperparathyroidism"
-  predicate: "yp:pred_excluded_by"
-  object: "yp:entity_crohn_disease"
-  literal: false
-- subject: "yp:entity_normocalcemic_hyperparathyroidism"
-  predicate: "yp:pred_confounded_by_medication"
-  object: "yp:entity_bisphosphonate"
-  literal: false
-- subject: "yp:entity_normocalcemic_hyperparathyroidism"
-  predicate: "yp:pred_confounded_by_medication"
-  object: "yp:entity_anticonvulsant"
-  literal: false
-- subject: "yp:entity_normocalcemic_hyperparathyroidism"
-  predicate: "yp:pred_confounded_by_medication"
-  object: "yp:entity_furosemide"
-  literal: false
-- subject: "yp:entity_normocalcemic_hyperparathyroidism"
-  predicate: "yp:pred_confounded_by_medication"
-  object: "yp:entity_loop_diuretic"
-  literal: false
-- subject: "yp:entity_normocalcemic_hyperparathyroidism"
-  predicate: "yp:pred_confounded_by_medication"
-  object: "yp:entity_thiazide_diuretic"
-  literal: false
-- subject: "yp:entity_normocalcemic_hyperparathyroidism"
-  predicate: "yp:pred_confounded_by_medication"
-  object: "yp:entity_lithium"
-  literal: false
-- subject: "yp:entity_normocalcemic_hyperparathyroidism"
-  predicate: "yp:pred_exhibits_natural_history"
+- subject: "yp:entity_intermittent_hypercalcemia"
+  predicate: "yp:pred_more_common_pattern_in_nphpt_than"
   object: "yp:entity_persistent_normocalcemia"
   literal: false
-- subject: "yp:entity_normocalcemic_hyperparathyroidism"
-  predicate: "yp:pred_exhibits_natural_history"
-  object: "yp:entity_intermittent_hypercalcemia"
+- subject: "yp:entity_intermittent_hypercalcemia"
+  predicate: "yp:pred_observed_frequency_nphpt"
+  object: "7 of 11"
+  literal: true
+- subject: "yp:entity_persistent_normocalcemia"
+  predicate: "yp:pred_observed_frequency_nphpt"
+  object: "4 of 11"
+  literal: true
+- subject: "yp:entity_serum_calcium_adjusted"
+  predicate: "yp:pred_reference_interval_lower"
+  object: "yp:entity_2.20"
   literal: false
-- subject: "yp:entity_familial_hypocalciuric_hypercalcemia"
-  predicate: "yp:pred_differentiated_by_test"
-  object: "yp:entity_urine_calcium_24h"
+- subject: "yp:entity_serum_calcium_adjusted"
+  predicate: "yp:pred_reference_interval_upper"
+  object: "yp:entity_2.60"
   literal: false
-- subject: "yp:entity_familial_hypocalciuric_hypercalcemia"
-  predicate: "yp:pred_differentiated_by_test"
-  object: "yp:entity_calcium_creatinine_clearance_ratio"
+- subject: "yp:entity_pth_level"
+  predicate: "yp:pred_reference_interval_lower"
+  object: "yp:entity_15"
+  literal: false
+- subject: "yp:entity_pth_level"
+  predicate: "yp:pred_reference_interval_upper"
+  object: "yp:entity_65"
   literal: false
 - subject: "yp:entity_secondary_hyperparathyroidism"
-  predicate: "yp:pred_caused_by"
-  object: "yp:entity_vitamin_d_deficiency"
+  predicate: "yp:pred_causedby"
+  object: "vitamin D deficiency or chronic kidney disease"
+  literal: true
+- subject: "yp:entity_secondary_hyperparathyroidism"
+  predicate: "yp:pred_blocks_diagnosis_of"
+  object: "yp:entity_nphpt"
   literal: false
 - subject: "yp:entity_secondary_hyperparathyroidism"
-  predicate: "yp:pred_caused_by"
-  object: "yp:entity_chronic_kidney_disease"
+  predicate: "yp:pred_blocks_diagnosis_of"
+  object: "yp:entity_phpt"
   literal: false
-- subject: "yp:entity_secondary_hyperparathyroidism"
-  predicate: "yp:pred_caused_by"
-  object: "yp:entity_renal_calcium_loss"
+- subject: "yp:entity_nphpt_mild_phpt_hypothesis"
+  predicate: "yp:pred_supported_by"
+  object: "yp:entity_similar_calcium_variability_nphpt_phpt"
   literal: false
-- subject: "yp:entity_secondary_hyperparathyroidism"
-  predicate: "yp:pred_caused_by"
-  object: "yp:entity_crohn_disease"
+- subject: "yp:entity_nphpt_mild_phpt_hypothesis"
+  predicate: "yp:pred_supported_by"
+  object: "yp:entity_similar_pth_levels_nphpt_phpt"
   literal: false
-- subject: "yp:entity_renal_calcium_loss"
-  predicate: "yp:pred_differentiated_by_test"
-  object: "yp:entity_urine_calcium_24h"
+- subject: "yp:entity_nphpt_mild_phpt_hypothesis"
+  predicate: "yp:pred_supported_by"
+  object: "yp:entity_intermittent_hypercalcemia_in_nphpt_patients"
   literal: false
-- subject: "yp:entity_vertebral_fracture"
-  predicate: "yp:pred_triggers_workup_for"
-  object: "yp:entity_secondary_osteoporosis"
+- subject: "yp:entity_vitamin_d_25oh"
+  predicate: "yp:pred_sufficiency_threshold"
+  object: "yp:entity_50"
   literal: false
 - subject: "yp:entity_egfr"
-  predicate: "yp:pred_classified_using"
-  object: "yp:entity_serum_creatinine"
+  predicate: "yp:pred_normal_function_threshold"
+  object: "yp:entity_60"
   literal: false
-- subject: "yp:entity_bone_mineral_density"
-  predicate: "yp:pred_measured_by"
-  object: "yp:entity_dxa_scan"
+- subject: "yp:entity_mahalanobis_distance_classification"
+  predicate: "yp:pred_has_attribute"
+  object: "MD² > 7.378 (χ²₂,₀.₉₇₅) defines outlier threshold"
+  literal: true
+- subject: "yp:entity_mahalanobis_distance_classification"
+  predicate: "yp:pred_has_attribute"
+  object: "Variables analyzed: log10-transformed adjusted calcium and PTH"
+  literal: true
+- subject: "yp:entity_mixed_linear_model_followup"
+  predicate: "yp:pred_has_attribute"
+  object: "Random effect models individual variability; fixed effect estimates between-group\
+    \ difference"
+  literal: true
+- subject: "yp:entity_ten_category_biochemical_classification"
+  predicate: "yp:pred_has_part"
+  object: "Categories: normal, HH, hypoparathyroidism, secondary_hpt, non_pth_hypercalcemia,\
+    \ nphpt, nhypo, normoparathyroid_hypercalcemia, normoparathyroid_hypocalcemia,\
+    \ unclassified_abnormal"
+  literal: true
+- subject: "yp:entity_parat_consensus"
+  predicate: "yp:pred_states_individual_calcium_variability_narrower_than_population_interval"
+  object: "4_times_narrower"
+  literal: true
+- subject: "yp:entity_calcium_sensing_receptor_snp_rs17251221"
+  predicate: "yp:pred_associated_with"
+  object: "yp:entity_higher_serum_intact_pth_in_nphpt"
   literal: false
-- subject: "yp:entity_bone_mineral_density"
-  predicate: "yp:pred_triggers_workup_for"
-  object: "yp:entity_secondary_osteoporosis"
+- subject: "yp:entity_nphpt_age_adjusted_definition_proposal"
+  predicate: "yp:pred_may_eliminate"
+  object: "yp:entity_nphpt"
   literal: false
-- subject: "yp:entity_persistent_hypercalcemia"
-  predicate: "yp:pred_precedes_intervention"
-  object: "yp:entity_parathyroidectomy"
+- subject: "yp:entity_nphpt_average_calcium_definition_proposal"
+  predicate: "yp:pred_replaces_requirement"
+  object: "yp:entity_persistent_normocalcemia"
   literal: false
-- subject: "yp:entity_parathyroidectomy"
-  predicate: "yp:pred_manages_condition"
-  object: "yp:entity_primary_hyperparathyroidism"
+- subject: "yp:entity_nphpt_as_phpt_variant_model"
+  predicate: "yp:pred_specializes_of"
+  object: "yp:entity_phpt"
   literal: false
-- subject: "yp:entity_continuous_observation"
-  predicate: "yp:pred_manages_condition"
-  object: "yp:entity_normocalcemic_hyperparathyroidism"
+- subject: "yp:entity_vitamin_d_threshold_75_nmol_l"
+  predicate: "yp:pred_addresses_overdiagnosis_of"
+  object: "yp:entity_nphpt"
   literal: false
-- subject: "yp:entity_continuous_observation"
-  predicate: "yp:pred_precedes_intervention"
-  object: "yp:entity_parathyroidectomy"
+- subject: "yp:entity_continuous_observation_recommendation"
+  predicate: "yp:pred_targets_development_of"
+  object: "yp:entity_persistent_hypercalcemic_hyperparathyroidism"
+  literal: false
+- subject: "yp:entity_mean_calcium_classification_proposal"
+  predicate: "yp:pred_refers_to"
+  object: "yp:entity_nphpt"
+  literal: false
+- subject: "yp:entity_mean_calcium_classification_proposal"
+  predicate: "yp:pred_refers_to"
+  object: "yp:entity_phpt"
+  literal: false
+- subject: "yp:entity_nphpt_mean_followup_calcium"
+  predicate: "yp:pred_equals"
+  object: "2.52"
+  literal: true
+  datatype: "yp:xsd:decimal"
+- subject: "yp:entity_phpt_mean_followup_calcium"
+  predicate: "yp:pred_equals"
+  object: "2.74"
+  literal: true
+  datatype: "yp:xsd:decimal"
+- subject: "yp:entity_control_mean_followup_calcium"
+  predicate: "yp:pred_equals"
+  object: "2.35"
+  literal: true
+  datatype: "yp:xsd:decimal"
+- subject: "yp:entity_nphpt_mean_followup_pth"
+  predicate: "yp:pred_equals"
+  object: "115.4"
+  literal: true
+  datatype: "yp:xsd:decimal"
+- subject: "yp:entity_phpt_mean_followup_pth"
+  predicate: "yp:pred_equals"
+  object: "116.0"
+  literal: true
+  datatype: "yp:xsd:decimal"
+- subject: "yp:entity_control_mean_followup_pth"
+  predicate: "yp:pred_equals"
+  object: "48.1"
+  literal: true
+  datatype: "yp:xsd:decimal"
+- subject: "yp:entity_nphpt_within_subject_sd_calcium"
+  predicate: "yp:pred_equals"
+  object: "0.089"
+  literal: true
+  datatype: "yp:xsd:decimal"
+- subject: "yp:entity_phpt_within_subject_sd_calcium"
+  predicate: "yp:pred_equals"
+  object: "0.088"
+  literal: true
+  datatype: "yp:xsd:decimal"
+- subject: "yp:entity_control_within_subject_sd_calcium"
+  predicate: "yp:pred_equals"
+  object: "0.083"
+  literal: true
+  datatype: "yp:xsd:decimal"
+- subject: "yp:entity_nphpt_mean_urine_calcium_24h"
+  predicate: "yp:pred_equals"
+  object: "4.25"
+  literal: true
+  datatype: "yp:xsd:decimal"
+- subject: "yp:entity_phpt_mean_urine_calcium_24h"
+  predicate: "yp:pred_equals"
+  object: "7.51"
+  literal: true
+  datatype: "yp:xsd:decimal"
+- subject: "yp:entity_nphpt_strict_guideline_prevalence"
+  predicate: "yp:pred_equals"
+  object: "zero"
+  literal: true
+- subject: "yp:entity_s_allele_carriers_nphpt"
+  predicate: "yp:pred_have_significantly_higher_pth"
+  object: "yp:entity_after_adjusting_vitamin_d_calcium"
+  literal: false
+- subject: "yp:entity_no_association_s_allele_phpt"
+  predicate: "yp:pred_observed_in"
+  object: "yp:entity_phpt_patients"
+  literal: false
+- subject: "yp:entity_pth_increase_with_age"
+  predicate: "yp:pred_independent_of"
+  object: "yp:entity_25ohd_ionized_calcium_phosphate_renal_function"
+  literal: false
+- subject: "yp:entity_nphpt_and_phpt"
+  predicate: "yp:pred_have_similar_calcium_variability"
+  object: "yp:entity_within_subject_sd"
+  literal: false
+- subject: "yp:entity_phpt_after_conversion"
+  predicate: "yp:pred_calcium_variability_more_than_doubled"
+  object: "yp:entity_compared_to_before_disorder"
+  literal: false
+- subject: "yp:entity_normoparathyroid_hypercalcemia_progression"
+  predicate: "yp:pred_precedes"
+  object: "yp:entity_phpt"
   literal: false
