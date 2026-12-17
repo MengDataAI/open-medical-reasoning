@@ -6,7 +6,7 @@
 # Source Copyright: © 2021 by the authors.
 # Source Attribution: Karel Dandurand, Dalal S Ali, Aliya A Khan. Primary Hyperparathyroidism: A Narrative Review of Diagnosis and Medical Management. Journal of Clinical Medicine (2021). DOI: 10.3390/jcm10081604. License: CC-BY-4.0
 # Modifications: Adapted and symbolized into structured YPipe KnowledgeModule artifacts from the upstream source (see ./NOTICE).
-# Extraction Model: internal (provider: Test extraction, extractor: v2.0.0)
+# Extraction Model: qwen4-35b-a3b (provider: alibaba-cloud, visionModel: gemini-4-neon-medium, extractor: v2.0.0)
 # License Details: Module: ./LICENSE, ./NOTICE, ./phpt-diagnosis-medical-management-2021-5a6f2588a4.provenance.ypipe, ./README.md, ./structureddetails.md | Repo root: ../LICENSE, ../NOTICE, ../LICENSES/CC-BY-4.0.txt
 # Acquisition Sources: https://pubmed.ncbi.nlm.nih.gov/33918966/ , https://pmc.ncbi.nlm.nih.gov/articles/PMC8068862/ , https://openalex.org/W3153588975 , https://www.mdpi.com/2077-0383/10/8/1604/pdf?version=1618211594
 # yaml-language-server: $schema=https://ypipe.com/schema/knowledgemodule/rules.schema.json
@@ -20,1042 +20,1895 @@ kind: "KnowledgeModuleRules"
 module: "phpt-diagnosis-medical-management-2021-5a6f2588a4"
 knowledgeModuleId: "58a8a3a5-f209-4659-abdd-bbe78ee8d55a"
 rules:
-- evidence:
-    quote: "Primary hyperparathyroidism is diagnosed in the presence of hypercalcemia\
-      \ and an elevated or inappropriately normal PTH level [6]."
-    section: "3. Diagnosis"
-    line: "13"
-  id: "exclude_non_pth_mediated_hypercalcemia"
-  intent: "diagnose_phpt_and_exclude_fhh"
-  modality: "CONSTRAINT"
-  priority: 30
-  then:
-    confidence: 1
-    predicate: "diagnostic_classification"
-    subject: "patient"
-    value: "non_pth_mediated_hypercalcemia"
-  when:
-    all:
-    - op: "eq"
-      param: "hypercalcemia_confirmed"
-      value: true
-    - op: "eq"
-      param: "pth_status"
-      value: "suppressed"
-- evidence:
-    quote: "The use of lithium and hydrochlorothiazide may lead to elevated serum\
-      \ calcium and PTH levels and should be discontinued 3 months prior to repeating\
-      \ the lab profile and confirming a diagnosis of PHPT."
-    section: "3. Diagnosis"
-    line: "15"
-  id: "exclude_medication_confounded_hypercalcemia"
-  intent: "diagnose_phpt_and_exclude_fhh"
-  modality: "CONSTRAINT"
-  priority: 30
-  then:
-    confidence: 1
-    predicate: "diagnostic_classification"
-    subject: "patient"
-    value: "medication_confounded_retest_required"
-  when:
-    all:
-    - op: "eq"
-      param: "hypercalcemia_confirmed"
-      value: true
-    - op: "eq"
-      param: "taking_lithium_or_thiazide"
-      value: true
-    any:
-    - op: "eq"
-      param: "pth_status"
-      value: "elevated"
-    - op: "eq"
-      param: "pth_status"
-      value: "inappropriately_normal"
-- evidence:
-    quote: "The CCCR is <0.01 in 80% of FHH cases and a CCCR > 0.02 makes FHH less\
-      \ likely [9]"
-    section: "3. Diagnosis"
-    line: "15"
-  id: "flag_fhh_suspected_low_cccr"
-  intent: "diagnose_phpt_and_exclude_fhh"
-  modality: "CONSTRAINT"
-  priority: 30
-  then:
-    confidence: 0.95
-    predicate: "diagnostic_classification"
-    subject: "patient"
-    value: "fhh_suspected_genetic_testing"
-  when:
-    all:
-    - op: "eq"
-      param: "hypercalcemia_confirmed"
-      value: true
-    - op: "lt"
-      param: "cccr"
-      value: 0.01
-    any:
-    - op: "eq"
-      param: "pth_status"
-      value: "elevated"
-    - op: "eq"
-      param: "pth_status"
-      value: "inappropriately_normal"
-    none:
-    - op: "eq"
-      param: "taking_lithium_or_thiazide"
-      value: true
-    - op: "eq"
-      param: "fhh_excluded"
-      value: true
-- evidence:
-    quote: "Approximately 20% of individuals with FHH have a CCCR between 0.01 and\
-      \ 0.02 and can overlap with the values encountered in PHPT patients. In those\
-      \ cases, a positive family history of asymptomatic hypercalcemia, a personal\
-      \ or familial history of failed neck exploration and a history of hypercalcemia\
-      \ present in childhood or young adulthood are all in favor of a FHH diagnosis\
-      \ [9]."
-    section: "3. Diagnosis"
-    line: "15"
-  id: "flag_fhh_suspected_overlap_with_risk_factors"
-  intent: "diagnose_phpt_and_exclude_fhh"
-  modality: "CONSTRAINT"
-  priority: 30
-  then:
-    confidence: 0.9
-    predicate: "diagnostic_classification"
-    subject: "patient"
-    value: "fhh_suspected_genetic_testing"
-  when:
-    all:
-    - op: "eq"
-      param: "hypercalcemia_confirmed"
-      value: true
-    - op: "gte"
-      param: "cccr"
-      value: 0.01
-    - op: "lte"
-      param: "cccr"
-      value: 0.02
-    - op: "eq"
-      param: "fhh_clinical_risk_factors"
-      value: true
-    any:
-    - op: "eq"
-      param: "pth_status"
-      value: "elevated"
-    - op: "eq"
-      param: "pth_status"
-      value: "inappropriately_normal"
-    none:
-    - op: "eq"
-      param: "taking_lithium_or_thiazide"
-      value: true
-    - op: "eq"
-      param: "fhh_excluded"
-      value: true
-- evidence:
-    quote: "Approximately 20% of individuals with FHH have a CCCR between 0.01 and\
-      \ 0.02 and can overlap with the values encountered in PHPT patients."
-    section: "3. Diagnosis"
-    line: "15"
-  id: "flag_fhh_indeterminate_overlap"
-  intent: "diagnose_phpt_and_exclude_fhh"
-  modality: "INFERENCE"
-  priority: 25
-  then:
-    confidence: 0.85
-    predicate: "diagnostic_classification"
-    subject: "patient"
-    value: "fhh_indeterminate_evaluate"
-  when:
-    all:
-    - op: "eq"
-      param: "hypercalcemia_confirmed"
-      value: true
-    - op: "gte"
-      param: "cccr"
-      value: 0.01
-    - op: "lte"
-      param: "cccr"
-      value: 0.02
-    any:
-    - op: "eq"
-      param: "pth_status"
-      value: "elevated"
-    - op: "eq"
-      param: "pth_status"
-      value: "inappropriately_normal"
-    none:
-    - op: "eq"
-      param: "taking_lithium_or_thiazide"
-      value: true
-    - op: "eq"
-      param: "fhh_excluded"
-      value: true
-    - op: "eq"
-      param: "fhh_clinical_risk_factors"
-      value: true
-- evidence:
-    quote: "Primary hyperparathyroidism is diagnosed in the presence of hypercalcemia\
-      \ and an elevated or inappropriately normal PTH level [6]."
-    section: "3. Diagnosis"
-    line: "13"
-  id: "confirm_phpt_with_fhh_excluded"
-  intent: "diagnose_phpt_and_exclude_fhh"
-  modality: "INFERENCE"
-  priority: 20
-  then:
-    confidence: 1
-    predicate: "diagnostic_classification"
-    subject: "patient"
-    value: "primary_hyperparathyroidism_confirmed"
-  when:
-    all:
-    - op: "eq"
-      param: "hypercalcemia_confirmed"
-      value: true
-    - op: "eq"
-      param: "fhh_excluded"
-      value: true
-    any:
-    - op: "eq"
-      param: "pth_status"
-      value: "elevated"
-    - op: "eq"
-      param: "pth_status"
-      value: "inappropriately_normal"
-    none:
-    - op: "eq"
-      param: "taking_lithium_or_thiazide"
-      value: true
-- evidence:
-    quote: "The CCCR is <0.01 in 80% of FHH cases and a CCCR > 0.02 makes FHH less\
-      \ likely [9]"
-    section: "3. Diagnosis"
-    line: "15"
-  id: "confirm_phpt_high_cccr"
-  intent: "diagnose_phpt_and_exclude_fhh"
-  modality: "INFERENCE"
-  priority: 20
-  then:
-    confidence: 0.95
-    predicate: "diagnostic_classification"
-    subject: "patient"
-    value: "primary_hyperparathyroidism_confirmed"
-  when:
-    all:
-    - op: "eq"
-      param: "hypercalcemia_confirmed"
-      value: true
-    - op: "gt"
-      param: "cccr"
-      value: 0.02
-    any:
-    - op: "eq"
-      param: "pth_status"
-      value: "elevated"
-    - op: "eq"
-      param: "pth_status"
-      value: "inappropriately_normal"
-    none:
-    - op: "eq"
-      param: "taking_lithium_or_thiazide"
-      value: true
-    - op: "eq"
-      param: "fhh_excluded"
-      value: false
-- evidence:
-    quote: "If the diagnosis of FHH cannot be excluded clinically, the DNA analysis\
-      \ of the CaSR, GNa11 and AP2S1 genes is warranted."
-    section: "3. Diagnosis"
-    line: "15"
-  id: "recommend_fhh_dna_testing"
-  intent: "diagnose_phpt_and_exclude_fhh"
-  modality: "NORMATIVE"
-  priority: 30
-  then:
-    confidence: 0.95
-    predicate: "genetic_evaluation_recommendation"
-    subject: "patient"
-    value: "fhh_gene_panel_casr_gna11_ap2s1"
-  when:
-    all:
-    - op: "eq"
-      param: "hypercalcemia_confirmed"
-      value: true
-    - op: "lte"
-      param: "cccr"
-      value: 0.02
-    any:
-    - op: "eq"
-      param: "pth_status"
-      value: "elevated"
-    - op: "eq"
-      param: "pth_status"
-      value: "inappropriately_normal"
-    none:
-    - op: "eq"
-      param: "taking_lithium_or_thiazide"
-      value: true
-    - op: "eq"
-      param: "fhh_excluded"
-      value: true
-- evidence:
-    quote: "Patients presenting with features or family history consistent with MEN\
-      \ or HPT-JT syndromes need further evaluation and gene analysis [14]. Genetic\
-      \ testing may also be warranted in certain patients with apparently isolated\
-      \ sporadic disease in the presence of features suggestive of an underlying genetic\
-      \ etiology, including young age at diagnosis, multiglandular disease, parathyroid\
-      \ carcinoma or atypical parathyroid adenoma, as approximately 10% of these patients\
-      \ have been shown to harbor de novo germline mutations causing PHPT [15]."
-    section: "3. Diagnosis"
-    line: "19"
-  id: "recommend_hereditary_phpt_genetic_testing"
-  intent: "diagnose_phpt_and_exclude_fhh"
+- id: "symptomatic_phpt_surgery_indicated"
   modality: "NORMATIVE"
   priority: 20
-  then:
-    confidence: 0.95
-    predicate: "genetic_evaluation_recommendation"
-    subject: "patient"
-    value: "syndromic_or_hereditary_phpt_gene_analysis"
+  intent: "route_surgical_vs_medical_management"
   when:
     all:
-    - op: "eq"
-      param: "genetic_testing_risk_factors"
+    - param: "nephrolithiasis_present"
+      op: "eq"
       value: true
-    none:
-    - op: "eq"
-      param: "taking_lithium_or_thiazide"
-      value: true
-- evidence:
-    quote: "PHPT may arise as part of a syndromic disorder, such as multiple endocrine\
-      \ neoplasia (MEN) 1, MEN2, MEN4 or hyperparathyroidism-jaw tumor (HPT-JT) syndrome,\
-      \ or present as an isolated non-syndromic endocrinopathy."
-    section: "3. Diagnosis"
-    line: "19"
-  id: "no_genetic_testing_indicated"
-  intent: "diagnose_phpt_and_exclude_fhh"
-  modality: "INFERENCE"
-  priority: 10
-  then:
-    confidence: 0.9
-    predicate: "genetic_evaluation_recommendation"
-    subject: "patient"
-    value: "not_routinely_indicated"
-  when:
-    all:
-    - op: "eq"
-      param: "fhh_excluded"
-      value: true
-    - op: "eq"
-      param: "genetic_testing_risk_factors"
-      value: false
-- evidence:
-    quote: "It is essential to exclude familial hypocalciuric hypercalcemia (FHH),\
-      \ a rare autosomal dominant disorder with three identified variants leading\
-      \ to the abnormal function of the CaSR, as surgery is not indicated in the presence\
-      \ of FHH."
-    section: "3. Diagnosis"
-    line: "15"
-  id: "contraindicate_surgery_in_fhh"
-  intent: "evaluate_surgical_indications"
-  modality: "CONSTRAINT"
-  priority: 30
-  then:
-    confidence: 1
-    predicate: "surgical_indication"
-    subject: "patient"
-    value: false
-  when:
     any:
-    - op: "eq"
-      param: "fhh_excluded"
-      value: false
-    - op: "lt"
-      param: "cccr"
-      value: 0.01
-    none:
-    - op: "eq"
-      param: "fhh_excluded"
+    - param: "fracture_history"
+      op: "eq"
       value: true
-- evidence:
+    - param: "osteoporosis_present"
+      op: "eq"
+      value: true
+    - param: "significant_hypercalcemia"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "management_pathway"
+    value: "surgery_recommended"
+    confidence: 0.95
+  evidence:
     quote: "Surgery is clearly the option of choice for those with symptomatic disease\
       \ and may also be suitable for those with asymptomatic disease in the absence\
       \ of comorbidities, as it is the only curative treatment strategy [7]."
     section: "1. Introduction"
     line: "7"
-  id: "surgical_indication_symptomatic_phpt"
-  intent: "evaluate_surgical_indications"
-  modality: "NORMATIVE"
-  priority: 20
-  then:
-    confidence: 1
-    predicate: "surgical_indication"
-    subject: "patient"
-    value: true
-  when:
-    all:
-    - op: "eq"
-      param: "symptomatic_phpt"
-      value: true
-    none:
-    - op: "eq"
-      param: "fhh_excluded"
-      value: false
-    - op: "eq"
-      param: "taking_lithium_or_thiazide"
-      value: true
-- evidence:
-    quote: "Parathyroidectomy is advised in patients younger than 50 years old and\
-      \ in the presence of either significant hypercalcemia, impaired renal function,\
-      \ renal stones or osteoporosis."
-    section: "Abstract"
-    line: "4"
-  id: "surgical_indication_age_under_50"
-  intent: "evaluate_surgical_indications"
-  modality: "NORMATIVE"
-  priority: 20
-  then:
-    confidence: 1
-    predicate: "surgical_indication"
-    subject: "patient"
-    value: true
-  when:
-    all:
-    - inRange: "under_50"
-      param: "age"
-    none:
-    - op: "eq"
-      param: "fhh_excluded"
-      value: false
-    - op: "eq"
-      param: "taking_lithium_or_thiazide"
-      value: true
-- evidence:
-    quote: "Impaired kidney function has been described in PHPT, with up to 17% of\
-      \ asymptomatic patients presenting with an estimated glomerular filtration rate\
-      \ below 60 mL/min in one cross-sectional study of 294 patients [35], and it\
-      \ appears to be related to the severity and duration of hypercalcemia."
-    section: "4.2. Renal Manifestations"
-    line: "29"
-  id: "surgical_indication_renal_impairment_or_stones"
-  intent: "evaluate_surgical_indications"
-  modality: "NORMATIVE"
-  priority: 20
-  then:
-    confidence: 1
-    predicate: "surgical_indication"
-    subject: "patient"
-    value: true
-  when:
-    any:
-    - inRange: "impaired_ckd"
-      param: "egfr"
-    - op: "eq"
-      param: "nephrolithiasis_or_nephrocalcinosis"
-      value: true
-    none:
-    - op: "eq"
-      param: "fhh_excluded"
-      value: false
-    - op: "eq"
-      param: "taking_lithium_or_thiazide"
-      value: true
-- evidence:
-    quote: "Parathyroidectomy is advised in patients younger than 50 years old and\
-      \ in the presence of either significant hypercalcemia, impaired renal function,\
-      \ renal stones or osteoporosis."
-    section: "Abstract"
-    line: "4"
-  id: "surgical_indication_skeletal_or_significant_hypercalcemia"
-  intent: "evaluate_surgical_indications"
-  modality: "NORMATIVE"
-  priority: 20
-  then:
-    confidence: 1
-    predicate: "surgical_indication"
-    subject: "patient"
-    value: true
-  when:
-    any:
-    - op: "eq"
-      param: "osteoporosis_or_low_bmd"
-      value: true
-    - op: "eq"
-      param: "significant_hypercalcemia"
-      value: true
-    - op: "gt"
-      param: "corrected_serum_calcium"
-      value: 3
-    none:
-    - op: "eq"
-      param: "fhh_excluded"
-      value: false
-    - op: "eq"
-      param: "taking_lithium_or_thiazide"
-      value: true
-- evidence:
-    quote: "While patients with asymptomatic mild disease that do not meet surgical\
-      \ criteria may be followed conservatively, pharmacologic interventions may be\
-      \ considered in patients with osteoporosis or low BMD with progressive declines\
-      \ in BMD or in those who meet surgical criteria for interventions but are not\
-      \ able to proceed in the presence of comorbidities precluding parathyroidectomy,\
-      \ who refuse surgery or in those who failed surgery."
-    section: "6. Pharmacologic Intervention"
-    line: "50"
-  id: "no_surgical_indication_mild_asymptomatic"
-  intent: "evaluate_surgical_indications"
+    cites:
+    - "ref_7"
+- id: "asymptomatic_phpt_surgery_conditional_no_comorbidities"
   modality: "INFERENCE"
-  priority: 10
-  then:
-    confidence: 1
-    predicate: "surgical_indication"
-    subject: "patient"
-    value: false
-  when:
-    all:
-    - inRange: "r_50_and_older"
-      param: "age"
-    - op: "eq"
-      param: "symptomatic_phpt"
-      value: false
-    - op: "eq"
-      param: "significant_hypercalcemia"
-      value: false
-    - op: "gte"
-      param: "egfr"
-      value: 60
-    - op: "eq"
-      param: "nephrolithiasis_or_nephrocalcinosis"
-      value: false
-    - op: "eq"
-      param: "osteoporosis_or_low_bmd"
-      value: false
-    none:
-    - op: "gt"
-      param: "corrected_serum_calcium"
-      value: 3
-- evidence:
-    quote: "Surgery is always appropriate in suitable surgical candidates, however,\
-      \ medical management may be considered in those with mild asymptomatic disease,\
-      \ contraindications to surgery or failed previous surgical intervention."
-    section: "Abstract"
-    line: "4"
-  id: "route_to_parathyroidectomy"
-  intent: "evaluate_surgical_indications"
-  modality: "NORMATIVE"
   priority: 20
+  intent: "route_surgical_vs_medical_management"
+  when:
+    none:
+    - param: "surgical_comorbidity_barrier"
+      op: "eq"
+      value: true
+    - param: "surgery_declined_or_contraindicated"
+      op: "eq"
+      value: true
+    - param: "prior_parathyroidectomy"
+      op: "eq"
+      value: true
+    - subject: "patient"
+      predicate: "clinical_exclusion_alert"
+      value: "fhh_suspected"
+    - subject: "patient"
+      predicate: "management_pathway"
+      value: "surgery_contraindicated_fhh"
   then:
-    confidence: 1
-    predicate: "management_pathway"
     subject: "patient"
-    value: "parathyroidectomy"
+    predicate: "management_pathway"
+    value: "surgery_may_be_suitable"
+    confidence: 0.85
+  evidence:
+    section: "1. Introduction"
+    quote: "Surgery is clearly the option of choice for those with symptomatic disease\
+      \ and may also be suitable for those with asymptomatic disease in the absence\
+      \ of comorbidities, as it is the only curative treatment strategy [7]."
+    line: "7"
+    cites:
+    - "ref_7"
+- id: "constraint_surgical_comorbidity_barrier_blocks_surgery"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "route_surgical_vs_medical_management"
   when:
     all:
-    - op: "eq"
-      param: "surgical_candidate_status"
-      value: "suitable_and_willing"
-    any:
-    - op: "eq"
-      param: "symptomatic_phpt"
+    - param: "surgical_comorbidity_barrier"
+      op: "eq"
       value: true
-    - inRange: "under_50"
-      param: "age"
-    - inRange: "impaired_ckd"
-      param: "egfr"
-    - op: "eq"
-      param: "nephrolithiasis_or_nephrocalcinosis"
-      value: true
-    - op: "eq"
-      param: "osteoporosis_or_low_bmd"
-      value: true
-    - op: "eq"
-      param: "significant_hypercalcemia"
-      value: true
-    - op: "gt"
-      param: "corrected_serum_calcium"
-      value: 3
-    none:
-    - op: "eq"
-      param: "fhh_excluded"
-      value: false
-    - op: "eq"
-      param: "taking_lithium_or_thiazide"
-      value: true
-- evidence:
+  then:
+    subject: "patient"
+    predicate: "management_pathway"
+    value: "medical_management"
+    confidence: 1.0
+  evidence:
     quote: "A conservative approach may also be warranted in patients who are not\
       \ suitable surgical candidates or who do not wish to proceed with surgery or\
       \ who have failed previous surgical intervention."
     section: "1. Introduction"
     line: "7"
-  id: "route_to_medical_management_nonsurgical"
-  intent: "evaluate_surgical_indications"
-  modality: "NORMATIVE"
-  priority: 20
+- id: "constraint_surgery_declined_routes_medical"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "route_surgical_vs_medical_management"
+  when:
+    all:
+    - param: "surgery_declined_or_contraindicated"
+      op: "eq"
+      value: true
   then:
-    confidence: 1
-    predicate: "management_pathway"
     subject: "patient"
+    predicate: "management_pathway"
     value: "medical_management"
-  when:
-    any:
-    - op: "eq"
-      param: "surgical_candidate_status"
-      value: "contraindicated_or_comorbid"
-    - op: "eq"
-      param: "surgical_candidate_status"
-      value: "declines_surgery"
-    - op: "eq"
-      param: "surgical_candidate_status"
-      value: "failed_previous_surgery"
-    none:
-    - op: "eq"
-      param: "fhh_excluded"
-      value: false
-    - op: "eq"
-      param: "taking_lithium_or_thiazide"
-      value: true
-- evidence:
-    quote: "Patients not proceeding to parathyroidectomy must be closely followed\
-      \ with regular biochemical and BMD assessment."
-    section: "7. Conclusions"
-    line: "84"
-  id: "route_to_conservative_monitoring"
-  intent: "evaluate_surgical_indications"
-  modality: "INFERENCE"
-  priority: 10
-  then:
-    confidence: 0.9
-    predicate: "management_pathway"
-    subject: "patient"
-    value: "conservative_monitoring"
+    confidence: 1.0
+  evidence:
+    quote: "A conservative approach may also be warranted in patients who are not\
+      \ suitable surgical candidates or who do not wish to proceed with surgery or\
+      \ who have failed previous surgical intervention."
+    section: "1. Introduction"
+    line: "7"
+- id: "constraint_failed_prior_surgery_routes_medical"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "route_surgical_vs_medical_management"
   when:
     all:
-    - op: "eq"
-      param: "surgical_candidate_status"
-      value: "suitable_and_willing"
-    - inRange: "r_50_and_older"
-      param: "age"
-    - op: "eq"
-      param: "symptomatic_phpt"
-      value: false
-    - op: "eq"
-      param: "significant_hypercalcemia"
-      value: false
-    - op: "gte"
-      param: "egfr"
-      value: 60
-    - op: "eq"
-      param: "nephrolithiasis_or_nephrocalcinosis"
-      value: false
-    - op: "eq"
-      param: "osteoporosis_or_low_bmd"
-      value: false
-    none:
-    - op: "gt"
-      param: "corrected_serum_calcium"
-      value: 3
-    - op: "eq"
-      param: "fhh_excluded"
-      value: false
-    - op: "eq"
-      param: "taking_lithium_or_thiazide"
+    - param: "prior_parathyroidectomy"
+      op: "eq"
       value: true
-- evidence:
-    quote: "Therapy with aminobisphosphonates may be considered for skeletal protection\
-      \ in patients with osteoporosis not proceeding with surgery."
-    section: "6.3. Aminobisphosphonates"
-    line: "69"
-  id: "recommend_alendronate_or_denosumab_skeletal_protection"
-  intent: "select_medical_management"
+  then:
+    subject: "patient"
+    predicate: "management_pathway"
+    value: "medical_management"
+    confidence: 1.0
+  evidence:
+    quote: "A conservative approach may also be warranted in patients who are not\
+      \ suitable surgical candidates or who do not wish to proceed with surgery or\
+      \ who have failed previous surgical intervention."
+    section: "1. Introduction"
+    line: "7"
+- id: "asymptomatic_no_surgical_criteria_conservative_monitoring"
+  modality: "NORMATIVE"
+  priority: 15
+  intent: "monitor_longitudinal_followup"
+  when:
+    none:
+    - param: "nephrolithiasis_present"
+      op: "eq"
+      value: true
+    - param: "fracture_history"
+      op: "eq"
+      value: true
+    - param: "osteoporosis_present"
+      op: "eq"
+      value: true
+    - param: "significant_hypercalcemia"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "management_pathway"
+    value: "conservative_observation"
+    confidence: 0.85
+  evidence:
+    quote: "Approximately 70–80% of patients now present at an asymptomatic stage\
+      \ [6] and do not meet traditional criteria for surgery and may be followed with\
+      \ medical intervention if and as needed."
+    section: "1. Introduction"
+    line: "7"
+    cites:
+    - "ref_6"
+- id: "overt_skeletal_renal_manifestations_classify_symptomatic"
+  modality: "AXIOM"
+  priority: 25
+  intent: "stage_organ_involvement"
+  when:
+    any:
+    - param: "nephrolithiasis_present"
+      op: "eq"
+      value: true
+    - param: "nephrocalcinosis_present"
+      op: "eq"
+      value: true
+    - param: "fracture_history"
+      op: "eq"
+      value: true
+    - param: "osteoporosis_present"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "renal_involvement_finding"
+    value: "overt_organ_damage_present"
+    confidence: 0.9
+  evidence:
+    quote: "Overt manifestations of PHPT have classically targeted the skeletal and\
+      \ renal systems, with patients traditionally presenting with reduced bone mineral\
+      \ density (BMD) or fragility fractures, as well as kidney stones, nephrocalcinosis\
+      \ or renal insufficiency [4]."
+    section: "1. Introduction"
+    line: "7"
+    cites:
+    - "ref_4"
+- id: "phpt_core_biochemical_diagnostic_criteria"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_phpt_diagnostic_criteria"
+  when:
+    all:
+    - param: "serum_calcium"
+      op: "gt"
+      value: 2.575
+    - param: "pth_level"
+      op: "gte"
+      value: 65.0
+    none:
+    - subject: "patient"
+      predicate: "clinical_exclusion_alert"
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_drug_confounder_inadequate_washout"
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "phpt_confirmed_hypercalcemia_elevated_pth"
+    confidence: 0.95
+  evidence:
+    section: "3. Diagnosis"
+    quote: "Primary hyperparathyroidism is diagnosed in the presence of hypercalcemia\
+      \ and an elevated or inappropriately normal PTH level [6]."
+    line: "13"
+    cites:
+    - "ref_6"
+- id: "albumin_correction_or_ionized_calcium_required"
   modality: "NORMATIVE"
   priority: 20
-  then:
-    confidence: 0.95
-    predicate: "skeletal_therapy_recommendation"
-    subject: "patient"
-    value: "alendronate_or_denosumab"
+  intent: "assess_phpt_diagnostic_criteria"
   when:
     all:
-    - op: "eq"
-      param: "osteoporosis_or_low_bmd"
-      value: true
-    any:
-    - op: "eq"
-      param: "surgical_candidate_status"
-      value: "contraindicated_or_comorbid"
-    - op: "eq"
-      param: "surgical_candidate_status"
-      value: "declines_surgery"
-    - op: "eq"
-      param: "surgical_candidate_status"
-      value: "failed_previous_surgery"
+    - param: "serum_calcium"
+      op: "gt"
+      value: 2.575
     none:
-    - op: "eq"
-      param: "fhh_excluded"
-      value: false
-    - op: "eq"
-      param: "taking_lithium_or_thiazide"
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_drug_confounder_inadequate_washout"
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "calcium_confirmation_required_albumin_or_ionized"
+    confidence: 0.95
+  evidence:
+    section: "3. Diagnosis"
+    quote: "It is essential to ensure that serum calcium is not fictitiously elevated,\
+      \ and as such, serum calcium corrected for albumin or an ionized calcium should\
+      \ be obtained."
+    line: "13"
+- id: "constraint_lithium_thiazide_washout_required"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "exclude_fhh_and_confounders"
+  when:
+    any:
+    - param: "lithium_use"
+      op: "eq"
+      value: "current"
+    - param: "thiazide_use"
+      op: "eq"
+      value: "current"
+  then:
+    subject: "patient"
+    predicate: "clinical_exclusion_alert"
+    value: "drug_confounder_washout_required"
+    confidence: 1.0
+  evidence:
+    section: "3. Diagnosis"
+    quote: "The use of lithium and hydrochlorothiazide may lead to elevated serum\
+      \ calcium and PTH levels and should be discontinued 3 months prior to repeating\
+      \ the lab profile and confirming a diagnosis of PHPT."
+    line: "15"
+- id: "constraint_insufficient_washout_blocks_diagnosis"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "exclude_fhh_and_confounders"
+  when:
+    all:
+    - param: "washout_duration_months"
+      op: "lt"
+      value: 3.0
+    - any:
+      - param: "lithium_use"
+        op: "eq"
+        value: "recent_discontinued"
+      - param: "thiazide_use"
+        op: "eq"
+        value: "recent_discontinued"
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "excluded_drug_confounder_inadequate_washout"
+    confidence: 1.0
+  evidence:
+    section: "3. Diagnosis"
+    quote: "The use of lithium and hydrochlorothiazide may lead to elevated serum\
+      \ calcium and PTH levels and should be discontinued 3 months prior to repeating\
+      \ the lab profile and confirming a diagnosis of PHPT."
+    line: "15"
+- id: "constraint_fhh_surgery_contraindicated"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "route_surgical_vs_medical_management"
+  when:
+    all:
+    - param: "cccr"
+      op: "lt"
+      value: 0.01
+  then:
+    subject: "patient"
+    predicate: "management_pathway"
+    value: "surgery_contraindicated_fhh"
+    confidence: 0.95
+  evidence:
+    section: "3. Diagnosis"
+    quote: "It is essential to exclude familial hypocalciuric hypercalcemia (FHH),\
+      \ a rare autosomal dominant disorder with three identified variants leading\
+      \ to the abnormal function of the CaSR, as surgery is not indicated in the presence\
+      \ of FHH."
+    line: "15"
+- id: "cccr_below_001_supports_fhh"
+  modality: "COMPUTE"
+  priority: 22
+  intent: "exclude_fhh_and_confounders"
+  when:
+    all:
+    - param: "cccr"
+      op: "lt"
+      value: 0.01
+    none:
+    - param: "vitamin_d_25oh_level"
+      op: "lt"
+      value: 50.0
+    - param: "calcium_intake_mg_day"
+      op: "lt"
+      value: 450.0
+    - param: "egfr"
+      op: "lt"
+      value: 60.0
+    - param: "thiazide_use"
+      op: "eq"
+      value: "current"
+  then:
+    subject: "patient"
+    predicate: "clinical_exclusion_alert"
+    value: "fhh_suspected"
+    confidence: 0.9
+  evidence:
+    section: "3. Diagnosis"
+    quote: "The CCCR is <0.01 in 80% of FHH cases and a CCCR > 0.02 makes FHH less\
+      \ likely [9]"
+    line: "15"
+    cites:
+    - "ref_9"
+- id: "cccr_above_002_argues_against_fhh"
+  modality: "COMPUTE"
+  priority: 22
+  intent: "exclude_fhh_and_confounders"
+  when:
+    all:
+    - param: "cccr"
+      op: "gt"
+      value: 0.02
+    none:
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_drug_confounder_inadequate_washout"
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "phpt_likely_cccr_above_threshold"
+    confidence: 0.9
+  evidence:
+    section: "3. Diagnosis"
+    quote: "The CCCR is <0.01 in 80% of FHH cases and a CCCR > 0.02 makes FHH less\
+      \ likely [9]"
+    line: "15"
+    cites:
+    - "ref_9"
+- id: "cccr_overlap_zone_triggers_genetic_testing"
+  modality: "REACTIVE"
+  priority: 22
+  intent: "exclude_fhh_and_confounders"
+  when:
+    all:
+    - param: "cccr"
+      op: "gte"
+      value: 0.01
+    - param: "cccr"
+      op: "lte"
+      value: 0.02
+  then:
+    subject: "patient"
+    predicate: "clinical_exclusion_alert"
+    value: "fhh_overlap_zone_genetic_testing_warranted"
+    confidence: 0.95
+  evidence:
+    section: "3. Diagnosis"
+    quote: "Approximately 20% of individuals with FHH have a CCCR between 0.01 and\
+      \ 0.02 and can overlap with the values encountered in PHPT patients."
+    line: "15"
+- id: "family_history_hypercalcemia_favors_fhh_in_overlap"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "exclude_fhh_and_confounders"
+  when:
+    all:
+    - param: "cccr"
+      op: "gte"
+      value: 0.01
+    - param: "cccr"
+      op: "lte"
+      value: 0.02
+    - param: "family_history_hypercalcemia"
+      op: "eq"
       value: true
-- evidence:
+  then:
+    subject: "patient"
+    predicate: "clinical_exclusion_alert"
+    value: "fhh_favored_by_family_history"
+    confidence: 0.85
+  evidence:
+    section: "3. Diagnosis"
+    quote: "In those cases, a positive family history of asymptomatic hypercalcemia,\
+      \ a personal or familial history of failed neck exploration and a history of\
+      \ hypercalcemia present in childhood or young adulthood are all in favor of\
+      \ a FHH diagnosis [9]."
+    line: "15"
+    cites:
+    - "ref_9"
+- id: "failed_neck_exploration_favors_fhh_in_overlap"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "exclude_fhh_and_confounders"
+  when:
+    all:
+    - param: "cccr"
+      op: "gte"
+      value: 0.01
+    - param: "cccr"
+      op: "lte"
+      value: 0.02
+    - param: "failed_neck_exploration_history"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "clinical_exclusion_alert"
+    value: "fhh_favored_by_failed_neck_exploration"
+    confidence: 0.85
+  evidence:
+    section: "3. Diagnosis"
+    quote: "In those cases, a positive family history of asymptomatic hypercalcemia,\
+      \ a personal or familial history of failed neck exploration and a history of\
+      \ hypercalcemia present in childhood or young adulthood are all in favor of\
+      \ a FHH diagnosis [9]."
+    line: "15"
+    cites:
+    - "ref_9"
+- id: "constraint_low_cccr_non_fhh_confounders"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "exclude_fhh_and_confounders"
+  when:
+    all:
+    - param: "cccr"
+      op: "lt"
+      value: 0.01
+    any:
+    - param: "egfr"
+      op: "lt"
+      value: 60.0
+    - param: "vitamin_d_25oh_level"
+      op: "lt"
+      value: 50.0
+    - param: "calcium_intake_mg_day"
+      op: "lt"
+      value: 450.0
+    - param: "thiazide_use"
+      op: "eq"
+      value: "current"
+  then:
+    subject: "patient"
+    predicate: "clinical_exclusion_alert"
+    value: "low_cccr_confounder_not_fhh"
+    confidence: 0.9
+  evidence:
+    section: "3. Diagnosis"
+    quote: "It is also important to exclude other factors resulting in a low CCCR\
+      \ and these include renal impairment, vitamin D inadequacy or low calcium intake,\
+      \ as well as the use of thiazide diuretics which enhance renal calcium reabsorption\
+      \ [9]."
+    line: "15"
+    cites:
+    - "ref_9"
+- id: "syndromic_features_require_gene_analysis"
+  modality: "NORMATIVE"
+  priority: 20
+  intent: "assess_phpt_diagnostic_criteria"
+  when:
+    all:
+    - param: "family_history_hypercalcemia"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "syndromic_evaluation_gene_analysis_needed"
+    confidence: 0.9
+  evidence:
+    section: "3. Diagnosis"
+    quote: "Patients presenting with features or family history consistent with MEN\
+      \ or HPT-JT syndromes need further evaluation and gene analysis [14]."
+    line: "19"
+    cites:
+    - "ref_14"
+- id: "sporadic_phpt_genetic_etiology_features_warrant_testing"
+  modality: "NORMATIVE"
+  priority: 20
+  intent: "assess_phpt_diagnostic_criteria"
+  when:
+    all:
+    - param: "age_years"
+      op: "lt"
+      value: 50.0
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "genetic_testing_warranted_young_onset"
+    confidence: 0.85
+  evidence:
+    section: "3. Diagnosis"
+    quote: "Genetic testing may also be warranted in certain patients with apparently\
+      \ isolated sporadic disease in the presence of features suggestive of an underlying\
+      \ genetic etiology, including young age at diagnosis, multiglandular disease,\
+      \ parathyroid carcinoma or atypical parathyroid adenoma, as approximately 10%\
+      \ of these patients have been shown to harbor de novo germline mutations causing\
+      \ PHPT [15]."
+    line: "19"
+    cites:
+    - "ref_15"
+- id: "fhh_overlap_no_clinical_features_consider_genetic"
+  modality: "NORMATIVE"
+  priority: 20
+  intent: "exclude_fhh_and_confounders"
+  when:
+    all:
+    - param: "cccr"
+      op: "gte"
+      value: 0.01
+    - param: "cccr"
+      op: "lte"
+      value: 0.02
+    none:
+    - param: "family_history_hypercalcemia"
+      op: "eq"
+      value: true
+    - param: "failed_neck_exploration_history"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "clinical_exclusion_alert"
+    value: "fhh_indeterminate_genetic_testing_warranted"
+    confidence: 0.95
+  evidence:
+    section: "3. Diagnosis"
+    quote: "If the diagnosis of FHH cannot be excluded clinically, the DNA analysis\
+      \ of the CaSR, GNa11 and AP2S1 genes is warranted."
+    line: "15"
+- id: "proc_phpt_full_diagnostic_workflow"
+  modality: "PROCEDURAL"
+  priority: 10
+  intent: "assess_phpt_diagnostic_criteria"
+  trigger:
+    all:
+    - param: "serum_calcium"
+      op: "gt"
+      value: 2.575
+    - param: "pth_level"
+      op: "gte"
+      value: 65.0
+  steps:
+  - step: 1
+    id: "confirm_true_hypercalcemia"
+    action: "Obtain serum calcium corrected for albumin or ionized calcium to ensure\
+      \ calcium is not fictitiously elevated before proceeding with PHPT workup"
+    capability: "biochemical_diagnosis_engine"
+    dependsOn: []
+    inputs:
+    - "serum_calcium"
+    - "albumin_level"
+    outputs:
+    - "diagnostic_verdict"
+    args:
+      confirmation_method: "albumin_corrected_or_ionized"
+    outputMapping:
+      corrected_calcium_confirmed: "serum_calcium_confirmed_elevated"
+    requiresApproval: false
+  - step: 2
+    id: "washout_drug_confounders"
+    action: "Discontinue lithium and/or hydrochlorothiazide for minimum 3 months and\
+      \ repeat laboratory profile to confirm PHPT diagnosis is not drug-induced"
+    capability: "biochemical_diagnosis_engine"
+    dependsOn:
+    - "confirm_true_hypercalcemia"
+    inputs:
+    - "lithium_use"
+    - "thiazide_use"
+    - "washout_duration_months"
+    outputs:
+    - "diagnostic_verdict"
+    args:
+      minimum_washout_months: 3
+    outputMapping:
+      drug_confounder_excluded: "drug_confounders_cleared"
+    requiresApproval: false
+  - step: 3
+    id: "calculate_cccr_fhh_assessment"
+    action: "Calculate calcium-to-creatinine clearance ratio (CCCR) using formula\
+      \ (urinary_calcium × serum_creatinine) / (serum_calcium × urinary_creatinine)\
+      \ and apply threshold logic: <0.01 supports FHH, >0.02 makes FHH less likely,\
+      \ 0.01–0.02 is overlap zone"
+    capability: "fhh_differential_engine"
+    dependsOn:
+    - "washout_drug_confounders"
+    inputs:
+    - "urinary_calcium"
+    - "serum_creatinine"
+    - "serum_calcium"
+    - "urinary_creatinine"
+    - "cccr"
+    outputs:
+    - "clinical_exclusion_alert"
+    args:
+      fhh_threshold_low: 0.01
+      fhh_threshold_high: 0.02
+    outputMapping:
+      cccr_result: "fhh_differential_status"
+    requiresApproval: false
+  - step: 4
+    id: "assess_clinical_fhh_features_overlap_zone"
+    action: "If CCCR is in overlap zone (0.01–0.02), assess family history of asymptomatic\
+      \ hypercalcemia, personal/familial history of failed neck exploration, and history\
+      \ of hypercalcemia in childhood or young adulthood to favor FHH diagnosis"
+    capability: "fhh_differential_engine"
+    dependsOn:
+    - "calculate_cccr_fhh_assessment"
+    inputs:
+    - "family_history_hypercalcemia"
+    - "failed_neck_exploration_history"
+    outputs:
+    - "clinical_exclusion_alert"
+    args:
+      overlap_zone_low: 0.01
+      overlap_zone_high: 0.02
+    outputMapping:
+      clinical_fhh_favoring: "fhh_clinical_assessment_result"
+    requiresApproval: false
+  - step: 5
+    id: "exclude_non_fhh_low_cccr_confounders"
+    action: "Exclude other factors resulting in low CCCR unrelated to FHH including\
+      \ renal impairment, vitamin D inadequacy, low calcium intake, thiazide diuretic\
+      \ use, and consider racial factors (African descent)"
+    capability: "fhh_differential_engine"
+    dependsOn:
+    - "calculate_cccr_fhh_assessment"
+    inputs:
+    - "egfr"
+    - "vitamin_d_25oh_level"
+    - "calcium_intake_mg_day"
+    - "thiazide_use"
+    outputs:
+    - "clinical_exclusion_alert"
+    args:
+      confounders_to_exclude: "renal_impairment_vitaminD_deficiency_low_calcium_thiazides_race"
+    outputMapping:
+      low_cccr_confounder_identified: "non_fhh_low_cccr_confounder_status"
+    requiresApproval: false
+  - step: 6
+    id: "genetic_testing_if_fhh_not_excluded"
+    action: "If FHH cannot be excluded clinically, order DNA analysis of CaSR, GNA11,\
+      \ and AP2S1 genes to definitively distinguish FHH from PHPT"
+    capability: "fhh_differential_engine"
+    dependsOn:
+    - "assess_clinical_fhh_features_overlap_zone"
+    inputs:
+    - "cccr"
+    outputs:
+    - "clinical_exclusion_alert"
+    args:
+      genes_to_analyze: "CaSR_GNA11_AP2S1"
+    outputMapping:
+      genetic_test_ordered: "fhh_genetic_testing_recommendation"
+    requiresApproval: false
+  - step: 7
+    id: "evaluate_syndromic_genetic_etiology"
+    action: "Assess whether patient has features or family history consistent with\
+      \ MEN1, MEN2, MEN4, or HPT-JT syndrome, or sporadic disease features suggesting\
+      \ genetic etiology (young age at diagnosis, multiglandular disease, parathyroid\
+      \ carcinoma, atypical adenoma); if present, recommend further evaluation and\
+      \ gene analysis"
+    capability: "biochemical_diagnosis_engine"
+    dependsOn:
+    - "washout_drug_confounders"
+    inputs:
+    - "age_years"
+    outputs:
+    - "diagnostic_verdict"
+    args:
+      syndromes_to_screen: "MEN1_MEN2_MEN4_HPT_JT"
+      sporadic_genetic_features: "young_age_multiglandular_carcinoma_atypical_adenoma"
+    outputMapping:
+      genetic_evaluation_needed: "syndromic_genetic_workup_recommendation"
+    requiresApproval: false
+  evidence:
+    section: "3. Diagnosis"
+    quote: "Primary hyperparathyroidism is diagnosed in the presence of hypercalcemia\
+      \ and an elevated or inappropriately normal PTH level [6]. It is essential to\
+      \ ensure that serum calcium is not fictitiously elevated, and as such, serum\
+      \ calcium corrected for albumin or an ionized calcium should be obtained. The\
+      \ use of lithium and hydrochlorothiazide may lead to elevated serum calcium\
+      \ and PTH levels and should be discontinued 3 months prior to repeating the\
+      \ lab profile and confirming a diagnosis of PHPT. It is essential to exclude\
+      \ familial hypocalciuric hypercalcemia (FHH)... Calculating the calcium to creatinine\
+      \ clearance ratio (CCCR) is helpful in making the distinction between FHH and\
+      \ PHPT... If the diagnosis of FHH cannot be excluded clinically, the DNA analysis\
+      \ of the CaSR, GNa11 and AP2S1 genes is warranted."
+    line: "13-15"
+    cites:
+    - "ref_6"
+- id: "phpt_skeletal_pattern_cortical_predominant"
+  modality: "AXIOM"
+  priority: 25
+  intent: "stage_organ_involvement"
+  when:
+    all:
+    - param: "bmd_t_score_distal_radius"
+      op: "lt"
+      value: -1.0
+  then:
+    subject: "patient"
+    predicate: "skeletal_protection_finding"
+    value: "cortical_bone_loss_phpt_pattern"
+    confidence: 0.95
+  evidence:
+    section: "4.1. Skeletal Manifestations"
+    quote: "Bone mineral density (BMD) assessed by dual-energy X-ray absorptiometry\
+      \ (DXA) technology has demonstrated bone loss to be the most significant at\
+      \ the one third radial site [16], a site comprised of 99% cortical bone, with\
+      \ relative sparing of the lumbar spine, a site rich in trabecular bone [17]."
+    line: "22"
+    cites:
+    - "ref_16"
+    - "ref_17"
+- id: "tbs_correlates_fracture_risk_independent_bmd"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "stage_organ_involvement"
+  when:
+    all:
+    - param: "trabecular_bone_score"
+      op: "lt"
+      value: 1.2
+    none:
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_drug_confounder_inadequate_washout"
+  then:
+    subject: "patient"
+    predicate: "skeletal_protection_finding"
+    value: "elevated_fracture_risk_low_tbs"
+    confidence: 0.85
+  evidence:
+    section: "4.1. Skeletal Manifestations"
+    quote: "However, the assessment of bone structure by two other modalities, HRpQCT\
+      \ and trabecular bone score (TBS), have shown alterations in bone microstructure\
+      \ in the trabecular compartment as well as the cortical compartment [18,19],\
+      \ and both indices correlate with fracture risk independent of BMD values [20]."
+    line: "22"
+    cites:
+    - "ref_18"
+    - "ref_19"
+    - "ref_20"
+- id: "post_ptx_skeletal_protection_fracture_reduction"
+  modality: "NORMATIVE"
+  priority: 20
+  intent: "route_surgical_vs_medical_management"
+  when:
+    all:
+    - param: "fracture_history"
+      op: "eq"
+      value: true
+    none:
+    - subject: "patient"
+      predicate: "management_pathway"
+      value: "medical_management"
+    - subject: "patient"
+      predicate: "management_pathway"
+      value: "surgery_contraindicated_fhh"
+  then:
+    subject: "patient"
+    predicate: "management_pathway"
+    value: "surgery_recommended_skeletal_protection"
+    confidence: 0.95
+  evidence:
+    section: "4.1. Skeletal Manifestations"
+    quote: "Post parathyroidectomy (PTX), improvements in the microarchitecture, geometry,\
+      \ cortical thickness, and estimated bone strength [24] translate into a significant\
+      \ decrease in the incidence of fractures, seen as early as one year after successful\
+      \ surgical intervention."
+    line: "22"
+    cites:
+    - "ref_24"
+- id: "conservative_followup_cortical_bone_loss_emerges"
+  modality: "REACTIVE"
+  priority: 22
+  intent: "monitor_longitudinal_followup"
+  when:
+    all:
+    - param: "followup_interval_months"
+      op: "gte"
+      value: 96
+    none:
+    - subject: "patient"
+      predicate: "management_pathway"
+      value: "surgery_recommended"
+  then:
+    subject: "patient"
+    predicate: "monitoring_goal_trigger"
+    value: "new_surgical_indication"
+    confidence: 0.85
+  evidence:
+    section: "4.1. Skeletal Manifestations"
+    quote: "Spine BMD remained stable while significant bone loss occurred at the\
+      \ distal radius and FN after 8 years of follow-up. Overall, 37% of asymptomatic\
+      \ patients developed new surgical indications over the study period."
+    line: "24"
+- id: "asymptomatic_phpt_short_term_skeletal_stability"
+  modality: "NORMATIVE"
+  priority: 15
+  intent: "monitor_longitudinal_followup"
+  when:
+    all:
+    - param: "followup_interval_months"
+      op: "lte"
+      value: 24
+    none:
+    - subject: "patient"
+      predicate: "monitoring_goal_trigger"
+      value: "new_surgical_indication"
+    - subject: "patient"
+      predicate: "management_pathway"
+      value: "surgery_recommended"
+  then:
+    subject: "patient"
+    predicate: "skeletal_protection_finding"
+    value: "relative_skeletal_stability_short_term"
+    confidence: 0.85
+  evidence:
+    section: "4.1. Skeletal Manifestations"
+    quote: "Parathyroidectomy provides skeletal protection, however, the natural history\
+      \ of asymptomatic PHPT appears to indicate relative skeletal stability."
+    line: "24"
+- id: "nephrolithiasis_renal_finding_and_surgical_indication"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "stage_organ_involvement"
+  when:
+    all:
+    - param: "nephrolithiasis_present"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "renal_involvement_finding"
+    value: "nephrolithiasis_present_surgical_indication"
+    confidence: 0.95
+  evidence:
+    section: "4.2. Renal Manifestations"
+    quote: "Even though the prevalence of overt kidney stones has decreased dramatically\
+      \ from approximately 80% in older series to 15–20% in the modern era [31], it\
+      \ remains the most common complication of PHPT, and the prevalence of occult\
+      \ disease may be higher when patients are screened systematically [32]."
+    line: "27"
+    cites:
+    - "ref_31"
+    - "ref_32"
+- id: "egfr_below_60_impaired_renal_surgical_indication"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "route_surgical_vs_medical_management"
+  when:
+    all:
+    - param: "egfr"
+      op: "lt"
+      value: 60
+  then:
+    subject: "patient"
+    predicate: "management_pathway"
+    value: "surgery_recommended_renal_impairment"
+    confidence: 0.95
+  evidence:
+    section: "4.2. Renal Manifestations"
+    quote: "Impaired kidney function has been described in PHPT, with up to 17% of\
+      \ asymptomatic patients presenting with an estimated glomerular filtration rate\
+      \ below 60 mL/min in one cross-sectional study of 294 patients [35], and it\
+      \ appears to be related to the severity and duration of hypercalcemia."
+    line: "29"
+    cites:
+    - "ref_35"
+- id: "egfr_below_70_severe_bmd_decline_supports_surgery"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "route_surgical_vs_medical_management"
+  when:
+    all:
+    - param: "egfr"
+      op: "lt"
+      value: 70
+  then:
+    subject: "patient"
+    predicate: "management_pathway"
+    value: "surgery_recommended_ckd_bmd_decline"
+    confidence: 0.85
+  evidence:
+    section: "4.2. Renal Manifestations"
+    quote: "Although the risk of progressive renal impairment in mild PHPT appears\
+      \ to be negligible over 2–3 years of observation [27], the demonstrated association\
+      \ of impaired kidney function (eGFR < 70 mL/min) with more severe declines in\
+      \ BMD support the surgical indication in PHPT patients with chronic kidney disease\
+      \ (CKD) [36]."
+    line: "29"
+    cites:
+    - "ref_27"
+    - "ref_36"
+- id: "ptx_prevents_renal_function_decline"
+  modality: "NORMATIVE"
+  priority: 20
+  intent: "route_surgical_vs_medical_management"
+  when:
+    all:
+    - param: "egfr"
+      op: "lt"
+      value: 60
+    none:
+    - param: "surgical_comorbidity_barrier"
+      op: "eq"
+      value: true
+    - param: "surgery_declined_or_contraindicated"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "management_pathway"
+    value: "surgery_recommended_preserve_renal_function"
+    confidence: 0.9
+  evidence:
+    section: "4.2. Renal Manifestations"
+    quote: "Moreover, PTX was shown to prevent further decline in renal function in\
+      \ patients with preexisting renal impairment [37]."
+    line: "29"
+    cites:
+    - "ref_37"
+- id: "nephrocalcinosis_not_surgical_indication"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "route_surgical_vs_medical_management"
+  when:
+    all:
+    - param: "nephrocalcinosis_present"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "renal_involvement_finding"
+    value: "nephrocalcinosis_no_surgical_benefit"
+    confidence: 0.9
+  evidence:
+    section: "4.2. Renal Manifestations"
+    quote: "Nephrocalcinosis, the deposition of calcium in renal parenchyma, has been\
+      \ described in a small subset of PHPT patients (10.2% by spiral CT scan) [38],\
+      \ but to date the risk factors leading to nephrocalcinosis have not been clearly\
+      \ established and parathyroidectomy does not appear to have an impact on its\
+      \ presence or progression [39,40]."
+    line: "31"
+    cites:
+    - "ref_38"
+    - "ref_39"
+    - "ref_40"
+- id: "cardiovascular_disease_not_surgical_indication"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "route_surgical_vs_medical_management"
+  when:
+    all:
+    - param: "significant_hypercalcemia"
+      op: "eq"
+      value: false
+  then:
+    subject: "patient"
+    predicate: "management_pathway"
+    value: "cardiovascular_not_surgical_indication"
+    confidence: 0.95
+  evidence:
+    section: "4.3. Non-Classical Manifestations of Other Organ Systems"
+    quote: "In the absence of more robust data, the presence of cardiovascular disease\
+      \ is still not considered a surgical indication in PHPT patients."
+    line: "36"
+- id: "neuropsychological_symptoms_not_surgical_indication"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "route_surgical_vs_medical_management"
+  when:
+    all:
+    - param: "significant_hypercalcemia"
+      op: "eq"
+      value: false
+  then:
+    subject: "patient"
+    predicate: "renal_involvement_finding"
+    value: "neuropsychological_not_surgical_indication"
+    confidence: 0.85
+  evidence:
+    section: "4.3. Non-Classical Manifestations of Other Organ Systems"
+    quote: "Given the inherent difficulty in assessing neuropsychological dysfunction\
+      \ and the observational nature of the majority of the related studies, it is\
+      \ difficult to draw firm conclusions regarding a possible causal relationship\
+      \ between PHPT and neuropsychological symptoms."
+    line: "38"
+- id: "hypercalciuria_insufficient_for_stone_risk_alone"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "stage_organ_involvement"
+  when:
+    all:
+    - param: "hypercalciuria_present"
+      op: "eq"
+      value: true
+    - param: "nephrolithiasis_present"
+      op: "eq"
+      value: false
+  then:
+    subject: "patient"
+    predicate: "renal_involvement_finding"
+    value: "hypercalciuria_without_stones_monitor"
+    confidence: 0.8
+  evidence:
+    section: "4.2. Renal Manifestations"
+    quote: "However, since only a minority (less than one third) of hypercalciuric\
+      \ PHPT patients develop kidney stones, other urinary and non-urinary risk factors\
+      \ not yet clearly defined seem to be contributing to the development of stone\
+      \ disease [5]."
+    line: "27"
+    cites:
+    - "ref_5"
+- id: "post_ptx_stone_risk_remains_elevated_monitor"
+  modality: "REACTIVE"
+  priority: 22
+  intent: "monitor_longitudinal_followup"
+  when:
+    all:
+    - param: "prior_parathyroidectomy"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "monitoring_goal_trigger"
+    value: "post_ptx_stone_risk_monitor"
+    confidence: 0.85
+  evidence:
+    section: "4.2. Renal Manifestations"
+    quote: "After successful parathyroidectomy, the risk of recurrent stones decreases\
+      \ significantly, but unfortunately did not reach the values seen in the euparathyroid\
+      \ patient population and remains increased in comparison to a euparathyroid\
+      \ population [34]."
+    line: "27"
+    cites:
+    - "ref_34"
+- id: "hypertension_not_consistent_surgical_indication"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "route_surgical_vs_medical_management"
+  when:
+    all:
+    - param: "significant_hypercalcemia"
+      op: "eq"
+      value: false
+  then:
+    subject: "patient"
+    predicate: "renal_involvement_finding"
+    value: "hypertension_not_surgical_indication"
+    confidence: 0.85
+  evidence:
+    section: "4.3. Non-Classical Manifestations of Other Organ Systems"
+    quote: "Hypertension has not been consistently reported to be associated with\
+      \ PHPT [44], and most importantly, an RCT assessing PTX versus observation on\
+      \ blood pressure control as a primary outcome did not demonstrate differences\
+      \ between the groups [45]."
+    line: "34"
+    cites:
+    - "ref_44"
+    - "ref_45"
+- id: "constraint_thiazide_avoided_in_phpt_treatment"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "optimize_calcium_vitamin_d_intake"
+  when:
+    all:
+    - param: "thiazide_use"
+      op: "eq"
+      value: "current"
+  then:
+    subject: "patient"
+    predicate: "clinical_exclusion_alert"
+    value: "thiazide_should_be_discontinued_phpt"
+    confidence: 1.0
+  evidence:
+    section: "5. General Measures, Calcium and Vitamin D"
+    quote: "Thiazide diuretics should be avoided as they directly increase urinary\
+      \ calcium reabsorption in the distal renal tubule"
+    line: "43"
+- id: "normative_adequate_hydration_maintained"
+  modality: "NORMATIVE"
+  priority: 15
+  intent: "optimize_calcium_vitamin_d_intake"
+  when:
+    any:
+    - param: "serum_calcium"
+      op: "gt"
+      value: 2.575
+    - param: "pth_level"
+      op: "gte"
+      value: 65.0
+    - param: "calcium_intake_mg_day"
+      op: "gt"
+      value: 0
+    - param: "vitamin_d_25oh_level"
+      op: "gt"
+      value: 0
+  then:
+    subject: "patient"
+    predicate: "monitoring_goal_trigger"
+    value: "maintain_adequate_hydration"
+    confidence: 1.0
+  evidence:
+    section: "5. General Measures, Calcium and Vitamin D"
+    quote: "Adequate hydration should be maintained to avoid exacerbating hypercalcemia\
+      \ and precipitating hypercalcemic crisis."
+    line: "43"
+- id: "normative_lithium_discontinue_if_feasible"
+  modality: "NORMATIVE"
+  priority: 15
+  intent: "exclude_fhh_and_confounders"
+  when:
+    all:
+    - param: "lithium_use"
+      op: "eq"
+      value: "current"
+  then:
+    subject: "patient"
+    predicate: "clinical_exclusion_alert"
+    value: "lithium_discontinue_if_clinically_feasible"
+    confidence: 1.0
+  evidence:
+    section: "5. General Measures, Calcium and Vitamin D"
+    quote: "Chronic lithium therapy may increase PTH by elevating the set point at\
+      \ which extracellular calcium suppresses PTH secretion, and therefore should\
+      \ be discontinued if the clinical situation permits."
+    line: "43"
+- id: "normative_calcium_intake_not_restricted"
+  modality: "NORMATIVE"
+  priority: 15
+  intent: "optimize_calcium_vitamin_d_intake"
+  when:
+    any:
+    - param: "serum_calcium"
+      op: "gt"
+      value: 2.575
+    - param: "pth_level"
+      op: "gte"
+      value: 65.0
+    - param: "calcium_intake_mg_day"
+      op: "gt"
+      value: 0
+    - param: "vitamin_d_25oh_level"
+      op: "gt"
+      value: 0
+  then:
+    subject: "patient"
+    predicate: "vitamin_d_repletion_recommendation"
+    value: "calcium_intake_per_general_population_guidelines"
+    confidence: 1.0
+  evidence:
+    section: "5. General Measures, Calcium and Vitamin D"
+    quote: "In the light of these data, calcium intake in PHPT patients should not\
+      \ differ from those of the general population and should be in accordance with\
+      \ the Institute of Medicine guidelines for calcium intake"
+    line: "45"
+- id: "inference_low_calcium_intake_triggers_supplementation"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "optimize_calcium_vitamin_d_intake"
+  when:
+    all:
+    - param: "calcium_intake_mg_day"
+      op: "lt"
+      value: 450
+    none:
+    - subject: "patient"
+      predicate: "clinical_exclusion_alert"
+      value: "drug_confounder_washout_required"
+  then:
+    subject: "patient"
+    predicate: "vitamin_d_repletion_recommendation"
+    value: "calcium_supplementation_indicated_low_intake"
+    confidence: 0.85
+  evidence:
+    section: "5. General Measures, Calcium and Vitamin D"
+    quote: "At 4 weeks into this study, there was a significant decrease in PTH levels\
+      \ in the group receiving the calcium supplement as well as an increase in FN\
+      \ T-score at one year, without a significant increase in serum or urinary calcium."
+    line: "45"
+- id: "normative_cautious_vitamin_d_repletion_protocol"
+  modality: "NORMATIVE"
+  priority: 15
+  intent: "optimize_calcium_vitamin_d_intake"
+  when:
+    all:
+    - param: "vitamin_d_25oh_level"
+      op: "lte"
+      value: 75
+  then:
+    subject: "patient"
+    predicate: "vitamin_d_repletion_recommendation"
+    value: "cholecalciferol_600_to_1000_iu_daily_monitor_calcium"
+    confidence: 1.0
+  evidence:
+    section: "5. General Measures, Calcium and Vitamin D"
+    quote: "The Consensus from the Fourth International Workshop on the Management\
+      \ of Asymptomatic PHPT recommends cautious vitamin D repletion, with supplemental\
+      \ doses of cholecalciferol ranging from 600 to 1000 IU daily, with close monitoring\
+      \ of serum and urinary calcium excretion, aiming for vitamin D levels above\
+      \ 50–75 nmol/L"
+    line: "47"
+- id: "inference_vitamin_d_insufficiency_surgical_risk_factor"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "stage_organ_involvement"
+  when:
+    all:
+    - param: "vitamin_d_25oh_level"
+      op: "lt"
+      value: 75
+  then:
+    subject: "patient"
+    predicate: "skeletal_protection_finding"
+    value: "vitamin_d_insufficiency_postop_hypocalcemia_risk"
+    confidence: 0.85
+  evidence:
+    section: "5. General Measures, Calcium and Vitamin D"
+    quote: "Vitamin D insufficiency was also identified as an independent risk factor\
+      \ for post-operative hypocalcemia and hungry bone syndrome"
+    line: "47"
+- id: "normative_pharmacotherapy_eligibility_osteoporosis_or_bmd_decline"
+  modality: "NORMATIVE"
+  priority: 15
+  intent: "select_pharmacotherapy_agent"
+  when:
+    any:
+    - param: "osteoporosis_present"
+      op: "eq"
+      value: true
+    - param: "lowest_bmd_t_score"
+      op: "lte"
+      value: -2.5
+    none:
+    - subject: "patient"
+      predicate: "management_pathway"
+      value: "surgery_contraindicated_fhh"
+  then:
+    subject: "patient"
+    predicate: "therapy_recommendation"
+    value: "antiresorptive_for_skeletal_protection"
+    confidence: 1.0
+  evidence:
+    section: "6. Pharmacologic Intervention"
+    quote: "pharmacologic interventions may be considered in patients with osteoporosis\
+      \ or low BMD with progressive declines in BMD"
+    line: "50"
+- id: "normative_pharmacotherapy_eligibility_surgical_barrier"
+  modality: "NORMATIVE"
+  priority: 15
+  intent: "select_pharmacotherapy_agent"
+  when:
+    any:
+    - param: "surgical_comorbidity_barrier"
+      op: "eq"
+      value: true
+    - param: "surgery_declined_or_contraindicated"
+      op: "eq"
+      value: true
+    none:
+    - subject: "patient"
+      predicate: "management_pathway"
+      value: "surgery_contraindicated_fhh"
+  then:
+    subject: "patient"
+    predicate: "therapy_recommendation"
+    value: "pharmacotherapy_surgical_criteria_met_but_not_feasible"
+    confidence: 1.0
+  evidence:
+    section: "6. Pharmacologic Intervention"
+    quote: "in those who meet surgical criteria for interventions but are not able\
+      \ to proceed in the presence of comorbidities precluding parathyroidectomy,\
+      \ who refuse surgery"
+    line: "50"
+- id: "normative_pharmacotherapy_eligibility_failed_surgery"
+  modality: "NORMATIVE"
+  priority: 15
+  intent: "select_pharmacotherapy_agent"
+  when:
+    all:
+    - param: "prior_parathyroidectomy"
+      op: "eq"
+      value: true
+    none:
+    - subject: "patient"
+      predicate: "management_pathway"
+      value: "surgery_contraindicated_fhh"
+  then:
+    subject: "patient"
+    predicate: "therapy_recommendation"
+    value: "pharmacotherapy_after_failed_parathyroidectomy"
+    confidence: 1.0
+  evidence:
+    section: "6. Pharmacologic Intervention"
+    quote: "It may also be an option for those with familial PHPT and persistent or\
+      \ recurrent hypercalcemia following parathyroidectomy."
+    line: "50"
+- id: "normative_asymptomatic_mild_no_criteria_conservative"
+  modality: "NORMATIVE"
+  priority: 15
+  intent: "route_surgical_vs_medical_management"
+  when:
+    none:
+    - param: "osteoporosis_present"
+      op: "eq"
+      value: true
+    - param: "nephrolithiasis_present"
+      op: "eq"
+      value: true
+    - param: "fracture_history"
+      op: "eq"
+      value: true
+    - param: "age_years"
+      op: "lt"
+      value: 50
+    - param: "egfr"
+      op: "lt"
+      value: 60
+    - subject: "patient"
+      predicate: "management_pathway"
+      value: "surgery_recommended"
+    - subject: "patient"
+      predicate: "management_pathway"
+      value: "medical_management"
+    - subject: "patient"
+      predicate: "management_pathway"
+      value: "surgery_contraindicated_fhh"
+  then:
+    subject: "patient"
+    predicate: "management_pathway"
+    value: "conservative_followup_no_pharmacotherapy_needed"
+    confidence: 0.9
+  evidence:
+    section: "6. Pharmacologic Intervention"
+    quote: "While patients with asymptomatic mild disease that do not meet surgical\
+      \ criteria may be followed conservatively"
+    line: "50"
+- id: "normative_hrt_postmenopausal_skeletal_protection"
+  modality: "NORMATIVE"
+  priority: 15
+  intent: "select_pharmacotherapy_agent"
+  when:
+    all:
+    - param: "menopausal_status"
+      op: "eq"
+      value: "postmenopausal"
+    none:
+    - subject: "patient"
+      predicate: "management_pathway"
+      op: "eq"
+      value: "surgery_recommended"
+    - subject: "patient"
+      predicate: "management_pathway"
+      op: "eq"
+      value: "surgery_contraindicated_fhh"
+  then:
+    subject: "patient"
+    predicate: "therapy_recommendation"
+    value: "HRT_skeletal_protection_postmenopausal"
+    confidence: 0.85
+  evidence:
+    section: "6.1. Estrogen"
+    quote: "In post-menopausal women with mild asymptomatic disease, HRT has been\
+      \ shown to increase BMD and may be a valuable option for skeletal protection."
+    line: "55"
+- id: "constraint_hrt_not_indicated_premenopausal"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "select_pharmacotherapy_agent"
+  when:
+    all:
+    - param: "menopausal_status"
+      op: "eq"
+      value: "premenopausal"
+  then:
+    subject: "patient"
+    predicate: "therapy_recommendation"
+    value: "HRT_excluded_premenopausal"
+    confidence: 0.95
+  evidence:
+    section: "6.1. Estrogen"
+    quote: "Only one RCT evaluated the long-term effect of hormone replacement therapy\
+      \ (HRT) on BMD in a population of 42 post-menopausal women with mild asymptomatic\
+      \ PHPT"
+    line: "53"
+- id: "normative_serm_lumbar_spine_low_fracture_risk"
+  modality: "NORMATIVE"
+  priority: 15
+  intent: "select_pharmacotherapy_agent"
+  when:
+    all:
+    - param: "menopausal_status"
+      op: "eq"
+      value: "postmenopausal"
+    - param: "fracture_history"
+      op: "eq"
+      value: false
+    none:
+    - subject: "patient"
+      predicate: "management_pathway"
+      op: "eq"
+      value: "surgery_recommended"
+    - subject: "patient"
+      predicate: "management_pathway"
+      op: "eq"
+      value: "surgery_contraindicated_fhh"
+  then:
+    subject: "patient"
+    predicate: "therapy_recommendation"
+    value: "SERM_lumbar_spine_protection"
+    confidence: 0.8
+  evidence:
+    section: "6.2. SERMS"
     quote: "SERMS may be of value in preventing bone loss at the lumbar spine in post-menopausal\
       \ women with PHPT who are not at a high risk of fracture."
-    section: "6.2. SERMS"
     line: "60"
-  id: "recommend_hrt_or_serm_postmenopausal_low_risk"
-  intent: "select_medical_management"
-  modality: "NORMATIVE"
-  priority: 20
-  then:
-    confidence: 0.9
-    predicate: "skeletal_therapy_recommendation"
-    subject: "patient"
-    value: "hrt_or_serm_option"
+- id: "constraint_serm_not_high_fracture_risk"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "select_pharmacotherapy_agent"
   when:
     all:
-    - op: "eq"
-      param: "postmenopausal_female"
+    - param: "fracture_history"
+      op: "eq"
       value: true
-    - op: "eq"
-      param: "symptomatic_phpt"
-      value: false
-    - op: "eq"
-      param: "high_fracture_risk"
-      value: false
-    - op: "eq"
-      param: "osteoporosis_or_low_bmd"
-      value: false
-    any:
-    - op: "eq"
-      param: "surgical_candidate_status"
-      value: "contraindicated_or_comorbid"
-    - op: "eq"
-      param: "surgical_candidate_status"
-      value: "declines_surgery"
-    - op: "eq"
-      param: "surgical_candidate_status"
-      value: "failed_previous_surgery"
+  then:
+    subject: "patient"
+    predicate: "therapy_recommendation"
+    value: "SERM_excluded_high_fracture_risk"
+    confidence: 0.9
+  evidence:
+    section: "6.2. SERMS"
+    quote: "SERMS may be of value in preventing bone loss at the lumbar spine in post-menopausal\
+      \ women with PHPT who are not at a high risk of fracture."
+    line: "60"
+- id: "normative_bisphosphonate_osteoporosis_no_surgery"
+  modality: "NORMATIVE"
+  priority: 15
+  intent: "select_pharmacotherapy_agent"
+  when:
+    all:
+    - param: "osteoporosis_present"
+      op: "eq"
+      value: true
     none:
-    - op: "eq"
-      param: "fhh_excluded"
-      value: false
-    - op: "eq"
-      param: "taking_lithium_or_thiazide"
+    - subject: "patient"
+      predicate: "management_pathway"
+      op: "eq"
+      value: "surgery_recommended"
+    - subject: "patient"
+      predicate: "management_pathway"
+      op: "eq"
+      value: "surgery_contraindicated_fhh"
+  then:
+    subject: "patient"
+    predicate: "therapy_recommendation"
+    value: "bisphosphonate_skeletal_protection_osteoporosis"
+    confidence: 0.9
+  evidence:
+    section: "6.3. Aminobisphosphonates"
+    quote: "Therapy with aminobisphosphonates may be considered for skeletal protection\
+      \ in patients with osteoporosis not proceeding with surgery."
+    line: "69"
+- id: "constraint_bisphosphonate_no_serum_calcium_lowering"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "select_pharmacotherapy_agent"
+  when:
+    all:
+    - param: "significant_hypercalcemia"
+      op: "eq"
       value: true
-- evidence:
-    quote: "Antiresorptive therapy may be used for skeletal protection in patients\
-      \ with an increased fracture risk."
-    section: "Abstract"
-    line: "4"
-  id: "no_skeletal_therapy_indicated"
-  intent: "select_medical_management"
+  then:
+    subject: "patient"
+    predicate: "therapy_recommendation"
+    value: "bisphosphonate_insufficient_for_hypercalcemia_control"
+    confidence: 0.95
+  evidence:
+    section: "6.3. Aminobisphosphonates"
+    quote: "Bisphosphonates have not been shown to decrease serum calcium."
+    line: "69"
+- id: "reactive_alendronate_calcium_effect_wanes_6mo"
+  modality: "REACTIVE"
+  priority: 22
+  intent: "monitor_longitudinal_followup"
+  when:
+    all:
+    - param: "current_bisphosphonate_use"
+      op: "eq"
+      value: true
+    - param: "therapy_duration_months"
+      op: "gt"
+      value: 6
+  then:
+    subject: "patient"
+    predicate: "monitoring_goal_trigger"
+    value: "alendronate_calcium_effect_waned_reassess"
+    confidence: 0.9
+  evidence:
+    section: "6.3. Aminobisphosphonates"
+    quote: "however, most of the studies reported a significant initial decrease that\
+      \ lasted for about 6 months before increasing back towards baseline values,\
+      \ with PTH levels that were correspondingly higher during this initial phase."
+    line: "65"
+- id: "normative_bisphosphonate_spine_hip_bmd_gain_cortical_stable"
   modality: "INFERENCE"
-  priority: 10
-  then:
-    confidence: 0.9
-    predicate: "skeletal_therapy_recommendation"
-    subject: "patient"
-    value: "none_indicated"
-  when:
-    all:
-    - op: "eq"
-      param: "osteoporosis_or_low_bmd"
-      value: false
-    - op: "eq"
-      param: "high_fracture_risk"
-      value: false
-    - op: "eq"
-      param: "postmenopausal_female"
-      value: false
-    any:
-    - op: "eq"
-      param: "surgical_candidate_status"
-      value: "contraindicated_or_comorbid"
-    - op: "eq"
-      param: "surgical_candidate_status"
-      value: "declines_surgery"
-    - op: "eq"
-      param: "surgical_candidate_status"
-      value: "failed_previous_surgery"
-- evidence:
-    quote: "Combination therapy with cinacalcet and bisphosphonates has been evaluated\
-      \ [95,96] and provides skeletal protection with the lowering of serum calcium."
-    section: "6.5. Cinacalcet"
-    line: "81"
-  id: "recommend_cinacalcet_plus_antiresorptive_combo"
-  intent: "select_medical_management"
-  modality: "NORMATIVE"
-  priority: 25
-  then:
-    confidence: 0.95
-    predicate: "calcium_lowering_therapy"
-    subject: "patient"
-    value: "cinacalcet_plus_antiresorptive_combination"
-  when:
-    all:
-    - op: "eq"
-      param: "osteoporosis_or_low_bmd"
-      value: true
-
-    - op: "eq"
-      param: "significant_hypercalcemia"
-      value: true
-    any:
-    - op: "eq"
-      param: "surgical_candidate_status"
-      value: "contraindicated_or_comorbid"
-    - op: "eq"
-      param: "surgical_candidate_status"
-      value: "declines_surgery"
-    - op: "eq"
-      param: "surgical_candidate_status"
-      value: "failed_previous_surgery"
-    none:
-    - op: "eq"
-      param: "fhh_excluded"
-      value: false
-    - op: "eq"
-      param: "taking_lithium_or_thiazide"
-      value: true
-- evidence:
-    quote: "Interestingly, a larger mean reduction in serum calcium was observed when\
-      \ initial calcium level was >3.0 mmol/L."
-    section: "6.5. Cinacalcet"
-    line: "79"
-  id: "recommend_cinacalcet_monotherapy_severe_hypercalcemia"
-  intent: "select_medical_management"
-  modality: "NORMATIVE"
   priority: 20
-  then:
-    confidence: 0.95
-    predicate: "calcium_lowering_therapy"
-    subject: "patient"
-    value: "cinacalcet_monotherapy"
+  intent: "stage_organ_involvement"
   when:
     all:
-    - op: "gt"
-      param: "corrected_serum_calcium"
-      value: 3
-    - op: "eq"
-      param: "osteoporosis_or_low_bmd"
-      value: false
-    any:
-    - op: "eq"
-      param: "surgical_candidate_status"
-      value: "contraindicated_or_comorbid"
-    - op: "eq"
-      param: "surgical_candidate_status"
-      value: "declines_surgery"
-    - op: "eq"
-      param: "surgical_candidate_status"
-      value: "failed_previous_surgery"
-    none:
-    - op: "eq"
-      param: "fhh_excluded"
-      value: false
-    - op: "eq"
-      param: "taking_lithium_or_thiazide"
+    - param: "current_bisphosphonate_use"
+      op: "eq"
       value: true
-- evidence:
+  then:
+    subject: "patient"
+    predicate: "skeletal_protection_finding"
+    value: "bisphosphonate_spine_hip_bmd_gain_distal_radius_stable"
+    confidence: 0.9
+  evidence:
+    section: "6.3. Aminobisphosphonates"
+    quote: "All long-term studies reported increased BMD at the spine and hip with\
+      \ stability at the distal radius, a site rich in cortical bone."
+    line: "65"
+- id: "constraint_risedronate_no_bmd_benefit"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "select_pharmacotherapy_agent"
+  when:
+    all:
+    - param: "osteoporosis_present"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "therapy_recommendation"
+    value: "risedronate_excluded_no_bmd_benefit"
+    confidence: 0.9
+  evidence:
+    section: "6.3. Aminobisphosphonates"
+    quote: "another open label prospective study of 24 months duration that did not\
+      \ demonstrate any benefit of risedronate on BMD assessed by DXA or bone mineral\
+      \ content by pQCT"
+    line: "67"
+- id: "constraint_denosumab_no_serum_calcium_lowering"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "select_pharmacotherapy_agent"
+  when:
+    all:
+    - param: "significant_hypercalcemia"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "therapy_recommendation"
+    value: "denosumab_insufficient_for_hypercalcemia_control"
+    confidence: 0.95
+  evidence:
+    section: "6.4. Denosumab"
+    quote: "Denosumab appears to provide skeletal protection at the spine and hip\
+      \ sites in patients with PHPT and has not been shown to lower serum calcium."
+    line: "74"
+- id: "denosumab_spine_hip_bmd_gain_distal_radius_not_significant"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "stage_organ_involvement"
+  when:
+    all:
+    - param: "current_denosumab_use"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "skeletal_protection_finding"
+    value: "denosumab_spine_hip_bmd_gain_distal_radius_unaffected"
+    confidence: 0.88
+  evidence:
+    section: "6.4. Denosumab"
+    quote: "At one year, there was a significant increase in BMD in denosumab-treated\
+      \ patients, irrespective of cinacalcet use, at LS (6.9%), TH (4.1%) and femoral\
+      \ neck (3.8%), but unfortunately the change at the distal radius did not reach\
+      \ significance."
+    line: "72"
+- id: "reactive_denosumab_serum_calcium_renally_stable_monitor"
+  modality: "REACTIVE"
+  priority: 22
+  intent: "monitor_longitudinal_followup"
+  when:
+    all:
+    - param: "current_denosumab_use"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "monitoring_goal_trigger"
+    value: "denosumab_calcium_renal_function_stable_monitor"
+    confidence: 0.88
+  evidence:
+    section: "6.4. Denosumab"
+    quote: "Serum calcium and creatinine levels remained stable in the denosumab group\
+      \ while they decreased, as expected, after parathyroidectomy."
+    line: "72"
+- id: "normative_cinacalcet_significant_hypercalcemia_surgery_not_option"
+  modality: "NORMATIVE"
+  priority: 15
+  intent: "select_pharmacotherapy_agent"
+  when:
+    all:
+    - param: "significant_hypercalcemia"
+      op: "eq"
+      value: true
+    any:
+    - param: "surgical_comorbidity_barrier"
+      op: "eq"
+      value: true
+    - param: "surgery_declined_or_contraindicated"
+      op: "eq"
+      value: true
+    - param: "prior_parathyroidectomy"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "therapy_recommendation"
+    value: "cinacalcet_significant_hypercalcemia_surgery_not_option"
+    confidence: 0.95
+  evidence:
+    section: "6.5. Cinacalcet"
     quote: "Cinacalcet has been shown to lower PTH and serum calcium and may be a\
       \ valuable option in the presence of significant hypercalcemia due to PHPT if\
       \ surgery is not an option."
-    section: "6.5. Cinacalcet"
     line: "81"
-  id: "recommend_cinacalcet_monotherapy_significant_hypercalcemia"
-  intent: "select_medical_management"
-  modality: "NORMATIVE"
-  priority: 20
-  then:
-    confidence: 0.95
-    predicate: "calcium_lowering_therapy"
-    subject: "patient"
-    value: "cinacalcet_monotherapy"
-  when:
-    all:
-    - op: "eq"
-      param: "significant_hypercalcemia"
-      value: true
-    - op: "eq"
-      param: "osteoporosis_or_low_bmd"
-      value: false
-    any:
-    - op: "eq"
-      param: "surgical_candidate_status"
-      value: "contraindicated_or_comorbid"
-    - op: "eq"
-      param: "surgical_candidate_status"
-      value: "declines_surgery"
-    - op: "eq"
-      param: "surgical_candidate_status"
-      value: "failed_previous_surgery"
-    none:
-    - op: "eq"
-      param: "fhh_excluded"
-      value: false
-    - op: "eq"
-      param: "taking_lithium_or_thiazide"
-      value: true
-- evidence:
-    quote: "Antiresorptives offer skeletal protection, whereas cinacalcet should be\
-      \ reserved to effectively control hypercalcemia."
-    section: "7. Conclusions"
-    line: "84"
-  id: "no_cinacalcet_mild_hypercalcemia"
-  intent: "select_medical_management"
-  modality: "INFERENCE"
-  priority: 10
-  then:
-    confidence: 0.9
-    predicate: "calcium_lowering_therapy"
-    subject: "patient"
-    value: "not_indicated"
-  when:
-    all:
-    - op: "eq"
-      param: "significant_hypercalcemia"
-      value: false
-    - op: "lte"
-      param: "corrected_serum_calcium"
-      value: 3
-    any:
-    - op: "eq"
-      param: "surgical_candidate_status"
-      value: "contraindicated_or_comorbid"
-    - op: "eq"
-      param: "surgical_candidate_status"
-      value: "declines_surgery"
-    - op: "eq"
-      param: "surgical_candidate_status"
-      value: "failed_previous_surgery"
-- evidence:
-    quote: "Thiazide diuretics should be avoided as they directly increase urinary\
-      \ calcium reabsorption in the distal renal tubule [55] Chronic lithium therapy\
-      \ may increase PTH by elevating the set point at which extracellular calcium\
-      \ suppresses PTH secretion, and therefore should be discontinued if the clinical\
-      \ situation permits."
-    section: "5. General Measures, Calcium and Vitamin D"
-    line: "43"
-  id: "discontinue_lithium_or_thiazide_general_measure"
-  intent: "select_medical_management"
+- id: "constraint_cinacalcet_no_skeletal_protection"
   modality: "CONSTRAINT"
   priority: 30
-  then:
-    confidence: 1
-    predicate: "vitamin_d_and_calcium_guidance"
-    subject: "patient"
-    value: "discontinue_lithium_or_thiazide_and_hydrate"
+  intent: "select_pharmacotherapy_agent"
   when:
     all:
-    - op: "eq"
-      param: "taking_lithium_or_thiazide"
+    - param: "osteoporosis_present"
+      op: "eq"
       value: true
-- evidence:
-    quote: "The Consensus from the Fourth International Workshop on the Management\
-      \ of Asymptomatic PHPT recommends cautious vitamin D repletion, with supplemental\
-      \ doses of cholecalciferol ranging from 600 to 1000 IU daily, with close monitoring\
-      \ of serum and urinary calcium excretion, aiming for vitamin D levels above\
-      \ 50–75 nmol/L [73]."
-    section: "5. General Measures, Calcium and Vitamin D"
-    line: "47"
-  id: "replete_vitamin_d_and_supplement_low_calcium"
-  intent: "select_medical_management"
-  modality: "NORMATIVE"
-  priority: 25
+    any:
+    - param: "current_cinacalcet_use"
+      op: "eq"
+      value: true
+    - param: "significant_hypercalcemia"
+      op: "eq"
+      value: true
   then:
+    subject: "patient"
+    predicate: "therapy_recommendation"
+    value: "cinacalcet_insufficient_as_sole_skeletal_protector"
     confidence: 0.95
-    predicate: "vitamin_d_and_calcium_guidance"
-    subject: "patient"
-    value: "cholecalciferol_600_to_1000_iu_and_increase_dietary_calcium_to_iom_target"
-  when:
-    all:
-    - op: "lte"
-      param: "serum_25_oh_vitamin_d"
-      value: 75
-    - inRange: "low"
-      param: "daily_dietary_calcium_intake"
-    none:
-    - op: "eq"
-      param: "taking_lithium_or_thiazide"
-      value: true
-- evidence:
-    quote: "The Consensus from the Fourth International Workshop on the Management\
-      \ of Asymptomatic PHPT recommends cautious vitamin D repletion, with supplemental\
-      \ doses of cholecalciferol ranging from 600 to 1000 IU daily, with close monitoring\
-      \ of serum and urinary calcium excretion, aiming for vitamin D levels above\
-      \ 50–75 nmol/L [73]."
-    section: "5. General Measures, Calcium and Vitamin D"
-    line: "47"
-  id: "replete_vitamin_d_inadequate_or_borderline"
-  intent: "select_medical_management"
+  evidence:
+    section: "6.5. Cinacalcet"
+    quote: "Cinacalcet has not been shown to offer skeletal protection."
+    line: "81"
+- id: "normative_combination_cinacalcet_bisphosphonate_dual_benefit"
   modality: "NORMATIVE"
-  priority: 20
-  then:
-    confidence: 0.95
-    predicate: "vitamin_d_and_calcium_guidance"
-    subject: "patient"
-    value: "cholecalciferol_600_to_1000_iu_target_above_50_to_75_nmol_l"
+  priority: 15
+  intent: "select_pharmacotherapy_agent"
   when:
     all:
-    - op: "lte"
-      param: "serum_25_oh_vitamin_d"
-      value: 75
-    none:
-    - op: "eq"
-      param: "taking_lithium_or_thiazide"
+    - param: "significant_hypercalcemia"
+      op: "eq"
       value: true
-    - inRange: "low"
-      param: "daily_dietary_calcium_intake"
-- evidence:
-    quote: "In the light of these data, calcium intake in PHPT patients should not\
-      \ differ from those of the general population and should be in accordance with\
-      \ the Institute of Medicine guidelines for calcium intake [59]."
-    section: "5. General Measures, Calcium and Vitamin D"
-    line: "45"
-  id: "increase_low_dietary_calcium_replete_vit_d"
-  intent: "select_medical_management"
-  modality: "NORMATIVE"
-  priority: 20
+    - param: "osteoporosis_present"
+      op: "eq"
+      value: true
+    any:
+    - param: "surgical_comorbidity_barrier"
+      op: "eq"
+      value: true
+    - param: "surgery_declined_or_contraindicated"
+      op: "eq"
+      value: true
+    - param: "prior_parathyroidectomy"
+      op: "eq"
+      value: true
   then:
-    confidence: 0.95
-    predicate: "vitamin_d_and_calcium_guidance"
     subject: "patient"
-    value: "unrestricted_calcium_increase_to_iom_guidelines_and_hydrate"
+    predicate: "therapy_recommendation"
+    value: "combination_cinacalcet_bisphosphonate_dual_benefit"
+    confidence: 0.88
+  evidence:
+    section: "6.5. Cinacalcet"
+    quote: "Combination therapy with cinacalcet and bisphosphonates has been evaluated\
+      \ [95,96] and provides skeletal protection with the lowering of serum calcium."
+    line: "81"
+    cites:
+    - "ref_95"
+    - "ref_96"
+- id: "reactive_cinacalcet_normocalcemia_achieved_2_weeks_maintained"
+  modality: "REACTIVE"
+  priority: 22
+  intent: "monitor_longitudinal_followup"
   when:
     all:
-    - inRange: "low"
-      param: "daily_dietary_calcium_intake"
-    - op: "gt"
-      param: "serum_25_oh_vitamin_d"
-      value: 75
-    none:
-    - op: "eq"
-      param: "taking_lithium_or_thiazide"
+    - param: "current_cinacalcet_use"
+      op: "eq"
       value: true
-- evidence:
-    quote: "Adequate hydration should be maintained to avoid exacerbating hypercalcemia\
-      \ and precipitating hypercalcemic crisis."
-    section: "5. General Measures, Calcium and Vitamin D"
-    line: "43"
-  id: "maintain_replete_vitamin_d_and_calcium"
-  intent: "select_medical_management"
+  then:
+    subject: "patient"
+    predicate: "monitoring_goal_trigger"
+    value: "cinacalcet_normocalcemia_target_achieved_maintain"
+    confidence: 0.88
+  evidence:
+    section: "6.5. Cinacalcet"
+    quote: "Normocalcemia was achieved in 73% of patients within the first 2 weeks\
+      \ of therapy and was maintained over the entire study period."
+    line: "79"
+- id: "reactive_cinacalcet_no_bmd_change_long_term_monitor"
+  modality: "REACTIVE"
+  priority: 22
+  intent: "monitor_longitudinal_followup"
+  when:
+    all:
+    - param: "current_cinacalcet_use"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "monitoring_goal_trigger"
+    value: "cinacalcet_no_bmd_change_add_antiresorptive_if_needed"
+    confidence: 0.88
+  evidence:
+    section: "6.5. Cinacalcet"
+    quote: "There was no difference in spine BMD at 52 weeks, and in a 4.5-year cross-over\
+      \ open label extension study conducted in 45 patients of the original cohort\
+      \ all given cinacalcet, there was no significant change in BMD at LS, hip or\
+      \ distal radius"
+    line: "79"
+- id: "inference_cinacalcet_larger_calcium_reduction_baseline_above_3"
   modality: "INFERENCE"
-  priority: 10
-  then:
-    confidence: 0.95
-    predicate: "vitamin_d_and_calcium_guidance"
-    subject: "patient"
-    value: "maintain_hydration_and_unrestricted_iom_calcium_intake"
+  priority: 20
+  intent: "select_pharmacotherapy_agent"
   when:
     all:
-    - op: "gt"
-      param: "serum_25_oh_vitamin_d"
-      value: 75
-    - inRange: "adequate_or_higher"
-      param: "daily_dietary_calcium_intake"
-    none:
-    - op: "eq"
-      param: "taking_lithium_or_thiazide"
+    - param: "serum_calcium"
+      op: "gt"
+      value: 3.0
+    any:
+    - param: "surgical_comorbidity_barrier"
+      op: "eq"
       value: true
+    - param: "surgery_declined_or_contraindicated"
+      op: "eq"
+      value: true
+    - param: "prior_parathyroidectomy"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "therapy_recommendation"
+    value: "cinacalcet_enhanced_efficacy_high_baseline_calcium"
+    confidence: 0.82
+  evidence:
+    section: "6.5. Cinacalcet"
+    quote: "Interestingly, a larger mean reduction in serum calcium was observed when\
+      \ initial calcium level was >3.0 mmol/L."
+    line: "79"
+- id: "normative_cinacalcet_dose_titration_to_normocalcemia"
+  modality: "NORMATIVE"
+  priority: 15
+  intent: "select_pharmacotherapy_agent"
+  when:
+    all:
+    - param: "current_cinacalcet_use"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "therapy_recommendation"
+    value: "cinacalcet_dose_titrate_to_maintain_normocalcemia"
+    confidence: 0.95
+  evidence:
+    section: "6.5. Cinacalcet"
+    quote: "Cinacalcet was started at 30 mg twice daily with dose titration aiming\
+      \ to maintain normocalcemia; the median dose used was 60.2 mg/day."
+    line: "79"
+- id: "normative_denosumab_osteoporotic_phpt_skeletal_protection"
+  modality: "NORMATIVE"
+  priority: 15
+  intent: "select_pharmacotherapy_agent"
+  when:
+    all:
+    - param: "osteoporosis_present"
+      op: "eq"
+      value: true
+    any:
+    - param: "surgical_comorbidity_barrier"
+      op: "eq"
+      value: true
+    - param: "surgery_declined_or_contraindicated"
+      op: "eq"
+      value: true
+    - param: "prior_parathyroidectomy"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "therapy_recommendation"
+    value: "denosumab_skeletal_protection_osteoporosis_no_surgery"
+    confidence: 0.88
+  evidence:
+    section: "6.4. Denosumab"
+    quote: "Denosumab appears to provide skeletal protection at the spine and hip\
+      \ sites in patients with PHPT and has not been shown to lower serum calcium."
+    line: "74"
+- id: "constraint_insufficient_washout_lithium_blocks_diagnosis"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "exclude_fhh_and_confounders"
+  when:
+    all:
+    - param: "washout_duration_months"
+      op: "lt"
+      value: 3.0
+    - param: "lithium_use"
+      op: "eq"
+      value: "recent_discontinued"
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "excluded_drug_confounder_inadequate_washout"
+    confidence: 1.0
+  evidence:
+    section: "3. Diagnosis"
+    quote: "The use of lithium and hydrochlorothiazide may lead to elevated serum\
+      \ calcium and PTH levels and should be discontinued 3 months prior to repeating\
+      \ the lab profile and confirming a diagnosis of PHPT."
+    line: "15"
+- id: "constraint_insufficient_washout_thiazide_blocks_diagnosis"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "exclude_fhh_and_confounders"
+  when:
+    all:
+    - param: "washout_duration_months"
+      op: "lt"
+      value: 3.0
+    - param: "thiazide_use"
+      op: "eq"
+      value: "recent_discontinued"
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "excluded_drug_confounder_inadequate_washout"
+    confidence: 1.0
+  evidence:
+    section: "3. Diagnosis"
+    quote: "The use of lithium and hydrochlorothiazide may lead to elevated serum\
+      \ calcium and PTH levels and should be discontinued 3 months prior to repeating\
+      \ the lab profile and confirming a diagnosis of PHPT."
+    line: "15"
