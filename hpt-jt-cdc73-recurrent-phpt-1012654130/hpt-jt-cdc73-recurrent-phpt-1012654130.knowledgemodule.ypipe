@@ -6,7 +6,7 @@
 # Source Copyright: Copyright © 2023, Kang et al.
 # Source Attribution: James R Kang, Jacob Burlew, Andrew Paulus et al.. Recurrent Primary Hyperparathyroidism in Hyperparathyroid Jaw Tumor Syndrome: A Case Report. Cureus (2023). DOI: 10.7759/cureus.42732. License: CC-BY-3.0
 # Modifications: Adapted and symbolized into structured YPipe KnowledgeModule artifacts from the upstream source (see ./NOTICE).
-# Extraction Model: internal unverified (provider: Test extrraction, extractor: v2.0.0)
+# Extraction Model: qwen4-35b-a3b (provider: alibaba-cloud, visionModel: gemini-4-neon-medium, extractor: v2.0.0)
 # License Details: Module: ./LICENSE, ./NOTICE, ./hpt-jt-cdc73-recurrent-phpt-1012654130.provenance.ypipe, ./README.md, ./structureddetails.md | Repo root: ../LICENSE, ../NOTICE, ../LICENSES/CC-BY-4.0.txt
 # Acquisition Sources: https://pubmed.ncbi.nlm.nih.gov/37654924/ , https://pmc.ncbi.nlm.nih.gov/articles/PMC10466970/ , https://openalex.org/W4385425970 , https://www.cureus.com/articles/169667-recurrent-primary-hyperparathyroidism-in-hyperparathyroid-jaw-tumor-syndrome-a-case-report.pdf
 # yaml-language-server: $schema=https://ypipe.com/schema/knowledgemodule/knowledgemodule.schema.json
@@ -25,115 +25,38 @@ spec:
   knowledgeModuleId: "63a2a741-1cce-41c3-8f47-4b2844714438"
   documentType: "research_article"
   primarySubject: "patient"
-  label: "Recurrent Primary Hyperparathyroidism in HPT-JT (CDC73) Syndrome"
-  description: "Case report and clinical guideline review of a 60-year-old male diagnosed\
-    \ with CDC73-related hyperparathyroidism-jaw tumor syndrome (HPT-JT) after presenting\
-    \ with recurrent normocalcemic primary hyperparathyroidism 10 years post-parathyroidectomy.\
-    \ Summarizes biochemical criteria for normocalcemic PHPT, surgical indications\
-    \ for parathyroidectomy, pathologic distinction between atypical parathyroid adenoma\
-    \ and parathyroid carcinoma, guideline triggers for genetic screening, and longitudinal\
-    \ multi-organ surveillance for CDC73 mutation carriers."
-  metaDescription: "Deterministic criteria for normocalcemic PHPT, parathyroidectomy,\
-    \ CDC73 genetic screening, and HPT-JT surveillance from a late-onset case report."
-  summary: "This KnowledgeModule encodes the clinical decision criteria from a late-onset\
-    \ HPT-JT case report and guideline review into deterministic neuro-symbolic rules\
-    \ covering normocalcemic PHPT diagnosis, parathyroidectomy eligibility, parathyroid\
-    \ pathology differentiation, and CDC73 genetic screening triggers. Using exact\
-    \ biochemical cutoffs (PTH >53.5 pg/mL, serum calcium >1 mg/dL above ULN, GFR\
-    \ <60 mL/min, 25-(OH) vitamin D 30-100 ng/mL, 24-hour urine calcium 100-300 mg/24\
-    \ hr) and clinical risk factors, it deterministically classifies parathyroid disorders\
-    \ and prescribes multi-organ HPT-JT surveillance protocols."
+  label: "Recurrent Primary Hyperparathyroidism in Hyperparathyroid Jaw Tumor Syndrome:\
+    \ A Case Report"
+  description: "Case report of a 60-year-old male diagnosed with HPT-JT via CDC73\
+    \ mutation testing after recurrent PHPT 10 years post-parathyroidectomy. Discusses\
+    \ biochemical workup including PTH, serum calcium, GFR, vitamin D, and 24-hour\
+    \ urine calcium; genetic screening triggers; surgical indication criteria; and\
+    \ long-term surveillance protocols for CDC73-related organ complications."
+  metaDescription: "Case report of 60-year-old male with recurrent PHPT and CDC73\
+    \ mutation causing HPT-JT; discusses biochemical workup, genetic screening triggers,\
+    \ surgical criteria, and surveillance protocols."
+  summary: "A 60-year-old male was diagnosed with hyperparathyroid jaw tumor syndrome\
+    \ (HPT-JT) via CDC73 mutation testing after presenting with recurrent hyperparathyroidism\
+    \ 10 years post-parathyroid adenoma resection. The case emphasizes biochemical\
+    \ classification using PTH, serum calcium, GFR, vitamin D, and 24-hour urine calcium,\
+    \ alongside genetic screening indications and long-term surveillance for organ-specific\
+    \ complications."
   domain: "medicine"
   areas:
   - "endocrinology/hyperparathyroidism"
-  - "medical-genetics/hereditary-endocrine-syndromes"
-  - "nephrology/renal-cystic-disease"
-  - "endocrine-surgery/parathyroidectomy"
   keywords:
-  - "hyperparathyroidism-jaw tumor syndrome"
+  - "hyperparathyroid jaw tumor syndrome"
   - "CDC73 mutation"
   - "primary hyperparathyroidism"
   - "normocalcemic hyperparathyroidism"
-  - "atypical parathyroid adenoma"
-  - "parathyroidectomy"
-  - "parathyroid hormone"
-  - "serum calcium"
+  - "parathyroid adenoma"
   - "genetic screening"
-  - "renal cysts"
-  - "ossifying fibroma"
-  - "hereditary hyperparathyroidism"
+  - "recurrent hyperparathyroidism"
+  - "atypical parathyroid pathology"
   grounding:
     schemaOrgTypes:
     - "https://schema.org/MedicalScholarlyArticle"
     - "https://schema.org/MedicalStudy"
-  diagnoses:
-  - id: "hpt_jt_syndrome"
-    label: "Hyperparathyroidism-Jaw Tumor Syndrome (HPT-JT)"
-    role: "primary"
-    criteriaSummary: "Autosomal dominant disorder caused by a pathogenic CDC73 gene\
-      \ mutation, characterized by primary or recurrent hyperparathyroidism, atypical\
-      \ parathyroid adenoma or carcinoma, and variable jaw fibro-osseous lesions (~30%),\
-      \ renal cysts/tumors, or uterine/ovarian pathology."
-    keyParameters:
-    - "cdc73_mutation_status"
-    - "serum_pth"
-    - "atypical_parathyroid_pathology"
-    - "family_history_hpt_or_syndromic"
-  - id: "normocalcemic_primary_hyperparathyroidism"
-    label: "Normocalcemic Primary Hyperparathyroidism"
-    role: "subtype"
-    criteriaSummary: "Elevated serum PTH (>53.5 pg/mL) with normal serum calcium (8.4-10.2\
-      \ mg/dL) after excluding secondary causes of hyperparathyroidism via normal\
-      \ 25-(OH) vitamin D (30-100 ng/mL), normal renal function (GFR >= 60 mL/min),\
-      \ and normal 24-hour urine calcium (100-300 mg/24 hr)."
-    keyParameters:
-    - "serum_pth"
-    - "serum_calcium"
-    - "serum_vitamin_d"
-    - "gfr"
-    - "urine_calcium_24hr"
-  - id: "atypical_parathyroid_adenoma"
-    label: "Atypical Parathyroid Adenoma"
-    role: "subtype"
-    criteriaSummary: "Hypercellular parathyroid tissue showing concerning histologic\
-      \ features (increased mitotic count, elevated proliferative index, focal perineural\
-      \ involvement, macronucleoli, intralesional fibrosis) without definitive vascular\
-      \ invasion or metastasis."
-    keyParameters:
-    - "atypical_parathyroid_pathology"
-    - "vascular_invasion_or_metastasis"
-  - id: "parathyroid_carcinoma"
-    label: "Parathyroid Carcinoma"
-    role: "differential_exclusion"
-    criteriaSummary: "Malignant parathyroid neoplasm distinguished from atypical parathyroid\
-      \ adenoma by definitive vascular invasion or distant metastasis; occurs at elevated\
-      \ risk in CDC73-related HPT-JT."
-    keyParameters:
-    - "atypical_parathyroid_pathology"
-    - "vascular_invasion_or_metastasis"
-  - id: "secondary_hyperparathyroidism"
-    label: "Secondary Hyperparathyroidism"
-    role: "differential_exclusion"
-    criteriaSummary: "Appropriately elevated PTH secretion in response to a stimulus\
-      \ such as vitamin D deficiency (<30 ng/mL) or impaired renal function (GFR <60\
-      \ mL/min); must be excluded prior to diagnosing normocalcemic primary hyperparathyroidism."
-    keyParameters:
-    - "serum_pth"
-    - "serum_vitamin_d"
-    - "gfr"
-    - "serum_calcium"
-  - id: "hpt_jt_extra_parathyroid_manifestations"
-    label: "HPT-JT Extra-Parathyroid Organ Manifestations"
-    role: "complication"
-    criteriaSummary: "Non-parathyroid CDC73-associated organ findings including bilateral\
-      \ renal cysts or mixed epithelial-stromal renal tumors, recurrent radiolucent\
-      \ fibro-osseous jaw lesions (~30% of cases), and female genitourinary pathology\
-      \ such as uterine/ovarian tumors or adenomyosis."
-    keyParameters:
-    - "renal_cysts_or_tumors"
-    - "jaw_tumor_present"
-    - "uterine_or_ovarian_pathology"
-    - "patient_sex"
   triples_file: "hpt-jt-cdc73-recurrent-phpt-1012654130.triples.ypipe"
   rules_file: "hpt-jt-cdc73-recurrent-phpt-1012654130.rules.ypipe"
   applicability:
@@ -141,11 +64,8 @@ spec:
     supersedes: []
     supersededBy: ""
     effectiveFrom: "2023-01-01"
-    jurisdiction: "US"
     softwareVersions: []
-    populationScope: "Patients of any age presenting with primary or recurrent hyperparathyroidism,\
-      \ atypical parathyroid pathology, familial hypercalcemia, or confirmed CDC73-related\
-      \ hyperparathyroidism-jaw tumor syndrome (HPT-JT)."
+    populationScope: "Adult patients with primary or recurrent hyperparathyroidism"
   citation:
     studyId: "pmid:37654924"
     pmid: "37654924"
@@ -156,9 +76,6 @@ spec:
     journal: "Cureus"
     year: 2023
     language: "en"
-    location:
-      country: "United States"
-      countryCode: "US"
     authors:
     - name: "James R Kang"
     - name: "Jacob Burlew"
@@ -168,6 +85,11 @@ spec:
     attribution: "James R Kang, Jacob Burlew, Andrew Paulus et al.. Recurrent Primary\
       \ Hyperparathyroidism in Hyperparathyroid Jaw Tumor Syndrome: A Case Report.\
       \ Cureus (2023). DOI: 10.7759/cureus.42732. License: CC-BY-3.0"
+    location:
+      placeName: "Dayton"
+      region: "Ohio"
+      country: "United States"
+      countryCode: "US"
     institutions:
     - name: "Wright State University"
       type: "education"
@@ -192,562 +114,721 @@ spec:
       pmcid: "PMC10466970"
       openAlexWorkId: "W4385425970"
       url: "https://pubmed.ncbi.nlm.nih.gov/37654924"
-      bibKey: "recurrent primary hyperparathyroidism in hyperparathyroid jaw tumor\
-        \ syndrome a case report|james r kang|2023"
   sub_intents:
-  - name: "classify_hpt_biochemical_status"
-    description: "Evaluates serum PTH, serum calcium, vitamin D, GFR, and 24-hour\
-      \ urine calcium to classify normocalcemic PHPT, hypercalcemic PHPT, or suspected\
-      \ secondary HPT."
+  - name: "diagnose_primary_hyperparathyroidism"
+    description: "Evaluates biochemical criteria for primary hyperparathyroidism including\
+      \ elevated PTH, serum calcium levels, and exclusion of secondary causes such\
+      \ as vitamin D deficiency or renal insufficiency."
     specializationOf: "reasoning_assess"
     keywords:
-    - "normocalcemic hyperparathyroidism"
+    - "diagnosis"
+    - "biochemical workup"
     - "PTH"
     - "serum calcium"
-    - "secondary hyperparathyroidism"
     requiredParameters:
-    - "serum_pth"
+    - "pth_level"
+    - "serum_calcium"
+    - "gfr"
+    - "serum_vitamin_d"
+    optionalParameters:
+    - "urine_calcium_24hr"
+  - name: "classify_normocalcemic_hyperparathyroidism"
+    description: "Identifies normocalcemic hyperparathyroidism when PTH is elevated\
+      \ but serum calcium remains within normal limits, requiring longitudinal monitoring."
+    specializationOf: "diagnose_primary_hyperparathyroidism"
+    keywords:
+    - "normocalcemic"
+    - "subclinical"
+    - "elevated PTH"
+    requiredParameters:
+    - "pth_level"
     - "serum_calcium"
     optionalParameters:
-    - "serum_calcium_uln"
+    - "hypercalciuria"
     - "serum_vitamin_d"
-    - "gfr"
     - "urine_calcium_24hr"
-    - "prior_parathyroidectomy"
-  - name: "evaluate_parathyroidectomy_criteria"
-    description: "Determines whether a PHPT patient meets guideline surgical criteria\
-      \ for parathyroidectomy (calcium >1 mg/dL above ULN, skeletal involvement, GFR\
-      \ <60 mL/min, nephrolithiasis/nephrocalcinosis, hypercalciuria, or age <50)\
-      \ without surgical contraindications."
+    - "age_at_diagnosis"
+  - name: "assess_genetic_screening_indication"
+    description: "Determines whether genetic screening for CDC73, MEN, or RET mutations\
+      \ is indicated based on age at diagnosis, family history, multiglandular disease,\
+      \ or atypical pathology."
     specializationOf: "reasoning_assess"
+    keywords:
+    - "genetic screening"
+    - "CDC73"
+    - "family history"
+    - "multiglandular"
+    requiredParameters:
+    - "age_at_diagnosis"
+    - "family_history_phpt"
+    - "pathology_findings"
+    optionalParameters:
+    - "multiglandular_disease"
+  - name: "evaluate_surgical_indication"
+    description: "Assesses whether patient meets established criteria for parathyroidectomy\
+      \ including hypercalcemia threshold, skeletal or renal involvement, or age-based\
+      \ indications."
+    specializationOf: "action_directive"
     keywords:
     - "parathyroidectomy"
     - "surgical criteria"
-    - "hypercalcemia"
-    - "osteoporosis"
-    - "nephrolithiasis"
-    requiredParameters:
-    - "serum_pth"
-    - "serum_calcium"
-    optionalParameters:
-    - "serum_calcium_uln"
-    - "calcium_above_uln"
-    - "patient_age"
-    - "gfr"
-    - "urine_calcium_24hr"
-    - "skeletal_involvement"
-    - "nephrolithiasis_or_nephrocalcinosis"
-    - "surgical_contraindications"
-  - name: "evaluate_genetic_screening_indication"
-    description: "Evaluates whether CDC73 / hereditary hyperparathyroidism genetic\
-      \ testing is indicated based on onset age <30 years, multiglandular disease,\
-      \ family history, atypical parathyroid pathology, or extra-parathyroid jaw/renal/uterine\
-      \ lesions."
-    specializationOf: "reasoning_assess"
-    keywords:
-    - "CDC73"
-    - "genetic screening"
-    - "HPT-JT"
-    - "atypical parathyroid adenoma"
-    - "family history"
-    requiredParameters:
-    - "serum_pth"
-    optionalParameters:
-    - "age_at_hpt_onset"
-    - "patient_age"
-    - "multiglandular_disease"
-    - "family_history_hpt_or_syndromic"
-    - "atypical_parathyroid_pathology"
-    - "vascular_invasion_or_metastasis"
-    - "renal_cysts_or_tumors"
-    - "jaw_tumor_present"
-    - "uterine_or_ovarian_pathology"
-    - "prior_parathyroidectomy"
-  - name: "determine_hpt_jt_surveillance_plan"
-    description: "Generates the longitudinal biochemical, dental, renal, gynecologic,\
-      \ and family genetic counseling surveillance plan for patients with confirmed\
-      \ pathogenic CDC73 mutations."
-    specializationOf: "procedural_recipe"
-    keywords:
-    - "HPT-JT surveillance"
-    - "panoramic dental X-ray"
-    - "renal ultrasound"
-    - "annual PTH"
-    - "family counseling"
-    cohort_condition:
-      cdc73_mutation_status: "pathogenic_detected"
+    - "intervention"
     triggerConditions:
-      hpt_jt_diagnosis_status: "confirmed_hpt_jt"
+      management_pathway: "surgery_indicated"
     requiredParameters:
-    - "cdc73_mutation_status"
-    optionalParameters:
-    - "patient_sex"
     - "serum_calcium"
-    - "serum_pth"
-    - "renal_cysts_or_tumors"
-    - "jaw_tumor_present"
-    - "uterine_or_ovarian_pathology"
+    - "gfr"
+    - "bmd_t_score"
+    - "age_at_diagnosis"
+    optionalParameters:
+    - "nephrolithiasis"
+    - "nephrocalcinosis"
+    - "vertebral_fracture"
+    - "hypercalciuria"
+  - name: "establish_surveillance_protocol"
+    description: "Defines long-term monitoring schedule for CDC73-related organ complications\
+      \ including dental panoramic X-rays, renal ultrasounds, and gynecologic examinations."
+    specializationOf: "action_directive"
+    keywords:
+    - "surveillance"
+    - "monitoring"
+    - "follow-up"
+    requiredParameters:
+    - "genetic_test_result"
+    optionalParameters:
+    - "sex"
+  requiredCapabilities:
+  - capability: "biochemical_classification"
+    description: "Classify hyperparathyroidism type using PTH, serum calcium, GFR,\
+      \ and vitamin D thresholds."
+    expectedInputs:
+    - "pth_level"
+    - "serum_calcium"
+    - "gfr"
+    - "serum_vitamin_d"
+  - capability: "genetic_indication_assessment"
+    description: "Evaluate whether patient meets criteria for CDC73, MEN, or RET genetic\
+      \ screening."
+    expectedInputs:
+    - "age_at_diagnosis"
+    - "family_history_phpt"
+    - "pathology_findings"
+    - "multiglandular_disease"
+  - capability: "surgical_criterion_evaluation"
+    description: "Determine surgical candidacy using hypercalcemia threshold, skeletal/renal\
+      \ involvement, and age criteria."
+    expectedInputs:
+    - "serum_calcium"
+    - "gfr"
+    - "bmd_t_score"
+    - "age_at_diagnosis"
+    - "nephrolithiasis"
+    - "nephrocalcinosis"
+    - "vertebral_fracture"
+    - "hypercalciuria"
+  - capability: "surveillance_protocol_generator"
+    description: "Generate personalized monitoring schedule based on genetic diagnosis\
+      \ and patient characteristics."
+    expectedInputs:
+    - "genetic_test_result"
+    - "sex"
+    - "baseline_imaging"
   parameters:
-    patient_age:
-      type: "number"
-      unit: "years"
-      description: "Current patient age in years (e.g., 60). Age <50 years is a surgical\
-        \ criterion for parathyroidectomy in PHPT."
-      grounding:
-        schemaOrg: "https://schema.org/QuantitativeValue"
-      synonyms:
-      - "age"
-      - "current age"
-      - "patient age"
-      multiValued: false
-      rangeArchetype: "quantitative_boundary"
-      dimension: "time"
-      ranges:
-        under_30:
-        - 0.0
-        - 30.0
-        age_30_to_49:
-        - 30.0
-        - 50.0
-        age_50_and_older:
-        - 50.0
-        - 120.0
-    age_at_hpt_onset:
-      type: "number"
-      unit: "years"
-      description: "Patient age in years at initial hyperparathyroidism onset or diagnosis\
-        \ (e.g., 27, 50). Onset before age 30 is a guideline trigger for genetic screening."
-      grounding:
-        schemaOrg: "https://schema.org/MedicalTest"
-      synonyms:
-      - "age at diagnosis"
-      - "onset age"
-      - "age at onset"
-      - "age of onset"
-      - "initial onset at age"
-      - "HPT onset at age"
-      - "PHPT onset at age"
-      multiValued: false
-      rangeArchetype: "quantitative_boundary"
-      dimension: "time"
-      ranges:
-        early_onset_under_30:
-        - 0.0
-        - 30.0
-        standard_onset_30_plus:
-        - 30.0
-        - 120.0
-    patient_sex:
-      type: "string"
-      description: "Biological sex of the patient, used to determine whether routine\
-        \ USPSTF gynecologic surveillance for uterine/ovarian pathology is required\
-        \ in HPT-JT."
-      grounding:
-        schemaOrg: "https://schema.org/PropertyValue"
-      synonyms:
-      - "sex"
-      - "gender"
-      multiValued: false
-      enum:
-        male:
-          description: "Male patient"
-          synonyms:
-          - "male"
-          - "man"
-          - "male patient"
-          - "M"
-        female:
-          description: "Female patient"
-          synonyms:
-          - "female"
-          - "woman"
-          - "female patient"
-          - "F"
-    serum_pth:
+    pth_level:
       type: "number"
       unit: "pg/mL"
-      description: "Serum intact parathyroid hormone (PTH) concentration in pg/mL\
-        \ (lab reference range 7.5-53.5 pg/mL; e.g., 87.5, 118.6, 600)."
+      description: "Serum intact parathyroid hormone concentration measured by immunoassay."
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
+        codes:
+        - "mesh:D010281"
+        - "sctid:4076007"
+        - "wd:Q202476"
       synonyms:
-      - "PTH"
-      - "serum PTH"
-      - "repeat PTH"
       - "intact PTH"
+      - "parathyroid hormone level"
       - "iPTH"
-      - "parathyroid hormone"
-      - "intact parathyroid hormone"
-      multiValued: false
-      dimension: "concentration"
+      - "serum PTH"
+      - "pth level"
+      ranges:
+        low:
+        - 0.0
+        - 7.5
+        normal:
+        - 7.5
+        - 53.5
+        elevated:
+        - 53.5
+        - 1000.0
+      rangeArchetype: "quantitative_boundary"
+      dimension: "dimension:concentration"
     serum_calcium:
       type: "number"
       unit: "mg/dL"
-      description: "Serum calcium concentration in mg/dL (lab reference range 8.4-10.2\
-        \ mg/dL; e.g., 8.9, 9.4, 11.5)."
+      description: "Total serum calcium concentration measured in mg/dL."
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
+        codes:
+        - "loinc:17861-6"
+        - "sctid:166700005"
+        - "wd:Q21028902"
       synonyms:
-      - "serum calcium"
-      - "calcium"
-      - "total serum calcium"
       - "total calcium"
-      multiValued: false
-      dimension: "concentration"
-    serum_calcium_uln:
-      type: "number"
-      unit: "mg/dL"
-      description: "Laboratory upper limit of normal (ULN) for serum calcium in mg/dL\
-        \ (default 10.2 mg/dL per study Table 1)."
-      grounding:
-        schemaOrg: "https://schema.org/MedicalTest"
-      synonyms:
-      - "ULN"
-      - "calcium ULN"
-      - "upper limit of normal calcium"
-      - "calcium upper limit of normal"
-      multiValued: false
-      default: 10.2
-      dimension: "concentration"
-    calcium_above_uln:
-      type: "number"
-      unit: "mg/dL"
-      description: "Computed excess of serum calcium above the laboratory upper limit\
-        \ of normal in mg/dL; values >1.0 mg/dL meet the biochemical surgical criterion\
-        \ for parathyroidectomy."
-      grounding:
-        schemaOrg: "https://schema.org/MedicalTest"
-      synonyms:
-      - "calcium excess above ULN"
-      multiValued: false
-      formula: "serum_calcium - serum_calcium_uln"
-      dimension: "concentration"
+      - "serum Ca"
+      - "corrected calcium"
+      - "serum calcium"
+      ranges:
+        low:
+        - 0.0
+        - 8.4
+        normal:
+        - 8.4
+        - 10.2
+        elevated:
+        - 10.2
+        - 14.0
+        surgical_threshold:
+        - 11.2
+        - 25.0
+      rangeArchetype: "quantitative_boundary"
+      dimension: "dimension:concentration"
     gfr:
       type: "number"
       unit: "mL/min"
-      description: "Glomerular filtration rate (GFR) in mL/min (reference >60 mL/min;\
-        \ e.g., 77). GFR <60 mL/min meets the renal surgical criterion for PHPT and\
-        \ may indicate secondary HPT."
+      description: "Estimated glomerular filtration rate reflecting renal function."
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
-      - "GFR"
-      - "eGFR"
       - "estimated GFR"
+      - "eGFR"
       - "glomerular filtration rate"
-      multiValued: false
-      rangeArchetype: "quantitative_boundary"
-      dimension: "rate"
       ranges:
-        reduced_under_60:
+        impaired:
         - 0.0
         - 60.0
-        normal_60_and_above:
+        normal:
         - 60.0
-        - 250.0
+        - 200.0
+      rangeArchetype: "quantitative_boundary"
+      dimension: "dimension:volume_flow_rate"
     serum_vitamin_d:
       type: "number"
       unit: "ng/mL"
-      description: "Serum 25-(OH) vitamin D level in ng/mL (reference range 30-100\
-        \ ng/mL; e.g., 78.5). Used to exclude vitamin D deficiency as a secondary\
-        \ cause of HPT."
+      description: "Serum 25-hydroxyvitamin D concentration."
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
+        codes:
+        - "sctid:707053000"
+        - "wd:Q141504366"
       synonyms:
-      - "25-(OH) vitamin D"
-      - "serum 25-(OH) vitamin D"
-      - "25-hydroxyvitamin D"
-      - "25(OH)D"
       - "25-OH vitamin D"
-      - "serum vitamin D"
-      - "vitamin D"
-      multiValued: false
-      dimension: "concentration"
+      - "vitamin D level"
+      - "serum 25-hydroxycholecalciferol"
+      - "25-hydroxyvitamin D"
+      - "serum 25(OH)D"
+      - "serum vitamin d"
+      ranges:
+        deficient:
+        - 0.0
+        - 30.0
+        sufficient:
+        - 30.0
+        - 100.0
+        toxic:
+        - 100.0
+        - 200.0
+      rangeArchetype: "quantitative_boundary"
+      dimension: "dimension:concentration"
     urine_calcium_24hr:
       type: "number"
       unit: "mg/24 hr"
-      description: "24-hour urinary calcium excretion in mg/24 hr (reference range\
-        \ 100-300 mg/24 hr; e.g., 179). Values >300 mg/24 hr indicate hypercalciuria."
+      description: "24-hour urinary calcium excretion measured in milligrams per 24\
+        \ hours."
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
       - "24-hour urine calcium"
-      - "24-hr urine calcium"
-      - "24-hour urinary calcium"
-      - "urine calcium"
-      - "urinary calcium"
-      multiValued: false
-      dimension: "mass_rate"
-    skeletal_involvement:
+      - "urinary calcium excretion"
+      - "urine calcium 24hr"
+      ranges:
+        low:
+        - 0.0
+        - 100.0
+        normal:
+        - 100.0
+        - 300.0
+        elevated:
+        - 300.0
+        - 1000.0
+      rangeArchetype: "cumulative_integral"
+    age_at_diagnosis:
+      type: "number"
+      unit: "years"
+      description: "Patient age at time of hyperparathyroidism diagnosis."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalCondition"
+      synonyms:
+      - "diagnostic age"
+      - "age"
+      - "diagnostic_age"
+      - "age_of_onset"
+      - "age of onset"
+      - "age at diagnosis"
+      ranges:
+        genetic_screening_indication:
+        - 0.0
+        - 30.0
+        intermediate:
+        - 30.0
+        - 50.0
+        surgical_criterion_age:
+        - 50.0
+        - 120.0
+      rangeArchetype: "quantitative_boundary"
+      dimension: "dimension:time"
+    family_history_phpt:
       type: "boolean"
-      description: "Presence of skeletal involvement from PHPT, defined as vertebral\
-        \ compression fracture on spine radiographs or decreased bone mineral density\
-        \ (osteoporosis) on DEXA scan."
+      description: "Presence of primary hyperparathyroidism in first-degree relatives."
       grounding:
         schemaOrg: "https://schema.org/PropertyValue"
       synonyms:
-      - "osteoporosis"
-      - "vertebral fracture"
-      - "vertebral compression fracture"
-      - "compression fracture"
-      - "decreased bone mineral density"
-      - "low bone mineral density"
-      multiValued: false
-    nephrolithiasis_or_nephrocalcinosis:
+      - "familial PHPT"
+      - "family history"
+      - "positive family history for PHPT"
+      - "family history of hyperparathyroidism"
+      - "familial PHPT history"
+      - "family history phpt"
+    pathology_findings:
+      type: "string"
+      description: "Histopathologic classification of resected parathyroid tissue."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalSignOrSymptom"
+      synonyms:
+      - "histopathology"
+      - "surgical pathology"
+      - "parathyroid pathology"
+      - "histopathology result"
+      - "histologic classification"
+      - "histopathologic classification"
+      - "pathology findings"
+      enum:
+        typical_adenoma:
+          description: "typical adenoma"
+          synonyms:
+          - "typical adenoma"
+        atypical_adenoma:
+          description: "atypical adenoma"
+          synonyms:
+          - "atypical adenoma"
+        parathyroid_carcinoma:
+          description: "parathyroid carcinoma"
+          synonyms:
+          - "parathyroid carcinoma"
+        hypercellular_tissue:
+          description: "hypercellular tissue"
+          synonyms:
+          - "hypercellular tissue"
+        not_available:
+          description: "not available"
+          synonyms:
+          - "not available"
+    multiglandular_disease:
       type: "boolean"
-      description: "Presence of nephrolithiasis (kidney stones) or nephrocalcinosis\
-        \ on renal imaging."
+      description: "Involvement of more than one parathyroid gland confirmed by imaging\
+        \ or pathology."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalCondition"
+      synonyms:
+      - "multigland involvement"
+      - "multiple gland disease"
+      - "multi-gland parathyroid disease"
+      - "multi-gland disease"
+      - "multiglandular disease"
+    bmd_t_score:
+      type: "number"
+      description: "Lowest bone mineral density T-score from DEXA scan across measured\
+        \ sites."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalTest"
+      synonyms:
+      - "T-score"
+      - "bone density score"
+      - "bone mineral density T-score"
+      - "bmd t score"
+      ranges:
+        osteoporosis:
+        - -10.0
+        - -2.5
+        osteopenia:
+        - -2.5
+        - -1.0
+        normal:
+        - -1.0
+        - 10.0
+      rangeArchetype: "quantitative_boundary"
+    nephrolithiasis:
+      type: "boolean"
+      description: "History of kidney stones confirmed by imaging or clinical diagnosis."
       grounding:
         schemaOrg: "https://schema.org/PropertyValue"
       synonyms:
       - "kidney stones"
-      - "renal stones"
-      - "nephrolithiasis"
-      - "nephrocalcinosis"
-      multiValued: false
-    surgical_contraindications:
+      - "renal calculi"
+    nephrocalcinosis:
       type: "boolean"
-      description: "Whether the patient has medical or anesthetic contraindications\
-        \ to parathyroidectomy surgery."
+      description: "Calcium deposition in renal parenchyma identified on imaging."
       grounding:
         schemaOrg: "https://schema.org/PropertyValue"
       synonyms:
-      - "contraindication to surgery"
-      - "surgical contraindications"
-      - "medical contraindications to surgery"
-      - "anesthetic contraindications"
-      multiValued: false
-    multiglandular_disease:
+      - "renal calcification"
+      - "parenchymal calcification"
+    vertebral_fracture:
       type: "boolean"
-      description: "Presence of multiglandular parathyroid disease on imaging or surgery\
-        \ (guideline indication for genetic screening)."
-      grounding:
-        schemaOrg: "https://schema.org/MedicalCondition"
-      synonyms:
-      - "multiglandular disease"
-      - "multiglandular parathyroid disease"
-      - "multigland parathyroid disease"
-      - "multi-gland hyperplasia"
-      multiValued: false
-    family_history_hpt_or_syndromic:
-      type: "boolean"
-      description: "Family history of primary hyperparathyroidism, hypercalcemia,\
-        \ or syndromic endocrine/jaw/renal/uterine tumors."
+      description: "Presence of vertebral compression fracture on imaging."
       grounding:
         schemaOrg: "https://schema.org/PropertyValue"
       synonyms:
-      - "familial hyperparathyroidism"
-      - "family history of hypercalcemia"
-      - "family history of PHPT"
-      - "family history of primary hyperparathyroidism"
-      - "familial PHPT"
-      - "brothers with PHPT"
-      - "family history of syndromic disease"
-      multiValued: false
-    prior_parathyroidectomy:
+      - "spinal fracture"
+      - "compression fracture"
+      - "vertebral compression fracture"
+      - "vertebral collapse"
+      - "vertebral fracture"
+    hypercalciuria:
       type: "boolean"
-      description: "History of prior parathyroid adenoma resection (parathyroidectomy),\
-        \ used to identify recurrent primary hyperparathyroidism."
+      description: "Elevated urinary calcium excretion exceeding institutional reference\
+        \ range."
       grounding:
         schemaOrg: "https://schema.org/PropertyValue"
       synonyms:
-      - "post-parathyroidectomy"
-      - "prior parathyroidectomy"
-      - "previous parathyroidectomy"
-      - "history of parathyroid surgery"
-      - "status post parathyroid adenoma resection"
-      multiValued: false
-    atypical_parathyroid_pathology:
-      type: "boolean"
-      description: "Presence of atypical parathyroid surgical pathology features (increased\
-        \ mitotic count, elevated proliferative index, focal perineural involvement,\
-        \ macronucleoli, or intralesional fibrosis)."
-      grounding:
-        schemaOrg: "https://schema.org/PropertyValue"
-      synonyms:
-      - "atypical parathyroid adenoma"
-      - "atypical histology"
-      - "atypical features"
-      - "atypical parathyroid features"
-      - "increased mitotic count"
-      - "elevated proliferative index"
-      - "focal perineural involvement"
-      - "perineural involvement"
-      - "macronucleoli"
-      - "intralesional fibrosis"
-      multiValued: false
-    vascular_invasion_or_metastasis:
-      type: "boolean"
-      description: "Presence of definitive vascular invasion or distant metastasis\
-        \ on parathyroid surgical pathology (diagnostic of parathyroid carcinoma)."
-      grounding:
-        schemaOrg: "https://schema.org/PropertyValue"
-      synonyms:
-      - "vascular invasion"
-      - "definitive vascular invasion"
-      - "metastasis"
-      - "distant metastasis"
-      multiValued: false
-    cdc73_mutation_status:
+      - "high urine calcium"
+      - "excessive urinary calcium"
+      - "high urinary calcium"
+    genetic_test_result:
       type: "string"
-      description: "Result of genetic testing for a pathogenic CDC73 gene variant\
-        \ (e.g., c.376C>T(p.Arg126))."
+      description: "Result of genetic testing for CDC73, MEN, or RET mutations."
       grounding:
         schemaOrg: "https://schema.org/PropertyValue"
       synonyms:
-      - "CDC73 genetic test"
-      - "CDC73 mutation"
-      multiValued: false
+      - "mutation status"
+      - "genetic panel result"
+      - "genetic screening result"
+      - "genetic test result"
       enum:
-        pathogenic_detected:
-          description: "Pathogenic CDC73 mutation identified confirming HPT-JT."
+        cdc73_positive:
+          description: "cdc73 positive"
           synonyms:
-          - "positive"
-          - "pathogenic variant"
-          - "CDC73 positive"
-          - "pathogenic CDC73 mutation"
-          - "tested positive for a pathogenic CDC73 mutation"
-          - "CDC73 mutation positive"
+          - "cdc73 positive"
+        men_positive:
+          description: "men positive"
+          synonyms:
+          - "men positive"
+        ret_positive:
+          description: "ret positive"
+          synonyms:
+          - "ret positive"
         negative:
-          description: "No pathogenic CDC73 mutation detected on genetic testing."
+          description: "negative"
           synonyms:
           - "negative"
-          - "wild type"
-          - "CDC73 negative"
-          - "negative CDC73 genetic testing"
-          - "no CDC73 mutation"
-        not_tested:
-          description: "CDC73 genetic testing has not yet been performed."
+        not_performed:
+          description: "not performed"
           synonyms:
-          - "unknown"
-          - "pending"
-          - "untested"
-          - "not yet tested"
-          - "no prior CDC73 genetic testing"
-          - "no CDC73 genetic testing yet"
-    renal_cysts_or_tumors:
-      type: "boolean"
-      description: "Presence of unilateral or bilateral renal cysts or renal tumors\
-        \ (e.g., mixed epithelial and stromal tumors) on renal ultrasound."
+          - "not performed"
+    sex:
+      type: "string"
+      description: "Patient biological sex relevant to gender-specific surveillance\
+        \ protocols."
       grounding:
         schemaOrg: "https://schema.org/PropertyValue"
       synonyms:
-      - "bilateral renal cysts"
-      - "renal cysts"
-      - "kidney cysts"
-      - "renal tumor"
-      - "mixed epithelial and stromal tumor"
-      multiValued: false
-    jaw_tumor_present:
-      type: "boolean"
-      description: "Presence of HPT-JT-associated fibro-osseous jaw lesions (e.g.,\
-        \ recurrent or bilateral radiolucent maxillary/mandibular ossifying fibromas)\
-        \ on panoramic dental X-ray."
-      grounding:
-        schemaOrg: "https://schema.org/PropertyValue"
-      synonyms:
-      - "ossifying fibroma"
-      - "fibro-osseous jaw lesion"
-      - "jaw tumor"
-      multiValued: false
-    uterine_or_ovarian_pathology:
-      type: "boolean"
-      description: "Presence of HPT-JT-associated female genitourinary pathology such\
-        \ as uterine tumors, adenomyosis, or ovarian tumors."
-      grounding:
-        schemaOrg: "https://schema.org/PropertyValue"
-      synonyms:
-      - "uterine tumor"
-      - "adenomyosis"
-      - "ovarian tumor"
-      multiValued: false
+      - "gender"
+      - "biological sex"
+      - "biological_sex"
+      enum:
+        male:
+          description: "male"
+          synonyms:
+          - "male"
+        female:
+          description: "female"
+          synonyms:
+          - "female"
   outputs:
-    hpt_classification:
+    diagnostic_verdict:
       type: "string"
-      description: "Biochemical classification of parathyroid status (normocalcemic\
-        \ primary hyperparathyroidism, hypercalcemic primary hyperparathyroidism,\
-        \ secondary hyperparathyroidism suspected, or normal)."
+      description: "Primary diagnostic classification including typical PHPT, atypical\
+        \ PHPT, normocalcemic PHPT, or secondary HPT."
       specializationOf: "verdict"
-    parathyroid_pathology_classification:
+    clinical_exclusion_alert:
       type: "string"
-      description: "Histopathologic classification distinguishing parathyroid carcinoma,\
-        \ atypical parathyroid adenoma, and typical parathyroid adenoma."
-      specializationOf: "verdict"
-    parathyroidectomy_indicated:
-      type: "boolean"
-      description: "Whether the patient meets guideline surgical criteria for parathyroidectomy\
-        \ in the absence of surgical contraindications."
-      specializationOf: "recommendation"
-    genetic_screening_indicated:
-      type: "boolean"
-      description: "Whether genetic screening for CDC73 / hereditary hyperparathyroidism\
-        \ is indicated based on age at onset, multiglandular disease, family history,\
-        \ atypical pathology, or extra-parathyroid lesions."
-      specializationOf: "recommendation"
-    hpt_jt_diagnosis_status:
-      type: "string"
-      description: "Diagnostic status for CDC73-related hyperparathyroidism-jaw tumor\
-        \ syndrome (confirmed, suspected pending genetics, or negative)."
-      specializationOf: "verdict"
-    surveillance_plan:
-      type: "string"
-      description: "Longitudinal biochemical, dental, renal, gynecologic, and family\
-        \ genetic counseling surveillance protocol for confirmed CDC73/HPT-JT patients."
-      specializationOf: "recommendation"
-    normocalcemic_surveillance_alert:
-      type: "boolean"
-      description: "Alert indicating that monitoring serum calcium/electrolytes alone\
-        \ is insufficient because HPT-JT recurrence can present as normocalcemic hyperparathyroidism."
+      description: "Alert indicating presence of secondary cause, negative genetic\
+        \ screen, or other differential exclusion."
       specializationOf: "alert"
-  suggestions:
-  - label: "Recurrent Normocalcemic PHPT & CDC73 Screening"
-    prompt: "A 60-year-old male 10 years post-parathyroidectomy for an atypical parathyroid adenoma without vascular invasion or metastasis has repeat PTH 118.6 pg/mL, serum calcium 8.9 mg/dL (ULN 10.2 mg/dL), GFR 77 mL/min, vitamin D 78.5 ng/mL, 24-hour urine calcium 179 mg/24 hr, bilateral renal cysts, no osteoporosis, no kidney stones, brothers with PHPT, and no prior CDC73 genetic testing. Does he meet surgical criteria or need CDC73 genetic testing?"
-  - label: "Confirmed HPT-JT Multi-Organ Surveillance Plan"
-    prompt: "A 35-year-old female tested positive for a pathogenic CDC73 mutation\
-      \ after presenting with hyperparathyroidism and bilateral renal cysts. What\
-      \ annual labs, imaging intervals, gynecologic screening, and family counseling\
-      \ are recommended?"
-  - label: "Asymptomatic PHPT Surgical Criteria Assessment"
-    prompt: "An asymptomatic 46-year-old patient with PHPT has serum calcium 11.4\
-      \ mg/dL (ULN 10.2 mg/dL), PTH 95 pg/mL, GFR 55 mL/min, and no surgical contraindications.\
-      \ Is parathyroidectomy indicated?"
+    management_pathway:
+      type: "string"
+      description: "Routing verdict between surgical intervention and conservative\
+        \ management."
+      specializationOf: "verdict"
+    genetic_screening_recommendation:
+      type: "string"
+      description: "Recommendation for genetic screening based on clinical indications."
+      specializationOf: "recommendation"
+    surveillance_schedule:
+      type: "string"
+      description: "Recommended surveillance schedule including imaging frequency\
+        \ and modality."
+      specializationOf: "recommendation"
+    organ_involvement_finding:
+      type: "string"
+      description: "Identification of specific organ complications requiring targeted\
+        \ monitoring."
+      specializationOf: "finding"
   faqs:
-  - question: "What criteria indicate parathyroidectomy in patients with primary hyperparathyroidism?"
-    answer: "Provided there are no surgical contraindications, parathyroidectomy can\
-      \ be considered in any PHPT patient meeting at least one criterion: serum calcium\
-      \ >1 mg/dL above the upper limit of normal, skeletal involvement (vertebral\
+  - question: "What are the current guideline-recommended indications for genetic\
+      \ screening in primary hyperparathyroidism?"
+    answer: "Current guidelines recommend genetic screening for patients who develop\
+      \ HPT before age 30, have multiglandular disease, or have family history of\
+      \ hypercalcemia and/or syndromic disease."
+  - question: "What biochemical and clinical criteria indicate parathyroidectomy in\
+      \ primary hyperparathyroidism?"
+    answer: "Parathyroidectomy is indicated when serum calcium exceeds the upper limit\
+      \ of normal by more than 1 mg/dL, or when there is skeletal involvement (vertebral\
       \ fracture or decreased bone mineral density), renal involvement (GFR <60 mL/min,\
-      \ nephrocalcinosis/nephrolithiasis, or hypercalciuria), or age <50 years."
-  - question: "When should genetic screening for CDC73-related HPT-JT be pursued?"
-    answer: "Clinical practice guidelines recommend genetic screening for patients\
-      \ who develop HPT before age 30, have multiglandular disease, or have a family\
-      \ history of hypercalcemia and/or syndromic disease. Atypical parathyroid surgical\
-      \ pathology and concomitant jaw, renal, or uterine tumors also warrant CDC73\
-      \ evaluation even at older ages."
-  - question: "How is normocalcemic primary hyperparathyroidism distinguished from\
-      \ secondary hyperparathyroidism?"
-    answer: "Normocalcemic PHPT is diagnosed when serum PTH is elevated (>53.5 pg/mL)\
-      \ with normal serum calcium (8.4-10.2 mg/dL) and secondary causes of HPT are\
-      \ excluded, including normal renal function (GFR >60 mL/min), normal 25-(OH)\
-      \ vitamin D (30-100 ng/mL), and normal 24-hour urine calcium (100-300 mg/24\
-      \ hr)."
-  - question: "What ongoing surveillance is recommended for patients with a pathogenic\
-      \ CDC73 mutation?"
-    answer: "Confirmed HPT-JT patients require annual laboratory monitoring (serum\
-      \ calcium, intact PTH, and 25-(OH) vitamin D), dental panoramic X-rays and renal\
-      \ ultrasounds every 5 years, routine USPSTF-scheduled gynecologic examinations\
-      \ for women, and genetic testing and counseling for at-risk family members."
-  - question: "How is an atypical parathyroid adenoma differentiated from parathyroid\
-      \ carcinoma?"
-    answer: "Atypical parathyroid adenoma exhibits concerning features such as increased\
-      \ mitotic count, elevated proliferative index, focal perineural involvement,\
-      \ macronucleoli, and intralesional fibrosis, but lacks definitive vascular invasion\
-      \ or distant metastasis required to classify the lesion as parathyroid carcinoma."
-  extractedAt: "2026-12-12T11:25:24.780724061Z"
-  updatedAt: "2026-12-12T11:25:24.780757943Z"
+      \ nephrocalcinosis/nephrolithiasis, hypercalciuria), or age <50 years."
+  - question: "What is the typical age range for HPT-JT diagnosis?"
+    answer: "The median age at diagnosis is 27 years (mean 32-36 years); this case\
+      \ represents the oldest reported diagnosis at 60 years old."
+  diagnoses:
+  - id: "hpt_jt"
+    label: "Hyperparathyroid Jaw Tumor Syndrome"
+    role: "primary"
+    criteriaSummary: "Rare autosomal dominant genetic disorder caused by CDC73 gene\
+      \ mutation; characterized by early-onset hyperparathyroidism, atypical parathyroid\
+      \ adenoma pathology, and concomitant jaw, renal, or uterine tumors. Typically\
+      \ identified in third decade of life."
+    keyParameters:
+    - "age_at_diagnosis"
+    - "pathology_findings"
+    - "family_history_phpt"
+    - "genetic_test_result"
+    codes:
+    - "mesh:D049950"
+    - "sctid:36348003"
+    - "wd:Q2919083"
+  - id: "recurrent_phpt"
+    label: "Recurrent Primary Hyperparathyroidism"
+    role: "complication"
+    criteriaSummary: "Recurrence of primary hyperparathyroidism after prior parathyroid\
+      \ adenoma resection, confirmed by elevated PTH levels post-surgery."
+    keyParameters:
+    - "pth_level"
+    - "serum_calcium"
+  - id: "primary_hyperparathyroidism"
+    label: "Primary Hyperparathyroidism"
+    role: "primary"
+    criteriaSummary: "Overproduction of PTH at the level of the parathyroid glands\
+      \ independent of serum calcium feedback; diagnosed biochemically by elevated\
+      \ PTH with concurrent hypercalcemia or normocalcemia after exclusion of secondary\
+      \ causes."
+    keyParameters:
+    - "pth_level"
+    - "serum_calcium"
+    - "gfr"
+    - "serum_vitamin_d"
+    codes:
+    - "wd:Q2919083"
+    - "mesh:D049950"
+    - "sctid:36348003"
+  - id: "secondary_hyperparathyroidism"
+    label: "Secondary Hyperparathyroidism"
+    role: "differential_exclusion"
+    criteriaSummary: "Appropriately increased PTH level in response to a stimulus\
+      \ such as vitamin D deficiency or chronic kidney disease; must be excluded before\
+      \ diagnosing primary HPT."
+    keyParameters:
+    - "pth_level"
+    - "serum_vitamin_d"
+    - "gfr"
+    codes:
+    - "mesh:D006962"
+    - "icd10:E21.1"
+    - "sctid:91478007"
+    - "wd:Q3622611"
+  - id: "tertiary_hyperparathyroidism"
+    label: "Tertiary Hyperparathyroidism"
+    role: "differential_exclusion"
+    criteriaSummary: "Longstanding secondary HPT leading to excessive autonomous secretion\
+      \ of PTH; distinguished from primary by antecedent secondary stimulus."
+    keyParameters:
+    - "pth_level"
+    - "gfr"
+    codes:
+    - "icd10:E21"
+    - "sctid:78200003"
+    - "wd:Q7705271"
+  - id: "normocalcemic_hyperparathyroidism"
+    label: "Normocalcemic Hyperparathyroidism"
+    role: "subtype"
+    criteriaSummary: "Elevated PTH with persistently normal serum calcium levels;\
+      \ requires longitudinal monitoring as future surveillance with electrolytes\
+      \ alone may be insufficient."
+    keyParameters:
+    - "pth_level"
+    - "serum_calcium"
+    - "gfr"
+    - "serum_vitamin_d"
+  - id: "hpt_jt_syndrome"
+    label: "Hyperparathyroid Jaw Tumor Syndrome"
+    role: "primary"
+    criteriaSummary: "Rare autosomal dominant genetic disorder caused by CDC73 gene\
+      \ mutation; characterized by early-onset hyperparathyroidism, atypical parathyroid\
+      \ pathology, jaw tumors (~30% penetrance), renal tumors/cysts, and uterine tumors.\
+      \ Genetic screening indicated for HPT before age 30, multiglandular disease,\
+      \ or family history of hypercalcemia/syndromic disease."
+    keyParameters:
+    - "age_at_diagnosis"
+    - "family_history_phpt"
+    - "pathology_findings"
+    - "multiglandular_disease"
+    - "genetic_test_result"
+    - "pth_level"
+    - "serum_calcium"
+    codes:
+    - "mesh:D049950"
+    - "sctid:36348003"
+    - "wd:Q2919083"
+  - id: "atypical_parathyroid_adenoma"
+    label: "Atypical Parathyroid Adenoma"
+    role: "subtype"
+    criteriaSummary: "Parathyroid adenoma exhibiting concerning histopathologic features\
+      \ including increased mitotic count, moderately elevated proliferative index,\
+      \ perineural involvement suspicion, macronucleoli, or intralesional fibrosis,\
+      \ but without definitive vascular invasion or metastasis."
+    keyParameters:
+    - "pathology_findings"
+    codes:
+    - "sctid:24482001"
+  - id: "parathyroid_carcinoma"
+    label: "Parathyroid Carcinoma"
+    role: "differential_exclusion"
+    criteriaSummary: "Malignant parathyroid neoplasm requiring evidence of definitive\
+      \ vascular invasion or metastasis for classification; distinguished from atypical\
+      \ adenoma by these definitive malignant features."
+    keyParameters:
+    - "pathology_findings"
+  - id: "hpt_jt_syndrome_dx"
+    label: "Hyperparathyroid Jaw Tumor Syndrome (HPT-JT)"
+    role: "primary"
+    criteriaSummary: "Confirmed pathogenic CDC73 mutation (e.g., c.376C>T(p.Arg126))\
+      \ in setting of primary hyperparathyroidism, with or without jaw tumors, renal\
+      \ cysts, or uterine tumors. Autosomal dominant inheritance pattern."
+    keyParameters:
+    - "genetic_test_result"
+    - "pth_level"
+    - "family_history_phpt"
+    - "pathology_findings"
+  - id: "atypical_parathyroid_adenoma_dx"
+    label: "Atypical Parathyroid Adenoma"
+    role: "subtype"
+    criteriaSummary: "Parathyroid adenoma with atypical histologic features including\
+      \ increased mitotic count, moderately elevated proliferative index, perineural\
+      \ involvement suspicion, macronucleoli, and intralesional fibrosis, but without\
+      \ definitive vascular invasion or metastasis to exclude carcinoma."
+    keyParameters:
+    - "pathology_findings"
+    codes:
+    - "sctid:24482001"
+  - id: "secondary_hpt_exclusion"
+    label: "Secondary Hyperparathyroidism Exclusion"
+    role: "differential_exclusion"
+    criteriaSummary: "Excluded when serum vitamin D ≥30 ng/mL and GFR ≥60 mL/min,\
+      \ ruling out vitamin D deficiency and CKD as drivers of elevated PTH."
+    keyParameters:
+    - "serum_vitamin_d"
+    - "gfr"
+  - id: "parathyroid_carcinoma_exclusion"
+    label: "Parathyroid Carcinoma Exclusion"
+    role: "differential_exclusion"
+    criteriaSummary: "Excluded when surgical pathology shows no evidence of metastasis\
+      \ or definitive vascular invasion despite atypical features."
+    keyParameters:
+    - "pathology_findings"
+  - id: "multiple_endocrine_neoplasia_exclusion"
+    label: "Multiple Endocrine Neoplasia Exclusion"
+    role: "differential_exclusion"
+    criteriaSummary: "Excluded when genetic screening for MEN and RET mutations returns\
+      \ negative results."
+    keyParameters:
+    - "genetic_test_result"
+  - id: "uncomplicated_phpt_misdiagnosis"
+    label: "Uncomplicated Primary Hyperparathyroidism (Misdiagnosis Risk)"
+    role: "differential_exclusion"
+    criteriaSummary: "Older patients with HPT-JT may be mistaken for uncomplicated\
+      \ PHPT when disease presents late in life without classic syndromic features\
+      \ such as jaw tumors or known family history. Genetic screening should be considered\
+      \ even at ages significantly above average HPT-JT diagnosis age."
+    keyParameters:
+    - "age_at_diagnosis"
+    - "family_history_phpt"
+    - "pathology_findings"
+  suggestions:
+  - label: "Diagnose Primary Hyperparathyroidism"
+    prompt: "Evaluate patient with pth level 63.5 pg/mL, serum calcium 18.1 mg/dL,\
+      \ gfr 70 mL/min."
+  - label: "Classify Normocalcemic Hyperparathyroidism"
+    prompt: "Evaluate patient with pth level 63.5 pg/mL, serum calcium 18.1 mg/dL,\
+      \ hypercalciuria present."
+  - label: "Assess Genetic Screening Indication"
+    prompt: "Evaluate patient with age at diagnosis 60 years, family history phpt\
+      \ present, pathology findings typical adenoma."
+  - label: "Evaluate Surgical Indication"
+    prompt: "Evaluate patient with serum calcium 18.1 mg/dL, gfr 70 mL/min, bmd t\
+      \ score 4.5."
+  references:
+  - id: "ref_2"
+    marker: "[2]"
+    title: "Evaluation and management of primary hyperparathyroidism: summary statement\
+      \ and guidelines from the Fifth International Workshop"
+    authors: "Bilezikian JP, Khan AA, Silverberg SJ"
+    journal: "J Bone Miner Res"
+    year: 2022
+    doi: "10.1002/jbmr.4677"
+    pmid: "36245251"
+    canonicalStudyKey: "doi:10.1002/jbmr.4677"
+    studyHash: "067b1c87ba"
+    knowledgeModuleId: "99ccb358-5d48-3e4c-bdf8-a8de4c90253f"
+  - id: "ref_6"
+    marker: "[6]"
+    title: "The unforeseen diagnosis: hyperparathyroidism-jaw tumour syndrome case\
+      \ report and review of the literature"
+    authors: "Barnett M et al."
+    journal: "Case Rep Endocrinol"
+    year: 2021
+    doi: "10.1155/2021/5551203"
+    pmid: "34104498"
+    pmcid: "PMC8159647"
+    canonicalStudyKey: "doi:10.1155/2021/5551203"
+    studyHash: "f7111be577"
+    knowledgeModuleId: "a6217b3f-d4ba-3514-bb2f-636bced8a85f"
+  - id: "ref_8"
+    marker: "[8]"
+    title: "A two-generation hyperparathyroidism-jaw tumor (HPT-JT) syndrome family:\
+      \ clinical presentations, pathological characteristics and genetic analysis:\
+      \ a case report"
+    authors: "Yang D et al."
+    journal: "Diagn Pathol"
+    year: 2022
+    doi: "10.1186/s13000-022-01248-x"
+    pmid: "36153594"
+    pmcid: "PMC9508707"
+    canonicalStudyKey: "doi:10.1186/s13000-022-01248-x"
+    studyHash: "d62b7af946"
+    knowledgeModuleId: "bbccd107-82e8-32b4-8551-3014674f623e"
+  extractedAt: "2026-12-17T01:21:53.328897169Z"
+  updatedAt: "2026-12-17T01:34:00.730624201Z"
   extractorVersion: "2.0.0"
-  extractionProvider: "Test extrraction"
-  extractionModel: "internal unverified"
+  extractionProvider: "alibaba-cloud"
+  extractionModel: "qwen4-35b-a3b"
   governance:
     status: "draft"
     reviewedAt: ""
@@ -757,7 +838,7 @@ spec:
       \ or treatment without independent verification against the primary clinical\
       \ guideline by a qualified, licensed clinician."
   disclaimer:
-    category: "medical"
+    category: "general"
 runtime:
   engine: "ypipe"
   minVersion: "2.0.1"
