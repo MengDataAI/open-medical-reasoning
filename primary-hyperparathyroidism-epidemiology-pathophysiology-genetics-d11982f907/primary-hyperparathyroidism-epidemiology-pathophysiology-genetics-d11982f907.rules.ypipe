@@ -6,7 +6,7 @@
 # Source Copyright: © 2022 The Authors. Journal of Bone and Mineral Research published by Wiley Periodicals LLC on behalf of American Society for Bone and Mineral Research (ASBMR).
 # Source Attribution: Salvatore Minisola, Andrew Arnold, Zhanna Belaya et al.. Epidemiology, Pathophysiology, and Genetics of Primary Hyperparathyroidism. Journal of Bone and Mineral Research (2022). DOI: 10.1002/jbmr.4665. License: CC-BY-4.0
 # Modifications: Adapted and symbolized into structured YPipe KnowledgeModule artifacts from the upstream source (see ./NOTICE).
-# Extraction Model: internal unverified (provider: Test extrraction, extractor: v2.0.0)
+# Extraction Model: qwen4-35b-a3b (provider: alibaba-cloud, visionModel: gemini-4-neon-medium, extractor: v2.0.0)
 # License Details: Module: ./LICENSE, ./NOTICE, ./primary-hyperparathyroidism-epidemiology-pathophysiology-genetics-d11982f907.provenance.ypipe, ./README.md, ./structureddetails.md | Repo root: ../LICENSE, ../NOTICE, ../LICENSES/CC-BY-4.0.txt
 # Acquisition Sources: https://pubmed.ncbi.nlm.nih.gov/36245271/ , https://pmc.ncbi.nlm.nih.gov/articles/PMC10092691/ , https://openalex.org/W4289517894 , https://ora.ox.ac.uk/objects/uuid:8ccce1b5-1a54-4d1f-9949-f7e6124e4d8b/files/rqr46r1591
 # yaml-language-server: $schema=https://ypipe.com/schema/knowledgemodule/rules.schema.json
@@ -20,235 +20,1303 @@ kind: "KnowledgeModuleRules"
 module: "primary-hyperparathyroidism-epidemiology-pathophysiology-genetics-d11982f907"
 knowledgeModuleId: "13e47549-b5a6-41f7-aa55-826648e92340"
 rules:
-- evidence:
-    quote: "Activation of the CaSR inhibits PTH secretion, PTH gene expression and\
-      \ parathyroid cell proliferation."
+- id: "phpt_diagnosed_mild_hypercalcemia_screening"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "diagnose_primary_hyperparathyroidism"
+  when:
+    all:
+    - param: "serum_calcium"
+      inRange: "mild_hypercalcemia"
+    - param: "intact_pth"
+      op: "gt"
+      value: 15.0
+    any:
+    - param: "symptomatic_status"
+      op: "eq"
+      value: "asymptomatic"
+    - param: "symptomatic_status"
+      op: "eq"
+      value: "symptomatic_renal"
+    - param: "symptomatic_status"
+      op: "eq"
+      value: "symptomatic_skeletal"
+    intents:
+    - "diagnose_primary_hyperparathyroidism"
+  trigger:
+    none:
+    - param: "urinary_cccr"
+      inRange: "fhh_suggestive"
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "phpt_confirmed"
+    confidence: 0.88
+  evidence:
+    quote: "In Western Europe, as in the United States,( 3 ) PHPT is commonly diagnosed\
+      \ in patients with asymptomatic mild hypercalcemia based on multichannel biochemical\
+      \ screening."
+    section: "Western Europe"
+    line: "18"
+- id: "intact_pth_predicts_mortality_cardiovascular_risk"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_organ_involvement_and_severity"
+  when:
+    all:
+    - param: "confirmed_phpt"
+      op: "eq"
+      value: true
+    - param: "intact_pth"
+      op: "gte"
+      value: 65.0
+  then:
+    subject: "patient"
+    predicate: "organ_damage_finding"
+    value: "elevated_cv_mortality_risk"
+    confidence: 0.85
+  evidence:
+    quote: "This emphasis on PTH measurement is supported by the Parathyroid Epidemiology\
+      \ and Audit Research Study from Scotland, in which intact PTH rather than serum\
+      \ calcium measurement predicted all‐cause mortality and cardiovascular disease.(\
+      \ 11 )"
+    section: "Western Europe"
+    line: "18"
+- id: "female_age_ge50_higher_incidence_risk"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "diagnose_primary_hyperparathyroidism"
+  when:
+    all:
+    - param: "sex"
+      op: "eq"
+      value: "female"
+    - param: "age_at_diagnosis_years"
+      op: "gte"
+      value: 50
+    - param: "serum_calcium"
+      inRange: "mild_hypercalcemia"
+    - param: "intact_pth"
+      op: "gt"
+      value: 15.0
+    intents:
+    - "diagnose_primary_hyperparathyroidism"
+  trigger:
+    none:
+    - param: "urinary_cccr"
+      inRange: "fhh_suggestive"
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "phpt_confirmed"
+    confidence: 0.82
+  evidence:
+    quote: "During this period, the incidence was higher in women than in men, with\
+      \ women, but not men, aged ≥50 years having a fivefold increase in incidence."
+    section: "Western Europe"
+    line: "18"
+- id: "osteoporosis_associated_phpt_prevalence"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_organ_involvement_and_severity"
+  when:
+    all:
+    - param: "confirmed_phpt"
+      op: "eq"
+      value: true
+    - param: "lowest_bmd_t_score"
+      inRange: "osteoporosis"
+  then:
+    subject: "patient"
+    predicate: "organ_damage_finding"
+    value: "skeletal_osteoporosis_confirmed"
+    confidence: 0.87
+  evidence:
+    quote: "PHPT prevalence is much higher in patients with low bone mass (11.5% in\
+      \ Poland),( 22 )"
+    section: "Eastern Europe"
+    line: "21"
+- id: "urolithiasis_associated_phpt_prevalence"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_organ_involvement_and_severity"
+  when:
+    all:
+    - param: "confirmed_phpt"
+      op: "eq"
+      value: true
+    - param: "renal_stone_present"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "organ_damage_finding"
+    value: "renal_urolithiasis_confirmed"
+    confidence: 0.87
+  evidence:
+    quote: "urolithiasis (3.72% of confirmed PHPT in Russia),( 23 , 24 )"
+    section: "Eastern Europe"
+    line: "21"
+- id: "family_history_triggers_genetic_testing"
+  modality: "NORMATIVE"
+  priority: 18
+  intent: "route_genetic_testing"
+  when:
+    all:
+    - param: "confirmed_phpt"
+      op: "eq"
+      value: true
+    - param: "family_history_phpt_or_endocrine_neoplasia"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "genetic_testing_recommendation"
+    value: "hereditary_phpt_panel_indicated"
+    confidence: 0.85
+  evidence:
+    quote: "The prevalence of hereditary causes was reported at 10.6% among patients\
+      \ with PHPT in a single Hungarian center( 27 ) and 14% in Serbian patients younger\
+      \ than 19 years.( 28 )"
+    section: "Eastern Europe"
+    line: "23"
+- id: "parathyroid_carcinoma_triggers_cdc73_testing"
+  modality: "NORMATIVE"
+  priority: 18
+  intent: "route_genetic_testing"
+  when:
+    all:
+    - param: "confirmed_phpt"
+      op: "eq"
+      value: true
+    - param: "parathyroid_carcinoma_present"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "genetic_testing_recommendation"
+    value: "cdc73_germline_testing_indicated"
+    confidence: 0.88
+  evidence:
+    quote: "Parathyroid cancer was found in 0.19% of PHPT patients in the Czech Republic(\
+      \ 29 ) and in 2.1% of PHPT patients in a Latvian center.( 30 )"
+    section: "Eastern Europe"
+    line: "23"
+- id: "young_onset_triggers_genetic_testing"
+  modality: "NORMATIVE"
+  priority: 18
+  intent: "route_genetic_testing"
+  when:
+    all:
+    - param: "confirmed_phpt"
+      op: "eq"
+      value: true
+    - param: "age_at_diagnosis_years"
+      inRange: "young_onset"
+  then:
+    subject: "patient"
+    predicate: "genetic_testing_recommendation"
+    value: "young_onset_phpt_panel_indicated"
+    confidence: 0.85
+  evidence:
+    quote: "The prevalence of hereditary causes was reported at 10.6% among patients\
+      \ with PHPT in a single Hungarian center( 27 ) and 14% in Serbian patients younger\
+      \ than 19 years.( 28 )"
+    section: "Eastern Europe"
+    line: "23"
+- id: "no_phpt_criteria_met_indeterminate"
+  modality: "INFERENCE"
+  priority: 10
+  intent: "diagnose_primary_hyperparathyroidism"
+  when:
+    none:
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "indeterminate"
+    confidence: 0.9
+  evidence:
+    quote: "In Western Europe, as in the United States,( 3 ) PHPT is commonly diagnosed\
+      \ in patients with asymptomatic mild hypercalcemia based on multichannel biochemical\
+      \ screening."
+    section: "Western Europe"
+    line: "18"
+- id: "pth_driven_renal_phosphate_wasting_hypophosphatemia"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_organ_involvement_and_severity"
+  when:
+    all:
+    - param: "confirmed_phpt"
+      op: "eq"
+      value: true
+    - param: "serum_phosphorus"
+      inRange: "hypophosphatemia"
+  then:
+    subject: "patient"
+    predicate: "organ_damage_finding"
+    value: "renal_phosphate_wasting_hypophosphatemia"
+    confidence: 0.9
+  evidence:
+    quote: "This action of PTH, combined with cellular degradation of these transporters,\
+      \ results in renal phosphate wasting and hypophosphatemia."
+    section: "PTH physiology"
+    line: "35"
+- id: "pth_distal_tubule_bicarbonate_wasting_nephrocalcinosis_risk"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_organ_involvement_and_severity"
+  when:
+    all:
+    - param: "confirmed_phpt"
+      op: "eq"
+      value: true
+    - param: "nephrocalcinosis_present"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "organ_damage_finding"
+    value: "renal_nephrocalcinosis_from_pth_bicarbonate_wasting"
+    confidence: 0.85
+  evidence:
+    quote: "In the distal tubule, PTH reduces bicarbonate reabsorption, accounting\
+      \ for the state of mild hyperchloremic acidosis observed in some cases of PHPT."
+    section: "PTH physiology"
+    line: "35"
+- id: "pth_stimulates_vitamin_d_conversion_increases_intestinal_calcium_absorption"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_organ_involvement_and_severity"
+  when:
+    all:
+    - param: "confirmed_phpt"
+      op: "eq"
+      value: true
+    - param: "urinary_calcium_24h"
+      op: "gt"
+      value: 300
+  then:
+    subject: "patient"
+    predicate: "organ_damage_finding"
+    value: "hypercalciuria_from_pth_mediated_calcitriol_pathway"
+    confidence: 0.85
+  evidence:
+    quote: "PTH also stimulates the renal conversion of 25‐hydroxyvitamin D to 1,25‐\
+      dihydroxyvitamin D, which in turn increases intestinal calcium and phosphate\
+      \ absorption."
+    section: "PTH physiology"
+    line: "35"
+- id: "urinary_calcium_reflects_net_absorption_plus_bone_resorption"
+  modality: "AXIOM"
+  priority: 25
+  intent: "assess_organ_involvement_and_severity"
+  when:
+    all:
+    - param: "confirmed_phpt"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "organ_damage_finding"
+    value: "urinary_calcium_integrates_gut_absorption_bone_resorption"
+    confidence: 0.9
+  evidence:
+    quote: "At steady state, 24‐hour urinary calcium excretion mainly reflects daily\
+      \ net intestinal calcium absorption and net bone resorption."
+    section: "PTH physiology"
+    line: "37"
+- id: "pth_pk_c_activation_left_ventricular_hypertrophy"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_organ_involvement_and_severity"
+  when:
+    all:
+    - param: "confirmed_phpt"
+      op: "eq"
+      value: true
+    - param: "left_ventricular_hypertrophy_present"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "organ_damage_finding"
+    value: "cardiovascular_lvh_from_pth_pk_c_pathway"
+    confidence: 0.8
+  evidence:
+    quote: "PTH activation of protein kinase C, leading to hypertrophic growth, may\
+      \ account for left ventricular hypertrophy that is sometimes observed with PTH\
+      \ excess."
+    section: "PTH physiology"
+    line: "41"
+- id: "pth_raas_crosstalk_hypertension_association"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_organ_involvement_and_severity"
+  when:
+    all:
+    - param: "confirmed_phpt"
+      op: "eq"
+      value: true
+    - param: "hypertension_present"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "organ_damage_finding"
+    value: "cardiovascular_hypertension_pth_raas_crosstalk"
+    confidence: 0.75
+  evidence:
+    quote: "Another possible mechanism for hypertension may also be the cross‐talk\
+      \ between PTH signaling and the renin‐angiotensin‐aldosterone system"
+    section: "PTH physiology"
+    line: "41"
+- id: "casr_insufficiency_right_shifted_setpoint_supports_phpt_diagnosis"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "diagnose_primary_hyperparathyroidism"
+  when:
+    all:
+    - param: "serum_calcium"
+      inRange: "mild_hypercalcemia"
+    - param: "intact_pth"
+      inRange: "normal"
+    any:
+    - param: "intact_pth"
+      op: "gte"
+      value: 15
+    - param: "intact_pth"
+      op: "gt"
+      value: 15
+    intents:
+    - "diagnose_primary_hyperparathyroidism"
+  trigger:
+    none:
+    - param: "urinary_cccr"
+      inRange: "fhh_suggestive"
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "phpt_confirmed"
+    confidence: 0.9
+  evidence:
+    quote: "CaSR functional insufficiency attenuates the suppression of PTH release\
+      \ by increased extracellular Ca++; ie, the PTH secretion versus Ca++ curve is\
+      \ shifted to the right."
     section: "PTH physiology"
     line: "33"
-  id: "exclude_non_pth_mediated_hypercalcemia"
-  intent: "evaluate_phpt_presentation_and_severity"
-  modality: "CONSTRAINT"
-  priority: 30
-  then:
-    confidence: 1
-    predicate: "clinical_diagnosis"
-    subject: "patient"
-    value: "non_pth_mediated_hypercalcemia_phpt_excluded"
+- id: "calcitriol_suppresses_pth_gene_expression_vitamin_d_sufficiency_context"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "diagnose_primary_hyperparathyroidism"
   when:
     all:
-    - op: "eq"
-      param: "serum_pth_status"
-      value: "suppressed"
-- evidence:
-    quote: "Assessment for CaSR autoantibodies should also be considered in patients\
-      \ with acquired hypercalcemia and hypocalciuria, particularly if there is a\
-      \ history or family history of autoimmune diseases."
-    section: "FHH and PHPT caused by germline mutations of the CaSR and partner proteins"
-    line: "112"
-  id: "diagnose_autoimmune_hypocalciuric_hypercalcemia"
-  intent: "differentiate_phpt_vs_fhh"
-  modality: "CONSTRAINT"
-  priority: 30
+    - param: "serum_calcium"
+      inRange: "mild_hypercalcemia"
+    - param: "intact_pth"
+      inRange: "elevated"
+    - param: "serum_25oh_vitamin_d"
+      inRange: "deficient"
   then:
-    confidence: 1
-    predicate: "clinical_diagnosis"
     subject: "patient"
-    value: "autoimmune_hypocalciuric_hypercalcemia"
+    predicate: "clinical_exclusion_alert"
+    value: "vitamin_d_deficiency_may_exacerbate_phpt"
+    confidence: 0.85
+  evidence:
+    quote: "Calcitriol (1,25‐dihydroxyvitamin D) reduces PTH gene expression and parathyroid\
+      \ cells proliferation through the vitamin D receptor, which is also expressed\
+      \ in parathyroid cells."
+    section: "PTH physiology"
+    line: "33"
+- id: "no_organ_damage_criteria_met_no_findings"
+  modality: "INFERENCE"
+  priority: 10
+  intent: "assess_organ_involvement_and_severity"
   when:
     all:
-    - op: "eq"
-      param: "casr_autoantibodies_positive"
+    - param: "confirmed_phpt"
+      op: "eq"
       value: true
-    - op: "eq"
-      param: "urinary_calcium_cccr_status"
-      value: "low"
-- evidence:
-    quote: "Severe hypercalcemia begins at birth; very high PTH levels"
-    section: "Table 3: Familial Primary Hyperparathyroidism—Major Genetic Basis and\
-      \ Key Features"
-    line: "202"
-  id: "diagnose_nshpt"
-  intent: "assess_hereditary_phpt_and_genetic_testing"
-  modality: "CONSTRAINT"
-  priority: 30
+    - param: "lowest_bmd_t_score"
+      op: "gt"
+      value: -2.5
+    intents:
+    - "assess_organ_involvement_and_severity"
   then:
-    confidence: 1
-    predicate: "clinical_diagnosis"
     subject: "patient"
-    value: "neonatal_severe_hyperparathyroidism"
+    predicate: "organ_damage_finding"
+    value: "no_significant_organ_damage_detected"
+    confidence: 0.8
+  evidence:
+    quote: "On average, about 1% of total bone calcium exchanges every month, through\
+      \ a mechanism involving bidirectional fluxes mediated by the bone remodeling\
+      \ cycle."
+    section: "PTH physiology"
+    line: "39"
+- id: "extreme_pth_elevation_suspect_parathyroid_carcinoma"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "diagnose_primary_hyperparathyroidism"
   when:
     all:
-    - op: "lt"
-      param: "patient_age_years"
-      value: 1
-    - op: "gte"
-      param: "serum_calcium_mg_dl"
-      value: 11
-    - op: "eq"
-      param: "serum_pth_status"
-      value: "markedly_elevated"
-    - op: "eq"
-      param: "urinary_calcium_cccr_status"
-      value: "low"
-- evidence:
-    quote: "Thus, offspring of parents with FHH1 can harbor biallelic loss‐of‐function\
-      \ CASR mutations that cause NSHPT, which is associated with marked hyperparathyroidism\
-      \ that leads to hypercalcemia and bone demineralization, causing fractures and\
-      \ respiratory distress, and generally requires urgent total parathyroidectomy"
-    section: "FHH and PHPT caused by germline mutations of the CaSR and partner proteins"
-    line: "108"
-  id: "alert_nshpt_urgent_total_ptx"
-  intent: "guide_surgical_and_surveillance_management"
-  modality: "CONSTRAINT"
-  priority: 30
+    - param: "intact_pth"
+      inRange: "extreme_elevation_suspect_carcinoma"
   then:
-    confidence: 1
-    predicate: "parathyroidectomy_guidance"
     subject: "patient"
-    value: "urgent_total_parathyroidectomy"
+    predicate: "clinical_exclusion_alert"
+    value: "suspect_parathyroid_carcinoma"
+    confidence: 0.9
+  evidence:
+    quote: "Extreme elevations in PTH do, however, raise the specter of parathyroid\
+      \ carcinoma."
+    section: "Clinical consequences of dysregulated parathyroid function"
+    line: "49"
+- id: "mild_hypercalcemia_few_symptoms_threshold"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_organ_involvement_and_severity"
+  when:
+    all:
+    - param: "serum_calcium"
+      op: "lt"
+      value: 11.0
+  then:
+    subject: "patient"
+    predicate: "organ_damage_finding"
+    value: "mild_hypercalcemia_few_symptoms"
+    confidence: 0.9
+  evidence:
+    quote: "In the typical patient with mild to moderate PHPT, plasma calcium and\
+      \ PTH levels can remain stable for years and when the hypercalcemia is mild\
+      \ (ie, less than 11.0 mg/dL [2.75 mmol/L]) patients often have relatively few\
+      \ symptoms."
+    section: "Clinical consequences of dysregulated parathyroid function"
+    line: "51"
+- id: "severe_hypercalcemia_systemic_symptoms"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_organ_involvement_and_severity"
   when:
     any:
-    - op: "eq"
-      param: "germline_gene_variant"
-      value: "casr_biallelic"
-    - op: "contains"
-      param: "associated_syndromic_features"
-      value: "neonatal_fractures_or_respiratory_distress"
-- evidence:
-    quote: "Fractures, hypotonia, respiratory distress; neurodevelopmental impairment\
-      \ if survives without early treatment"
-    section: "Table 3: Familial Primary Hyperparathyroidism—Major Genetic Basis and\
-      \ Key Features"
-    line: "202"
-  id: "alert_nshpt_safety"
-  intent: "guide_surgical_and_surveillance_management"
-  modality: "CONSTRAINT"
-  priority: 30
+    - param: "serum_calcium"
+      inRange: "severe_hypercalcemia"
+    - param: "serum_calcium"
+      inRange: "hypercalcemic_crisis"
   then:
-    confidence: 1
-    predicate: "clinical_alert"
     subject: "patient"
-    value: "urgent_surgical_emergency_nshpt"
+    predicate: "organ_damage_finding"
+    value: "severe_hypercalcemia_systemic_symptoms"
+    confidence: 0.9
+  evidence:
+    quote: "When the hypercalcemia is more severe, nausea, vomiting, dehydration,\
+      \ muscle weakness, and impaired mentation can occur."
+    section: "Clinical consequences of dysregulated parathyroid function"
+    line: "51"
+- id: "parathyroid_storm_acute_hyperparathyroidism_event"
+  modality: "REACTIVE"
+  priority: 22
+  intent: "assess_organ_involvement_and_severity"
   when:
     all:
-    - op: "lt"
-      param: "patient_age_years"
-      value: 1
-    any:
-    - op: "contains"
-      param: "associated_syndromic_features"
-      value: "neonatal_fractures_or_respiratory_distress"
-    - op: "eq"
-      param: "germline_gene_variant"
-      value: "casr_biallelic"
-- evidence:
-    quote: "There are three genetic types of FHH (FHH1–FHH3), which are caused by\
-      \ heterozygous loss‐of‐function mutations of the CASR gene, G‐protein subunit\
-      \ alpha 11 (GNA11) and AP2 sigma‐1 (AP2S1) genes, respectively"
-    section: "FHH and PHPT caused by germline mutations of the CaSR and partner proteins"
-    line: "106"
-  id: "diagnose_fhh1_casr"
-  intent: "differentiate_phpt_vs_fhh"
-  modality: "CONSTRAINT"
-  priority: 30
+    - param: "symptomatic_status"
+      op: "eq"
+      value: "symptomatic_hypercalcemic_crisis"
   then:
-    confidence: 1
-    predicate: "clinical_diagnosis"
     subject: "patient"
-    value: "fhh1_casr"
+    predicate: "organ_damage_finding"
+    value: "parathyroid_storm_acute_event"
+    confidence: 0.85
+  evidence:
+    quote: "Rarely a patient may experience sudden worsening of PHPT, so called parathyroid\
+      \ storm or acute hyperparathyroidism."
+    section: "Clinical consequences of dysregulated parathyroid function"
+    line: "51"
+- id: "low_normal_phosphate_supportive_not_reliable"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "diagnose_primary_hyperparathyroidism"
   when:
     all:
-    - op: "eq"
-      param: "germline_gene_variant"
-      value: "casr_heterozygous"
-    - op: "eq"
-      param: "urinary_calcium_cccr_status"
-      value: "low"
-- evidence:
-    quote: "FHH2 is associated with a mild clinical presentation and serum adjusted‐\
-      calcium concentrations are usually <2.80 mmol/L (normal range, 2.10–2.55 mmol/L)"
-    section: "FHH and PHPT caused by germline mutations of the CaSR and partner proteins"
-    line: "106"
-  id: "diagnose_fhh2_gna11"
-  intent: "differentiate_phpt_vs_fhh"
-  modality: "CONSTRAINT"
-  priority: 30
-  then:
-    confidence: 1
-    predicate: "clinical_diagnosis"
-    subject: "patient"
-    value: "fhh2_gna11"
-  when:
-    all:
-    - op: "eq"
-      param: "germline_gene_variant"
-      value: "gna11"
-- evidence:
-    quote: "FHH3 has an estimated prevalence of 7.8 per 100,000,( 154 ) and is associated\
-      \ with more severe hypercalcemia than FHH1."
-    section: "FHH and PHPT caused by germline mutations of the CaSR and partner proteins"
-    line: "106"
-  id: "diagnose_fhh3_ap2s1"
-  intent: "differentiate_phpt_vs_fhh"
-  modality: "CONSTRAINT"
-  priority: 30
-  then:
-    confidence: 1
-    predicate: "clinical_diagnosis"
-    subject: "patient"
-    value: "fhh3_ap2s1"
-  when:
-    all:
-    - op: "eq"
-      param: "germline_gene_variant"
-      value: "ap2s1"
-- evidence:
-    quote: "FHH is an autosomal dominant disorder characterized by lifelong elevations\
-      \ of serum calcium concentrations, mild hypermagnesemia, normal or mildly raised\
-      \ serum PTH concentrations, and low urinary calcium excretion"
-    section: "FHH and PHPT caused by germline mutations of the CaSR and partner proteins"
-    line: "106"
-  id: "diagnose_clinical_fhh_phenotype"
-  intent: "differentiate_phpt_vs_fhh"
-  modality: "CONSTRAINT"
-  priority: 30
-  then:
-    confidence: 0.95
-    predicate: "clinical_diagnosis"
-    subject: "patient"
-    value: "familial_hypocalciuric_hypercalcemia"
-  when:
-    all:
-    - op: "eq"
-      param: "lifelong_hypercalcemia"
-      value: true
-    - op: "eq"
-      param: "urinary_calcium_cccr_status"
-      value: "low"
-    - op: "eq"
-      param: "serum_magnesium_status"
-      value: "mildly_elevated"
-    any:
-    - op: "eq"
-      param: "serum_pth_status"
-      value: "inappropriately_normal"
-    - op: "eq"
-      param: "serum_pth_status"
-      value: "mildly_elevated"
+    - param: "serum_phosphorus"
+      op: "lte"
+      value: 3.5
+    - param: "serum_phosphorus"
+      op: "gte"
+      value: 2.5
+    intents:
+    - "diagnose_primary_hyperparathyroidism"
+  trigger:
     none:
-    - op: "eq"
-      param: "casr_autoantibodies_positive"
+    - param: "urinary_cccr"
+      inRange: "fhh_suggestive"
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "phpt_confirmed"
+    confidence: 0.75
+  evidence:
+    quote: "Low‐normal phosphate values are commonly seen in PHPT, although it is\
+      \ not as reliable a finding as hypercalcemia."
+    section: "Clinical consequences of dysregulated parathyroid function"
+    line: "51"
+- id: "kidney_casr_inhibits_paracellular_calcium_reabsorption"
+  modality: "AXIOM"
+  priority: 25
+  intent: "assess_organ_involvement_and_severity"
+  when:
+    all:
+    - param: "confirmed_phpt"
+      op: "eq"
       value: true
-    - op: "eq"
-      param: "germline_gene_variant"
-      value: "casr_heterozygous"
-    - op: "eq"
-      param: "germline_gene_variant"
-      value: "gna11"
-    - op: "eq"
-      param: "germline_gene_variant"
-      value: "ap2s1"
-- evidence:
+  then:
+    subject: "patient"
+    predicate: "organ_damage_finding"
+    value: "renal_casr_dysfunction_hypercalciuria"
+    confidence: 0.85
+  evidence:
+    quote: "In the kidney, the CaSR is most highly expressed in the renal thick ascending\
+      \ limb of the Loop of Henle, where it inhibits paracellular reabsorption of\
+      \ Ca2+ mediated by claudin proteins."
+    section: "Physiological roles of the parathyroid and kidney CaSR"
+    line: "46"
+- id: "distal_tubular_reabsorption_greater_than_intestinal_in_hypercalcemia"
+  modality: "AXIOM"
+  priority: 25
+  intent: "assess_organ_involvement_and_severity"
+  when:
+    all:
+    - param: "confirmed_phpt"
+      op: "eq"
+      value: true
+    - param: "serum_calcium"
+      op: "gt"
+      value: 10.2
+  then:
+    subject: "patient"
+    predicate: "organ_damage_finding"
+    value: "hypercalcemia_sustained_by_renal_reabsorption"
+    confidence: 0.85
+  evidence:
+    quote: "The increase in distal tubular calcium reabsorption plays a greater role\
+      \ in sustaining the hypercalcemia than intestinal calcium absorption."
+    section: "Clinical consequences of dysregulated parathyroid function"
+    line: "51"
+- id: "fgf23_elevated_phpt_not_major_hypophosphatemia_mediator"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_organ_involvement_and_severity"
+  when:
+    all:
+    - param: "confirmed_phpt"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "organ_damage_finding"
+    value: "fgf23_elevated_not_primary_phosphate_driver"
+    confidence: 0.75
+  evidence:
+    quote: "Fibroblast growth factor 23 (FGF23) is elevated in patients with PHPT\
+      \ and correlates positively with serum calcium and PTH and negatively with levels\
+      \ of serum phosphorus and 1,25(OH)2 vitamin D.( 80 ) However, in a multiple\
+      \ regression analysis only serum calcium and creatinine clearance were predictors\
+      \ of FGF23, and serum levels of FGF23 did not change after curative surgery,\
+      \ suggesting that this hormone is not likely to play a major role in mediating\
+      \ the hypophosphatemia seen in PHPT."
+    section: "Clinical consequences of dysregulated parathyroid function"
+    line: "51"
+- id: "vitamin_d_deficiency_exacerbates_phpt_severity"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "diagnose_primary_hyperparathyroidism"
+  when:
+    all:
+    - param: "serum_25oh_vitamin_d"
+      inRange: "deficient"
+  then:
+    subject: "patient"
+    predicate: "clinical_exclusion_alert"
+    value: "vitamin_d_deficiency_exacerbates_phpt"
+    confidence: 0.9
+  evidence:
+    quote: "Vitamin D deficiency is also frequently seen in PHPT and can exacerbate\
+      \ its severity."
+    section: "Clinical consequences of dysregulated parathyroid function"
+    line: "51"
+- id: "clonal_overgrowth_reduced_casr_pathophysiologic_basis"
+  modality: "AXIOM"
+  priority: 25
+  intent: "diagnose_primary_hyperparathyroidism"
+  when:
+    all:
+    - param: "serum_calcium"
+      op: "gt"
+      value: 10.2
+    - param: "intact_pth"
+      op: "gt"
+      value: 15.0
+    - param: "urinary_cccr"
+      op: "gte"
+      value: 1.0
+    intents:
+    - "diagnose_primary_hyperparathyroidism"
+  trigger:
+    none:
+    - param: "urinary_cccr"
+      inRange: "fhh_suggestive"
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "phpt_confirmed"
+    confidence: 0.95
+  evidence:
+    quote: "Clonally dysregulated overgrowth of one or more parathyroid glands, accompanied\
+      \ by a reduced expression of the CaSR in that tissue, is the most common pathophysiologic\
+      \ basis for this finding."
+    section: "Clinical consequences of dysregulated parathyroid function"
+    line: "49"
+- id: "pth_size_adenoma_correlation_unreliable_typical_phpt"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "diagnose_primary_hyperparathyroidism"
+  when:
+    all:
+    - param: "intact_pth"
+      inRange: "elevated"
+    - param: "imaging_localization"
+      op: "eq"
+      value: "single_focal_lesion"
+    intents:
+    - "diagnose_primary_hyperparathyroidism"
+  trigger:
+    none:
+    - param: "urinary_cccr"
+      inRange: "fhh_suggestive"
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "phpt_confirmed"
+    confidence: 0.75
+  evidence:
+    quote: "Perhaps because of these dual pathophysiologic mechanisms, serum levels\
+      \ of PTH do not correlate particularly well with the size of the adenoma in\
+      \ typical cases of PHPT( 72 , 73 ) and even when such a correlation has been\
+      \ reported, gland size has been found to vary widely with a given level of circulating\
+      \ PTH, especially when the PTH value is mildly to moderately elevated."
+    section: "Clinical consequences of dysregulated parathyroid function"
+    line: "49"
+- id: "postmenopausal_estrogen_deficiency_sensitizes_bone_to_pth"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_organ_involvement_and_severity"
+  when:
+    all:
+    - param: "postmenopausal_status"
+      op: "eq"
+      value: true
+    - param: "confirmed_phpt"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "organ_damage_finding"
+    value: "accelerated_bone_loss_postmenopausal"
+    confidence: 0.85
+  evidence:
+    quote: "The loss of the inhibitory effect of estrogen on bone resorption sensitizes\
+      \ the skeleton to the resorptive effects of excess PTH in PHPT and may partially\
+      \ explain in increased incidence of PHPT in postmenopausal women."
+    section: "The role of estrogen deficiency in PHPT"
+    line: "56"
+- id: "no_gender_bias_surgical_referral_or_outcomes"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "route_surgical_vs_medical_management"
+  when:
+    all:
+    - param: "confirmed_phpt"
+      op: "eq"
+      value: true
+    - param: "pheochromocytoma_present"
+      op: "ne"
+      value: true
+    intents:
+    - "route_surgical_vs_medical_management"
+  trigger:
+    none:
+    - param: "pheochromocytoma_present"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "management_pathway"
+    value: "sex_neutral_surgical_routing"
+    confidence: 0.75
+  evidence:
+    quote: "Although data are limited, available evidence does not suggest gender\
+      \ bias in the frequency with which patients with PHPT are referred for surgery\
+      \ or in surgical outcomes."
+    section: "Gender bias in PHPT"
+    line: "62"
+- id: "severe_obesity_higher_pth_larger_adenoma_phpt"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_organ_involvement_and_severity"
+  when:
+    all:
+    - param: "body_mass_index"
+      inRange: "severely_obese"
+    - param: "confirmed_phpt"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "organ_damage_finding"
+    value: "severe_obesity_higher_pth_larger_adenoma"
+    confidence: 0.8
+  evidence:
+    quote: "Adam and colleagues reported that severely obese patients with PHPT had\
+      \ higher serum levels of PTH and had larger adenomas than non‐obese patients.\
+      \ This relationship was independent of vitamin D levels."
+    section: "Obesity and PHPT"
+    line: "63-65"
+- id: "obese_phpt_higher_hypercalciuria_nephrolithiasis_lower_bone_mass_risk"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_organ_involvement_and_severity"
+  when:
+    all:
+    - param: "body_mass_index"
+      inRange: "severely_obese"
+    - param: "confirmed_phpt"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "organ_damage_finding"
+    value: "obese_phpt_higher_renal_risk_lower_bone_risk"
+    confidence: 0.8
+  evidence:
+    quote: "Obese PHPT patients have been found to have a higher incidence of hypercalciuria\
+      \ and nephrolithiasis but to be less prone to low bone mass."
+    section: "Obesity and PHPT"
+    line: "65"
+- id: "postmenopausal_android_fat_associated_with_phpt"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_organ_involvement_and_severity"
+  when:
+    all:
+    - param: "postmenopausal_status"
+      op: "eq"
+      value: true
+    - param: "android_fat_distribution"
+      op: "eq"
+      value: true
+    - param: "confirmed_phpt"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "organ_damage_finding"
+    value: "postmenopausal_android_fat_phpt_association"
+    confidence: 0.78
+  evidence:
+    quote: "Grey and colleagues and Grey and Reid found that postmenopausal women\
+      \ with PHPT were heavier and had increased body fat in an android distribution\
+      \ compared to age‐matched controls with normal parathyroid function."
+    section: "Obesity and PHPT"
+    line: "63-65"
+- id: "lvh_may_regress_after_parathyroidectomy"
+  modality: "REACTIVE"
+  priority: 22
+  intent: "monitor_post_parathyroidectomy_cure_and_recurrence"
+  when:
+    all:
+    - param: "left_ventricular_hypertrophy_present"
+      op: "eq"
+      value: true
+    - param: "post_parathyroidectomy"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "organ_damage_finding"
+    value: "lvh_possible_regression_post_surgery"
+    confidence: 0.78
+  evidence:
+    quote: "Left ventricular hypertrophy may regress after parathyroidectomy."
+    section: "The renin/angiotensin/aldosterone axis in PHPT"
+    line: "68"
+- id: "neuropsychiatric_symptoms_possible_pth_excess_cns"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_organ_involvement_and_severity"
+  when:
+    all:
+    - param: "neuropsychiatric_symptoms_present"
+      op: "eq"
+      value: true
+    - param: "confirmed_phpt"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "organ_damage_finding"
+    value: "cns_symptoms_possible_pth_excess"
+    confidence: 0.75
+  evidence:
+    quote: "The neuropsychiatric symptoms seen in PHPT include depression, anxiety,\
+      \ memory loss, and difficulty with concentration. Because both PTH receptors\
+      \ and the CaSR are expressed in the central nervous system (CNS), these symptoms\
+      \ could reflect PTH excess."
+    section: "Central nervous system effects of PHPT"
+    line: "71"
+- id: "no_clinically_relevant_skin_findings_sporadic_phpt"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_organ_involvement_and_severity"
+  when:
+    all:
+    - param: "confirmed_phpt"
+      op: "eq"
+      value: true
+    intents:
+    - "assess_organ_involvement_and_severity"
+  then:
+    subject: "patient"
+    predicate: "organ_damage_finding"
+    value: "no_significant_skin_or_hair_findings_phpt"
+    confidence: 0.9
+  evidence:
+    quote: "Although these findings suggest a paracrine role for PTHRP in the dermis,\
+      \ there are no clinically relevant skin findings in patients with sporadic,\
+      \ nongenetic forms of PHPT."
+    section: "PTH and skin structures"
+    line: "77"
+- id: "genetic_basis_phpt_triggers_dna_testing"
+  modality: "NORMATIVE"
+  priority: 18
+  intent: "route_genetic_testing"
+  when:
+    all:
+    - param: "confirmed_phpt"
+      op: "eq"
+      value: true
+    intents:
+    - "route_genetic_testing"
+  then:
+    subject: "patient"
+    predicate: "genetic_testing_recommendation"
+    value: "phpt_genetic_panel_indicated"
+    confidence: 0.9
+  evidence:
+    quote: "A genetic basis for PHPT occurs in about 10% of all patients with PHPT.\
+      \ These forms of PHPT (Table 3) may occur as part of the complex syndromes (eg,\
+      \ multiple endocrine neoplasia [MEN] types 1, 2A, and 4 [MEN1, MEN2A, and MEN4];\
+      \ and the hyperparathyroidism‐jaw tumor [HPT‐JT] syndrome); or a nonsyndromic\
+      \ isolated endocrinopathy such as familial isolated PHPT (FIHP), neonatal severe\
+      \ hyperparathyroidism (NSHPT), or familial hypocalciuric hypercalcemia (FHH)."
+    section: "Genetics of PHPT"
+    line: "82"
+- id: "dna_testing_confirms_diagnosis_carrier_testing"
+  modality: "NORMATIVE"
+  priority: 18
+  intent: "route_genetic_testing"
+  when:
+    all:
+    - param: "family_history_phpt_or_endocrine_neoplasia"
+      op: "eq"
+      value: true
+    intents:
+    - "route_genetic_testing"
+  then:
+    subject: "patient"
+    predicate: "genetic_testing_recommendation"
+    value: "confirm_diagnosis_enable_carrier_testing"
+    confidence: 0.9
+  evidence:
+    quote: "In general, DNA testing can be impactful by: confirming the clinical diagnosis\
+      \ in a proband; determining if mutation‐specific carrier testing can be offered\
+      \ to a proband's relatives, which requires a detectable mutation in the proband;\
+      \ determining whether asymptomatic or other relatives of a proband are mutation\
+      \ carriers; ruling out phenocopies that may confound the diagnosis; and potentially,\
+      \ prevention via prenatal/preimplantation diagnosis."
+    section: "Genetics of PHPT"
+    line: "82"
+- id: "men1_multigland_disease_high_recurrence_subtotal_ptx"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "monitor_post_parathyroidectomy_cure_and_recurrence"
+  when:
+    all:
+    - param: "men1_genotype_confirmed"
+      op: "eq"
+      value: true
+    - param: "subtotal_parathyroidectomy_performed"
+      op: "eq"
+      value: true
+    intents:
+    - "monitor_post_parathyroidectomy_cure_and_recurrence"
+  then:
+    subject: "patient"
+    predicate: "recurrence_risk_alert"
+    value: "men1_high_recurrence_risk_subtotal_ptx"
+    confidence: 0.95
+  evidence:
+    quote: "Notably, PHPT is a very penetrant, multigland disease, highly prone to\
+      \ recurrence even after apparently successful subtotal parathyroidectomy."
+    section: "MEN1"
+    line: "85"
+- id: "men1_proband_enables_relative_surveillance"
+  modality: "NORMATIVE"
+  priority: 18
+  intent: "route_genetic_testing"
+  when:
+    all:
+    - param: "men1_genotype_confirmed"
+      op: "eq"
+      value: true
+    intents:
+    - "route_genetic_testing"
+  then:
+    subject: "patient"
+    predicate: "genetic_testing_recommendation"
+    value: "men1_relative_definitive_testing_indicated"
+    confidence: 0.9
+  evidence:
+    quote: "Examples can include: establishing a genetic diagnosis of MEN1 in a patient\
+      \ with a suggestive/questionable family history presenting with isolated PHPT;\
+      \ in sporadically presenting Zollinger‐Ellison syndrome, or patients undergoing\
+      \ parathyroidectomy, where revealing MEN1 can alter the approach to treatment;\
+      \ in a MEN1 proband in order to enable definitive testing of asymptomatic relatives;\
+      \ in clinically unaffected members of a MEN1 kindred, to appropriately engage\
+      \ surveillance for early detection of tumors in mutation carriers, and to eliminate\
+      \ anxiety and costs of surveillance via definitively excluding carrier status;\
+      \ and in detecting MEN1 phenocopies."
+    section: "MEN1"
+    line: "87"
+- id: "cdkn1b_men4_alternative_when_men1_negative"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "route_genetic_testing"
+  when:
+    all:
+    - param: "family_history_phpt_or_endocrine_neoplasia"
+      op: "eq"
+      value: true
+    intents:
+    - "route_genetic_testing"
+  then:
+    subject: "patient"
+    predicate: "genetic_testing_recommendation"
+    value: "cdkn1b_men4_panel_if_men1_negative"
+    confidence: 0.85
+  evidence:
+    quote: "However, the responsible mutation in rare kindreds with a clinical diagnosis\
+      \ of MEN1 instead lies in CDKN1B, encoding the p27 cyclin‐dependent kinase inhibitor\
+      \ (CDKI)( 115 ); the term MEN4 has been applied to this setting (Table 3)."
+    section: "MEN1"
+    line: "85"
+- id: "family_history_isolated_phpt_triggers_men1_testing"
+  modality: "NORMATIVE"
+  priority: 18
+  intent: "route_genetic_testing"
+  when:
+    all:
+    - param: "family_history_phpt_or_endocrine_neoplasia"
+      op: "eq"
+      value: true
+    - param: "multigland_disease"
+      op: "eq"
+      value: false
+    intents:
+    - "route_genetic_testing"
+  then:
+    subject: "patient"
+    predicate: "genetic_testing_recommendation"
+    value: "men1_testing_suggestive_family_history"
+    confidence: 0.9
+  evidence:
+    quote: "Examples can include: establishing a genetic diagnosis of MEN1 in a patient\
+      \ with a suggestive/questionable family history presenting with isolated PHPT"
+    section: "MEN1"
+    line: "87"
+- id: "parathyroidectomy_patients_men1_alters_treatment_approach"
+  modality: "NORMATIVE"
+  priority: 18
+  intent: "route_genetic_testing"
+  when:
+    all:
+    - param: "post_parathyroidectomy"
+      op: "eq"
+      value: true
+    intents:
+    - "route_genetic_testing"
+  then:
+    subject: "patient"
+    predicate: "genetic_testing_recommendation"
+    value: "men1_testing_pre_op_alters_surgical_approach"
+    confidence: 0.9
+  evidence:
+    quote: "in sporadically presenting Zollinger‐Ellison syndrome, or patients undergoing\
+      \ parathyroidectomy, where revealing MEN1 can alter the approach to treatment"
+    section: "MEN1"
+    line: "87"
+- id: "men2a_mtc_pheochromocytoma_triggers_ret_testing"
+  modality: "NORMATIVE"
+  priority: 18
+  intent: "route_genetic_testing"
+  when:
+    any:
+    - param: "medullary_thyroid_carcinoma_present"
+      op: "eq"
+      value: true
+    - param: "pheochromocytoma_present"
+      op: "eq"
+      value: true
+    intents:
+    - "route_genetic_testing"
+  then:
+    subject: "patient"
+    predicate: "genetic_testing_recommendation"
+    value: "ret_protooncogene_testing_men2a"
+    confidence: 0.95
+  evidence:
+    quote: "MEN2A is characterized by the occurrence of PHPT in association with medullary\
+      \ thyroid carcinoma (MTC) and pheochromocytoma (Table 3).( 122 , 123 ) PHPT\
+      \ manifests with a lower penetrance and usually later than MTC and pheochromocytoma.(\
+      \ 124 ) Gain‐of‐function RET mutations cause MEN2A (Table 3) and are readily\
+      \ detected by DNA testing, but the diagnosis is generally apparent by the time\
+      \ PHPT presents."
+    section: "MEN2A"
+    line: "90"
+- id: "pheochromocytoma_blocks_parathyroid_surgery"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "route_surgical_vs_medical_management"
+  when:
+    all:
+    - param: "pheochromocytoma_present"
+      op: "eq"
+      value: true
+    intents:
+    - "route_surgical_vs_medical_management"
+  then:
+    subject: "patient"
+    predicate: "clinical_exclusion_alert"
+    value: "pheochromocytoma_must_exclude_before_parathyroid_surgery"
+    confidence: 1.0
+  evidence:
+    quote: "MEN2A is characterized by the occurrence of PHPT in association with medullary\
+      \ thyroid carcinoma (MTC) and pheochromocytoma (Table 3)."
+    section: "MEN2A"
+    line: "90"
+- id: "pheochromocytoma_surgical_pathway_blocked"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "route_surgical_vs_medical_management"
+  when:
+    all:
+    - param: "pheochromocytoma_present"
+      op: "eq"
+      value: true
+    intents:
+    - "route_surgical_vs_medical_management"
+  then:
+    subject: "patient"
+    predicate: "management_pathway"
+    value: "medical_management_pheo_first"
+    confidence: 1.0
+  evidence:
+    quote: "MEN2A is characterized by the occurrence of PHPT in association with medullary\
+      \ thyroid carcinoma (MTC) and pheochromocytoma (Table 3)."
+    section: "MEN2A"
+    line: "90"
+- id: "sporadic_phpt_men1_mutations_rare_younger_ages"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "route_genetic_testing"
+  when:
+    all:
+    - param: "age_at_diagnosis_years"
+      inRange: "young_onset"
+    intents:
+    - "route_genetic_testing"
+  then:
+    subject: "patient"
+    predicate: "genetic_testing_recommendation"
+    value: "men1_cdki_mutations_young_onset_phpt"
+    confidence: 0.85
+  evidence:
+    quote: "Germline mutations in MEN1 are reported in a some kindreds with FIHP;\
+      \ such mutations or those in the stated CDKI genes have rarely been uncovered\
+      \ in patients with sporadic PHPT, the former skewed to younger ages."
+    section: "MEN1"
+    line: "85"
+- id: "sporadic_parathyroid_carcinoma_cdc73_germline_20_30pct"
+  modality: "NORMATIVE"
+  priority: 18
+  intent: "route_genetic_testing"
+  when:
+    all:
+    - param: "parathyroid_carcinoma_present"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "genetic_testing_recommendation"
+    value: "cdc73_germline_testing_sporadic_carcinoma"
+    confidence: 0.9
+  evidence:
+    quote: "CDC73 mutations can also be found in 5%–10% of probands presenting with\
+      \ FIHP( 125 ) and, importantly, in 20%–30% of patients with sporadically‐presenting\
+      \ parathyroid carcinoma.( 130 , 131 , 132 )"
+    section: "Hyperparathyroidism‐jaw tumor syndrome"
+    line: "93"
+- id: "hpt_jt_ossifying_fibroma_triggers_cdc73_testing"
+  modality: "NORMATIVE"
+  priority: 18
+  intent: "route_genetic_testing"
+  when:
+    all:
+    - param: "ossifying_fibroma_jaw_present"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "genetic_testing_recommendation"
+    value: "cdc73_hpt_jt_panel_indicated"
+    confidence: 0.9
+  evidence:
+    quote: "Hyperparathyroidism‐jaw tumor syndrome (HPT‐JT) is characterized by the\
+      \ occurrence of parathyroid tumors, which are mostly benign adenomas and atypical\
+      \ adenomas although ~15% may be malignant, in association with ossifying fibromas\
+      \ of the jaw and benign and malignant tumors of the kidneys and uterus"
+    section: "Hyperparathyroidism‐jaw tumor syndrome"
+    line: "93"
+- id: "hpt_jt_family_history_cdc73_testing"
+  modality: "NORMATIVE"
+  priority: 18
+  intent: "route_genetic_testing"
+  when:
+    all:
+    - param: "family_history_phpt_or_endocrine_neoplasia"
+      op: "eq"
+      value: true
+    - param: "confirmed_phpt"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "genetic_testing_recommendation"
+    value: "cdc73_hpt_jt_suggestive_family_history"
+    confidence: 0.85
+  evidence:
+    quote: "establishing a genetic diagnosis of HPT‐JT in a patient with isolated\
+      \ PHPT and a suggestive/questionable family history that may include parathyroid\
+      \ carcinoma"
+    section: "Hyperparathyroidism‐jaw tumor syndrome"
+    line: "95"
+- id: "cdc73_carrier_surveillance_early_curative_surgery"
+  modality: "NORMATIVE"
+  priority: 18
+  intent: "route_genetic_testing"
+  when:
+    all:
+    - param: "cdc73_genotype_confirmed"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "genetic_testing_recommendation"
+    value: "cdc73_carrier_surveillance_early_surgery"
+    confidence: 0.9
+  evidence:
+    quote: "The major benefit is to identify clinically unaffected mutation‐positive\
+      \ carriers for surveillance and monitoring, with the aim of early diagnosis/treatment\
+      \ of PHPT to cure or prevent malignancy and avoid premature death."
+    section: "Hyperparathyroidism‐jaw tumor syndrome"
+    line: "95"
+- id: "fihp_men1_cdc73_panel_30pct_kindreds"
+  modality: "NORMATIVE"
+  priority: 18
+  intent: "route_genetic_testing"
+  when:
+    all:
+    - param: "family_history_phpt_or_endocrine_neoplasia"
+      op: "eq"
+      value: true
+    - param: "multigland_disease"
+      op: "eq"
+      value: false
+  then:
+    subject: "patient"
+    predicate: "genetic_testing_recommendation"
+    value: "fihp_men1_cdc73_casr_panel_indicated"
+    confidence: 0.85
+  evidence:
+    quote: "FIHP is genetically heterogeneous, with about 30% of such kindreds carrying\
+      \ germline MEN1 or CDC73 mutations with incomplete expression, or loss‐of‐function\
+      \ mutations of the CASR gene"
+    section: "FIHP"
+    line: "101"
+- id: "no_syndromic_features_no_specific_genetic_panel"
+  modality: "INFERENCE"
+  priority: 10
+  intent: "route_genetic_testing"
+  when:
+    none:
+    - param: "family_history_phpt_or_endocrine_neoplasia"
+      op: "eq"
+      value: true
+    - param: "parathyroid_carcinoma_present"
+      op: "eq"
+      value: true
+    - param: "ossifying_fibroma_jaw_present"
+      op: "eq"
+      value: true
+    - param: "medullary_thyroid_carcinoma_present"
+      op: "eq"
+      value: true
+    - param: "pheochromocytoma_present"
+      op: "eq"
+      value: true
+    - param: "neonatal_onset"
+      op: "eq"
+      value: true
+    - param: "multigland_disease"
+      op: "eq"
+      value: true
+    all:
+    - param: "age_at_diagnosis_years"
+      op: "gte"
+      value: 35
+  then:
+    subject: "patient"
+    predicate: "genetic_testing_recommendation"
+    value: "no_specific_syndromic_panel_indicated"
+    confidence: 0.75
+  evidence:
+    quote: "A genetic basis for PHPT occurs in about 10% of all patients with PHPT."
+    section: "Genetics of PHPT"
+    line: "82"
+- id: "fhh_surgical_contraindication_casr_setpoint"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "exclude_familial_hypocalciuric_hypercalcemia"
+  when:
+    all:
+    - param: "urinary_cccr"
+      inRange: "fhh_suggestive"
+  then:
+    subject: "patient"
+    predicate: "clinical_exclusion_alert"
+    value: "fhh_surgery_contraindicated_casr_setpoint"
+    confidence: 0.95
+  evidence:
     quote: "Because the underlying genetic abnormality in FHH directly causes alteration\
       \ in the calcium‐PTH setpoint in all parathyroid cells, surgical excision of\
       \ parathyroid glands is generally inadvisable and will typically result in persistent\
@@ -256,920 +1324,921 @@ rules:
       \ outcome of hypoparathyroidism."
     section: "FHH and PHPT caused by germline mutations of the CaSR and partner proteins"
     line: "106"
-  id: "contraindicate_ptx_in_fhh"
-  intent: "guide_surgical_and_surveillance_management"
+- id: "fhh_blocks_surgical_management_pathway"
   modality: "CONSTRAINT"
   priority: 30
-  then:
-    confidence: 1
-    predicate: "parathyroidectomy_guidance"
-    subject: "patient"
-    value: "avoid_parathyroidectomy_fhh"
+  intent: "route_surgical_vs_medical_management"
   when:
-    any:
-    - op: "eq"
-      param: "germline_gene_variant"
-      value: "casr_heterozygous"
-    - op: "eq"
-      param: "germline_gene_variant"
-      value: "gna11"
-    - op: "eq"
-      param: "germline_gene_variant"
-      value: "ap2s1"
-    - op: "eq"
-      param: "lifelong_hypercalcemia"
-      value: true
-    none:
-    - op: "eq"
-      param: "urinary_calcium_cccr_status"
-      value: "elevated"
-    - op: "eq"
-      param: "parathyroid_gland_involvement"
-      value: "single_adenoma"
-- evidence:
+    all:
+    - param: "urinary_cccr"
+      inRange: "fhh_suggestive"
+  then:
+    subject: "patient"
+    predicate: "management_pathway"
+    value: "medical_management_fhh_no_surgery"
+    confidence: 0.95
+  evidence:
     quote: "Making the diagnosis of FHH, with or without DNA testing, can be of major\
       \ importance in clinical management, especially in highlighting the need to\
       \ avoid parathyroid surgery."
     section: "FHH and PHPT caused by germline mutations of the CaSR and partner proteins"
     line: "110"
-  id: "alert_avoid_unnecessary_ptx_in_fhh"
-  intent: "differentiate_phpt_vs_fhh"
-  modality: "CONSTRAINT"
-  priority: 30
-  then:
-    confidence: 1
-    predicate: "clinical_alert"
-    subject: "patient"
-    value: "avoid_unnecessary_parathyroidectomy_in_fhh"
+- id: "nshpt_neonatal_urgent_total_parathyroidectomy"
+  modality: "NORMATIVE"
+  priority: 18
+  intent: "route_surgical_vs_medical_management"
   when:
     all:
-    - op: "eq"
-      param: "urinary_calcium_cccr_status"
-      value: "low"
-    any:
-    - op: "eq"
-      param: "lifelong_hypercalcemia"
+    - param: "neonatal_onset"
+      op: "eq"
       value: true
-    - op: "eq"
-      param: "germline_gene_variant"
-      value: "casr_heterozygous"
-    - op: "eq"
-      param: "germline_gene_variant"
-      value: "gna11"
-    - op: "eq"
-      param: "germline_gene_variant"
-      value: "ap2s1"
-- evidence:
-    quote: "Extreme elevations in PTH do, however, raise the specter of parathyroid\
-      \ carcinoma."
-    section: "Clinical consequences of dysregulated parathyroid function"
-    line: "49"
-  id: "alert_parathyroid_carcinoma_suspicion"
-  intent: "evaluate_phpt_presentation_and_severity"
-  modality: "CONSTRAINT"
-  priority: 30
+    - param: "consanguinity_present"
+      op: "eq"
+      value: true
   then:
-    confidence: 0.95
-    predicate: "clinical_alert"
     subject: "patient"
-    value: "suspect_parathyroid_carcinoma"
-  when:
-    any:
-    - op: "eq"
-      param: "serum_pth_status"
-      value: "extremely_elevated"
-    - op: "eq"
-      param: "parathyroid_gland_involvement"
-      value: "parathyroid_carcinoma"
-- evidence:
-    quote: "When the hypercalcemia is more severe, nausea, vomiting, dehydration,\
-      \ muscle weakness, and impaired mentation can occur. Rarely a patient may experience\
-      \ sudden worsening of PHPT, so called parathyroid storm or acute hyperparathyroidism."
-    section: "Clinical consequences of dysregulated parathyroid function"
-    line: "51"
-  id: "alert_acute_parathyroid_storm"
-  intent: "evaluate_phpt_presentation_and_severity"
-  modality: "CONSTRAINT"
-  priority: 30
-  then:
-    confidence: 1
-    predicate: "clinical_alert"
-    subject: "patient"
-    value: "severe_hypercalcemia_or_parathyroid_storm"
-  when:
-    all:
-    - op: "gte"
-      param: "serum_calcium_mg_dl"
-      value: 11
-    - op: "contains"
-      param: "clinical_symptoms"
-      value: "severe_hypercalcemic_symptoms"
-- evidence:
-    quote: "when the hypercalcemia is mild (ie, less than 11.0 mg/dL [2.75 mmol/L])\
-      \ patients often have relatively few symptoms."
-    section: "Clinical consequences of dysregulated parathyroid function"
-    line: "51"
-  id: "classify_mild_hypercalcemia_mg_dl"
-  intent: "evaluate_phpt_presentation_and_severity"
+    predicate: "therapy_recommendation"
+    value: "nshpt_urgent_total_parathyroidectomy_required"
+    confidence: 0.9
+  evidence:
+    quote: "Thus, offspring of parents with FHH1 can harbor biallelic loss‐of‐function\
+      \ CASR mutations that cause NSHPT, which is associated with marked hyperparathyroidism\
+      \ that leads to hypercalcemia and bone demineralization, causing fractures and\
+      \ respiratory distress, and generally requires urgent total parathyroidectomy"
+    section: "FHH and PHPT caused by germline mutations of the CaSR and partner proteins"
+    line: "108"
+- id: "casr_adult_phpt_adenoma_surgery_responsive"
   modality: "INFERENCE"
   priority: 20
-  then:
-    confidence: 1
-    predicate: "hypercalcemia_severity"
-    subject: "patient"
-    value: "mild_hypercalcemia"
+  intent: "diagnose_primary_hyperparathyroidism"
   when:
     all:
-    - op: "gt"
-      param: "serum_calcium_mg_dl"
+    - param: "age_at_diagnosis_years"
+      inRange: "early_adult"
+    - param: "serum_calcium"
+      op: "gt"
       value: 10.2
-    - op: "lt"
-      param: "serum_calcium_mg_dl"
-      value: 11
-- evidence:
-    quote: "when the hypercalcemia is mild (ie, less than 11.0 mg/dL [2.75 mmol/L])\
-      \ patients often have relatively few symptoms. When the hypercalcemia is more\
-      \ severe, nausea, vomiting, dehydration, muscle weakness, and impaired mentation\
-      \ can occur."
-    section: "Clinical consequences of dysregulated parathyroid function"
-    line: "51"
-  id: "classify_moderate_to_severe_hypercalcemia_mg_dl"
-  intent: "evaluate_phpt_presentation_and_severity"
-  modality: "INFERENCE"
-  priority: 20
-  then:
-    confidence: 1
-    predicate: "hypercalcemia_severity"
-    subject: "patient"
-    value: "moderate_to_severe_hypercalcemia"
-  when:
-    all:
-    - op: "gte"
-      param: "serum_calcium_mg_dl"
-      value: 11
-- evidence:
-    quote: "when the hypercalcemia is mild (ie, less than 11.0 mg/dL [2.75 mmol/L])\
-      \ patients often have relatively few symptoms."
-    section: "Clinical consequences of dysregulated parathyroid function"
-    line: "51"
-  id: "classify_mild_hypercalcemia_mmol_l"
-  intent: "evaluate_phpt_presentation_and_severity"
-  modality: "INFERENCE"
-  priority: 20
-  then:
-    confidence: 1
-    predicate: "hypercalcemia_severity"
-    subject: "patient"
-    value: "mild_hypercalcemia"
-  when:
-    all:
-    - op: "gt"
-      param: "serum_adjusted_calcium_mmol_l"
-      value: 2.55
-    - op: "lt"
-      param: "serum_adjusted_calcium_mmol_l"
-      value: 2.75
-    none:
-    - op: "gte"
-      param: "serum_calcium_mg_dl"
-      value: 11
-- evidence:
-    quote: "when the hypercalcemia is mild (ie, less than 11.0 mg/dL [2.75 mmol/L])\
-      \ patients often have relatively few symptoms."
-    section: "Clinical consequences of dysregulated parathyroid function"
-    line: "51"
-  id: "classify_moderate_to_severe_hypercalcemia_mmol_l"
-  intent: "evaluate_phpt_presentation_and_severity"
-  modality: "INFERENCE"
-  priority: 20
-  then:
-    confidence: 1
-    predicate: "hypercalcemia_severity"
-    subject: "patient"
-    value: "moderate_to_severe_hypercalcemia"
-  when:
-    all:
-    - op: "gte"
-      param: "serum_adjusted_calcium_mmol_l"
-      value: 2.75
-- evidence:
-    quote: "MEN1 is characterized by the occurrence of PHPT in association with enteropancreatic\
-      \ neuroendocrine tumors (NETs), anterior pituitary tumors, adrenocortical tumors,\
-      \ bronchial/thymic carcinoids, lipomas, and other skin lesions"
-    section: "MEN1"
-    line: "85"
-  id: "diagnose_men1_syndromic_phpt"
-  intent: "assess_hereditary_phpt_and_genetic_testing"
-  modality: "INFERENCE"
-  priority: 20
-  then:
-    confidence: 1
-    predicate: "clinical_diagnosis"
-    subject: "patient"
-    value: "men1_syndromic_phpt"
-  when:
+    - param: "intact_pth"
+      op: "gt"
+      value: 65.0
     any:
-    - op: "eq"
-      param: "germline_gene_variant"
-      value: "men1"
-    - op: "eq"
-      param: "germline_gene_variant"
-      value: "cdkn1a_2b_2c"
-    - op: "contains"
-      param: "associated_syndromic_features"
-      value: "enteropancreatic_net"
-    - op: "contains"
-      param: "associated_syndromic_features"
-      value: "pituitary_tumor"
-    - op: "contains"
-      param: "associated_syndromic_features"
-      value: "adrenocortical_tumor"
-    - op: "contains"
-      param: "associated_syndromic_features"
-      value: "bronchial_or_thymic_carcinoid"
-    none:
-    - op: "eq"
-      param: "germline_gene_variant"
-      value: "cdkn1b"
-- evidence:
-    quote: "However, the responsible mutation in rare kindreds with a clinical diagnosis\
-      \ of MEN1 instead lies in CDKN1B, encoding the p27 cyclin‐dependent kinase inhibitor\
-      \ (CDKI)( 115 ); the term MEN4 has been applied to this setting"
-    section: "MEN1"
-    line: "85"
-  id: "diagnose_men4_syndromic_phpt"
-  intent: "assess_hereditary_phpt_and_genetic_testing"
-  modality: "INFERENCE"
-  priority: 20
-  then:
-    confidence: 1
-    predicate: "clinical_diagnosis"
-    subject: "patient"
-    value: "men4_syndromic_phpt"
-  when:
-    all:
-    - op: "eq"
-      param: "germline_gene_variant"
-      value: "cdkn1b"
-- evidence:
-    quote: "MEN2A is characterized by the occurrence of PHPT in association with medullary\
-      \ thyroid carcinoma (MTC) and pheochromocytoma"
-    section: "MEN2A"
-    line: "90"
-  id: "diagnose_men2a_syndromic_phpt"
-  intent: "assess_hereditary_phpt_and_genetic_testing"
-  modality: "INFERENCE"
-  priority: 20
-  then:
-    confidence: 1
-    predicate: "clinical_diagnosis"
-    subject: "patient"
-    value: "men2a_syndromic_phpt"
-  when:
-    any:
-    - op: "eq"
-      param: "germline_gene_variant"
-      value: "ret"
-    - op: "contains"
-      param: "associated_syndromic_features"
-      value: "medullary_thyroid_carcinoma"
-    - op: "contains"
-      param: "associated_syndromic_features"
-      value: "pheochromocytoma_or_paraganglioma"
-    none:
-    - op: "eq"
-      param: "germline_gene_variant"
-      value: "max"
-- evidence:
-    quote: "Hyperparathyroidism‐jaw tumor syndrome (HPT‐JT) is characterized by the\
-      \ occurrence of parathyroid tumors, which are mostly benign adenomas and atypical\
-      \ adenomas although ~15% may be malignant, in association with ossifying fibromas\
-      \ of the jaw and benign and malignant tumors of the kidneys and uterus"
-    section: "Hyperparathyroidism‐jaw tumor syndrome"
-    line: "93"
-  id: "diagnose_hpt_jt_syndrome"
-  intent: "assess_hereditary_phpt_and_genetic_testing"
-  modality: "INFERENCE"
-  priority: 20
-  then:
-    confidence: 1
-    predicate: "clinical_diagnosis"
-    subject: "patient"
-    value: "hpt_jt_syndrome"
-  when:
-    any:
-    - op: "eq"
-      param: "germline_gene_variant"
-      value: "cdc73"
-    - op: "contains"
-      param: "associated_syndromic_features"
-      value: "jaw_ossifying_fibroma"
-    - op: "contains"
-      param: "associated_syndromic_features"
-      value: "renal_cysts_or_tumors"
-    - op: "contains"
-      param: "associated_syndromic_features"
-      value: "uterine_tumors"
-- evidence:
-    quote: "FIHP is genetically heterogeneous, with about 30% of such kindreds carrying\
-      \ germline MEN1 or CDC73 mutations with incomplete expression, or loss‐of‐function\
-      \ mutations of the CASR gene"
-    section: "FIHP"
-    line: "101"
-  id: "diagnose_familial_isolated_phpt"
-  intent: "assess_hereditary_phpt_and_genetic_testing"
-  modality: "INFERENCE"
-  priority: 20
-  then:
-    confidence: 0.95
-    predicate: "clinical_diagnosis"
-    subject: "patient"
-    value: "familial_isolated_phpt"
-  when:
-    all:
-    - op: "eq"
-      param: "family_history_phpt_or_endocrine_neoplasia"
+    - param: "renal_stone_present"
+      op: "eq"
       value: true
+    - param: "osteoporosis_present"
+      op: "eq"
+      value: true
+    intents:
+    - "diagnose_primary_hyperparathyroidism"
+  trigger:
     none:
-    - op: "eq"
-      param: "lifelong_hypercalcemia"
-      value: true
-    - op: "eq"
-      param: "urinary_calcium_cccr_status"
-      value: "low"
-    - op: "eq"
-      param: "casr_autoantibodies_positive"
-      value: true
-    - op: "lt"
-      param: "patient_age_years"
-      value: 1
-    - op: "eq"
-      param: "parathyroid_gland_involvement"
-      value: "parathyroid_carcinoma"
-    - op: "eq"
-      param: "germline_gene_variant"
-      value: "men1"
-    - op: "eq"
-      param: "germline_gene_variant"
-      value: "cdkn1b"
-    - op: "eq"
-      param: "germline_gene_variant"
-      value: "cdkn1a_2b_2c"
-    - op: "eq"
-      param: "germline_gene_variant"
-      value: "ret"
-    - op: "eq"
-      param: "germline_gene_variant"
-      value: "cdc73"
-    - op: "eq"
-      param: "germline_gene_variant"
-      value: "casr_biallelic"
-    - op: "eq"
-      param: "germline_gene_variant"
-      value: "gna11"
-    - op: "eq"
-      param: "germline_gene_variant"
-      value: "ap2s1"
-    - op: "eq"
-      param: "germline_gene_variant"
-      value: "max"
-    - op: "contains"
-      param: "associated_syndromic_features"
-      value: "enteropancreatic_net"
-    - op: "contains"
-      param: "associated_syndromic_features"
-      value: "pituitary_tumor"
-    - op: "contains"
-      param: "associated_syndromic_features"
-      value: "adrenocortical_tumor"
-    - op: "contains"
-      param: "associated_syndromic_features"
-      value: "bronchial_or_thymic_carcinoid"
-    - op: "contains"
-      param: "associated_syndromic_features"
-      value: "medullary_thyroid_carcinoma"
-    - op: "contains"
-      param: "associated_syndromic_features"
-      value: "pheochromocytoma_or_paraganglioma"
-    - op: "contains"
-      param: "associated_syndromic_features"
-      value: "jaw_ossifying_fibroma"
-    - op: "contains"
-      param: "associated_syndromic_features"
-      value: "renal_cysts_or_tumors"
-    - op: "contains"
-      param: "associated_syndromic_features"
-      value: "uterine_tumors"
-    - op: "contains"
-      param: "associated_syndromic_features"
-      value: "neonatal_fractures_or_respiratory_distress"
-    - op: "contains"
-      param: "associated_syndromic_features"
-      value: "autoimmune_disease_history"
-- evidence:
+    - param: "urinary_cccr"
+      inRange: "fhh_suggestive"
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "phpt_confirmed_casr_mutation_adult"
+    confidence: 0.8
+  evidence:
     quote: "Loss‐of‐function CASR mutations, either heterozygous or homozygous, are\
       \ occasionally also reported in patients presenting in adulthood with features\
       \ of typical PHPT such as raised serum PTH, hypercalciuric nephrolithiasis,\
-      \ and/or osteoporosis."
+      \ and/or osteoporosis. The majority of these patients were found to have parathyroid\
+      \ adenomas or hyperplasia, whose surgical resection resulted in a decrease or\
+      \ normalization of serum calcium concentrations."
     section: "FHH and PHPT caused by germline mutations of the CaSR and partner proteins"
     line: "108"
-  id: "diagnose_casr_associated_adult_phpt"
-  intent: "differentiate_phpt_vs_fhh"
-  modality: "INFERENCE"
-  priority: 20
-  then:
-    confidence: 0.95
-    predicate: "clinical_diagnosis"
-    subject: "patient"
-    value: "casr_associated_adult_phpt"
+- id: "fhh_dna_testing_cccr_overlap_confirmation"
+  modality: "NORMATIVE"
+  priority: 18
+  intent: "exclude_familial_hypocalciuric_hypercalcemia"
   when:
     all:
-    - op: "eq"
-      param: "germline_gene_variant"
-      value: "casr_heterozygous"
-    - op: "eq"
-      param: "urinary_calcium_cccr_status"
-      value: "elevated"
-    any:
-    - op: "contains"
-      param: "clinical_symptoms"
-      value: "nephrolithiasis_or_nephrocalcinosis"
-    - op: "contains"
-      param: "clinical_symptoms"
-      value: "osteoporosis_or_fracture"
-    - op: "eq"
-      param: "parathyroid_gland_involvement"
-      value: "single_adenoma"
-- evidence:
-    quote: "The cardinal biochemical finding in PHPT is hypercalcemia"
-    section: "Clinical consequences of dysregulated parathyroid function"
-    line: "49"
-  id: "diagnose_sporadic_phpt"
-  intent: "evaluate_phpt_presentation_and_severity"
-  modality: "INFERENCE"
-  priority: 20
-  then:
-    confidence: 0.95
-    predicate: "clinical_diagnosis"
-    subject: "patient"
-    value: "primary_hyperparathyroidism"
-  when:
-    all:
-    - op: "gt"
-      param: "serum_calcium_mg_dl"
+    - param: "urinary_cccr"
+      inRange: "intermediate"
+    - param: "serum_calcium"
+      op: "gt"
       value: 10.2
-    any:
-    - op: "eq"
-      param: "serum_pth_status"
-      value: "inappropriately_normal"
-    - op: "eq"
-      param: "serum_pth_status"
-      value: "mildly_elevated"
-    - op: "eq"
-      param: "serum_pth_status"
-      value: "markedly_elevated"
-    - op: "eq"
-      param: "serum_pth_status"
-      value: "extremely_elevated"
-    none:
-    - op: "eq"
-      param: "serum_pth_status"
-      value: "suppressed"
-    - op: "eq"
-      param: "family_history_phpt_or_endocrine_neoplasia"
-      value: true
-    - op: "eq"
-      param: "lifelong_hypercalcemia"
-      value: true
-    - op: "eq"
-      param: "casr_autoantibodies_positive"
-      value: true
-    - op: "eq"
-      param: "urinary_calcium_cccr_status"
-      value: "low"
-    - op: "lt"
-      param: "patient_age_years"
-      value: 1
-    - op: "eq"
-      param: "parathyroid_gland_involvement"
-      value: "parathyroid_carcinoma"
-    - op: "eq"
-      param: "germline_gene_variant"
-      value: "men1"
-    - op: "eq"
-      param: "germline_gene_variant"
-      value: "cdkn1b"
-    - op: "eq"
-      param: "germline_gene_variant"
-      value: "cdkn1a_2b_2c"
-    - op: "eq"
-      param: "germline_gene_variant"
-      value: "ret"
-    - op: "eq"
-      param: "germline_gene_variant"
-      value: "cdc73"
-    - op: "eq"
-      param: "germline_gene_variant"
-      value: "casr_heterozygous"
-    - op: "eq"
-      param: "germline_gene_variant"
-      value: "casr_biallelic"
-    - op: "eq"
-      param: "germline_gene_variant"
-      value: "gna11"
-    - op: "eq"
-      param: "germline_gene_variant"
-      value: "ap2s1"
-    - op: "eq"
-      param: "germline_gene_variant"
-      value: "max"
-    - op: "eq"
-      param: "germline_gene_variant"
-      value: "slc12a1"
-    - op: "contains"
-      param: "associated_syndromic_features"
-      value: "enteropancreatic_net"
-    - op: "contains"
-      param: "associated_syndromic_features"
-      value: "pituitary_tumor"
-    - op: "contains"
-      param: "associated_syndromic_features"
-      value: "adrenocortical_tumor"
-    - op: "contains"
-      param: "associated_syndromic_features"
-      value: "bronchial_or_thymic_carcinoid"
-    - op: "contains"
-      param: "associated_syndromic_features"
-      value: "medullary_thyroid_carcinoma"
-    - op: "contains"
-      param: "associated_syndromic_features"
-      value: "pheochromocytoma_or_paraganglioma"
-    - op: "contains"
-      param: "associated_syndromic_features"
-      value: "jaw_ossifying_fibroma"
-    - op: "contains"
-      param: "associated_syndromic_features"
-      value: "renal_cysts_or_tumors"
-    - op: "contains"
-      param: "associated_syndromic_features"
-      value: "uterine_tumors"
-    - op: "contains"
-      param: "associated_syndromic_features"
-      value: "neonatal_fractures_or_respiratory_distress"
-- evidence:
-    quote: "the effects of genetic testing in altering management/treatment/outcomes\
-      \ in different groups of PHPT patients, eg, young (<35 years of age) and/or\
-      \ those with: family history of PHPT (or endocrine neoplasia); multigland (parathyroid)\
-      \ disease; parathyroid carcinoma; and other endocrine tumors."
-    section: "Genetics of PHPT"
-    line: "133"
-  id: "indicate_germline_genetic_testing"
-  intent: "assess_hereditary_phpt_and_genetic_testing"
-  modality: "NORMATIVE"
-  priority: 20
   then:
-    confidence: 1
-    predicate: "genetic_testing_indicated"
     subject: "patient"
-    value: true
-  when:
-    any:
-    - op: "lt"
-      param: "patient_age_years"
-      value: 35
-    - op: "eq"
-      param: "family_history_phpt_or_endocrine_neoplasia"
-      value: true
-    - op: "eq"
-      param: "parathyroid_gland_involvement"
-      value: "multigland_disease"
-    - op: "eq"
-      param: "parathyroid_gland_involvement"
-      value: "parathyroid_carcinoma"
-    - op: "contains"
-      param: "associated_syndromic_features"
-      value: "enteropancreatic_net"
-    - op: "contains"
-      param: "associated_syndromic_features"
-      value: "pituitary_tumor"
-    - op: "contains"
-      param: "associated_syndromic_features"
-      value: "medullary_thyroid_carcinoma"
-    - op: "contains"
-      param: "associated_syndromic_features"
-      value: "pheochromocytoma_or_paraganglioma"
-    - op: "contains"
-      param: "associated_syndromic_features"
-      value: "jaw_ossifying_fibroma"
-    - op: "eq"
-      param: "lifelong_hypercalcemia"
-      value: true
-- evidence:
-    quote: "hyperparathyroid gene panel [MEN1, RET, CaSR, CDC73, CDKNK1B, AP2S1, GNA11]\
-      \ testing"
-    section: "Genetics of PHPT"
-    line: "133"
-  id: "recommend_hyperparathyroid_gene_panel"
-  intent: "assess_hereditary_phpt_and_genetic_testing"
-  modality: "NORMATIVE"
-  priority: 10
-  then:
-    confidence: 0.95
-    predicate: "recommended_gene_panel"
-    subject: "patient"
-    value: "hyperparathyroid_gene_panel_men1_ret_casr_cdc73_cdkn1b_ap2s1_gna11"
-  when:
-    any:
-    - op: "lt"
-      param: "patient_age_years"
-      value: 35
-    - op: "eq"
-      param: "family_history_phpt_or_endocrine_neoplasia"
-      value: true
-    - op: "eq"
-      param: "parathyroid_gland_involvement"
-      value: "multigland_disease"
-    none:
-    - op: "eq"
-      param: "parathyroid_gland_involvement"
-      value: "parathyroid_carcinoma"
-    - op: "contains"
-      param: "associated_syndromic_features"
-      value: "jaw_ossifying_fibroma"
-    - op: "eq"
-      param: "lifelong_hypercalcemia"
-      value: true
-- evidence:
-    quote: "CDC73 mutations can also be found in 5%–10% of probands presenting with\
-      \ FIHP( 125 ) and, importantly, in 20%–30% of patients with sporadically‐presenting\
-      \ parathyroid carcinoma."
-    section: "Hyperparathyroidism‐jaw tumor syndrome"
-    line: "93"
-  id: "recommend_cdc73_testing_for_carcinoma_or_hpt_jt"
-  intent: "assess_hereditary_phpt_and_genetic_testing"
-  modality: "NORMATIVE"
-  priority: 10
-  then:
-    confidence: 1
-    predicate: "recommended_gene_panel"
-    subject: "patient"
-    value: "cdc73_germline_testing"
-  when:
-    any:
-    - op: "eq"
-      param: "parathyroid_gland_involvement"
-      value: "parathyroid_carcinoma"
-    - op: "contains"
-      param: "associated_syndromic_features"
-      value: "jaw_ossifying_fibroma"
-- evidence:
-    quote: "There are three genetic types of FHH (FHH1–FHH3), which are caused by\
-      \ heterozygous loss‐of‐function mutations of the CASR gene, G‐protein subunit\
-      \ alpha 11 (GNA11) and AP2 sigma‐1 (AP2S1) genes, respectively"
-    section: "FHH and PHPT caused by germline mutations of the CaSR and partner proteins"
-    line: "106"
-  id: "recommend_fhh_gene_panel"
-  intent: "differentiate_phpt_vs_fhh"
-  modality: "NORMATIVE"
-  priority: 10
-  then:
-    confidence: 1
-    predicate: "recommended_gene_panel"
-    subject: "patient"
-    value: "fhh_panel_casr_gna11_ap2s1"
-  when:
-    all:
-    - op: "eq"
-      param: "lifelong_hypercalcemia"
-      value: true
-    - op: "eq"
-      param: "urinary_calcium_cccr_status"
-      value: "low"
-    none:
-    - op: "eq"
-      param: "casr_autoantibodies_positive"
-      value: true
-- evidence:
-    quote: "Assessment for CaSR autoantibodies should also be considered in patients\
-      \ with acquired hypercalcemia and hypocalciuria, particularly if there is a\
-      \ history or family history of autoimmune diseases."
-    section: "FHH and PHPT caused by germline mutations of the CaSR and partner proteins"
-    line: "112"
-  id: "recommend_casr_autoantibody_testing"
-  intent: "differentiate_phpt_vs_fhh"
-  modality: "NORMATIVE"
-  priority: 10
-  then:
-    confidence: 1
-    predicate: "recommended_gene_panel"
-    subject: "patient"
-    value: "serum_casr_autoantibody_assay"
-  when:
-    all:
-    - op: "eq"
-      param: "urinary_calcium_cccr_status"
-      value: "low"
-    any:
-    - op: "contains"
-      param: "associated_syndromic_features"
-      value: "autoimmune_disease_history"
-    - op: "eq"
-      param: "casr_autoantibodies_positive"
-      value: true
-    none:
-    - op: "eq"
-      param: "lifelong_hypercalcemia"
-      value: true
-    - op: "eq"
-      param: "family_history_phpt_or_endocrine_neoplasia"
-      value: true
-- evidence:
-    quote: "Multigland parathyroid disease; gland size asymmetry but all glands hypercellular;\
-      \ avoid minimally invasive PTX"
-    section: "Table 3: Familial Primary Hyperparathyroidism—Major Genetic Basis and\
-      \ Key Features"
-    line: "203"
-  id: "guide_men1_men4_surgical_management"
-  intent: "guide_surgical_and_surveillance_management"
-  modality: "NORMATIVE"
-  priority: 10
-  then:
-    confidence: 1
-    predicate: "parathyroidectomy_guidance"
-    subject: "patient"
-    value: "avoid_minimally_invasive_ptx_advise_subtotal_ptx_with_thymectomy"
-  when:
-    any:
-    - op: "eq"
-      param: "germline_gene_variant"
-      value: "men1"
-    - op: "eq"
-      param: "germline_gene_variant"
-      value: "cdkn1b"
-    - op: "eq"
-      param: "germline_gene_variant"
-      value: "cdkn1a_2b_2c"
-- evidence:
-    quote: "Bilateral exploration advised for PTX: resection of abnormal glands; avoid\
-      \ prophylactic total PTX"
-    section: "Table 3: Familial Primary Hyperparathyroidism—Major Genetic Basis and\
-      \ Key Features"
-    line: "206"
-  id: "guide_hpt_jt_cdc73_surgical_management"
-  intent: "guide_surgical_and_surveillance_management"
-  modality: "NORMATIVE"
-  priority: 10
-  then:
-    confidence: 1
-    predicate: "parathyroidectomy_guidance"
-    subject: "patient"
-    value: "bilateral_exploration_resect_abnormal_glands_avoid_prophylactic_total_ptx"
-  when:
-    all:
-    - op: "eq"
-      param: "germline_gene_variant"
-      value: "cdc73"
-- evidence:
-    quote: "RET DNA testing enables lifesaving prophylactic thyroidectomy"
-    section: "Table 3: Familial Primary Hyperparathyroidism—Major Genetic Basis and\
-      \ Key Features"
-    line: "205"
-  id: "guide_men2a_ret_prophylactic_thyroidectomy"
-  intent: "guide_surgical_and_surveillance_management"
-  modality: "NORMATIVE"
-  priority: 10
-  then:
-    confidence: 1
-    predicate: "surveillance_and_family_testing"
-    subject: "patient"
-    value: "ret_carrier_testing_for_lifesaving_prophylactic_thyroidectomy"
-  when:
-    all:
-    - op: "eq"
-      param: "germline_gene_variant"
-      value: "ret"
-- evidence:
-    quote: "Close surveillance of normocalcemic mutation‐positive carriers to enable\
-      \ early curative surgery"
-    section: "Table 3: Familial Primary Hyperparathyroidism—Major Genetic Basis and\
-      \ Key Features"
-    line: "206"
-  id: "guide_cdc73_normocalcemic_carrier_surveillance"
-  intent: "guide_surgical_and_surveillance_management"
-  modality: "NORMATIVE"
-  priority: 10
-  then:
-    confidence: 1
-    predicate: "surveillance_and_family_testing"
-    subject: "patient"
-    value: "cascade_family_testing_and_close_surveillance_of_normocalcemic_cdc73_carriers"
-  when:
-    all:
-    - op: "eq"
-      param: "germline_gene_variant"
-      value: "cdc73"
-- evidence:
-    quote: "in clinically unaffected members of a MEN1 kindred, to appropriately engage\
-      \ surveillance for early detection of tumors in mutation carriers, and to eliminate\
-      \ anxiety and costs of surveillance via definitively excluding carrier status;\
-      \ and in detecting MEN1 phenocopies."
-    section: "MEN1"
-    line: "87"
-  id: "guide_men1_family_surveillance_and_phenocopy_exclusion"
-  intent: "guide_surgical_and_surveillance_management"
-  modality: "NORMATIVE"
-  priority: 10
-  then:
-    confidence: 1
-    predicate: "surveillance_and_family_testing"
-    subject: "patient"
-    value: "cascade_carrier_testing_tumor_surveillance_and_phenocopy_exclusion"
-  when:
-    any:
-    - op: "eq"
-      param: "germline_gene_variant"
-      value: "men1"
-    - op: "eq"
-      param: "germline_gene_variant"
-      value: "cdkn1b"
-- evidence:
-    quote: "A negative test in the proband should not be used to exclude a genetic\
-      \ disorder. If the clinical phenotype is highly suggestive of FHH or monogenic\
-      \ PHPT, then further testing using a different DNA sequencing platform may be\
-      \ warranted.( 163 ) In addition, some patients may harbor mutations in as yet\
-      \ unidentified genes. Continued surveillance of mutation‐negative cases is therefore\
-      \ recommended."
+    predicate: "genetic_testing_recommendation"
+    value: "fhh_dna_testing_indicated_cccr_overlap"
+    confidence: 0.9
+  evidence:
+    quote: "FHH has generally been considered a clinical diagnosis, but because of\
+      \ significant phenotypic overlap with typical sporadic PHPT in often‐useful\
+      \ measurements like the calcium:creatinine clearance ratio, germline DNA testing\
+      \ can play an important role in establishing or confirming the diagnosis."
     section: "FHH and PHPT caused by germline mutations of the CaSR and partner proteins"
     line: "110"
-  id: "guide_mutation_negative_continued_surveillance"
-  intent: "guide_surgical_and_surveillance_management"
-  modality: "NORMATIVE"
-  priority: 10
+- id: "fhh_negative_genetic_test_not_exclude_disorder"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "exclude_familial_hypocalciuric_hypercalcemia"
+  when:
+    none:
+    - param: "urinary_cccr"
+      inRange: "fhh_suggestive"
   then:
-    confidence: 1
-    predicate: "surveillance_and_family_testing"
     subject: "patient"
-    value: "negative_test_does_not_exclude_genetic_disorder_continue_surveillance"
+    predicate: "clinical_exclusion_alert"
+    value: "negative_genetic_test_does_not_exclude_fhh"
+    confidence: 0.9
+  evidence:
+    quote: "However, not all patients with clinically diagnosed FHH/NSHPT or FIHP\
+      \ will harbor a detectable germline mutation in a known causative gene. A negative\
+      \ test in the proband should not be used to exclude a genetic disorder."
+    section: "FHH and PHPT caused by germline mutations of the CaSR and partner proteins"
+    line: "110"
+- id: "fhh_clinical_phenotype_high_suggestive_resequencing"
+  modality: "NORMATIVE"
+  priority: 18
+  intent: "exclude_familial_hypocalciuric_hypercalcemia"
   when:
     all:
-    - op: "eq"
-      param: "germline_gene_variant"
-      value: "none_detected"
-    any:
-    - op: "eq"
-      param: "family_history_phpt_or_endocrine_neoplasia"
-      value: true
-    - op: "eq"
-      param: "lifelong_hypercalcemia"
-      value: true
-- evidence:
+    - param: "urinary_cccr"
+      inRange: "fhh_suggestive"
+  then:
+    subject: "patient"
+    predicate: "genetic_testing_recommendation"
+    value: "resequencing_different_platform_if_fhh_suggestive"
+    confidence: 0.85
+  evidence:
+    quote: "If the clinical phenotype is highly suggestive of FHH or monogenic PHPT,\
+      \ then further testing using a different DNA sequencing platform may be warranted."
+    section: "FHH and PHPT caused by germline mutations of the CaSR and partner proteins"
+    line: "110"
+- id: "fhh_vus_variant_unknown_significance_phenotyping"
+  modality: "NORMATIVE"
+  priority: 18
+  intent: "exclude_familial_hypocalciuric_hypercalcemia"
+  when:
+    all:
+    - param: "urinary_cccr"
+      inRange: "intermediate"
+  then:
+    subject: "patient"
+    predicate: "genetic_testing_recommendation"
+    value: "vus_requires_detailed_phenotyping_family_testing"
+    confidence: 0.85
+  evidence:
     quote: "In addition, genetic testing may identify variants of unknown significance\
       \ (VUS). These ambiguous findings pose a considerable diagnostic challenge.\
       \ More detailed clinical phenotyping and additional testing of family members\
       \ may help to clarify variant status."
     section: "FHH and PHPT caused by germline mutations of the CaSR and partner proteins"
     line: "110"
-  id: "guide_vus_phenotyping_and_family_testing"
-  intent: "guide_surgical_and_surveillance_management"
+- id: "casr_autoantibodies_acquired_hypercalcemia_hypocalciuria"
   modality: "NORMATIVE"
-  priority: 10
-  then:
-    confidence: 1
-    predicate: "surveillance_and_family_testing"
-    subject: "patient"
-    value: "detailed_clinical_phenotyping_and_family_testing_for_vus"
+  priority: 18
+  intent: "exclude_familial_hypocalciuric_hypercalcemia"
   when:
     all:
-    - op: "eq"
-      param: "germline_gene_variant"
-      value: "variant_of_unknown_significance"
-- evidence:
-    quote: "Rare individuals/kindreds with CASR mutation have phenotype on spectrum\
-      \ to typical sporadic PHPT, can include hypercalciuria and benefit from PTX"
+    - param: "serum_calcium"
+      op: "gt"
+      value: 10.2
+    - param: "urinary_cccr"
+      inRange: "fhh_suggestive"
+  then:
+    subject: "patient"
+    predicate: "genetic_testing_recommendation"
+    value: "casr_autoantibody_assessment_autoimmune_history"
+    confidence: 0.85
+  evidence:
+    quote: "Assessment for CaSR autoantibodies should also be considered in patients\
+      \ with acquired hypercalcemia and hypocalciuria, particularly if there is a\
+      \ history or family history of autoimmune diseases."
+    section: "FHH and PHPT caused by germline mutations of the CaSR and partner proteins"
+    line: "112"
+- id: "fhh_minimal_symptoms_no_organ_damage_typical"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_organ_involvement_and_severity"
+  when:
+    all:
+    - param: "urinary_cccr"
+      inRange: "fhh_suggestive"
+    - param: "symptomatic_status"
+      op: "eq"
+      value: "asymptomatic"
+  then:
+    subject: "patient"
+    predicate: "organ_damage_finding"
+    value: "fhh_typically_no_organ_damage_minimal_symptoms"
+    confidence: 0.85
+  evidence:
+    quote: "Most affected individuals have minimal or no symptoms, and no adverse\
+      \ consequences to their bones or other end‐organs."
+    section: "FHH and PHPT caused by germline mutations of the CaSR and partner proteins"
+    line: "106"
+- id: "fhh1_chondrocalcinosis_osteoporosis_nephrolithiasis_possible"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_organ_involvement_and_severity"
+  when:
+    all:
+    - param: "urinary_cccr"
+      inRange: "fhh_suggestive"
+    any:
+    - param: "lowest_bmd_t_score"
+      inRange: "osteoporosis"
+    - param: "renal_stone_present"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "organ_damage_finding"
+    value: "fhh1_some_patients_osteoporosis_nephrolithiasis"
+    confidence: 0.75
+  evidence:
+    quote: "FHH1 is the major type with an estimated genetic prevalence of 74.1 per\
+      \ 100,000, and is generally asymptomatic, although some patients have been reported\
+      \ to have features such as chondrocalcinosis and osteoporosis. Nephrolithiasis\
+      \ also affects some FHH1 patients."
+    section: "FHH and PHPT caused by germline mutations of the CaSR and partner proteins"
+    line: "106"
+- id: "fhh2_mild_presentation_calcium_lt_280_mmol"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "exclude_familial_hypocalciuric_hypercalcemia"
+  when:
+    all:
+    - param: "serum_calcium"
+      op: "lt"
+      value: 11.6
+    - param: "urinary_cccr"
+      inRange: "fhh_suggestive"
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "fhh2_mild_presentation_suspected"
+    confidence: 0.75
+  evidence:
+    quote: "FHH2 is associated with a mild clinical presentation and serum adjusted‐\
+      calcium concentrations are usually <2.80 mmol/L (normal range, 2.10–2.55 mmol/L),\
+      \ and urinary calcium excretion may be normal or low."
+    section: "FHH and PHPT caused by germline mutations of the CaSR and partner proteins"
+    line: "106"
+- id: "monoallelic_casr_transient_neonatal_hyperparathyroidism"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "diagnose_primary_hyperparathyroidism"
+  when:
+    all:
+    - param: "neonatal_onset"
+      op: "eq"
+      value: true
+    any:
+    - param: "consanguinity_present"
+      op: "eq"
+      value: false
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "transient_neonatal_hyperparathyroidism_monoallelic_casr"
+    confidence: 0.75
+  evidence:
+    quote: "A child harboring a monoallelic loss‐of‐function CASR mutation is at risk\
+      \ of transient neonatal hyperparathyroidism if born to a normocalcemic mother."
+    section: "FHH and PHPT caused by germline mutations of the CaSR and partner proteins"
+    line: "108"
+- id: "fhh_surveillance_mutation_negative_cases_continued"
+  modality: "NORMATIVE"
+  priority: 18
+  intent: "exclude_familial_hypocalciuric_hypercalcemia"
+  when:
+    all:
+    - param: "urinary_cccr"
+      inRange: "fhh_suggestive"
+  then:
+    subject: "patient"
+    predicate: "genetic_testing_recommendation"
+    value: "continued_surveillance_mutation_negative_fhh_cases"
+    confidence: 0.85
+  evidence:
+    quote: "In addition, some patients may harbor mutations in as yet unidentified\
+      \ genes. Continued surveillance of mutation‐negative cases is therefore recommended."
+    section: "FHH and PHPT caused by germline mutations of the CaSR and partner proteins"
+    line: "110"
+- id: "proc_fhh_exclusion_workflow"
+  modality: "PROCEDURAL"
+  priority: 25
+  intent: "exclude_familial_hypocalciuric_hypercalcemia"
+  trigger:
+    all:
+    - subject: "patient"
+      predicate: "confirmed_phpt"
+  steps:
+  - step: 1
+    id: "step_assess_clinical_phenotype_fhh"
+    action: "Evaluate clinical features consistent with FHH: lifelong elevations of\
+      \ serum calcium, mild hypermagnesemia, normal or mildly raised PTH, and low\
+      \ urinary calcium excretion; note minimal or no symptoms and absence of adverse\
+      \ bone/end-organ consequences as supportive of FHH over PHPT."
+    capability: "fhh_differentiation_module"
+    dependsOn: []
+    inputs:
+    - "serum_calcium"
+    - "intact_pth"
+    - "serum_magnesium"
+    - "urinary_calcium_24h"
+    outputs:
+    - "clinical_exclusion_alert"
+    args:
+      phenotype_feature: "lifelong_elevated_serum_calcium"
+      magnesium_pattern: "mild_hypermagnesemia"
+      pth_pattern: "normal_or_mildly_raised_pth"
+      urinary_calcium_pattern: "low_urinary_calcium"
+    outputMapping:
+      fhh_phenotype_score: "clinical_exclusion_alert"
+    requiresApproval: false
+  - step: 2
+    id: "step_compute_cccr"
+    action: "Compute calcium-to-creatinine clearance ratio (CCCR) using formula (urinary_calcium_24h\
+      \ × serum_creatinine) / (serum_calcium × urinary_creatinine) × 100; classify\
+      \ result as fhh_suggestive (<1%), intermediate (1–2%), or phpt_favoring (>2%)."
+    capability: "fhh_differentiation_module"
+    dependsOn:
+    - "step_assess_clinical_phenotype_fhh"
+    inputs:
+    - "urinary_calcium_24h"
+    - "serum_creatinine"
+    - "serum_calcium"
+    - "urinary_creatinine"
+    outputs:
+    - "urinary_cccr"
+    args:
+      cccr_formula: "(urinary_calcium_24h * serum_creatinine) / (serum_calcium * urinary_creatinine)\
+        \ * 100"
+      fhh_suggestive_threshold_pct: "1.0"
+      phpt_favoring_threshold_pct: "2.0"
+    outputMapping:
+      cccr_classification: "urinary_cccr"
+    requiresApproval: false
+  - step: 3
+    id: "step_route_genetic_testing_fhh"
+    action: "If CCCR is fhh_suggestive or intermediate, or if clinical phenotype is\
+      \ highly suggestive of FHH or monogenic PHPT, route to germline DNA testing\
+      \ panel covering CASR (FHH1), GNA11 (FHH2), and AP2S1 (FHH3); also consider\
+      \ FIHP context where MEN1/CDC73/CASR panel applies."
+    capability: "genetic_panel_router"
+    dependsOn:
+    - "step_compute_cccr"
+    inputs:
+    - "urinary_cccr"
+    - "family_history_phpt_or_endocrine_neoplasia"
+    outputs:
+    - "genetic_testing_recommendation"
+    args:
+      fhh_gene_panel: "CASR,GNA11,AP2S1"
+      testing_trigger_condition: "fhh_suggestive_or_intermediate_cccr"
+    outputMapping:
+      panel_recommendation: "genetic_testing_recommendation"
+    requiresApproval: false
+  - step: 4
+    id: "step_interpret_genetic_results_block_surgery"
+    action: "If germline CASR/GNA11/AP2S1 mutation is confirmed, emit clinical_exclusion_alert=fhh_confirmed_surgery_contraindicated\
+      \ and set management_pathway=medical_management_fhh_no_surgery; because the\
+      \ underlying genetic abnormality alters the calcium-PTH setpoint in all parathyroid\
+      \ cells, subtotal PTX will cause persistent hypercalcemia and total PTX causes\
+      \ hypoparathyroidism."
+    capability: "fhh_differentiation_module"
+    dependsOn:
+    - "step_route_genetic_testing_fhh"
+    inputs:
+    - "genetic_testing_recommendation"
+    outputs:
+    - "clinical_exclusion_alert"
+    - "management_pathway"
+    args:
+      alert_value: "fhh_confirmed_surgery_contraindicated"
+      pathway_value: "medical_management_fhh_no_surgery"
+    outputMapping:
+      exclusion_alert: "clinical_exclusion_alert"
+      management_pathway: "management_pathway"
+    requiresApproval: false
+  - step: 5
+    id: "step_handle_negative_genetic_test"
+    action: "If germline testing is negative, do NOT use the result to exclude a genetic\
+      \ disorder; recommend continued surveillance of mutation-negative cases and,\
+      \ if clinical phenotype remains highly suggestive of FHH or monogenic PHPT,\
+      \ order further testing using a different DNA sequencing platform."
+    capability: "genetic_panel_router"
+    dependsOn:
+    - "step_route_genetic_testing_fhh"
+    inputs:
+    - "genetic_testing_recommendation"
+    outputs:
+    - "genetic_testing_recommendation"
+    - "clinical_exclusion_alert"
+    args:
+      interpretation_rule: "negative_test_does_not_exclude_disorder"
+      surveillance_action: "continued_surveillance_mutation_negative_cases"
+      escalation_action: "resequencing_different_platform_if_phenotype_suggestive"
+    outputMapping:
+      follow_up_recommendation: "genetic_testing_recommendation"
+      negative_result_alert: "clinical_exclusion_alert"
+    requiresApproval: false
+  - step: 6
+    id: "step_handle_vus_variant"
+    action: "If genetic testing identifies a variant of unknown significance (VUS),\
+      \ perform more detailed clinical phenotyping and additional testing of family\
+      \ members to clarify variant status; do not treat VUS as definitive for or against\
+      \ FHH diagnosis."
+    capability: "genetic_panel_router"
+    dependsOn:
+    - "step_route_genetic_testing_fhh"
+    inputs:
+    - "genetic_testing_recommendation"
+    outputs:
+    - "genetic_testing_recommendation"
+    args:
+      vus_management_protocol: "vus_requires_detailed_phenotyping_and_family_testing"
+    outputMapping:
+      vus_followup_plan: "genetic_testing_recommendation"
+    requiresApproval: false
+  evidence:
+    quote: "FHH has generally been considered a clinical diagnosis, but because of\
+      \ significant phenotypic overlap with typical sporadic PHPT in often‐useful\
+      \ measurements like the calcium:creatinine clearance ratio, germline DNA testing\
+      \ can play an important role in establishing or confirming the diagnosis. Making\
+      \ the diagnosis of FHH, with or without DNA testing, can be of major importance\
+      \ in clinical management, especially in highlighting the need to avoid parathyroid\
+      \ surgery."
+    section: "FHH and PHPT caused by germline mutations of the CaSR and partner proteins"
+    line: "110"
+- id: "proc_nshpt_urgent_total_parathyroidectomy"
+  modality: "IMPERATIVE"
+  priority: 30
+  intent: "route_surgical_vs_medical_management"
+  trigger:
+    all:
+    - subject: "patient"
+      predicate: "neonatal_onset"
+  steps:
+  - step: 1
+    id: "step_confirm_nshpt_biallelic_casr"
+    action: "Confirm NSHPT diagnosis via germline testing for biallelic loss-of-function\
+      \ CASR mutations in a neonate presenting with marked hyperparathyroidism, hypercalcemia,\
+      \ bone demineralization, fractures, and respiratory distress; offspring of parents\
+      \ with FHH1 are at risk."
+    capability: "genetic_panel_router"
+    dependsOn: []
+    inputs:
+    - "neonatal_onset"
+    - "consanguinity_present"
+    - "serum_calcium"
+    - "intact_pth"
+    outputs:
+    - "diagnostic_verdict"
+    - "genetic_testing_recommendation"
+    args:
+      expected_genetic_basis: "biallelic_CASR_loss_of_function"
+      suspected_diagnosis: "NSHPT"
+    outputMapping:
+      nshpt_confirmation: "diagnostic_verdict"
+      casr_biallelic_testing: "genetic_testing_recommendation"
+    requiresApproval: false
+  - step: 2
+    id: "step_execute_urgent_total_parathyroidectomy"
+    action: "Route to urgent total parathyroidectomy as the definitive treatment for\
+      \ NSHPT; this is required because marked hyperparathyroidism leads to hypercalcemia,\
+      \ bone demineralization, fractures, and respiratory distress that cannot be\
+      \ managed medically."
+    capability: "surgical_routing_engine"
+    dependsOn:
+    - "step_confirm_nshpt_biallelic_casr"
+    inputs:
+    - "diagnostic_verdict"
+    outputs:
+    - "therapy_recommendation"
+    - "management_pathway"
+    args:
+      surgical_procedure: "urgent_total_parathyroidectomy"
+      pathway: "surgical_management"
+    outputMapping:
+      therapy_output: "therapy_recommendation"
+      pathway_output: "management_pathway"
+    requiresApproval: true
+  evidence:
+    quote: "Thus, offspring of parents with FHH1 can harbor biallelic loss‐of‐function\
+      \ CASR mutations that cause NSHPT, which is associated with marked hyperparathyroidism\
+      \ that leads to hypercalcemia and bone demineralization, causing fractures and\
+      \ respiratory distress, and generally requires urgent total parathyroidectomy"
+    section: "FHH and PHPT caused by germline mutations of the CaSR and partner proteins"
+    line: "108"
+- id: "proc_casr_autoantibody_acquired_hypocalciuria"
+  modality: "IMPERATIVE"
+  priority: 20
+  intent: "exclude_familial_hypocalciuric_hypercalcemia"
+  trigger:
+    all:
+    - subject: "patient"
+      predicate: "urinary_cccr"
+  steps:
+  - step: 1
+    id: "step_assess_casr_autoantibodies"
+    action: "In patients presenting with acquired hypercalcemia and hypocalciuria\
+      \ (low CCCR mimicking FHH), particularly those with a personal or family history\
+      \ of autoimmune diseases, assess for CaSR autoantibodies as an alternative non-genetic\
+      \ cause of the FHH-like phenotype."
+    capability: "fhh_differentiation_module"
+    dependsOn: []
+    inputs:
+    - "urinary_cccr"
+    - "current_medications"
+    outputs:
+    - "clinical_exclusion_alert"
+    - "genetic_testing_recommendation"
+    args:
+      test_to_order: "CaSR_autoantibody_assessment"
+      indication_context: "acquired_hypercalcemia_hypocalciuria_with_autoimmune_history"
+    outputMapping:
+      autoantibody_result: "clinical_exclusion_alert"
+      testing_recommendation: "genetic_testing_recommendation"
+    requiresApproval: false
+  evidence:
+    quote: "Assessment for CaSR autoantibodies should also be considered in patients\
+      \ with acquired hypercalcemia and hypocalciuria, particularly if there is a\
+      \ history or family history of autoimmune diseases."
+    section: "FHH and PHPT caused by germline mutations of the CaSR and partner proteins"
+    line: "112"
+- id: "casr_snp_gwas_association_phpt_pathogenesis"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "diagnose_primary_hyperparathyroidism"
+  when:
+    all:
+    - param: "serum_calcium"
+      inRange: "mild_hypercalcemia"
+    - param: "intact_pth"
+      inRange: "elevated"
+    intents:
+    - "diagnose_primary_hyperparathyroidism"
+  trigger:
+    none:
+    - param: "urinary_cccr"
+      inRange: "fhh_suggestive"
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "phpt_confirmed_casr_candidate_gene"
+    confidence: 0.78
+  evidence:
+    quote: "common CASR single nucleotide polymorphisms (SNPs) may also influence\
+      \ the phenotype of PHPT, as they have been associated by genomewide association\
+      \ studies (GWASs) with circulating calcium and PTH concentrations in general\
+      \ outbred populations."
+    section: "Role of the CaSR polymorphisms in common forms of PHPT"
+    line: "115"
+- id: "somatic_casr_mutations_not_pathogenic_phpt"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "diagnose_primary_hyperparathyroidism"
+  when:
+    none:
+    - param: "confirmed_phpt"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "clinical_exclusion_alert"
+    value: "somatic_casr_mutations_not_phpt_driver"
+    confidence: 0.95
+  evidence:
+    quote: "Somatic CASR mutations have not been detected in parathyroid tumors from\
+      \ PHPT patients, and are therefore unlikely to influence their pathogenesis."
+    section: "Role of the CaSR polymorphisms in common forms of PHPT"
+    line: "115"
+- id: "decreased_casr_expression_altered_setpoint_phpt"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "diagnose_primary_hyperparathyroidism"
+  when:
+    all:
+    - param: "serum_calcium"
+      inRange: "mild_hypercalcemia"
+    - param: "intact_pth"
+      inRange: "normal"
+    any:
+    - param: "multigland_disease"
+      op: "eq"
+      value: true
+    - param: "imaging_localization"
+      op: "eq"
+      value: "multiglandular"
+    intents:
+    - "diagnose_primary_hyperparathyroidism"
+  trigger:
+    none:
+    - param: "urinary_cccr"
+      inRange: "fhh_suggestive"
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "phpt_confirmed_decreased_casr_setpoint"
+    confidence: 0.85
+  evidence:
+    quote: "a study of adenomatous and hyperplastic parathyroid glands from PHPT patients\
+      \ showed decreased CaSR expression, which was associated with an altered set‐\
+      point for Ca++‐mediated PTH release."
+    section: "Alteration of parathyroid CaSR expression in PHPT"
+    line: "118"
+- id: "epigenetic_casr_promoter_modifications_correlate_pth"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "diagnose_primary_hyperparathyroidism"
+  when:
+    all:
+    - param: "serum_calcium"
+      inRange: "mild_hypercalcemia"
+    - param: "intact_pth"
+      inRange: "markedly_elevated"
+    intents:
+    - "diagnose_primary_hyperparathyroidism"
+  trigger:
+    none:
+    - param: "urinary_cccr"
+      inRange: "fhh_suggestive"
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "phpt_confirmed_epigenetic_casr_silencing"
+    confidence: 0.78
+  evidence:
+    quote: "increases in methylation and histone modifications (H3K9me3 and H3K27me3)\
+      \ of the CASR promoter have been reported in sporadic parathyroid adenomas with\
+      \ the degree of H3K9me3 modification and methylation correlating with CASR messenger\
+      \ RNA (mRNA) levels and plasma PTH concentrations, respectively."
+    section: "Alteration of parathyroid CaSR expression in PHPT"
+    line: "118"
+- id: "casr_gabab1r_heterodimer_contributes_pth_hypersecretion"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "diagnose_primary_hyperparathyroidism"
+  when:
+    all:
+    - param: "serum_calcium"
+      inRange: "mild_hypercalcemia"
+    - param: "intact_pth"
+      inRange: "elevated"
+    - param: "multigland_disease"
+      op: "eq"
+      value: true
+    intents:
+    - "diagnose_primary_hyperparathyroidism"
+  trigger:
+    none:
+    - param: "urinary_cccr"
+      inRange: "fhh_suggestive"
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "phpt_confirmed_casr_gabab1r_hypersecretion"
+    confidence: 0.75
+  evidence:
+    quote: "Reduced CaSR expression in hyperplastic parathyroid glands from PHPT patients\
+      \ is also associated with increased formation of heteromeric receptor complexes\
+      \ comprising the CaSR and gamma amino butyric acid type B1 receptor (GABAB1R).\
+      \ Such heteromeric CaSR‐GABAB1R complexes may contribute to PTH hypersecretion\
+      \ in PHPT."
+    section: "Alteration of parathyroid CaSR expression in PHPT"
+    line: "118"
+- id: "asymptomatic_phpt_diagnosis_serum_calcium_pth_measurement"
+  modality: "AXIOM"
+  priority: 25
+  intent: "diagnose_primary_hyperparathyroidism"
+  when:
+    all:
+    - param: "symptomatic_status"
+      op: "eq"
+      value: "asymptomatic"
+    - param: "serum_calcium"
+      op: "gt"
+      value: 10.2
+    - param: "intact_pth"
+      op: "gte"
+      value: 15.0
+    - param: "urinary_cccr"
+      op: "gte"
+      value: 1.0
+    intents:
+    - "diagnose_primary_hyperparathyroidism"
+  trigger:
+    none:
+    - param: "urinary_cccr"
+      inRange: "fhh_suggestive"
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "phpt_confirmed_asymptomatic_screening"
+    confidence: 0.92
+  evidence:
+    quote: "The diagnosis of asymptomatic PHPT is largely determined by the measurement\
+      \ of serum calcium and PTH with large variations between regions and healthcare\
+      \ systems."
+    section: "Epidemiology of PHPT"
+    line: "124"
+- id: "postmenopausal_women_threefold_fivefold_higher_phpt_incidence"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "diagnose_primary_hyperparathyroidism"
+  when:
+    all:
+    - param: "sex"
+      op: "eq"
+      value: "female"
+    - param: "postmenopausal_status"
+      op: "eq"
+      value: true
+    - param: "serum_calcium"
+      inRange: "mild_hypercalcemia"
+    - param: "intact_pth"
+      inRange: "normal"
+    intents:
+    - "diagnose_primary_hyperparathyroidism"
+  trigger:
+    none:
+    - param: "urinary_cccr"
+      inRange: "fhh_suggestive"
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "phpt_confirmed_postmenopausal_high_risk"
+    confidence: 0.82
+  evidence:
+    quote: "The incidence of PHPT is threefold to fivefold higher in postmenopausal\
+      \ women for unclear reasons, but identification of such factors may provide\
+      \ insight into its etiology."
+    section: "Epidemiology of PHPT"
+    line: "124"
+- id: "fhh3_subtotal_ptx_persistent_hypercalcemia_avoid"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "exclude_familial_hypocalciuric_hypercalcemia"
+  when:
+    all:
+    - param: "urinary_cccr"
+      op: "lt"
+      value: 1.0
+    - param: "serum_calcium"
+      op: "gt"
+      value: 10.2
+  then:
+    subject: "patient"
+    predicate: "clinical_exclusion_alert"
+    value: "fhh3_subtotal_ptx_persistent_hypercalcemia_surgery_avoided"
+  evidence:
+    quote: "Persistent hypercalcemia after subtotal PTX. PTX to be generally avoided"
     section: "Table 3: Familial Primary Hyperparathyroidism—Major Genetic Basis and\
       \ Key Features"
     line: "201"
-  id: "guide_casr_adult_phpt_ptx_benefit"
-  intent: "guide_surgical_and_surveillance_management"
+- id: "nshpt_consanguinity_triggers_nshpt_genetic_testing"
   modality: "NORMATIVE"
-  priority: 10
-  then:
-    confidence: 0.95
-    predicate: "parathyroidectomy_guidance"
-    subject: "patient"
-    value: "consider_ptx_for_casr_associated_typical_phpt"
+  priority: 18
+  intent: "route_genetic_testing"
   when:
     all:
-    - op: "eq"
-      param: "germline_gene_variant"
-      value: "casr_heterozygous"
-    - op: "eq"
-      param: "urinary_calcium_cccr_status"
-      value: "elevated"
-    any:
-    - op: "eq"
-      param: "parathyroid_gland_involvement"
-      value: "single_adenoma"
-    - op: "eq"
-      param: "parathyroid_gland_involvement"
-      value: "multigland_disease"
+    - param: "neonatal_onset"
+      op: "eq"
+      value: true
+    - param: "consanguinity_present"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "genetic_testing_recommendation"
+    value: "casr_biallelic_nshpt_testing_consanguinity_indicated"
+  evidence:
+    quote: "Compound heterozygosity or homozygosity for inactive CASR alleles ‐ parental\
+      \ consanguinity as one cause of latter"
+    section: "Table 3: Familial Primary Hyperparathyroidism—Major Genetic Basis and\
+      \ Key Features"
+    line: "202"
+- id: "nshpt_clinical_features_fractures_hypotonia_respiratory_distress"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_organ_involvement_and_severity"
+  when:
+    all:
+    - param: "neonatal_onset"
+      op: "eq"
+      value: true
+    - param: "serum_calcium"
+      op: "gt"
+      value: 14.0
+  then:
+    subject: "patient"
+    predicate: "organ_damage_finding"
+    value: "nshpt_fractures_hypotonia_respiratory_distress_neurodevelopmental_risk"
+  evidence:
+    quote: "Fractures, hypotonia, respiratory distress; neurodevelopmental impairment\
+      \ if survives without early treatment"
+    section: "Table 3: Familial Primary Hyperparathyroidism—Major Genetic Basis and\
+      \ Key Features"
+    line: "202"
+- id: "men1_avoid_minimally_invasive_parathyroidectomy"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "route_surgical_vs_medical_management"
+  when:
+    all:
+    - param: "men1_genotype_confirmed"
+      op: "eq"
+      value: true
+    - param: "multigland_disease"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "management_pathway"
+    value: "open_bilateral_neck_exploration_no_minimally_invasive_ptx_men1"
+  evidence:
+    quote: "Multigland parathyroid disease; gland size asymmetry but all glands hypercellular;\
+      \ avoid minimally invasive PTX"
+    section: "Table 3: Familial Primary Hyperparathyroidism—Major Genetic Basis and\
+      \ Key Features"
+    line: "203"
+- id: "men1_onset_second_third_decade_younger_genetic_testing_trigger"
+  modality: "NORMATIVE"
+  priority: 18
+  intent: "route_genetic_testing"
+  when:
+    all:
+    - param: "age_at_diagnosis_years"
+      op: "lt"
+      value: 35
+    - param: "family_history_phpt_or_endocrine_neoplasia"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "genetic_testing_recommendation"
+    value: "men1_testing_young_onset_second_third_decade_indicated"
+  evidence:
+    quote: "Onset often in second/third decade"
+    section: "Table 3: Familial Primary Hyperparathyroidism—Major Genetic Basis and\
+      \ Key Features"
+    line: "203"
+- id: "men4_thymectomy_advised_initial_parathyroidectomy"
+  modality: "NORMATIVE"
+  priority: 18
+  intent: "route_surgical_vs_medical_management"
+  when:
+    all:
+    - param: "subtotal_parathyroidectomy_performed"
+      op: "eq"
+      value: false
+    - subject: "patient"
+      predicate: "genetic_testing_recommendation"
+  then:
+    subject: "patient"
+    predicate: "therapy_recommendation"
+    value: "thymectomy_advised_on_initial_parathyroidectomy_men4"
+  evidence:
+    quote: "Thymus as common location for pathologic parathyroid tissue upon recurrence\
+      \ of HPT; thymectomy advised on initial PTX"
+    section: "Table 3: Familial Primary Hyperparathyroidism—Major Genetic Basis and\
+      \ Key Features"
+    line: "204"
+- id: "hpt_jt_bilateral_exploration_avoid_prophylactic_total_ptx"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "route_surgical_vs_medical_management"
+  when:
+    all:
+    - param: "cdc73_genotype_confirmed"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "management_pathway"
+    value: "bilateral_exploration_resect_abnormal_glands_avoid_prophylactic_total_ptx_hpt_jt"
+  evidence:
+    quote: "Bilateral exploration advised for PTX: resection of abnormal glands; avoid\
+      \ prophylactic total PTX"
+    section: "Table 3: Familial Primary Hyperparathyroidism—Major Genetic Basis and\
+      \ Key Features"
+    line: "206"
+- id: "hpt_jt_normocalcemic_carrier_close_surveillance_early_curative_surgery"
+  modality: "NORMATIVE"
+  priority: 18
+  intent: "route_genetic_testing"
+  when:
+    all:
+    - param: "cdc73_genotype_confirmed"
+      op: "eq"
+      value: true
+    - param: "serum_calcium"
+      op: "lte"
+      value: 10.2
+  then:
+    subject: "patient"
+    predicate: "genetic_testing_recommendation"
+    value: "hpt_jt_normocalcemic_carrier_close_surveillance_early_curative_surgery"
+  evidence:
+    quote: "Close surveillance of normocalcemic mutation‐positive carriers to enable\
+      \ early curative surgery"
+    section: "Table 3: Familial Primary Hyperparathyroidism—Major Genetic Basis and\
+      \ Key Features"
+    line: "206"

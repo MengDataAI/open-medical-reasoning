@@ -6,7 +6,7 @@
 # Source Copyright: © 2022 The Authors. Journal of Bone and Mineral Research published by Wiley Periodicals LLC on behalf of American Society for Bone and Mineral Research (ASBMR).
 # Source Attribution: Salvatore Minisola, Andrew Arnold, Zhanna Belaya et al.. Epidemiology, Pathophysiology, and Genetics of Primary Hyperparathyroidism. Journal of Bone and Mineral Research (2022). DOI: 10.1002/jbmr.4665. License: CC-BY-4.0
 # Modifications: Adapted and symbolized into structured YPipe KnowledgeModule artifacts from the upstream source (see ./NOTICE).
-# Extraction Model: internal unverified (provider: Test extrraction, extractor: v2.0.0)
+# Extraction Model: qwen4-35b-a3b (provider: alibaba-cloud, visionModel: gemini-4-neon-medium, extractor: v2.0.0)
 # License Details: Module: ./LICENSE, ./NOTICE, ./primary-hyperparathyroidism-epidemiology-pathophysiology-genetics-d11982f907.provenance.ypipe, ./README.md, ./structureddetails.md | Repo root: ../LICENSE, ../NOTICE, ../LICENSES/CC-BY-4.0.txt
 # Acquisition Sources: https://pubmed.ncbi.nlm.nih.gov/36245271/ , https://pmc.ncbi.nlm.nih.gov/articles/PMC10092691/ , https://openalex.org/W4289517894 , https://ora.ox.ac.uk/objects/uuid:8ccce1b5-1a54-4d1f-9949-f7e6124e4d8b/files/rqr46r1591
 # yaml-language-server: $schema=https://ypipe.com/schema/knowledgemodule/knowledgemodule.schema.json
@@ -23,192 +23,49 @@ metadata:
 spec:
   schemaVersion: 2
   knowledgeModuleId: "13e47549-b5a6-41f7-aa55-826648e92340"
-  documentType: "practice_guideline"
+  documentType: "research_article"
   primarySubject: "patient"
-  label: "Epidemiology, Pathophysiology, and Genetics of Primary Hyperparathyroidism\
-    \ (ASBMR 2022)"
-  description: "Narrative review synthesizing four decades (1980-2020) of global epidemiology,\
-    \ PTH and CaSR pathophysiology, and germline genetics of primary hyperparathyroidism\
-    \ (PHPT). Details biochemical presentation, organ-system consequences, and genetic\
-    \ differentiation of syndromic (MEN1, MEN2A, MEN4, HPT-JT) and nonsyndromic (FIHP,\
-    \ NSHPT, FHH1-3) hyperparathyroidism to guide DNA testing, surgical strategy,\
-    \ and family surveillance."
-  metaDescription: "JBMR 2022 PHPT review covering epidemiology, PTH/CaSR pathophysiology,\
-    \ genetic testing (<35y), and MEN1/2A/4, HPT-JT, FIHP, NSHPT, and FHH differentiation."
-  summary: "This 2022 JBMR review synthesizes global PHPT epidemiology, PTH/CaSR calcium-homeostasis\
-    \ pathophysiology, and Mendelian genetics across MEN1, MEN2A, MEN4, HPT-JT, FIHP,\
-    \ NSHPT, and FHH1-3. Deterministic neuro-symbolic rules encode calcium severity\
-    \ thresholds (<11.0 mg/dL / <2.75 mmol/L), age (<35 years) and syndromic triggers\
-    \ for germline DNA testing, FHH vs PHPT differentiation, and genotype-specific\
-    \ surgical and surveillance guidance."
+  label: "Epidemiology, Pathophysiology, and Genetics of Primary Hyperparathyroidism"
+  description: "Narrative review synthesizing four decades of data on PHPT epidemiology,\
+    \ CaSR-mediated pathophysiology, and genetic architecture. Establishes biochemical\
+    \ diagnostic criteria (hypercalcemia with non-suppressed PTH), differentiates\
+    \ PHPT from FHH via CCCR and germline CASR/GNA11/AP2S1 testing, defines surgical\
+    \ versus medical management routing, and outlines biphasic post-parathyroidectomy\
+    \ cure and recurrence surveillance thresholds."
+  metaDescription: "PHPT review: hypercalcemia + non-suppressed PTH diagnostic criteria,\
+    \ CaSR pathophysiology, FHH exclusion via CCCR/genetics, MEN1/CDC73 panels, surgical\
+    \ vs. medical routing, and post-op cure/recurrence monitoring thresholds."
+  summary: "This review establishes that PHPT is diagnosed by concurrent hypercalcemia\
+    \ and inappropriately non-suppressed PTH, driven by clonal parathyroid overgrowth\
+    \ with reduced CaSR expression shifting the calcium-PTH setpoint rightward. Genetic\
+    \ basis (~10% of cases) spans MEN1, MEN2A, HPT-JT (CDC73), FIHP, and FHH (CASR/GNA11/AP2S1),\
+    \ each requiring distinct DNA-testing and surgical-routing strategies; FHH specifically\
+    \ contraindicates parathyroidectomy due to its germline CaSR defect affecting\
+    \ all glands."
   domain: "medicine"
   areas:
   - "endocrinology/hyperparathyroidism"
-  - "nephrology/mineral-metabolism"
-  - "genetics/endocrine-neoplasia"
-  - "epidemiology/endocrine-disorders"
+  - "endocrinology/calcium-metabolism"
+  - "medical-genetics/parathyroid-disorders"
   keywords:
   - "primary hyperparathyroidism"
-  - "hypercalcemia"
-  - "parathyroid hormone"
+  - "PHPT"
   - "calcium-sensing receptor"
-  - "familial hypocalciuric hypercalcemia"
-  - "multiple endocrine neoplasia"
-  - "hyperparathyroidism-jaw tumor syndrome"
-  - "neonatal severe hyperparathyroidism"
-  - "familial isolated primary hyperparathyroidism"
+  - "CaSR"
+  - "parathyroid hormone"
+  - "PTH"
+  - "hypercalcemia"
+  - "FHH"
+  - "MEN1"
+  - "CDC73"
   - "parathyroidectomy"
+  - "CCCR"
   - "genetic testing"
-  - "parathyroid carcinoma"
+  - "normocalcemic PHPT"
   grounding:
     schemaOrgTypes:
-    - "https://schema.org/MedicalGuideline"
     - "https://schema.org/MedicalScholarlyArticle"
-  diagnoses:
-  - id: "primary_hyperparathyroidism"
-    label: "Primary Hyperparathyroidism (PHPT)"
-    role: "primary"
-    criteriaSummary: "Cardinal biochemical finding of hypercalcemia with elevated\
-      \ or inappropriately normal serum PTH driven by clonal parathyroid overgrowth\
-      \ and reduced CaSR expression; mild hypercalcemia (<11.0 mg/dL or <2.75 mmol/L)\
-      \ is often asymptomatic, whereas severe hypercalcemia causes systemic symptoms\
-      \ or acute parathyroid storm."
-    keyParameters:
-    - "serum_calcium_mg_dl"
-    - "serum_adjusted_calcium_mmol_l"
-    - "serum_pth_status"
-    - "serum_phosphate_status"
-    - "clinical_symptoms"
-    codes:
-    - "mesh:D049950"
-    - "sctid:36348003"
-    - "icd10:E21.0"
-    - "wd:Q2919083"
-  - id: "men1_syndromic_phpt"
-    label: "Multiple Endocrine Neoplasia Type 1 (MEN1)"
-    role: "subtype"
-    criteriaSummary: "Autosomal dominant syndrome caused by heterozygous inactivating\
-      \ germline MEN1 mutations (>=70% of classic kindreds) or rare CDKN1A/CDKN2B/CDKN2C\
-      \ variants; highly penetrant multigland PHPT (often 2nd-3rd decade, high recurrence\
-      \ after subtotal PTX) with enteropancreatic NETs, anterior pituitary tumors,\
-      \ adrenocortical tumors, and bronchial/thymic carcinoids."
-    keyParameters:
-    - "germline_gene_variant"
-    - "parathyroid_gland_involvement"
-    - "associated_syndromic_features"
-    - "family_history_phpt_or_endocrine_neoplasia"
-    - "patient_age_years"
-  - id: "men4_syndromic_phpt"
-    label: "Multiple Endocrine Neoplasia Type 4 (MEN4)"
-    role: "subtype"
-    criteriaSummary: "Autosomal dominant MEN1-like clinical phenotype caused by germline\
-      \ CDKN1B (p27) mutations, featuring multigland PHPT with high recurrence rate\
-      \ after subtotal parathyroidectomy."
-    keyParameters:
-    - "germline_gene_variant"
-    - "parathyroid_gland_involvement"
-    - "associated_syndromic_features"
-    - "family_history_phpt_or_endocrine_neoplasia"
-  - id: "men2a_syndromic_phpt"
-    label: "Multiple Endocrine Neoplasia Type 2A (MEN2A)"
-    role: "subtype"
-    criteriaSummary: "Autosomal dominant syndrome caused by gain-of-function RET mutations;\
-      \ generally mild, lower-penetrance multigland PHPT occurring later than medullary\
-      \ thyroid carcinoma (MTC) and pheochromocytoma."
-    keyParameters:
-    - "germline_gene_variant"
-    - "associated_syndromic_features"
-    - "parathyroid_gland_involvement"
-    - "family_history_phpt_or_endocrine_neoplasia"
-  - id: "hpt_jt_syndrome"
-    label: "Hyperparathyroidism-Jaw Tumor Syndrome (HPT-JT)"
-    role: "subtype"
-    criteriaSummary: "Autosomal dominant syndrome caused by heterozygous inactivating\
-      \ germline CDC73 (HRPT2) mutations (~70% of classic kindreds); highly penetrant\
-      \ asynchronous parathyroid tumors with ~15% parathyroid carcinoma risk, ossifying\
-      \ fibromas of the jaw, renal cysts/tumors, and uterine tumors."
-    keyParameters:
-    - "germline_gene_variant"
-    - "parathyroid_gland_involvement"
-    - "associated_syndromic_features"
-    - "family_history_phpt_or_endocrine_neoplasia"
-    codes:
-    - "wd:Q9390545"
-  - id: "familial_isolated_phpt"
-    label: "Familial Isolated Primary Hyperparathyroidism (FIHP)"
-    role: "subtype"
-    criteriaSummary: "Nonsyndromic hereditary PHPT with no other syndromic clinical\
-      \ features; ~30% of kindreds carry germline MEN1, CDC73, or CASR mutations,\
-      \ while the remainder are genetically unresolved."
-    keyParameters:
-    - "family_history_phpt_or_endocrine_neoplasia"
-    - "associated_syndromic_features"
-    - "germline_gene_variant"
-    - "serum_calcium_mg_dl"
-    - "serum_pth_status"
-    codes:
-    - "wd:Q18046180"
-  - id: "neonatal_severe_hyperparathyroidism"
-    label: "Neonatal Severe Hyperparathyroidism (NSHPT)"
-    role: "subtype"
-    criteriaSummary: "Severe hypercalcemia beginning at birth with very high PTH,\
-      \ low CCCR, markedly hypercellular parathyroid glands, fractures, hypotonia,\
-      \ and respiratory distress caused by biallelic loss-of-function CASR mutations;\
-      \ requires urgent total parathyroidectomy."
-    keyParameters:
-    - "patient_age_years"
-    - "serum_calcium_mg_dl"
-    - "serum_pth_status"
-    - "urinary_calcium_cccr_status"
-    - "germline_gene_variant"
-    - "associated_syndromic_features"
-    codes:
-    - "wd:Q15321271"
-  - id: "familial_hypocalciuric_hypercalcemia"
-    label: "Familial Hypocalciuric Hypercalcemia (FHH1-FHH3)"
-    role: "differential_exclusion"
-    criteriaSummary: "Autosomal dominant FHH1 (CASR), FHH2 (GNA11; adjusted calcium\
-      \ usually <2.80 mmol/L), or FHH3 (AP2S1; more severe hypercalcemia, possible\
-      \ low BMD/osteomalacia/neurodevelopmental disorder) with lifelong hypercalcemia,\
-      \ mild hypermagnesemia, normal or mildly raised PTH, and low CCCR; parathyroidectomy\
-      \ is generally inadvisable."
-    keyParameters:
-    - "serum_calcium_mg_dl"
-    - "serum_adjusted_calcium_mmol_l"
-    - "serum_pth_status"
-    - "urinary_calcium_cccr_status"
-    - "serum_magnesium_status"
-    - "lifelong_hypercalcemia"
-    - "germline_gene_variant"
-    - "persistent_hypercalcemia_post_ptx"
-    codes:
-    - "wd:Q1395332"
-  - id: "autoimmune_hypocalciuric_hypercalcemia"
-    label: "Acquired Autoimmune Hypocalciuric Hypercalcemia (CaSR Autoantibodies)"
-    role: "differential_exclusion"
-    criteriaSummary: "Acquired nonfamilial hypercalcemia and hypocalciuria caused\
-      \ by CaSR autoantibodies, typically in patients with a personal or family history\
-      \ of autoimmune disease."
-    keyParameters:
-    - "casr_autoantibodies_positive"
-    - "urinary_calcium_cccr_status"
-    - "serum_calcium_mg_dl"
-    - "associated_syndromic_features"
-    - "family_history_phpt_or_endocrine_neoplasia"
-  - id: "parathyroid_carcinoma"
-    label: "Parathyroid Carcinoma"
-    role: "complication"
-    criteriaSummary: "Rare malignant parathyroid tumor (0.19%-2.1% of PHPT cohorts;\
-      \ ~15% in HPT-JT), suspected with extreme PTH elevations or rapidly growing\
-      \ parathyroid tumors; germline CDC73 mutations occur in 20%-30% of sporadic\
-      \ cases."
-    keyParameters:
-    - "serum_pth_status"
-    - "parathyroid_gland_involvement"
-    - "germline_gene_variant"
-    codes:
-    - "sctid:255037004"
-    - "wd:Q40301"
+    - "https://schema.org/MedicalStudy"
   triples_file: "primary-hyperparathyroidism-epidemiology-pathophysiology-genetics-d11982f907.triples.ypipe"
   rules_file: "primary-hyperparathyroidism-epidemiology-pathophysiology-genetics-d11982f907.rules.ypipe"
   applicability:
@@ -216,11 +73,9 @@ spec:
     supersedes: []
     supersededBy: ""
     effectiveFrom: "2022-01-01"
-    jurisdiction: "Global"
     softwareVersions: []
-    populationScope: "Patients with suspected or confirmed hypercalcemic primary hyperparathyroidism,\
-      \ hereditary PHPT syndromes, or familial hypocalciuric hypercalcemia across\
-      \ adult, pediatric, and neonatal populations."
+    populationScope: "Adults and children with suspected or confirmed primary hyperparathyroidism;\
+      \ global applicability with region-specific epidemiological context"
   citation:
     studyId: "pmid:36245271"
     pmid: "36245271"
@@ -230,14 +85,6 @@ spec:
     journal: "Journal of Bone and Mineral Research"
     year: 2022
     language: "en"
-    location:
-      country: "United States"
-      countryCode: "US"
-    institutions:
-    - name: "American Society for Bone and Mineral Research (ASBMR)"
-      type: "professional_society"
-      country: "United States"
-      countryCode: "US"
     authors:
     - name: "Salvatore Minisola"
     - name: "Andrew Arnold"
@@ -258,6 +105,142 @@ spec:
     attribution: "Salvatore Minisola, Andrew Arnold, Zhanna Belaya et al.. Epidemiology,\
       \ Pathophysiology, and Genetics of Primary Hyperparathyroidism. Journal of Bone\
       \ and Mineral Research (2022). DOI: 10.1002/jbmr.4665. License: CC-BY-4.0"
+    location:
+      placeName: "Rome"
+      region: "Lazio"
+      country: "Italy"
+      countryCode: "IT"
+    institutions:
+    - name: "Sapienza University of Rome"
+      type: "education"
+      ror: "https://ror.org/02be6w209"
+      placeName: "Rome"
+      region: "Lazio"
+      country: "Italy"
+      countryCode: "IT"
+    - name: "University of Connecticut"
+      type: "education"
+      ror: "https://ror.org/02der9h97"
+      placeName: "Storrs"
+      region: "Connecticut"
+      country: "United States"
+      countryCode: "US"
+    - name: "UConn Health"
+      type: "healthcare"
+      ror: "https://ror.org/02kzs4y22"
+      placeName: "Farmington"
+      region: "Connecticut"
+      country: "United States"
+      countryCode: "US"
+    - name: "Endocrinology Research Center"
+      type: "facility"
+      ror: "https://ror.org/003pa2681"
+      placeName: "Moscow"
+      region: "Moscow"
+      country: "Russia"
+      countryCode: "RU"
+    - name: "Mayo Clinic"
+      type: "healthcare"
+      ror: "https://ror.org/02qp3tb03"
+      placeName: "Rochester"
+      region: "Minnesota"
+      country: "United States"
+      countryCode: "US"
+    - name: "Churchill Hospital"
+      type: "healthcare"
+      ror: "https://ror.org/009vheq40"
+      placeName: "Oxford"
+      region: "England"
+      country: "United Kingdom"
+      countryCode: "GB"
+    - name: "University of Oxford"
+      type: "education"
+      ror: "https://ror.org/052gg0110"
+      placeName: "Oxford"
+      region: "England"
+      country: "United Kingdom"
+      countryCode: "GB"
+    - name: "Oxford Centre for Diabetes, Endocrinology and Metabolism"
+      type: "facility"
+      ror: "https://ror.org/03myafa32"
+      placeName: "Oxford"
+      region: "England"
+      country: "United Kingdom"
+      countryCode: "GB"
+    - name: "Technische Universität Dresden"
+      type: "education"
+      ror: "https://ror.org/042aqky30"
+      placeName: "Dresden"
+      region: "Saxony"
+      country: "Germany"
+      countryCode: "DE"
+    - name: "Yale University"
+      type: "education"
+      ror: "https://ror.org/03v76x132"
+      placeName: "New Haven"
+      region: "Connecticut"
+      country: "United States"
+      countryCode: "US"
+    - name: "Centre Hospitalier de l’Université de Montréal"
+      type: "healthcare"
+      ror: "https://ror.org/0410a8y51"
+      placeName: "Montreal"
+      region: "Quebec"
+      country: "Canada"
+      countryCode: "CA"
+    - name: "Tel Aviv University"
+      type: "education"
+      ror: "https://ror.org/04mhzgx49"
+      placeName: "Tel Aviv"
+      region: "Tel Aviv"
+      country: "Israel"
+      countryCode: "IL"
+    - name: "Università Campus Bio-Medico"
+      type: "education"
+      ror: "https://ror.org/04gqx4x78"
+      placeName: "Rome"
+      region: "Lazio"
+      country: "Italy"
+      countryCode: "IT"
+    - name: "Campus Bio Medico University Hospital"
+      type: "healthcare"
+      ror: "https://ror.org/04gqbd180"
+      placeName: "Rome"
+      region: "Lazio"
+      country: "Italy"
+      countryCode: "IT"
+    - name: "University Hospital of Geneva"
+      type: "healthcare"
+      ror: "https://ror.org/01m1pv723"
+      placeName: "Geneva"
+      region: "Geneva"
+      country: "Switzerland"
+      countryCode: "CH"
+    - name: "John Radcliffe Hospital"
+      type: "healthcare"
+      ror: "https://ror.org/0080acb59"
+      placeName: "Oxford"
+      region: "England"
+      country: "United Kingdom"
+      countryCode: "GB"
+    - name: "NIHR Oxford Biomedical Research Centre"
+      type: "government"
+      ror: "https://ror.org/00aps1a34"
+      placeName: "Oxford"
+      region: "England"
+      country: "United Kingdom"
+      countryCode: "GB"
+    - name: "Oxford University Hospitals NHS Trust"
+      type: "healthcare"
+      ror: "https://ror.org/03h2bh287"
+      placeName: "Oxford"
+      region: "England"
+      country: "United Kingdom"
+      countryCode: "GB"
+    - name: "American Society for Bone and Mineral Research (ASBMR)"
+      type: "professional_society"
+      country: "United States"
+      countryCode: "US"
     pmcid: "PMC10092691"
     openAlexWorkId: "W4289517894"
     canonicalStudyKey: "doi:10.1002/jbmr.4665"
@@ -267,812 +250,1086 @@ spec:
       pmcid: "PMC10092691"
       openAlexWorkId: "W4289517894"
       url: "https://pubmed.ncbi.nlm.nih.gov/36245271"
-      bibKey: "epidemiology pathophysiology and genetics of primary hyperparathyroidism|salvatore\
-        \ minisola|2022"
   sub_intents:
-  - name: "evaluate_phpt_presentation_and_severity"
-    description: "Evaluate hypercalcemic primary hyperparathyroidism biochemical severity,\
-      \ clinical presentation, and target-organ complications."
+  - name: "diagnose_primary_hyperparathyroidism"
+    description: "Evaluates concurrent hypercalcemia and non-suppressed PTH to establish\
+      \ or exclude PHPT, applying differential exclusions for FHH, secondary HPT,\
+      \ and drug confounders before confirming diagnosis."
     specializationOf: "reasoning_assess"
     keywords:
-    - "primary hyperparathyroidism"
+    - "diagnosis"
     - "hypercalcemia"
     - "PTH"
-    - "asymptomatic PHPT"
-    - "parathyroid storm"
+    - "workup"
+    - "biochemical criteria"
     requiredParameters:
-    - "serum_calcium_mg_dl"
-    - "serum_pth_status"
+    - "serum_calcium"
+    - "intact_pth"
     optionalParameters:
-    - "serum_adjusted_calcium_mmol_l"
-    - "serum_phosphate_status"
-    - "urinary_calcium_cccr_status"
-    - "clinical_symptoms"
-    - "vitamin_d_deficiency"
-    - "patient_age_years"
+    - "serum_phosphorus"
+    - "serum_25oh_vitamin_d"
+    - "serum_magnesium"
+    - "urinary_cccr"
     - "sex"
-    - "menopausal_status"
-  - name: "differentiate_phpt_vs_fhh"
-    description: "Differentiate sporadic primary hyperparathyroidism from familial\
-      \ hypocalciuric hypercalcemia (FHH1-FHH3) and acquired CaSR-autoantibody hypocalciuric\
-      \ hypercalcemia to prevent unnecessary parathyroidectomy."
+    - "current_medications"
+    - "family_history_phpt_or_endocrine_neoplasia"
+  - name: "assess_organ_involvement_and_severity"
+    description: "Stages skeletal, renal, and cardiovascular organ involvement using\
+      \ BMD T-scores, 24-hour urinary calcium, renal stone evidence, and eGFR to quantify\
+      \ disease severity and guide management intensity."
     specializationOf: "reasoning_assess"
     keywords:
-    - "FHH"
-    - "familial hypocalciuric hypercalcemia"
-    - "CCCR"
-    - "CaSR"
-    - "GNA11"
-    - "AP2S1"
-    - "autoantibodies"
+    - "bone density"
+    - "T-score"
+    - "nephrolithiasis"
+    - "renal stones"
+    - "eGFR"
+    - "organ damage"
+    - "severity"
+    cohort_condition:
+      confirmed_phpt: true
     triggerConditions:
-      clinical_diagnosis: "familial_hypocalciuric_hypercalcemia"
+      diagnostic_verdict: "phpt_confirmed"
     requiredParameters:
-    - "serum_calcium_mg_dl"
-    - "serum_pth_status"
-    - "urinary_calcium_cccr_status"
+    - "lowest_bmd_t_score"
     optionalParameters:
-    - "serum_adjusted_calcium_mmol_l"
-    - "serum_magnesium_status"
-    - "lifelong_hypercalcemia"
-    - "family_history_phpt_or_endocrine_neoplasia"
-    - "germline_gene_variant"
-    - "casr_autoantibodies_positive"
-    - "associated_syndromic_features"
-    - "persistent_hypercalcemia_post_ptx"
-    - "clinical_symptoms"
-  - name: "assess_hereditary_phpt_and_genetic_testing"
-    description: "Assess hereditary PHPT risk, classify syndromic (MEN1, MEN4, MEN2A,\
-      \ HPT-JT) or nonsyndromic (FIHP, NSHPT) etiologies, and determine germline DNA\
-      \ testing indications."
+    - "urinary_calcium_24h"
+    - "renal_stone_present"
+    - "nephrocalcinosis_present"
+    - "serum_calcium"
+  - name: "route_genetic_testing"
+    description: "Determines whether and which genetic panel (MEN1, RET, CDC73, CASR,\
+      \ GNA11, AP2S1, CDKN1B) to order based on age at onset, family history, multigland\
+      \ disease, parathyroid carcinoma, or syndromic features."
     specializationOf: "reasoning_assess"
     keywords:
     - "genetic testing"
     - "MEN1"
-    - "MEN2A"
-    - "MEN4"
-    - "HPT-JT"
-    - "FIHP"
-    - "NSHPT"
     - "CDC73"
     - "RET"
     - "CASR"
-    triggerConditions:
-      genetic_testing_indicated: true
+    - "germline"
+    - "panel"
+    - "familial"
     requiredParameters:
-    - "patient_age_years"
+    - "age_at_diagnosis_years"
     optionalParameters:
     - "family_history_phpt_or_endocrine_neoplasia"
-    - "parathyroid_gland_involvement"
-    - "associated_syndromic_features"
-    - "germline_gene_variant"
-    - "serum_calcium_mg_dl"
-    - "serum_pth_status"
-    - "urinary_calcium_cccr_status"
-    - "persistent_hypercalcemia_post_ptx"
-  - name: "guide_surgical_and_surveillance_management"
-    description: "Provide etiology-specific parathyroidectomy strategy, cascade family\
-      \ genetic testing, and long-term surveillance guidance based on germline mutation\
-      \ status and pathology."
-    specializationOf: "procedural_recipe"
+    - "multigland_disease"
+    - "parathyroid_carcinoma_present"
+    - "ossifying_fibroma_jaw_present"
+    - "medullary_thyroid_carcinoma_present"
+    - "pheochromocytoma_present"
+    - "neonatal_onset"
+    - "consanguinity_present"
+  - name: "exclude_familial_hypocalciuric_hypercalcemia"
+    description: "Applies CCCR threshold, serum magnesium, and genetic testing to\
+      \ differentiate FHH from PHPT, preventing inappropriate parathyroidectomy in\
+      \ FHH patients whose CaSR defect affects all glands."
+    specializationOf: "reasoning_assess"
+    keywords:
+    - "FHH"
+    - "CCCR"
+    - "hypocalciuria"
+    - "CASR"
+    - "GNA11"
+    - "AP2S1"
+    - "differential diagnosis"
+    requiredParameters:
+    - "urinary_cccr"
+    - "serum_calcium"
+    optionalParameters:
+    - "serum_magnesium"
+    - "intact_pth"
+    - "urinary_calcium_24h"
+  - name: "route_surgical_vs_medical_management"
+    description: "Routes patients to parathyroidectomy versus observation or pharmacotherapy\
+      \ based on symptom status, calcium severity, BMD, renal involvement, age, and\
+      \ surgical candidacy, excluding FHH from surgical pathways."
+    specializationOf: "action_directive"
     keywords:
     - "parathyroidectomy"
-    - "surgical management"
-    - "thymectomy"
-    - "bilateral exploration"
-    - "cascade testing"
-    - "surveillance"
+    - "surgery"
+    - "observation"
+    - "medical management"
+    - "surgical indication"
+    triggerConditions:
+      management_pathway: "medical_management_pheo_first"
     requiredParameters:
-    - "germline_gene_variant"
+    - "serum_calcium"
+    - "lowest_bmd_t_score"
     optionalParameters:
-    - "parathyroid_gland_involvement"
-    - "associated_syndromic_features"
-    - "patient_age_years"
-    - "serum_calcium_mg_dl"
-    - "urinary_calcium_cccr_status"
-    - "persistent_hypercalcemia_post_ptx"
+    - "symptomatic_status"
+    - "renal_stone_present"
+    - "nephrocalcinosis_present"
+    - "imaging_localization"
+  - name: "monitor_post_parathyroidectomy_cure_and_recurrence"
+    description: "Applies biphasic post-surgical monitoring: early cure assessment\
+      \ (3–6 months) for persistent hypercalcemia, then long-term surveillance (annually)\
+      \ for recurrence, with genotype-specific recurrence risk stratification for\
+      \ MEN1 and HPT-JT."
+    specializationOf: "reasoning_assess"
+    keywords:
+    - "post-operative"
+    - "cure"
+    - "recurrence"
+    - "persistent hypercalcemia"
+    - "surveillance"
+    - "follow-up"
+    cohort_condition:
+      post_parathyroidectomy: true
+    triggerConditions:
+      management_pathway: "sex_neutral_surgical_routing"
+    requiredParameters:
+    - "serum_calcium"
+    - "intact_pth"
+    optionalParameters:
+    - "men1_genotype_confirmed"
+    - "cdc73_genotype_confirmed"
+    - "subtotal_parathyroidectomy_performed"
+  requiredCapabilities:
+  - capability: "biochemical_diagnosis_engine"
+    description: "Evaluates concurrent serum calcium and intact PTH against PHPT diagnostic\
+      \ thresholds, applies FHH exclusion logic (CCCR, magnesium, genetic status),\
+      \ and flags secondary HPT or drug confounders as blocking exclusions before\
+      \ confirming primary diagnosis."
+  - capability: "organ_involvement_stager"
+    description: "Integrates BMD T-scores, 24-hour urinary calcium, renal imaging\
+      \ findings, and eGFR to produce a structured organ-damage severity profile across\
+      \ skeletal, renal, and cardiovascular domains."
+  - capability: "genetic_panel_router"
+    description: "Maps clinical indicators (age at onset, family history, multigland\
+      \ disease, parathyroid carcinoma, syndromic features, consanguinity) to appropriate\
+      \ germline genetic testing panels (MEN1, RET, CDC73, CASR, GNA11, AP2S1, CDKN1B)\
+      \ and generates actionable genetic_testing_recommendation output."
+  - capability: "surgical_routing_engine"
+    description: "Applies surgical indication criteria (symptomatic disease, calcium\
+      \ >1 mg/dL above upper limit, BMD T-score ≤−2.5, eGFR <60, nephrolithiasis,\
+      \ age <50) versus observation thresholds, excludes FHH from surgical pathways,\
+      \ and produces management_pathway and therapy_recommendation outputs."
+  - capability: "postoperative_surveillance_monitor"
+    description: "Tracks biphasic post-parathyroidectomy timelines (early cure at\
+      \ 3–6 months, long-term annual surveillance), classifies cure/persistent/recurrent\
+      \ status, and stratifies recurrence risk by genotype (MEN1, CDC73) and surgical\
+      \ extent to trigger genotype-appropriate surveillance protocols."
+  - capability: "fhh_differentiation_module"
+    description: "Computes CCCR, integrates serum magnesium and genetic mutation status\
+      \ (CASR, GNA11, AP2S1) to differentiate FHH from PHPT, and emits clinical_exclusion_alert\
+      \ blocking surgical routing when FHH is confirmed or strongly suspected."
   parameters:
-    serum_calcium_mg_dl:
+    serum_calcium:
       type: "number"
       unit: "mg/dL"
-      description: "Total or albumin-adjusted serum calcium concentration in mg/dL\
-        \ (normal ~8.4-10.2 mg/dL; mild hypercalcemia <11.0 mg/dL; moderate-to-severe\
-        \ >=11.0 mg/dL). Example: 10.8 mg/dL."
+      description: "Total serum calcium concentration measured at presentation or\
+        \ during surveillance; corrected for albumin if needed. Central biomarker\
+        \ for PHPT screening."
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
-        codes:
-        - "mesh:D002118"
       synonyms:
-      - "serum calcium"
       - "total calcium"
-      - "corrected calcium"
-      - "albumin-adjusted calcium"
-      - "calcium"
       - "serum Ca"
-      - "Ca mg/dL"
-      multiValued: false
-      rangeArchetype: "quantitative_boundary"
-      dimension: "concentration"
+      - "corrected calcium"
+      - "albumin-corrected calcium"
+      - "total_serum_calcium"
+      - "calcium_serum"
+      - "Ca++"
+      - "calcium level"
       ranges:
-        hypocalcemic:
+        hypocalcemia:
         - 0.0
-        - 8.4
+        - 8.5
         normal:
-        - 8.4
+        - 8.5
         - 10.2
         mild_hypercalcemia:
         - 10.2
         - 11.0
-        moderate_to_severe_hypercalcemia:
+        moderate_hypercalcemia:
         - 11.0
+        - 12.0
+        severe_hypercalcemia:
+        - 12.0
+        - 14.0
+        hypercalcemic_crisis:
+        - 14.0
         - 25.0
-    serum_adjusted_calcium_mmol_l:
+      rangeArchetype: "quantitative_boundary"
+      dimension: "dimension:concentration"
+      enum:
+        hypocalcemia:
+          description: "hypocalcemia"
+        normal:
+          description: "normal"
+        mild_hypercalcemia:
+          description: "mild hypercalcemia"
+        moderate_hypercalcemia:
+          description: "moderate hypercalcemia"
+        severe_hypercalcemia:
+          description: "severe hypercalcemia"
+        hypercalcemic_crisis:
+          description: "hypercalcemic crisis"
+    intact_pth:
       type: "number"
-      unit: "mmol/L"
-      description: "Serum albumin-adjusted calcium concentration in mmol/L (normal\
-        \ range 2.10-2.55 mmol/L; mild PHPT <2.75 mmol/L; FHH2 usually <2.80 mmol/L).\
-        \ Example: 2.68 mmol/L."
+      unit: "pg/mL"
+      description: "Serum intact parathyroid hormone concentration; in PHPT typically\
+        \ inappropriately normal or elevated in the presence of hypercalcemia."
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
-      - "adjusted calcium"
-      - "adjusted calcium mmol/L"
-      - "albumin-adjusted calcium mmol/L"
-      - "serum calcium mmol/L"
-      - "Ca mmol/L"
-      multiValued: false
-      rangeArchetype: "quantitative_boundary"
-      dimension: "concentration"
-      ranges:
-        hypocalcemic:
-        - 0.0
-        - 2.1
-        normal:
-        - 2.1
-        - 2.55
-        mild_hypercalcemia:
-        - 2.55
-        - 2.75
-        borderline_fhh2_range:
-        - 2.75
-        - 2.8
-        moderate_to_severe_hypercalcemia:
-        - 2.8
-        - 6.0
-    serum_pth_status:
-      type: "string"
-      description: "Qualitative serum intact parathyroid hormone (PTH) level relative\
-        \ to the reference range. Example: mildly_elevated."
-      grounding:
-        schemaOrg: "https://schema.org/PropertyValue"
-        codes:
-        - "mesh:D010281"
-        - "wd:Q202476"
-      synonyms:
-      - "PTH level"
+      - "PTH"
+      - "iPTH"
+      - "parathyroid hormone"
+      - "intact parathyroid hormone"
+      - "parathyroid_hormone"
+      - "intact_parathyroid_hormone"
+      - "serum PTH"
       - "intact PTH"
-      - "parathyroid hormone status"
-      multiValued: false
+      ranges:
+        suppressed:
+        - 0.0
+        - 15.0
+        normal:
+        - 15.0
+        - 65.0
+        elevated:
+        - 65.0
+        - 200.0
+        markedly_elevated:
+        - 200.0
+        - 1000.0
+        extreme_elevation_suspect_carcinoma:
+        - 1000.0
+        - 5000.0
+      rangeArchetype: "quantitative_boundary"
+      dimension: "dimension:concentration"
       enum:
         suppressed:
-          description: "Suppressed below reference range (non-PTH-mediated hypercalcemia)."
-          synonyms:
-          - "low PTH"
-          - "suppressed PTH"
-        inappropriately_normal:
-          description: "Within reference range despite hypercalcemia (typical of FHH\
-            \ or mild PHPT)."
-          synonyms:
-          - "inappropriately normal PTH"
-          - "normal PTH"
-          - "unsuppressed PTH"
-        mildly_elevated:
-          description: "Mildly to moderately above upper limit of normal (typical\
-            \ of sporadic PHPT or FHH)."
-          synonyms:
-          - "mildly elevated PTH"
-          - "mildly raised PTH"
-          - "moderately elevated PTH"
-          - "elevated PTH"
+          description: "suppressed"
+        normal:
+          description: "normal"
+        elevated:
+          description: "elevated"
         markedly_elevated:
-          description: "Markedly elevated above reference range (severe PHPT or NSHPT)."
-          synonyms:
-          - "markedly elevated PTH"
-          - "very high PTH"
-          - "markedly raised PTH"
-        extremely_elevated:
-          description: "Extreme PTH elevation raising suspicion for parathyroid carcinoma."
-          synonyms:
-          - "extremely elevated PTH"
-          - "extreme PTH elevation"
-          - "carcinoma-range PTH"
-    urinary_calcium_cccr_status:
-      type: "string"
-      description: "Urinary calcium excretion or calcium-to-creatinine clearance ratio\
-        \ (CCCR) category. Example: low."
-      grounding:
-        schemaOrg: "https://schema.org/PropertyValue"
-      synonyms:
-      - "CCCR"
-      - "calcium to creatinine clearance ratio"
-      - "24-hour urinary calcium"
-      - "urinary calcium excretion"
-      multiValued: false
-      enum:
-        low:
-          description: "Low urinary calcium excretion / low CCCR (characteristic of\
-            \ FHH, NSHPT, or CaSR autoantibodies)."
-          synonyms:
-          - "hypocalciuria"
-          - "low CCCR"
-          - "low urinary calcium"
-          - "CCCR < 0.01"
-        normal:
-          description: "Normal urinary calcium excretion / normal CCCR (can occur\
-            \ in FHH2 or mild PHPT)."
-          synonyms:
-          - "normocalciuria"
-          - "normal CCCR"
-          - "normal urinary calcium"
-        elevated:
-          description: "Elevated 24-hour urinary calcium excretion / hypercalciuria\
-            \ (typical of PHPT, CASR-associated PHPT, or primary renal calcium leak)."
-          synonyms:
-          - "hypercalciuria"
-          - "high CCCR"
-          - "elevated urinary calcium"
-          - "CCCR > 0.02"
-    serum_magnesium_status:
-      type: "string"
-      description: "Serum magnesium category; mild hypermagnesemia is often present\
-        \ in FHH. Example: mildly_elevated."
-      grounding:
-        schemaOrg: "https://schema.org/PropertyValue"
-      synonyms:
-      - "serum Mg"
-      - "magnesium level"
-      multiValued: false
-      enum:
-        low:
-          description: "Below reference range."
-          synonyms:
-          - "hypomagnesemia"
-        normal:
-          description: "Within normal reference range."
-          synonyms:
-          - "normomagnesemia"
-        mildly_elevated:
-          description: "Mildly elevated above reference range (often seen in FHH)."
-          synonyms:
-          - "mild hypermagnesemia"
-          - "increased serum Mg"
-    serum_phosphate_status:
-      type: "string"
-      description: "Serum inorganic phosphate category; low-normal values are common\
-        \ in PHPT while frank hypophosphatemia is uncommon. Example: low_normal."
-      grounding:
-        schemaOrg: "https://schema.org/PropertyValue"
-      synonyms:
-      - "serum phosphorus"
-      - "inorganic phosphate"
-      multiValued: false
-      enum:
-        hypophosphatemic:
-          description: "Frank hypophosphatemia below reference range."
-          synonyms:
-          - "low phosphate"
-          - "hypophosphatemia"
-        low_normal:
-          description: "Lower end of normal reference range (commonly seen in PHPT)."
-          synonyms:
-          - "low-normal phosphorus"
-        normal:
-          description: "Within normal reference range."
-          synonyms:
-          - "normal phosphorus"
-        elevated:
-          description: "Above normal reference range."
-          synonyms:
-          - "hyperphosphatemia"
-    patient_age_years:
+          description: "markedly elevated"
+        extreme_elevation_suspect_carcinoma:
+          description: "extreme elevation suspect carcinoma"
+    serum_phosphorus:
       type: "number"
-      unit: "years"
-      description: "Patient age in years; key cutoffs include neonatal onset (<1y\
-        \ for NSHPT), pediatric (<19y), young adult genetic testing threshold (<35y),\
-        \ sex-ratio shift (45y), postmenopausal surge (>=50y), and peak prevalence\
-        \ (70-79y). Example: 32."
+      unit: "mg/dL"
+      description: "Serum inorganic phosphate concentration; typically low-normal\
+        \ in PHPT due to PTH-mediated renal phosphate wasting."
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
-      - "age"
-      - "patient age"
-      - "age at presentation"
-      - "age in years"
-      - "year-old"
-      - "years old"
-      multiValued: false
-      rangeArchetype: "quantitative_boundary"
-      dimension: "time"
+      - "phosphate"
+      - "serum PO4"
+      - "inorganic phosphate"
+      - "serum_inorganic_phosphate"
+      - "serum_phosphate"
+      - "serum phosphate"
+      - "inorganic phosphorus"
+      - "serum phosphorus"
       ranges:
-        neonate_infant:
+        hypophosphatemia:
+        - 0.0
+        - 2.5
+        normal:
+        - 2.5
+        - 4.5
+        hyperphosphatemia:
+        - 4.5
+        - 20.0
+      rangeArchetype: "quantitative_boundary"
+      dimension: "dimension:concentration"
+      enum:
+        hypophosphatemia:
+          description: "hypophosphatemia"
+        normal:
+          description: "normal"
+        hyperphosphatemia:
+          description: "hyperphosphatemia"
+    serum_25oh_vitamin_d:
+      type: "number"
+      unit: "ng/mL"
+      description: "Serum 25-hydroxyvitamin D concentration; deficiency (<20 ng/mL)\
+        \ is frequent in PHPT and can exacerbate skeletal disease."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalTest"
+      synonyms:
+      - "25-OH vitamin D"
+      - "calcifediol"
+      - "vitamin D status"
+      - "calcitriol_level"
+      - "vitamin_d_level"
+      - "25_hydroxy_vitamin_d"
+      - "serum 25oh vitamin d"
+      ranges:
+        deficient:
+        - 0.0
+        - 20.0
+        insufficient:
+        - 20.0
+        - 30.0
+        sufficient:
+        - 30.0
+        - 100.0
+      rangeArchetype: "quantitative_boundary"
+      dimension: "dimension:concentration"
+      enum:
+        deficient:
+          description: "deficient"
+        insufficient:
+          description: "insufficient"
+        sufficient:
+          description: "sufficient"
+    serum_magnesium:
+      type: "number"
+      unit: "mg/dL"
+      description: "Serum magnesium; often mildly elevated in FHH (hypermagnesemia),\
+        \ helping differentiate from PHPT."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalTest"
+      synonyms:
+      - "Mg"
+      - "magnesium"
+      - "serum Mg"
+      - "serum magnesium"
+      - "hypermagnesemia"
+      ranges:
+        hypomagnesemia:
+        - 0.0
+        - 1.7
+        normal:
+        - 1.7
+        - 2.4
+        hypermagnesemia:
+        - 2.4
+        - 10.0
+      rangeArchetype: "quantitative_boundary"
+      dimension: "dimension:concentration"
+      enum:
+        hypomagnesemia:
+          description: "hypomagnesemia"
+        normal:
+          description: "normal"
+        hypermagnesemia:
+          description: "hypermagnesemia"
+    serum_creatinine:
+      type: "number"
+      unit: "mg/dL"
+      description: "Serum creatinine concentration used as a component of the calcium-to-creatinine\
+        \ clearance ratio (CCCR) calculation for differentiating PHPT from FHH."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalTest"
+      synonyms:
+      - "creatinine"
+      - "serum creatinine level"
+      - "serum_creatinine_level"
+      - "creat"
+      ranges:
+        low:
+        - 0.0
+        - 0.7
+        normal:
+        - 0.7
+        - 1.3
+        elevated:
+        - 1.3
+        - 20.0
+      rangeArchetype: "quantitative_boundary"
+      dimension: "dimension:concentration"
+      enum:
+        low:
+          description: "low"
+        normal:
+          description: "normal"
+        elevated:
+          description: "elevated"
+    urinary_creatinine:
+      type: "number"
+      unit: "mg/day"
+      description: "24-hour urinary creatinine excretion used as a denominator component\
+        \ in the calcium-to-creatinine clearance ratio (CCCR) calculation for FHH\
+        \ differentiation."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalTest"
+      synonyms:
+      - "urine creatinine"
+      - "24h urine creatinine"
+      - "urinary creatinine excretion"
+      - "24-hour urinary creatinine"
+      - "urinary_creatinine_excretion"
+      ranges:
+        low:
+        - 0.0
+        - 500.0
+        normal:
+        - 500.0
+        - 2500.0
+        elevated:
+        - 2500.0
+        - 10000.0
+      rangeArchetype: "quantitative_boundary"
+      enum:
+        low:
+          description: "low"
+        normal:
+          description: "normal"
+        elevated:
+          description: "elevated"
+    urinary_cccr:
+      type: "number"
+      unit: "%"
+      description: "Calcium-to-creatinine clearance ratio (CCCR); values <0.01 (1%)\
+        \ suggest FHH, while >0.02 favors PHPT; intermediate values require genetic\
+        \ confirmation."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalTest"
+      synonyms:
+      - "CCCR"
+      - "calcium creatinine clearance ratio"
+      - "calcium:creatinine clearance ratio"
+      - "calcium_creatinine_clearance_ratio"
+      - "calcium_to_creatinine_clearance_ratio"
+      - "calcium-creatinine clearance ratio"
+      - "urinary cccr"
+      - "calcium-to-creatinine clearance ratio"
+      formula: "(urinary_calcium_24h × serum_creatinine) / (serum_calcium × urinary_creatinine)\
+        \ × 100"
+      ranges:
+        fhh_suggestive:
         - 0.0
         - 1.0
-        child_adolescent:
+        intermediate:
         - 1.0
-        - 19.0
-        young_adult:
-        - 19.0
+        - 2.0
+        phpt_favoring:
+        - 2.0
+        - 100.0
+      rangeArchetype: "ratio_fraction"
+      dimension: "dimension:ratio"
+      enum:
+        fhh_suggestive:
+          description: "fhh suggestive"
+        intermediate:
+          description: "intermediate"
+        phpt_favoring:
+          description: "phpt favoring"
+    urinary_calcium_24h:
+      type: "number"
+      unit: "mg/day"
+      description: "24-hour urinary calcium excretion; at steady state reflects daily\
+        \ net intestinal calcium absorption plus net bone resorption. Elevated levels\
+        \ increase nephrolithiasis risk in PHPT."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalTest"
+      synonyms:
+      - "24h urine calcium"
+      - "urinary calcium excretion"
+      - "24-hour urinary calcium"
+      - "24h_urinary_calcium"
+      - "daily_urinary_calcium_excretion"
+      - "24-hour urine calcium"
+      - "urinary calcium 24h"
+      ranges:
+        very_low:
+        - 0.0
+        - 100.0
+        low_normal:
+        - 100.0
+        - 200.0
+        normal_male_upper:
+        - 200.0
+        - 300.0
+        elevated:
+        - 300.0
+        - 400.0
+        markedly_elevated:
+        - 400.0
+        - 1000.0
+      rangeArchetype: "cumulative_integral"
+      enum:
+        very_low:
+          description: "very low"
+        low_normal:
+          description: "low normal"
+        normal_male_upper:
+          description: "normal male upper"
+        elevated:
+          description: "elevated"
+        markedly_elevated:
+          description: "markedly elevated"
+    lowest_bmd_t_score:
+      type: "number"
+      unit: "standard deviations"
+      description: "Lowest T-score across measured skeletal sites (lumbar spine, hip,\
+        \ distal radius); ≤−2.5 defines osteoporosis."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalTest"
+      synonyms:
+      - "T-score"
+      - "bone mineral density T-score"
+      - "BMD T-score"
+      - "lowest T-score"
+      - "bmd_t_score"
+      - "bone_density_t_score"
+      - "lowest bmd t score"
+      - "lowest t-score across measured skeletal sites"
+      ranges:
+        osteoporosis:
+        - -10.0
+        - -2.5
+        osteopenia:
+        - -2.5
+        - -1.0
+        normal:
+        - -1.0
+        - 10.0
+      rangeArchetype: "quantitative_boundary"
+      enum:
+        osteoporosis:
+          description: "osteoporosis"
+        osteopenia:
+          description: "osteopenia"
+        normal:
+          description: "normal"
+    age_at_diagnosis_years:
+      type: "number"
+      unit: "years"
+      description: "Patient age at time of PHPT diagnosis; younger age (<35 years)\
+        \ triggers genetic testing consideration per guideline recommendations."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalCondition"
+      synonyms:
+      - "age"
+      - "diagnostic age"
+      - "age at presentation"
+      - "age at diagnosis"
+      - "diagnostic_age"
+      - "age_of_onset"
+      - "age_of_onset_years"
+      - "age at diagnosis years"
+      ranges:
+        young_onset:
+        - 0.0
         - 35.0
-        adult_under_45:
+        early_adult:
         - 35.0
         - 45.0
         middle_aged:
         - 45.0
-        - 70.0
-        older_adult_70_plus:
-        - 70.0
+        - 65.0
+        elderly:
+        - 65.0
         - 120.0
+      rangeArchetype: "quantitative_boundary"
+      dimension: "dimension:time"
+      enum:
+        young_onset:
+          description: "young onset"
+        early_adult:
+          description: "early adult"
+        middle_aged:
+          description: "middle aged"
+        elderly:
+          description: "elderly"
     sex:
       type: "string"
-      description: "Biological sex of the patient for epidemiological risk stratification.\
-        \ Example: female."
+      description: "Patient biological sex; PHPT is threefold to fivefold more common\
+        \ in postmenopausal women."
       grounding:
         schemaOrg: "https://schema.org/PropertyValue"
       synonyms:
       - "gender"
       - "biological sex"
-      multiValued: false
+      - "biological_sex"
       enum:
-        female:
-          description: "Female patient (3- to 5-fold higher PHPT incidence after menopause)."
-          synonyms:
-          - "woman"
-          - "F"
         male:
-          description: "Male patient."
+          description: "Male"
           synonyms:
-          - "man"
-          - "M"
-    menopausal_status:
+          - "male"
+        female:
+          description: "Female"
+          synonyms:
+          - "female"
+    symptomatic_status:
       type: "string"
-      description: "Menopausal status in female patients; estrogen deficiency sensitizes\
-        \ bone to excess PTH and coincides with increased PHPT incidence. Example:\
-        \ postmenopausal."
-      grounding:
-        schemaOrg: "https://schema.org/PropertyValue"
-      synonyms:
-      - "menopause status"
-      multiValued: false
-      enum:
-        premenopausal:
-          description: "Premenopausal female."
-          synonyms:
-          - "pre-menopausal"
-        perimenopausal:
-          description: "Perimenopausal female."
-          synonyms:
-          - "peri-menopausal"
-        postmenopausal:
-          description: "Postmenopausal female."
-          synonyms:
-          - "post-menopausal"
-        not_applicable:
-          description: "Not applicable (male or pediatric patient)."
-          synonyms:
-          - "N/A"
-    family_history_phpt_or_endocrine_neoplasia:
-      type: "boolean"
-      description: "Whether the patient has a family history of PHPT, hypercalcemia,\
-        \ MEN1/2A/4, HPT-JT, or parathyroid carcinoma. Example: true."
-      grounding:
-        schemaOrg: "https://schema.org/PropertyValue"
-      synonyms:
-      - "family history"
-      - "family history of PHPT"
-      - "family history of hyperparathyroidism"
-      - "family history of hypercalcemia"
-      - "family history of MEN1"
-      - "family history of MEN2A"
-      - "family history of endocrine neoplasia"
-      - "familial hypercalcemia"
-      - "kindred history"
-      multiValued: false
-    parathyroid_gland_involvement:
-      type: "string"
-      description: "Parathyroid gland pathology or imaging/surgical involvement pattern.\
-        \ Example: multigland_disease."
-      grounding:
-        schemaOrg: "https://schema.org/PropertyValue"
-      synonyms:
-      - "parathyroid pathology"
-      - "gland involvement"
-      multiValued: false
-      enum:
-        single_adenoma:
-          description: "Single benign parathyroid adenoma."
-          synonyms:
-          - "solitary adenoma"
-        multigland_disease:
-          description: "Multigland parathyroid hyperplasia or asynchronous multigland\
-            \ tumors (characteristic of MEN1, MEN4, MEN2A, HPT-JT, NSHPT)."
-          synonyms:
-          - "multigland parathyroid disease"
-          - "multigland disease"
-          - "multigland hyperplasia"
-          - "multiple adenomas"
-        atypical_adenoma:
-          description: "Atypical parathyroid adenoma (increased risk in HPT-JT)."
-          synonyms:
-          - "atypical parathyroid tumor"
-          - "atypical parathyroid adenoma"
-          - "atypical adenoma"
-        parathyroid_carcinoma:
-          description: "Confirmed or strongly suspected malignant parathyroid carcinoma."
-          synonyms:
-          - "parathyroid carcinoma"
-          - "parathyroid cancer"
-          - "parathyroid malignancy"
-        normal_or_mildly_hypercellular:
-          description: "Normal or mildly hypercellular parathyroid glands (characteristic\
-            \ of FHH)."
-          synonyms:
-          - "normal glands"
-          - "mildly hypercellular glands"
-        unknown:
-          description: "Parathyroid gland pathology not yet determined."
-          synonyms:
-          - "not assessed"
-    associated_syndromic_features:
-      type: "string"
-      description: "Associated syndromic tumors, neonatal manifestations, or autoimmune\
-        \ history indicating specific hereditary or acquired hyperparathyroidism etiologies.\
-        \ Example: [\"enteropancreatic_net\", \"pituitary_tumor\"]."
-      grounding:
-        schemaOrg: "https://schema.org/PropertyValue"
-      synonyms:
-      - "syndromic manifestations"
-      - "endocrine tumors"
-      multiValued: true
-      enum:
-        none:
-          description: "No associated syndromic or autoimmune features."
-          synonyms:
-          - "isolated PHPT"
-        enteropancreatic_net:
-          description: "Enteropancreatic neuroendocrine tumor (e.g., Zollinger-Ellison\
-            \ syndrome; MEN1/MEN4)."
-          synonyms:
-          - "pancreatic NET"
-          - "Zollinger-Ellison syndrome"
-        pituitary_tumor:
-          description: "Anterior pituitary tumor (MEN1/MEN4)."
-          synonyms:
-          - "pituitary adenoma"
-        adrenocortical_tumor:
-          description: "Adrenocortical tumor (MEN1/MEN4)."
-          synonyms:
-          - "adrenal tumor"
-        bronchial_or_thymic_carcinoid:
-          description: "Bronchial or thymic carcinoid tumor (MEN1/MEN4)."
-          synonyms:
-          - "thymic carcinoid"
-          - "bronchial carcinoid"
-        medullary_thyroid_carcinoma:
-          description: "Medullary thyroid carcinoma (MEN2A)."
-          synonyms:
-          - "MTC"
-        pheochromocytoma_or_paraganglioma:
-          description: "Pheochromocytoma or paraganglioma (MEN2A or MAX syndrome)."
-          synonyms:
-          - "pheochromocytoma"
-          - "paraganglioma"
-        jaw_ossifying_fibroma:
-          description: "Benign ossifying fibroma of the mandible or maxilla (HPT-JT)."
-          synonyms:
-          - "jaw ossifying fibroma"
-          - "mandibular ossifying fibroma"
-          - "maxillary ossifying fibroma"
-          - "jaw tumor"
-          - "ossifying fibroma"
-        renal_cysts_or_tumors:
-          description: "Benign or malignant renal cysts or tumors (HPT-JT)."
-          synonyms:
-          - "renal cysts"
-          - "kidney tumor"
-        uterine_tumors:
-          description: "Benign or malignant uterine tumors (HPT-JT)."
-          synonyms:
-          - "uterine fibroids or malignancy"
-        autoimmune_disease_history:
-          description: "Personal or family history of autoimmune disease (raises suspicion\
-            \ for CaSR autoantibodies)."
-          synonyms:
-          - "autoimmune history"
-          - "personal history of autoimmune disease"
-          - "autoimmune disease"
-        neonatal_fractures_or_respiratory_distress:
-          description: "Neonatal fractures, hypotonia, bone demineralization, or respiratory\
-            \ distress (NSHPT)."
-          synonyms:
-          - "rib fractures"
-          - "neonatal fractures"
-          - "respiratory distress"
-          - "neonatal bone demineralization"
-          - "neonatal respiratory distress"
-    germline_gene_variant:
-      type: "string"
-      description: "Result of germline DNA testing for hyperparathyroidism-associated\
-        \ genes. Example: cdc73."
-      grounding:
-        schemaOrg: "https://schema.org/PropertyValue"
-      synonyms:
-      - "genetic test result"
-      - "germline mutation"
-      - "DNA testing result"
-      multiValued: false
-      enum:
-        not_tested:
-          description: "Genetic testing has not yet been performed."
-          synonyms:
-          - "untested"
-        none_detected:
-          description: "No pathogenic germline mutation detected on tested panel (does\
-            \ not fully exclude genetic disorder)."
-          synonyms:
-          - "mutation negative"
-        variant_of_unknown_significance:
-          description: "Variant of unknown significance (VUS) requiring phenotyping\
-            \ and family testing."
-          synonyms:
-          - "VUS"
-        men1:
-          description: "Heterozygous inactivating germline MEN1 mutation (menin)."
-          synonyms:
-          - "MEN1 mutation"
-        cdkn1b:
-          description: "Germline CDKN1B mutation (p27; MEN4)."
-          synonyms:
-          - "CDKN1B mutation"
-        cdkn1a_2b_2c:
-          description: "Missense variant in CDKN1A, CDKN2B, or CDKN2C (rare MEN1 phenotype)."
-          synonyms:
-          - "CDKI variant"
-        ret:
-          description: "Gain-of-function germline RET proto-oncogene mutation (MEN2A)."
-          synonyms:
-          - "RET mutation"
-        cdc73:
-          description: "Heterozygous inactivating germline CDC73 (HRPT2) mutation\
-            \ (parafibromin; HPT-JT, FIHP, or sporadic parathyroid carcinoma)."
-          synonyms:
-          - "CDC73 mutation"
-          - "HRPT2 mutation"
-        casr_heterozygous:
-          description: "Heterozygous loss-of-function germline CASR mutation (FHH1,\
-            \ rare adult PHPT, or transient neonatal HPT)."
-          synonyms:
-          - "heterozygous CASR mutation"
-        casr_biallelic:
-          description: "Biallelic (homozygous or compound heterozygous) loss-of-function\
-            \ germline CASR mutations (NSHPT)."
-          synonyms:
-          - "homozygous CASR mutation"
-          - "biallelic CASR"
-        gna11:
-          description: "Heterozygous loss-of-function germline GNA11 mutation (FHH2)."
-          synonyms:
-          - "GNA11 mutation"
-        ap2s1:
-          description: "Heterozygous loss-of-function germline AP2S1 mutation (FHH3)."
-          synonyms:
-          - "AP2S1 mutation"
-        gcm2_candidate:
-          description: "Candidate GCM2 variant of uncertain penetrance (FIHP/PHPT\
-            \ modifier candidate)."
-          synonyms:
-          - "GCM2 variant"
-        max:
-          description: "Germline MAX tumor suppressor mutation (familial pheochromocytoma/paraganglioma\
-            \ with rare PHPT)."
-          synonyms:
-          - "MAX mutation"
-        slc12a1:
-          description: "Germline SLC12A1 mutation (rare pediatric/neonatal biochemical\
-            \ PHPT)."
-          synonyms:
-          - "SLC12A1 mutation"
-    casr_autoantibodies_positive:
-      type: "boolean"
-      description: "Whether anti-CaSR autoantibodies are detected in serum. Example:\
-        \ false."
-      grounding:
-        schemaOrg: "https://schema.org/PropertyValue"
-      synonyms:
-      - "CaSR antibodies"
-      - "anti-CaSR autoantibodies"
-      multiValued: false
-    clinical_symptoms:
-      type: "string"
-      description: "Clinical symptoms and target-organ complications present at evaluation.\
-        \ Example: [\"nephrolithiasis_or_nephrocalcinosis\", \"osteoporosis_or_fracture\"\
-        ]."
+      description: "Clinical symptom classification at presentation; asymptomatic\
+        \ PHPT is increasingly common with screening, while symptomatic disease involves\
+        \ renal stones, fractures, or hypercalcemic crisis."
       grounding:
         schemaOrg: "https://schema.org/MedicalSignOrSymptom"
       synonyms:
-      - "clinical manifestations"
-      - "target organ complications"
-      multiValued: true
+      - "symptom status"
+      - "clinical presentation"
+      - "symptomatic vs asymptomatic"
+      - "presentation_type"
+      - "clinical_presentation"
+      - "clinical_presentation_category"
+      - "symptomatic status"
       enum:
         asymptomatic:
-          description: "No overt hypercalcemic or target-organ symptoms."
+          description: "Asymptomatic"
           synonyms:
-          - "no symptoms"
-        nephrolithiasis_or_nephrocalcinosis:
-          description: "Calcium-containing kidney stones (urolithiasis/nephrolithiasis)\
-            \ or nephrocalcinosis."
+          - "asymptomatic"
+        symptomatic_renal:
+          description: "Symptomatic renal"
           synonyms:
-          - "kidney stones"
-          - "urolithiasis"
-          - "nephrocalcinosis"
-        osteoporosis_or_fracture:
-          description: "Low bone mass, osteoporosis, or fragility fracture."
+          - "symptomatic renal"
+        symptomatic_skeletal:
+          description: "Symptomatic skeletal"
           synonyms:
-          - "low BMD"
-          - "osteoporosis"
-          - "bone loss"
-        severe_hypercalcemic_symptoms:
-          description: "Nausea, vomiting, dehydration, muscle weakness, impaired mentation,\
-            \ or acute parathyroid storm."
+          - "symptomatic skeletal"
+        symptomatic_hypercalcemic_crisis:
+          description: "Symptomatic hypercalcemic crisis"
           synonyms:
-          - "hypercalcemic crisis"
-          - "parathyroid storm"
-          - "acute hyperparathyroidism"
-          - "nausea"
-          - "vomiting"
-          - "dehydration"
-          - "muscle weakness"
-          - "impaired mentation"
-          - "altered mental status"
-        neuropsychiatric_symptoms:
-          description: "Depression, anxiety, memory loss, or difficulty concentrating."
+          - "symptomatic hypercalcemic crisis"
+        symptomatic_multiple:
+          description: "Symptomatic multiple"
           synonyms:
-          - "CNS symptoms"
-          - "cognitive symptoms"
-        cardiovascular_manifestations:
-          description: "Hypertension, left ventricular hypertrophy, arrhythmias, or\
-            \ vascular/valvular calcification."
-          synonyms:
-          - "LVH"
-          - "hypertension"
-        chondrocalcinosis:
-          description: "Chondrocalcinosis (occasionally reported in FHH1)."
-          synonyms:
-          - "pseudogout"
-        osteomalacia_or_neurodevelopmental_disorder:
-          description: "Osteomalacia or neurodevelopmental disorder (reported in FHH3)."
-          synonyms:
-          - "osteomalacia"
-          - "neurodevelopmental impairment"
-    lifelong_hypercalcemia:
+          - "symptomatic multiple"
+    renal_stone_present:
       type: "boolean"
-      description: "History of lifelong hypercalcemia beginning in childhood or the\
-        \ first decade of life (hallmark of FHH; rare in other syndromes). Example:\
-        \ true."
+      description: "Presence of calcium-containing kidney stones on imaging; a major\
+        \ organ complication of PHPT increasing surgical indication."
       grounding:
         schemaOrg: "https://schema.org/PropertyValue"
       synonyms:
-      - "lifelong hypercalcemia"
-      - "lifelong mild hypercalcemia"
-      - "childhood hypercalcemia"
-      - "first-decade hypercalcemia"
-      multiValued: false
-    persistent_hypercalcemia_post_ptx:
+      - "nephrolithiasis"
+      - "kidney stones"
+      - "renal calculi"
+      - "renal stone present"
+    nephrocalcinosis_present:
       type: "boolean"
-      description: "Persistent hypercalcemia following subtotal parathyroidectomy\
-        \ (characteristic of FHH or recurrent multigland disease in MEN1/MEN4). Example:\
-        \ false."
+      description: "Presence of nephrocalcinosis on renal imaging; indicates chronic\
+        \ calcium overload in PHPT."
       grounding:
         schemaOrg: "https://schema.org/PropertyValue"
       synonyms:
-      - "post-PTX persistent hypercalcemia"
-      - "recurrent hyperparathyroidism"
-      multiValued: false
-    vitamin_d_deficiency:
+      - "renal calcification"
+      - "intrarenal calcification"
+      - "nephrocalcinosis present"
+    osteoporosis_present:
       type: "boolean"
-      description: "Presence of concomitant vitamin D insufficiency or deficiency,\
-        \ which exacerbates PHPT skeletal and biochemical severity. Example: false."
+      description: "Osteoporosis diagnosis (T-score ≤−2.5 or fragility fracture);\
+        \ strengthens surgical indication in PHPT."
       grounding:
         schemaOrg: "https://schema.org/PropertyValue"
       synonyms:
-      - "hypovitaminosis D"
-      - "vitamin D insufficiency"
-      multiValued: false
+      - "low bone mass"
+      - "bone fragility"
+      - "osteoporosis present"
+      - "osteoporosis diagnosis"
+    family_history_phpt_or_endocrine_neoplasia:
+      type: "boolean"
+      description: "First-degree relative with PHPT, MEN syndrome, parathyroid carcinoma,\
+        \ or other endocrine neoplasia; triggers genetic testing consideration."
+      grounding:
+        schemaOrg: "https://schema.org/PropertyValue"
+      synonyms:
+      - "positive family history"
+      - "familial PHPT"
+      - "family history endocrine neoplasia"
+      - "positive_family_history"
+      - "familial_phpt"
+      - "hereditary predisposition"
+      - "positive_family_history_endocrine"
+      - "family history phpt or endocrine neoplasia"
+    multigland_disease:
+      type: "boolean"
+      description: "Involvement of more than one parathyroid gland confirmed by imaging\
+        \ or intraoperative findings; characteristic of MEN1 and hereditary forms."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalCondition"
+      synonyms:
+      - "multiglandular disease"
+      - "multi-gland involvement"
+      - "multiple gland adenomas"
+      - "multiglandular_involvement"
+      - "polygland_disease"
+      - "multigland disease"
+    parathyroid_carcinoma_present:
+      type: "boolean"
+      description: "Histologically confirmed parathyroid carcinoma; 20–30% harbor\
+        \ germline CDC73 mutations requiring genetic counseling and family screening."
+      grounding:
+        schemaOrg: "https://schema.org/PropertyValue"
+      synonyms:
+      - "parathyroid cancer"
+      - "parathyroid malignancy"
+      - "parathyroid_cancer"
+      - "malignant_parathyroid_tumor"
+      - "parathyroid_malignancy"
+      - "parathyroid carcinoma present"
+    ossifying_fibroma_jaw_present:
+      type: "boolean"
+      description: "Ossifying fibroma of the mandible or maxilla; hallmark of HPT-JT\
+        \ syndrome (CDC73 mutation) alongside parathyroid tumors."
+      grounding:
+        schemaOrg: "https://schema.org/PropertyValue"
+      synonyms:
+      - "jaw fibroma"
+      - "mandibular fibroma"
+      - "maxillary fibroma"
+      - "jaw_tumor"
+      - "mandibular_fibroma"
+      - "maxillary_fibroma"
+      - "jaw_ossifying_fibroma"
+      - "mandibular_maxillary_fibroma"
+    medullary_thyroid_carcinoma_present:
+      type: "boolean"
+      description: "Medullary thyroid carcinoma (MTC); component of MEN2A (RET mutation)\
+        \ where PHPT has lower penetrance and later onset than MTC."
+      grounding:
+        schemaOrg: "https://schema.org/PropertyValue"
+      synonyms:
+      - "MTC"
+      - "thyroid medullary cancer"
+      - "medullary thyroid carcinoma present"
+      - "medullary thyroid carcinoma"
+    pheochromocytoma_present:
+      type: "boolean"
+      description: "Pheochromocytoma; component of MEN2A (RET mutation); must be excluded\
+        \ before parathyroid surgery to prevent hypertensive crisis."
+      grounding:
+        schemaOrg: "https://schema.org/PropertyValue"
+      synonyms:
+      - "adrenal medulla tumor"
+      - "chromaffin cell tumor"
+      - "pheochromocytoma present"
+    neonatal_onset:
+      type: "boolean"
+      description: "PHPT presenting in the neonatal period; suggests NSHPT (biallelic\
+        \ CASR loss-of-function mutations) requiring urgent total parathyroidectomy."
+      grounding:
+        schemaOrg: "https://schema.org/PropertyValue"
+      synonyms:
+      - "neonatal hyperparathyroidism"
+      - "NSHPT"
+      - "congenital PHPT"
+      - "neonatal_hyperparathyroidism"
+      - "nshpt_onset"
+      - "neonatal presentation"
+      - "neonatal hyperparathyroidism onset"
+      - "neonatal onset"
+    consanguinity_present:
+      type: "boolean"
+      description: "Parental consanguinity; increases risk of autosomal recessive\
+        \ conditions including NSHPT (homozygous CASR mutations)."
+      grounding:
+        schemaOrg: "https://schema.org/PropertyValue"
+      synonyms:
+      - "blood relation parents"
+      - "consanguineous marriage"
+      - "parental consanguinity"
+      - "consanguinity present"
+    current_medications:
+      type: "string"
+      description: "Current medication list relevant to calcium/PTH homeostasis; lithium\
+        \ and thiazides can confound PHPT diagnosis and require washout."
+      grounding:
+        schemaOrg: "https://schema.org/Drug"
+      synonyms:
+      - "medication list"
+      - "drug list"
+      - "concomitant medications"
+      - "current medications"
+      enum:
+        none_relevant:
+          description: "None relevant"
+          synonyms:
+          - "none relevant"
+        lithium:
+          description: "Lithium"
+          synonyms:
+          - "lithium"
+        thiazide:
+          description: "Thiazide"
+          synonyms:
+          - "thiazide"
+        both_lithium_thiazide:
+          description: "Both lithium and thiazide"
+          synonyms:
+          - "both lithium thiazide"
+        other:
+          description: "Other"
+          synonyms:
+          - "other"
+    imaging_localization:
+      type: "string"
+      description: "Pre-operative parathyroid localization imaging result (sestamibi,\
+        \ ultrasound, or 4D-CT); guides surgical approach but does not replace biochemical\
+        \ diagnosis."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalProcedure"
+      synonyms:
+      - "localization scan"
+      - "sestamibi"
+      - "parathyroid imaging"
+      - "4D-CT result"
+      - "imaging localization"
+      enum:
+        single_focal_lesion:
+          description: "Single focal lesion"
+          synonyms:
+          - "single focal lesion"
+        multiglandular:
+          description: "Multiglandular"
+          synonyms:
+          - "multiglandular"
+        negative:
+          description: "Negative"
+          synonyms:
+          - "negative"
+        not_performed:
+          description: "Not performed"
+          synonyms:
+          - "not performed"
+    subtotal_parathyroidectomy_performed:
+      type: "boolean"
+      description: "Subtotal (3.5-gland) parathyroidectomy performed; associated with\
+        \ higher recurrence risk in MEN1 due to residual hyperplastic tissue and thymic\
+        \ remnants."
+      grounding:
+        schemaOrg: "https://schema.org/PropertyValue"
+      synonyms:
+      - "partial parathyroidectomy"
+      - "3.5 gland surgery"
+      - "subtotal parathyroidectomy performed"
+      - "subtotal"
+    men1_genotype_confirmed:
+      type: "boolean"
+      description: "Germline MEN1 mutation confirmed by DNA testing; stratifies recurrence\
+        \ risk and mandates long-term surveillance for enteropancreatic NETs and pituitary\
+        \ tumors."
+      grounding:
+        schemaOrg: "https://schema.org/PropertyValue"
+      synonyms:
+      - "MEN1 mutation positive"
+      - "menin mutation"
+      - "menin_gene_mutation_positive"
+      - "men1 genotype confirmed"
+    cdc73_genotype_confirmed:
+      type: "boolean"
+      description: "Germline CDC73 mutation confirmed by DNA testing; associated with\
+        \ HPT-JT syndrome, increased parathyroid carcinoma risk (~15%), and asynchronous\
+        \ multigland neoplasia requiring close surveillance."
+      grounding:
+        schemaOrg: "https://schema.org/PropertyValue"
+      synonyms:
+      - "CDC73 mutation positive"
+      - "parafibromin mutation"
+      - "HRPT2 mutation"
+      - "cdc73_mutation_positive"
+      - "parafibromin_gene_mutation"
+      - "cdc73 genotype confirmed"
+    post_parathyroidectomy:
+      type: "boolean"
+      description: "Patient has undergone parathyroid surgery (subtotal or total);\
+        \ activates post-operative cure and recurrence monitoring intent."
+      grounding:
+        schemaOrg: "https://schema.org/PropertyValue"
+      synonyms:
+      - "post-operative"
+      - "surgically treated"
+      - "after parathyroidectomy"
+      - "post parathyroidectomy"
+      - "patient has undergone parathyroid surgery"
+    confirmed_phpt:
+      type: "boolean"
+      description: "PHPT has been biochemically confirmed (hypercalcemia + non-suppressed\
+        \ PTH) and genetic mimics excluded; prerequisite for organ-involvement staging."
+      grounding:
+        schemaOrg: "https://schema.org/PropertyValue"
+      synonyms:
+      - "PHPT confirmed"
+      - "diagnosis established"
+      - "phpt_confirmed"
+      - "biochemical_phpt"
+      - "verified phpt"
+      - "primary hyperparathyroidism confirmed"
+      - "confirmed phpt"
+      - "phpt has been biochemically confirmed"
+    body_mass_index:
+      type: "number"
+      unit: "kg/m²"
+      description: "Body mass index; severe obesity is a risk factor for hypovitaminosis\
+        \ D and secondary hyperparathyroidism, and obese PHPT patients have higher\
+        \ PTH levels, larger adenomas, and higher incidence of hypercalciuria and\
+        \ nephrolithiasis but are less prone to low bone mass."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalTest"
+      synonyms:
+      - "BMI"
+      - "body mass index"
+      ranges:
+        underweight:
+        - 0.0
+        - 18.5
+        normal_weight:
+        - 18.5
+        - 25.0
+        overweight:
+        - 25.0
+        - 30.0
+        obese_class_i:
+        - 30.0
+        - 35.0
+        obese_class_ii:
+        - 35.0
+        - 40.0
+        severely_obese:
+        - 40.0
+        - 100.0
+      rangeArchetype: "quantitative_boundary"
+      enum:
+        underweight:
+          description: "underweight"
+        normal_weight:
+          description: "normal weight"
+        overweight:
+          description: "overweight"
+        obese_class_i:
+          description: "obese class i"
+        obese_class_ii:
+          description: "obese class ii"
+        severely_obese:
+          description: "severely obese"
+    postmenopausal_status:
+      type: "boolean"
+      description: "Whether the patient is postmenopausal; estrogen deficiency following\
+        \ menopause increases osteocyte and osteoclast apoptosis, declines intestinal\
+        \ calcium absorption efficiency, and sensitizes the skeleton to PTH-mediated\
+        \ bone resorption."
+      grounding:
+        schemaOrg: "https://schema.org/PropertyValue"
+      synonyms:
+      - "menopausal"
+      - "postmenopausal status"
+    android_fat_distribution:
+      type: "boolean"
+      description: "Presence of increased body fat in an android (central/abdominal)\
+        \ distribution; postmenopausal women with PHPT were found to be heavier with\
+        \ android fat distribution compared to age-matched controls."
+      grounding:
+        schemaOrg: "https://schema.org/PropertyValue"
+      synonyms:
+      - "central_obesity"
+      - "abdominal_obesity"
+      - "android fat distribution"
+      - "presence of increased body fat in an android"
+    left_ventricular_hypertrophy_present:
+      type: "boolean"
+      description: "Left ventricular hypertrophy (LVH) confirmed by echocardiography\
+        \ or imaging; associated with PHPT via PTH activation of protein kinase C\
+        \ leading to hypertrophic growth; may regress after parathyroidectomy."
+      grounding:
+        schemaOrg: "https://schema.org/PropertyValue"
+      synonyms:
+      - "lvh"
+      - "left ventricular hypertrophy present"
+      - "left ventricular hypertrophy"
+    hypertension_present:
+      type: "boolean"
+      description: "Clinical diagnosis of hypertension; epidemiologic studies report\
+        \ increased incidence of hypertension in PHPT possibly mediated by PTH-calcium\
+        \ interactions with the renin-angiotensin-aldosterone system."
+      grounding:
+        schemaOrg: "https://schema.org/PropertyValue"
+      synonyms:
+      - "high_blood_pressure"
+      - "hypertension present"
+    neuropsychiatric_symptoms_present:
+      type: "boolean"
+      description: "Presence of neuropsychiatric symptoms including depression, anxiety,\
+        \ memory loss, and difficulty with concentration; both PTH receptors and CaSR\
+        \ are expressed in the CNS."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalSignOrSymptom"
+      synonyms:
+      - "cns_symptoms"
+      - "psychiatric_symptoms"
+      - "neuropsychiatric symptoms present"
   outputs:
-    clinical_diagnosis:
+    diagnostic_verdict:
       type: "string"
-      description: "Derived clinical or genetic diagnosis distinguishing sporadic\
-        \ PHPT, syndromic/nonsyndromic hereditary PHPT, FHH subtypes, autoimmune hypocalciuric\
-        \ hypercalcemia, or parathyroid carcinoma."
+      description: "Primary diagnostic classification: phpt_confirmed, fhh_suspected,\
+        \ secondary_hpt, indeterminate, or normocalcemic_phpt_suspected."
       specializationOf: "verdict"
-    hypercalcemia_severity:
+    clinical_exclusion_alert:
       type: "string"
-      description: "Biochemical hypercalcemia severity tier based on serum calcium\
-        \ thresholds (<11.0 mg/dL or <2.75 mmol/L mild vs moderate-to-severe)."
-      specializationOf: "finding"
-    genetic_testing_indicated:
-      type: "boolean"
-      description: "Whether germline DNA testing (single-gene or hyperparathyroid\
-        \ panel) is indicated based on age, family history, multigland disease, carcinoma,\
-        \ syndromic features, or FHH phenotype."
-      specializationOf: "recommendation"
-    recommended_gene_panel:
-      type: "string"
-      description: "Recommended gene(s) or panel (e.g., MEN1, CDKN1B, RET, CDC73,\
-        \ CASR, GNA11, AP2S1) and CaSR autoantibody testing when applicable."
-      specializationOf: "recommendation"
-    parathyroidectomy_guidance:
-      type: "string"
-      description: "Surgical management guidance tailored to underlying etiology (e.g.,\
-        \ avoid PTX in FHH, urgent total PTX in NSHPT, bilateral exploration and thymectomy\
-        \ consideration in MEN1/MEN4, bilateral exploration avoiding prophylactic\
-        \ total PTX in HPT-JT)."
-      specializationOf: "recommendation"
-    surveillance_and_family_testing:
-      type: "string"
-      description: "Cascade carrier testing, phenocopy exclusion, malignancy surveillance,\
-        \ or mutation-negative/VUS follow-up guidance for probands and relatives."
-      specializationOf: "recommendation"
-    clinical_alert:
-      type: "string"
-      description: "High-priority safety alert such as avoiding unnecessary parathyroidectomy\
-        \ in FHH, urgent surgical need in NSHPT, or suspicion of parathyroid carcinoma\
-        \ or parathyroid storm."
+      description: "Alert flagging a differential exclusion barrier (FHH, secondary\
+        \ HPT, drug confounder, vitamin D deficiency) that blocks primary PHPT diagnosis\
+        \ or contraindicates surgery."
       specializationOf: "alert"
+    management_pathway:
+      type: "string"
+      description: "Routing verdict directing to surgical_management, medical_management,\
+        \ observation, or genetic_workup pathway."
+      specializationOf: "verdict"
+    therapy_recommendation:
+      type: "string"
+      description: "Specific recommended action: parathyroidectomy type, cinacalcet,\
+        \ bisphosphonate, denosumab, vitamin D repletion, or observation with specified\
+        \ monitoring interval."
+      specializationOf: "recommendation"
+    genetic_testing_recommendation:
+      type: "string"
+      description: "Recommended genetic panel (MEN1, RET, CDC73, CASR, GNA11, AP2S1,\
+        \ CDKN1B, or full hyperparathyroidism panel) with rationale based on clinical\
+        \ indicators."
+      specializationOf: "recommendation"
+    recurrence_risk_alert:
+      type: "string"
+      description: "Alert quantifying recurrence risk based on genotype (MEN1 high,\
+        \ HPT-JT moderate-high, sporadic low) and surgical extent (subtotal vs. total),\
+        \ triggering intensified surveillance."
+      specializationOf: "alert"
+    organ_damage_finding:
+      type: "string"
+      description: "Structured finding documenting skeletal (osteoporosis/osteoporotic\
+        \ fracture), renal (stones/nephrocalcinosis/CKD), or cardiovascular (LVH/hypertension)\
+        \ organ involvement with severity grade."
+      specializationOf: "finding"
   suggestions:
-  - label: "Differentiate FHH vs Sporadic PHPT"
-    prompt: "A 42-year-old man has lifelong mild hypercalcemia (serum calcium 10.7\
-      \ mg/dL, adjusted calcium 2.68 mmol/L), inappropriately normal PTH, mild hypermagnesemia,\
-      \ and low CCCR with no kidney stones or bone loss. Should he undergo parathyroidectomy\
-      \ or genetic testing?"
-  - label: "Young Patient with Multigland PHPT & MEN1 Features"
-    prompt: "A 28-year-old woman presents with serum calcium 11.4 mg/dL, mildly elevated\
-      \ PTH, multigland parathyroid disease, and a history of Zollinger-Ellison syndrome\
-      \ (enteropancreatic NET). What genetic testing and surgical approach are recommended?"
-  - label: "Suspected HPT-JT / Parathyroid Carcinoma"
-    prompt: "A 34-year-old patient with serum calcium 13.2 mg/dL, extremely elevated\
-      \ PTH, suspected parathyroid carcinoma, and a mandibular jaw ossifying fibroma\
-      \ asks about germline CDC73 testing, surgical strategy, and family surveillance."
+  - label: "Diagnose Primary Hyperparathyroidism"
+    prompt: "Evaluate patient with serum calcium 19.5 mg/dL, intact pth 1010 pg/mL,\
+      \ serum phosphorus 12.3 mg/dL."
+  - label: "Assess Organ Involvement And Severity"
+    prompt: "Evaluate patient with lowest bmd t score 4.5 standard deviations, urinary\
+      \ calcium 24h 410 mg/day, renal stone present present."
+  - label: "Route Genetic Testing"
+    prompt: "Evaluate patient with age at diagnosis years 75 years, family history\
+      \ phpt or endocrine neoplasia present, multigland disease present."
+  - label: "Exclude Familial Hypocalciuric Hypercalcemia"
+    prompt: "Evaluate patient with urinary cccr 12 %, serum calcium 19.5 mg/dL, serum\
+      \ magnesium 6.2 mg/dL."
   faqs:
-  - question: "What serum calcium threshold distinguishes mild asymptomatic PHPT from\
-      \ more severe hypercalcemia?"
-    answer: "Mild hypercalcemia in PHPT is defined as serum calcium <11.0 mg/dL (<2.75\
-      \ mmol/L), at which patients frequently have relatively few symptoms; higher\
-      \ levels increase risk of nausea, vomiting, dehydration, muscle weakness, impaired\
-      \ mentation, or acute parathyroid storm."
-  - question: "Which PHPT patients should be considered for germline genetic testing?"
-    answer: "About 10% of all PHPT cases have a genetic basis. Germline DNA testing\
-      \ should be considered in patients aged <35 years, or those with a family history\
-      \ of PHPT or endocrine neoplasia, multigland parathyroid disease, parathyroid\
-      \ carcinoma, other syndromic endocrine tumors, or suspected FHH/NSHPT."
-  - question: "How is familial hypocalciuric hypercalcemia (FHH) differentiated from\
-      \ sporadic PHPT, and why does it alter surgical management?"
-    answer: "FHH (FHH1: CASR, FHH2: GNA11, FHH3: AP2S1) presents with lifelong hypercalcemia,\
-      \ normal or mildly elevated PTH, mild hypermagnesemia, and low urinary calcium\
-      \ excretion (low CCCR). Because the calcium-PTH setpoint is altered in all parathyroid\
-      \ cells, parathyroidectomy is generally inadvisable and causes persistent hypercalcemia\
-      \ or hypoparathyroidism."
-  - question: "What is the clinical significance of germline CDC73 mutations in HPT-JT\
-      \ and sporadic parathyroid carcinoma?"
-    answer: "Germline CDC73 mutations are detected in ~70% of classic HPT-JT kindreds,\
-      \ 5%-10% of FIHP probands, and 20%-30% of patients with sporadic parathyroid\
-      \ carcinoma; ~15% of parathyroid tumors in HPT-JT are malignant, warranting\
-      \ bilateral exploration of abnormal glands and close surveillance of normocalcemic\
-      \ carriers."
-  extractedAt: "2026-12-12T11:43:30.823245166Z"
-  updatedAt: "2026-12-12T11:43:30.823258180Z"
+  - question: "What serum calcium level defines severe hypercalcemia in PHPT?"
+    answer: "Serum calcium ≥11.0 mg/dL (≥2.75 mmol/L) defines more severe hypercalcemia\
+      \ associated with nausea, vomiting, dehydration, muscle weakness, and impaired\
+      \ mentation; levels below this threshold are classified as mild-to-moderate."
+  - question: "How does FHH differ from PHPT biochemically and why does it matter\
+      \ for surgery?"
+    answer: "FHH presents with lifelong mild hypercalcemia, low CCCR, normal/mildly\
+      \ elevated PTH, and often mild hypermagnesemia. Because the underlying CASR/GNA11/AP2S1\
+      \ mutation affects all parathyroid cells equally, parathyroidectomy is generally\
+      \ contraindicated — subtotal PTX causes persistent hypercalcemia and total PTX\
+      \ causes hypoparathyroidism."
+  - question: "What proportion of PHPT cases have an identifiable genetic basis?"
+    answer: "Approximately 10% of all PHPT cases have a genetic basis, including MEN1\
+      \ (≥70% of kindreds carry MEN1 mutations), HPT-JT/CDC73 (~70% of kindreds),\
+      \ MEN2A/RET, FIHP (30% carry MEN1 or CDC73 mutations), and FHH types."
+  - question: "When should CDC73 germline testing be considered in sporadic parathyroid\
+      \ carcinoma?"
+    answer: "CDC73 germline mutations are found in 20–30% of patients with sporadically\
+      \ presenting parathyroid carcinoma; identifying them alters surgical approach\
+      \ and enables family surveillance for early curative surgery."
+  extractedAt: "2026-12-17T04:17:28.942326598Z"
+  updatedAt: "2026-12-17T04:19:30.872657312Z"
   extractorVersion: "2.0.0"
-  extractionProvider: "Test extrraction"
-  extractionModel: "internal unverified"
+  extractionProvider: "alibaba-cloud"
+  extractionModel: "qwen4-35b-a3b"
   governance:
     status: "draft"
     reviewedAt: ""
@@ -1082,7 +1339,7 @@ spec:
       \ or treatment without independent verification against the primary clinical\
       \ guideline by a qualified, licensed clinician."
   disclaimer:
-    category: "medical"
+    category: "general"
 runtime:
   engine: "ypipe"
   minVersion: "2.0.1"
