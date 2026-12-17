@@ -6,7 +6,7 @@
 # Source Copyright: © 2021 by the authors.
 # Source Attribution: Karel Dandurand, Dalal S Ali, Aliya A Khan. Primary Hyperparathyroidism: A Narrative Review of Diagnosis and Medical Management. Journal of Clinical Medicine (2021). DOI: 10.3390/jcm10081604. License: CC-BY-4.0
 # Modifications: Adapted and symbolized into structured YPipe KnowledgeModule artifacts from the upstream source (see ./NOTICE).
-# Extraction Model: internal (provider: Test extraction, extractor: v2.0.0)
+# Extraction Model: qwen4-35b-a3b (provider: alibaba-cloud, visionModel: gemini-4-neon-medium, extractor: v2.0.0)
 # License Details: Module: ./LICENSE, ./NOTICE, ./phpt-diagnosis-medical-management-2021-5a6f2588a4.provenance.ypipe, ./README.md, ./structureddetails.md | Repo root: ../LICENSE, ../NOTICE, ../LICENSES/CC-BY-4.0.txt
 # Acquisition Sources: https://pubmed.ncbi.nlm.nih.gov/33918966/ , https://pmc.ncbi.nlm.nih.gov/articles/PMC8068862/ , https://openalex.org/W3153588975 , https://www.mdpi.com/2077-0383/10/8/1604/pdf?version=1618211594
 # yaml-language-server: $schema=https://ypipe.com/schema/knowledgemodule/decompositions.schema.json
@@ -20,19 +20,51 @@ kind: "KnowledgeModuleDecompositions"
 module: "phpt-diagnosis-medical-management-2021-5a6f2588a4"
 knowledgeModuleId: "58a8a3a5-f209-4659-abdd-bbe78ee8d55a"
 decompositions:
-- baseQuantity: 1
-  baseUnit: "daily_regimen"
+- id: "hrt_cee_mpa_regimen"
   canonicalRootId: "hormone_replacement_therapy"
+  label: "HRT Regimen: Conjugated Equine Estrogen + Medroxyprogesterone Acetate"
+  baseQuantity: 1
+  baseUnit: "daily dose"
   components:
-  - amount: 0.625
-    canonicalTargetId: "conjugated_equine_estrogen"
-    componentName: "Conjugated equine estrogen"
-    dimension: "mass"
+  - canonicalTargetId: "conjugated_equine_estrogen"
+    componentName: "Conjugated Equine Estrogen"
+    amount: 0.625
     unit: "mg"
-  - amount: 5
-    canonicalTargetId: "medroxyprogesterone_acetate"
-    componentName: "Medroxyprogesterone acetate"
     dimension: "mass"
+  - canonicalTargetId: "medroxyprogesterone_acetate"
+    componentName: "Medroxyprogesterone Acetate"
+    amount: 5.0
     unit: "mg"
-  id: "decomp:hrt_cee_mpa"
-  label: "Hormone Replacement Therapy (CEE 0.625 mg + MPA 5 mg daily)"
+    dimension: "mass"
+- id: "combo_cinacalcet_bisphosphonate"
+  canonicalRootId: "combination_therapy_cinacalcet_bisphosphonate"
+  label: "Combination Therapy: Cinacalcet + Bisphosphonate"
+  baseQuantity: 1
+  baseUnit: "regimen"
+  components:
+  - canonicalTargetId: "cinacalcet"
+    componentName: "Cinacalcet"
+    amount: 1
+    unit: "agent"
+    dimension: "calcimimetic"
+  - canonicalTargetId: "bisphosphonate"
+    componentName: "Bisphosphonate"
+    amount: 1
+    unit: "agent"
+    dimension: "antiresorptive"
+- id: "combo_cinacalcet_denosumab"
+  canonicalRootId: "combination_therapy_cinacalcet_denosumab"
+  label: "Combination Therapy: Cinacalcet + Denosumab"
+  baseQuantity: 1
+  baseUnit: "regimen"
+  components:
+  - canonicalTargetId: "cinacalcet"
+    componentName: "Cinacalcet"
+    amount: 1
+    unit: "agent"
+    dimension: "calcimimetic"
+  - canonicalTargetId: "denosumab"
+    componentName: "Denosumab"
+    amount: 1
+    unit: "agent"
+    dimension: "antiresorptive"
