@@ -6,7 +6,7 @@
 # Source Copyright: Copyright© AE&M all rights reserved.
 # Source Attribution: Natalie E Cusano, Filomena Cetani. Normocalcemic primary hyperparathyroidism. Archives of Endocrinology and Metabolism (2022). DOI: 10.20945/2359-3997000000556. License: CC-BY-4.0
 # Modifications: Adapted and symbolized into structured YPipe KnowledgeModule artifacts from the upstream source (see ./NOTICE).
-# Extraction Model: internal unverified (provider: Test extrraction, extractor: v2.0.0)
+# Extraction Model: qwen4-35b-a3b (provider: alibaba-cloud, visionModel: gemini-4-neon-medium, extractor: v2.0.0)
 # License Details: Module: ./LICENSE, ./NOTICE, ./normocalcemic-primary-hyperparathyroidism-70be1be026.provenance.ypipe, ./README.md, ./structureddetails.md | Repo root: ../LICENSE, ../NOTICE, ../LICENSES/CC-BY-4.0.txt
 # Acquisition Sources: https://pubmed.ncbi.nlm.nih.gov/36382756/ , https://pmc.ncbi.nlm.nih.gov/articles/PMC10118830/ , https://openalex.org/W2263997665 , https://www.aem-sbem.com/wp-content/uploads/articles_xml/2359-4292-aem-66-05-0666/2359-4292-aem-66-05-0666.pdf
 # yaml-language-server: $schema=https://ypipe.com/schema/knowledgemodule/knowledgemodule.schema.json
@@ -23,125 +23,299 @@ metadata:
 spec:
   schemaVersion: 2
   knowledgeModuleId: "8825a4b1-b615-4458-8b61-0c0640b47f02"
-  documentType: "practice_guideline"
+  documentType: "research_article"
   primarySubject: "patient"
-  label: "Normocalcemic Primary Hyperparathyroidism: Diagnosis and Management"
-  description: "Clinical review and guideline synthesis for normocalcemic primary\
-    \ hyperparathyroidism (PHPT), defined by persistently elevated PTH on multiple\
-    \ occasions at least 3 months apart with consistently normal total and ionized\
-    \ serum calcium. Details rigorous exclusion criteria for secondary hyperparathyroidism\
-    \ (vitamin D deficiency, CKD stage 3-5, offending medications, malabsorption,\
-    \ hypercalciuria, and phosphate disorders), alongside evidence-based medical therapy,\
-    \ preoperative localization, and cautious surgical management."
-  metaDescription: "Diagnostic criteria, secondary hyperparathyroidism exclusions\
-    \ (25(OH)D, eGFR >=60, urine Ca), medical therapy, and surgery rules for normocalcemic\
-    \ PHPT."
-  summary: "This module operationalizes the Cusano and Cetani (2022) clinical review\
-    \ of normocalcemic primary hyperparathyroidism into deterministic rules covering\
-    \ diagnostic persistence (>=2 elevated PTH measurements >=3 months apart with\
-    \ normal total and ionized calcium) and exclusion of secondary hyperparathyroidism\
-    \ (25(OH)D >=20 or >=30 ng/mL, eGFR >=60 mL/min, sex-specific 24-hour urine calcium\
-    \ thresholds, medications, malabsorption, and phosphate disorders). It further\
-    \ encodes medical therapy selection (antiresorptives for osteoporosis or elevated\
-    \ FRAX risk, avoidance of cinacalcet) and cautious surgical decision-making incorporating\
-    \ preoperative localization and ioPTH-guided exploration."
+  label: "Normocalcemic Primary Hyperparathyroidism: Diagnosis, Management, and Monitoring"
+  description: "A comprehensive review of normocalcemic PHPT covering diagnostic criteria\
+    \ (persistently elevated PTH with normal total and ionized calcium after excluding\
+    \ secondary causes including vitamin D deficiency below 20–30 ng/mL, eGFR below\
+    \ 60 mL/min, and confounding medications), epidemiology (prevalence 0.1%–0.7%),\
+    \ natural history (approximately 19% progress to hypercalcemia within 2–4 years),\
+    \ medical therapy (bisphosphonates for osteoporosis; cinacalcet deemed unreasonable),\
+    \ and surgical indications (compelling symptoms with positive localization in\
+    \ an expert multidisciplinary setting). Localization imaging has lower positivity\
+    \ rates than in classic hypercalcemic PHPT, and multiglandular disease prevalence\
+    \ ranges from 0% to 43%."
+  metaDescription: "Review of normocalcemic PHPT: diagnostic criteria require persistently\
+    \ elevated PTH with normal total/ionized calcium after excluding vitamin D deficiency\
+    \ (<20–30 ng/mL), CKD, and confounding drugs; ~19% progress to hypercalcemia;\
+    \ surgery only with compelling indications."
+  summary: "This review synthesizes diagnostic criteria, epidemiology, natural history,\
+    \ and management of normocalcemic PHPT, emphasizing rigorous exclusion of secondary\
+    \ hyperparathyroidism causes and caution regarding surgical recommendation given\
+    \ uncertain natural history and lower localization success rates compared to classic\
+    \ hypercalcemic disease."
   domain: "medicine"
   areas:
   - "endocrinology/hyperparathyroidism"
-  - "nephrology/mineral-metabolism"
-  - "endocrinology/metabolic-bone-disease"
   keywords:
   - "normocalcemic primary hyperparathyroidism"
-  - "primary hyperparathyroidism"
-  - "parathyroid hormone"
+  - "PTH"
+  - "serum calcium"
   - "ionized calcium"
-  - "secondary hyperparathyroidism"
-  - "25-hydroxyvitamin D"
-  - "eGFR"
-  - "hypercalciuria"
-  - "osteoporosis"
-  - "nephrolithiasis"
+  - "vitamin D deficiency"
   - "parathyroidectomy"
-  - "bisphosphonates"
+  - "bisphosphonate"
+  - "cinacalcet"
+  - "localization imaging"
+  - "multiglandular disease"
+  - "secondary hyperparathyroidism exclusion"
+  - "bone mineral density"
   grounding:
     schemaOrgTypes:
-    - "https://schema.org/MedicalGuideline"
     - "https://schema.org/MedicalScholarlyArticle"
+    - "https://schema.org/MedicalStudy"
   diagnoses:
   - id: "normocalcemic_phpt"
     label: "Normocalcemic Primary Hyperparathyroidism"
     role: "primary"
-    criteriaSummary: "Elevated PTH concentration on multiple occasions at least 3\
-      \ months apart with consistently normal albumin-adjusted total and ionized serum\
-      \ calcium, after excluding all secondary causes of hyperparathyroidism (25(OH)D\
-      \ >=20 ng/mL per 4th International Workshop or >=30 ng/mL per ESE, eGFR >=60\
-      \ mL/min, no offending medications, adequate calcium intake/absorption, no hypercalciuria,\
-      \ and no phosphate metabolism disorder)."
+    criteriaSummary: "Elevated PTH concentrations on multiple occasions at least three\
+      \ months apart with consistently normal total and ionized serum calcium, after\
+      \ rigorous exclusion of all secondary causes of hyperparathyroidism."
     keyParameters:
-    - "pth_status"
-    - "elevated_pth_occasions"
-    - "pth_measurement_interval_months"
-    - "total_calcium_status"
-    - "ionized_calcium_status"
-    - "vitamin_d_25oh"
+    - "pth_level"
+    - "serum_calcium_total"
+    - "serum_calcium_ionized"
+    - "repeat_pth_confirmed"
+    - "hydroxyvitamin_d_25"
     - "egfr"
+    - "antiresorptive_use"
+    - "lithium_use"
+    - "thiazide_use"
+    - "malabsorption_history"
     - "urine_calcium_24h"
-    - "offending_medication_class"
-    - "malabsorption_or_low_calcium_intake"
-    - "phosphate_metabolism_disorder"
-  - id: "hypercalcemic_phpt"
-    label: "Hypercalcemic Primary Hyperparathyroidism"
-    role: "differential_exclusion"
-    criteriaSummary: "Elevated PTH concentration accompanied by elevated albumin-adjusted\
-      \ total serum calcium or elevated ionized serum calcium (4-64% of suspected\
-      \ normocalcemic PHPT patients reclassify to hypercalcemic PHPT upon ionized\
-      \ calcium testing or vitamin D repletion)."
-    keyParameters:
-    - "pth_status"
-    - "total_calcium_status"
-    - "ionized_calcium_status"
+    - "phosphate_level"
+    codes:
+    - "mesh:D049950"
+    - "sctid:36348003"
+    - "wd:Q2919083"
   - id: "secondary_hyperparathyroidism"
     label: "Secondary Hyperparathyroidism"
     role: "differential_exclusion"
-    criteriaSummary: "Elevated PTH with normal serum calcium attributable to vitamin\
-      \ D deficiency (25(OH)D <20 ng/mL or <30 ng/mL), CKD stages 3-5 (eGFR <60 mL/min),\
-      \ offending medications (bisphosphonates, denosumab, lithium, diuretics, PPIs,\
-      \ SGLT-2 inhibitors), low calcium intake or malabsorption, hypercalciuria (>250\
-      \ mg/24h in women or >300 mg/24h in men), or phosphate metabolism disorders."
+    criteriaSummary: "Elevated PTH driven by identifiable secondary causes including\
+      \ vitamin D deficiency, chronic kidney disease, antiresorptive medications,\
+      \ lithium, malabsorption syndromes, hypercalciuria, or phosphate metabolism\
+      \ disorders."
     keyParameters:
-    - "vitamin_d_25oh"
+    - "pth_level"
+    - "hydroxyvitamin_d_25"
     - "egfr"
-    - "sex"
+    - "antiresorptive_use"
+    - "lithium_use"
+    - "thiazide_use"
+    - "malabsorption_history"
     - "urine_calcium_24h"
-    - "offending_medication_class"
-    - "malabsorption_or_low_calcium_intake"
-    - "phosphate_metabolism_disorder"
-  - id: "transient_pth_elevation"
-    label: "Transient PTH Elevation"
+    - "phosphate_level"
+    codes:
+    - "mesh:D006961"
+    - "sctid:91478007"
+    - "wd:Q1344835"
+  - id: "vitamin_d_deficiency"
+    label: "Vitamin D Deficiency"
     role: "differential_exclusion"
-    criteriaSummary: "Isolated or non-persistent PTH elevation not confirmed on repeated\
-      \ measurements at least 3 months apart."
+    criteriaSummary: "Serum 25-hydroxyvitamin D below 20 ng/mL (Fourth International\
+      \ Workshop threshold) or below 30 ng/mL (European Society of Endocrinology threshold);\
+      \ must be corrected and re-evaluated before diagnosing normocalcemic PHPT."
     keyParameters:
-    - "pth_status"
-    - "elevated_pth_occasions"
-    - "pth_measurement_interval_months"
-  - id: "osteoporosis_or_fragility_fracture"
-    label: "Osteoporosis or Fragility Fracture"
-    role: "complication"
-    criteriaSummary: "Skeletal complication of normocalcemic PHPT characterized by\
-      \ osteoporosis, worsening bone mineral density, or fragility fracture, informing\
-      \ antiresorptive therapy or surgical candidacy."
+    - "hydroxyvitamin_d_25"
+    codes:
+    - "mesh:D014808"
+    - "icd10:E55"
+    - "sctid:34713006"
+    - "wd:Q4138762"
+  - id: "chronic_kidney_disease_stage_3_to_5"
+    label: "Chronic Kidney Disease Stage 3-5"
+    role: "differential_exclusion"
+    criteriaSummary: "eGFR below 60 mL/min indicating stage 3-5 CKD, which elevates\
+      \ PTH through reduced phosphate excretion and impaired vitamin D activation."
     keyParameters:
-    - "bone_status"
-    - "disease_progression"
-  - id: "nephrolithiasis"
-    label: "Nephrolithiasis"
-    role: "complication"
-    criteriaSummary: "Renal stone complication of normocalcemic PHPT supporting surgical\
-      \ evaluation when diagnosis is confirmed and a localization target is present."
+    - "egfr"
+  - id: "medication_induced_hyperparathyroidism"
+    label: "Medication-Induced Hyperparathyroidism"
+    role: "differential_exclusion"
+    criteriaSummary: "Elevated PTH caused by antiresorptive medications (bisphosphonates,\
+      \ denosumab), lithium, thiazide or loop diuretics, proton pump inhibitors, or\
+      \ SGLT-2 inhibitors."
     keyParameters:
+    - "antiresorptive_use"
+    - "lithium_use"
+    - "thiazide_use"
+  - id: "hypercalciuria"
+    label: "Hypercalciuria"
+    role: "differential_exclusion"
+    criteriaSummary: "24-hour urine calcium exceeding 250 mg for women or 300 mg for\
+      \ men; may drive secondary PTH elevation and requires exclusion or treatment\
+      \ trial before confirming normocalcemic PHPT."
+    keyParameters:
+    - "urine_calcium_24h"
+  - id: "malabsorption_syndrome"
+    label: "Calcium Malabsorption Syndrome"
+    role: "differential_exclusion"
+    criteriaSummary: "Conditions causing insufficient calcium absorption including\
+      \ celiac disease, gastric bypass surgery, or chronic low dietary calcium intake,\
+      \ leading to secondary hyperparathyroidism."
+    keyParameters:
+    - "malabsorption_history"
+  - id: "phosphate_metabolism_disorder"
+    label: "Disorder of Phosphate Metabolism"
+    role: "differential_exclusion"
+    criteriaSummary: "Both hypo- and hyperphosphatemia can cause compensatory PTH\
+      \ elevation through extracellular phosphate regulation mechanisms; must be excluded\
+      \ per European Society of Endocrinology consensus."
+    keyParameters:
+    - "phosphate_level"
+  - id: "hypercalcemic_phpt"
+    label: "Traditional Hypercalcemic Primary Hyperparathyroidism"
+    role: "subtype"
+    criteriaSummary: "Elevated PTH with elevated serum calcium; 4–64% of patients\
+      \ initially diagnosed with normocalcemic PHPT can be reclassified as hypercalcemic\
+      \ upon measurement of ionized calcium levels."
+    keyParameters:
+    - "pth_level"
+    - "serum_calcium_total"
+    - "serum_calcium_ionized"
+    codes:
+    - "mesh:D049950"
+  - id: "secondary_hyperparathyroidism_vitamin_d"
+    label: "Secondary Hyperparathyroidism Due to Vitamin D Deficiency"
+    role: "differential_exclusion"
+    criteriaSummary: "25-hydroxyvitamin D below 20 ng/mL (Fourth International Workshop\
+      \ threshold) or below 30 ng/mL (European Society of Endocrinology threshold);\
+      \ may take months for secondary hyperparathyroidism to resolve after treatment."
+    keyParameters:
+    - "hydroxyvitamin_d_25"
+    - "pth_level"
+    codes:
+    - "mesh:D014808"
+  - id: "secondary_hyperparathyroidism_ckd"
+    label: "Secondary Hyperparathyroidism Due to Chronic Kidney Disease"
+    role: "differential_exclusion"
+    criteriaSummary: "eGFR below 60 mL/min indicating stage 3–5 chronic kidney disease;\
+      \ PTH levels rise as eGFR falls."
+    keyParameters:
+    - "egfr"
+    - "pth_level"
+  - id: "secondary_hyperparathyroidism_medication"
+    label: "Medication-Induced Secondary Hyperparathyroidism"
+    role: "differential_exclusion"
+    criteriaSummary: "Current or recent use of bisphosphonates (PTH elevation up to\
+      \ one year with zoledronic acid), denosumab (PTH peaks ~3 months post-dose),\
+      \ lithium (shifts calcium sensing), thiazide/loop diuretics, proton pump inhibitors,\
+      \ or SGLT-2 inhibitors."
+    keyParameters:
+    - "antiresorptive_use"
+    - "lithium_use"
+    - "thiazide_use"
+    - "pth_level"
+  - id: "secondary_hyperparathyroidism_malabsorption"
+    label: "Secondary Hyperparathyroidism Due to Calcium Malabsorption"
+    role: "differential_exclusion"
+    criteriaSummary: "Low dietary calcium intake, celiac disease, or gastric bypass\
+      \ procedures resulting in insufficient calcium absorption and compensatory PTH\
+      \ elevation."
+    keyParameters:
+    - "malabsorption_history"
+    - "gastric_bypass_history"
+    - "pth_level"
+  - id: "secondary_hyperparathyroidism_hypercalciuria"
+    label: "Secondary Hyperparathyroidism Due to Hypercalciuria"
+    role: "differential_exclusion"
+    criteriaSummary: "24-hour urine calcium excretion >250 mg for women or >300 mg\
+      \ for men; European Society of Endocrinology recommends hydrochlorothiazide\
+      \ trial to determine if correcting hypercalciuria resolves PTH elevation."
+    keyParameters:
+    - "urine_calcium_24h"
+    - "pth_level"
+  - id: "secondary_hyperparathyroidism_phosphate"
+    label: "Secondary Hyperparathyroidism Due to Phosphate Metabolism Disorder"
+    role: "differential_exclusion"
+    criteriaSummary: "Both hypophosphatemia (<2.5 mg/dL) and hyperphosphatemia (>4.5\
+      \ mg/dL) can cause compensatory PTH elevation through extracellular phosphate\
+      \ regulation mechanisms; must be excluded per European Society of Endocrinology\
+      \ consensus."
+    keyParameters:
+    - "phosphate_level"
+    - "pth_level"
+  - id: "normocalcemic_phpt_symptomatic"
+    label: "Symptomatic Normocalcemic Primary Hyperparathyroidism"
+    role: "subtype"
+    criteriaSummary: "Elevated PTH with persistently normal total and ionized serum\
+      \ calcium in a patient presenting with skeletal complications (osteoporosis,\
+      \ fragility fracture) or renal complications (nephrolithiasis)."
+    keyParameters:
+    - "pth_level"
+    - "serum_calcium_total"
+    - "serum_calcium_ionized"
+    - "fracture_history"
     - "nephrolithiasis_present"
-    - "disease_progression"
+  - id: "normocalcemic_phpt_asymptomatic"
+    label: "Asymptomatic Normocalcemic Primary Hyperparathyroidism"
+    role: "subtype"
+    criteriaSummary: "Elevated PTH with persistently normal total and ionized serum\
+      \ calcium identified through biochemical testing in unselected populations without\
+      \ skeletal or renal complications."
+    keyParameters:
+    - "pth_level"
+    - "serum_calcium_total"
+    - "serum_calcium_ionized"
+  - id: "euparathyroid_state"
+    label: "Euparathyroid State"
+    role: "differential_exclusion"
+    criteriaSummary: "Normal PTH concentration with normal serum calcium, representing\
+      \ the reference comparator state against which normocalcemic PHPT patients show\
+      \ no significant differences in clinical indices, bone turnover markers, or\
+      \ bone mass."
+    keyParameters:
+    - "pth_level"
+    - "serum_calcium_total"
+  - id: "normocalcemic_phpt_transitioned_hypercalcemic"
+    label: "Normocalcemic PHPT Transitioned to Hypercalcemic Disease"
+    role: "complication"
+    criteriaSummary: "Patient with previously confirmed normocalcemic PHPT now demonstrating\
+      \ elevated serum calcium on repeat measurement during longitudinal follow-up.\
+      \ Approximately 19% of patients experience this transition."
+    keyParameters:
+    - "current_serum_calcium_total"
+    - "months_since_diagnosis"
+    - "current_pth_level"
+  - id: "normocalcemic_phpt_progressive_disease"
+    label: "Progressive Normocalcemic PHPT"
+    role: "complication"
+    criteriaSummary: "Evidence of disease progression in normocalcemic PHPT including\
+      \ any combination of: new hypercalcemia, new hypercalciuria, kidney stone development,\
+      \ and/or fracture."
+    keyParameters:
+    - "months_since_diagnosis"
+    - "current_serum_calcium_total"
+    - "nephrolithiasis_present"
+    - "fracture_history"
+  - id: "normocalcemic_phpt_surgical_candidate"
+    label: "Normocalcemic PHPT Surgical Candidate"
+    role: "target_state"
+    criteriaSummary: "Diagnosis clearly established with long-standing elevated PTH\
+      \ values, symptoms (fractures, kidney stones), disease progression (worsening\
+      \ BMD), and a clear target on localization studies, following expert endocrine\
+      \ review."
+    keyParameters:
+    - "pth_level"
+    - "serum_calcium_total"
+    - "serum_calcium_ionized"
+    - "symptomatic_status"
+    - "disease_progression_evidence"
+    - "imaging_localization"
+    - "lowest_bmd_t_score"
+    - "fracture_history"
+    - "nephrolithiasis_present"
+  - id: "prediabetes"
+    label: "Prediabetes"
+    role: "complication"
+    criteriaSummary: "Clinical state of elevated glycated hemoglobin (HbA1c 5.7–6.4%)\
+      \ or impaired fasting glucose, relevant as a comorbidity in normocalcemic PHPT\
+      \ where parathyroidectomy was shown not to improve HbA1c or HOMA-B levels."
+    keyParameters:
+    - "prediabetes_status"
+    codes:
+    - "icd10:R73.03"
   triples_file: "normocalcemic-primary-hyperparathyroidism-70be1be026.triples.ypipe"
   rules_file: "normocalcemic-primary-hyperparathyroidism-70be1be026.rules.ypipe"
   applicability:
@@ -149,10 +323,8 @@ spec:
     supersedes: []
     supersededBy: ""
     effectiveFrom: "2022-01-01"
-    jurisdiction: "International"
     softwareVersions: []
-    populationScope: "Adults evaluated for elevated PTH with normal serum calcium,\
-      \ particularly those presenting with osteoporosis, fragility fracture, or nephrolithiasis"
+    populationScope: "Adults with suspected normocalcemic primary hyperparathyroidism"
   citation:
     studyId: "pmid:36382756"
     pmid: "36382756"
@@ -198,619 +370,720 @@ spec:
       pmcid: "PMC10118830"
       openAlexWorkId: "W2263997665"
       url: "https://pubmed.ncbi.nlm.nih.gov/36382756"
-      bibKey: "normocalcemic primary hyperparathyroidism|natalie e cusano|2022"
   sub_intents:
   - name: "diagnose_normocalcemic_phpt"
-    description: "Evaluate biochemical persistence, ionized calcium, and secondary\
-      \ hyperparathyroidism exclusion criteria to diagnose or rule out normocalcemic\
-      \ PHPT."
+    description: "Establishes the diagnosis of normocalcemic PHPT by confirming persistently\
+      \ elevated PTH with consistently normal total and ionized serum calcium on repeated\
+      \ measurements at least three months apart, after rigorously excluding all secondary\
+      \ causes of hyperparathyroidism."
     specializationOf: "reasoning_assess"
     keywords:
     - "diagnosis"
-    - "normocalcemic PHPT"
-    - "elevated PTH"
+    - "PTH"
+    - "serum calcium"
     - "ionized calcium"
-    - "secondary hyperparathyroidism"
-    - "exclusion criteria"
-    cohort_condition:
-      pth_status: "elevated"
-    triggerConditions:
-      clinical_diagnosis: "normocalcemic_phpt"
+    - "exclusion"
     requiredParameters:
-    - "pth_status"
-    - "total_calcium_status"
-    optionalParameters:
-    - "ionized_calcium_status"
-    - "elevated_pth_occasions"
-    - "pth_measurement_interval_months"
-    - "vitamin_d_25oh"
+    - "pth_level"
+    - "serum_calcium_total"
+    - "serum_calcium_ionized"
+    - "hydroxyvitamin_d_25"
     - "egfr"
-    - "sex"
+    - "repeat_pth_confirmed"
+    optionalParameters:
     - "urine_calcium_24h"
-    - "offending_medication_class"
-    - "malabsorption_or_low_calcium_intake"
-    - "phosphate_metabolism_disorder"
-    - "guideline_standard"
-  - name: "evaluate_medical_management"
-    description: "Recommend medical therapy including bisphosphonates/antiresorptives\
-      \ for skeletal protection and advise against cinacalcet in normocalcemic PHPT."
-    specializationOf: "procedural_recipe"
+    - "phosphate_level"
+  - name: "exclude_secondary_hyperparathyroidism"
+    description: "Systematically excludes secondary causes of hyperparathyroidism\
+      \ that could mimic normocalcemic PHPT, including vitamin D deficiency, chronic\
+      \ kidney disease, antiresorptive or other confounding medications, malabsorption\
+      \ syndromes, hypercalciuria, and phosphate metabolism disorders."
+    specializationOf: "reasoning_assess"
     keywords:
-    - "medical therapy"
-    - "bisphosphonates"
-    - "alendronate"
-    - "antiresorptive"
-    - "cinacalcet"
+    - "exclusion"
+    - "secondary cause"
+    - "differential diagnosis"
+    - "washout"
+    triggerConditions:
+      diagnostic_verdict: "suspected_normocalcemic_phpt"
+    requiredParameters:
+    - "hydroxyvitamin_d_25"
+    - "egfr"
+    - "antiresorptive_use"
+    - "lithium_use"
+    - "thiazide_use"
+    - "malabsorption_history"
+    - "urine_calcium_24h"
+    - "phosphate_level"
+    optionalParameters:
+    - "gastric_bypass_history"
+  - name: "assess_organ_involvement"
+    description: "Evaluates skeletal and renal complications in confirmed normocalcemic\
+      \ PHPT, including bone mineral density T-scores, fragility fracture history,\
+      \ and nephrolithiasis presence, to determine disease severity and guide management\
+      \ decisions."
+    specializationOf: "reasoning_assess"
+    keywords:
+    - "bone mineral density"
     - "osteoporosis"
-    - "FRAX"
+    - "nephrolithiasis"
+    - "fracture"
+    - "organ damage"
     triggerConditions:
-      clinical_diagnosis: "normocalcemic_phpt"
+      diagnostic_verdict: "confirmed_normocalcemic_phpt"
     requiredParameters:
-    - "bone_status"
-    optionalParameters:
+    - "lowest_bmd_t_score"
+    - "fracture_history"
     - "nephrolithiasis_present"
-    - "vitamin_d_25oh"
-    - "malabsorption_or_low_calcium_intake"
-  - name: "evaluate_surgical_candidacy"
-    description: "Assess parathyroidectomy candidacy, preoperative localization requirements,\
-      \ and ioPTH-guided operative approach in confirmed normocalcemic PHPT."
-    specializationOf: "procedural_recipe"
+    optionalParameters: []
+  - name: "route_surgical_management"
+    description: "Determines whether parathyroidectomy is indicated based on symptom\
+      \ progression, compelling clinical indications, availability of a clear surgical\
+      \ target on localization studies, and expert multidisciplinary review, following\
+      \ guideline recommendations for cautious surgical referral."
+    specializationOf: "action_directive"
     keywords:
-    - "parathyroidectomy"
     - "surgery"
+    - "parathyroidectomy"
+    - "referral"
     - "localization"
-    - "4D-CT"
-    - "18F-FCH PET/CT"
-    - "ioPTH"
-    - "multiglandular disease"
+    - "multidisciplinary"
     triggerConditions:
-      clinical_diagnosis: "normocalcemic_phpt"
+      management_pathway: "surgical_evaluation"
     requiredParameters:
-    - "bone_status"
-    - "nephrolithiasis_present"
+    - "symptomatic_status"
+    - "imaging_localization"
+    - "disease_progression_evidence"
     optionalParameters:
-    - "disease_progression"
-    - "localization_target_identified"
-    - "concordant_single_gland_imaging"
-    - "iopth_cure_achieved"
-    - "experienced_endocrine_review"
+    - "multiglandular_disease_suspected"
+  - name: "select_medical_management"
+    description: "Selects appropriate pharmacotherapy when surgery is not indicated\
+      \ or declined, primarily recommending bisphosphonates for osteoporosis or high\
+      \ fracture risk, while noting that cinacalcet is not reasonable for normocalcemic\
+      \ PHPT due to absence of hypercalcemia."
+    specializationOf: "action_directive"
+    keywords:
+    - "pharmacotherapy"
+    - "bisphosphonate"
+    - "alendronate"
+    - "cinacalcet"
+    - "medical management"
+    triggerConditions:
+      management_pathway: "medical_management"
+    requiredParameters:
+    - "lowest_bmd_t_score"
+    - "fracture_risk_assessment"
+    optionalParameters: []
+  - name: "monitor_longitudinal_progression"
+    description: "Establishes a longitudinal monitoring plan for confirmed normocalcemic\
+      \ PHPT, tracking PTH persistence, transition to hypercalcemia (~19% within 2–\
+      4 years), development of new complications (fractures, nephrolithiasis, worsening\
+      \ BMD), and spontaneous normalization of PTH levels."
+    specializationOf: "reasoning_assess"
+    keywords:
+    - "monitoring"
+    - "follow-up"
+    - "progression"
+    - "hypercalcemia"
+    - "natural history"
+    triggerConditions:
+      diagnostic_verdict: "confirmed_normocalcemic_phpt"
+    requiredParameters:
+    - "months_since_diagnosis"
+    - "current_pth_level"
+    - "current_serum_calcium_total"
+    optionalParameters:
+    - "disease_progression_evidence"
+    - "pth_level"
+    - "serum_calcium_total"
   parameters:
-    pth_status:
-      type: "string"
-      description: "Serum parathyroid hormone (PTH) concentration status relative\
-        \ to the laboratory reference range (e.g., elevated or normal)."
+    pth_level:
+      type: "number"
+      unit: "pg/mL"
+      description: "Serum parathyroid hormone concentration measured by immunoassay;\
+        \ must be persistently elevated above reference range for normocalcemic PHPT\
+        \ diagnosis."
       grounding:
-        schemaOrg: "https://schema.org/PropertyValue"
+        schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
       - "PTH"
       - "parathyroid hormone"
       - "intact PTH"
-      multiValued: false
-      enum:
-        normal:
-          description: "PTH concentration within the normal reference range."
-          synonyms:
-          - "normal PTH"
-          - "euparathyroid"
-        elevated:
-          description: "PTH concentration above the upper limit of normal."
-          synonyms:
-          - "elevated PTH"
-          - "high PTH"
-          - "increased PTH"
-          - "hyperparathyroidism"
-    elevated_pth_occasions:
-      type: "number"
-      unit: "count"
-      description: "Number of separate occasions on which serum PTH concentration\
-        \ was measured as elevated (e.g., 1, 2, 3)."
-      grounding:
-        schemaOrg: "https://schema.org/MedicalTest"
-      synonyms:
-      - "occasions"
-      - "separate occasions"
-      - "elevated PTH occasions"
-      - "PTH measurement count"
-      - "repeated PTH measurements"
-      multiValued: false
+      - "serum PTH"
+      - "parathyroid hormone level"
+      - "pth level"
       rangeArchetype: "quantitative_boundary"
-      dimension: "count"
+      dimension: "dimension:concentration"
       ranges:
-        single_or_none:
-        - 0.0
-        - 2.0
-        multiple:
-        - 2.0
-        - 100.0
-    pth_measurement_interval_months:
-      type: "number"
-      unit: "months"
-      description: "Time interval in months between repeated elevated PTH measurements\
-        \ (guidelines require at least 3 months apart, e.g., 3, 6, 12)."
-      grounding:
-        schemaOrg: "https://schema.org/MedicalTest"
-      synonyms:
-      - "months apart"
-      - "interval between PTH measurements"
-      - "repeat measurement interval"
-      - "follow-up interval"
-      multiValued: false
-      rangeArchetype: "quantitative_boundary"
-      dimension: "time"
-      ranges:
-        insufficient_interval:
-        - 0.0
-        - 3.0
-        sufficient_interval:
-        - 3.0
-        - 240.0
-    total_calcium_status:
-      type: "string"
-      description: "Albumin-adjusted total serum calcium status across repeated measurements\
-        \ (e.g., persistently normal, elevated, or low)."
-      grounding:
-        schemaOrg: "https://schema.org/PropertyValue"
-      synonyms:
-      - "serum calcium"
-      - "albumin-adjusted calcium"
-      - "total serum calcium"
-      multiValued: false
-      enum:
         low:
-          description: "Albumin-adjusted total serum calcium below the normal reference\
-            \ range."
-          synonyms:
-          - "hypocalcemia"
-          - "low calcium"
+        - 0.0
+        - 15.0
         normal:
-          description: "Consistently normal albumin-adjusted total serum calcium on\
-            \ repeated testing."
-          synonyms:
-          - "normocalcemia"
-          - "normal serum calcium"
-          - "normal total calcium"
-          - "normal total serum calcium"
-          - "normal albumin-adjusted total serum calcium"
+        - 15.0
+        - 65.0
         elevated:
-          description: "Albumin-adjusted total serum calcium above the upper limit\
-            \ of normal on any occasion."
-          synonyms:
-          - "hypercalcemia"
-          - "high calcium"
-    ionized_calcium_status:
-      type: "string"
-      description: "Serum ionized calcium status, required to exclude classic hypercalcemic\
-        \ PHPT (4-64% of suspected normocalcemic PHPT patients reclassify with ionized\
-        \ calcium testing)."
+        - 65.0
+        - 1000.0
+    serum_calcium_total:
+      type: "number"
+      unit: "mg/dL"
+      description: "Total serum calcium concentration, optionally albumin-adjusted;\
+        \ must be consistently within normal range for normocalcemic PHPT diagnosis."
       grounding:
-        schemaOrg: "https://schema.org/PropertyValue"
+        schemaOrg: "https://schema.org/MedicalTest"
+      synonyms:
+      - "total calcium"
+      - "albumin-adjusted calcium"
+      - "corrected calcium"
+      - "albumin-adjusted serum calcium"
+      - "corrected serum calcium"
+      - "serum calcium total"
+      rangeArchetype: "quantitative_boundary"
+      dimension: "dimension:concentration"
+      ranges:
+        low:
+        - 0.0
+        - 8.5
+        normal:
+        - 8.5
+        - 10.2
+        elevated:
+        - 10.2
+        - 25.0
+    serum_calcium_ionized:
+      type: "number"
+      unit: "mg/dL"
+      description: "Ionized (free) serum calcium concentration, the physiologically\
+        \ active fraction; measurement can reclassify 4-64% of suspected normocalcemic\
+        \ patients as having traditional hypercalcemic disease."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
       - "ionized calcium"
       - "free calcium"
       - "iCa"
-      multiValued: false
-      enum:
-        not_measured:
-          description: "Ionized calcium has not yet been measured."
-          synonyms:
-          - "not measured"
-          - "not yet measured"
-          - "unknown"
-          - "pending"
+      - "serum calcium ionized"
+      - "free"
+      - "ionized"
+      rangeArchetype: "quantitative_boundary"
+      dimension: "dimension:concentration"
+      ranges:
         low:
-          description: "Ionized serum calcium below the normal reference range."
-          synonyms:
-          - "low ionized calcium"
+        - 0.0
+        - 4.5
         normal:
-          description: "Persistently normal ionized serum calcium."
-          synonyms:
-          - "normal ionized calcium"
+        - 4.5
+        - 5.3
         elevated:
-          description: "Ionized serum calcium above the upper limit of normal."
-          synonyms:
-          - "high ionized calcium"
-          - "elevated ionized calcium"
-    vitamin_d_25oh:
+        - 5.3
+        - 10.0
+    hydroxyvitamin_d_25:
       type: "number"
       unit: "ng/mL"
-      description: "Serum 25-hydroxyvitamin D concentration in ng/mL (e.g., 15, 24,\
-        \ 35). Fourth International Workshop requires >=20 ng/mL; ESE Expert Consensus\
-        \ requires >=30 ng/mL."
+      description: "Serum 25-hydroxyvitamin D concentration used to assess vitamin\
+        \ D status and exclude deficiency as a secondary cause of hyperparathyroidism."
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
-      - "25-hydroxyvitamin D"
       - "25(OH)D"
       - "vitamin D level"
-      multiValued: false
+      - "calcifediol"
+      - "serum 25-hydroxyvitamin D"
+      - "hydroxyvitamin d 25"
       rangeArchetype: "quantitative_boundary"
-      dimension: "concentration"
+      dimension: "dimension:concentration"
       ranges:
         deficient:
         - 0.0
         - 20.0
-        insufficient_ese:
+        insufficient:
         - 20.0
         - 30.0
         sufficient:
         - 30.0
-        - 250.0
+        - 100.0
+        toxic:
+        - 100.0
+        - 200.0
     egfr:
       type: "number"
       unit: "mL/min"
-      description: "Estimated glomerular filtration rate (eGFR) in mL/min (e.g., 45,\
-        \ 72, 95). Must be >=60 mL/min to exclude stage 3-5 chronic kidney disease."
+      description: "Estimated glomerular filtration rate used to screen for chronic\
+        \ kidney disease as a secondary cause of elevated PTH; must be at least 60\
+        \ mL/min to exclude stage 3-5 CKD."
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
+      - "eGFR"
+      - "glomerular filtration rate"
       - "GFR"
-      - "estimated glomerular filtration rate"
-      - "renal function"
-      multiValued: false
+      - "estimated GFR"
       rangeArchetype: "quantitative_boundary"
-      dimension: "flow_rate"
+      dimension: "dimension:volume_flow_rate"
       ranges:
-        ckd_stage_3_to_5:
+        impaired:
         - 0.0
         - 60.0
-        preserved_renal_function:
+        normal:
         - 60.0
-        - 300.0
-    sex:
-      type: "string"
-      description: "Patient biological sex, used for sex-specific 24-hour urine calcium\
-        \ hypercalciuria cutoffs (>250 mg/24h for women, >300 mg/24h for men)."
+        - 200.0
+    repeat_pth_confirmed:
+      type: "boolean"
+      description: "Whether elevated PTH has been confirmed on at least two separate\
+        \ occasions at least three months apart with consistently normal calcium."
       grounding:
         schemaOrg: "https://schema.org/PropertyValue"
       synonyms:
-      - "biological sex"
-      - "gender"
-      multiValued: false
-      enum:
-        female:
-          description: "Female patient (hypercalciuria threshold >250 mg/24h)."
-          synonyms:
-          - "woman"
-          - "F"
-        male:
-          description: "Male patient (hypercalciuria threshold >300 mg/24h)."
-          synonyms:
-          - "man"
-          - "M"
+      - "persistent PTH elevation"
+      - "repeated PTH confirmation"
+      - "repeat pth confirmed"
     urine_calcium_24h:
       type: "number"
       unit: "mg/24h"
-      description: "24-hour urinary calcium excretion in mg/24h (e.g., 180, 275, 340).\
-        \ Hypercalciuria is defined as >250 mg/24h in women or >300 mg/24h in men."
+      description: "24-hour urinary calcium excretion used to identify hypercalciuria\
+        \ as a potential secondary cause of hyperparathyroidism. Thresholds: >250\
+        \ mg for women, >300 mg for men."
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
       - "24-hour urine calcium"
       - "urinary calcium excretion"
-      multiValued: false
-      dimension: "mass"
-    offending_medication_class:
-      type: "string"
-      description: "Current or recent exposure to medications known to cause secondary\
-        \ PTH elevation (bisphosphonates, denosumab, lithium, diuretics, proton pump\
-        \ inhibitors, or SGLT-2 inhibitors)."
+      - "urine calcium 24h"
+      rangeArchetype: "cumulative_integral"
+      ranges:
+        normal:
+        - 0.0
+        - 250.0
+        borderline:
+        - 250.0
+        - 300.0
+        hypercalciuria:
+        - 300.0
+        - 1000.0
+    phosphate_level:
+      type: "number"
+      unit: "mg/dL"
+      description: "Serum inorganic phosphate concentration to exclude phosphate metabolism\
+        \ disorders as a cause of secondary hyperparathyroidism."
       grounding:
-        schemaOrg: "https://schema.org/Drug"
+        schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
-      - "medications"
-      - "PTH-elevating drugs"
-      - "secondary cause medications"
-      multiValued: false
+      - "serum phosphate"
+      - "inorganic phosphorus"
+      - "inorganic phosphate"
+      - "phosphate level"
+      rangeArchetype: "quantitative_boundary"
+      dimension: "dimension:concentration"
+      ranges:
+        hypophosphatemia:
+        - 0.0
+        - 2.5
+        normal:
+        - 2.5
+        - 4.5
+        hyperphosphatemia:
+        - 4.5
+        - 20.0
+    antiresorptive_use:
+      type: "string"
+      description: "Current or recent use of antiresorptive medications that block\
+        \ calcium release from bone and cause secondary hyperparathyroidism."
+      grounding:
+        schemaOrg: "https://schema.org/PropertyValue"
+      synonyms:
+      - "bisphosphonate use"
+      - "denosumab use"
+      - "antiresorptive use"
       enum:
         none:
-          description: "No offending medications causing secondary hyperparathyroidism."
+          description: "none"
           synonyms:
-          - "no medications"
-          - "absent"
-        bisphosphonate:
-          description: "Bisphosphonate therapy (e.g., zoledronic acid, which can elevate\
-            \ PTH for up to 1 year)."
+          - "none"
+        oral_bisphosphonate:
+          description: "oral bisphosphonate"
           synonyms:
-          - "zoledronic acid"
-          - "alendronate"
-          - "antiresorptive"
+          - "oral bisphosphonate"
+        iv_bisphosphonate:
+          description: "iv bisphosphonate"
+          synonyms:
+          - "iv bisphosphonate"
         denosumab:
-          description: "Denosumab therapy (causes marked PTH elevation peaking around\
-            \ 3 months post-dose)."
+          description: "denosumab"
           synonyms:
-          - "Prolia"
-          - "RANKL inhibitor"
-        lithium:
-          description: "Lithium therapy (shifts calcium sensing)."
-          synonyms:
-          - "lithium carbonate"
-        diuretic:
-          description: "Diuretic therapy such as hydrochlorothiazide or furosemide."
-          synonyms:
-          - "hydrochlorothiazide"
-          - "thiazide"
-          - "furosemide"
-          - "loop diuretic"
-        ppi:
-          description: "Proton pump inhibitor therapy."
-          synonyms:
-          - "PPI"
-          - "omeprazole"
-        sglt2_inhibitor:
-          description: "SGLT-2 inhibitor therapy."
-          synonyms:
-          - "SGLT2i"
-          - "empagliflozin"
-          - "dapagliflozin"
-        multiple:
-          description: "Multiple offending medication classes present."
-          synonyms:
-          - "combined medications"
-    malabsorption_or_low_calcium_intake:
+          - "denosumab"
+    lithium_use:
       type: "boolean"
-      description: "Presence of insufficient dietary/supplemental calcium intake or\
-        \ malabsorption conditions such as celiac disease or gastric bypass surgery."
+      description: "Current lithium therapy, which shifts calcium sensing receptor\
+        \ set-point and causes secondary hyperparathyroidism mimicking normocalcemic\
+        \ PHPT."
+      grounding:
+        schemaOrg: "https://schema.org/PropertyValue"
+      synonyms:
+      - "lithium therapy"
+      - "lithium use"
+    thiazide_use:
+      type: "boolean"
+      description: "Current thiazide or loop diuretic use, which alters calcium handling\
+        \ and may elevate PTH concentrations."
+      grounding:
+        schemaOrg: "https://schema.org/PropertyValue"
+      synonyms:
+      - "diuretic use"
+      - "hydrochlorothiazide"
+      - "furosemide"
+      - "diuretic_use"
+      - "thiazide use"
+    malabsorption_history:
+      type: "boolean"
+      description: "History of conditions causing calcium malabsorption including\
+        \ celiac disease, gastric bypass surgery, or chronic low dietary calcium intake."
       grounding:
         schemaOrg: "https://schema.org/PropertyValue"
       synonyms:
       - "celiac disease"
       - "gastric bypass"
-      - "malabsorption"
       - "low calcium intake"
-      multiValued: false
-    phosphate_metabolism_disorder:
-      type: "boolean"
-      description: "Presence of hypophosphatemia, hyperphosphatemia, or other disorders\
-        \ of extracellular phosphate metabolism."
+      - "celiac_disease"
+      - "gastric_bypass"
+      - "malabsorption history"
+    lowest_bmd_t_score:
+      type: "number"
+      description: "Lowest DXA-derived T-score across measured skeletal sites (lumbar\
+        \ spine, femoral neck, total hip, or distal radius one-third). Used to determine\
+        \ osteoporosis status and guide antiresorptive therapy selection."
       grounding:
-        schemaOrg: "https://schema.org/PropertyValue"
+        schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
-      - "hypophosphatemia"
-      - "hyperphosphatemia"
-      - "phosphate disorder"
-      multiValued: false
-    guideline_standard:
-      type: "string"
-      description: "Guideline standard applied for diagnostic exclusion thresholds:\
-        \ Fourth International Workshop (2013, 25(OH)D >=20 ng/mL) or European Society\
-        \ of Endocrinology Expert Consensus (2021, 25(OH)D >=30 ng/mL and phosphate\
-        \ disorder exclusion)."
-      grounding:
-        schemaOrg: "https://schema.org/PropertyValue"
-      synonyms:
-      - "diagnostic guideline"
-      - "consensus criteria"
-      multiValued: false
-      default: "ese_2021"
-      enum:
-        fourth_workshop_2013:
-          description: "Fourth International Workshop on Asymptomatic PHPT (2013):\
-            \ requires 25(OH)D >=20 ng/mL."
-          synonyms:
-          - "4th International Workshop"
-          - "2013 guidelines"
-        ese_2021:
-          description: "European Society of Endocrinology Expert Consensus (2021):\
-            \ requires 25(OH)D >=30 ng/mL and exclusion of phosphate metabolism disorders."
-          synonyms:
-          - "ESE 2021"
-          - "ESE Expert Consensus"
-    bone_status:
-      type: "string"
-      description: "Skeletal status including bone mineral density category, worsening\
-        \ BMD progression, or fragility fracture history."
-      grounding:
-        schemaOrg: "https://schema.org/PropertyValue"
-      synonyms:
-      - "BMD status"
-      - "skeletal status"
-      - "osteoporosis status"
-      multiValued: false
-      enum:
-        normal:
-          description: "Normal bone mineral density without fragility fracture."
-          synonyms:
-          - "normal BMD"
-        osteopenia_low_risk:
-          description: "Osteopenia without elevated FRAX fracture risk."
-          synonyms:
-          - "low bone mass"
-        osteopenia_elevated_frax:
-          description: "Osteopenia with elevated fracture risk per country-specific\
-            \ FRAX score."
-          synonyms:
-          - "osteopenia high FRAX"
+      - "T-score"
+      - "DXA T-score"
+      - "bone mineral density T-score"
+      - "dxa_t_score_min"
+      - "bmd_t_score_lowest"
+      - "lowest bmd t score"
+      rangeArchetype: "quantitative_boundary"
+      ranges:
         osteoporosis:
-          description: "Osteoporosis on DXA bone mineral density testing."
-          synonyms:
-          - "osteoporosis"
-          - "DXA-confirmed osteoporosis"
-          - "osteoporotic BMD"
-        worsening_bmd:
-          description: "Documented worsening bone mineral density over time."
-          synonyms:
-          - "progressive BMD loss"
-          - "declining BMD"
-        fragility_fracture:
-          description: "History of clinical or vertebral fragility fracture."
-          synonyms:
-          - "fracture"
-          - "vertebral fracture"
+        - -10.0
+        - -2.5
+        osteopenia:
+        - -2.5
+        - -1.0
+        normal:
+        - -1.0
+        - 10.0
+    fracture_history:
+      type: "boolean"
+      description: "History of any fragility or vertebral fracture suggestive of skeletal\
+        \ complication from hyperparathyroidism."
+      grounding:
+        schemaOrg: "https://schema.org/PropertyValue"
+      synonyms:
+      - "fragility fracture"
+      - "vertebral fracture"
+      - "fracture"
+      - "fragility_fracture"
+      - "vertebral_fracture"
+      - "fracture history"
     nephrolithiasis_present:
       type: "boolean"
-      description: "History or imaging evidence of kidney stones (nephrolithiasis)."
+      description: "Presence of kidney stones on imaging or clinical history indicating\
+        \ renal complication of hyperparathyroidism."
       grounding:
         schemaOrg: "https://schema.org/PropertyValue"
       synonyms:
-      - "nephrolithiasis"
-      - "recurrent nephrolithiasis"
       - "kidney stones"
       - "renal calculi"
-      - "urolithiasis"
-      multiValued: false
-    disease_progression:
-      type: "boolean"
-      description: "Evidence of progressive disease during follow-up (e.g., transition\
-        \ to hypercalcemia, new hypercalciuria, new kidney stone, new fracture, or\
-        \ worsening BMD)."
+      - "nephrolithiasis"
+      - "kidney_stones"
+      - "renal_calculi"
+      - "nephrolithiasis present"
+    symptomatic_status:
+      type: "string"
+      description: "Clinical presentation status categorizing whether the patient\
+        \ has symptomatic or asymptomatic disease."
       grounding:
-        schemaOrg: "https://schema.org/MedicalCondition"
+        schemaOrg: "https://schema.org/MedicalSignOrSymptom"
       synonyms:
-      - "progressive disease"
-      - "clinical progression"
-      - "disease progression"
-      - "transition to hypercalcemia"
-      - "overt hypercalcemia"
-      - "new hypercalciuria"
-      - "new kidney stone"
-      - "new fracture"
-      - "new fragility fracture"
-      - "worsening BMD"
-      - "declining bone mineral density"
-      multiValued: false
-    localization_target_identified:
-      type: "boolean"
-      description: "Whether preoperative localization imaging (neck ultrasound, 99mTc-sestamibi/SPECT-CT,\
-        \ 4D-CT, or 18F-FCH PET/CT) identifies a clear surgical parathyroid target."
-      grounding:
-        schemaOrg: "https://schema.org/PropertyValue"
-      synonyms:
-      - "positive localization"
-      - "clear surgical target"
-      - "surgical target"
-      - "parathyroid surgical target"
-      - "parathyroid localization"
-      - "neck ultrasound localization"
-      - "99mTc-sestamibi localization"
-      - "SPECT-CT localization"
-      - "4D-CT localization"
-      - "18F-FCH PET/CT localization"
-      multiValued: false
-    concordant_single_gland_imaging:
-      type: "boolean"
-      description: "Whether more than one preoperative imaging modality provides concordant\
-        \ evidence for single-gland disease."
+      - "symptomatic"
+      - "asymptomatic"
+      - "symptomatic status"
+      enum:
+        symptomatic:
+          description: "symptomatic"
+          synonyms:
+          - "symptomatic"
+        asymptomatic:
+          description: "asymptomatic"
+          synonyms:
+          - "asymptomatic"
+    imaging_localization:
+      type: "string"
+      description: "Preoperative localization imaging result identifying hyperfunctioning\
+        \ parathyroid gland(s) by ultrasound, sestamibi scintigraphy, 4D-CT, SPECT-CT,\
+        \ or 18F-FCH PET/CT."
       grounding:
         schemaOrg: "https://schema.org/MedicalProcedure"
       synonyms:
-      - "concordant imaging"
-      - "concordant single-gland localization"
-      - "concordant single-gland imaging"
-      - "single-gland localization"
-      multiValued: false
-    iopth_cure_achieved:
+      - "localization scan"
+      - "parathyroid imaging"
+      - "sestamibi scan"
+      - "preoperative_localization_result"
+      - "imaging localization"
+      enum:
+        single_focal_lesion:
+          description: "single focal lesion"
+          synonyms:
+          - "single focal lesion"
+        multiglandular:
+          description: "multiglandular"
+          synonyms:
+          - "multiglandular"
+        negative:
+          description: "negative"
+          synonyms:
+          - "negative"
+        inconclusive:
+          description: "inconclusive"
+          synonyms:
+          - "inconclusive"
+        not_performed:
+          description: "not performed"
+          synonyms:
+          - "not performed"
+    disease_progression_evidence:
       type: "boolean"
-      description: "Whether intraoperative PTH (ioPTH) decline confirms biochemical\
-        \ cure after single-gland excision."
+      description: "Evidence of disease progression including worsening BMD, new fractures,\
+        \ new nephrolithiasis, or rising calcium levels during follow-up."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalCondition"
+      synonyms:
+      - "progression"
+      - "worsening disease"
+      - "disease progression evidence"
+    multiglandular_disease_suspected:
+      type: "boolean"
+      description: "Suspicion of multiglandular involvement based on imaging concordance\
+        \ patterns or intraoperative findings, which increases surgical complexity\
+        \ and conversion risk."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalCondition"
+      synonyms:
+      - "multigland disease"
+      - "three-gland or four-gland disease"
+      - "multiglandular disease suspected"
+    fracture_risk_assessment:
+      type: "string"
+      description: "Composite fracture risk category derived from country-specific\
+        \ FRAX score or clinical judgment to guide antiresorptive therapy selection\
+        \ in patients with normocalcemic PHPT who have osteopenia."
       grounding:
         schemaOrg: "https://schema.org/PropertyValue"
       synonyms:
-      - "ioPTH decline"
-      - "ioPTH biochemical cure"
-      - "intraoperative PTH cure"
-      multiValued: false
-    experienced_endocrine_review:
+      - "FRAX score"
+      - "fracture risk"
+      - "frax_risk_category"
+      - "fracture risk assessment"
+      enum:
+        high:
+          description: "high"
+          synonyms:
+          - "high"
+        intermediate:
+          description: "intermediate"
+          synonyms:
+          - "intermediate"
+        low:
+          description: "low"
+          synonyms:
+          - "low"
+    months_since_diagnosis:
+      type: "number"
+      unit: "months"
+      description: "Elapsed time since initial diagnosis of normocalcemic PHPT, used\
+        \ to contextualize monitoring frequency and progression risk."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalCondition"
+      synonyms:
+      - "follow-up duration"
+      - "time since diagnosis"
+      - "follow_up_duration_months"
+      - "monitoring_duration_months"
+      - "months since diagnosis"
+      rangeArchetype: "quantitative_boundary"
+      dimension: "dimension:time"
+      ranges:
+        early_followup:
+        - 0.0
+        - 24.0
+        intermediate_followup:
+        - 24.0
+        - 48.0
+        extended_followup:
+        - 48.0
+        - 360.0
+    current_pth_level:
+      type: "number"
+      unit: "pg/mL"
+      description: "Most recent serum PTH measurement during longitudinal follow-up\
+        \ to track persistence or spontaneous normalization."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalTest"
+      synonyms:
+      - "current PTH"
+      - "latest PTH"
+      - "followup_pth_pg_ml"
+      - "current pth level"
+      rangeArchetype: "quantitative_boundary"
+      dimension: "dimension:concentration"
+      ranges:
+        low:
+        - 0.0
+        - 15.0
+        normal:
+        - 15.0
+        - 65.0
+        elevated:
+        - 65.0
+        - 1000.0
+    current_serum_calcium_total:
+      type: "number"
+      unit: "mg/dL"
+      description: "Most recent total serum calcium measurement during follow-up to\
+        \ detect transition from normocalcemic to hypercalcemic PHPT."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalTest"
+      synonyms:
+      - "current calcium"
+      - "latest serum calcium"
+      - "followup_serum_calcium_mg_dl"
+      - "current serum calcium total"
+      rangeArchetype: "quantitative_boundary"
+      dimension: "dimension:concentration"
+      ranges:
+        low:
+        - 0.0
+        - 8.5
+        normal:
+        - 8.5
+        - 10.2
+        elevated:
+        - 10.2
+        - 25.0
+    gastric_bypass_history:
       type: "boolean"
-      description: "Whether the patient has undergone experienced multidisciplinary\
-        \ endocrine review and referral to an experienced parathyroid surgeon."
+      description: "History of gastric bypass surgery, which causes calcium malabsorption\
+        \ and secondary hyperparathyroidism."
       grounding:
         schemaOrg: "https://schema.org/PropertyValue"
       synonyms:
-      - "experienced endocrine review"
-      - "experienced multidisciplinary endocrine review"
-      - "multidisciplinary endocrine review"
-      - "experienced surgeon referral"
+      - "gastric bypass"
+      - "bariatric surgery"
+      - "bariatric_surgery"
+      - "gastric bypass history"
+    prediabetes_status:
+      type: "boolean"
+      description: "Whether the patient has prediabetes, a relevant clinical context\
+        \ for evaluating whether parathyroidectomy impacts glycemic control outcomes\
+        \ such as HOMA-B and HbA1c in normocalcemic PHPT."
+      grounding:
+        schemaOrg: "https://schema.org/PropertyValue"
+      synonyms:
+      - "impaired_fasting_glucose"
+      - "impaired_glucose_tolerance"
+      - "prediabetes status"
       multiValued: false
   outputs:
-    clinical_diagnosis:
+    diagnostic_verdict:
       type: "string"
-      description: "Derived diagnostic classification (normocalcemic_phpt, hypercalcemic_phpt,\
-        \ secondary_hyperparathyroidism, incomplete_workup, transient_pth_elevation,\
-        \ or normal_parathyroid_status)."
+      description: "Primary diagnostic classification: confirmed normocalcemic PHPT,\
+        \ possible normocalcemic PHPT pending repeat testing, traditional hypercalcemic\
+        \ PHPT upon ionized calcium reclassification, or secondary hyperparathyroidism."
       specializationOf: "verdict"
-    secondary_causes_identified:
+    clinical_exclusion_alert:
       type: "string"
-      description: "Identified secondary causes of hyperparathyroidism (vitamin D\
-        \ deficiency, CKD stage 3-5, offending medications, malabsorption/low calcium\
-        \ intake, hypercalciuria, or phosphate disorder) or confirmation that none\
-        \ are present."
-      specializationOf: "finding"
-    workup_recommendation:
-      type: "string"
-      description: "Recommended diagnostic or exclusion next steps such as measuring\
-        \ ionized calcium, repeating PTH and calcium at >=3 months, repleting vitamin\
-        \ D, or trialing hydrochlorothiazide for hypercalciuria."
-      specializationOf: "recommendation"
-    medical_therapy_recommendation:
-      type: "string"
-      description: "Pharmacologic management guidance including bisphosphonate/antiresorptive\
-        \ therapy for osteoporosis or elevated FRAX risk and avoidance of cinacalcet\
-        \ in normocalcemic PHPT."
-      specializationOf: "recommendation"
-    surgical_recommendation:
-      type: "string"
-      description: "Parathyroidectomy candidacy, preoperative localization guidance,\
-        \ and operative approach (focused exploration with ioPTH vs bilateral four-gland\
-        \ exploration vs conservative monitoring)."
-      specializationOf: "recommendation"
-    clinical_alert:
-      type: "string"
-      description: "Clinical alert highlighting key pitfalls such as hypercalcemic\
-        \ reclassification on ionized calcium, cinacalcet inappropriateness, or elevated\
-        \ risk of multiglandular disease and surgical conversion."
+      description: "Alert identifying specific secondary causes of hyperparathyroidism\
+        \ (vitamin D deficiency, CKD, medications, malabsorption, hypercalciuria,\
+        \ phosphate disorders) that must be resolved before a definitive diagnosis\
+        \ can be made."
       specializationOf: "alert"
+    management_pathway:
+      type: "string"
+      description: "Routing verdict directing the patient toward surgical evaluation,\
+        \ medical management, or conservative monitoring based on symptom status,\
+        \ disease progression, and localization findings."
+      specializationOf: "verdict"
+    therapy_recommendation:
+      type: "string"
+      description: "Specific therapeutic action: bisphosphonate plus cholecalciferol\
+        \ for osteoporosis, surgical referral with experienced surgeon, or continued\
+        \ observation without intervention."
+      specializationOf: "recommendation"
+    progression_risk_finding:
+      type: "string"
+      description: "Assessment finding regarding likelihood of transition to hypercalcemia\
+        \ or development of new complications based on follow-up duration and current\
+        \ biochemical trajectory."
+      specializationOf: "finding"
+    localization_suitability_finding:
+      type: "string"
+      description: "Finding regarding adequacy of preoperative localization imaging\
+        \ for surgical planning, noting lower positivity rates in normocalcemic versus\
+        \ hypercalcemic PHPT."
+      specializationOf: "finding"
+    monitoring_schedule_recommendation:
+      type: "string"
+      description: "Recommended interval and parameters for longitudinal follow-up\
+        \ including PTH, calcium, BMD, and renal imaging reassessment."
+      specializationOf: "recommendation"
+    cardiovascular_risk_finding:
+      type: "string"
+      description: "Finding regarding the impact of parathyroidectomy on cardiovascular\
+        \ risk factors including blood pressure, serum cholesterol, and insulin resistance\
+        \ in normocalcemic PHPT, noting that guidelines do not recommend surgery solely\
+        \ to improve cardiovascular risk due to lack of evidence."
+      specializationOf: "finding"
+    quality_of_life_finding:
+      type: "string"
+      description: "Finding regarding improvement in quality-of-life domains after\
+        \ parathyroidectomy in normocalcemic PHPT, assessed by SF-36 v.2 questionnaire,\
+        \ with improvement in anxiety at 3 months, thirst at 6 and 12 months, and\
+        \ fatigue at 12 months."
+      specializationOf: "finding"
   suggestions:
-  - label: "Confirmed Normocalcemic PHPT with Osteoporosis"
-    prompt: "A 62-year-old woman has elevated PTH on 3 separate occasions over 9 months,\
-      \ persistently normal albumin-adjusted total serum calcium and normal ionized\
-      \ calcium, 25(OH)D 34 ng/mL, eGFR 78 mL/min, 24-hour urine calcium 190 mg/24h,\
-      \ no offending medications or malabsorption, and DXA-confirmed osteoporosis.\
-      \ Does she meet criteria for normocalcemic PHPT and what medical or surgical\
-      \ management is recommended?"
-  - label: "Suspected Normocalcemic PHPT Without Ionized Calcium or Vitamin D Repletion"
-    prompt: "A 55-year-old man has 1 isolated elevated PTH measurement (0 months follow-up\
-      \ interval) with normal total serum calcium, ionized calcium not measured, 25(OH)D\
-      \ 17 ng/mL, and eGFR 82 mL/min. Can normocalcemic PHPT be diagnosed and what\
-      \ workup is recommended?"
-  - label: "Surgical Planning for Symptomatic Normocalcemic PHPT"
-    prompt: "A 57-year-old man has elevated PTH on 4 separate occasions over 12 months,\
-      \ persistently normal albumin-adjusted total serum calcium and normal ionized\
-      \ calcium, 25(OH)D 38 ng/mL, eGFR 85 mL/min, 24-hour urine calcium 220 mg/24h,\
-      \ no offending medications or malabsorption, recurrent nephrolithiasis (kidney\
-      \ stones), experienced multidisciplinary endocrine review, and a clear parathyroid\
-      \ surgical target with concordant single-gland localization on neck ultrasound\
-      \ and 4D-CT. Is parathyroidectomy indicated and what operative approach is recommended?"
+  - label: "Diagnose Normocalcemic Phpt"
+    prompt: "Evaluate patient with pth level 75 pg/mL, serum calcium total 9.5 mg/dL,\
+      \ serum calcium ionized 4.9 mg/dL."
+  - label: "Exclude Secondary Hyperparathyroidism"
+    prompt: "Evaluate patient with hydroxyvitamin d 25 35 ng/mL, egfr 70 mL/min, antiresorptive\
+      \ use none."
+  - label: "Assess Organ Involvement"
+    prompt: "Evaluate patient with lowest bmd t score -3.0, fracture history present,\
+      \ nephrolithiasis present present."
+  - label: "Route Surgical Management"
+    prompt: "Evaluate patient with symptomatic status symptomatic, imaging localization\
+      \ single focal lesion, disease progression evidence present."
   faqs:
-  - question: "What biochemical criteria are required to diagnose normocalcemic primary\
-      \ hyperparathyroidism?"
-    answer: "Normocalcemic PHPT requires an elevated PTH concentration on multiple\
-      \ occasions at least 3 months apart with consistently normal albumin-adjusted\
-      \ total and ionized serum calcium, plus rigorous exclusion of all secondary\
-      \ causes of hyperparathyroidism."
-  - question: "What 25-hydroxyvitamin D and eGFR cutoffs exclude secondary hyperparathyroidism?"
-    answer: "Serum 25-hydroxyvitamin D must be at least 20 ng/mL per the Fourth International\
-      \ Workshop guidelines or at least 30 ng/mL per the European Society of Endocrinology\
-      \ Expert Consensus, and eGFR must be at least 60 mL/min to exclude stage 3-5\
-      \ chronic kidney disease."
-  - question: "What 24-hour urine calcium thresholds define hypercalciuria as an exclusion\
-      \ criterion?"
-    answer: "Hypercalciuria is defined as 24-hour urine calcium excretion >250 mg\
-      \ for women or >300 mg for men. The European Society of Endocrinology Expert\
-      \ Consensus recommends a trial of hydrochlorothiazide to test whether correcting\
-      \ hypercalciuria resolves the elevated PTH."
-  - question: "When are medical therapy and parathyroidectomy recommended for normocalcemic\
-      \ PHPT?"
-    answer: "Antiresorptive therapy (such as bisphosphonates) is considered for osteoporosis\
-      \ or osteopenia with elevated FRAX fracture risk, whereas cinacalcet is considered\
-      \ unreasonable in normocalcemic PHPT. Parathyroidectomy is reserved for clearly\
-      \ established cases with compelling indications (symptoms, fractures, kidney\
-      \ stones, or worsening BMD), experienced endocrine review, and a clear surgical\
-      \ target."
-  extractedAt: "2026-12-12T11:39:15.356823168Z"
-  updatedAt: "2026-12-12T11:39:15.356832656Z"
+  - question: "What minimum 25-hydroxyvitamin D level is required before diagnosing\
+      \ normocalcemic PHPT?"
+    answer: "The Fourth International Workshop guidelines require at least 20 ng/mL;\
+      \ the European Society of Endocrinology Expert Consensus requires at least 30\
+      \ ng/mL."
+  - question: "What proportion of patients with normocalcemic PHPT progress to hypercalcemia?"
+    answer: "Approximately 19% of patients develop hypercalcemia over a median follow-up\
+      \ of 2–4 years, with the majority transitioning within the first two years."
+  - question: "Why is cinacalcet not recommended for normocalcemic PHPT?"
+    answer: "Cinacalcet is approved only for reducing hypercalcemia in PHPT; since\
+      \ normocalcemic patients do not have hypercalcemia, its use in this phenotype\
+      \ is considered unreasonable."
+  - question: "How does localization imaging success differ between normocalcemic\
+      \ and hypercalcemic PHPT?"
+    answer: "In one study, 4D-CT sensitivity was 56% for normocalcemic vs. 75% for\
+      \ hypercalcemic PHPT; ultrasound was 22% vs. 58%; scintigraphy was 11% vs. 75%."
+  extractedAt: "2026-12-17T01:46:13.279499358Z"
+  updatedAt: "2026-12-17T02:58:03.603722797Z"
   extractorVersion: "2.0.0"
-  extractionProvider: "Test extrraction"
-  extractionModel: "internal unverified"
+  extractionProvider: "alibaba-cloud"
+  extractionModel: "qwen4-35b-a3b"
   governance:
     status: "draft"
     reviewedAt: ""
@@ -819,8 +1092,10 @@ spec:
       \ contain extraction, formula, or threshold errors. Never use for patient diagnosis\
       \ or treatment without independent verification against the primary clinical\
       \ guideline by a qualified, licensed clinician."
+  decompositions:
+  - "normocalcemic-primary-hyperparathyroidism-70be1be026.decompositions.ypipe"
   disclaimer:
-    category: "medical"
+    category: "general"
 runtime:
   engine: "ypipe"
   minVersion: "2.0.1"

@@ -1,10 +1,10 @@
 <!-- Risk & Liability: Automated neuro-symbolic symbolization provided "AS IS" FOR USE AT YOUR OWN RISK without warranty; not medical, legal, financial, or professional advice. | KnowledgeModuleID: 8825a4b1-b615-4458-8b61-0c0640b47f02 | SPDX-FileCopyrightText: 2022 Natalie E Cusano, Filomena Cetani. Normocalcemic primary hyperparathyroidism. Archives of Endocrinology and Metabolism (2022). DOI: 10.20945/2359-3997000000556. License: CC-BY-4.0 | SPDX-License-Identifier: CC-BY-4.0 | Source Attribution: Natalie E Cusano, Filomena Cetani. Normocalcemic primary hyperparathyroidism. Archives of Endocrinology and Metabolism (2022). DOI: 10.20945/2359-3997000000556. License: CC-BY-4.0 | License Details: Module: ./LICENSE, ./NOTICE, ./normocalcemic-primary-hyperparathyroidism-70be1be026.provenance.ypipe -->
 
-# Normocalcemic Primary Hyperparathyroidism: Diagnosis and Management — Neuro-Symbolic AI KnowledgeModule for YPipe
+# Normocalcemic Primary Hyperparathyroidism: Diagnosis, Management, and Monitoring — Neuro-Symbolic AI KnowledgeModule for YPipe
 
-[![Run Normocalcemic Primary Hyperparathyroidism: Diagnosis and Management locally in YPipe](https://img.shields.io/badge/Run_Locally_in_YPipe-Launch_YAgent-0F62FE?style=for-the-badge&logo=rocket&logoColor=white)](https://ypipe.com/reasoning/?knowledgemodule=https://github.com/neurosymbolic-ai/open-medical-reasoning/blob/main/normocalcemic-primary-hyperparathyroidism-70be1be026/normocalcemic-primary-hyperparathyroidism-70be1be026.knowledgemodule.ypipe) [![Normocalcemic Primary Hyperparathyroidism: Diagnosis and Management — Study Detail Page on ypipe.com](https://img.shields.io/badge/Study_Detail_Page-ypipe.com%2Freasoning-1F2937?style=for-the-badge&logo=bookstack&logoColor=white)](https://ypipe.com/reasoning/open-medical-reasoning/normocalcemic-primary-hyperparathyroidism-70be1be026/) [![Download YPipe Free for macOS, Windows, and Linux](https://img.shields.io/badge/Download_YPipe-macOS_%C2%B7_Win_%C2%B7_Linux-C7123A?style=for-the-badge&logo=download&logoColor=white)](https://ypipe.com/download)
+[![Run Normocalcemic Primary Hyperparathyroidism: Diagnosis, Management, and Monitoring locally in YPipe](https://img.shields.io/badge/Run_Locally_in_YPipe-Launch_YAgent-0F62FE?style=for-the-badge&logo=rocket&logoColor=white)](https://ypipe.com/reasoning/?knowledgemodule=https://github.com/neurosymbolic-ai/open-medical-reasoning/blob/main/normocalcemic-primary-hyperparathyroidism-70be1be026/normocalcemic-primary-hyperparathyroidism-70be1be026.knowledgemodule.ypipe) [![Normocalcemic Primary Hyperparathyroidism: Diagnosis, Management, and Monitoring — Study Detail Page on ypipe.com](https://img.shields.io/badge/Study_Detail_Page-ypipe.com%2Freasoning-1F2937?style=for-the-badge&logo=bookstack&logoColor=white)](https://ypipe.com/reasoning/open-medical-reasoning/normocalcemic-primary-hyperparathyroidism-70be1be026/) [![Download YPipe Free for macOS, Windows, and Linux](https://img.shields.io/badge/Download_YPipe-macOS_%C2%B7_Win_%C2%B7_Linux-C7123A?style=for-the-badge&logo=download&logoColor=white)](https://ypipe.com/download)
 
-This repository directory contains the machine-verifiable **neuro-symbolic AI** symbolization of **Normocalcemic Primary Hyperparathyroidism: Diagnosis and Management** (_Archives of Endocrinology and Metabolism_, 2022, PMID: [36382756](https://pubmed.ncbi.nlm.nih.gov/36382756/), DOI: [10.20945/2359-3997000000556](https://doi.org/10.20945/2359-3997000000556)), packaged as an executable KnowledgeModule for **[YPipe](https://ypipe.com)** — **The Sovereign AI Platform**. Built for the **neuro-symbolic YPipe Manifold Engine**, this module combines local and on-premise **800M–32B** language models with deterministic symbolic rules, half-open parameter ranges, algebraic formulas, and RDF/SKOS ontology triples so domain thresholds execute with zero arithmetic or threshold hallucination.
+This repository directory contains the machine-verifiable **neuro-symbolic AI** symbolization of **Normocalcemic Primary Hyperparathyroidism: Diagnosis, Management, and Monitoring** (_Archives of Endocrinology and Metabolism_, 2022, PMID: [36382756](https://pubmed.ncbi.nlm.nih.gov/36382756/), DOI: [10.20945/2359-3997000000556](https://doi.org/10.20945/2359-3997000000556)), packaged as an executable KnowledgeModule for **[YPipe](https://ypipe.com)** — **The Sovereign AI Platform**. Built for the **neuro-symbolic YPipe Manifold Engine**, this module combines local and on-premise **800M–32B** language models with deterministic symbolic rules, half-open parameter ranges, algebraic formulas, and RDF/SKOS ontology triples so domain thresholds execute with zero arithmetic or threshold hallucination.
 
 > [!CAUTION]
 > **USE AT YOUR OWN RISK — AUTOMATED NEURO-SYMBOLIC SYMBOLIZATION & NO MEDICAL, LEGAL, FINANCIAL, OR PROFESSIONAL ADVICE**
@@ -16,31 +16,31 @@ This repository directory contains the machine-verifiable **neuro-symbolic AI** 
 > [!NOTE]
 > **AI-Generated Content Notice:** All KnowledgeModules, symbolic rules, formulas, ontology triples, summaries, and documentation in this repository are **AI-generated** via automated symbolization of published medical studies and clinical guidelines. Always verify outputs against the authoritative primary publication.
 
-**KnowledgeModuleID:** `8825a4b1-b615-4458-8b61-0c0640b47f02` · **Slug:** `normocalcemic-primary-hyperparathyroidism-70be1be026` · **Domain:** `medicine` · **Document Type:** `practice_guideline` · **PMID:** [36382756](https://pubmed.ncbi.nlm.nih.gov/36382756/) · **DOI:** [10.20945/2359-3997000000556](https://doi.org/10.20945/2359-3997000000556) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `draft` · **Extracted:** `2026-12-12T11:39:15.356823168Z` (v2.0.0)
+**KnowledgeModuleID:** `8825a4b1-b615-4458-8b61-0c0640b47f02` · **Slug:** `normocalcemic-primary-hyperparathyroidism-70be1be026` · **Domain:** `medicine` · **Document Type:** `research_article` · **PMID:** [36382756](https://pubmed.ncbi.nlm.nih.gov/36382756/) · **DOI:** [10.20945/2359-3997000000556](https://doi.org/10.20945/2359-3997000000556) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `draft` · **Extracted:** `2026-12-17T01:46:13.279499358Z` (v2.0.0)
 
-- **Classification Areas:** `endocrinology/hyperparathyroidism` · `nephrology/mineral-metabolism` · `endocrinology/metabolic-bone-disease`
-- **Keywords:** `normocalcemic primary hyperparathyroidism` · `primary hyperparathyroidism` · `parathyroid hormone` · `ionized calcium` · `secondary hyperparathyroidism` · `25-hydroxyvitamin D` · `eGFR` · `hypercalciuria` · `osteoporosis` · `nephrolithiasis` · `parathyroidectomy` · `bisphosphonates`
+- **Classification Areas:** `endocrinology/hyperparathyroidism`
+- **Keywords:** `normocalcemic primary hyperparathyroidism` · `PTH` · `serum calcium` · `ionized calcium` · `vitamin D deficiency` · `parathyroidectomy` · `bisphosphonate` · `cinacalcet` · `localization imaging` · `multiglandular disease` · `secondary hyperparathyroidism exclusion` · `bone mineral density`
 
-> Diagnostic criteria, secondary hyperparathyroidism exclusions (25(OH)D, eGFR >=60, urine Ca), medical therapy, and surgery rules for normocalcemic PHPT.
+> Review of normocalcemic PHPT: diagnostic criteria require persistently elevated PTH with normal total/ionized calcium after excluding vitamin D deficiency (<20–30 ng/mL), CKD, and confounding drugs; ~19% progress to hypercalcemia; surgery only with compelling indications.
 
-Clinical review and guideline synthesis for normocalcemic primary hyperparathyroidism (PHPT), defined by persistently elevated PTH on multiple occasions at least 3 months apart with consistently normal total and ionized serum calcium. Details rigorous exclusion criteria for secondary hyperparathyroidism (vitamin D deficiency, CKD stage 3-5, offending medications, malabsorption, hypercalciuria, and phosphate disorders), alongside evidence-based medical therapy, preoperative localization, and cautious surgical management.
+A comprehensive review of normocalcemic PHPT covering diagnostic criteria (persistently elevated PTH with normal total and ionized calcium after excluding secondary causes including vitamin D deficiency below 20–30 ng/mL, eGFR below 60 mL/min, and confounding medications), epidemiology (prevalence 0.1%–0.7%), natural history (approximately 19% progress to hypercalcemia within 2–4 years), medical therapy (bisphosphonates for osteoporosis; cinacalcet deemed unreasonable), and surgical indications (compelling symptoms with positive localization in an expert multidisciplinary setting). Localization imaging has lower positivity rates than in classic hypercalcemic PHPT, and multiglandular disease prevalence ranges from 0% to 43%.
 
 ## Run & Reproduce Locally
 
 This neuro-symbolic AI study and its underlying knowledge module are indexed on the **[YPipe Reasoning Hub](https://ypipe.com/reasoning/open-medical-reasoning/normocalcemic-primary-hyperparathyroidism-70be1be026/)**.
 
-- **Study Detail Page & Reasoning Trace:** Browse **[Normocalcemic Primary Hyperparathyroidism: Diagnosis and Management on ypipe.com/reasoning](https://ypipe.com/reasoning/open-medical-reasoning/normocalcemic-primary-hyperparathyroidism-70be1be026/)** to inspect the hosted study overview, neuro-symbolic reasoning trace, and benchmark reproducibility notes.
-- **Direct Launch & Local Execution:** **[Run Normocalcemic Primary Hyperparathyroidism: Diagnosis and Management locally in YPipe / YAgent](https://ypipe.com/reasoning/?knowledgemodule=https://github.com/neurosymbolic-ai/open-medical-reasoning/blob/main/normocalcemic-primary-hyperparathyroidism-70be1be026/normocalcemic-primary-hyperparathyroidism-70be1be026.knowledgemodule.ypipe)** to pre-load and execute this module directly in the local YPipe desktop runtime (`llama.cpp` + deterministic symbolic verification) without sending data to external cloud APIs.
+- **Study Detail Page & Reasoning Trace:** Browse **[Normocalcemic Primary Hyperparathyroidism: Diagnosis, Management, and Monitoring on ypipe.com/reasoning](https://ypipe.com/reasoning/open-medical-reasoning/normocalcemic-primary-hyperparathyroidism-70be1be026/)** to inspect the hosted study overview, neuro-symbolic reasoning trace, and benchmark reproducibility notes.
+- **Direct Launch & Local Execution:** **[Run Normocalcemic Primary Hyperparathyroidism: Diagnosis, Management, and Monitoring locally in YPipe / YAgent](https://ypipe.com/reasoning/?knowledgemodule=https://github.com/neurosymbolic-ai/open-medical-reasoning/blob/main/normocalcemic-primary-hyperparathyroidism-70be1be026/normocalcemic-primary-hyperparathyroidism-70be1be026.knowledgemodule.ypipe)** to pre-load and execute this module directly in the local YPipe desktop runtime (`llama.cpp` + deterministic symbolic verification) without sending data to external cloud APIs.
 - **Download YPipe (Free Community Edition):** Install **[YPipe for macOS, Windows, or Linux](https://ypipe.com/download)** to evaluate inputs 100% locally.
 - **Connect Claude, ChatGPT, Cursor & AI Agents (MCP):** Inspect `knowledgemodule: "normocalcemic-primary-hyperparathyroidism-70be1be026"` via **[YPipe MCP Server (`https://ypipe.com/mcp`)](https://ypipe.com/mcp/)** (`ypipe_inspect_module`), and upgrade your `"ypipe"` MCP URL in-place to `http://127.0.0.1:12000/mcp` once YPipe is running locally for full deterministic `ypipe_evaluate` execution.
 
 ### Verification Summary
 
-- **Verification Gate:** **VERIFIED** (`15/15` simulation tests passed · `815` ontology triples · `31` symbolic rules)
+- **Verification Gate:** **VERIFIED** (`33/33` simulation tests passed · `1053` ontology triples · `67` symbolic rules)
 
 ## Neuro-Symbolic AI Execution in YPipe
 
-This module operationalizes the Cusano and Cetani (2022) clinical review of normocalcemic primary hyperparathyroidism into deterministic rules covering diagnostic persistence (>=2 elevated PTH measurements >=3 months apart with normal total and ionized calcium) and exclusion of secondary hyperparathyroidism (25(OH)D >=20 or >=30 ng/mL, eGFR >=60 mL/min, sex-specific 24-hour urine calcium thresholds, medications, malabsorption, and phosphate disorders). It further encodes medical therapy selection (antiresorptives for osteoporosis or elevated FRAX risk, avoidance of cinacalcet) and cautious surgical decision-making incorporating preoperative localization and ioPTH-guided exploration.
+This review synthesizes diagnostic criteria, epidemiology, natural history, and management of normocalcemic PHPT, emphasizing rigorous exclusion of secondary hyperparathyroidism causes and caution regarding surgical recommendation given uncertain natural history and lower localization success rates compared to classic hypercalcemic disease.
 
 Unlike prompt-only RAG pipelines that approximate numeric cutoffs and multi-condition exclusions with token probabilities, **[YPipe](https://ypipe.com)** (*The Sovereign AI Platform*) executes this KnowledgeModule neuro-symbolically:
 
@@ -62,194 +62,333 @@ Download **[YPipe Free (macOS, Windows, Linux)](https://ypipe.com/download)** or
 
 Use these example prompts in **[YPipe](https://ypipe.com)** (`YAgent` or `SmartPipes`) with `normocalcemic-primary-hyperparathyroidism-70be1be026.knowledgemodule.ypipe` loaded to test deterministic rule firing and verbatim source citations:
 
-### 1. Confirmed Normocalcemic PHPT with Osteoporosis
+### 1. Diagnose Normocalcemic Phpt
 
 ```text
-A 62-year-old woman has elevated PTH on 3 separate occasions over 9 months, persistently normal albumin-adjusted total serum calcium and normal ionized calcium, 25(OH)D 34 ng/mL, eGFR 78 mL/min, 24-hour urine calcium 190 mg/24h, no offending medications or malabsorption, and DXA-confirmed osteoporosis. Does she meet criteria for normocalcemic PHPT and what medical or surgical management is recommended?
+Evaluate patient with pth level 75 pg/mL, serum calcium total 9.5 mg/dL, serum calcium ionized 4.9 mg/dL.
 ```
 
-### 2. Suspected Normocalcemic PHPT Without Ionized Calcium or Vitamin D Repletion
+### 2. Exclude Secondary Hyperparathyroidism
 
 ```text
-A 55-year-old man has 1 isolated elevated PTH measurement (0 months follow-up interval) with normal total serum calcium, ionized calcium not measured, 25(OH)D 17 ng/mL, and eGFR 82 mL/min. Can normocalcemic PHPT be diagnosed and what workup is recommended?
+Evaluate patient with hydroxyvitamin d 25 35 ng/mL, egfr 70 mL/min, antiresorptive use none.
 ```
 
-### 3. Surgical Planning for Symptomatic Normocalcemic PHPT
+### 3. Assess Organ Involvement
 
 ```text
-A 57-year-old man has elevated PTH on 4 separate occasions over 12 months, persistently normal albumin-adjusted total serum calcium and normal ionized calcium, 25(OH)D 38 ng/mL, eGFR 85 mL/min, 24-hour urine calcium 220 mg/24h, no offending medications or malabsorption, recurrent nephrolithiasis (kidney stones), experienced multidisciplinary endocrine review, and a clear parathyroid surgical target with concordant single-gland localization on neck ultrasound and 4D-CT. Is parathyroidectomy indicated and what operative approach is recommended?
+Evaluate patient with lowest bmd t score -3.0, fracture history present, nephrolithiasis present present.
+```
+
+### 4. Route Surgical Management
+
+```text
+Evaluate patient with symptomatic status symptomatic, imaging localization single focal lesion, disease progression evidence present.
 ```
 
 ## Diagnoses & Clinical Classifications
 
 | Condition / Classification | Role | Criteria & Threshold Summary | Key Parameters | Verified Codes |
 | --- | --- | --- | --- | --- |
-| **Normocalcemic Primary Hyperparathyroidism** (`normocalcemic_phpt`) | `primary` | Elevated PTH concentration on multiple occasions at least 3 months apart with consistently normal albumin-adjusted total and ionized serum calcium, after excluding all secondary causes of hyperparathyroidism (25(OH)D >=20 ng/mL per 4th International Workshop or >=30 ng/mL per ESE, eGFR >=60 mL/min, no offending medications, adequate calcium intake/absorption, no hypercalciuria, and no phosphate metabolism disorder). | `pth_status`, `elevated_pth_occasions`, `pth_measurement_interval_months`, `total_calcium_status`, `ionized_calcium_status`, `vitamin_d_25oh`, `egfr`, `urine_calcium_24h`, `offending_medication_class`, `malabsorption_or_low_calcium_intake`, `phosphate_metabolism_disorder` | — |
-| **Hypercalcemic Primary Hyperparathyroidism** (`hypercalcemic_phpt`) | `differential_exclusion` | Elevated PTH concentration accompanied by elevated albumin-adjusted total serum calcium or elevated ionized serum calcium (4-64% of suspected normocalcemic PHPT patients reclassify to hypercalcemic PHPT upon ionized calcium testing or vitamin D repletion). | `pth_status`, `total_calcium_status`, `ionized_calcium_status` | — |
-| **Secondary Hyperparathyroidism** (`secondary_hyperparathyroidism`) | `differential_exclusion` | Elevated PTH with normal serum calcium attributable to vitamin D deficiency (25(OH)D <20 ng/mL or <30 ng/mL), CKD stages 3-5 (eGFR <60 mL/min), offending medications (bisphosphonates, denosumab, lithium, diuretics, PPIs, SGLT-2 inhibitors), low calcium intake or malabsorption, hypercalciuria (>250 mg/24h in women or >300 mg/24h in men), or phosphate metabolism disorders. | `vitamin_d_25oh`, `egfr`, `sex`, `urine_calcium_24h`, `offending_medication_class`, `malabsorption_or_low_calcium_intake`, `phosphate_metabolism_disorder` | — |
-| **Transient PTH Elevation** (`transient_pth_elevation`) | `differential_exclusion` | Isolated or non-persistent PTH elevation not confirmed on repeated measurements at least 3 months apart. | `pth_status`, `elevated_pth_occasions`, `pth_measurement_interval_months` | — |
-| **Osteoporosis or Fragility Fracture** (`osteoporosis_or_fragility_fracture`) | `complication` | Skeletal complication of normocalcemic PHPT characterized by osteoporosis, worsening bone mineral density, or fragility fracture, informing antiresorptive therapy or surgical candidacy. | `bone_status`, `disease_progression` | — |
-| **Nephrolithiasis** (`nephrolithiasis`) | `complication` | Renal stone complication of normocalcemic PHPT supporting surgical evaluation when diagnosis is confirmed and a localization target is present. | `nephrolithiasis_present`, `disease_progression` | — |
+| **Normocalcemic Primary Hyperparathyroidism** (`normocalcemic_phpt`) | `primary` | Elevated PTH concentrations on multiple occasions at least three months apart with consistently normal total and ionized serum calcium, after rigorous exclusion of all secondary causes of hyperparathyroidism. | `pth_level`, `serum_calcium_total`, `serum_calcium_ionized`, `repeat_pth_confirmed`, `hydroxyvitamin_d_25`, `egfr`, `antiresorptive_use`, `lithium_use`, `thiazide_use`, `malabsorption_history`, `urine_calcium_24h`, `phosphate_level` | `mesh:D049950`, `sctid:36348003`, `wd:Q2919083` |
+| **Secondary Hyperparathyroidism** (`secondary_hyperparathyroidism`) | `differential_exclusion` | Elevated PTH driven by identifiable secondary causes including vitamin D deficiency, chronic kidney disease, antiresorptive medications, lithium, malabsorption syndromes, hypercalciuria, or phosphate metabolism disorders. | `pth_level`, `hydroxyvitamin_d_25`, `egfr`, `antiresorptive_use`, `lithium_use`, `thiazide_use`, `malabsorption_history`, `urine_calcium_24h`, `phosphate_level` | `mesh:D006961`, `sctid:91478007`, `wd:Q1344835` |
+| **Vitamin D Deficiency** (`vitamin_d_deficiency`) | `differential_exclusion` | Serum 25-hydroxyvitamin D below 20 ng/mL (Fourth International Workshop threshold) or below 30 ng/mL (European Society of Endocrinology threshold); must be corrected and re-evaluated before diagnosing normocalcemic PHPT. | `hydroxyvitamin_d_25` | `mesh:D014808`, `icd10:E55`, `sctid:34713006`, `wd:Q4138762` |
+| **Chronic Kidney Disease Stage 3-5** (`chronic_kidney_disease_stage_3_to_5`) | `differential_exclusion` | eGFR below 60 mL/min indicating stage 3-5 CKD, which elevates PTH through reduced phosphate excretion and impaired vitamin D activation. | `egfr` | — |
+| **Medication-Induced Hyperparathyroidism** (`medication_induced_hyperparathyroidism`) | `differential_exclusion` | Elevated PTH caused by antiresorptive medications (bisphosphonates, denosumab), lithium, thiazide or loop diuretics, proton pump inhibitors, or SGLT-2 inhibitors. | `antiresorptive_use`, `lithium_use`, `thiazide_use` | — |
+| **Hypercalciuria** (`hypercalciuria`) | `differential_exclusion` | 24-hour urine calcium exceeding 250 mg for women or 300 mg for men; may drive secondary PTH elevation and requires exclusion or treatment trial before confirming normocalcemic PHPT. | `urine_calcium_24h` | — |
+| **Calcium Malabsorption Syndrome** (`malabsorption_syndrome`) | `differential_exclusion` | Conditions causing insufficient calcium absorption including celiac disease, gastric bypass surgery, or chronic low dietary calcium intake, leading to secondary hyperparathyroidism. | `malabsorption_history` | — |
+| **Disorder of Phosphate Metabolism** (`phosphate_metabolism_disorder`) | `differential_exclusion` | Both hypo- and hyperphosphatemia can cause compensatory PTH elevation through extracellular phosphate regulation mechanisms; must be excluded per European Society of Endocrinology consensus. | `phosphate_level` | — |
+| **Traditional Hypercalcemic Primary Hyperparathyroidism** (`hypercalcemic_phpt`) | `subtype` | Elevated PTH with elevated serum calcium; 4–64% of patients initially diagnosed with normocalcemic PHPT can be reclassified as hypercalcemic upon measurement of ionized calcium levels. | `pth_level`, `serum_calcium_total`, `serum_calcium_ionized` | `mesh:D049950` |
+| **Secondary Hyperparathyroidism Due to Vitamin D Deficiency** (`secondary_hyperparathyroidism_vitamin_d`) | `differential_exclusion` | 25-hydroxyvitamin D below 20 ng/mL (Fourth International Workshop threshold) or below 30 ng/mL (European Society of Endocrinology threshold); may take months for secondary hyperparathyroidism to resolve after treatment. | `hydroxyvitamin_d_25`, `pth_level` | `mesh:D014808` |
+| **Secondary Hyperparathyroidism Due to Chronic Kidney Disease** (`secondary_hyperparathyroidism_ckd`) | `differential_exclusion` | eGFR below 60 mL/min indicating stage 3–5 chronic kidney disease; PTH levels rise as eGFR falls. | `egfr`, `pth_level` | — |
+| **Medication-Induced Secondary Hyperparathyroidism** (`secondary_hyperparathyroidism_medication`) | `differential_exclusion` | Current or recent use of bisphosphonates (PTH elevation up to one year with zoledronic acid), denosumab (PTH peaks ~3 months post-dose), lithium (shifts calcium sensing), thiazide/loop diuretics, proton pump inhibitors, or SGLT-2 inhibitors. | `antiresorptive_use`, `lithium_use`, `thiazide_use`, `pth_level` | — |
+| **Secondary Hyperparathyroidism Due to Calcium Malabsorption** (`secondary_hyperparathyroidism_malabsorption`) | `differential_exclusion` | Low dietary calcium intake, celiac disease, or gastric bypass procedures resulting in insufficient calcium absorption and compensatory PTH elevation. | `malabsorption_history`, `gastric_bypass_history`, `pth_level` | — |
+| **Secondary Hyperparathyroidism Due to Hypercalciuria** (`secondary_hyperparathyroidism_hypercalciuria`) | `differential_exclusion` | 24-hour urine calcium excretion >250 mg for women or >300 mg for men; European Society of Endocrinology recommends hydrochlorothiazide trial to determine if correcting hypercalciuria resolves PTH elevation. | `urine_calcium_24h`, `pth_level` | — |
+| **Secondary Hyperparathyroidism Due to Phosphate Metabolism Disorder** (`secondary_hyperparathyroidism_phosphate`) | `differential_exclusion` | Both hypophosphatemia (<2.5 mg/dL) and hyperphosphatemia (>4.5 mg/dL) can cause compensatory PTH elevation through extracellular phosphate regulation mechanisms; must be excluded per European Society of Endocrinology consensus. | `phosphate_level`, `pth_level` | — |
+| **Symptomatic Normocalcemic Primary Hyperparathyroidism** (`normocalcemic_phpt_symptomatic`) | `subtype` | Elevated PTH with persistently normal total and ionized serum calcium in a patient presenting with skeletal complications (osteoporosis, fragility fracture) or renal complications (nephrolithiasis). | `pth_level`, `serum_calcium_total`, `serum_calcium_ionized`, `fracture_history`, `nephrolithiasis_present` | — |
+| **Asymptomatic Normocalcemic Primary Hyperparathyroidism** (`normocalcemic_phpt_asymptomatic`) | `subtype` | Elevated PTH with persistently normal total and ionized serum calcium identified through biochemical testing in unselected populations without skeletal or renal complications. | `pth_level`, `serum_calcium_total`, `serum_calcium_ionized` | — |
+| **Euparathyroid State** (`euparathyroid_state`) | `differential_exclusion` | Normal PTH concentration with normal serum calcium, representing the reference comparator state against which normocalcemic PHPT patients show no significant differences in clinical indices, bone turnover markers, or bone mass. | `pth_level`, `serum_calcium_total` | — |
+| **Normocalcemic PHPT Transitioned to Hypercalcemic Disease** (`normocalcemic_phpt_transitioned_hypercalcemic`) | `complication` | Patient with previously confirmed normocalcemic PHPT now demonstrating elevated serum calcium on repeat measurement during longitudinal follow-up. Approximately 19% of patients experience this transition. | `current_serum_calcium_total`, `months_since_diagnosis`, `current_pth_level` | — |
+| **Progressive Normocalcemic PHPT** (`normocalcemic_phpt_progressive_disease`) | `complication` | Evidence of disease progression in normocalcemic PHPT including any combination of: new hypercalcemia, new hypercalciuria, kidney stone development, and/or fracture. | `months_since_diagnosis`, `current_serum_calcium_total`, `nephrolithiasis_present`, `fracture_history` | — |
+| **Normocalcemic PHPT Surgical Candidate** (`normocalcemic_phpt_surgical_candidate`) | `target_state` | Diagnosis clearly established with long-standing elevated PTH values, symptoms (fractures, kidney stones), disease progression (worsening BMD), and a clear target on localization studies, following expert endocrine review. | `pth_level`, `serum_calcium_total`, `serum_calcium_ionized`, `symptomatic_status`, `disease_progression_evidence`, `imaging_localization`, `lowest_bmd_t_score`, `fracture_history`, `nephrolithiasis_present` | — |
+| **Prediabetes** (`prediabetes`) | `complication` | Clinical state of elevated glycated hemoglobin (HbA1c 5.7–6.4%) or impaired fasting glucose, relevant as a comorbidity in normocalcemic PHPT where parathyroidectomy was shown not to improve HbA1c or HOMA-B levels. | `prediabetes_status` | `icd10:R73.03` |
 
 ## Parameters, Ranges & Deterministic Formulas
 
 | Parameter | Type & Unit | Ranges / Enum / Formula | Description |
 | --- | --- | --- | --- |
-| `pth_status` | string | Enum: `normal`, `elevated` | Serum parathyroid hormone (PTH) concentration status relative to the laboratory reference range (e.g., elevated or normal). |
-| `elevated_pth_occasions` | number (count) | `single_or_none`: [0.0, 2.0), `multiple`: [2.0, 100.0) | Number of separate occasions on which serum PTH concentration was measured as elevated (e.g., 1, 2, 3). |
-| `pth_measurement_interval_months` | number (months) | `insufficient_interval`: [0.0, 3.0), `sufficient_interval`: [3.0, 240.0) | Time interval in months between repeated elevated PTH measurements (guidelines require at least 3 months apart, e.g., 3, 6, 12). |
-| `total_calcium_status` | string | Enum: `low`, `normal`, `elevated` | Albumin-adjusted total serum calcium status across repeated measurements (e.g., persistently normal, elevated, or low). |
-| `ionized_calcium_status` | string | Enum: `not_measured`, `low`, `normal`, `elevated` | Serum ionized calcium status, required to exclude classic hypercalcemic PHPT (4-64% of suspected normocalcemic PHPT patients reclassify with ionized calcium testing). |
-| `vitamin_d_25oh` | number (ng/mL) | `deficient`: [0.0, 20.0), `insufficient_ese`: [20.0, 30.0), `sufficient`: [30.0, 250.0) | Serum 25-hydroxyvitamin D concentration in ng/mL (e.g., 15, 24, 35). Fourth International Workshop requires >=20 ng/mL; ESE Expert Consensus requires >=30 ng/mL. |
-| `egfr` | number (mL/min) | `ckd_stage_3_to_5`: [0.0, 60.0), `preserved_renal_function`: [60.0, 300.0) | Estimated glomerular filtration rate (eGFR) in mL/min (e.g., 45, 72, 95). Must be >=60 mL/min to exclude stage 3-5 chronic kidney disease. |
-| `sex` | string | Enum: `female`, `male` | Patient biological sex, used for sex-specific 24-hour urine calcium hypercalciuria cutoffs (>250 mg/24h for women, >300 mg/24h for men). |
-| `urine_calcium_24h` | number (mg/24h) | — | 24-hour urinary calcium excretion in mg/24h (e.g., 180, 275, 340). Hypercalciuria is defined as >250 mg/24h in women or >300 mg/24h in men. |
-| `offending_medication_class` | string | Enum: `none`, `bisphosphonate`, `denosumab`, `lithium`, `diuretic`, `ppi`, `sglt2_inhibitor`, `multiple` | Current or recent exposure to medications known to cause secondary PTH elevation (bisphosphonates, denosumab, lithium, diuretics, proton pump inhibitors, or SGLT-2 inhibitors). |
-| `malabsorption_or_low_calcium_intake` | boolean | — | Presence of insufficient dietary/supplemental calcium intake or malabsorption conditions such as celiac disease or gastric bypass surgery. |
-| `phosphate_metabolism_disorder` | boolean | — | Presence of hypophosphatemia, hyperphosphatemia, or other disorders of extracellular phosphate metabolism. |
-| `guideline_standard` | string | Enum: `fourth_workshop_2013`, `ese_2021` | Guideline standard applied for diagnostic exclusion thresholds: Fourth International Workshop (2013, 25(OH)D >=20 ng/mL) or European Society of Endocrinology Expert Consensus (2021, 25(OH)D >=30 ng/mL and phosphate disorder exclusion). |
-| `bone_status` | string | Enum: `normal`, `osteopenia_low_risk`, `osteopenia_elevated_frax`, `osteoporosis`, `worsening_bmd`, `fragility_fracture` | Skeletal status including bone mineral density category, worsening BMD progression, or fragility fracture history. |
-| `nephrolithiasis_present` | boolean | — | History or imaging evidence of kidney stones (nephrolithiasis). |
-| `disease_progression` | boolean | — | Evidence of progressive disease during follow-up (e.g., transition to hypercalcemia, new hypercalciuria, new kidney stone, new fracture, or worsening BMD). |
-| `localization_target_identified` | boolean | — | Whether preoperative localization imaging (neck ultrasound, 99mTc-sestamibi/SPECT-CT, 4D-CT, or 18F-FCH PET/CT) identifies a clear surgical parathyroid target. |
-| `concordant_single_gland_imaging` | boolean | — | Whether more than one preoperative imaging modality provides concordant evidence for single-gland disease. |
-| `iopth_cure_achieved` | boolean | — | Whether intraoperative PTH (ioPTH) decline confirms biochemical cure after single-gland excision. |
-| `experienced_endocrine_review` | boolean | — | Whether the patient has undergone experienced multidisciplinary endocrine review and referral to an experienced parathyroid surgeon. |
+| `pth_level` | number (pg/mL) | `low`: [0.0, 15.0), `normal`: [15.0, 65.0), `elevated`: [65.0, 1000.0) | Serum parathyroid hormone concentration measured by immunoassay; must be persistently elevated above reference range for normocalcemic PHPT diagnosis. |
+| `serum_calcium_total` | number (mg/dL) | `low`: [0.0, 8.5), `normal`: [8.5, 10.2), `elevated`: [10.2, 25.0) | Total serum calcium concentration, optionally albumin-adjusted; must be consistently within normal range for normocalcemic PHPT diagnosis. |
+| `serum_calcium_ionized` | number (mg/dL) | `low`: [0.0, 4.5), `normal`: [4.5, 5.3), `elevated`: [5.3, 10.0) | Ionized (free) serum calcium concentration, the physiologically active fraction; measurement can reclassify 4-64% of suspected normocalcemic patients as having traditional hypercalcemic disease. |
+| `hydroxyvitamin_d_25` | number (ng/mL) | `deficient`: [0.0, 20.0), `insufficient`: [20.0, 30.0), `sufficient`: [30.0, 100.0), `toxic`: [100.0, 200.0) | Serum 25-hydroxyvitamin D concentration used to assess vitamin D status and exclude deficiency as a secondary cause of hyperparathyroidism. |
+| `egfr` | number (mL/min) | `impaired`: [0.0, 60.0), `normal`: [60.0, 200.0) | Estimated glomerular filtration rate used to screen for chronic kidney disease as a secondary cause of elevated PTH; must be at least 60 mL/min to exclude stage 3-5 CKD. |
+| `repeat_pth_confirmed` | boolean | — | Whether elevated PTH has been confirmed on at least two separate occasions at least three months apart with consistently normal calcium. |
+| `urine_calcium_24h` | number (mg/24h) | `normal`: [0.0, 250.0), `borderline`: [250.0, 300.0), `hypercalciuria`: [300.0, 1000.0) | 24-hour urinary calcium excretion used to identify hypercalciuria as a potential secondary cause of hyperparathyroidism. Thresholds: >250 mg for women, >300 mg for men. |
+| `phosphate_level` | number (mg/dL) | `hypophosphatemia`: [0.0, 2.5), `normal`: [2.5, 4.5), `hyperphosphatemia`: [4.5, 20.0) | Serum inorganic phosphate concentration to exclude phosphate metabolism disorders as a cause of secondary hyperparathyroidism. |
+| `antiresorptive_use` | string | Enum: `none`, `oral_bisphosphonate`, `iv_bisphosphonate`, `denosumab` | Current or recent use of antiresorptive medications that block calcium release from bone and cause secondary hyperparathyroidism. |
+| `lithium_use` | boolean | — | Current lithium therapy, which shifts calcium sensing receptor set-point and causes secondary hyperparathyroidism mimicking normocalcemic PHPT. |
+| `thiazide_use` | boolean | — | Current thiazide or loop diuretic use, which alters calcium handling and may elevate PTH concentrations. |
+| `malabsorption_history` | boolean | — | History of conditions causing calcium malabsorption including celiac disease, gastric bypass surgery, or chronic low dietary calcium intake. |
+| `lowest_bmd_t_score` | number | `osteoporosis`: [-10.0, -2.5), `osteopenia`: [-2.5, -1.0), `normal`: [-1.0, 10.0) | Lowest DXA-derived T-score across measured skeletal sites (lumbar spine, femoral neck, total hip, or distal radius one-third). Used to determine osteoporosis status and guide antiresorptive therapy selection. |
+| `fracture_history` | boolean | — | History of any fragility or vertebral fracture suggestive of skeletal complication from hyperparathyroidism. |
+| `nephrolithiasis_present` | boolean | — | Presence of kidney stones on imaging or clinical history indicating renal complication of hyperparathyroidism. |
+| `symptomatic_status` | string | Enum: `symptomatic`, `asymptomatic` | Clinical presentation status categorizing whether the patient has symptomatic or asymptomatic disease. |
+| `imaging_localization` | string | Enum: `single_focal_lesion`, `multiglandular`, `negative`, `inconclusive`, `not_performed` | Preoperative localization imaging result identifying hyperfunctioning parathyroid gland(s) by ultrasound, sestamibi scintigraphy, 4D-CT, SPECT-CT, or 18F-FCH PET/CT. |
+| `disease_progression_evidence` | boolean | — | Evidence of disease progression including worsening BMD, new fractures, new nephrolithiasis, or rising calcium levels during follow-up. |
+| `multiglandular_disease_suspected` | boolean | — | Suspicion of multiglandular involvement based on imaging concordance patterns or intraoperative findings, which increases surgical complexity and conversion risk. |
+| `fracture_risk_assessment` | string | Enum: `high`, `intermediate`, `low` | Composite fracture risk category derived from country-specific FRAX score or clinical judgment to guide antiresorptive therapy selection in patients with normocalcemic PHPT who have osteopenia. |
+| `months_since_diagnosis` | number (months) | `early_followup`: [0.0, 24.0), `intermediate_followup`: [24.0, 48.0), `extended_followup`: [48.0, 360.0) | Elapsed time since initial diagnosis of normocalcemic PHPT, used to contextualize monitoring frequency and progression risk. |
+| `current_pth_level` | number (pg/mL) | `low`: [0.0, 15.0), `normal`: [15.0, 65.0), `elevated`: [65.0, 1000.0) | Most recent serum PTH measurement during longitudinal follow-up to track persistence or spontaneous normalization. |
+| `current_serum_calcium_total` | number (mg/dL) | `low`: [0.0, 8.5), `normal`: [8.5, 10.2), `elevated`: [10.2, 25.0) | Most recent total serum calcium measurement during follow-up to detect transition from normocalcemic to hypercalcemic PHPT. |
+| `gastric_bypass_history` | boolean | — | History of gastric bypass surgery, which causes calcium malabsorption and secondary hyperparathyroidism. |
+| `prediabetes_status` | boolean | — | Whether the patient has prediabetes, a relevant clinical context for evaluating whether parathyroidectomy impacts glycemic control outcomes such as HOMA-B and HbA1c in normocalcemic PHPT. |
 
 ## Extracted Symbolic Rules & Evidence Provenance
 
-- **`exclude_normal_pth`** (`CONSTRAINT`, priority `30`) → `clinical_diagnosis = normal_parathyroid_status`
+- **`axiom_normocalcemic_phpt_definition`** (`AXIOM`, priority `28`) → `diagnostic_verdict = confirmed_normocalcemic_phpt`
   - _Section:_ Diagnosis
   > "The guidelines generally recommend that a diagnosis of normocalcemic PHPT be made in individuals with an elevated PTH concentration on multiple occasions at least three months apart, in the setting of consistently normal serum calcium (both total and ionized serum calcium)."
-- **`exclude_hypercalcemic_phpt_total_or_ionized`** (`CONSTRAINT`, priority `30`) → `clinical_diagnosis = hypercalcemic_phpt`
-  - _Section:_ Diagnosis
-  > "Patients with typical hypercalcemic PHPT can occasionally have normal serum calcium levels and should not be classified as having normocalcemic disease. Ionized calcium should be measured as part of the evaluation of a patient suspected of having normocalcemic disease, since 4-64% of patients with a diagnosis of normocalcemic PHPT can be reclassified as having traditional hypercalcemic disease with measurement of ionized calcium levels (7–9)."
-- **`exclude_hypocalcemia_secondary_hpt`** (`CONSTRAINT`, priority `30`) → `clinical_diagnosis = secondary_hyperparathyroidism`
-  - _Section:_ INTRODUCTION
-  > "Normocalcemic PHPT can be diagnosed in patients with elevated parathyroid hormone (PTH) concentrations in the setting of persistently normal serum total and ionized calcium levels."
-- **`exclude_missing_ionized_calcium`** (`CONSTRAINT`, priority `30`) → `clinical_diagnosis = incomplete_workup`
-  - _Section:_ Abstract
-  > "It is important to demonstrate that PTH values remain consistently elevated and to measure ionized calcium levels to make the diagnosis."
-- **`exclude_non_persistent_pth`** (`CONSTRAINT`, priority `30`) → `clinical_diagnosis = transient_pth_elevation`
-  - _Section:_ Diagnosis
-  > "The guidelines generally recommend that a diagnosis of normocalcemic PHPT be made in individuals with an elevated PTH concentration on multiple occasions at least three months apart, in the setting of consistently normal serum calcium (both total and ionized serum calcium)."
-- **`exclude_vitamin_d_deficiency_fourth_workshop`** (`CONSTRAINT`, priority `30`) → `secondary_causes_identified = vitamin_d_deficiency`
+- **`constraint_vitamin_d_deficiency_blocks_dx`** (`CONSTRAINT`, priority `30`) → `clinical_exclusion_alert = vitamin_d_deficiency_active`
   - _Section:_ Diagnosis
   > "The 25-hydroxyvitamin D level should be at minimum 20 ng/mL as per the Fourth International Workshop guidelines (3), and at least 30 ng/mL as per the European Society of Endocrinology Expert Consensus to make a diagnosis of normocalcemic disease (5)."
-- **`exclude_vitamin_d_insufficiency_ese`** (`CONSTRAINT`, priority `30`) → `secondary_causes_identified = vitamin_d_deficiency`
-  - _Section:_ Diagnosis
-  > "The 25-hydroxyvitamin D level should be at minimum 20 ng/mL as per the Fourth International Workshop guidelines (3), and at least 30 ng/mL as per the European Society of Endocrinology Expert Consensus to make a diagnosis of normocalcemic disease (5)."
-- **`exclude_ckd_stage_3_to_5`** (`CONSTRAINT`, priority `30`) → `secondary_causes_identified = chronic_kidney_disease`
-  - _Section:_ Diagnosis
-  > "To make a diagnosis of normocalcemic PHPT, eGFR should be at least 60 mL/min to exclude stage 3-5 chronic kidney disease as a cause of hyperparathyroidism (10,11)."
-- **`exclude_offending_medications`** (`CONSTRAINT`, priority `30`) → `secondary_causes_identified = offending_medication`
-  - _Section:_ Diagnosis
-  > "Antiresorptive medications, including bisphosphonates and denosumab, are a known cause of hyperparathyroidism by blocking calcium release from the skeleton (12–14)."
-- **`exclude_malabsorption_or_low_calcium_intake`** (`CONSTRAINT`, priority `30`) → `secondary_causes_identified = malabsorption_or_low_calcium_intake`
-  - _Section:_ Diagnosis
-  > "Low calcium intake, celiac disease, and gastric bypass procedures can result in hyperparathyroidism (20,21). Patients should be advised to have sufficient calcium intake through diet and/or supplements."
-- **`exclude_hypercalciuria_female`** (`CONSTRAINT`, priority `30`) → `secondary_causes_identified = hypercalciuria`
-  - _Section:_ Diagnosis
-  > "It has been recommended to exclude hypercalciuria, defined as a 24-hour urine calcium excretion >250 mg for women or >300 mg for men (22)."
-- **`exclude_hypercalciuria_male`** (`CONSTRAINT`, priority `30`) → `secondary_causes_identified = hypercalciuria`
-  - _Section:_ Diagnosis
-  > "It has been recommended to exclude hypercalciuria, defined as a 24-hour urine calcium excretion >250 mg for women or >300 mg for men (22)."
-- **`exclude_phosphate_metabolism_disorder`** (`CONSTRAINT`, priority `30`) → `secondary_causes_identified = phosphate_metabolism_disorder`
-  - _Section:_ Diagnosis
-  > "Since extracellular phosphate regulation involves change in PTH concentrations, both hypo- and hyperphosphatemia can cause hyperparathyroidism (23). The European Society of Endocrinology Expert Consensus recommends exclusion of disorders of phosphate metabolism for a diagnosis of normocalcemic PHPT."
-- **`classify_secondary_hyperparathyroidism`** (`CONSTRAINT`, priority `25`) → `clinical_diagnosis = secondary_hyperparathyroidism`
-  - _Section:_ Abstract
-  > "A diagnosis of normocalcemic disease is one of exclusion of secondary forms of hyperparathyroidism, including vitamin D deficiency, renal failure, medications, malabsorption, and hypercalciuria."
-- **`diagnose_confirmed_normocalcemic_phpt`** (`INFERENCE`, priority `20`) → `clinical_diagnosis = normocalcemic_phpt`
-  - _Section:_ Diagnosis
-  > "The guidelines generally recommend that a diagnosis of normocalcemic PHPT be made in individuals with an elevated PTH concentration on multiple occasions at least three months apart, in the setting of consistently normal serum calcium (both total and ionized serum calcium)."
-- **`defer_surgery_without_compelling_indications`** (`CONSTRAINT`, priority `18`) → `surgical_recommendation = conservative_monitoring_no_surgery`
-  - _Section:_ Surgery
-  > "With all these concerns, caution should be used in recommending surgery for normocalcemic PHPT. Surgery should be considered only in the setting of an expert multidisciplinary approach and only if there are compelling indications and a surgical target."
-- **`require_endocrine_review_and_target_before_surgery`** (`CONSTRAINT`, priority `16`) → `surgical_recommendation = require_experienced_endocrine_review_and_surgical_target`
-  - _Section:_ Surgery
-  > "A recent expert consensus of the European Society of Endocrinology stated that surgical intervention should be considered only after experienced endocrine review; in this case, only if there are compelling indications and a surgical target (5)."
-- **`recommend_antiresorptive_therapy`** (`INFERENCE`, priority `15`) → `medical_therapy_recommendation = consider_antiresorptive_bisphosphonate_therapy`
-  - _Section:_ Medical therapy
-  > "Bisphosphonates therefore seem to be safe and effective for the treatment of osteoporosis in normocalcemic, as in hypercalcemic, PHPT. We would consider antiresorptive agents in patients with osteoporosis or with osteopenia and elevated fracture risk as calculated by the country-specific FRAX score."
-- **`recommend_parathyroidectomy_with_compelling_indications`** (`INFERENCE`, priority `15`) → `surgical_recommendation = consider_parathyroidectomy`
-  - _Section:_ Surgery
-  > "The Fourth International Workshop for the Management of Asymptomatic PHPT recommended PTX for normocalcemic PHPT if the patient developed a progression of the disease (such as worsening BMD) or new symptoms (i.e., fractures, kidney stones) in a very similar way to hypercalcemic patients (4)."
-- **`confirm_no_secondary_causes`** (`INFERENCE`, priority `10`) → `secondary_causes_identified = none`
-  - _Section:_ Diagnosis
-  > "Normocalcemic PHPT is a diagnosis of exclusion. Secondary causes of hyperparathyroidism are common, and a rigorous exclusion of secondary causes is needed."
-- **`alert_ionized_calcium_reclassification`** (`NORMATIVE`, priority `10`) → `clinical_alert = reclassified_to_hypercalcemic_phpt_by_ionized_calcium`
-  - _Section:_ Diagnosis
-  > "Ionized calcium should be measured as part of the evaluation of a patient suspected of having normocalcemic disease, since 4-64% of patients with a diagnosis of normocalcemic PHPT can be reclassified as having traditional hypercalcemic disease with measurement of ionized calcium levels (7–9)."
-- **`recommend_measure_ionized_calcium`** (`NORMATIVE`, priority `10`) → `workup_recommendation = measure_ionized_calcium`
-  - _Section:_ Diagnosis
-  > "Ionized calcium should be measured as part of the evaluation of a patient suspected of having normocalcemic disease, since 4-64% of patients with a diagnosis of normocalcemic PHPT can be reclassified as having traditional hypercalcemic disease with measurement of ionized calcium levels (7–9)."
-- **`recommend_repeat_pth_and_calcium`** (`NORMATIVE`, priority `10`) → `workup_recommendation = repeat_pth_and_calcium_at_least_3_months_apart`
-  - _Section:_ Diagnosis
-  > "The guidelines generally recommend that a diagnosis of normocalcemic PHPT be made in individuals with an elevated PTH concentration on multiple occasions at least three months apart, in the setting of consistently normal serum calcium (both total and ionized serum calcium)."
-- **`recommend_replete_vitamin_d_and_retest`** (`NORMATIVE`, priority `10`) → `workup_recommendation = replete_vitamin_d_and_reassess_pth_and_calcium`
+- **`constraint_vitamin_d_deficiency_verdict_override`** (`CONSTRAINT`, priority `30`) → `diagnostic_verdict = excluded_secondary_cause`
   - _Section:_ Diagnosis
   > "Vitamin D is a common secondary cause of hyperparathyroidism, and it may take months for secondary hyperparathyroidism to resolve after treatment of vitamin D deficiency."
-- **`recommend_optimize_calcium_intake`** (`NORMATIVE`, priority `10`) → `workup_recommendation = ensure_sufficient_dietary_or_supplemental_calcium_intake`
+- **`constraint_vitamin_d_insufficient_ese_alert`** (`CONSTRAINT`, priority `30`) → `clinical_exclusion_alert = vitamin_d_insufficient_ese_threshold`
   - _Section:_ Diagnosis
-  > "Patients should be advised to have sufficient calcium intake through diet and/or supplements."
-- **`recommend_hctz_trial_for_hypercalciuria`** (`NORMATIVE`, priority `10`) → `workup_recommendation = trial_hydrochlorothiazide_and_recheck_pth`
+  > "The 25-hydroxyvitamin D level should be at minimum 20 ng/mL as per the Fourth International Workshop guidelines (3), and at least 30 ng/mL as per the European Society of Endocrinology Expert Consensus to make a diagnosis of normocalcemic disease (5)."
+- **`constraint_ckd_blocks_dx`** (`CONSTRAINT`, priority `30`) → `clinical_exclusion_alert = ckd_stage_3_to_5_active`
+  - _Section:_ Diagnosis
+  > "To make a diagnosis of normocalcemic PHPT, eGFR should be at least 60 mL/min to exclude stage 3-5 chronic kidney disease as a cause of hyperparathyroidism (10,11)."
+- **`constraint_ckd_verdict_override`** (`CONSTRAINT`, priority `30`) → `diagnostic_verdict = excluded_secondary_cause`
+  - _Section:_ Diagnosis
+  > "PTH levels rise as eGFR falls. To make a diagnosis of normocalcemic PHPT, eGFR should be at least 60 mL/min to exclude stage 3-5 chronic kidney disease as a cause of hyperparathyroidism (10,11)."
+- **`constraint_antiresorptive_blocks_dx`** (`CONSTRAINT`, priority `30`) → `clinical_exclusion_alert = antiresorptive_medication_effect`
+  - _Section:_ Diagnosis
+  > "Antiresorptive medications, including bisphosphonates and denosumab, are a known cause of hyperparathyroidism by blocking calcium release from the skeleton (12–14). With zoledronic acid infusion, elevated PTH concentrations can persist for up to a year after the dose. Denosumab results in an exuberant increase in PTH concentrations peaking at around 3 months after the dose, with subsequently decline until the next dose."
+- **`constraint_antiresorptive_verdict_override`** (`CONSTRAINT`, priority `30`) → `diagnostic_verdict = excluded_secondary_cause`
+  - _Section:_ Diagnosis
+  > "Antiresorptive medications, including bisphosphonates and denosumab, are a known cause of hyperparathyroidism by blocking calcium release from the skeleton (12–14)."
+- **`constraint_lithium_blocks_dx`** (`CONSTRAINT`, priority `30`) → `clinical_exclusion_alert = lithium_induced_hpt_active`
+  - _Section:_ Diagnosis
+  > "By shifting calcium sensing, lithium can result in hyperparathyroidism (15)."
+- **`constraint_lithium_verdict_override`** (`CONSTRAINT`, priority `30`) → `diagnostic_verdict = excluded_secondary_cause`
+  - _Section:_ Diagnosis
+  > "By shifting calcium sensing, lithium can result in hyperparathyroidism (15)."
+- **`constraint_diuretic_blocks_dx`** (`CONSTRAINT`, priority `30`) → `clinical_exclusion_alert = diuretic_effect_unresolved`
+  - _Section:_ Diagnosis
+  > "The relationship between the diuretics hydrochlorothiazide and furosemide and PTH concentrations is less clear (16,17). It is recommended to exclude diuretics as a cause of hyperparathyroidism."
+- **`constraint_diuretic_verdict_override`** (`CONSTRAINT`, priority `30`) → `diagnostic_verdict = excluded_secondary_cause`
+  - _Section:_ Diagnosis
+  > "It is recommended to exclude diuretics as a cause of hyperparathyroidism."
+- **`constraint_malabsorption_blocks_dx`** (`CONSTRAINT`, priority `30`) → `clinical_exclusion_alert = calcium_malabsorption_active`
+  - _Section:_ Diagnosis
+  > "Low calcium intake, celiac disease, and gastric bypass procedures can result in hyperparathyroidism (20,21)."
+- **`constraint_malabsorption_verdict_override`** (`CONSTRAINT`, priority `30`) → `diagnostic_verdict = excluded_secondary_cause`
+  - _Section:_ Diagnosis
+  > "Low calcium intake, celiac disease, and gastric bypass procedures can result in hyperparathyroidism (20,21)."
+- **`constraint_gastric_bypass_blocks_dx`** (`CONSTRAINT`, priority `30`) → `clinical_exclusion_alert = gastric_bypass_malabsorption_active`
+  - _Section:_ Diagnosis
+  > "Low calcium intake, celiac disease, and gastric bypass procedures can result in hyperparathyroidism (20,21)."
+- **`constraint_gastric_bypass_verdict_override`** (`CONSTRAINT`, priority `30`) → `diagnostic_verdict = excluded_secondary_cause`
+  - _Section:_ Diagnosis
+  > "Low calcium intake, celiac disease, and gastric bypass procedures can result in hyperparathyroidism (20,21)."
+- **`constraint_hypercalciuria_blocks_dx`** (`CONSTRAINT`, priority `30`) → `clinical_exclusion_alert = hypercalciuria_unresolved`
+  - _Section:_ Diagnosis
+  > "It has been recommended to exclude hypercalciuria, defined as a 24-hour urine calcium excretion >250 mg for women or >300 mg for men (22)."
+- **`constraint_hypercalciuria_verdict_override`** (`CONSTRAINT`, priority `30`) → `diagnostic_verdict = excluded_secondary_cause`
+  - _Section:_ Diagnosis
+  > "It has been recommended to exclude hypercalciuria, defined as a 24-hour urine calcium excretion >250 mg for women or >300 mg for men (22)."
+- **`constraint_phosphate_disorder_blocks_dx`** (`CONSTRAINT`, priority `30`) → `clinical_exclusion_alert = phosphate_metabolism_disorder`
+  - _Section:_ Diagnosis
+  > "Since extracellular phosphate regulation involves change in PTH concentrations, both hypo- and hyperphosphatemia can cause hyperparathyroidism (23). The European Society of Endocrinology Expert Consensus recommends exclusion of disorders of phosphate metabolism for a diagnosis of normocalcemic PHPT."
+- **`constraint_phosphate_disorder_verdict_override`** (`CONSTRAINT`, priority `30`) → `diagnostic_verdict = excluded_secondary_cause`
+  - _Section:_ Diagnosis
+  > "Since extracellular phosphate regulation involves change in PTH concentrations, both hypo- and hyperphosphatemia can cause hyperparathyroidism (23). The European Society of Endocrinology Expert Consensus recommends exclusion of disorders of phosphate metabolism for a diagnosis of normocalcemic PHPT."
+- **`normative_measure_ionized_calcium`** (`NORMATIVE`, priority `20`) → `monitoring_schedule_recommendation = measure_ionized_calcium_required`
+  - _Section:_ Diagnosis
+  > "Ionized calcium should be measured as part of the evaluation of a patient suspected of having normocalcemic disease, since 4-64% of patients with a diagnosis of normocalcemic PHPT can be reclassified as having traditional hypercalcemic disease with measurement of ionized calcium levels (7–9)."
+- **`inference_reclassify_hypercalcemic_phpt`** (`INFERENCE`, priority `22`) → `diagnostic_verdict = reclassified_hypercalcemic_phpt`
+  - _Section:_ Diagnosis
+  > "Ionized calcium should be measured as part of the evaluation of a patient suspected of having normocalcemic disease, since 4-64% of patients with a diagnosis of normocalcemic PHPT can be reclassified as having traditional hypercalcemic disease with measurement of ionized calcium levels (7–9)."
+- **`normative_hctz_trial_hypercalciuria`** (`NORMATIVE`, priority `18`) → `therapy_recommendation = hctz_trial_for_hypercalciuria`
   - _Section:_ Diagnosis
   > "The European Society of Endocrinology Expert Consensus recommends a trial of hydrochlorothiazide to determine if improving the hypercalciuria can resolve the elevation in PTH concentrations (5)."
-- **`avoid_cinacalcet_in_normocalcemic_phpt`** (`NORMATIVE`, priority `10`) → `medical_therapy_recommendation = avoid_cinacalcet`
+- **`inference_suspected_pending_confirmation`** (`INFERENCE`, priority `15`) → `diagnostic_verdict = suspected_normocalcemic_phpt`
+  - _Section:_ Diagnosis
+  > "The importance of repeated measurements has been demonstrated by a lack of persistence of hyperparathyroidism in some patients diagnosed with normocalcemic disease and concern for misclassification of individuals with secondary hyperparathyroidism."
+- **`normative_exclude_all_secondary_causes`** (`NORMATIVE`, priority `20`) → `monitoring_schedule_recommendation = rigorous_secondary_cause_exclusion`
+  - _Section:_ Diagnosis
+  > "Normocalcemic PHPT is a diagnosis of exclusion. Secondary causes of hyperparathyroidism are common, and a rigorous exclusion of secondary causes is needed."
+- **`normative_ensure_calcium_intake`** (`NORMATIVE`, priority `15`) → `therapy_recommendation = ensure_sufficient_calcium_intake`
+  - _Section:_ Diagnosis
+  > "Patients should be advised to have sufficient calcium intake through diet and/or supplements."
+- **`inference_symptomatic_detection_pathway`** (`INFERENCE`, priority `20`) → `progression_risk_finding = symptomatic_presentation_likely_detected_via_fracture_or_stones`
+  - _Section:_ Clinical presentation
+  > "Cohorts of patients with normocalcemic disease, however, typically present symptomatically. This is most likely due to selection bias, where patients with normal serum calcium are only screened for parathyroid disease in the setting of fracture or nephrolithiasis."
+- **`inference_asymptomatic_no_significant_differences_vs_controls`** (`INFERENCE`, priority `20`) → `progression_risk_finding = no_significant_difference_vs_euparathyroid_controls`
+  - _Section:_ Clinical presentation
+  > "In these individuals identified through biochemical testing, there do not appear to be significant differences in clinical indices, bone turnover markers, or bone mass as compared to euparathyroid patients or patients with secondary hyperparathyroidism."
+- **`inference_glucose_metabolism_no_hba1c_difference`** (`INFERENCE`, priority `20`) → `cardiovascular_risk_finding = no_hba1c_or_insulin_sensitivity_difference`
+  - _Section:_ Clinical presentation
+  > "Studies of glucose metabolism have not demonstrated any differences in hemoglobin A1c or insulin sensitivity in men and women with normocalcemic PHPT versus controls, however a few studies have shown a small but statistically significant increase in mean fasting glucose values"
+- **`inference_vascular_risk_no_difference`** (`INFERENCE`, priority `20`) → `cardiovascular_risk_finding = no_arterial_compliance_difference_found`
+  - _Section:_ Clinical presentation
+  > "Studies using echocardiography or various noninvasive measures of arterial compliance as surrogate markers for vascular risk found no differences in individuals with normocalcemic disease"
+- **`inference_coronary_calcium_mixed_evidence`** (`INFERENCE`, priority `20`) → `cardiovascular_risk_finding = coronary_calcium_score_evidence_mixed`
+  - _Section:_ Clinical presentation
+  > "While one study showed an increase in coronary artery calcium score in patients with normocalcemic PHPT, another found no difference"
+- **`inference_small_qol_reduction_normocalcemic`** (`INFERENCE`, priority `20`) → `quality_of_life_finding = small_but_significant_qol_reduction_possible`
+  - _Section:_ Clinical presentation
+  > "One study demonstrated small but significant reductions in quality of life in individuals with normocalcemic disease"
+- **`inference_screening_for_complications_recommended`** (`NORMATIVE`, priority `18`) → `monitoring_schedule_recommendation = screen_kidney_stones_and_vertebral_fractures`
+  - _Section:_ Clinical presentation
+  > "kidney stones or vertebral fractures are more common if screening procedures are performed to evaluate for these complications as recommended per the guidelines"
+- **`reactive_transition_hypercalcemia_early_followup`** (`REACTIVE`, priority `22`) → `progression_risk_finding = transitioned_to_hypercalcemia_early`
+  - _Section:_ Natural history
+  > "The majority (67%) of these patients transitioned to hypercalcemia within the first two years of follow-up"
+- **`reactive_transition_hypercalcemia_intermediate_followup`** (`REACTIVE`, priority `22`) → `progression_risk_finding = transitioned_to_hypercalcemia_intermediate`
+  - _Section:_ Natural history
+  > "Another study demonstrated that 7 of 37 (19%) of patients developed hypercalcemia over a median of three years"
+- **`reactive_transition_hypercalcemia_extended_followup`** (`REACTIVE`, priority `22`) → `progression_risk_finding = transitioned_to_hypercalcemia_late`
+  - _Section:_ Natural history
+  > "however, a small cohort (6%) became hypercalcemic after four years"
+- **`inference_disease_progression_evidence_detected`** (`INFERENCE`, priority `20`) → `progression_risk_finding = progressive_disease_evidence_present`
+  - _Section:_ Natural history
+  > "During this monitoring period, 41% of patients showed evidence of progressive disease, including hypercalcemia, new hypercalciuria, kidney stone, and/or fracture."
+- **`normative_bisphosphonate_for_osteoporosis`** (`NORMATIVE`, priority `18`) → `therapy_recommendation = bisphosphonate_plus_cholecalciferol`
+  - _Section:_ Medical therapy
+  > "Bisphosphonates therefore seem to be safe and effective for the treatment of osteoporosis in normocalcemic, as in hypercalcemic, PHPT."
+- **`normative_bisphosphonate_for_osteopenia_high_frax`** (`NORMATIVE`, priority `18`) → `therapy_recommendation = bisphosphonate_plus_cholecalciferol`
+  - _Section:_ Medical therapy
+  > "We would consider antiresorptive agents in patients with osteoporosis or with osteopenia and elevated fracture risk as calculated by the country-specific FRAX score."
+- **`constraint_cinacalcet_unreasonable_normocalcemic`** (`CONSTRAINT`, priority `30`) → `therapy_recommendation = cinacalcet_not_indicated`
   - _Section:_ Medical therapy
   > "Thus, in our opinion the use of cinacalcet in patients with normocalcemic PHPT patients is unreasonable."
-- **`alert_cinacalcet_unreasonable_for_stones`** (`NORMATIVE`, priority `10`) → `clinical_alert = cinacalcet_unreasonable_despite_nephrolithiasis`
+- **`normative_no_pharmacotherapy_indication_conservative_monitoring`** (`NORMATIVE`, priority `10`) → `therapy_recommendation = conservative_monitoring_no_antiresorptive`
   - _Section:_ Medical therapy
-  > "Given the small sample size of this study, larger studies are needed to evaluate the impact of cinacalcet on patients with normocalcemic PHPT."
-- **`recommend_focused_exploration_with_iopth`** (`NORMATIVE`, priority `10`) → `surgical_recommendation = focused_exploration_with_iopth`
-  - _Section:_ Surgery
+  > "We would consider antiresorptive agents in patients with osteoporosis or with osteopenia and elevated fracture risk as calculated by the country-specific FRAX score."
+- **`normative_pth_indicated_for_disease_progression`** (`NORMATIVE`, priority `18`) → `management_pathway = surgical_evaluation`
+  - _Section:_ Surgery (Part 1/2)
+  > "The Fourth International Workshop for the Management of Asymptomatic PHPT recommended PTX for normocalcemic PHPT if the patient developed a progression of the disease (such as worsening BMD) or new symptoms (i.e., fractures, kidney stones) in a very similar way to hypercalcemic patients"
+- **`normative_pth_indicated_for_new_symptoms`** (`NORMATIVE`, priority `18`) → `management_pathway = surgical_evaluation`
+  - _Section:_ Surgery (Part 1/2)
+  > "The Fourth International Workshop for the Management of Asymptomatic PHPT recommended PTX for normocalcemic PHPT if the patient developed a progression of the disease (such as worsening BMD) or new symptoms (i.e., fractures, kidney stones) in a very similar way to hypercalcemic patients"
+- **`normative_aaes_surgery_symptomatic_no_phpt_subtype_distinction`** (`NORMATIVE`, priority `18`) → `management_pathway = surgical_evaluation`
+  - _Section:_ Surgery (Part 1/2)
+  > "Similarly, the guidelines of the American Association of Endocrine Surgeons recommended surgery in symptomatic patients, without differentiating between hypercalcemic PHPT and normocalcemic PHPT"
+- **`constraint_ese_requires_expert_review_and_target`** (`CONSTRAINT`, priority `30`) → `management_pathway = no_surgical_target_available`
+  - _Section:_ Surgery (Part 1/2)
+  > "A recent expert consensus of the European Society of Endocrinology stated that surgical intervention should be considered only after experienced endocrine review; in this case, only if there are compelling indications and a surgical target"
+- **`normative_individualized_surgical_discussion`** (`NORMATIVE`, priority `15`) → `therapy_recommendation = individualized_surgical_discussion_required`
+  - _Section:_ Surgery (Part 1/2)
+  > "In our opinion, it is also important that discussion regarding surgery be individualized, and patient expectations also be comprehensively explored prior to surgery."
+- **`normative_full_surgical_criteria_authors_opinion`** (`NORMATIVE`, priority `18`) → `management_pathway = surgical_evaluation_with_expert_referral`
+  - _Section:_ Surgery (Part 1/2)
+  > "We would consider surgery in patients with normocalcemic PHPT if the diagnosis has been clearly established with a long-standing history of elevated PTH values, symptoms, and a clear target on localization studies and/or referral to an experienced surgeon."
+- **`normative_preoperative_localization_critical`** (`NORMATIVE`, priority `18`) → `monitoring_schedule_recommendation = preoperative_localization_required_before_surgery`
+  - _Section:_ Surgery (Part 1/2)
+  > "Preoperative localization studies are critical to the surgical management of PHPT. Precise preoperative localization may allow for a minimally invasive surgery with shorter operative time and decreased postoperative morbidity."
+- **`normative_first_line_localization_modalities`** (`NORMATIVE`, priority `15`) → `localization_suitability_finding = ultrasound_and_sestamibi_first_line`
+  - _Section:_ Surgery (Part 1/2)
+  > "Neck ultrasonography and 99mTc-sestamibi scintigraphy are generally the first-line imaging tests to localize the hyperfunctioning gland(s)"
+- **`inference_normocalcemic_lower_localization_positivity`** (`INFERENCE`, priority `20`) → `localization_suitability_finding = lower_positivity_than_hypercalcemic_phpt`
+  - _Section:_ Surgery (Part 1/2)
+  > "Patients with normocalcemic PHPT generally have less positive localization studies compared to patients with classic hypercalcemic disease"
+- **`inference_multiglandular_reduces_localization_success`** (`INFERENCE`, priority `20`) → `localization_suitability_finding = reduced_localization_success_multiglandular`
+  - _Section:_ Surgery (Part 1/2)
+  > "Of note, multiglandular disease may decrease the success of preoperative localization and has implications for the technical difficulty of the operation by requiring bilateral cervical exploration"
+- **`normative_iopth_guide_resection_multiglandular`** (`NORMATIVE`, priority `15`) → `therapy_recommendation = use_iopth_to_guide_resection`
+  - _Section:_ Surgery (Part 1/2)
+  > "Several authors have recommended using intraoperative PTH (ioPTH) in this context to guide appropriate resection considering that its decline might take longer than that observed during PTX for classic PHPT"
+- **`normative_focused_exploration_concordant_single_gland`** (`NORMATIVE`, priority `15`) → `therapy_recommendation = focused_exploration_with_iopth`
+  - _Section:_ Surgery (Part 1/2)
   > "If more than one preoperative imaging technique provides concordant evidence for single-gland disease, then a focused exploration with ioPTH can be utilized."
-- **`convert_to_bilateral_four_gland_exploration`** (`NORMATIVE`, priority `10`) → `surgical_recommendation = bilateral_four_gland_exploration`
-  - _Section:_ Surgery
+- **`normative_convert_to_bilateral_if_iopth_fails`** (`NORMATIVE`, priority `18`) → `therapy_recommendation = convert_to_four_gland_exploration_if_iopth_fails`
+  - _Section:_ Surgery (Part 1/2)
   > "However, if ioPTH values indicate that single gland excision is not consistent with biochemical cure the surgeon should convert from a focused approach to four-gland exploration."
-- **`alert_multiglandular_disease_and_conversion_risk`** (`NORMATIVE`, priority `10`) → `clinical_alert = high_risk_multiglandular_disease_and_conversion_to_bilateral_exploration`
-  - _Section:_ Surgery
-  > "An increased risk of conversion from a targeted approach to bilateral neck exploration has been reported in patients with normocalcemic compared to hypercalcemic PHPT (13% vs. 4%; p < 0.001, respectively) (68)."
+- **`inference_higher_conversion_risk_normocalcemic`** (`INFERENCE`, priority `20`) → `localization_suitability_finding = higher_conversion_risk_vs_hypercalcemic_phpt`
+  - _Section:_ Surgery (Part 1/2)
+  > "An increased risk of conversion from a targeted approach to bilateral neck exploration has been reported in patients with normocalcemic compared to hypercalcemic PHPT (13% vs. 4%; p < 0.001, respectively)"
+- **`inference_post_ptx_bmd_improvement_osteoporosis`** (`INFERENCE`, priority `20`) → `progression_risk_finding = bmd_gain_expected_post_ptx_osteoporosis`
+  - _Section:_ Surgery (Part 1/2)
+  > "Successful PTX has been reported to be followed at 1 year by a significant individual BMD gain in nearly half of normocalcemic PHPT patients with osteoporosis"
+- **`inference_post_ptx_nephrolithiasis_mixed_outcome`** (`INFERENCE`, priority `20`) → `progression_risk_finding = nephrolithiasis_outcome_mixed_post_ptx`
+  - _Section:_ Surgery (Part 1/2)
+  > "Only one study evaluated the effect of PTX on nephrolithiasis. The study included only 10 patients, with no further evidence of kidney stones present in 4/10 patients, persistence in one and stability in five"
+- **`normative_no_surgical_indication_conservative_monitoring`** (`NORMATIVE`, priority `10`) → `management_pathway = conservative_monitoring_no_surgery`
+  - _Section:_ Surgery (Part 1/2)
+  > "With all these concerns, caution should be used in recommending surgery for normocalcemic PHPT. Surgery should be considered only in the setting of an expert multidisciplinary approach and only if there are compelling indications and a surgical target."
+- **`inference_post_ptx_cardiovascular_improvement`** (`INFERENCE`, priority `20`) → `cardiovascular_risk_finding = bp_cholesterol_homa_ir_improve_post_ptx`
+  - _Section:_ Surgery (Part 2/2)
+  > "One study showed that blood pressure, serum total cholesterol, and homeostatic model assessment-insulin resistance (HOMA-IR) improved after PTX (73)."
+- **`inference_post_ptx_no_glycemic_change_prediabetes`** (`INFERENCE`, priority `20`) → `cardiovascular_risk_finding = no_hba1c_or_homa_b_change_post_ptx`
+  - _Section:_ Surgery (Part 2/2)
+  > "Conversely, neither glycated hemoglobin levels nor the homeostatic model assessment-beta cell function (HOMA-B) index changed in patients with normocalcemic PHPT and prediabetes undergoing parathyroid surgery or conservative follow-up for up to 8 months, indicating a minor impact of parathyroid surgery on these outcomes (74)."
+- **`constraint_no_surgery_for_cardiovascular_risk_alone`** (`CONSTRAINT`, priority `30`) → `management_pathway = surgery_not_recommended_for_cv_risk_alone`
+  - _Section:_ Surgery (Part 2/2)
+  > "Of note, the latest guidelines on the management of asymptomatic PHPT (4) did not recommend parathyroid surgery to improve overall cardiovascular risk either for mild traditional hypercalcemic or normocalcemic PHPT because of the lack of evidence and contradictory findings."
+- **`inference_qol_anxiety_improves_3_months_post_ptx`** (`INFERENCE`, priority `20`) → `quality_of_life_finding = anxiety_improves_at_3_months_post_ptx`
+  - _Section:_ Surgery (Part 2/2)
+  > "There was an improvement in anxiety at 3 months, while only thirst was still improved at 6 months, and thirst and fatigue at 12 months."
+- **`inference_qol_thirst_improves_6_months_post_ptx`** (`INFERENCE`, priority `20`) → `quality_of_life_finding = thirst_improves_at_6_months_post_ptx`
+  - _Section:_ Surgery (Part 2/2)
+  > "There was an improvement in anxiety at 3 months, while only thirst was still improved at 6 months, and thirst and fatigue at 12 months."
+- **`inference_qol_thirst_fatigue_improve_12_months_post_ptx`** (`INFERENCE`, priority `20`) → `quality_of_life_finding = thirst_and_fatigue_improve_at_12_months_post_ptx`
+  - _Section:_ Surgery (Part 2/2)
+  > "There was an improvement in anxiety at 3 months, while only thirst was still improved at 6 months, and thirst and fatigue at 12 months."
+- **`reactive_spontaneous_pth_normalization_possible`** (`REACTIVE`, priority `22`) → `progression_risk_finding = spontaneous_pth_normalization_observed`
+  - _Section:_ Surgery (Part 2/2)
+  > "Finally, its natural history remains still to be elucidated because a proportion of patients diagnosed with normocalcemic PHPT may spontaneously revert to having normal PTH levels."
+- **`normative_caution_surgery_expert_multidisciplinary_only`** (`NORMATIVE`, priority `18`) → `therapy_recommendation = surgery_expert_multidisciplinary_with_target_only`
+  - _Section:_ Surgery (Part 2/2)
+  > "With all these concerns, caution should be used in recommending surgery for normocalcemic PHPT. Surgery should be considered only in the setting of an expert multidisciplinary approach and only if there are compelling indications and a surgical target."
+- **`inference_biochemical_signature_without_complications_questionable`** (`INFERENCE`, priority `20`) → `progression_risk_finding = biochemical_signature_significance_questionable`
+  - _Section:_ Surgery (Part 2/2)
+  > "Moreover, there are questions regarding the significance of normocalcemic PHPT when it is just a biochemical signature in a patient without bone or kidney complications."
+
+## Composite Entity Decompositions
+
+- **Alendronate + Cholecalciferol Combination Regimen (alendronate_cholecalciferol_regimen)** (`1.0 regimen`)
+  - **Alendronate (oral bisphosphonate)** (`alendronate`): 1.0 dose
+  - **Cholecalciferol (vitamin D3)** (`cholecalciferol`): 1.0 dose
 
 ## Ontology, Taxonomies & Grounded Concepts
 
 ### Domain Taxonomies (`yp:DomainTaxonomy`)
 
-- **`medicine`** (parent: `medical`) · `schema:MedicalSpecialty` — Clinical medicine encompassing diagnosis, natural history, and management of human diseases.
-- **`endocrinology`** (parent: `medical`) · `schema:MedicalSpecialty` — Endocrine and metabolic disorders including parathyroid disease and calcium-phosphate homeostasis.
-- **`nephrology`** (parent: `medical`) · `schema:MedicalSpecialty` — Renal disorders including chronic kidney disease, hypercalciuria, and nephrolithiasis relevant to parathyroid evaluation.
-- **`endocrine_surgery`** (parent: `medical`) · `schema:MedicalSpecialty` — Surgical management of endocrine glands including focused and bilateral parathyroidectomy.
+- **`medical_endocrinology`** (parent: `medical`) · `schema:MedicalSpecialty` — Endocrinology subspecialty covering parathyroid disorders including primary and secondary hyperparathyroidism.
+- **`endocrinology`** (parent: `medical`) · `schema:MedicalSpecialty` — The branch of medicine concerned with the endocrine system, including parathyroid disorders such as primary and secondary hyperparathyroidism.
 
-### Grounded Entities (Top 25 of 53)
+### Grounded Entities (Top 25 of 68)
 
 | Entity ID | Label | Broader (`skos:broader`) | Verified External Codes / Links |
 | --- | --- | --- | --- |
-| `hyperparathyroidism` | Hyperparathyroidism | — | `mesh:D006961`, `sctid:66999008`, `icd10:E21.3`, `wd:Q1344835` |
-| `primary_hyperparathyroidism` | Primary Hyperparathyroidism | `hyperparathyroidism` | `mesh:D049950`, `sctid:36348003`, `icd10:E21.0`, `wd:Q2919083` |
-| `normocalcemic_phpt` | Normocalcemic Primary Hyperparathyroidism | `primary_hyperparathyroidism` | `sctid:190045361000119101` |
-| `hypercalcemic_phpt` | Hypercalcemic Primary Hyperparathyroidism | `primary_hyperparathyroidism` | — |
-| `secondary_hyperparathyroidism` | Secondary Hyperparathyroidism | `hyperparathyroidism` | `mesh:D006962`, `icd10:E21.1`, `sctid:91478007`, `wd:Q3622611` |
-| `multiglandular_disease` | Multiglandular Parathyroid Disease | `primary_hyperparathyroidism` | `wd:Q12693744` |
-| `metabolic_bone_disease` | Metabolic Bone Disease | — | `mesh:D001851`, `sctid:50279003`, `wd:Q6822340` |
-| `osteoporosis` | Osteoporosis | `metabolic_bone_disease` | `mesh:D010024`, `sctid:64859006`, `wd:Q165328` |
-| `osteopenia` | Osteopenia | `metabolic_bone_disease` | `sctid:312894000`, `wd:Q1367706` |
-| `fragility_fracture` | Fragility Fracture | `metabolic_bone_disease` | `sctid:72704001`, `wd:Q81841` |
+| `normocalcemic_phpt` | Normocalcemic Primary Hyperparathyroidism | `primary_hyperparathyroidism` | `mesh:D049950`, `sctid:36348003`, `wd:Q2919083` |
+| `primary_hyperparathyroidism` | Primary Hyperparathyroidism | — | `mesh:D049950`, `sctid:36348003`, `icd10:E21.0`, `wd:Q2919083`, `wd:Q1344835` |
+| `hypercalcemic_phpt` | Hypercalcemic Primary Hyperparathyroidism | `primary_hyperparathyroidism` | `mesh:D049950` |
+| `secondary_hyperparathyroidism` | Secondary Hyperparathyroidism | `hyperparathyroidism` | `mesh:D006961`, `sctid:91478007`, `wd:Q1344835` |
+| `pth_level` | Parathyroid Hormone Level | — | `mesh:D010281` |
+| `serum_calcium_total` | Total Serum Calcium | — | `mesh:D002118`, `loinc:17861-6`, `sctid:166700005`, `wd:Q21028902` |
+| `serum_calcium_ionized` | Ionized Serum Calcium | — | `mesh:D002118` |
 | `nephrolithiasis` | Nephrolithiasis | — | `mesh:D007669`, `icd10:N20`, `sctid:56491003`, `wd:Q178623` |
-| `secondary_hyperparathyroidism_cause` | Secondary Hyperparathyroidism Cause | — | — |
-| `vitamin_d_deficiency` | Vitamin D Deficiency | `secondary_hyperparathyroidism_cause` | `mesh:D014808`, `icd10:E55`, `sctid:34713006`, `wd:Q4138762` |
-| `chronic_kidney_disease` | Chronic Kidney Disease | `secondary_hyperparathyroidism_cause` | `mesh:D051436`, `sctid:709044004`, `icd10:N18.9`, `wd:Q736715` |
-| `malabsorption_or_low_calcium_intake` | Insufficient Calcium Intake or Malabsorption | `secondary_hyperparathyroidism_cause` | — |
-| `hypercalciuria` | Hypercalciuria | `secondary_hyperparathyroidism_cause` | `sctid:71938000`, `icd10:R82.994`, `wd:Q2526358` |
-| `phosphate_metabolism_disorder` | Disorder of Phosphate Metabolism | `secondary_hyperparathyroidism_cause` | — |
-| `pth_elevating_medication` | PTH-Elevating Medication | `secondary_hyperparathyroidism_cause` | — |
-| `antiresorptive_medication` | Antiresorptive Medication | `pth_elevating_medication` | — |
-| `bisphosphonate` | Bisphosphonate | `antiresorptive_medication` | `sctid:372907000` |
-| `alendronate` | Alendronate | `bisphosphonate` | `sctid:391730008` |
-| `zoledronic_acid` | Zoledronic Acid | `bisphosphonate` | `sctid:134600006` |
-| `denosumab` | Denosumab | `antiresorptive_medication` | `sctid:446321003` |
-| `lithium` | Lithium | `pth_elevating_medication` | `sctid:85899009` |
-| `diuretic` | Diuretic | `pth_elevating_medication` | `sctid:372695000` |
+| `metabolic_bone_disease` | Metabolic Bone Disease | — | `mesh:D001851`, `sctid:50279003`, `wd:Q6822340` |
+| `vitamin_d_deficiency` | Vitamin D Deficiency | — | `mesh:D014808`, `icd10:E55`, `sctid:34713006`, `wd:Q4138762` |
+| `hydroxyvitamin_d_25` | 25-Hydroxyvitamin D | — | `sctid:707053000`, `wd:Q141504366` |
+| `fourth_international_workshop_guidelines` | Fourth International Workshop on the Management of Asymptomatic Primary Hyperparathyroidism | — | — |
+| `ese_consensus_2021` | European Society of Endocrinology Educational Program of Parathyroid Disorders 2021 | — | — |
+| `third_international_workshop_2008` | Third International Workshop on the Management of Asymptomatic Primary Hyperparathyroidism | — | — |
+| `normocalcemic_phpt_symptomatic_presentation` | Symptomatic Normocalcemic PHPT Presentation | `primary_hyperparathyroidism` | — |
+| `normocalcemic_phpt_asymptomatic_presentation` | Asymptomatic Normocalcemic PHPT Presentation | `primary_hyperparathyroidism` | — |
+| `selection_bias_normocalcemic_screening` | Selection Bias in Normocalcemic PHPT Screening | — | — |
+| `nonclassical_manifestation_phpt` | Nonclassical Manifestations of PHPT | `primary_hyperparathyroidism` | — |
+| `euparathyroid_comparator` | Euparathyroid Comparator State | — | — |
+| `secondary_hyperparathyroidism_comparator` | Secondary Hyperparathyroidism Comparator | `secondary_hyperparathyroidism` | — |
+| `alendronate_cholecalciferol_regimen` | Alendronate Plus Cholecalciferol Combination Therapy | `antiresorptive_therapy` | — |
+| `cholecalciferol_monotherapy` | Cholecalciferol Monotherapy | `vitamin_d_supplementation` | — |
+| `cinacalcet_normocalcemic_not_indicated` | Cinacalcet Not Indicated for Normocalcemic PHPT | `drug_indication_constraint` | — |
+| `frax_score_country_specific` | Country-Specific FRAX Score | `fracture_risk_assessment_tool` | — |
+| `spontaneous_pth_normalization` | Spontaneous PTH Normalization in Normocalcemic PHPT | `natural_history_phenomenon` | — |
 
 ## Module Files
 
@@ -274,8 +413,7 @@ A 57-year-old man has elevated PTH on 4 separate occasions over 12 months, persi
 - **No Endorsement:** Attribution is provided solely to credit the original source(s). No endorsement of [YPipe](https://ypipe.com) or this derived KnowledgeModule by the original authors, medical societies, standards bodies, or publishers is implied.
 - **Domain Disclaimer:** USE AT YOUR OWN RISK — NOT MEDICAL ADVICE: Automated neuro-symbolic clinical symbolization provided "AS IS" without warranty of any kind; may contain extraction, formula, or threshold errors. Never use for patient diagnosis or treatment without independent verification against the primary clinical guideline by a qualified, licensed clinician.
 - **Governance & Review Status:** `draft`
-- **Jurisdiction:** International
-- **Automated Extraction Provenance:** YPipe KnowledgeModule Extractor `v2.0.0` — model `internal unverified` (provider: `Test extrraction`)
+- **Automated Extraction Provenance:** YPipe KnowledgeModule Extractor `v2.0.0` — model `qwen4-35b-a3b` (provider: `alibaba-cloud`)
 
 ### Acquisition Sources
 
@@ -286,22 +424,22 @@ A 57-year-old man has elevated PTH on 4 separate occasions over 12 months, persi
 
 ## Frequently Asked Questions
 
-### What biochemical criteria are required to diagnose normocalcemic primary hyperparathyroidism?
+### What minimum 25-hydroxyvitamin D level is required before diagnosing normocalcemic PHPT?
 
-Normocalcemic PHPT requires an elevated PTH concentration on multiple occasions at least 3 months apart with consistently normal albumin-adjusted total and ionized serum calcium, plus rigorous exclusion of all secondary causes of hyperparathyroidism.
+The Fourth International Workshop guidelines require at least 20 ng/mL; the European Society of Endocrinology Expert Consensus requires at least 30 ng/mL.
 
-### What 25-hydroxyvitamin D and eGFR cutoffs exclude secondary hyperparathyroidism?
+### What proportion of patients with normocalcemic PHPT progress to hypercalcemia?
 
-Serum 25-hydroxyvitamin D must be at least 20 ng/mL per the Fourth International Workshop guidelines or at least 30 ng/mL per the European Society of Endocrinology Expert Consensus, and eGFR must be at least 60 mL/min to exclude stage 3-5 chronic kidney disease.
+Approximately 19% of patients develop hypercalcemia over a median follow-up of 2–4 years, with the majority transitioning within the first two years.
 
-### What 24-hour urine calcium thresholds define hypercalciuria as an exclusion criterion?
+### Why is cinacalcet not recommended for normocalcemic PHPT?
 
-Hypercalciuria is defined as 24-hour urine calcium excretion >250 mg for women or >300 mg for men. The European Society of Endocrinology Expert Consensus recommends a trial of hydrochlorothiazide to test whether correcting hypercalciuria resolves the elevated PTH.
+Cinacalcet is approved only for reducing hypercalcemia in PHPT; since normocalcemic patients do not have hypercalcemia, its use in this phenotype is considered unreasonable.
 
-### When are medical therapy and parathyroidectomy recommended for normocalcemic PHPT?
+### How does localization imaging success differ between normocalcemic and hypercalcemic PHPT?
 
-Antiresorptive therapy (such as bisphosphonates) is considered for osteoporosis or osteopenia with elevated FRAX fracture risk, whereas cinacalcet is considered unreasonable in normocalcemic PHPT. Parathyroidectomy is reserved for clearly established cases with compelling indications (symptoms, fractures, kidney stones, or worsening BMD), experienced endocrine review, and a clear surgical target.
+In one study, 4D-CT sensitivity was 56% for normocalcemic vs. 75% for hypercalcemic PHPT; ultrasound was 22% vs. 58%; scintigraphy was 11% vs. 75%.
 
 ## Index Terms & Topics
 
-`neuro-symbolic AI` · `neurosymbolic AI` · `YPipe` · `ypipe.com` · `Sovereign AI Platform` · `YPipe Manifold Engine` · `local-first AI` · `on-premise AI` · `deterministic AI rules` · `verifiable AI` · `knowledge graph reasoning` · `Normocalcemic Primary Hyperparathyroidism: Diagnosis and Management` · `medicine` · `practice guideline` · `PMID 36382756` · `10.20945/2359-3997000000556` · `normocalcemic primary hyperparathyroidism` · `primary hyperparathyroidism` · `parathyroid hormone` · `ionized calcium` · `secondary hyperparathyroidism` · `25-hydroxyvitamin D` · `eGFR` · `hypercalciuria` · `osteoporosis` · `nephrolithiasis` · `parathyroidectomy` · `bisphosphonates` · `pth status` · `elevated pth occasions` · `pth measurement interval months` · `total calcium status` · `ionized calcium status` · `vitamin d 25oh` · `clinical diagnosis` · `secondary causes identified` · `workup recommendation` · `medical therapy recommendation`
+`neuro-symbolic AI` · `neurosymbolic AI` · `YPipe` · `ypipe.com` · `Sovereign AI Platform` · `YPipe Manifold Engine` · `local-first AI` · `on-premise AI` · `deterministic AI rules` · `verifiable AI` · `knowledge graph reasoning` · `Normocalcemic Primary Hyperparathyroidism: Diagnosis, Management, and Monitoring` · `medicine` · `research article` · `PMID 36382756` · `10.20945/2359-3997000000556` · `normocalcemic primary hyperparathyroidism` · `PTH` · `serum calcium` · `ionized calcium` · `vitamin D deficiency` · `parathyroidectomy` · `bisphosphonate` · `cinacalcet` · `localization imaging` · `multiglandular disease` · `secondary hyperparathyroidism exclusion` · `bone mineral density` · `pth level` · `serum calcium total` · `serum calcium ionized` · `hydroxyvitamin d 25` · `egfr` · `repeat pth confirmed` · `diagnostic verdict` · `clinical exclusion alert` · `management pathway` · `therapy recommendation`
