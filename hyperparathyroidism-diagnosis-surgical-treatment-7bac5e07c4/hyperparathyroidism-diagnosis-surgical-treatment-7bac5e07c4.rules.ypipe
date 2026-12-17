@@ -6,7 +6,7 @@
 # Source Copyright: Copyright © 2026 Wang and Yu.
 # Source Attribution: Zhiyuan Wang, Xianqiang Yu. Hyperparathyroidism: current concepts in diagnosis and surgical treatment. Frontiers in Endocrinology (2026). DOI: 10.3389/fendo.2026.1809252. License: CC-BY-4.0
 # Modifications: Adapted and symbolized into structured YPipe KnowledgeModule artifacts from the upstream source (see ./NOTICE).
-# Extraction Model: internal unverified (provider: Test extrraction, extractor: v2.0.0)
+# Extraction Model: qwen4-35b-a3b (provider: alibaba-cloud, visionModel: gemini-4-neon-medium, extractor: v2.0.0)
 # License Details: Module: ./LICENSE, ./NOTICE, ./hyperparathyroidism-diagnosis-surgical-treatment-7bac5e07c4.provenance.ypipe, ./README.md, ./structureddetails.md | Repo root: ../LICENSE, ../NOTICE, ../LICENSES/CC-BY-4.0.txt
 # Acquisition Sources: https://pubmed.ncbi.nlm.nih.gov/42434307/ , https://pmc.ncbi.nlm.nih.gov/articles/PMC13350269/ , https://openalex.org/W7166190872 , https://www.frontiersin.org/journals/endocrinology/articles/10.3389/fendo.2026.1809252/pdf
 # yaml-language-server: $schema=https://ypipe.com/schema/knowledgemodule/rules.schema.json
@@ -20,163 +20,1082 @@ kind: "KnowledgeModuleRules"
 module: "hyperparathyroidism-diagnosis-surgical-treatment-7bac5e07c4"
 knowledgeModuleId: "0ac043ca-f5c4-4ada-bac9-7cf2da3089cf"
 rules:
-- evidence:
+- id: "axiom_phpt_definition"
+  modality: "AXIOM"
+  priority: 28
+  intent: "classify_hpt_subtype"
+  when:
+    all:
+    - param: "serum_calcium"
+      inRange: "hypercalcemic"
+    - param: "pth_level"
+      inRange: "elevated"
+    none:
+    - param: "cccr"
+      inRange: "low_fhh_pattern"
+    - param: "vitamin_d_25oh"
+      inRange: "deficient"
+    - param: "concomitant_medications"
+      op: "ne"
+      value: "none_relevant"
+    - param: "surgery_declined_or_contraindicated"
+      op: "eq"
+      value: true
+    - param: "ckd_status"
+      op: "contains"
+      value: "ckd_"
+    - param: "ckd_status"
+      op: "eq"
+      value: "post_transplant"
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_secondary_cause"
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_fhh_benign_condition"
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_drug_induced_cause"
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "primary_hyperparathyroidism"
+    confidence: 0.95
+  evidence:
+    quote: "Primary hyperparathyroidism is characterized by autonomous overproduction\
+      \ of PTH from one or more parathyroid glands, most commonly due to a solitary\
+      \ parathyroid adenoma (80-85%), parathyroid hyperplasia (10-15%), or, rarely,\
+      \ parathyroid carcinoma."
+    section: "Introduction"
+    line: "7"
+- id: "axiom_shpt_definition"
+  modality: "AXIOM"
+  priority: 28
+  intent: "classify_hpt_subtype"
+  when:
+    all:
+    - param: "serum_calcium"
+      op: "lte"
+      value: 10.2
+    - param: "pth_level"
+      inRange: "elevated"
+    - param: "ckd_status"
+      op: "ne"
+      value: "no_ckd"
+    none:
+    - param: "ckd_status"
+      op: "eq"
+      value: "post_transplant"
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "secondary_hyperparathyroidism"
+    confidence: 0.92
+  evidence:
+    quote: "Unlike primary hyperparathyroidism, serum calcium is typically low or\
+      \ normal, while PTH is elevated."
+    section: "Introduction"
+    line: "7"
+- id: "constraint_vitamin_d_deficiency_blocks_phpt_dx"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "exclude_differential_mimics"
+  when:
+    all:
+    - param: "vitamin_d_25oh"
+      inRange: "deficient"
+    - param: "pth_level"
+      inRange: "elevated"
+  then:
+    subject: "patient"
+    predicate: "clinical_exclusion_alert"
+    value: "uncorrected_vitamin_d_deficiency"
+    confidence: 0.95
+  evidence:
+    quote: "Secondary hyperparathyroidism represents a compensatory increase in PTH\
+      \ secretion in response to chronic hypocalcemia or hyperphosphatemia, most commonly\
+      \ resulting from chronic kidney disease, vitamin D deficiency, or malabsorption\
+      \ syndromes."
+    section: "Introduction (Part 1/2)"
+    line: "7"
+- id: "constraint_vitamin_d_deficiency_blocks_phpt_verdict"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "exclude_differential_mimics"
+  when:
+    all:
+    - param: "vitamin_d_25oh"
+      inRange: "deficient"
+    - param: "pth_level"
+      inRange: "elevated"
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "excluded_secondary_cause"
+    confidence: 0.95
+  evidence:
+    quote: "Secondary hyperparathyroidism represents a compensatory increase in PTH\
+      \ secretion in response to chronic hypocalcemia or hyperphosphatemia, most commonly\
+      \ resulting from chronic kidney disease, vitamin D deficiency, or malabsorption\
+      \ syndromes."
+    section: "Introduction (Part 1/2)"
+    line: "7"
+- id: "normative_parathyroidectomy_only_curative"
+  modality: "NORMATIVE"
+  priority: 18
+  intent: "evaluate_surgical_indication"
+  when:
+    all:
+    - param: "symptomatic_status"
+      op: "eq"
+      value: "symptomatic"
+    any:
+    - param: "nephrolithiasis_present"
+      op: "eq"
+      value: true
+    - param: "vertebral_fracture_present"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "management_pathway"
+    value: "surgical"
+    confidence: 0.95
+  evidence:
+    quote: "Parathyroidectomy stands as the only curative treatment, capable of normalizing\
+      \ biochemical parameters, resolving debilitating symptoms, and halting progressive\
+      \ end-organ damage to the skeletal and renal systems"
+    section: "Introduction (Part 1/2)"
+    line: "9"
+- id: "normative_esrd_refractory_hpt_surgery"
+  modality: "NORMATIVE"
+  priority: 17
+  intent: "evaluate_surgical_indication"
+  when:
+    all:
+    - param: "ckd_status"
+      op: "eq"
+      value: "ckd_dialysis"
+    - param: "pth_level"
+      inRange: "elevated"
+  then:
+    subject: "patient"
+    predicate: "management_pathway"
+    value: "surgical"
+    confidence: 0.85
+  evidence:
+    quote: "In patients with end-stage renal disease awaiting kidney transplantation,\
+      \ surgical parathyroidectomy is often required when medical management fails\
+      \ to control severe hyperparathyroidism, particularly when preoperative PTH\
+      \ levels remain markedly elevated despite optimal therapy"
+    section: "Introduction (Part 1/2)"
+    line: "7"
+- id: "inference_thpt_autonomous_post_correction"
+  modality: "INFERENCE"
+  priority: 22
+  intent: "classify_hpt_subtype"
+  when:
+    all:
+    - param: "ckd_status"
+      op: "eq"
+      value: "post_transplant"
+    - param: "pth_level"
+      inRange: "elevated"
+    none:
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_secondary_cause"
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_fhh_benign_condition"
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_drug_induced_cause"
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "tertiary_hyperparathyroidism_suspected"
+    confidence: 0.8
+  evidence:
+    quote: "prolonged secondary hyperparathyroidism can lead to skeletal complications\
+      \ including renal osteodystrophy, and in some cases, may progress to tertiary\
+      \ hyperparathyroidism, characterized by autonomous PTH secretion even after\
+      \ correction of the initial stimulus."
+    section: "Introduction (Part 1/2)"
+    line: "7"
+- id: "select_approach_bne_complex_localization"
+  modality: "NORMATIVE"
+  priority: 16
+  intent: "select_surgical_approach"
+  when:
+    any:
+    - param: "imaging_localization"
+      op: "eq"
+      value: "negative"
+    - param: "imaging_localization"
+      op: "eq"
+      value: "discordant"
+  then:
+    subject: "patient"
+    predicate: "surgical_approach_recommendation"
+    value: "bilateral_neck_exploration"
+    confidence: 0.85
+  evidence:
+    quote: "Fluorocholine PET/CT exploits the increased choline metabolism in hyperfunctioning\
+      \ parathyroid tissue, demonstrating superior sensitivity for detecting ectopic\
+      \ glands, multiglandular disease, and mediastinal or intrathyroidal adenomas\
+      \ that may be missed by other techniques."
+    section: "Introduction (Part 1/2)"
+    line: "9"
+- id: "select_approach_advanced_imaging_reoperative"
+  modality: "NORMATIVE"
+  priority: 16
+  intent: "select_surgical_approach"
+  when:
+    all:
+    - param: "reoperative_neck"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "surgical_approach_recommendation"
+    value: "advanced_localization_guided_surgery"
+    confidence: 0.82
+  evidence:
+    quote: "This advanced imaging has proven especially valuable in the setting of\
+      \ persistent or recurrent hyperparathyroidism after prior surgery, where distorted\
+      \ anatomy and fibrosis complicate reoperative exploration"
+    section: "Introduction (Part 1/2)"
+    line: "9"
+- id: "select_approach_multiglandular_localization"
+  modality: "NORMATIVE"
+  priority: 16
+  intent: "select_surgical_approach"
+  when:
+    all:
+    - param: "multiglandular_disease_suspected"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "surgical_approach_recommendation"
+    value: "localization_guided_extent_resection"
+    confidence: 0.82
+  evidence:
+    quote: "and in patients with multiglandular disease, where accurate preoperative\
+      \ localization can guide the extent of surgical resection and reduce the risk\
+      \ of postoperative hypoparathyroidism or persistent disease."
+    section: "Introduction (Part 1/2)"
+    line: "9"
+- id: "constraint_fhh_blocks_phpt_diagnosis"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "exclude_differential_mimics"
+  when:
+    all:
+    - param: "cccr"
+      inRange: "low_fhh_pattern"
+  then:
+    subject: "patient"
+    predicate: "clinical_exclusion_alert"
+    value: "fhh_mimics_phpt_excluded"
+    confidence: 1.0
+  evidence:
     quote: "Crucially, the differential diagnosis must exclude familial hypocalciuric\
       \ hypercalcemia (FHH), a benign condition mimicking PHPT. This is achieved by\
       \ calcium/creatinine clearance ratio (CCCR), which is typically low in FHH but\
       \ normal or elevated in PHPT."
     section: "Clinical manifestations and diagnostic approach"
     line: "16"
-  id: "exclude_fhh_by_low_cccr"
-  intent: "diagnose_hpt_subtype"
+- id: "constraint_fhh_verdict_blocked"
   modality: "CONSTRAINT"
   priority: 30
-  then:
-    confidence: 0.95
-    predicate: "hpt_diagnosis"
-    subject: "patient"
-    value: "familial_hypocalciuric_hypercalcemia"
+  intent: "exclude_differential_mimics"
   when:
     all:
-    - op: "eq"
-      param: "serum_calcium_status"
-      value: "elevated"
-    - op: "eq"
-      param: "cccr_status"
-      value: "low"
-    any:
-    - op: "eq"
-      param: "serum_pth_status"
-      value: "elevated"
-    - op: "eq"
-      param: "serum_pth_status"
-      value: "non_suppressed"
-- evidence:
-    quote: "Definitive diagnosis hinges on a consistent biochemical profile, beginning\
-      \ with the confirmation of persistent hypercalcemia on at least two separate\
-      \ measurements."
+    - param: "cccr"
+      inRange: "low_fhh_pattern"
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "excluded_fhh_benign_condition"
+    confidence: 1.0
+  evidence:
+    quote: "Crucially, the differential diagnosis must exclude familial hypocalciuric\
+      \ hypercalcemia (FHH), a benign condition mimicking PHPT. This is achieved by\
+      \ calcium/creatinine clearance ratio (CCCR), which is typically low in FHH but\
+      \ normal or elevated in PHPT."
     section: "Clinical manifestations and diagnostic approach"
     line: "16"
-  id: "require_persistent_hypercalcemia_confirmation"
-  intent: "diagnose_hpt_subtype"
+- id: "constraint_drug_induced_verdict_blocked"
   modality: "CONSTRAINT"
   priority: 30
-  then:
-    confidence: 1
-    predicate: "hpt_diagnosis"
-    subject: "patient"
-    value: "unconfirmed_hypercalcemia_repeat_testing_required"
+  intent: "exclude_differential_mimics"
   when:
     all:
-    - op: "eq"
-      param: "serum_calcium_status"
-      value: "elevated"
-    - inRange: "unconfirmed"
-      param: "hypercalcemia_measurement_count"
-- evidence:
-    quote: "Vitamin D deficiency must be corrected before confirming the diagnosis,\
-      \ as low vitamin D can appropriately stimulate PTH secretion (35)."
-    section: "Surgical management: indications and operative strategies"
-    line: "23"
-  id: "exclude_nphpt_until_vitamin_d_corrected"
-  intent: "diagnose_hpt_subtype"
-  modality: "CONSTRAINT"
-  priority: 30
+    - param: "concomitant_medications"
+      op: "ne"
+      value: "none_relevant"
   then:
-    confidence: 1
-    predicate: "hpt_diagnosis"
     subject: "patient"
-    value: "nphpt_unconfirmed_correct_vitamin_d_deficiency"
-  when:
-    all:
-    - op: "eq"
-      param: "serum_calcium_status"
-      value: "normal"
-    - op: "eq"
-      param: "serum_pth_status"
-      value: "elevated"
-    - op: "eq"
-      param: "secondary_hpt_cause_present"
-      value: false
-    - op: "eq"
-      param: "vitamin_d_deficiency_corrected"
-      value: false
-- evidence:
-    quote: "THPT is a condition of autonomous parathyroid hormone (PTH) overproduction\
-      \ that typically develops in patients with long-standing SHPT, most commonly\
-      \ those with chronic kidney disease or after kidney transplantation."
+    predicate: "diagnostic_verdict"
+    value: "excluded_drug_induced_cause"
+    confidence: 0.9
+  evidence:
+    quote: "A comprehensive panel should also include serum phosphate, creatinine,\
+      \ and 25-hydroxyvitamin D (29–31). Crucially, the differential diagnosis must\
+      \ exclude familial hypocalciuric hypercalcemia (FHH), a benign condition mimicking\
+      \ PHPT."
     section: "Clinical manifestations and diagnostic approach"
-    line: "14"
-  id: "diagnose_tertiary_hyperparathyroidism"
-  intent: "diagnose_hpt_subtype"
+    line: "16"
+- id: "inference_phpt_biochemical_confirmation"
   modality: "INFERENCE"
-  priority: 20
-  then:
-    confidence: 0.95
-    predicate: "hpt_diagnosis"
-    subject: "patient"
-    value: "tertiary_hyperparathyroidism"
+  priority: 22
+  intent: "classify_hpt_subtype"
   when:
     all:
-    - op: "eq"
-      param: "serum_calcium_status"
-      value: "elevated"
-    - inRange: "persistent"
-      param: "hypercalcemia_measurement_count"
-    - op: "eq"
-      param: "prior_ckd_or_kidney_transplant"
-      value: true
-    any:
-    - op: "eq"
-      param: "serum_pth_status"
-      value: "elevated"
-    - op: "eq"
-      param: "serum_pth_status"
-      value: "non_suppressed"
+    - param: "serum_calcium"
+      inRange: "hypercalcemic"
+    - param: "pth_level"
+      inRange: "elevated"
+    - param: "cccr"
+      inRange: "normal_or_elevated_phpt_pattern"
     none:
-    - op: "eq"
-      param: "cccr_status"
-      value: "low"
-- evidence:
+    - param: "vitamin_d_25oh"
+      inRange: "deficient"
+    - param: "concomitant_medications"
+      op: "ne"
+      value: "none_relevant"
+    - param: "surgery_declined_or_contraindicated"
+      op: "eq"
+      value: true
+    - param: "ckd_status"
+      op: "contains"
+      value: "ckd_"
+    - param: "ckd_status"
+      op: "eq"
+      value: "post_transplant"
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_secondary_cause"
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_fhh_benign_condition"
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_drug_induced_cause"
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "primary_hyperparathyroidism_confirmed"
+    confidence: 0.95
+  evidence:
     quote: "The cornerstone of diagnosing PHPT is the concurrent finding of an inappropriately\
       \ elevated or non-suppressed serum parathyroid hormone (PTH) level in the setting\
       \ of hypercalcemia (12, 28)."
     section: "Clinical manifestations and diagnostic approach"
     line: "16"
-  id: "diagnose_primary_hyperparathyroidism"
-  intent: "diagnose_hpt_subtype"
+- id: "inference_shpt_biochemical_signature"
   modality: "INFERENCE"
-  priority: 20
-  then:
-    confidence: 0.95
-    predicate: "hpt_diagnosis"
-    subject: "patient"
-    value: "primary_hyperparathyroidism"
+  priority: 22
+  intent: "classify_hpt_subtype"
   when:
     all:
-    - op: "eq"
-      param: "serum_calcium_status"
-      value: "elevated"
-    - inRange: "persistent"
-      param: "hypercalcemia_measurement_count"
-    - op: "eq"
-      param: "cccr_status"
-      value: "normal_or_elevated"
+    - param: "pth_level"
+      inRange: "elevated"
+    - param: "ckd_status"
+      op: "contains"
+      value: "ckd_"
     any:
-    - op: "eq"
-      param: "serum_pth_status"
-      value: "elevated"
-    - op: "eq"
-      param: "serum_pth_status"
-      value: "non_suppressed"
-    none:
-    - op: "eq"
-      param: "cccr_status"
-      value: "low"
-    - op: "eq"
-      param: "prior_ckd_or_kidney_transplant"
+    - param: "serum_calcium"
+      inRange: "hypocalcemic"
+    - param: "serum_calcium"
+      inRange: "normal"
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "secondary_hyperparathyroidism_confirmed"
+    confidence: 0.9
+  evidence:
+    quote: "For SHPT, the biochemical signature is characterized by elevated PTH levels\
+      \ in the context of normal or low serum calcium, usually secondary to chronic\
+      \ hypocalcemic triggers."
+    section: "Clinical manifestations and diagnostic approach"
+    line: "16"
+- id: "normative_symptomatic_phpt_surgery_required"
+  modality: "NORMATIVE"
+  priority: 18
+  intent: "evaluate_surgical_indication"
+  when:
+    all:
+    - param: "symptomatic_status"
+      op: "eq"
+      value: "symptomatic"
+  then:
+    subject: "patient"
+    predicate: "management_pathway"
+    value: "surgical"
+    confidence: 0.95
+  evidence:
+    quote: "Classic symptomatic primary HPT (PHPT) manifests through renal complications\
+      \ such as nephrolithiasis and nephrocalcinosis; skeletal disorders including\
+      \ osteitis fibrosa cystica, osteoporosis, and bone pain; gastrointestinal disturbances\
+      \ like peptic ulcer disease and pancreatitis; and neuropsychiatric symptoms\
+      \ of fatigue, depression, and cognitive dysfunction (21–23)."
+    section: "Clinical manifestations and diagnostic approach"
+    line: "14"
+- id: "assess_end_organ_renal_complications"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_end_organ_damage"
+  when:
+    any:
+    - param: "nephrolithiasis_present"
+      op: "eq"
       value: true
-- evidence:
+    - param: "nephrocalcinosis_present"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "end_organ_damage_finding"
+    value: "renal_complications_present"
+    confidence: 0.95
+  evidence:
+    quote: "Classic symptomatic primary HPT (PHPT) manifests through renal complications\
+      \ such as nephrolithiasis and nephrocalcinosis; skeletal disorders including\
+      \ osteitis fibrosa cystica, osteoporosis, and bone pain;"
+    section: "Clinical manifestations and diagnostic approach"
+    line: "14"
+- id: "assess_end_organ_skeletal_disorders"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_end_organ_damage"
+  when:
+    all:
+    - param: "lowest_bmd_t_score"
+      inRange: "osteoporosis"
+  then:
+    subject: "patient"
+    predicate: "end_organ_damage_finding"
+    value: "skeletal_disorders_osteoporosis"
+    confidence: 0.95
+  evidence:
+    quote: "Classic symptomatic primary HPT (PHPT) manifests through renal complications\
+      \ such as nephrolithiasis and nephrocalcinosis; skeletal disorders including\
+      \ osteitis fibrosa cystica, osteoporosis, and bone pain;"
+    section: "Clinical manifestations and diagnostic approach"
+    line: "14"
+- id: "decomposition_preoperative_localization_required"
+  modality: "DECOMPOSITION"
+  priority: 15
+  intent: "select_surgical_approach"
+  when:
+    all:
+    - param: "symptomatic_status"
+      op: "eq"
+      value: "symptomatic"
+  then:
+    subject: "patient"
+    predicate: "surgical_approach_recommendation"
+    value: "localization_imaging_required_preop"
+    confidence: 0.9
+  evidence:
+    quote: "Preoperative localization for surgical planning in PHPT primarily employs\
+      \ high-resolution cervical ultrasound and technetium-99m sestamibi scintigraphy,\
+      \ often with single-photon emission computed tomography (SPECT/CT) (15–17).\
+      \ These imaging modalities aim to identify the culprit adenoma and are particularly\
+      \ vital for planning minimally invasive surgery."
+    section: "Clinical manifestations and diagnostic approach"
+    line: "18"
+- id: "inference_phpt_persistent_hypercalcemia_confirmation"
+  modality: "INFERENCE"
+  priority: 22
+  intent: "classify_hpt_subtype"
+  when:
+    all:
+    - param: "serum_calcium"
+      inRange: "hypercalcemic"
+    - param: "pth_level"
+      inRange: "elevated"
+    - param: "cccr"
+      inRange: "normal_or_elevated_phpt_pattern"
+    - param: "concomitant_medications"
+      op: "eq"
+      value: "none_relevant"
+    none:
+    - param: "vitamin_d_25oh"
+      inRange: "deficient"
+    - param: "surgery_declined_or_contraindicated"
+      op: "eq"
+      value: true
+    - param: "ckd_status"
+      op: "contains"
+      value: "ckd_"
+    - param: "ckd_status"
+      op: "eq"
+      value: "post_transplant"
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_secondary_cause"
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_fhh_benign_condition"
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_drug_induced_cause"
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "phpt_definitive_diagnosis"
+    confidence: 0.95
+  evidence:
+    quote: "Definitive diagnosis hinges on a consistent biochemical profile, beginning\
+      \ with the confirmation of persistent hypercalcemia on at least two separate\
+      \ measurements. The cornerstone of diagnosing PHPT is the concurrent finding\
+      \ of an inappropriately elevated or non-suppressed serum parathyroid hormone\
+      \ (PTH) level in the setting of hypercalcemia (12, 28)."
+    section: "Clinical manifestations and diagnostic approach"
+    line: "16"
+- id: "inference_asymptomatic_phpt_no_automatic_surgery"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "evaluate_surgical_indication"
+  when:
+    all:
+    - param: "symptomatic_status"
+      op: "eq"
+      value: "asymptomatic"
+    any:
+    - param: "egfr"
+      op: "gte"
+      value: 60
+    - param: "lowest_bmd_t_score"
+      op: "gt"
+      value: -2.5
+    - param: "patient_age"
+      op: "gte"
+      value: 50
+    none:
+    - param: "vertebral_fracture_present"
+      op: "eq"
+      value: true
+    - param: "nephrolithiasis_present"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "management_pathway"
+    value: "observation_pending_criteria_assessment"
+    confidence: 0.8
+  evidence:
+    quote: "However, the epidemiological landscape in developed nations has shifted\
+      \ dramatically, with over 80% of contemporary PHPT cases diagnosed incidentally\
+      \ through routine laboratory testing, presenting as \"asymptomatic\" or with\
+      \ subtle, vague complaints."
+    section: "Clinical manifestations and diagnostic approach"
+    line: "14"
+- id: "proc_hpt_diagnostic_cascade"
+  modality: "PROCEDURAL"
+  priority: 10
+  intent: "classify_hpt_subtype"
+  trigger:
+    any:
+    - param: "serum_calcium"
+      inRange: "hypercalcemic"
+    - param: "serum_calcium"
+      inRange: "hypocalcemic"
+    - param: "serum_calcium"
+      inRange: "normal"
+    all:
+    - param: "pth_level"
+      inRange: "elevated"
+  steps:
+  - step: 1
+    id: "confirm_persistent_hypercalcemia"
+    action: "Confirm persistent hypercalcemia on at least two separate serum calcium\
+      \ measurements before proceeding with HPT classification"
+    capability: "biochemical_classification_engine"
+    dependsOn: []
+    inputs:
+    - "serum_calcium"
+    outputs:
+    - "persistent_hypercalcemia_confirmed"
+    args:
+      minimum_measurements: 2
+      hypercalcemic_threshold_mgdl: 10.2
+    outputMapping:
+      serum_calcium_inRange_hypercalcemic: "persistent_hypercalcemia_confirmed"
+    requiresApproval: false
+  - step: 2
+    id: "assess_pth_appropriateness"
+    action: "Evaluate whether serum PTH is inappropriately elevated or non-suppressed\
+      \ in the setting of confirmed hypercalcemia to establish PHPT biochemical profile"
+    capability: "biochemical_classification_engine"
+    dependsOn:
+    - "confirm_persistent_hypercalcemia"
+    inputs:
+    - "pth_level"
+    - "serum_calcium"
+    outputs:
+    - "phpt_biochemical_profile_established"
+    args:
+      pth_elevated_threshold_pgml: 65.0
+    outputMapping:
+      pth_level_inRange_elevated_AND_serum_calcium_inRange_hypercalcemic: "phpt_biochemical_profile_established"
+    requiresApproval: false
+  - step: 3
+    id: "comprehensive_panel_assessment"
+    action: "Order comprehensive diagnostic panel including serum phosphate, creatinine,\
+      \ and 25-hydroxyvitamin D to complete biochemical evaluation"
+    capability: "biochemical_classification_engine"
+    dependsOn:
+    - "assess_pth_appropriateness"
+    inputs:
+    - "phosphate"
+    - "creatinine"
+    - "vitamin_d_25oh"
+    outputs:
+    - "comprehensive_panel_complete"
+    outputMapping:
+      panel_results_available: "comprehensive_panel_complete"
+    requiresApproval: false
+  - step: 4
+    id: "exclude_fhh_via_cccr"
+    action: "Exclude familial hypocalciuric hypercalcemia by computing CCCR; low CCCR\
+      \ (<0.01) indicates FHH and blocks PHPT diagnosis, while normal or elevated\
+      \ CCCR supports PHPT"
+    capability: "differential_exclusion_screen"
+    dependsOn:
+    - "comprehensive_panel_assessment"
+    inputs:
+    - "cccr"
+    - "urine_calcium"
+    - "serum_creatinine"
+    - "serum_calcium"
+    - "urine_creatinine"
+    outputs:
+    - "fhh_exclusion_result"
+    args:
+      cccr_formula: "(urine_calcium * serum_creatinine) / (serum_calcium * urine_creatinine)"
+      fhh_threshold_ratio: 0.01
+    outputMapping:
+      cccr_inRange_normal_or_elevated_phpt_pattern: "fhh_excluded_phpt_supported"
+      cccr_inRange_low_fhh_pattern: "fhh_suspected_phpt_blocked"
+    requiresApproval: false
+  - step: 5
+    id: "classify_shpt_if_hypocalcemic"
+    action: "If serum calcium is normal or low with elevated PTH, classify as secondary\
+      \ hyperparathyroidism driven by chronic hypocalcemic triggers such as CKD or\
+      \ vitamin D deficiency"
+    capability: "biochemical_classification_engine"
+    dependsOn:
+    - "comprehensive_panel_assessment"
+    inputs:
+    - "pth_level"
+    - "serum_calcium"
+    - "ckd_status"
+    - "vitamin_d_25oh"
+    outputs:
+    - "shpt_classification_result"
+    outputMapping:
+      pth_level_inRange_elevated_AND_serum_calcium_inRange_hypocalcemic_or_normal: "diagnostic_verdict_secondary_hyperparathyroidism"
+    requiresApproval: false
+  - step: 6
+    id: "diverge_localization_and_end_organ"
+    action: "Following biochemical confirmation, initiate parallel pathways: preoperative\
+      \ localization imaging (cervical ultrasound, sestamibi scintigraphy, SPECT/CT)\
+      \ for surgical planning and end-organ damage assessment (BMD T-score, eGFR,\
+      \ fracture history)"
+    capability: "end_organ_damage_assessor"
+    dependsOn:
+    - "exclude_fhh_via_cccr"
+    - "assess_pth_appropriateness"
+    inputs:
+    - "lowest_bmd_t_score"
+    - "egfr"
+    - "vertebral_fracture_present"
+    - "nephrolithiasis_present"
+    - "imaging_localization"
+    outputs:
+    - "end_organ_damage_finding"
+    - "localization_result"
+    outputMapping:
+      bmd_and_renal_assessment_complete: "end_organ_damage_finding"
+      preoperative_localization_imaging_result: "imaging_localization"
+    requiresApproval: false
+  evidence:
+    quote: "Definitive diagnosis hinges on a consistent biochemical profile, beginning\
+      \ with the confirmation of persistent hypercalcemia on at least two separate\
+      \ measurements. The cornerstone of diagnosing PHPT is the concurrent finding\
+      \ of an inappropriately elevated or non-suppressed serum parathyroid hormone\
+      \ (PTH) level in the setting of hypercalcemia (12, 28). A comprehensive panel\
+      \ should also include serum phosphate, creatinine, and 25-hydroxyvitamin D (29–\
+      31). Crucially, the differential diagnosis must exclude familial hypocalciuric\
+      \ hypercalcemia (FHH), a benign condition mimicking PHPT. This is achieved by\
+      \ calcium/creatinine clearance ratio (CCCR), which is typically low in FHH but\
+      \ normal or elevated in PHPT. For SHPT, the biochemical signature is characterized\
+      \ by elevated PTH levels in the context of normal or low serum calcium, usually\
+      \ secondary to chronic hypocalcemic triggers. Following biochemical confirmation,\
+      \ the diagnostic pathway diverges into localization and assessment of end-organ\
+      \ damage."
+    section: "Clinical manifestations and diagnostic approach"
+    line: "16-18"
+- id: "proc_fhh_exclusion_workflow"
+  modality: "PROCEDURAL"
+  priority: 12
+  intent: "exclude_differential_mimics"
+  trigger:
+    all:
+    - param: "serum_calcium"
+      inRange: "hypercalcemic"
+    - param: "pth_level"
+      inRange: "elevated"
+  steps:
+  - step: 1
+    id: "collect_urine_and_serum_samples"
+    action: "Obtain timed urine collection for urine calcium and urine creatinine\
+      \ concentrations alongside current serum calcium and serum creatinine values\
+      \ required for CCCR computation"
+    capability: "differential_exclusion_screen"
+    dependsOn: []
+    inputs:
+    - "urine_calcium"
+    - "urine_creatinine"
+    - "serum_calcium"
+    - "serum_creatinine"
+    outputs:
+    - "cccr_input_values_collected"
+    outputMapping:
+      all_four_values_available: "cccr_input_values_collected"
+    requiresApproval: false
+  - step: 2
+    id: "compute_cccr"
+    action: "Compute calcium/creatinine clearance ratio using formula: (urine_calcium\
+      \ × serum_creatinine) / (serum_calcium × urine_creatinine)"
+    capability: "differential_exclusion_screen"
+    dependsOn:
+    - "collect_urine_and_serum_samples"
+    inputs:
+    - "urine_calcium"
+    - "serum_creatinine"
+    - "serum_calcium"
+    - "urine_creatinine"
+    outputs:
+    - "cccr_computed_value"
+    args:
+      formula: "(urine_calcium * serum_creatinine) / (serum_calcium * urine_creatinine)"
+    outputMapping:
+      computed_ratio: "cccr_computed_value"
+    requiresApproval: false
+  - step: 3
+    id: "interpret_cccr_for_fhh"
+    action: "Interpret CCCR result: if CCCR < 0.01 (low_fhh_pattern), flag FHH as\
+      \ likely diagnosis and block PHPT verdict; if CCCR ≥ 0.01 (normal_or_elevated_phpt_pattern),\
+      \ FHH is excluded and PHPT diagnosis may proceed"
+    capability: "differential_exclusion_screen"
+    dependsOn:
+    - "compute_cccr"
+    inputs:
+    - "cccr"
+    outputs:
+    - "clinical_exclusion_alert"
+    - "diagnostic_verdict"
+    args:
+      fhh_threshold: 0.01
+    outputMapping:
+      cccr_inRange_low_fhh_pattern: "clinical_exclusion_alert_fhh_mimics_phpt_excluded"
+      cccr_inRange_normal_or_elevated_phpt_pattern: "fhh_excluded_phpt_pathway_open"
+    requiresApproval: false
+  evidence:
+    quote: "Crucially, the differential diagnosis must exclude familial hypocalciuric\
+      \ hypercalcemia (FHH), a benign condition mimicking PHPT. This is achieved by\
+      \ calcium/creatinine clearance ratio (CCCR), which is typically low in FHH but\
+      \ normal or elevated in PHPT."
+    section: "Clinical manifestations and diagnostic approach"
+    line: "16"
+- id: "constraint_fhh_blocks_nphpt_diagnosis"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "exclude_differential_mimics"
+  when:
+    all:
+    - param: "serum_calcium"
+      inRange: "hypercalcemic"
+    - param: "pth_level"
+      inRange: "elevated"
+    - param: "cccr"
+      inRange: "low_fhh_pattern"
+  then:
+    subject: "patient"
+    predicate: "clinical_exclusion_alert"
+    value: "fhh_mimics_phpt_excluded"
+    confidence: 1.0
+  evidence:
+    quote: "Crucially, the differential diagnosis must exclude familial hypocalciuric\
+      \ hypercalcemia (FHH), a benign condition mimicking PHPT. This is achieved by\
+      \ calcium/creatinine clearance ratio (CCCR), which is typically low in FHH but\
+      \ normal or elevated in PHPT."
+    section: "Clinical manifestations and diagnostic approach"
+    line: "16"
+- id: "constraint_vitamin_d_deficiency_blocks_nphpt_dx"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "exclude_differential_mimics"
+  when:
+    all:
+    - param: "serum_calcium"
+      inRange: "normal"
+    - param: "pth_level"
+      inRange: "elevated"
+    - param: "vitamin_d_25oh"
+      inRange: "deficient"
+  then:
+    subject: "patient"
+    predicate: "clinical_exclusion_alert"
+    value: "uncorrected_vitamin_d_deficiency"
+    confidence: 1.0
+  evidence:
+    quote: "Vitamin D deficiency must be corrected before confirming the diagnosis,\
+      \ as low vitamin D can appropriately stimulate PTH secretion (35)."
+    section: "Surgical management: indications and operative strategies (Part 1/3)"
+    line: "23"
+- id: "constraint_drug_confounder_blocks_nphpt_dx"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "exclude_differential_mimics"
+  when:
+    all:
+    - param: "concomitant_medications"
+      op: "ne"
+      value: "none_relevant"
+  then:
+    subject: "patient"
+    predicate: "clinical_exclusion_alert"
+    value: "drug_confounder_requires_washout"
+    confidence: 1.0
+  evidence:
+    quote: "Normocalcemic primary hyperparathyroidism (NPHPT) is a distinct variant\
+      \ of primary hyperparathyroidism characterized by persistently elevated parathyroid\
+      \ hormone (PTH) levels in the setting of consistently normal serum calcium concentrations,\
+      \ after excluding secondary causes of hyperparathyroidism such as vitamin D\
+      \ deficiency, chronic kidney disease, or medications (5, 33)."
+    section: "Surgical management: indications and operative strategies (Part 1/3)"
+    line: "23"
+- id: "normative_symptomatic_phpt_surgery_indicated"
+  modality: "NORMATIVE"
+  priority: 18
+  intent: "evaluate_surgical_indication"
+  when:
+    all:
+    - param: "symptomatic_status"
+      op: "eq"
+      value: "symptomatic"
+    any:
+    - param: "nephrolithiasis_present"
+      op: "eq"
+      value: true
+    - param: "lowest_bmd_t_score"
+      inRange: "osteoporosis"
+    - param: "vertebral_fracture_present"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "management_pathway"
+    value: "surgical"
+    confidence: 0.95
+  evidence:
+    quote: "For primary hyperparathyroidism (PHPT), surgical intervention is unequivocally\
+      \ recommended for all symptomatic patients addressing manifestations such as\
+      \ nephrolithiasis, overt bone disease, and neurocognitive dysfunction (32–34)."
+    section: "Surgical management: indications and operative strategies (Part 1/3)"
+    line: "21"
+- id: "normative_asymptomatic_phpt_ca_elevation_surgery"
+  modality: "NORMATIVE"
+  priority: 17
+  intent: "evaluate_surgical_indication"
+  when:
+    all:
+    - param: "symptomatic_status"
+      op: "eq"
+      value: "asymptomatic"
+    - param: "serum_calcium"
+      op: "gt"
+      value: 11.2
+  then:
+    subject: "patient"
+    predicate: "management_pathway"
+    value: "surgical"
+    confidence: 0.95
+  evidence:
+    quote: "In the prevalent asymptomatic cohort, operative criteria are defined by\
+      \ objective parameters including a serum calcium elevation >1.0 mg/dL above\
+      \ the normal range, a glomerular filtration rate reduced below 60 mL/min, a\
+      \ bone mineral density T-score of -2.5 or lower, the occurrence of a vertebral\
+      \ fragility fracture, or age younger than 50 years (5, 35–38)."
+    section: "Surgical management: indications and operative strategies (Part 1/3)"
+    line: "21"
+- id: "normative_asymptomatic_phpt_egfr_surgery"
+  modality: "NORMATIVE"
+  priority: 17
+  intent: "evaluate_surgical_indication"
+  when:
+    all:
+    - param: "symptomatic_status"
+      op: "eq"
+      value: "asymptomatic"
+    - param: "egfr"
+      inRange: "impaired"
+  then:
+    subject: "patient"
+    predicate: "management_pathway"
+    value: "surgical"
+    confidence: 0.95
+  evidence:
+    quote: "In the prevalent asymptomatic cohort, operative criteria are defined by\
+      \ objective parameters including a serum calcium elevation >1.0 mg/dL above\
+      \ the normal range, a glomerular filtration rate reduced below 60 mL/min, a\
+      \ bone mineral density T-score of -2.5 or lower, the occurrence of a vertebral\
+      \ fragility fracture, or age younger than 50 years (5, 35–38)."
+    section: "Surgical management: indications and operative strategies (Part 1/3)"
+    line: "21"
+- id: "normative_asymptomatic_phpt_osteoporosis_surgery"
+  modality: "NORMATIVE"
+  priority: 17
+  intent: "evaluate_surgical_indication"
+  when:
+    all:
+    - param: "symptomatic_status"
+      op: "eq"
+      value: "asymptomatic"
+    - param: "lowest_bmd_t_score"
+      op: "lte"
+      value: -2.5
+  then:
+    subject: "patient"
+    predicate: "management_pathway"
+    value: "surgical"
+    confidence: 0.95
+  evidence:
+    quote: "In the prevalent asymptomatic cohort, operative criteria are defined by\
+      \ objective parameters including a serum calcium elevation >1.0 mg/dL above\
+      \ the normal range, a glomerular filtration rate reduced below 60 mL/min, a\
+      \ bone mineral density T-score of -2.5 or lower, the occurrence of a vertebral\
+      \ fragility fracture, or age younger than 50 years (5, 35–38)."
+    section: "Surgical management: indications and operative strategies (Part 1/3)"
+    line: "21"
+- id: "normative_asymptomatic_phpt_vertebral_fracture_surgery"
+  modality: "NORMATIVE"
+  priority: 17
+  intent: "evaluate_surgical_indication"
+  when:
+    all:
+    - param: "symptomatic_status"
+      op: "eq"
+      value: "asymptomatic"
+    - param: "vertebral_fracture_present"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "management_pathway"
+    value: "surgical"
+    confidence: 0.95
+  evidence:
+    quote: "In the prevalent asymptomatic cohort, operative criteria are defined by\
+      \ objective parameters including a serum calcium elevation >1.0 mg/dL above\
+      \ the normal range, a glomerular filtration rate reduced below 60 mL/min, a\
+      \ bone mineral density T-score of -2.5 or lower, the occurrence of a vertebral\
+      \ fragility fracture, or age younger than 50 years (5, 35–38)."
+    section: "Surgical management: indications and operative strategies (Part 1/3)"
+    line: "21"
+- id: "normative_asymptomatic_phpt_age_lt50_surgery"
+  modality: "NORMATIVE"
+  priority: 17
+  intent: "evaluate_surgical_indication"
+  when:
+    all:
+    - param: "symptomatic_status"
+      op: "eq"
+      value: "asymptomatic"
+    - param: "patient_age"
+      inRange: "younger_than_50"
+  then:
+    subject: "patient"
+    predicate: "management_pathway"
+    value: "surgical"
+    confidence: 0.95
+  evidence:
+    quote: "In the prevalent asymptomatic cohort, operative criteria are defined by\
+      \ objective parameters including a serum calcium elevation >1.0 mg/dL above\
+      \ the normal range, a glomerular filtration rate reduced below 60 mL/min, a\
+      \ bone mineral density T-score of -2.5 or lower, the occurrence of a vertebral\
+      \ fragility fracture, or age younger than 50 years (5, 35–38)."
+    section: "Surgical management: indications and operative strategies (Part 1/3)"
+    line: "21"
+- id: "normative_shpt_thpt_medical_failure_surgery"
+  modality: "NORMATIVE"
+  priority: 17
+  intent: "evaluate_surgical_indication"
+  when:
+    all:
+    - param: "ckd_status"
+      op: "contains"
+      value: "ckd_"
+    any:
+    - param: "serum_calcium"
+      inRange: "hypercalcemic"
+    - param: "nephrocalcinosis_present"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "management_pathway"
+    value: "surgical"
+    confidence: 0.85
+  evidence:
+    quote: "For secondary and tertiary HPT, surgery becomes a critical intervention\
+      \ when medical management fails to control severe hypercalcemia, progressive\
+      \ skeletal pain, calciphylaxis, or significant glandular enlargement."
+    section: "Surgical management: indications and operative strategies (Part 1/3)"
+    line: "21"
+- id: "axiom_nphpt_definition"
+  modality: "AXIOM"
+  priority: 28
+  intent: "classify_hpt_subtype"
+  when:
+    all:
+    - param: "serum_calcium"
+      inRange: "normal"
+    - param: "pth_level"
+      inRange: "elevated"
+    - param: "vitamin_d_25oh"
+      inRange: "sufficient"
+    - param: "ckd_status"
+      op: "eq"
+      value: "no_ckd"
+    none:
+    - param: "concomitant_medications"
+      op: "ne"
+      value: "none_relevant"
+    - param: "cccr"
+      inRange: "low_fhh_pattern"
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_secondary_cause"
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_fhh_benign_condition"
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_drug_induced_cause"
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "normocalcemic_primary_hyperparathyroidism"
+    confidence: 0.9
+  evidence:
     quote: "Normocalcemic primary hyperparathyroidism (NPHPT) is a distinct variant\
       \ of primary hyperparathyroidism characterized by persistently elevated parathyroid\
       \ hormone (PTH) levels in the setting of consistently normal serum calcium concentrations,\
@@ -184,791 +1103,1960 @@ rules:
       \ deficiency, chronic kidney disease, or medications (5, 33)."
     section: "Surgical management: indications and operative strategies"
     line: "23"
-  id: "diagnose_normocalcemic_primary_hyperparathyroidism"
-  intent: "diagnose_hpt_subtype"
-  modality: "INFERENCE"
-  priority: 20
+- id: "decomposition_nphpt_workup_required"
+  modality: "DECOMPOSITION"
+  priority: 15
+  intent: "classify_hpt_subtype"
+  when:
+    all:
+    - param: "serum_calcium"
+      inRange: "normal"
+    - param: "pth_level"
+      inRange: "elevated"
+    none:
+    - param: "vitamin_d_25oh"
+      inRange: "deficient"
+    - param: "concomitant_medications"
+      op: "ne"
+      value: "none_relevant"
+    - param: "cccr"
+      inRange: "low_fhh_pattern"
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_secondary_cause"
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_fhh_benign_condition"
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_drug_induced_cause"
   then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "nphpt_workup_in_progress"
     confidence: 0.9
-    predicate: "hpt_diagnosis"
-    subject: "patient"
-    value: "normocalcemic_primary_hyperparathyroidism"
-  when:
-    all:
-    - op: "eq"
-      param: "serum_calcium_status"
-      value: "normal"
-    - op: "eq"
-      param: "serum_pth_status"
-      value: "elevated"
-    - op: "eq"
-      param: "secondary_hpt_cause_present"
-      value: false
-    - op: "eq"
-      param: "vitamin_d_deficiency_corrected"
-      value: true
-    none:
-    - op: "eq"
-      param: "secondary_hpt_cause_present"
-      value: true
-    - op: "eq"
-      param: "vitamin_d_deficiency_corrected"
-      value: false
-- evidence:
-    quote: "For SHPT, the biochemical signature is characterized by elevated PTH levels\
-      \ in the context of normal or low serum calcium, usually secondary to chronic\
-      \ hypocalcemic triggers."
-    section: "Clinical manifestations and diagnostic approach"
-    line: "16"
-  id: "diagnose_secondary_hyperparathyroidism"
-  intent: "diagnose_hpt_subtype"
-  modality: "INFERENCE"
-  priority: 20
-  then:
-    confidence: 0.95
-    predicate: "hpt_diagnosis"
-    subject: "patient"
-    value: "secondary_hyperparathyroidism"
-  when:
-    all:
-    - op: "eq"
-      param: "serum_pth_status"
-      value: "elevated"
-    - op: "eq"
-      param: "secondary_hpt_cause_present"
-      value: true
-    any:
-    - op: "eq"
-      param: "serum_calcium_status"
-      value: "low"
-    - op: "eq"
-      param: "serum_calcium_status"
-      value: "normal"
-    none:
-    - op: "eq"
-      param: "serum_calcium_status"
-      value: "elevated"
-- evidence:
-    quote: "Crucially, the differential diagnosis must exclude familial hypocalciuric\
-      \ hypercalcemia (FHH), a benign condition mimicking PHPT."
-    section: "Clinical manifestations and diagnostic approach"
-    line: "16"
-  id: "exclude_surgery_for_fhh"
-  intent: "assess_surgical_indication"
-  modality: "CONSTRAINT"
-  priority: 30
-  then:
-    confidence: 1
-    predicate: "surgical_indication"
-    subject: "patient"
-    value: "surgery_contraindicated_benign_fhh"
-  when:
-    any:
-    - op: "eq"
-      param: "hpt_classification"
-      value: "fhh"
-    - op: "eq"
-      predicate: "hpt_diagnosis"
-      subject: "patient"
-      value: "familial_hypocalciuric_hypercalcemia"
-- evidence:
-    quote: "In addition to definitive surgical intervention, contemporary management\
-      \ of hyperparathyroidism encompasses standardized conservative and medical treatment\
-      \ strategies for patients who are ineligible for parathyroidectomy or decline\
-      \ surgical resection, a clinically important cohort that predominately includes\
-      \ elderly individuals, multimorbid patients with severe underlying systemic\
-      \ diseases, and those with mild, asymptomatic hyperparathyroidism not meeting\
-      \ surgical criteria per current clinical guidelines."
+  evidence:
+    quote: "Initial evaluation should include measurement of serum calcium, intact\
+      \ PTH, 25-hydroxyvitamin D, creatinine with estimated glomerular filtration\
+      \ rate, and 24-hour urinary calcium excretion."
     section: "Surgical management: indications and operative strategies"
-    line: "41"
-  id: "conservative_management_for_non_surgical_candidate"
-  intent: "assess_surgical_indication"
-  modality: "CONSTRAINT"
-  priority: 30
-  then:
-    confidence: 0.95
-    predicate: "surgical_indication"
-    subject: "patient"
-    value: "conservative_medical_therapy_calcimimetics_and_skeletal_protection"
-  when:
-    all:
-    - op: "eq"
-      param: "surgical_candidate"
-      value: false
-    none:
-    - op: "eq"
-      param: "hpt_classification"
-      value: "fhh"
-    - op: "eq"
-      predicate: "hpt_diagnosis"
-      subject: "patient"
-      value: "familial_hypocalciuric_hypercalcemia"
-- evidence:
-    quote: "For primary hyperparathyroidism (PHPT), surgical intervention is unequivocally\
-      \ recommended for all symptomatic patients addressing manifestations such as\
-      \ nephrolithiasis, overt bone disease, and neurocognitive dysfunction (32–34)."
-    section: "Surgical management: indications and operative strategies"
-    line: "21"
-  id: "indicate_surgery_symptomatic_phpt"
-  intent: "assess_surgical_indication"
+    line: "23"
+- id: "normative_nphpt_end_organ_surgery"
   modality: "NORMATIVE"
-  priority: 20
-  then:
-    confidence: 1
-    predicate: "surgical_indication"
-    subject: "patient"
-    value: "parathyroidectomy_indicated"
+  priority: 17
+  intent: "evaluate_surgical_indication"
   when:
     all:
-    - op: "eq"
-      param: "symptomatic_hpt"
+    - param: "serum_calcium"
+      inRange: "normal"
+    - param: "pth_level"
+      inRange: "elevated"
+    any:
+    - param: "lowest_bmd_t_score"
+      inRange: "osteoporosis"
+    - param: "nephrolithiasis_present"
+      op: "eq"
       value: true
-    any:
-    - op: "eq"
-      param: "hpt_classification"
-      value: "primary_hpt"
-    - op: "eq"
-      predicate: "hpt_diagnosis"
-      subject: "patient"
-      value: "primary_hyperparathyroidism"
-    none:
-    - op: "eq"
-      param: "surgical_candidate"
-      value: false
-- evidence:
-    quote: "In the prevalent asymptomatic cohort, operative criteria are defined by\
-      \ objective parameters including a serum calcium elevation >1.0 mg/dL above\
-      \ the normal range, a glomerular filtration rate reduced below 60 mL/min, a\
-      \ bone mineral density T-score of -2.5 or lower, the occurrence of a vertebral\
-      \ fragility fracture, or age younger than 50 years (5, 35–38)."
-    section: "Surgical management: indications and operative strategies"
-    line: "21"
-  id: "indicate_surgery_asymptomatic_phpt_objective_criteria"
-  intent: "assess_surgical_indication"
-  modality: "NORMATIVE"
-  priority: 20
   then:
-    confidence: 0.95
-    predicate: "surgical_indication"
     subject: "patient"
-    value: "parathyroidectomy_indicated"
-  when:
-    all:
-    - op: "eq"
-      param: "hpt_classification"
-      value: "primary_hpt"
-    - op: "eq"
-      param: "symptomatic_hpt"
-      value: false
-    any:
-    - op: "gt"
-      param: "serum_calcium_above_uln"
-      value: 1
-    - inRange: "reduced"
-      param: "egfr"
-    - op: "lte"
-      param: "bmd_t_score"
-      value: -2.5
-    - op: "eq"
-      param: "vertebral_fragility_fracture"
-      value: true
-    - inRange: "under_50"
-      param: "patient_age"
-    none:
-    - op: "eq"
-      param: "surgical_candidate"
-      value: false
-- evidence:
-    quote: "In the prevalent asymptomatic cohort, operative criteria are defined by\
-      \ objective parameters including a serum calcium elevation >1.0 mg/dL above\
-      \ the normal range, a glomerular filtration rate reduced below 60 mL/min, a\
-      \ bone mineral density T-score of -2.5 or lower, the occurrence of a vertebral\
-      \ fragility fracture, or age younger than 50 years (5, 35–38)."
-    section: "Surgical management: indications and operative strategies"
-    line: "21"
-  id: "indicate_surgery_asymptomatic_phpt_from_derived_diagnosis"
-  intent: "assess_surgical_indication"
-  modality: "NORMATIVE"
-  priority: 20
-  then:
-    confidence: 0.95
-    predicate: "surgical_indication"
-    subject: "patient"
-    value: "parathyroidectomy_indicated"
-  when:
-    all:
-    - op: "eq"
-      predicate: "hpt_diagnosis"
-      subject: "patient"
-      value: "primary_hyperparathyroidism"
-    - op: "eq"
-      param: "symptomatic_hpt"
-      value: false
-    any:
-    - op: "gt"
-      param: "serum_calcium_above_uln"
-      value: 1
-    - inRange: "reduced"
-      param: "egfr"
-    - op: "lte"
-      param: "bmd_t_score"
-      value: -2.5
-    - op: "eq"
-      param: "vertebral_fragility_fracture"
-      value: true
-    - inRange: "under_50"
-      param: "patient_age"
-    none:
-    - op: "eq"
-      param: "surgical_candidate"
-      value: false
-- evidence:
-    quote: "Pharmacological therapy in this setting primarily focuses on skeletal\
-      \ protection, bone mineral density preservation and improvement, and normalization\
-      \ of abnormal calcium and parathyroid hormone levels to mitigate long-term skeletal\
-      \ and cardiovascular complications."
-    section: "Surgical management: indications and operative strategies"
-    line: "41"
-  id: "conservative_management_mild_asymptomatic_phpt"
-  intent: "assess_surgical_indication"
-  modality: "NORMATIVE"
-  priority: 10
-  then:
-    confidence: 0.9
-    predicate: "surgical_indication"
-    subject: "patient"
-    value: "conservative_medical_therapy_and_monitoring"
-  when:
-    all:
-    - op: "eq"
-      param: "symptomatic_hpt"
-      value: false
-    - op: "lte"
-      param: "serum_calcium_above_uln"
-      value: 1
-    - inRange: "preserved"
-      param: "egfr"
-    - op: "gt"
-      param: "bmd_t_score"
-      value: -2.5
-    - op: "eq"
-      param: "vertebral_fragility_fracture"
-      value: false
-    - inRange: "age_50_or_older"
-      param: "patient_age"
-    any:
-    - op: "eq"
-      param: "hpt_classification"
-      value: "primary_hpt"
-    - op: "eq"
-      predicate: "hpt_diagnosis"
-      subject: "patient"
-      value: "primary_hyperparathyroidism"
-    none:
-    - op: "eq"
-      param: "surgical_candidate"
-      value: false
-- evidence:
+    predicate: "management_pathway"
+    value: "surgical"
+    confidence: 0.85
+  evidence:
     quote: "Parathyroidectomy is generally recommended for patients with NPHPT who\
       \ demonstrate end-organ manifestations, including osteoporosis, nephrolithiasis,\
       \ or progressive disease."
-    section: "Surgical management: indications and operative strategies"
+    section: "Surgical management: indications and operative strategies (Part 1/3)"
     line: "23"
-  id: "indicate_surgery_nphpt_end_organ_manifestations"
-  intent: "assess_surgical_indication"
+- id: "select_approach_bne_multiglandular"
   modality: "NORMATIVE"
-  priority: 20
-  then:
-    confidence: 0.85
-    predicate: "surgical_indication"
-    subject: "patient"
-    value: "parathyroidectomy_indicated"
+  priority: 16
+  intent: "select_surgical_approach"
   when:
     all:
-    - op: "eq"
-      param: "hpt_classification"
-      value: "normocalcemic_phpt"
-    any:
-    - op: "eq"
-      param: "symptomatic_hpt"
+    - param: "multiglandular_disease_suspected"
+      op: "eq"
       value: true
-    - op: "lte"
-      param: "bmd_t_score"
-      value: -2.5
-    - op: "eq"
-      param: "vertebral_fragility_fracture"
-      value: true
-    none:
-    - op: "eq"
-      param: "surgical_candidate"
-      value: false
-- evidence:
-    quote: "Parathyroidectomy is generally recommended for patients with NPHPT who\
-      \ demonstrate end-organ manifestations, including osteoporosis, nephrolithiasis,\
-      \ or progressive disease."
-    section: "Surgical management: indications and operative strategies"
-    line: "23"
-  id: "indicate_surgery_nphpt_from_derived_diagnosis"
-  intent: "assess_surgical_indication"
-  modality: "NORMATIVE"
-  priority: 20
   then:
-    confidence: 0.85
-    predicate: "surgical_indication"
     subject: "patient"
-    value: "parathyroidectomy_indicated"
-  when:
-    all:
-    - op: "eq"
-      predicate: "hpt_diagnosis"
-      subject: "patient"
-      value: "normocalcemic_primary_hyperparathyroidism"
-    any:
-    - op: "eq"
-      param: "symptomatic_hpt"
-      value: true
-    - op: "lte"
-      param: "bmd_t_score"
-      value: -2.5
-    - op: "eq"
-      param: "vertebral_fragility_fracture"
-      value: true
-    none:
-    - op: "eq"
-      param: "surgical_candidate"
-      value: false
-- evidence:
-    quote: "SHPT is a compensatory response to persistent hypocalcemia, hyperphosphatemia,\
-      \ and vitamin D deficiency in patients with CKD, and operative intervention\
-      \ is generally indicated when medical management fails to control severe biochemical\
-      \ abnormalities, progressive hypercalcemia or hyperphosphatemia despite optimal\
-      \ therapy, or when complications such as calciphylaxis, severe bone pain, fractures,\
-      \ or extensive vascular calcifications develop."
-    section: "Surgical management: indications and operative strategies"
-    line: "35"
-  id: "indicate_surgery_refractory_shpt"
-  intent: "assess_surgical_indication"
-  modality: "NORMATIVE"
-  priority: 20
-  then:
+    predicate: "surgical_approach_recommendation"
+    value: "bilateral_neck_exploration"
     confidence: 0.95
-    predicate: "surgical_indication"
-    subject: "patient"
-    value: "parathyroidectomy_indicated"
-  when:
-    all:
-    - op: "eq"
-      param: "refractory_to_medical_therapy"
-      value: true
-    any:
-    - op: "eq"
-      param: "hpt_classification"
-      value: "secondary_hpt"
-    - op: "eq"
-      predicate: "hpt_diagnosis"
-      subject: "patient"
-      value: "secondary_hyperparathyroidism"
-    none:
-    - op: "eq"
-      param: "surgical_candidate"
-      value: false
-- evidence:
-    quote: "Therefore, while SHPT surgery is often driven by refractory biochemical\
-      \ abnormalities and end-organ damage, THPT surgery is more precisely guided\
-      \ by the combination of prolonged post-transplant autonomy (≥1 year) and specific\
-      \ symptomatic or metabolic derangements."
-    section: "Surgical management: indications and operative strategies"
-    line: "39"
-  id: "indicate_surgery_post_transplant_thpt"
-  intent: "assess_surgical_indication"
-  modality: "NORMATIVE"
-  priority: 20
-  then:
-    confidence: 0.95
-    predicate: "surgical_indication"
-    subject: "patient"
-    value: "parathyroidectomy_indicated"
-  when:
-    all:
-    - inRange: "one_year_or_more"
-      param: "months_post_kidney_transplant"
-    - op: "eq"
-      param: "thpt_clinical_or_metabolic_features"
-      value: true
-    any:
-    - op: "eq"
-      param: "hpt_classification"
-      value: "tertiary_hpt"
-    - op: "eq"
-      predicate: "hpt_diagnosis"
-      subject: "patient"
-      value: "tertiary_hyperparathyroidism"
-    none:
-    - op: "eq"
-      param: "surgical_candidate"
-      value: false
-- evidence:
-    quote: "The rationale for this one-year observation period is that some patients\
-      \ experience spontaneous resolution of hyperparathyroidism within the first-year\
-      \ post-transplant as the skeletal resistance to PTH improves and calcium homeostasis\
-      \ normalizes."
-    section: "Surgical management: indications and operative strategies"
-    line: "35"
-  id: "observe_early_post_transplant_thpt"
-  intent: "assess_surgical_indication"
-  modality: "NORMATIVE"
-  priority: 10
-  then:
-    confidence: 0.9
-    predicate: "surgical_indication"
-    subject: "patient"
-    value: "observe_for_spontaneous_resolution_first_year"
-  when:
-    all:
-    - inRange: "under_1_year"
-      param: "months_post_kidney_transplant"
-    any:
-    - op: "eq"
-      param: "hpt_classification"
-      value: "tertiary_hpt"
-    - op: "eq"
-      predicate: "hpt_diagnosis"
-      subject: "patient"
-      value: "tertiary_hyperparathyroidism"
-    none:
-    - op: "eq"
-      param: "refractory_to_medical_therapy"
-      value: true
-    - op: "eq"
-      param: "surgical_candidate"
-      value: false
-- evidence:
-    quote: "In recent years, fluorocholine PET/CT has emerged as a pivotal imaging\
-      \ modality for preoperative localization of hyperfunctioning parathyroid glands,\
-      \ particularly when conventional imaging modalities such as ultrasonography\
-      \ and technetium-99m sestamibi scintigraphy are negative or discordant."
-    section: "Introduction"
-    line: "9"
-  id: "escalate_to_fluorocholine_pet_ct"
-  intent: "select_surgical_approach_and_iopth"
-  modality: "NORMATIVE"
-  priority: 20
-  then:
-    confidence: 0.95
-    predicate: "recommended_imaging"
-    subject: "patient"
-    value: "fluorocholine_pet_ct"
-  when:
-    any:
-    - op: "eq"
-      param: "preop_localization_status"
-      value: "negative_or_discordant"
-    - op: "eq"
-      param: "preop_localization_status"
-      value: "ectopic_or_reoperative"
-    - op: "eq"
-      param: "preop_localization_status"
-      value: "multiglandular_or_familial"
-- evidence:
-    quote: "Preoperative localization for surgical planning in PHPT primarily employs\
-      \ high-resolution cervical ultrasound and technetium-99m sestamibi scintigraphy,\
-      \ often with single-photon emission computed tomography (SPECT/CT) (15–17)."
-    section: "Clinical manifestations and diagnostic approach"
-    line: "18"
-  id: "first_line_localization_sufficient"
-  intent: "select_surgical_approach_and_iopth"
-  modality: "NORMATIVE"
-  priority: 10
-  then:
-    confidence: 0.95
-    predicate: "recommended_imaging"
-    subject: "patient"
-    value: "cervical_ultrasound_and_sestamibi_spect_ct_sufficient"
-  when:
-    all:
-    - op: "eq"
-      param: "preop_localization_status"
-      value: "concordant_single_adenoma"
-- evidence:
+  evidence:
     quote: "This comprehensiveness establishes BNE as the gold standard for cases\
       \ of multiglandular hyperplasia, negative or discordant preoperative localization,\
       \ familial HPT syndromes, and reoperative surgery."
-    section: "Surgical management: indications and operative strategies"
+    section: "Surgical management: indications and operative strategies (Part 1/3)"
     line: "25"
-  id: "select_bilateral_neck_exploration"
-  intent: "select_surgical_approach_and_iopth"
+- id: "select_approach_bne_negative_localization"
   modality: "NORMATIVE"
-  priority: 20
+  priority: 16
+  intent: "select_surgical_approach"
+  when:
+    all:
+    - param: "imaging_localization"
+      op: "eq"
+      value: "negative"
   then:
-    confidence: 0.95
-    predicate: "surgical_approach"
     subject: "patient"
+    predicate: "surgical_approach_recommendation"
     value: "bilateral_neck_exploration"
-  when:
-    any:
-    - op: "eq"
-      param: "preop_localization_status"
-      value: "multiglandular_or_familial"
-    - op: "eq"
-      param: "preop_localization_status"
-      value: "negative_or_discordant"
-- evidence:
-    quote: "Meanwhile, radio-guided parathyroidectomy, which utilizes preoperative\
-      \ injection of 99mTc-sestamibi and intraoperative gamma-probe detection, enables\
-      \ precise adenoma localization even in challenging scenarios such as ectopic\
-      \ glands or reoperative necks (58)."
-    section: "Surgical management: indications and operative strategies"
-    line: "33"
-  id: "select_radio_guided_parathyroidectomy"
-  intent: "select_surgical_approach_and_iopth"
+    confidence: 0.95
+  evidence:
+    quote: "This comprehensiveness establishes BNE as the gold standard for cases\
+      \ of multiglandular hyperplasia, negative or discordant preoperative localization,\
+      \ familial HPT syndromes, and reoperative surgery."
+    section: "Surgical management: indications and operative strategies (Part 1/3)"
+    line: "25"
+- id: "select_approach_bne_discordant_localization"
   modality: "NORMATIVE"
-  priority: 20
-  then:
-    confidence: 0.9
-    predicate: "surgical_approach"
-    subject: "patient"
-    value: "radio_guided_parathyroidectomy_or_bne"
+  priority: 16
+  intent: "select_surgical_approach"
   when:
     all:
-    - op: "eq"
-      param: "preop_localization_status"
-      value: "ectopic_or_reoperative"
-- evidence:
-    quote: "However, when cosmetic considerations are paramount, endoscopic parathyroidectomy\
-      \ offers the advantage of leaving no visible neck scar, as the incisions are\
-      \ concealed inside the oral vestibule (56)."
-    section: "Surgical management: indications and operative strategies"
-    line: "33"
-  id: "select_endoscopic_parathyroidectomy_toepva"
-  intent: "select_surgical_approach_and_iopth"
-  modality: "NORMATIVE"
-  priority: 20
+    - param: "imaging_localization"
+      op: "eq"
+      value: "discordant"
   then:
-    confidence: 0.9
-    predicate: "surgical_approach"
     subject: "patient"
-    value: "endoscopic_parathyroidectomy_toepva"
+    predicate: "surgical_approach_recommendation"
+    value: "bilateral_neck_exploration"
+    confidence: 0.95
+  evidence:
+    quote: "This comprehensiveness establishes BNE as the gold standard for cases\
+      \ of multiglandular hyperplasia, negative or discordant preoperative localization,\
+      \ familial HPT syndromes, and reoperative surgery."
+    section: "Surgical management: indications and operative strategies (Part 1/3)"
+    line: "25"
+- id: "select_approach_bne_familial_syndrome"
+  modality: "NORMATIVE"
+  priority: 16
+  intent: "select_surgical_approach"
   when:
     all:
-    - op: "eq"
-      param: "preop_localization_status"
-      value: "concordant_single_adenoma"
-    - op: "eq"
-      param: "cosmetic_priority"
+    - param: "familial_hpt_syndrome"
+      op: "eq"
       value: true
-- evidence:
+  then:
+    subject: "patient"
+    predicate: "surgical_approach_recommendation"
+    value: "bilateral_neck_exploration"
+    confidence: 0.95
+  evidence:
+    quote: "This comprehensiveness establishes BNE as the gold standard for cases\
+      \ of multiglandular hyperplasia, negative or discordant preoperative localization,\
+      \ familial HPT syndromes, and reoperative surgery."
+    section: "Surgical management: indications and operative strategies (Part 1/3)"
+    line: "25"
+- id: "select_approach_bne_reoperative_neck"
+  modality: "NORMATIVE"
+  priority: 16
+  intent: "select_surgical_approach"
+  when:
+    all:
+    - param: "reoperative_neck"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "surgical_approach_recommendation"
+    value: "bilateral_neck_exploration"
+    confidence: 0.95
+  evidence:
+    quote: "This comprehensiveness establishes BNE as the gold standard for cases\
+      \ of multiglandular hyperplasia, negative or discordant preoperative localization,\
+      \ familial HPT syndromes, and reoperative surgery."
+    section: "Surgical management: indications and operative strategies (Part 1/3)"
+    line: "25"
+- id: "select_approach_mip_single_focal"
+  modality: "NORMATIVE"
+  priority: 16
+  intent: "select_surgical_approach"
+  when:
+    all:
+    - param: "imaging_localization"
+      op: "eq"
+      value: "single_focal_lesion"
+    none:
+    - param: "cosmetic_priority"
+      op: "eq"
+      value: true
+    - param: "reoperative_neck"
+      op: "eq"
+      value: true
+    - param: "familial_hpt_syndrome"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "surgical_approach_recommendation"
+    value: "minimally_invasive_parathyroidectomy"
+    confidence: 0.9
+  evidence:
     quote: "In contrast, for the majority of sporadic PHPT caused by a single, pre-localized\
       \ adenoma, minimally invasive parathyroidectomy (MIP) represents the contemporary\
       \ standard of care (44–48)."
     section: "Surgical management: indications and operative strategies"
     line: "27"
-  id: "select_focused_mip"
-  intent: "select_surgical_approach_and_iopth"
-  modality: "NORMATIVE"
-  priority: 10
-  then:
-    confidence: 0.95
-    predicate: "surgical_approach"
-    subject: "patient"
-    value: "minimally_invasive_focused_parathyroidectomy"
+- id: "reactive_iothp_drop_confirms_success"
+  modality: "REACTIVE"
+  priority: 22
+  intent: "monitor_postoperative_outcome"
   when:
     all:
-    - op: "eq"
-      param: "preop_localization_status"
-      value: "concordant_single_adenoma"
-    none:
-    - op: "eq"
-      param: "cosmetic_priority"
-      value: true
-- evidence:
-    quote: "A decrease of ≥50% from the baseline level at 10 minutes post-excision,\
-      \ with the absolute PTH value ideally falling into the normal range, reliably\
-      \ confirms that all hypersecreting tissue has been removed (51–53)."
-    section: "Surgical management: indications and operative strategies"
-    line: "31"
-  id: "iopth_adequate_drop_confirm_cure"
-  intent: "select_surgical_approach_and_iopth"
-  modality: "INFERENCE"
-  priority: 20
+    - param: "iothp_drop_percent"
+      inRange: "adequate_drop"
   then:
-    confidence: 0.95
-    predicate: "iopth_outcome"
     subject: "patient"
-    value: "complete_resection_confirmed_conclude_surgery"
+    predicate: "iothp_success_verdict"
+    value: "complete_resection_confirmed"
+    confidence: 0.95
+  evidence:
+    quote: "The biochemical confirmation provided by a >50% drop in IOPTH levels at\
+      \ 10 minutes post-resection reliably predicts operative success, permitting\
+      \ the safe conclusion of surgery without routine visualization of all glands,\
+      \ thereby minimizing dissection, postoperative discomfort, and recovery time."
+    section: "Surgical management: indications and operative strategies (Part 1/3)"
+    line: "27"
+- id: "reactive_iothp_inadequate_drop_extend_exploration"
+  modality: "REACTIVE"
+  priority: 22
+  intent: "monitor_postoperative_outcome"
   when:
     all:
-    - inRange: "adequate_drop"
-      param: "iopth_drop_percent"
-- evidence:
+    - param: "iothp_drop_percent"
+      inRange: "inadequate_drop"
+  then:
+    subject: "patient"
+    predicate: "iothp_success_verdict"
+    value: "inadequate_drop_extend_exploration"
+    confidence: 0.95
+  evidence:
     quote: "Conversely, failure to achieve this adequate decrease strongly suggests\
       \ the presence of additional hyperfunctioning glands prompting the surgeon to\
       \ extend exploration rather than terminating the procedure prematurely."
-    section: "Surgical management: indications and operative strategies"
+    section: "Surgical management: indications and operative strategies (Part 1/3)"
     line: "31"
-  id: "iopth_inadequate_drop_extend_exploration"
-  intent: "select_surgical_approach_and_iopth"
-  modality: "CONSTRAINT"
-  priority: 30
-  then:
-    confidence: 1
-    predicate: "iopth_outcome"
-    subject: "patient"
-    value: "inadequate_drop_extend_neck_exploration"
+- id: "inference_no_surgical_criteria_observation"
+  modality: "INFERENCE"
+  priority: 10
+  intent: "evaluate_surgical_indication"
   when:
     all:
-    - inRange: "inadequate_drop"
-      param: "iopth_drop_percent"
-- evidence:
-    quote: "While rare, a rapidly expanding cervical hematoma constitutes a surgical\
-      \ emergency requiring immediate bedside decompression and operative evacuation."
-    section: "Postoperative management and outcomes"
-    line: "44"
-  id: "alert_expanding_cervical_hematoma_emergency"
-  intent: "manage_postoperative_outcomes"
-  modality: "IMPERATIVE"
-  priority: 30
-  then:
-    confidence: 1
-    predicate: "clinical_alert"
-    subject: "patient"
-    value: "surgical_emergency_expanding_cervical_hematoma"
-  when:
-    all:
-    - op: "eq"
-      param: "expanding_cervical_hematoma"
+    - param: "symptomatic_status"
+      op: "eq"
+      value: "asymptomatic"
+    - param: "serum_calcium"
+      op: "lte"
+      value: 11.2
+    - param: "egfr"
+      op: "gte"
+      value: 60
+    - param: "lowest_bmd_t_score"
+      op: "gt"
+      value: -2.5
+    - param: "patient_age"
+      op: "gte"
+      value: 50
+    none:
+    - param: "vertebral_fracture_present"
+      op: "eq"
       value: true
-- evidence:
-    quote: "While rare, a rapidly expanding cervical hematoma constitutes a surgical\
-      \ emergency requiring immediate bedside decompression and operative evacuation."
-    section: "Postoperative management and outcomes"
-    line: "44"
-  id: "manage_expanding_cervical_hematoma"
-  intent: "manage_postoperative_outcomes"
-  modality: "IMPERATIVE"
-  priority: 30
+    - param: "nephrolithiasis_present"
+      op: "eq"
+      value: true
+    - param: "multiglandular_disease_suspected"
+      op: "eq"
+      value: true
+    - param: "reoperative_neck"
+      op: "eq"
+      value: true
+    - param: "familial_hpt_syndrome"
+      op: "eq"
+      value: true
+    - param: "cosmetic_priority"
+      op: "eq"
+      value: true
   then:
-    confidence: 1
-    predicate: "postoperative_management"
     subject: "patient"
-    value: "immediate_bedside_decompression_and_operative_evacuation"
+    predicate: "management_pathway"
+    value: "observation_pending_criteria_assessment"
+    confidence: 0.85
+  evidence:
+    quote: "In the prevalent asymptomatic cohort, operative criteria are defined by\
+      \ objective parameters including a serum calcium elevation >1.0 mg/dL above\
+      \ the normal range, a glomerular filtration rate reduced below 60 mL/min, a\
+      \ bone mineral density T-score of -2.5 or lower, the occurrence of a vertebral\
+      \ fragility fracture, or age younger than 50 years (5, 35–38)."
+    section: "Surgical management: indications and operative strategies"
+    line: "21"
+- id: "proc_nphpt_workup_and_surgical_routing"
+  modality: "PROCEDURAL"
+  priority: 10
+  intent: "classify_hpt_subtype"
+  trigger:
+    all:
+    - param: "serum_calcium"
+      inRange: "normal"
+    - param: "pth_level"
+      inRange: "elevated"
+  steps:
+  - step: 1
+    id: "measure_initial_panel"
+    action: "Measure serum calcium, intact PTH, 25-hydroxyvitamin D, creatinine with\
+      \ eGFR, and 24-hour urinary calcium excretion as initial NPHPT evaluation panel"
+    capability: "biochemical_classification_engine"
+    dependsOn: []
+    inputs:
+    - "serum_calcium"
+    - "pth_level"
+    - "vitamin_d_25oh"
+    - "creatinine"
+    - "egfr"
+    - "urinary_calcium_24h"
+    outputs:
+    - "initial_biochemical_panel_complete"
+    requiresApproval: false
+  - step: 2
+    id: "exclude_vitamin_d_deficiency"
+    action: "Check vitamin D status; if deficient (<20 ng/mL), require correction\
+      \ before confirming NPHPT diagnosis as low vitamin D can appropriately stimulate\
+      \ PTH secretion"
+    capability: "differential_exclusion_screen"
+    dependsOn:
+    - "measure_initial_panel"
+    inputs:
+    - "vitamin_d_25oh"
+    outputs:
+    - "vitamin_d_status_confirmed_or_correction_required"
+    args:
+      deficiency_threshold_ngml: 20
+    outputMapping:
+      exclusion_result: "clinical_exclusion_alert"
+    requiresApproval: false
+  - step: 3
+    id: "exclude_secondary_causes"
+    action: "Exclude chronic kidney disease and confounding medications (thiazides,\
+      \ lithium) as secondary causes of hyperparathyroidism"
+    capability: "differential_exclusion_screen"
+    dependsOn:
+    - "measure_initial_panel"
+    inputs:
+    - "ckd_status"
+    - "concomitant_medications"
+    outputs:
+    - "secondary_causes_excluded"
+    outputMapping:
+      exclusion_result: "clinical_exclusion_alert"
+    requiresApproval: false
+  - step: 4
+    id: "assess_bone_mineral_density"
+    action: "Perform DXA at lumbar spine, hip, and distal radius to quantify skeletal\
+      \ involvement"
+    capability: "end_organ_damage_assessor"
+    dependsOn:
+    - "exclude_vitamin_d_deficiency"
+    - "exclude_secondary_causes"
+    inputs:
+    - "lowest_bmd_t_score"
+    outputs:
+    - "bmd_assessment_complete"
+    outputMapping:
+      bmd_result: "end_organ_damage_finding"
+    requiresApproval: false
+  - step: 5
+    id: "screen_renal_complications"
+    action: "Perform renal imaging to screen for nephrolithiasis or nephrocalcinosis"
+    capability: "end_organ_damage_assessor"
+    dependsOn:
+    - "exclude_vitamin_d_deficiency"
+    - "exclude_secondary_causes"
+    inputs:
+    - "nephrolithiasis_present"
+    - "nephrocalcinosis_present"
+    outputs:
+    - "renal_imaging_complete"
+    outputMapping:
+      renal_result: "end_organ_damage_finding"
+    requiresApproval: false
+  - step: 6
+    id: "route_to_surgery_if_end_organ"
+    action: "Recommend parathyroidectomy if patient demonstrates end-organ manifestations\
+      \ including osteoporosis (T-score ≤ -2.5), nephrolithiasis, or progressive disease;\
+      \ consider surgery in younger patients or symptomatic patients after excluding\
+      \ alternative etiologies"
+    capability: "surgical_indication_router"
+    dependsOn:
+    - "assess_bone_mineral_density"
+    - "screen_renal_complications"
+    inputs:
+    - "lowest_bmd_t_score"
+    - "nephrolithiasis_present"
+    - "patient_age"
+    - "symptomatic_status"
+    outputs:
+    - "management_pathway"
+    args:
+      osteoporosis_threshold: -2.5
+    outputMapping:
+      routing_verdict: "management_pathway"
+    requiresApproval: true
+  evidence:
+    quote: "The workup of suspected NPHPT requires careful exclusion of secondary\
+      \ causes. Initial evaluation should include measurement of serum calcium, intact\
+      \ PTH, 25-hydroxyvitamin D, creatinine with estimated glomerular filtration\
+      \ rate, and 24-hour urinary calcium excretion. Vitamin D deficiency must be\
+      \ corrected before confirming the diagnosis, as low vitamin D can appropriately\
+      \ stimulate PTH secretion (35). Additional assessments include bone mineral\
+      \ density by dual-energy X-ray absorptiometry at the lumbar spine, hip, and\
+      \ distal radius, renal imaging to screen for nephrolithiasis or nephrocalcinosis,\
+      \ and evaluation for potential end-organ effects."
+    section: "Surgical management: indications and operative strategies (Part 1/3)"
+    line: "23"
+- id: "proc_iothp_monitoring_protocol"
+  modality: "PROCEDURAL"
+  priority: 10
+  intent: "monitor_postoperative_outcome"
+  trigger:
+    all:
+    - subject: "patient"
+      predicate: "intraoperative_pth_monitoring_initiated"
+  steps:
+  - step: 1
+    id: "obtain_baseline_pth"
+    action: "Obtain baseline PTH level after induction of anesthesia but before skin\
+      \ incision"
+    capability: "iothp_monitoring_evaluator"
+    dependsOn: []
+    inputs:
+    - "baseline_pth_measurement"
+    outputs:
+    - "baseline_pth_recorded"
+    args:
+      timing: "post_anesthesia_pre_incision"
+    outputMapping:
+      measured_pth: "baseline_pth_value"
+    requiresApproval: false
+  - step: 2
+    id: "measure_pth_10min_postexcision"
+    action: "Measure PTH at 10 minutes after excision of the suspected hyperfunctioning\
+      \ gland(s)"
+    capability: "iothp_monitoring_evaluator"
+    dependsOn:
+    - "obtain_baseline_pth"
+    inputs:
+    - "postexcision_pth_measurement"
+    outputs:
+    - "postexcision_pth_recorded"
+    args:
+      timing_minutes: 10
+    outputMapping:
+      measured_pth: "postexcision_pth_value"
+    requiresApproval: false
+  - step: 3
+    id: "evaluate_drop_percentage"
+    action: "Calculate percentage decrease from baseline; ≥50% drop at 10 minutes\
+      \ reliably confirms complete resection of all hypersecreting tissue"
+    capability: "iothp_monitoring_evaluator"
+    dependsOn:
+    - "measure_pth_10min_postexcision"
+    inputs:
+    - "baseline_pth_value"
+    - "postexcision_pth_value"
+    outputs:
+    - "iothp_drop_percent"
+    args:
+      success_threshold_percent: 50
+    outputMapping:
+      drop_evaluation: "iothp_success_verdict"
+    requiresApproval: false
+  - step: 4
+    id: "branch_on_success"
+    action: "If ≥50% drop achieved, permit safe conclusion of surgery without routine\
+      \ visualization of all glands; if inadequate drop, strongly suggests additional\
+      \ hyperfunctioning glands prompting surgeon to extend exploration rather than\
+      \ terminating prematurely"
+    capability: "iothp_monitoring_evaluator"
+    dependsOn:
+    - "evaluate_drop_percentage"
+    inputs:
+    - "iothp_drop_percent"
+    outputs:
+    - "surgical_decision_finalized"
+    outputMapping:
+      final_verdict: "iothp_success_verdict"
+    requiresApproval: true
+  evidence:
+    quote: "The biochemical confirmation provided by a >50% drop in IOPTH levels at\
+      \ 10 minutes post-resection reliably predicts operative success, permitting\
+      \ the safe conclusion of surgery without routine visualization of all glands,\
+      \ thereby minimizing dissection, postoperative discomfort, and recovery time."
+    section: "Surgical management: indications and operative strategies (Part 1/3)"
+    line: "27"
+- id: "proc_surgical_approach_selection_algorithm"
+  modality: "PROCEDURAL"
+  priority: 10
+  intent: "select_surgical_approach"
+  trigger:
+    all:
+    - param: "symptomatic_status"
+      op: "eq"
+      value: "symptomatic"
+    - param: "imaging_localization"
+      op: "ne"
+      value: "not_performed"
+  steps:
+  - step: 1
+    id: "assess_localization_concordance"
+    action: "Evaluate preoperative imaging results: single focal lesion identified,\
+      \ multiglandular pattern, negative, or discordant between modalities"
+    capability: "surgical_technique_selector"
+    dependsOn: []
+    inputs:
+    - "imaging_localization"
+    outputs:
+    - "localization_assessment_complete"
+    outputMapping:
+      imaging_result: "localization_pattern"
+    requiresApproval: false
+  - step: 2
+    id: "check_complex_disease_features"
+    action: "Assess for multiglandular disease suspicion, familial HPT syndrome, or\
+      \ reoperative neck history that favor bilateral neck exploration"
+    capability: "surgical_technique_selector"
+    dependsOn: []
+    inputs:
+    - "multiglandular_disease_suspected"
+    - "familial_hpt_syndrome"
+    - "reoperative_neck"
+    outputs:
+    - "complex_features_assessed"
+    requiresApproval: false
+  - step: 3
+    id: "route_to_bne_if_complex"
+    action: "Select BNE as gold standard for cases of multiglandular hyperplasia,\
+      \ negative or discordant preoperative localization, familial HPT syndromes,\
+      \ and reoperative surgery where anatomical certainty supersedes minimal access\
+      \ benefits"
+    capability: "surgical_technique_selector"
+    dependsOn:
+    - "assess_localization_concordance"
+    - "check_complex_disease_features"
+    inputs:
+    - "localization_pattern"
+    - "multiglandular_disease_suspected"
+    - "familial_hpt_syndrome"
+    - "reoperative_neck"
+    outputs:
+    - "surgical_approach_recommendation"
+    outputMapping:
+      approach_verdict: "surgical_approach_recommendation"
+    requiresApproval: true
+  - step: 4
+    id: "route_to_mip_if_single_focal"
+    action: "Select MIP for majority of sporadic PHPT caused by a single, pre-localized\
+      \ adenoma with concordant imaging, leveraging precise preoperative imaging and\
+      \ IOPTH monitoring for targeted efficiency and reduced morbidity"
+    capability: "surgical_technique_selector"
+    dependsOn:
+    - "assess_localization_concordance"
+    - "check_complex_disease_features"
+    inputs:
+    - "localization_pattern"
+    - "cosmetic_priority"
+    outputs:
+    - "surgical_approach_recommendation"
+    outputMapping:
+      approach_verdict: "surgical_approach_recommendation"
+    requiresApproval: true
+  evidence:
+    quote: "Traditional bilateral neck exploration (BNE) remains the foundational\
+      \ and indispensable open surgical approach (39–43). Performed through a transverse\
+      \ cervical incision, BNE provides direct panoramic visualization of the central\
+      \ neck compartment enabling the systematic identification of all parathyroid\
+      \ glands. This comprehensiveness establishes BNE as the gold standard for cases\
+      \ of multiglandular hyperplasia, negative or discordant preoperative localization,\
+      \ familial HPT syndromes, and reoperative surgery. In contrast, for the majority\
+      \ of sporadic PHPT caused by a single, pre-localized adenoma, minimally invasive\
+      \ parathyroidectomy (MIP) represents the contemporary standard of care (44–\
+      48)."
+    section: "Surgical management: indications and operative strategies (Part 1/3)"
+    line: "25"
+- id: "select_approach_focused_single_gland_concordant"
+  modality: "NORMATIVE"
+  priority: 16
+  intent: "select_surgical_approach"
   when:
     all:
-    - op: "eq"
-      param: "expanding_cervical_hematoma"
+    - param: "imaging_localization"
+      op: "eq"
+      value: "single_focal_lesion"
+    - param: "multiglandular_disease_suspected"
+      op: "eq"
+      value: false
+    none:
+    - param: "cosmetic_priority"
+      op: "eq"
       value: true
-- evidence:
-    quote: "Recognition of these preoperative risk factors and the full biochemical\
-      \ spectrum of HBS enables early risk stratification, targeted postoperative\
-      \ monitoring, and timely calcium and vitamin D supplementation, which are essential\
-      \ to prevent symptomatic hypocalcemia and optimize perioperative patient management."
-    section: "Postoperative management and outcomes"
-    line: "48"
-  id: "alert_hungry_bone_syndrome"
-  intent: "manage_postoperative_outcomes"
-  modality: "CONSTRAINT"
-  priority: 30
   then:
-    confidence: 0.95
-    predicate: "clinical_alert"
     subject: "patient"
-    value: "hungry_bone_syndrome_risk_or_present"
+    predicate: "surgical_approach_recommendation"
+    value: "focused_parathyroidectomy"
+    confidence: 0.9
+  evidence:
+    quote: "Focused parathyroidectomy, performed through a small (2–3 cm) unilateral\
+      \ incision, has become the most widely adopted minimally invasive technique\
+      \ due to its shorter operative time and favorable cure rates exceeding 95%"
+    section: "Surgical management: indications and operative strategies"
+    line: "33"
+- id: "select_approach_endoscopic_cosmetic_priority"
+  modality: "NORMATIVE"
+  priority: 16
+  intent: "select_surgical_approach"
+  when:
+    all:
+    - param: "cosmetic_priority"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "surgical_approach_recommendation"
+    value: "endoscopic_parathyroidectomy"
+    confidence: 0.9
+  evidence:
+    quote: "However, when cosmetic considerations are paramount, endoscopic parathyroidectomy\
+      \ offers the advantage of leaving no visible neck scar, as the incisions are\
+      \ concealed inside the oral vestibule"
+    section: "Surgical management: indications and operative strategies (Part 2/3)"
+    line: "33"
+- id: "select_approach_radio_guided_reoperative_or_ectopic"
+  modality: "NORMATIVE"
+  priority: 16
+  intent: "select_surgical_approach"
   when:
     any:
-    - op: "eq"
-      param: "postop_hypophosphatemia"
+    - param: "reoperative_neck"
+      op: "eq"
       value: true
-    - op: "eq"
-      param: "hbs_risk_factors_present"
+    - param: "imaging_localization"
+      op: "eq"
+      value: "discordant"
+  then:
+    subject: "patient"
+    predicate: "surgical_approach_recommendation"
+    value: "radio_guided_parathyroidectomy"
+    confidence: 0.85
+  evidence:
+    quote: "Meanwhile, radio-guided parathyroidectomy, which utilizes preoperative\
+      \ injection of 99mTc-sestamibi and intraoperative gamma-probe detection, enables\
+      \ precise adenoma localization even in challenging scenarios such as ectopic\
+      \ glands or reoperative necks"
+    section: "Surgical management: indications and operative strategies (Part 2/3)"
+    line: "33"
+- id: "select_approach_lateral_endoscopic_posterior_adenoma"
+  modality: "NORMATIVE"
+  priority: 16
+  intent: "select_surgical_approach"
+  when:
+    all:
+    - param: "cosmetic_priority"
+      op: "eq"
       value: true
+    - param: "imaging_localization"
+      op: "eq"
+      value: "single_focal_lesion"
+  then:
+    subject: "patient"
+    predicate: "surgical_approach_recommendation"
+    value: "lateral_endoscopic_approach"
+    confidence: 0.85
+  evidence:
+    quote: "The lateral endoscopic approach, first described by Henry et al. provides\
+      \ excellent access to posteriorly located adenomas through the plane between\
+      \ the strap muscles and carotid sheath, with a prospective study of 200 patients\
+      \ reporting a 98% cure rate"
+    section: "Surgical management: indications and operative strategies (Part 2/3)"
+    line: "33"
+- id: "decomposition_iothp_protocol_baseline_and_timed_measurements"
+  modality: "DECOMPOSITION"
+  priority: 15
+  intent: "monitor_postoperative_outcome"
+  when:
+    all:
+    - param: "pth_level"
+      op: "gt"
+      value: 0
+  then:
+    subject: "patient"
+    predicate: "iothp_success_verdict"
+    value: "iothp_protocol_initiated_pending_measurements"
+    confidence: 0.9
+  evidence:
+    quote: "The standard IOPTH protocol involves obtaining a baseline PTH level after\
+      \ induction of anesthesia but before skin incision, followed by measurements\
+      \ at 5 and 10 minutes after excision of the suspected hyperfunctioning gland(s)."
+    section: "Surgical management: indications and operative strategies (Part 2/3)"
+    line: "31"
+- id: "inference_iothp_multiglandular_nphpt_high_value"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "monitor_postoperative_outcome"
+  when:
+    any:
+    - param: "multiglandular_disease_suspected"
+      op: "eq"
+      value: true
+    - param: "imaging_localization"
+      op: "eq"
+      value: "multiglandular"
+  then:
+    subject: "patient"
+    predicate: "iothp_success_verdict"
+    value: "iothp_critical_for_multiglandular_assessment"
+    confidence: 0.85
+  evidence:
+    quote: "This capability is particularly valuable in patients with multiglandular\
+      \ hyperplasia or in normocalcemic primary hyperparathyroidism where multiglandular\
+      \ involvement occurs more frequently than in classic hypercalcemic disease,\
+      \ as IOPTH allows dynamic assessment of whether resection of a single macroscopically\
+      \ enlarged gland has sufficiently corrected the biochemical abnormality or whether\
+      \ further exploration is required."
+    section: "Surgical management: indications and operative strategies (Part 2/3)"
+    line: "31"
+- id: "inference_no_specific_approach_criteria_standard_selection"
+  modality: "INFERENCE"
+  priority: 10
+  intent: "select_surgical_approach"
+  when:
     none:
-    - op: "eq"
-      param: "expanding_cervical_hematoma"
+    - param: "cosmetic_priority"
+      op: "eq"
       value: true
-- evidence:
+    - param: "reoperative_neck"
+      op: "eq"
+      value: true
+    - param: "imaging_localization"
+      op: "eq"
+      value: "discordant"
+  then:
+    subject: "patient"
+    predicate: "surgical_approach_recommendation"
+    value: "surgeon_discretion_based_on_experience"
+    confidence: 0.75
+  evidence:
+    quote: "Collectively, these minimally invasive options have shifted the paradigm\
+      \ from 'cure alone' to 'cure with optimal cosmetic and functional outcomes'."
+    section: "Surgical management: indications and operative strategies (Part 2/3)"
+    line: "33"
+- id: "proc_iothp_protocol_full"
+  modality: "PROCEDURAL"
+  priority: 10
+  intent: "monitor_postoperative_outcome"
+  trigger:
+    all:
+    - param: "iothp_drop_percent"
+      op: "gte"
+      value: 0
+  steps:
+  - step: 1
+    id: "iothp_baseline_measurement"
+    action: "Obtain baseline PTH level after induction of anesthesia but before skin\
+      \ incision to establish pre-excision reference value for percentage-drop calculation."
+    capability: "iothp_monitoring_evaluator"
+    dependsOn: []
+    inputs:
+    - "pth_level"
+    outputs:
+    - "baseline_pth_pgml"
+    args:
+      measurement_timing: "post_anesthesia_pre_incision"
+    outputMapping:
+      baseline_pth_pgml: "baseline_pth_recorded"
+    requiresApproval: false
+  - step: 2
+    id: "iothp_gland_excision"
+    action: "Excise the suspected hyperfunctioning parathyroid gland(s) as directed\
+      \ by preoperative localization and intraoperative findings."
+    capability: "surgical_technique_selector"
+    dependsOn:
+    - "iothp_baseline_measurement"
+    inputs:
+    - "imaging_localization"
+    outputs:
+    - "gland_excised"
+    args:
+      excision_target: "suspected_hyperfunctioning_gland"
+    outputMapping:
+      gland_excised: "gland_excision_completed"
+    requiresApproval: true
+  - step: 3
+    id: "iothp_5min_measurement"
+    action: "Measure serum PTH at 5 minutes post-excision to capture early biochemical\
+      \ trend toward normalization."
+    capability: "iothp_monitoring_evaluator"
+    dependsOn:
+    - "iothp_gland_excision"
+    inputs:
+    - "pth_level"
+    outputs:
+    - "pth_5min_pgml"
+    args:
+      measurement_timing: "5_minutes_post_excision"
+    outputMapping:
+      pth_5min_pgml: "pth_5min_recorded"
+    requiresApproval: false
+  - step: 4
+    id: "iothp_10min_measurement"
+    action: "Measure serum PTH at 10 minutes post-excision to obtain the definitive\
+      \ timepoint for percentage-drop assessment against the ≥50% threshold."
+    capability: "iothp_monitoring_evaluator"
+    dependsOn:
+    - "iothp_gland_excision"
+    inputs:
+    - "pth_level"
+    outputs:
+    - "pth_10min_pgml"
+    args:
+      measurement_timing: "10_minutes_post_excision"
+    outputMapping:
+      pth_10min_pgml: "pth_10min_recorded"
+    requiresApproval: false
+  - step: 5
+    id: "iothp_drop_evaluation"
+    action: "Calculate percentage decrease from baseline PTH to the 10-minute post-excision\
+      \ value and evaluate against the ≥50% adequacy threshold; map result to success\
+      \ or failure verdict."
+    capability: "iothp_monitoring_evaluator"
+    dependsOn:
+    - "iothp_baseline_measurement"
+    - "iothp_10min_measurement"
+    inputs:
+    - "baseline_pth_pgml"
+    - "pth_10min_pgml"
+    outputs:
+    - "iothp_success_verdict"
+    args:
+      threshold_percent: 50
+      evaluation_timepoint_minutes: 10
+    outputMapping:
+      iothp_success_verdict: "iothp_success_verdict"
+    requiresApproval: false
+  - step: 6
+    id: "iothp_inadequate_drop_extend_exploration"
+    action: "When IOPTH drop is <50% at 10 minutes, extend surgical exploration to\
+      \ identify and excise additional hyperfunctioning glands rather than terminating\
+      \ the procedure prematurely."
+    capability: "surgical_technique_selector"
+    dependsOn:
+    - "iothp_drop_evaluation"
+    inputs:
+    - "iothp_success_verdict"
+    outputs:
+    - "extended_exploration_initiated"
+    args:
+      trigger_condition: "inadequate_drop_below_50_percent"
+      action: "extend_bilateral_exploration"
+    outputMapping:
+      extended_exploration_initiated: "extended_exploration_required"
+    requiresApproval: true
+  evidence:
+    quote: "The standard IOPTH protocol involves obtaining a baseline PTH level after\
+      \ induction of anesthesia but before skin incision, followed by measurements\
+      \ at 5 and 10 minutes after excision of the suspected hyperfunctioning gland(s).\
+      \ A decrease of ≥50% from the baseline level at 10 minutes post-excision, with\
+      \ the absolute PTH value ideally falling into the normal range, reliably confirms\
+      \ that all hypersecreting tissue has been removed (51–53). Conversely, failure\
+      \ to achieve this adequate decrease strongly suggests the presence of additional\
+      \ hyperfunctioning glands prompting the surgeon to extend exploration rather\
+      \ than terminating the procedure prematurely."
+    section: "Surgical management: indications and operative strategies (Part 2/3)"
+    line: "31"
+- id: "proc_minimally_invasive_approach_selection"
+  modality: "PROCEDURAL"
+  priority: 10
+  intent: "select_surgical_approach"
+  trigger:
+    all:
+    - param: "cosmetic_priority"
+      op: "eq"
+      value: true
+    - param: "imaging_localization"
+      op: "eq"
+      value: "single_focal_lesion"
+  steps:
+  - step: 1
+    id: "assess_cosmetic_priority"
+    action: "Evaluate whether the patient prioritizes cosmetic outcome above all other\
+      \ considerations, which determines eligibility for remote-access endoscopic\
+      \ approaches over standard cervical incision techniques."
+    capability: "surgical_technique_selector"
+    dependsOn: []
+    inputs:
+    - "cosmetic_priority"
+    outputs:
+    - "cosmetic_priority_assessed"
+    args:
+      decision_node: "cosmetic_priority_gate"
+    outputMapping:
+      cosmetic_priority_assessed: "cosmetic_priority_assessed"
+    requiresApproval: false
+  - step: 2
+    id: "route_endoscopic_if_cosmetic_paramount"
+    action: "When cosmetic priority is paramount, select endoscopic parathyroidectomy\
+      \ via oral vestibule incisions to eliminate visible neck scarring; confirm no\
+      \ retro-esophageal adenoma that would necessitate conversion."
+    capability: "surgical_technique_selector"
+    dependsOn:
+    - "assess_cosmetic_priority"
+    inputs:
+    - "cosmetic_priority_assessed"
+    - "imaging_localization"
+    outputs:
+    - "surgical_approach_recommendation"
+    args:
+      approach: "endoscopic_parathyroidectomy"
+      incision_site: "oral_vestibule"
+      contraindication_check: "retro_esophageal_adenoma"
+    outputMapping:
+      surgical_approach_recommendation: "surgical_approach_recommendation"
+    requiresApproval: true
+  - step: 3
+    id: "route_focused_if_not_cosmetic_paramount"
+    action: "When cosmetic priority is not paramount and imaging confirms a single\
+      \ focal lesion, select focused parathyroidectomy through a small (2–3 cm) unilateral\
+      \ incision directly over the adenoma."
+    capability: "surgical_technique_selector"
+    dependsOn:
+    - "assess_cosmetic_priority"
+    inputs:
+    - "cosmetic_priority_assessed"
+    - "imaging_localization"
+    outputs:
+    - "surgical_approach_recommendation"
+    args:
+      approach: "focused_parathyroidectomy"
+      incision_size_cm: "2-3"
+      required_imaging_pattern: "single_focal_lesion"
+    outputMapping:
+      surgical_approach_recommendation: "surgical_approach_recommendation"
+    requiresApproval: true
+  - step: 4
+    id: "route_radio_guided_for_reoperative_or_ectopic"
+    action: "For reoperative necks or ectopic gland locations where precise localization\
+      \ is challenging, select radio-guided parathyroidectomy using preoperative 99mTc-sestamibi\
+      \ injection and intraoperative gamma-probe detection."
+    capability: "surgical_technique_selector"
+    dependsOn:
+    - "assess_cosmetic_priority"
+    inputs:
+    - "reoperative_neck"
+    - "imaging_localization"
+    outputs:
+    - "surgical_approach_recommendation"
+    args:
+      approach: "radio_guided_parathyroidectomy"
+      radiotracer: "99mTc-sestamibi"
+      intraoperative_tool: "gamma_probe"
+    outputMapping:
+      surgical_approach_recommendation: "surgical_approach_recommendation"
+    requiresApproval: true
+  evidence:
+    quote: "The evolution of parathyroid surgery for primary hyperparathyroidism (PHPT)\
+      \ has increasingly favored minimally invasive approaches over traditional bilateral\
+      \ neck exploration, with focused parathyroidectomy, endoscopic parathyroidectomy,\
+      \ and radio-guided parathyroidectomy representing three key strategies, each\
+      \ offering distinct advantages particularly regarding cosmetic outcomes (54).\
+      \ Focused parathyroidectomy, performed through a small (2–3 cm) unilateral incision,\
+      \ has become the most widely adopted minimally invasive technique due to its\
+      \ shorter operative time and favorable cure rates exceeding 95% (55). However,\
+      \ when cosmetic considerations are paramount, endoscopic parathyroidectomy offers\
+      \ the advantage of leaving no visible neck scar, as the incisions are concealed\
+      \ inside the oral vestibule (56). Meanwhile, radio-guided parathyroidectomy,\
+      \ which utilizes preoperative injection of 99mTc-sestamibi and intraoperative\
+      \ gamma-probe detection, enables precise adenoma localization even in challenging\
+      \ scenarios such as ectopic glands or reoperative necks (58)."
+    section: "Surgical management: indications and operative strategies (Part 2/3)"
+    line: "33"
+- id: "normative_shpt_calciphylaxis_surgery"
+  modality: "NORMATIVE"
+  priority: 17
+  intent: "evaluate_surgical_indication"
+  when:
+    all:
+    - param: "ckd_status"
+      op: "contains"
+      value: "ckd_"
+    - param: "symptomatic_status"
+      op: "eq"
+      value: "symptomatic"
+    any:
+    - param: "nephrocalcinosis_present"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "management_pathway"
+    value: "surgical"
+    confidence: 0.9
+  evidence:
+    quote: "operative intervention is generally indicated when medical management\
+      \ fails to control severe biochemical abnormalities, progressive hypercalcemia\
+      \ or hyperphosphatemia despite optimal therapy, or when complications such as\
+      \ calciphylaxis, severe bone pain, fractures, or extensive vascular calcifications\
+      \ develop"
+    section: "Surgical management: indications and operative strategies (Part 3/3)"
+    line: "35"
+- id: "normative_shpt_fractures_surgery"
+  modality: "NORMATIVE"
+  priority: 17
+  intent: "evaluate_surgical_indication"
+  when:
+    all:
+    - param: "ckd_status"
+      op: "contains"
+      value: "ckd_"
+    - param: "vertebral_fracture_present"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "management_pathway"
+    value: "surgical"
+    confidence: 0.9
+  evidence:
+    quote: "operative intervention is generally indicated when medical management\
+      \ fails to control severe biochemical abnormalities, progressive hypercalcemia\
+      \ or hyperphosphatemia despite optimal therapy, or when complications such as\
+      \ calciphylaxis, severe bone pain, fractures, or extensive vascular calcifications\
+      \ develop"
+    section: "Surgical management: indications and operative strategies (Part 3/3)"
+    line: "35"
+- id: "normative_thpt_post_transplant_gt1yr_with_features_surgery"
+  modality: "NORMATIVE"
+  priority: 17
+  intent: "evaluate_surgical_indication"
+  when:
+    all:
+    - param: "ckd_status"
+      op: "eq"
+      value: "post_transplant"
+    - param: "post_transplant_duration_years"
+      inRange: "beyond_one_year_autonomy_threshold"
+    - param: "pth_level"
+      inRange: "elevated"
+    - param: "symptomatic_status"
+      op: "ne"
+      value: "asymptomatic"
+  then:
+    subject: "patient"
+    predicate: "management_pathway"
+    value: "surgical"
+    confidence: 0.9
+  evidence:
+    quote: "operative intervention for THPT is indicated when autonomous PTH secretion\
+      \ persists for more than one year after a successful kidney transplant in patients\
+      \ who also demonstrate additional clinical or biochemical features, including\
+      \ hypophosphatemia, low bone mineral density or severe osteopenia, fatigue,\
+      \ pruritus, bone pain, peptic ulcer disease, or nephrocalcinosis"
+    section: "Surgical management: indications and operative strategies (Part 3/3)"
+    line: "35"
+- id: "reactive_thpt_one_year_observation_window"
+  modality: "REACTIVE"
+  priority: 22
+  intent: "evaluate_surgical_indication"
+  when:
+    all:
+    - param: "ckd_status"
+      op: "eq"
+      value: "post_transplant"
+    - param: "post_transplant_duration_years"
+      inRange: "within_observation_window"
+  then:
+    subject: "patient"
+    predicate: "management_pathway"
+    value: "observation_pending_autonomy_resolution"
+    confidence: 0.85
+  evidence:
+    quote: "The rationale for this one-year observation period is that some patients\
+      \ experience spontaneous resolution of hyperparathyroidism within the first-year\
+      \ post-transplant as the skeletal resistance to PTH improves and calcium homeostasis\
+      \ normalizes."
+    section: "Surgical management: indications and operative strategies (Part 3/3)"
+    line: "35"
+- id: "normative_thpt_persistent_disease_gt1yr_warrants_surgery"
+  modality: "NORMATIVE"
+  priority: 17
+  intent: "evaluate_surgical_indication"
+  when:
+    all:
+    - param: "ckd_status"
+      op: "eq"
+      value: "post_transplant"
+    - param: "post_transplant_duration_years"
+      inRange: "beyond_one_year_autonomy_threshold"
+    - param: "pth_level"
+      inRange: "elevated"
+  then:
+    subject: "patient"
+    predicate: "management_pathway"
+    value: "surgical"
+    confidence: 0.9
+  evidence:
+    quote: "Persistent disease beyond this time point, however, is unlikely to resolve\
+      \ spontaneously and warrants surgical consideration to prevent long-term complications\
+      \ such as progressive bone loss, nephrolithiasis, and allograft dysfunction."
+    section: "Surgical management: indications and operative strategies (Part 3/3)"
+    line: "39"
+- id: "axiom_thpt_vs_phpt_clinical_context_differentiation"
+  modality: "AXIOM"
+  priority: 28
+  intent: "classify_hpt_subtype"
+  when:
+    all:
+    - param: "serum_calcium"
+      inRange: "hypercalcemic"
+    - param: "pth_level"
+      inRange: "elevated"
+    - param: "ckd_status"
+      op: "contains"
+      value: "ckd_"
+    none:
+    - param: "ckd_status"
+      op: "eq"
+      value: "post_transplant"
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "tertiary_hyperparathyroidism_by_clinical_context"
+    confidence: 0.95
+  evidence:
+    quote: "the presence of a prolonged clinical history of chronic kidney disease,\
+      \ long-term secondary hyperparathyroidism, or prior renal transplantation serves\
+      \ as the definitive clinical clue to establish the diagnosis of tertiary hyperparathyroidism,\
+      \ guiding clinicians to distinguish it from de novo primary hyperparathyroidism\
+      \ and avoid misdiagnosis"
+    section: "Surgical management: indications and operative strategies (Part 3/3)"
+    line: "37"
+- id: "axiom_phpt_normal_renal_no_secondary_stimulation"
+  modality: "AXIOM"
+  priority: 28
+  intent: "classify_hpt_subtype"
+  when:
+    all:
+    - param: "serum_calcium"
+      inRange: "hypercalcemic"
+    - param: "pth_level"
+      inRange: "elevated"
+    - param: "ckd_status"
+      op: "eq"
+      value: "no_ckd"
+    none:
+    - param: "cccr"
+      inRange: "low_fhh_pattern"
+    - param: "vitamin_d_25oh"
+      inRange: "deficient"
+    - param: "concomitant_medications"
+      op: "ne"
+      value: "none_relevant"
+    - param: "surgery_declined_or_contraindicated"
+      op: "eq"
+      value: true
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_secondary_cause"
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_fhh_benign_condition"
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      value: "excluded_drug_induced_cause"
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "primary_hyperparathyroidism_confirmed"
+    confidence: 0.95
+  evidence:
+    quote: "Primary hyperparathyroidism arises from autonomous, unregulated parathyroid\
+      \ gland overactivity driven by intrinsic parathyroid lesions such as adenomas,\
+      \ hyperplasia, or carcinoma, occurring in patients with essentially normal renal\
+      \ function and no history of chronic secondary parathyroid stimulation."
+    section: "Surgical management: indications and operative strategies"
+    line: "37"
+- id: "normative_non_surgical_candidate_medical_management"
+  modality: "NORMATIVE"
+  priority: 17
+  intent: "select_medical_management"
+  when:
+    all:
+    - param: "surgery_declined_or_contraindicated"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "management_pathway"
+    value: "medical_management"
+    confidence: 0.95
+  evidence:
+    quote: "contemporary management of hyperparathyroidism encompasses standardized\
+      \ conservative and medical treatment strategies for patients who are ineligible\
+      \ for parathyroidectomy or decline surgical resection"
+    section: "Surgical management: indications and operative strategies (Part 3/3)"
+    line: "41"
+- id: "normative_calcimimetics_for_persistent_biochemical_abnormalities"
+  modality: "NORMATIVE"
+  priority: 16
+  intent: "select_medical_management"
+  when:
+    all:
+    - param: "surgery_declined_or_contraindicated"
+      op: "eq"
+      value: true
+    - param: "pth_level"
+      inRange: "elevated"
+    - param: "serum_calcium"
+      inRange: "hypercalcemic"
+  then:
+    subject: "patient"
+    predicate: "therapy_recommendation"
+    value: "calcimimetics_to_suppress_pth_and_correct_hypercalcemia"
+    confidence: 0.88
+  evidence:
+    quote: "Beyond skeletal protection, calcimimetics are recommended in clinical\
+      \ practice to suppress excessive parathyroid hormone secretion and correct hypercalcemia,\
+      \ particularly beneficial for patients with persistent biochemical abnormalities\
+      \ and advanced disease."
+    section: "Surgical management: indications and operative strategies (Part 3/3)"
+    line: "41"
+- id: "decomposition_conservative_management_skeletal_protection"
+  modality: "DECOMPOSITION"
+  priority: 15
+  intent: "select_medical_management"
+  when:
+    all:
+    - param: "surgery_declined_or_contraindicated"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "therapy_recommendation"
+    value: "skeletal_protection_and_bmd_preservation_required"
+    confidence: 0.9
+  evidence:
+    quote: "Pharmacological therapy in this setting primarily focuses on skeletal\
+      \ protection, bone mineral density preservation and improvement, and normalization\
+      \ of abnormal calcium and parathyroid hormone levels to mitigate long-term skeletal\
+      \ and cardiovascular complications."
+    section: "Surgical management: indications and operative strategies (Part 3/3)"
+    line: "41"
+- id: "inference_no_thpt_surgical_criteria_within_observation"
+  modality: "INFERENCE"
+  priority: 10
+  intent: "evaluate_surgical_indication"
+  when:
+    all:
+    - param: "ckd_status"
+      op: "eq"
+      value: "post_transplant"
+    - param: "post_transplant_duration_years"
+      inRange: "within_observation_window"
+    any:
+    - param: "pth_level"
+      inRange: "normal"
+    - param: "symptomatic_status"
+      op: "eq"
+      value: "asymptomatic"
+  then:
+    subject: "patient"
+    predicate: "management_pathway"
+    value: "observation_pending_autonomy_resolution"
+    confidence: 0.8
+  evidence:
+    quote: "The rationale for this one-year observation period is that some patients\
+      \ experience spontaneous resolution of hyperparathyroidism within the first-year\
+      \ post-transplant as the skeletal resistance to PTH improves and calcium homeostasis\
+      \ normalizes."
+    section: "Surgical management: indications and operative strategies (Part 3/3)"
+    line: "35"
+- id: "proc_thpt_post_transplant_surgical_evaluation"
+  modality: "PROCEDURAL"
+  priority: 10
+  intent: "evaluate_surgical_indication"
+  trigger:
+    all:
+    - subject: "patient"
+      predicate: "ckd_status"
+      value: "post_transplant"
+    - param: "post_transplant_duration_years"
+      inRange: "beyond_one_year_autonomy_threshold"
+  steps:
+  - step: 1
+    id: "step_confirm_thpt_subtype"
+    action: "Confirm tertiary hyperparathyroidism diagnosis based on autonomous PTH\
+      \ secretion persisting after kidney transplantation with history of long-standing\
+      \ secondary hyperparathyroidism from CKD"
+    capability: "biochemical_classification_engine"
+    dependsOn: []
+    inputs:
+    - "pth_level"
+    - "serum_calcium"
+    - "ckd_status"
+    - "post_transplant_duration_years"
+    outputs:
+    - "diagnostic_verdict"
+    args:
+      classification_target: "tertiary_hyperparathyroidism"
+      autonomy_threshold_years: 1
+    outputMapping:
+      thpt_confirmed: "diagnostic_verdict"
+    requiresApproval: false
+  - step: 2
+    id: "step_assess_end_organ_features"
+    action: "Evaluate for additional clinical or biochemical features including hypophosphatemia,\
+      \ low bone mineral density or severe osteopenia, fatigue, pruritus, bone pain,\
+      \ peptic ulcer disease, or nephrocalcinosis as specified by Dulfer et al. criteria"
+    capability: "end_organ_damage_assessor"
+    dependsOn:
+    - "step_confirm_thpt_subtype"
+    inputs:
+    - "lowest_bmd_t_score"
+    - "phosphate"
+    - "nephrocalcinosis_present"
+    outputs:
+    - "end_organ_damage_finding"
+    args:
+      assessment_context: "thpt_post_transplant"
+      dulfer_criteria_enabled: true
+    outputMapping:
+      features_present: "end_organ_damage_finding"
+    requiresApproval: false
+  - step: 3
+    id: "step_route_to_surgery"
+    action: "Route to surgical intervention when autonomous PTH persists >1 year post-transplant\
+      \ AND patient demonstrates qualifying clinical or biochemical features per Dulfer\
+      \ et al. guidelines"
+    capability: "surgical_indication_router"
+    dependsOn:
+    - "step_confirm_thpt_subtype"
+    - "step_assess_end_organ_features"
+    inputs:
+    - "diagnostic_verdict"
+    - "end_organ_damage_finding"
+    - "post_transplant_duration_years"
+    outputs:
+    - "management_pathway"
+    args:
+      hpt_subtype: "tertiary"
+      observation_window_complete: true
+      qualifying_features_required: true
+    outputMapping:
+      routing_decision: "management_pathway"
+    requiresApproval: false
+  evidence:
+    section: "Surgical management: indications and operative strategies (Part 3/3)"
+    quote: "According to Dulfer et al., operative intervention for THPT is indicated\
+      \ when autonomous PTH secretion persists for more than one year after a successful\
+      \ kidney transplant in patients who also demonstrate additional clinical or\
+      \ biochemical features, including hypophosphatemia, low bone mineral density\
+      \ or severe osteopenia, fatigue, pruritus, bone pain, peptic ulcer disease,\
+      \ or nephrocalcinosis (59)."
+    line: "35"
+- id: "proc_medical_management_routing_non_surgical"
+  modality: "PROCEDURAL"
+  priority: 10
+  intent: "select_medical_management"
+  trigger:
+    all:
+    - subject: "patient"
+      predicate: "surgery_declined_or_contraindicated"
+      value: true
+  steps:
+  - step: 1
+    id: "step_assess_skeletal_protection_needs"
+    action: "Assess patient's need for skeletal protection, bone mineral density preservation\
+      \ and improvement, and normalization of abnormal calcium and parathyroid hormone\
+      \ levels to mitigate long-term skeletal and cardiovascular complications"
+    capability: "medical_therapy_recommender"
+    dependsOn: []
+    inputs:
+    - "serum_calcium"
+    - "pth_level"
+    - "lowest_bmd_t_score"
+    - "egfr"
+    outputs:
+    - "therapy_recommendation"
+    args:
+      management_focus: "skeletal_protection_and_bmd_preservation"
+      target_population: "non_surgical_candidates"
+    outputMapping:
+      skeletal_therapy_plan: "therapy_recommendation"
+    requiresApproval: false
+  - step: 2
+    id: "step_recommend_calcimimetics_if_indicated"
+    action: "Recommend calcimimetics to suppress excessive parathyroid hormone secretion\
+      \ and correct hypercalcemia for patients with persistent biochemical abnormalities\
+      \ and advanced disease"
+    capability: "medical_therapy_recommender"
+    dependsOn:
+    - "step_assess_skeletal_protection_needs"
+    inputs:
+    - "pth_level"
+    - "serum_calcium"
+    - "egfr"
+    outputs:
+    - "therapy_recommendation"
+    args:
+      drug_class: "calcimimetics"
+      indication_criteria: "persistent_biochemical_abnormalities_advanced_disease"
+      therapeutic_goal: "suppress_pth_correct_hypercalcemia"
+    outputMapping:
+      calcimimetic_recommendation: "therapy_recommendation"
+    requiresApproval: false
+  evidence:
+    section: "Surgical management: indications and operative strategies (Part 3/3)"
+    quote: "Beyond skeletal protection, calcimimetics are recommended in clinical\
+      \ practice to suppress excessive parathyroid hormone secretion and correct hypercalcemia,\
+      \ particularly beneficial for patients with persistent biochemical abnormalities\
+      \ and advanced disease."
+    line: "41"
+- id: "reactive_postop_hypocalcemia_monitoring"
+  modality: "REACTIVE"
+  priority: 22
+  intent: "monitor_postoperative_outcome"
+  when:
+    all:
+    - param: "postop_serum_calcium"
+      inRange: "hypocalcemic"
+  then:
+    subject: "patient"
+    predicate: "therapy_recommendation"
+    value: "iv_calcium_gluconate_then_oral_supplementation"
+    confidence: 0.95
+  evidence:
+    section: "Postoperative management and outcomes"
     quote: "Symptomatic or profound hypocalcemia is managed with intravenous calcium\
       \ gluconate, followed by a transition to high-dose oral calcium carbonate and\
       \ active vitamin D."
-    section: "Postoperative management and outcomes"
     line: "44"
-  id: "manage_symptomatic_postop_hypocalcemia"
-  intent: "manage_postoperative_outcomes"
+- id: "normative_postop_early_biochemical_check"
   modality: "NORMATIVE"
-  priority: 20
-  then:
-    confidence: 1
-    predicate: "postoperative_management"
-    subject: "patient"
-    value: "iv_calcium_gluconate_then_oral_calcium_and_active_vitamin_d"
+  priority: 18
+  intent: "monitor_postoperative_outcome"
   when:
     all:
-    - op: "eq"
-      param: "postop_hypocalcemia_symptoms"
-      value: true
-    none:
-    - op: "eq"
-      param: "expanding_cervical_hematoma"
-      value: true
-- evidence:
+    - param: "months_since_surgery"
+      op: "lte"
+      value: 1.0
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "early_postop_biochemical_assessment_required"
+    confidence: 0.95
+  evidence:
+    section: "Postoperative management and outcomes"
     quote: "Serum calcium and PTH levels are typically measured within 6–24 hours\
       \ postoperatively to confirm early biochemical normalization, while cure is\
       \ usually defined at 6 months."
-    section: "Postoperative management and outcomes"
     line: "44"
-  id: "routine_early_postop_biochemical_monitoring"
-  intent: "manage_postoperative_outcomes"
-  modality: "NORMATIVE"
-  priority: 10
-  then:
-    confidence: 0.9
-    predicate: "postoperative_management"
-    subject: "patient"
-    value: "measure_calcium_and_pth_within_6_to_24_hours_and_monitor"
+- id: "axiom_surgical_cure_definition_6_months"
+  modality: "AXIOM"
+  priority: 28
+  intent: "monitor_postoperative_outcome"
   when:
     all:
-    - inRange: "early_postop"
-      param: "months_postop_normocalcemia"
-    none:
-    - op: "eq"
-      param: "expanding_cervical_hematoma"
-      value: true
-    - op: "eq"
-      param: "postop_hypocalcemia_symptoms"
-      value: true
-- evidence:
+    - param: "months_since_surgery"
+      op: "gte"
+      value: 6.0
+    - param: "postop_serum_calcium"
+      inRange: "normal"
+  then:
+    subject: "patient"
+    predicate: "surgical_cure_confirmed"
+    value: true
+    confidence: 1.0
+  evidence:
+    section: "Postoperative management and outcomes"
     quote: "For primary hyperparathyroidism (PHPT), cure rates, defined by normocalcemia\
       \ lasting at least six months, exceed 95% in initial operations at high-volume\
       \ centers (1, 64–66)."
-    section: "Postoperative management and outcomes"
     line: "46"
-  id: "confirm_biochemical_cure_at_6_months"
-  intent: "manage_postoperative_outcomes"
+- id: "constraint_cervical_hematoma_surgical_emergency"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "monitor_postoperative_outcome"
+  then:
+    subject: "patient"
+    predicate: "management_pathway"
+    value: "emergency_bedside_decompression_required"
+    confidence: 1.0
+  evidence:
+    section: "Postoperative management and outcomes"
+    quote: "While rare, a rapidly expanding cervical hematoma constitutes a surgical\
+      \ emergency requiring immediate bedside decompression and operative evacuation."
+    line: "44"
+- id: "inference_hbs_risk_elevated_alp"
   modality: "INFERENCE"
   priority: 20
-  then:
-    confidence: 1
-    predicate: "biochemical_cure_status"
-    subject: "patient"
-    value: "biochemical_cure_confirmed"
+  intent: "monitor_postoperative_outcome"
   when:
     all:
-    - inRange: "cured_duration"
-      param: "months_postop_normocalcemia"
-- evidence:
+    - param: "alkaline_phosphatase"
+      op: "gt"
+      value: 200.0
+  then:
+    subject: "patient"
+    predicate: "hungry_bone_risk_alert"
+    value: "elevated_hbs_risk_high_bone_turnover"
+    confidence: 0.9
+  evidence:
+    section: "Postoperative management and outcomes"
+    quote: "Several well-defined preoperative risk factors predispose patients to\
+      \ HBS, including severe and long-standing hyperparathyroidism, markedly elevated\
+      \ serum alkaline phosphatase reflecting high bone turnover, extensive preoperative\
+      \ skeletal disease and osteoporotic changes, concomitant vitamin D deficiency,\
+      \ and the presence of large parathyroid adenomas or multiglandular disease with\
+      \ substantial parathyroid hormone elevation (72, 73)."
+    line: "48"
+- id: "inference_hbs_risk_vitamin_d_deficiency"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "monitor_postoperative_outcome"
+  when:
+    all:
+    - param: "vitamin_d_25oh"
+      inRange: "deficient"
+  then:
+    subject: "patient"
+    predicate: "hungry_bone_risk_alert"
+    value: "elevated_hbs_risk_vitamin_d_deficiency"
+    confidence: 0.9
+  evidence:
+    section: "Postoperative management and outcomes"
+    quote: "Several well-defined preoperative risk factors predispose patients to\
+      \ HBS, including severe and long-standing hyperparathyroidism, markedly elevated\
+      \ serum alkaline phosphatase reflecting high bone turnover, extensive preoperative\
+      \ skeletal disease and osteoporotic changes, concomitant vitamin D deficiency,\
+      \ and the presence of large parathyroid adenomas or multiglandular disease with\
+      \ substantial parathyroid hormone elevation (72, 73)."
+    line: "48"
+- id: "inference_hbs_risk_multiglandular_disease"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "monitor_postoperative_outcome"
+  when:
+    all:
+    - param: "multiglandular_disease_suspected"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "hungry_bone_risk_alert"
+    value: "elevated_hbs_risk_multiglandular_disease"
+    confidence: 0.9
+  evidence:
+    section: "Postoperative management and outcomes"
+    quote: "Several well-defined preoperative risk factors predispose patients to\
+      \ HBS, including severe and long-standing hyperparathyroidism, markedly elevated\
+      \ serum alkaline phosphatase reflecting high bone turnover, extensive preoperative\
+      \ skeletal disease and osteoporotic changes, concomitant vitamin D deficiency,\
+      \ and the presence of large parathyroid adenomas or multiglandular disease with\
+      \ substantial parathyroid hormone elevation (72, 73)."
+    line: "48"
+- id: "inference_hbs_risk_osteoporosis"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "monitor_postoperative_outcome"
+  when:
+    all:
+    - param: "lowest_bmd_t_score"
+      inRange: "osteoporosis"
+  then:
+    subject: "patient"
+    predicate: "hungry_bone_risk_alert"
+    value: "elevated_hbs_risk_extensive_skeletal_disease"
+    confidence: 0.9
+  evidence:
+    section: "Postoperative management and outcomes"
+    quote: "Several well-defined preoperative risk factors predispose patients to\
+      \ HBS, including severe and long-standing hyperparathyroidism, markedly elevated\
+      \ serum alkaline phosphatase reflecting high bone turnover, extensive preoperative\
+      \ skeletal disease and osteoporotic changes, concomitant vitamin D deficiency,\
+      \ and the presence of large parathyroid adenomas or multiglandular disease with\
+      \ substantial parathyroid hormone elevation (72, 73)."
+    line: "48"
+- id: "reactive_hbs_biochemical_triad_detection"
+  modality: "REACTIVE"
+  priority: 22
+  intent: "monitor_postoperative_outcome"
+  when:
+    all:
+    - param: "postop_serum_calcium"
+      inRange: "hypocalcemic"
+    - param: "postop_pth_level"
+      inRange: "low"
+  then:
+    subject: "patient"
+    predicate: "hungry_bone_risk_alert"
+    value: "hbs_biochemically_active_hypocalcemia_suppressed_pth"
+    confidence: 0.9
+  evidence:
+    section: "Postoperative management and outcomes"
+    quote: "Biochemically, HBS extends beyond isolated postoperative hypocalcemia,\
+      \ and consistently presents with concurrent hypophosphatemia due to accelerated\
+      \ skeletal phosphate deposition, alongside variable hypomagnesemia and suppressed\
+      \ parathyroid hormone levels during the early postoperative period."
+    line: "48"
+- id: "decomposition_postop_symptom_monitoring"
+  modality: "DECOMPOSITION"
+  priority: 15
+  intent: "monitor_postoperative_outcome"
+  when:
+    all:
+    - param: "months_since_surgery"
+      op: "lte"
+      value: 1.0
+  then:
+    subject: "patient"
+    predicate: "end_organ_damage_finding"
+    value: "monitor_paresthesia_cramping_chvostek_trousseau"
+    confidence: 0.95
+  evidence:
+    section: "Postoperative management and outcomes"
+    quote: "Patients are monitored for symptoms of paresthesia, muscle cramping, or\
+      \ Chvostek's and Trousseau's signs (63)."
+    line: "44"
+- id: "inference_no_cure_yet_pre_cure_window"
+  modality: "INFERENCE"
+  priority: 10
+  intent: "monitor_postoperative_outcome"
+  when:
+    all:
+    - param: "months_since_surgery"
+      inRange: "pre_cure_window"
+    none:
+    - subject: "patient"
+      predicate: "surgical_cure_confirmed"
+  then:
+    subject: "patient"
+    predicate: "surgical_cure_confirmed"
+    value: false
+    confidence: 0.95
+  evidence:
+    section: "Postoperative management and outcomes"
     quote: "Serum calcium and PTH levels are typically measured within 6–24 hours\
       \ postoperatively to confirm early biochemical normalization, while cure is\
       \ usually defined at 6 months."
-    section: "Postoperative management and outcomes"
     line: "44"
-  id: "pending_biochemical_cure_under_6_months"
-  intent: "manage_postoperative_outcomes"
-  modality: "INFERENCE"
-  priority: 10
-  then:
-    confidence: 0.9
-    predicate: "biochemical_cure_status"
-    subject: "patient"
-    value: "early_normocalcemia_cure_pending_6_month_followup"
+- id: "reactive_recurrence_surveillance_post_cure"
+  modality: "REACTIVE"
+  priority: 22
+  intent: "monitor_postoperative_outcome"
   when:
     all:
-    - inRange: "early_postop"
-      param: "months_postop_normocalcemia"
+    - param: "months_since_surgery"
+      inRange: "cure_assessment_window"
+    - param: "postop_serum_calcium"
+      inRange: "hypercalcemic"
+  then:
+    subject: "patient"
+    predicate: "recurrence_surveillance_trigger"
+    value: "persistent_recurrent_hyperparathyroidism_detected"
+    confidence: 0.9
+  evidence:
+    section: "Postoperative management and outcomes"
+    quote: "For primary hyperparathyroidism (PHPT), cure rates, defined by normocalcemia\
+      \ lasting at least six months, exceed 95% in initial operations at high-volume\
+      \ centers (1, 64–66)."
+    line: "46"
+- id: "proc_postop_hypocalcemia_management_dag"
+  modality: "PROCEDURAL"
+  priority: 10
+  intent: "monitor_postoperative_outcome"
+  trigger:
+    all:
+    - subject: "patient"
+      predicate: "months_since_surgery"
+      inRange: "pre_cure_window"
+  steps:
+  - step: 1
+    id: "step_monitor_symptoms"
+    action: "Monitor patient for symptoms of paresthesia, muscle cramping, or Chvostek's\
+      \ and Trousseau's signs indicating hypocalcemia"
+    capability: "postoperative_outcome_tracker"
+    dependsOn: []
+    inputs:
+    - "postop_serum_calcium"
+    - "postop_pth_level"
+    outputs:
+    - "end_organ_damage_finding"
+    args:
+      monitoring_targets: "paresthesia,muscle_cramping,chvostek_sign,trousseau_sign"
+    outputMapping:
+      symptom_detected: "hypocalcemia_symptoms_present"
+    requiresApproval: false
+  - step: 2
+    id: "step_measure_biochemical"
+    action: "Measure serum calcium and PTH levels within 6–24 hours postoperatively\
+      \ to confirm early biochemical normalization"
+    capability: "postoperative_outcome_tracker"
+    dependsOn: []
+    inputs:
+    - "postop_serum_calcium"
+    - "postop_pth_level"
+    outputs:
+    - "surgical_cure_confirmed"
+    args:
+      measurement_window_hours_min: 6
+      measurement_window_hours_max: 24
+    outputMapping:
+      early_normalization: "early_biochemical_normalization_confirmed"
+    requiresApproval: false
+  - step: 3
+    id: "step_treat_hypocalcemia"
+    action: "If symptomatic or profound hypocalcemia detected, administer intravenous\
+      \ calcium gluconate followed by transition to high-dose oral calcium carbonate\
+      \ and active vitamin D"
+    capability: "medical_therapy_recommender"
+    dependsOn:
+    - "step_monitor_symptoms"
+    - "step_measure_biochemical"
+    inputs:
+    - "postop_serum_calcium"
+    outputs:
+    - "therapy_recommendation"
+    args:
+      first_line: "intravenous_calcium_gluconate"
+      transition: "high_dose_oral_calcium_carbonate_and_active_vitamin_D"
+    outputMapping:
+      treatment_initiated: "hypocalcemia_treatment_initiated"
+    requiresApproval: false
+  - step: 4
+    id: "step_assess_cure_6mo"
+    action: "Assess surgical cure defined as normocalcemia lasting at least six months\
+      \ postoperatively"
+    capability: "postoperative_outcome_tracker"
+    dependsOn:
+    - "step_measure_biochemical"
+    inputs:
+    - "postop_serum_calcium"
+    - "months_since_surgery"
+    outputs:
+    - "surgical_cure_confirmed"
+    args:
+      cure_threshold_months: 6
+      cure_definition: "normocalcemia_persisting_at_least_6_months"
+    outputMapping:
+      cure_status: "surgical_cure_confirmed"
+    requiresApproval: false
+  evidence:
+    section: "Postoperative management and outcomes"
+    quote: "Patients are monitored for symptoms of paresthesia, muscle cramping, or\
+      \ Chvostek's and Trousseau's signs (63). Symptomatic or profound hypocalcemia\
+      \ is managed with intravenous calcium gluconate, followed by a transition to\
+      \ high-dose oral calcium carbonate and active vitamin D. Serum calcium and PTH\
+      \ levels are typically measured within 6–24 hours postoperatively to confirm\
+      \ early biochemical normalization, while cure is usually defined at 6 months."
+    line: "44"
+- id: "proc_hbs_risk_stratification_workflow"
+  modality: "PROCEDURAL"
+  priority: 10
+  intent: "monitor_postoperative_outcome"
+  trigger:
+    all:
+    - subject: "patient"
+      predicate: "months_since_surgery"
+      inRange: "pre_cure_window"
+  steps:
+  - step: 1
+    id: "step_identify_hbs_risk_factors"
+    action: "Identify preoperative risk factors predisposing to hungry bone syndrome\
+      \ including elevated alkaline phosphatase, extensive skeletal disease/osteoporosis,\
+      \ vitamin D deficiency, large adenomas, or multiglandular disease with substantial\
+      \ PTH elevation"
+    capability: "postoperative_outcome_tracker"
+    dependsOn: []
+    inputs:
+    - "alkaline_phosphatase"
+    - "lowest_bmd_t_score"
+    - "vitamin_d_25oh"
+    - "multiglandular_disease_suspected"
+    outputs:
+    - "hungry_bone_risk_alert"
+    args:
+      risk_factor_panel: "elevated_ALP,extensive_skeletal_disease,vitamin_D_deficiency,large_adenoma,multiglandular_disease"
+    outputMapping:
+      hbs_risk_level: "hbs_preoperative_risk_stratified"
+    requiresApproval: false
+  - step: 2
+    id: "step_detect_hbs_biochemistry"
+    action: "Detect HBS biochemically by identifying concurrent hypocalcemia, hypophosphatemia,\
+      \ variable hypomagnesemia, and suppressed PTH levels during early postoperative\
+      \ period"
+    capability: "postoperative_outcome_tracker"
+    dependsOn:
+    - "step_identify_hbs_risk_factors"
+    inputs:
+    - "postop_serum_calcium"
+    - "postop_pth_level"
+    - "phosphate"
+    outputs:
+    - "hungry_bone_risk_alert"
+    args:
+      biochemical_triad: "hypocalcemia,hypophosphatemia,suppressed_PTH"
+      additional_marker: "variable_hypomagnesemia"
+    outputMapping:
+      hbs_biochemically_active: "hbs_biochemically_confirmed"
+    requiresApproval: false
+  - step: 3
+    id: "step_targeted_supplementation"
+    action: "Initiate targeted postoperative monitoring and timely calcium and vitamin\
+      \ D supplementation to prevent symptomatic hypocalcemia in patients identified\
+      \ as HBS risk"
+    capability: "medical_therapy_recommender"
+    dependsOn:
+    - "step_identify_hbs_risk_factors"
+    - "step_detect_hbs_biochemistry"
+    inputs:
+    - "postop_serum_calcium"
+    - "postop_pth_level"
+    outputs:
+    - "therapy_recommendation"
+    args:
+      intervention: "calcium_and_vitamin_D_supplementation"
+      rationale: "prevent_symptomatic_hypocalcemia_optimize_perioperative_management"
+    outputMapping:
+      supplementation_initiated: "hbs_targeted_supplementation_active"
+    requiresApproval: false
+  evidence:
+    section: "Postoperative management and outcomes"
+    quote: "Several well-defined preoperative risk factors predispose patients to\
+      \ HBS, including severe and long-standing hyperparathyroidism, markedly elevated\
+      \ serum alkaline phosphatase reflecting high bone turnover, extensive preoperative\
+      \ skeletal disease and osteoporotic changes, concomitant vitamin D deficiency,\
+      \ and the presence of large parathyroid adenomas or multiglandular disease with\
+      \ substantial parathyroid hormone elevation (72, 73). Recognition of these preoperative\
+      \ risk factors and the full biochemical spectrum of HBS enables early risk stratification,\
+      \ targeted postoperative monitoring, and timely calcium and vitamin D supplementation,\
+      \ which are essential to prevent symptomatic hypocalcemia and optimize perioperative\
+      \ patient management."
+    line: "48"
+- id: "inference_remote_access_longer_op_time_caution"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "select_surgical_approach"
+  when:
+    all:
+    - param: "cosmetic_priority"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "surgical_approach_recommendation"
+    value: "endoscopic_parathyroidectomy_with_expertise_caveat"
+    confidence: 0.75
+  evidence:
+    section: "Discussion and future directions"
+    quote: "Furthermore, while remote-access techniques offer superior cosmesis, their\
+      \ broader adoption is tempered by longer operative times, steep learning curves,\
+      \ and procedure-specific complication profiles that necessitate rigorous cost-benefit\
+      \ analysis and surgeon training."
+    line: "51"
+- id: "inference_multiglandular_preop_identification_imperfect"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "select_surgical_approach"
+  when:
+    all:
+    - param: "imaging_localization"
+      op: "eq"
+      value: "single_focal_lesion"
+    none:
+    - param: "multiglandular_disease_suspected"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "surgical_approach_recommendation"
+    value: "mip_with_iothp_confirmation_required"
+    confidence: 0.8
+  evidence:
+    section: "Discussion and future directions"
+    quote: "Accurate identification of multiglandular disease preoperatively remains\
+      \ imperfect, and the management of normocalcemic primary hyperparathyroidism\
+      \ continues to spark debate regarding its natural history and optimal intervention\
+      \ timing."
+    line: "51"
+- id: "inference_shpt_surgical_role_redefined_by_calcimimetics"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "evaluate_surgical_indication"
+  when:
+    all:
+    - param: "ckd_status"
+      op: "eq"
+      value: "ckd_dialysis"
+  then:
+    subject: "patient"
+    predicate: "management_pathway"
+    value: "surgical_timing_reassessed_against_pharmacotherapy"
+    confidence: 0.75
+  evidence:
+    section: "Discussion and future directions"
+    quote: "The discussion also extends to secondary hyperparathyroidism, where the\
+      \ role of surgery is being continually redefined against advances in pharmacotherapy\
+      \ with calcimimetics, demanding clearer guidelines on the timing of surgical\
+      \ referral."
+    line: "51"
+- id: "inference_nphpt_natural_history_debated"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "evaluate_surgical_indication"
+  when:
+    all:
+    - param: "serum_calcium"
+      inRange: "normal"
+    - param: "pth_level"
+      inRange: "elevated"
+    none:
+    - param: "vitamin_d_25oh"
+      inRange: "deficient"
+    - param: "concomitant_medications"
+      op: "ne"
+      value: "none_relevant"
+    - param: "cccr"
+      inRange: "low_fhh_pattern"
+  then:
+    subject: "patient"
+    predicate: "management_pathway"
+    value: "nphpt_surgical_timing_uncertain_monitor"
+    confidence: 0.75
+  evidence:
+    quote: "Accurate identification of multiglandular disease preoperatively remains\
+      \ imperfect, and the management of normocalcemic primary hyperparathyroidism\
+      \ continues to spark debate regarding its natural history and optimal intervention\
+      \ timing."
+    section: "Discussion and future directions"
+    line: "51"
+- id: "normative_fhh_excluded_phpt_pathway_open"
+  modality: "NORMATIVE"
+  priority: 16
+  intent: "exclude_differential_mimics"
+  when:
+    all:
+    - param: "cccr"
+      inRange: "normal_or_elevated_phpt_pattern"
+    - param: "serum_calcium"
+      inRange: "hypercalcemic"
+    - param: "pth_level"
+      inRange: "elevated"
+  then:
+    subject: "patient"
+    predicate: "clinical_exclusion_alert"
+    value: "fhh_excluded_phpt_pathway_open"
+    confidence: 0.95
+  evidence:
+    quote: "Crucially, the differential diagnosis must exclude familial hypocalciuric\
+      \ hypercalcemia (FHH), a benign condition mimicking PHPT. This is achieved by\
+      \ calcium/creatinine clearance ratio (CCCR), which is typically low in FHH but\
+      \ normal or elevated in PHPT."
+    section: "Clinical manifestations and diagnostic approach"
+    line: "16"

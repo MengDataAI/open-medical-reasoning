@@ -6,7 +6,7 @@
 # Source Copyright: Copyright © 2026 Wang and Yu.
 # Source Attribution: Zhiyuan Wang, Xianqiang Yu. Hyperparathyroidism: current concepts in diagnosis and surgical treatment. Frontiers in Endocrinology (2026). DOI: 10.3389/fendo.2026.1809252. License: CC-BY-4.0
 # Modifications: Adapted and symbolized into structured YPipe KnowledgeModule artifacts from the upstream source (see ./NOTICE).
-# Extraction Model: internal unverified (provider: Test extrraction, extractor: v2.0.0)
+# Extraction Model: qwen4-35b-a3b (provider: alibaba-cloud, visionModel: gemini-4-neon-medium, extractor: v2.0.0)
 # License Details: Module: ./LICENSE, ./NOTICE, ./hyperparathyroidism-diagnosis-surgical-treatment-7bac5e07c4.provenance.ypipe, ./README.md, ./structureddetails.md | Repo root: ../LICENSE, ../NOTICE, ../LICENSES/CC-BY-4.0.txt
 # Acquisition Sources: https://pubmed.ncbi.nlm.nih.gov/42434307/ , https://pmc.ncbi.nlm.nih.gov/articles/PMC13350269/ , https://openalex.org/W7166190872 , https://www.frontiersin.org/journals/endocrinology/articles/10.3389/fendo.2026.1809252/pdf
 # yaml-language-server: $schema=https://ypipe.com/schema/knowledgemodule/knowledgemodule.schema.json
@@ -23,125 +23,48 @@ metadata:
 spec:
   schemaVersion: 2
   knowledgeModuleId: "0ac043ca-f5c4-4ada-bac9-7cf2da3089cf"
-  documentType: "practice_guideline"
+  documentType: "research_article"
   primarySubject: "patient"
-  label: "Hyperparathyroidism: Diagnosis, Surgical Indications, and Operative Management"
-  description: "Comprehensive clinical and surgical framework for diagnosing and managing\
-    \ primary, normocalcemic primary, secondary, and tertiary hyperparathyroidism.\
-    \ Covers biochemical differentiation (including familial hypocalciuric hypercalcemia\
-    \ exclusion via CCCR), objective surgical indications for asymptomatic PHPT and\
-    \ post-transplant THPT, preoperative localization (ultrasound, 99mTc-sestamibi\
-    \ SPECT/CT, fluorocholine PET/CT), minimally invasive versus bilateral neck exploration\
-    \ with intraoperative PTH monitoring, and postoperative complication management\
-    \ including hungry bone syndrome."
-  metaDescription: "Evidence-based hyperparathyroidism diagnosis, surgical criteria\
-    \ (Ca >1.0 mg/dL, eGFR <60, T-score <=-2.5, age <50), IOPTH >=50% drop, and postop\
-    \ management."
-  summary: "This module encodes the contemporary diagnostic and surgical management\
-    \ framework for primary, normocalcemic, secondary, and tertiary hyperparathyroidism.\
-    \ Deterministic rules evaluate biochemical subtype differentiation (including\
-    \ FHH exclusion via CCCR), objective surgical thresholds (calcium > 1.0 mg/dL\
-    \ above ULN, eGFR < 60 mL/min, T-score <= -2.5, age < 50, >= 1 year post-transplant\
-    \ THPT), localization-guided selection between MIP and BNE with >= 50% 10-minute\
-    \ IOPTH confirmation, and postoperative management of hypocalcemia, hungry bone\
-    \ syndrome, and cervical hematoma."
+  label: "Hyperparathyroidism: Current Concepts in Diagnosis and Surgical Treatment"
+  description: "Comprehensive review of hyperparathyroidism diagnosis and surgical\
+    \ management, delineating biochemical diagnostic criteria for primary, secondary,\
+    \ and tertiary HPT including mandatory exclusion of familial hypocalciuric hypercalcemia\
+    \ and vitamin D deficiency. Surgical indications are defined by serum calcium\
+    \ elevation >1.0 mg/dL above normal, eGFR <60 mL/min, BMD T-score ≤ -2.5, vertebral\
+    \ fragility fracture, or age <50 years. Intraoperative PTH monitoring with ≥50%\
+    \ drop at 10 minutes confirms successful resection. Cure is defined as normocalcemia\
+    \ persisting ≥6 months postoperatively."
+  metaDescription: "Review of HPT diagnosis and surgery: biochemical criteria for\
+    \ PHPT/SHPT/THPT, surgical thresholds (Ca >1 mg/dL above ULN, eGFR <60, T-score\
+    \ ≤ -2.5), IOPTH ≥50% drop, cure at 6 months."
+  summary: "This review synthesizes current evidence on hyperparathyroidism diagnosis\
+    \ and surgical management, defining biochemical diagnostic criteria for primary,\
+    \ secondary, and tertiary forms alongside mandatory differential exclusions including\
+    \ familial hypocalciuric hypercalcemia and vitamin D deficiency. Surgical indications\
+    \ for asymptomatic PHPT require serum calcium >1.0 mg/dL above normal, eGFR <60\
+    \ mL/min, BMD T-score ≤ -2.5, vertebral fragility fracture, or age <50; intraoperative\
+    \ PTH monitoring with ≥50% drop at 10 minutes predicts operative success, and\
+    \ cure is defined as normocalcemia lasting ≥6 months."
   domain: "medicine"
   areas:
   - "endocrinology/hyperparathyroidism"
-  - "surgery/endocrine-surgery"
-  - "nephrology/mineral-metabolism"
   keywords:
   - "hyperparathyroidism"
-  - "primary hyperparathyroidism"
-  - "normocalcemic primary hyperparathyroidism"
+  - "parathyroidectomy"
+  - "parathyroid hormone"
+  - "hypercalcemia"
+  - "intraoperative PTH monitoring"
+  - "minimally invasive parathyroidectomy"
   - "secondary hyperparathyroidism"
   - "tertiary hyperparathyroidism"
-  - "familial hypocalciuric hypercalcemia"
-  - "parathyroidectomy"
-  - "minimally invasive parathyroidectomy"
-  - "bilateral neck exploration"
-  - "intraoperative PTH monitoring"
-  - "fluorocholine PET/CT"
+  - "normocalcemic primary hyperparathyroidism"
   - "hungry bone syndrome"
+  - "calcimimetics"
+  - "bilateral neck exploration"
   grounding:
     schemaOrgTypes:
-    - "https://schema.org/MedicalGuideline"
     - "https://schema.org/MedicalScholarlyArticle"
-  diagnoses:
-  - id: "primary_hyperparathyroidism"
-    label: "Primary Hyperparathyroidism (PHPT)"
-    role: "primary"
-    criteriaSummary: "Persistent hypercalcemia confirmed on at least 2 separate measurements\
-      \ with inappropriately elevated or non-suppressed serum PTH, normal or elevated\
-      \ calcium/creatinine clearance ratio (CCCR), and absence of chronic secondary\
-      \ parathyroid stimulation."
-    keyParameters:
-    - "serum_calcium_status"
-    - "hypercalcemia_measurement_count"
-    - "serum_pth_status"
-    - "cccr_status"
-    - "prior_ckd_or_kidney_transplant"
-  - id: "normocalcemic_primary_hyperparathyroidism"
-    label: "Normocalcemic Primary Hyperparathyroidism (NPHPT)"
-    role: "subtype"
-    criteriaSummary: "Persistently elevated serum PTH with consistently normal serum\
-      \ calcium after excluding and correcting secondary causes such as vitamin D\
-      \ deficiency, chronic kidney disease, malabsorption, or medications."
-    keyParameters:
-    - "serum_calcium_status"
-    - "serum_pth_status"
-    - "secondary_hpt_cause_present"
-    - "vitamin_d_deficiency_corrected"
-  - id: "secondary_hyperparathyroidism"
-    label: "Secondary Hyperparathyroidism (SHPT)"
-    role: "subtype"
-    criteriaSummary: "Compensatory elevated serum PTH in the setting of low or normal\
-      \ serum calcium secondary to chronic kidney disease, hyperphosphatemia, vitamin\
-      \ D deficiency, or malabsorption syndromes."
-    keyParameters:
-    - "serum_calcium_status"
-    - "serum_pth_status"
-    - "secondary_hpt_cause_present"
-  - id: "tertiary_hyperparathyroidism"
-    label: "Tertiary Hyperparathyroidism (THPT)"
-    role: "subtype"
-    criteriaSummary: "Autonomous PTH overproduction with persistent hypercalcemia\
-      \ and elevated or non-suppressed PTH evolving from long-standing SHPT in patients\
-      \ with chronic kidney disease, end-stage renal disease, or prior kidney transplantation."
-    keyParameters:
-    - "serum_calcium_status"
-    - "serum_pth_status"
-    - "prior_ckd_or_kidney_transplant"
-    - "months_post_kidney_transplant"
-  - id: "familial_hypocalciuric_hypercalcemia"
-    label: "Familial Hypocalciuric Hypercalcemia (FHH)"
-    role: "differential_exclusion"
-    criteriaSummary: "Benign condition mimicking PHPT with hypercalcemia and inappropriately\
-      \ elevated or non-suppressed PTH, differentiated by a low calcium/creatinine\
-      \ clearance ratio (CCCR)."
-    keyParameters:
-    - "serum_calcium_status"
-    - "serum_pth_status"
-    - "cccr_status"
-  - id: "hungry_bone_syndrome"
-    label: "Hungry Bone Syndrome (HBS)"
-    role: "complication"
-    criteriaSummary: "Transient, potentially severe postoperative metabolic complication\
-      \ after parathyroidectomy characterized by hypocalcemia with concurrent hypophosphatemia\
-      \ (and variable hypomagnesemia and suppressed PTH) caused by rapid skeletal\
-      \ remineralization."
-    keyParameters:
-    - "postop_hypocalcemia_symptoms"
-    - "postop_hypophosphatemia"
-    - "hbs_risk_factors_present"
-  - id: "postoperative_cervical_hematoma"
-    label: "Postoperative Cervical Hematoma"
-    role: "complication"
-    criteriaSummary: "Rare, rapidly expanding postoperative cervical hematoma constituting\
-      \ a surgical emergency requiring immediate bedside decompression and operative\
-      \ evacuation."
-    keyParameters:
-    - "expanding_cervical_hematoma"
+    - "https://schema.org/MedicalStudy"
   triples_file: "hyperparathyroidism-diagnosis-surgical-treatment-7bac5e07c4.triples.ypipe"
   rules_file: "hyperparathyroidism-diagnosis-surgical-treatment-7bac5e07c4.rules.ypipe"
   applicability:
@@ -150,10 +73,8 @@ spec:
     supersededBy: ""
     effectiveFrom: "2026-01-01"
     softwareVersions: []
-    populationScope: "Patients with suspected or confirmed primary, normocalcemic\
-      \ primary, secondary, or tertiary hyperparathyroidism undergoing diagnostic\
-      \ classification, surgical indication assessment, operative planning, or postoperative\
-      \ management."
+    populationScope: "Adults with primary, secondary, or tertiary hyperparathyroidism\
+      \ undergoing diagnostic evaluation or surgical planning"
   citation:
     studyId: "pmid:42434307"
     pmid: "42434307"
@@ -192,769 +113,938 @@ spec:
       pmcid: "PMC13350269"
       openAlexWorkId: "W7166190872"
       url: "https://pubmed.ncbi.nlm.nih.gov/42434307"
-      bibKey: "hyperparathyroidism current concepts in diagnosis and surgical treatment|zhiyuan\
-        \ wang|2026"
   sub_intents:
-  - name: "diagnose_hpt_subtype"
-    description: "Classify primary, normocalcemic primary, secondary, or tertiary\
-      \ hyperparathyroidism and exclude familial hypocalciuric hypercalcemia based\
-      \ on serum calcium, PTH, CCCR, and clinical history."
+  - name: "exclude_differential_mimics"
+    description: "Screens for and excludes familial hypocalciuric hypercalcemia (FHH),\
+      \ vitamin D deficiency, drug-induced hyperparathyroidism, and secondary causes\
+      \ before confirming primary HPT diagnosis."
     specializationOf: "reasoning_assess"
     keywords:
-    - "diagnosis"
-    - "PHPT"
-    - "NPHPT"
-    - "SHPT"
-    - "THPT"
+    - "differential diagnosis"
+    - "exclusion"
     - "FHH"
-    - "CCCR"
+    - "washout"
     requiredParameters:
-    - "serum_calcium_status"
-    - "serum_pth_status"
+    - "serum_calcium"
+    - "pth_level"
     optionalParameters:
-    - "hypercalcemia_measurement_count"
-    - "cccr_status"
-    - "secondary_hpt_cause_present"
-    - "prior_ckd_or_kidney_transplant"
-    - "vitamin_d_deficiency_corrected"
-  - name: "assess_surgical_indication"
-    description: "Evaluate indications for parathyroidectomy versus conservative medical\
-      \ therapy across symptomatic/asymptomatic PHPT, NPHPT, SHPT, and post-transplant\
-      \ THPT."
+    - "cccr"
+    - "vitamin_d_25oh"
+    - "concomitant_medications"
+  - name: "classify_hpt_subtype"
+    description: "Biochemically classifies hyperparathyroidism into primary (PHPT),\
+      \ secondary (SHPT), tertiary (THPT), or normocalcemic primary (NPHPT) based\
+      \ on serum calcium, PTH, renal function, and clinical context."
     specializationOf: "reasoning_assess"
+    keywords:
+    - "classification"
+    - "subtype"
+    - "biochemical profile"
+    requiredParameters:
+    - "serum_calcium"
+    - "pth_level"
+    optionalParameters:
+    - "egfr"
+    - "phosphate"
+    - "vitamin_d_25oh"
+    - "ckd_status"
+    - "post_transplant_duration_years"
+    - "urinary_calcium_24h"
+  - name: "assess_end_organ_damage"
+    description: "Quantifies skeletal, renal, and other end-organ involvement through\
+      \ BMD T-score, eGFR, fracture history, nephrolithiasis, and cardiovascular markers\
+      \ to establish disease severity."
+    specializationOf: "reasoning_assess"
+    keywords:
+    - "end-organ damage"
+    - "bone mineral density"
+    - "renal function"
+    - "fracture"
+    requiredParameters:
+    - "lowest_bmd_t_score"
+    - "egfr"
+    optionalParameters:
+    - "vertebral_fracture_present"
+    - "nephrolithiasis_present"
+    - "nephrocalcinosis_present"
+    - "alkaline_phosphatase"
+  - name: "evaluate_surgical_indication"
+    description: "Routes patients to surgical versus conservative management based\
+      \ on symptom status, biochemical thresholds, end-organ damage, and HPT subtype-specific\
+      \ criteria."
+    specializationOf: "action_directive"
     keywords:
     - "surgical indication"
     - "parathyroidectomy"
-    - "asymptomatic PHPT"
-    - "calcimimetics"
-    - "T-score"
-    - "eGFR"
+    - "management routing"
+    triggerConditions:
+      management_pathway: "surgical"
     requiredParameters:
-    - "hpt_classification"
-    optionalParameters:
-    - "symptomatic_hpt"
-    - "serum_calcium_above_uln"
+    - "serum_calcium"
+    - "pth_level"
     - "egfr"
-    - "bmd_t_score"
-    - "vertebral_fragility_fracture"
+    - "lowest_bmd_t_score"
     - "patient_age"
-    - "refractory_to_medical_therapy"
-    - "months_post_kidney_transplant"
-    - "thpt_clinical_or_metabolic_features"
-    - "surgical_candidate"
-  - name: "select_surgical_approach_and_iopth"
-    description: "Select preoperative localization imaging escalation (fluorocholine\
-      \ PET/CT), operative approach (MIP focused, endoscopic, radio-guided, or BNE),\
-      \ and interpret 10-minute IOPTH monitoring."
-    specializationOf: "procedural_recipe"
-    keywords:
-    - "MIP"
-    - "BNE"
-    - "IOPTH"
-    - "fluorocholine PET/CT"
-    - "TOEPVA"
-    - "radio-guided"
-    requiredParameters:
-    - "preop_localization_status"
     optionalParameters:
+    - "symptomatic_status"
+    - "vertebral_fracture_present"
+    - "nephrolithiasis_present"
+    - "imaging_localization"
+    - "iothp_drop_percent"
+    - "post_transplant_duration_years"
+  - name: "select_surgical_approach"
+    description: "Selects between minimally invasive parathyroidectomy (MIP), bilateral\
+      \ neck exploration (BNE), focused parathyroidectomy, endoscopic approaches,\
+      \ or radio-guided parathyroidectomy based on localization concordance, disease\
+      \ complexity, and cosmetic considerations."
+    specializationOf: "action_directive"
+    keywords:
+    - "surgical technique"
+    - "minimally invasive"
+    - "bilateral neck exploration"
+    - "endoscopic"
+    triggerConditions:
+      management_pathway: "surgical"
+    requiredParameters:
+    - "imaging_localization"
+    optionalParameters:
+    - "multiglandular_disease_suspected"
+    - "reoperative_neck"
+    - "familial_hpt_syndrome"
     - "cosmetic_priority"
-    - "iopth_baseline"
-    - "iopth_10min"
-    - "iopth_drop_percent"
-    - "iopth_10min_normalized"
-  - name: "manage_postoperative_outcomes"
-    description: "Manage immediate postoperative complications (cervical hematoma,\
-      \ symptomatic hypocalcemia, hungry bone syndrome) and evaluate 6-month biochemical\
-      \ cure."
-    specializationOf: "procedural_recipe"
+  - name: "select_medical_management"
+    description: "Recommends pharmacotherapy including calcimimetics, calcium carbonate,\
+      \ and active vitamin D for patients who are ineligible for, decline, or do not\
+      \ meet criteria for surgery."
+    specializationOf: "action_directive"
+    keywords:
+    - "pharmacotherapy"
+    - "calcimimetic"
+    - "medical management"
+    - "conservative"
+    triggerConditions:
+      management_pathway: "medical_management"
+    requiredParameters:
+    - "serum_calcium"
+    - "pth_level"
+    optionalParameters:
+    - "phosphate"
+    - "vitamin_d_25oh"
+    - "egfr"
+    - "surgery_declined_or_contraindicated"
+  - name: "monitor_postoperative_outcome"
+    description: "Defines postoperative cure at 6 months, monitors for hypocalcemia\
+      \ and hungry bone syndrome, and triggers recurrence surveillance based on calcium\
+      \ and PTH trajectories."
+    specializationOf: "reasoning_assess"
     keywords:
     - "postoperative"
-    - "hypocalcemia"
+    - "cure"
+    - "recurrence"
     - "hungry bone syndrome"
-    - "cervical hematoma"
-    - "biochemical cure"
-    requiredParameters: []
+    - "hypocalcemia"
+    requiredParameters:
+    - "postop_serum_calcium"
+    - "postop_pth_level"
+    - "months_since_surgery"
     optionalParameters:
-    - "expanding_cervical_hematoma"
-    - "postop_hypocalcemia_symptoms"
-    - "postop_hypophosphatemia"
-    - "hbs_risk_factors_present"
-    - "months_postop_normocalcemia"
+    - "alkaline_phosphatase"
+    - "concomitant_medications"
+    - "creatinine"
+  requiredCapabilities:
+  - capability: "biochemical_classification_engine"
+    description: "Applies sequential biochemical logic to classify HPT subtype: confirms\
+      \ persistent hypercalcemia on ≥2 measurements, evaluates PTH appropriateness,\
+      \ distinguishes PHPT (high Ca + high PTH), SHPT (low/normal Ca + high PTH +\
+      \ CKD context), THPT (autonomous PTH >1 year post-transplant), and NPHPT (normal\
+      \ Ca + high PTH after excluding secondary causes). The CCCR formula (urine_calium\
+      \ × serum_creatinine) / (serum_calcium × urine_creatinine) is computed from\
+      \ declared sub-parameters for FHH exclusion during classification."
+  - capability: "differential_exclusion_screen"
+    description: "Screens for FHH via low CCCR, identifies uncorrected vitamin D deficiency,\
+      \ flags confounding medications (thiazides, lithium), and excludes non-parathyroid\
+      \ hypercalcemia causes before allowing primary HPT diagnosis."
+  - capability: "end_organ_damage_assessor"
+    description: "Quantifies skeletal involvement (T-score ≤ -2.5, fragility fracture),\
+      \ renal impairment (eGFR <60 mL/min, nephrolithiasis, nephrocalcinosis), and\
+      \ bone turnover risk (alkaline phosphatase) to establish disease severity and\
+      \ surgical urgency."
+  - capability: "surgical_indication_router"
+    description: "Evaluates all guideline-defined surgical criteria for PHPT (symptomatic\
+      \ → surgery; asymptomatic → Ca >1 mg/dL above ULN, eGFR <60, T-score ≤ -2.5,\
+      \ vertebral fracture, age <50), SHPT (refractory to medical therapy, calciphylaxis,\
+      \ severe bone pain), and THPT (autonomous PTH >1 year post-transplant with symptoms)\
+      \ to route to surgical or medical management."
+  - capability: "surgical_technique_selector"
+    description: "Selects optimal operative approach: MIP/focused parathyroidectomy\
+      \ for sporadic single-adenoma PHPT with concordant imaging; BNE for multiglandular\
+      \ disease, negative/discordant imaging, familial syndromes, or reoperative necks;\
+      \ endoscopic approaches when cosmetic priority is paramount."
+  - capability: "iothp_monitoring_evaluator"
+    description: "Evaluates intraoperative PTH drop at 10 minutes post-excision against\
+      \ the ≥50% threshold from baseline to confirm or refute complete resection of\
+      \ hyperfunctioning parathyroid tissue."
+  - capability: "postoperative_outcome_tracker"
+    description: "Tracks postoperative calcium and PTH trajectories to confirm cure\
+      \ (normocalcemia ≥6 months), detect persistent/recurrent disease, and stratify\
+      \ hungry bone syndrome risk based on preoperative alkaline phosphatase, BMD,\
+      \ and adenoma characteristics."
+  - capability: "medical_therapy_recommender"
+    description: "Recommends pharmacotherapy for non-surgical candidates including\
+      \ calcimimetics to suppress PTH and correct hypercalcemia, calcium carbonate\
+      \ supplementation, and active vitamin D replacement, tailored to renal function\
+      \ and biochemical severity."
   parameters:
-    serum_calcium_status:
-      type: "string"
-      description: "Qualitative status of serum calcium concentration (low, normal,\
-        \ or elevated above the upper limit of normal)."
-      grounding:
-        schemaOrg: "https://schema.org/PropertyValue"
-      synonyms:
-      - "calcium status"
-      - "calcemia"
-      multiValued: false
-      enum:
-        low:
-          description: "Serum calcium below the reference range (hypocalcemia)."
-          synonyms:
-          - "hypocalcemia"
-          - "hypocalcemic"
-        normal:
-          description: "Serum calcium consistently within the normal reference range\
-            \ (normocalcemia)."
-          synonyms:
-          - "normocalcemia"
-          - "normocalcemic"
-        elevated:
-          description: "Serum calcium above the normal reference range (hypercalcemia)."
-          synonyms:
-          - "hypercalcemia"
-          - "persistent hypercalcemia"
-          - "confirmed hypercalcemia"
-          - "elevated serum calcium"
-          - "hypercalcemic"
-          - "high calcium"
-    hypercalcemia_measurement_count:
-      type: "number"
-      unit: "measurements"
-      description: "Number of separate laboratory measurements confirming elevated\
-        \ serum calcium (at least 2 required for persistent hypercalcemia)."
-      grounding:
-        schemaOrg: "https://schema.org/MedicalTest"
-      synonyms:
-      - "hypercalcemia readings"
-      - "elevated calcium measurements"
-      - "hypercalcemia measurements"
-      - "separate measurements"
-      - "persistent hypercalcemia on"
-      - "confirmed on"
-      - "hypercalcemia on"
-      multiValued: false
-      rangeArchetype: "quantitative_boundary"
-      dimension: "count"
-      ranges:
-        unconfirmed:
-        - 0.0
-        - 2.0
-        persistent:
-        - 2.0
-        - 100.0
-    serum_pth_status:
-      type: "string"
-      description: "Qualitative status of serum intact parathyroid hormone (PTH) level."
-      grounding:
-        schemaOrg: "https://schema.org/PropertyValue"
-      synonyms:
-      - "PTH status"
-      - "intact PTH status"
-      multiValued: false
-      enum:
-        suppressed:
-          description: "Serum PTH suppressed below the reference range."
-          synonyms:
-          - "low PTH"
-        normal:
-          description: "Serum PTH within the normal reference range in a normocalcemic\
-            \ patient."
-          synonyms:
-          - "normal PTH"
-        non_suppressed:
-          description: "Serum PTH inappropriately within the normal range (unsuppressed)\
-            \ despite concurrent hypercalcemia."
-          synonyms:
-          - "unsuppressed PTH"
-          - "non-suppressed PTH"
-          - "inappropriately non-suppressed PTH"
-          - "inappropriately normal PTH"
-        elevated:
-          description: "Serum PTH elevated above the upper limit of normal."
-          synonyms:
-          - "high PTH"
-          - "elevated PTH"
-          - "persistently elevated PTH"
-          - "markedly elevated PTH"
-          - "elevated intact PTH"
-    cccr_status:
-      type: "string"
-      description: "Calcium/creatinine clearance ratio (CCCR) status used to differentiate\
-        \ familial hypocalciuric hypercalcemia (low) from primary hyperparathyroidism\
-        \ (normal or elevated)."
-      grounding:
-        schemaOrg: "https://schema.org/PropertyValue"
-      synonyms:
-      - "calcium creatinine clearance ratio"
-      - "CCCR"
-      multiValued: false
-      enum:
-        low:
-          description: "Low calcium/creatinine clearance ratio characteristic of familial\
-            \ hypocalciuric hypercalcemia (FHH)."
-          synonyms:
-          - "hypocalciuric"
-          - "low CCCR"
-        normal_or_elevated:
-          description: "Normal or elevated calcium/creatinine clearance ratio consistent\
-            \ with primary hyperparathyroidism."
-          synonyms:
-          - "normal CCCR"
-          - "elevated CCCR"
-          - "normal/elevated CCCR"
-          - "normal or elevated CCCR"
-    secondary_hpt_cause_present:
-      type: "boolean"
-      description: "Whether an underlying secondary cause of PTH elevation is present\
-        \ (chronic kidney disease, vitamin D deficiency, hyperphosphatemia, malabsorption,\
-        \ or interfering medications)."
-      grounding:
-        schemaOrg: "https://schema.org/PropertyValue"
-      synonyms:
-      - "secondary cause of hyperparathyroidism"
-      - "secondary causes of hyperparathyroidism"
-      - "secondary causes"
-      - "chronic hypocalcemic trigger"
-      - "chronic kidney disease"
-      - "CKD"
-      - "vitamin D deficiency"
-      - "hyperphosphatemia"
-      - "malabsorption"
-      - "interfering medications"
-      multiValued: false
-    prior_ckd_or_kidney_transplant:
-      type: "boolean"
-      description: "Whether the patient has a prolonged history of chronic kidney\
-        \ disease, end-stage renal disease, long-standing SHPT, or prior kidney transplantation."
-      grounding:
-        schemaOrg: "https://schema.org/PropertyValue"
-      synonyms:
-      - "history of CKD"
-      - "chronic kidney disease"
-      - "end-stage renal disease"
-      - "ESRD history"
-      - "long-standing SHPT"
-      - "kidney transplant history"
-      - "kidney transplantation"
-      - "after successful kidney transplantation"
-      - "post-kidney transplantation"
-      multiValued: false
-    vitamin_d_deficiency_corrected:
-      type: "boolean"
-      description: "Whether vitamin D deficiency has been excluded or corrected before\
-        \ confirming normocalcemic primary hyperparathyroidism."
-      grounding:
-        schemaOrg: "https://schema.org/PropertyValue"
-      synonyms:
-      - "25-hydroxyvitamin D replete"
-      - "vitamin D replete"
-      - "vitamin D corrected"
-      - "vitamin D deficiency corrected"
-      - "correcting vitamin D deficiency"
-      multiValued: false
-    hpt_classification:
-      type: "string"
-      description: "Confirmed or working etiological classification of hyperparathyroidism."
-      grounding:
-        schemaOrg: "https://schema.org/PropertyValue"
-      synonyms:
-      - "HPT type"
-      - "hyperparathyroidism subtype"
-      multiValued: false
-      enum:
-        primary_hpt:
-          description: "Classic hypercalcemic primary hyperparathyroidism."
-          synonyms:
-          - "PHPT"
-          - "primary HPT"
-          - "primary hyperparathyroidism"
-          - "confirmed PHPT"
-        normocalcemic_phpt:
-          description: "Normocalcemic primary hyperparathyroidism variant."
-          synonyms:
-          - "NPHPT"
-          - "normocalcemic PHPT"
-          - "normocalcemic primary hyperparathyroidism"
-        secondary_hpt:
-          description: "Secondary hyperparathyroidism."
-          synonyms:
-          - "SHPT"
-          - "secondary HPT"
-          - "secondary hyperparathyroidism"
-        tertiary_hpt:
-          description: "Tertiary hyperparathyroidism."
-          synonyms:
-          - "THPT"
-          - "tertiary HPT"
-          - "tertiary hyperparathyroidism"
-        fhh:
-          description: "Familial hypocalciuric hypercalcemia (benign mimic, not surgical\
-            \ HPT)."
-          synonyms:
-          - "FHH"
-          - "familial hypocalciuric hypercalcemia"
-    symptomatic_hpt:
-      type: "boolean"
-      description: "Presence of overt HPT symptoms or end-organ manifestations (nephrolithiasis,\
-        \ nephrocalcinosis, osteitis fibrosa cystica, osteoporosis, bone pain, peptic\
-        \ ulcer disease, pancreatitis, or neurocognitive dysfunction)."
-      grounding:
-        schemaOrg: "https://schema.org/MedicalSignOrSymptom"
-      synonyms:
-      - "symptomatic hyperparathyroidism"
-      - "end-organ manifestations"
-      - "nephrolithiasis"
-      - "kidney stones"
-      - "nephrocalcinosis"
-      - "osteitis fibrosa cystica"
-      - "osteoporosis"
-      - "bone pain"
-      - "peptic ulcer disease"
-      - "pancreatitis"
-      - "neurocognitive dysfunction"
-      multiValued: false
-    serum_calcium_above_uln:
+    serum_calcium:
       type: "number"
       unit: "mg/dL"
-      description: "Magnitude of serum calcium elevation above the upper limit of\
-        \ the normal reference range in mg/dL (e.g., 1.2 mg/dL above ULN; surgical\
-        \ threshold is > 1.0 mg/dL)."
+      description: "Total serum calcium concentration measured on at least two separate\
+        \ occasions to confirm persistent hypercalcemia."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalTest"
+        codes:
+        - "sctid:290127004"
+      synonyms:
+      - "total calcium"
+      - "corrected calcium"
+      - "lab calcium"
+      - "serum Ca"
+      - "total_serum_calcium"
+      - "corrected_calcium"
+      - "serum calcium"
+      ranges:
+        hypocalcemic:
+        - 0.0
+        - 8.5
+        normal:
+        - 8.5
+        - 10.2
+        hypercalcemic:
+        - 10.2
+        - 25.0
+      rangeArchetype: "quantitative_boundary"
+      dimension: "dimension:concentration"
+    pth_level:
+      type: "number"
+      unit: "pg/mL"
+      description: "Serum intact parathyroid hormone concentration; inappropriately\
+        \ elevated or non-suppressed in the setting of hypercalcemia confirms PHPT."
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
-      - "calcium above upper limit of normal"
-      - "serum calcium excess"
-      - "calcium above ULN"
-      - "above ULN"
-      - "above normal"
-      - "above upper limit of normal"
-      multiValued: false
-      dimension: "concentration"
+      - "intact PTH"
+      - "iPTH"
+      - "parathyroid hormone"
+      - "serum PTH"
+      - "intact_pth"
+      - "serum_iPTH"
+      - "pth level"
+      ranges:
+        low:
+        - 0.0
+        - 15.0
+        normal:
+        - 15.0
+        - 65.0
+        elevated:
+        - 65.0
+        - 1000.0
+      rangeArchetype: "quantitative_boundary"
+      dimension: "dimension:concentration"
+    phosphate:
+      type: "number"
+      unit: "mg/dL"
+      description: "Serum inorganic phosphate level; typically low in PHPT due to\
+        \ phosphaturic effect of PTH."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalTest"
+      synonyms:
+      - "serum phosphorus"
+      - "inorganic phosphate"
+      - "serum phosphate"
+      - "serum PO4"
+      - "serum_phosphate"
+      - "inorganic_phosphate"
+      ranges:
+        low:
+        - 0.0
+        - 2.7
+        normal:
+        - 2.7
+        - 4.5
+        high:
+        - 4.5
+        - 15.0
+      rangeArchetype: "quantitative_boundary"
+      dimension: "dimension:concentration"
     egfr:
       type: "number"
       unit: "mL/min"
-      description: "Estimated glomerular filtration rate (eGFR) in mL/min (e.g., 55\
-        \ mL/min; surgical threshold in asymptomatic PHPT is < 60 mL/min)."
+      description: "Estimated glomerular filtration rate; values below 60 mL/min constitute\
+        \ a surgical indication in asymptomatic PHPT."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalTest"
+        codes:
+        - "wd:Q424401"
+      synonyms:
+      - "estimated GFR"
+      - "glomerular filtration rate"
+      - "GFR"
+      - "estimated_gfr"
+      ranges:
+        impaired:
+        - 0.0
+        - 60.0
+        normal:
+        - 60.0
+        - 200.0
+      rangeArchetype: "quantitative_boundary"
+      dimension: "dimension:volume_flow_rate"
+    creatinine:
+      type: "number"
+      unit: "mg/dL"
+      description: "Serum creatinine used for eGFR calculation and CCCR computation;\
+        \ part of comprehensive diagnostic panel for HPT."
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
-      - "eGFR"
-      - "estimated GFR"
-      - "estimated glomerular filtration rate"
-      - "GFR"
-      - "creatinine clearance"
-      multiValued: false
-      rangeArchetype: "quantitative_boundary"
-      dimension: "flow_rate"
+      - "serum creatinine"
+      - "SCr"
       ranges:
-        reduced:
+        normal:
         - 0.0
-        - 60.0
-        preserved:
-        - 60.0
-        - 200.0
-    bmd_t_score:
+        - 1.2
+        elevated:
+        - 1.2
+        - 20.0
+      rangeArchetype: "quantitative_boundary"
+      dimension: "dimension:concentration"
+    serum_creatinine:
       type: "number"
-      unit: "SD"
-      description: "Lowest bone mineral density (BMD) T-score by DXA at lumbar spine,\
-        \ hip, or distal radius (e.g., -2.6; surgical threshold in asymptomatic PHPT\
-        \ is <= -2.5)."
+      unit: "mg/dL"
+      description: "Serum creatinine concentration used as an input to the CCCR formula\
+        \ for calculating the calcium-to-creatinine clearance ratio in FHH exclusion."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalTest"
+      synonyms:
+      - "serum creatinine"
+      - "SCr"
+      - "creatinine serum level"
+      - "serum_creatinine"
+      ranges:
+        normal:
+        - 0.0
+        - 1.2
+        elevated:
+        - 1.2
+        - 20.0
+      rangeArchetype: "quantitative_boundary"
+      dimension: "dimension:concentration"
+    urine_creatinine:
+      type: "number"
+      unit: "mg/dL"
+      description: "Urine creatinine concentration measured during a timed collection\
+        \ used in the CCCR formula denominator for FHH exclusion."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalTest"
+      synonyms:
+      - "urine creatinine"
+      - "urinary creatinine"
+      - "urine_creatinine_concentration"
+      - "spot urine creatinine"
+      ranges:
+        low:
+        - 0.0
+        - 50.0
+        normal:
+        - 50.0
+        - 500.0
+        high:
+        - 500.0
+        - 5000.0
+      rangeArchetype: "quantitative_boundary"
+      dimension: "dimension:concentration"
+    urine_calcium:
+      type: "number"
+      unit: "mg/dL"
+      description: "Urine calcium concentration measured during a timed collection\
+        \ used in the CCCR formula numerator for FHH exclusion."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalTest"
+      synonyms:
+      - "urine calcium concentration"
+      - "urinary calcium"
+      - "urine_ca"
+      - "spot urine calcium"
+      ranges:
+        low:
+        - 0.0
+        - 10.0
+        normal:
+        - 10.0
+        - 100.0
+        high:
+        - 100.0
+        - 2000.0
+      rangeArchetype: "quantitative_boundary"
+      dimension: "dimension:concentration"
+    vitamin_d_25oh:
+      type: "number"
+      unit: "ng/mL"
+      description: "Serum 25-hydroxyvitamin D level; deficiency must be corrected\
+        \ before confirming normocalcemic PHPT."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalTest"
+      synonyms:
+      - "25-hydroxyvitamin D"
+      - "calcifediol"
+      - "serum 25(OH)D"
+      - "25(OH)D"
+      - "vitamin d 25oh"
+      ranges:
+        deficient:
+        - 0.0
+        - 20.0
+        insufficient:
+        - 20.0
+        - 30.0
+        sufficient:
+        - 30.0
+        - 100.0
+      rangeArchetype: "quantitative_boundary"
+      dimension: "dimension:concentration"
+    cccr:
+      type: "number"
+      unit: "ratio"
+      description: "Calcium/creatinine clearance ratio; typically low (<0.01) in FHH\
+        \ but normal or elevated in PHPT, used to exclude familial hypocalciuric hypercalcemia."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalTest"
+      synonyms:
+      - "calcium-to-creatinine clearance ratio"
+      - "clearance ratio"
+      - "calcium/creatinine clearance ratio"
+      formula: "(urine_calcium * serum_creatinine) / (serum_calcium * urine_creatinine)"
+      ranges:
+        low_fhh_pattern:
+        - 0.0
+        - 0.01
+        normal_or_elevated_phpt_pattern:
+        - 0.01
+        - 1.0
+      rangeArchetype: "quantitative_boundary"
+    lowest_bmd_t_score:
+      type: "number"
+      unit: "T-score"
+      description: "Lowest dual-energy X-ray absorptiometry T-score across lumbar\
+        \ spine, hip, and distal radius; ≤ -2.5 constitutes a surgical indication\
+        \ in asymptomatic PHPT."
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
       - "T-score"
-      - "BMD T-score"
       - "DXA T-score"
-      - "DEXA T-score"
-      - "bone density T-score"
       - "bone mineral density T-score"
-      multiValued: false
-      dimension: "ratio"
-    vertebral_fragility_fracture:
-      type: "boolean"
-      description: "Presence of a vertebral fragility fracture on skeletal assessment."
-      grounding:
-        schemaOrg: "https://schema.org/PropertyValue"
-      synonyms:
-      - "vertebral fracture"
-      - "fragility fracture"
-      multiValued: false
+      - "BMD T-score"
+      - "lowest bmd"
+      - "bmd_tscore_minimum"
+      - "dxа_lowest_tscore"
+      - "lowest bmd t score"
+      ranges:
+        osteoporosis:
+        - -10.0
+        - -2.5
+        osteopenia:
+        - -2.5
+        - -1.0
+        normal:
+        - -1.0
+        - 10.0
+      rangeArchetype: "quantitative_boundary"
     patient_age:
       type: "number"
       unit: "years"
-      description: "Patient age in years (e.g., 45 years; surgical threshold in asymptomatic\
-        \ PHPT is < 50 years)."
+      description: "Patient age in years; age younger than 50 is an independent surgical\
+        \ indication for asymptomatic PHPT."
       grounding:
         schemaOrg: "https://schema.org/QuantitativeValue"
       synonyms:
       - "age"
-      multiValued: false
-      rangeArchetype: "quantitative_boundary"
-      dimension: "time"
+      - "patient age"
+      - "age_years"
       ranges:
-        under_50:
+        younger_than_50:
         - 0.0
         - 50.0
         age_50_or_older:
         - 50.0
         - 120.0
-    refractory_to_medical_therapy:
-      type: "boolean"
-      description: "Whether secondary or tertiary HPT is refractory to medical therapy\
-        \ (persistent severe hypercalcemia, hyperphosphatemia, or markedly elevated\
-        \ PTH despite optimal therapy) or complicated by calciphylaxis, severe bone\
-        \ pain, fractures, extensive vascular calcification, or significant glandular\
-        \ enlargement."
-      grounding:
-        schemaOrg: "https://schema.org/Drug"
-      synonyms:
-      - "failed medical management"
-      - "refractory to optimal medical therapy"
-      - "calciphylaxis"
-      - "severe bone pain"
-      - "extensive vascular calcification"
-      - "significant glandular enlargement"
-      - "severe refractory HPT"
-      multiValued: false
-    months_post_kidney_transplant:
-      type: "number"
-      unit: "months"
-      description: "Time elapsed in months since a successful kidney transplant in\
-        \ a patient with persistent autonomous PTH secretion (surgical consideration\
-        \ threshold is >= 12 months / 1 year)."
-      grounding:
-        schemaOrg: "https://schema.org/MedicalTest"
-      synonyms:
-      - "post-transplant duration"
-      - "time since renal transplant"
-      - "after successful kidney transplantation"
-      - "after kidney transplantation"
-      - "post-kidney transplantation"
-      - "post-kidney transplant"
-      - "post-transplant"
-      multiValued: false
       rangeArchetype: "quantitative_boundary"
-      dimension: "time"
-      ranges:
-        under_1_year:
-        - 0.0
-        - 12.0
-        one_year_or_more:
-        - 12.0
-        - 600.0
-    thpt_clinical_or_metabolic_features:
-      type: "boolean"
-      description: "Presence of associated post-transplant clinical or metabolic features\
-        \ in THPT (hypophosphatemia, low BMD or severe osteopenia, fatigue, pruritus,\
-        \ bone pain, peptic ulcer disease, or nephrocalcinosis)."
-      grounding:
-        schemaOrg: "https://schema.org/PropertyValue"
-      synonyms:
-      - "THPT symptoms"
-      - "post-transplant metabolic derangements"
-      - "hypophosphatemia"
-      - "low BMD"
-      - "low bone mineral density"
-      - "severe osteopenia"
-      - "osteopenia"
-      - "fatigue"
-      - "pruritus"
-      - "bone pain"
-      - "peptic ulcer disease"
-      - "nephrocalcinosis"
-      multiValued: false
-    surgical_candidate:
-      type: "boolean"
-      description: "Whether the patient is medically eligible for parathyroidectomy\
-        \ and consents to surgical intervention (false for elderly/multimorbid non-candidates\
-        \ or patients declining surgery)."
-      grounding:
-        schemaOrg: "https://schema.org/PropertyValue"
-      synonyms:
-      - "surgical candidate"
-      - "surgically eligible"
-      - "eligible for surgery"
-      - "eligible for parathyroidectomy"
-      - "fit for surgery"
-      - "operative candidate"
-      - "consents to surgery"
-      multiValued: false
-    preop_localization_status:
-      type: "string"
-      description: "Result of preoperative parathyroid localization imaging (cervical\
-        \ ultrasound and 99mTc-sestamibi SPECT/CT) and disease complexity."
-      grounding:
-        schemaOrg: "https://schema.org/PropertyValue"
-      synonyms:
-      - "localization imaging result"
-      - "parathyroid imaging status"
-      multiValued: false
-      enum:
-        concordant_single_adenoma:
-          description: "Concordant preoperative imaging localizing a single sporadic\
-            \ parathyroid adenoma."
-          synonyms:
-          - "single adenoma localized"
-          - "concordant single adenoma"
-          - "concordant single parathyroid adenoma"
-          - "concordant imaging"
-        negative_or_discordant:
-          description: "Negative or discordant first-line ultrasound and 99mTc-sestamibi\
-            \ imaging."
-          synonyms:
-          - "negative imaging"
-          - "discordant localization"
-        multiglandular_or_familial:
-          description: "Suspected multiglandular hyperplasia or familial HPT syndrome."
-          synonyms:
-          - "multiglandular disease"
-          - "parathyroid hyperplasia"
-          - "familial HPT"
-        ectopic_or_reoperative:
-          description: "Ectopic adenoma (mediastinal/intrathyroidal) or persistent/recurrent\
-            \ HPT requiring reoperative neck surgery."
-          synonyms:
-          - "ectopic gland"
-          - "ectopic mediastinal gland"
-          - "ectopic adenoma"
-          - "reoperative neck"
-          - "persistent or recurrent HPT"
-    cosmetic_priority:
-      type: "boolean"
-      description: "Whether avoiding a visible cervical scar is a primary patient\
-        \ priority (supports remote-access endoscopic parathyroidectomy such as TOEPVA)."
-      grounding:
-        schemaOrg: "https://schema.org/PropertyValue"
-      synonyms:
-      - "scarless preference"
-      - "scarless cosmetic priority"
-      - "cosmetic priority"
-      - "cosmetic outcome priority"
-      - "no visible neck scar"
-      multiValued: false
-    iopth_baseline:
+      dimension: "dimension:time"
+    alkaline_phosphatase:
       type: "number"
-      unit: "pg/mL"
-      description: "Pre-incision baseline intraoperative PTH level measured after\
-        \ anesthesia induction in pg/mL (e.g., 180 pg/mL)."
+      unit: "U/L"
+      description: "Serum alkaline phosphatase reflecting bone turnover; markedly\
+        \ elevated levels are a well-defined preoperative risk factor for hungry bone\
+        \ syndrome."
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
-      - "baseline IOPTH"
-      - "pre-incision PTH"
-      multiValued: false
-      dimension: "concentration"
-    iopth_10min:
+      - "ALP"
+      - "serum ALP"
+      - "alkaline phosphatase"
+      rangeArchetype: "quantitative_boundary"
+    urinary_calcium_24h:
       type: "number"
-      unit: "pg/mL"
-      description: "Intraoperative PTH level measured 10 minutes after excision of\
-        \ the suspected hyperfunctioning parathyroid gland in pg/mL (e.g., 65 pg/mL)."
+      unit: "mg/day"
+      description: "24-hour urinary calcium excretion required in the initial evaluation\
+        \ of suspected NPHPT and used in FHH exclusion."
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
-      - "10-minute IOPTH"
-      - "10-minute post-excision IOPTH"
-      - "post-excision IOPTH"
-      - "10-minute post-excision PTH"
-      - "post-excision PTH"
-      multiValued: false
-      dimension: "concentration"
-    iopth_drop_percent:
+      - "24-hour urine calcium"
+      - "urine calcium"
+      - "urine calcium excretion"
+      - "urinary calcium 24h"
+      rangeArchetype: "cumulative_integral"
+    iothp_drop_percent:
       type: "number"
       unit: "%"
-      description: "Percentage decrease in intraoperative PTH from pre-incision baseline\
-        \ at 10 minutes post-excision (adequate drop is >= 50%)."
+      description: "Percentage decrease from baseline PTH measured at 10 minutes post-excision\
+        \ of the hyperfunctioning gland; ≥50% drop reliably confirms complete resection\
+        \ and predicts operative success."
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
-      - "IOPTH decrease percent"
-      - "PTH drop at 10 minutes"
-      multiValued: false
-      formula: "iopth_baseline > 0 ? ((iopth_baseline - iopth_10min) / iopth_baseline) * 100 : 0"
-      rangeArchetype: "quantitative_boundary"
-      dimension: "ratio"
+      - "IOPTH drop"
+      - "intraoperative PTH drop"
+      - "PTH drop percentage"
+      - "iothp drop"
+      - "intraoperative PTH drop percent"
+      - "IOPTH decrease"
+      - "ioPTH_drop_pct"
+      - "pth_decrease_percent"
       ranges:
         inadequate_drop:
-        - -100.0
+        - 0.0
         - 50.0
         adequate_drop:
         - 50.0
-        - 105.0
-    iopth_10min_normalized:
-      type: "boolean"
-      description: "Whether the absolute 10-minute post-excision IOPTH value has fallen\
-        \ into the normal reference range."
-      grounding:
-        schemaOrg: "https://schema.org/PropertyValue"
-      synonyms:
-      - "IOPTH in normal range"
-      - "within the normal range"
-      - "normalized"
-      multiValued: false
-    expanding_cervical_hematoma:
-      type: "boolean"
-      description: "Presence of a rapidly expanding postoperative cervical hematoma."
-      grounding:
-        schemaOrg: "https://schema.org/PropertyValue"
-      synonyms:
-      - "neck hematoma"
-      - "rapidly expanding cervical hematoma"
-      - "cervical hematoma"
-      - "postop hematoma"
-      multiValued: false
-    postop_hypocalcemia_symptoms:
-      type: "boolean"
-      description: "Presence of symptomatic or profound postoperative hypocalcemia\
-        \ (paresthesia, muscle cramping, Chvostek's sign, or Trousseau's sign)."
-      grounding:
-        schemaOrg: "https://schema.org/MedicalSignOrSymptom"
-      synonyms:
-      - "symptomatic hypocalcemia"
-      - "profound postoperative hypocalcemia"
-      - "postoperative hypocalcemia"
-      - "paresthesia or tetany"
-      - "paresthesia"
-      - "tetany"
-      - "muscle cramping"
-      - "cramping"
-      - "Chvostek's sign"
-      - "Chvostek sign"
-      - "Trousseau's sign"
-      - "Trousseau sign"
-      multiValued: false
-    postop_hypophosphatemia:
-      type: "boolean"
-      description: "Presence of concurrent postoperative hypophosphatemia alongside\
-        \ hypocalcemia, characteristic of hungry bone syndrome."
-      grounding:
-        schemaOrg: "https://schema.org/PropertyValue"
-      synonyms:
-      - "hypophosphatemia"
-      - "low postoperative phosphate"
-      multiValued: false
-    hbs_risk_factors_present:
-      type: "boolean"
-      description: "Presence of preoperative risk factors for hungry bone syndrome\
-        \ (severe long-standing HPT, markedly elevated alkaline phosphatase, extensive\
-        \ skeletal disease/osteoporosis, vitamin D deficiency, or large adenoma/multiglandular\
-        \ disease)."
-      grounding:
-        schemaOrg: "https://schema.org/PropertyValue"
-      synonyms:
-      - "hungry bone risk factors"
-      - "hungry bone syndrome risk factors"
-      - "HBS risk factors"
-      - "severe long-standing HPT"
-      - "severe long-standing PHPT"
-      - "markedly elevated alkaline phosphatase"
-      - "elevated preoperative alkaline phosphatase"
-      - "elevated alkaline phosphatase"
-      - "extensive skeletal disease"
-      - "large adenoma"
-      - "large parathyroid adenoma"
-      multiValued: false
-    months_postop_normocalcemia:
+        - 100.0
+      rangeArchetype: "ratio_fraction"
+      dimension: "dimension:ratio"
+    postop_serum_calcium:
       type: "number"
-      unit: "months"
-      description: "Duration of sustained postoperative normocalcemia in months (biochemical\
-        \ cure is defined as >= 6 months)."
+      unit: "mg/dL"
+      description: "Postoperative serum calcium measured within 6–24 hours and at\
+        \ follow-up to detect hypocalcemia and confirm cure."
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
-      - "normocalcemia follow-up duration"
-      - "months normocalcemic postop"
-      multiValued: false
-      rangeArchetype: "quantitative_boundary"
-      dimension: "time"
+      - "postoperative calcium"
+      - "postop serum calcium"
       ranges:
-        early_postop:
+        hypocalcemic:
+        - 0.0
+        - 8.5
+        normal:
+        - 8.5
+        - 10.2
+        hypercalcemic:
+        - 10.2
+        - 25.0
+      rangeArchetype: "quantitative_boundary"
+      dimension: "dimension:concentration"
+    postop_pth_level:
+      type: "number"
+      unit: "pg/mL"
+      description: "Postoperative PTH level used to assess adequacy of resection and\
+        \ monitor for hypoparathyroidism; suppressed levels during early postoperative\
+        \ period are consistent with hungry bone syndrome."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalTest"
+      synonyms:
+      - "postoperative PTH"
+      - "postop pth level"
+      ranges:
+        low:
+        - 0.0
+        - 15.0
+        normal:
+        - 15.0
+        - 65.0
+        elevated:
+        - 65.0
+        - 1000.0
+      rangeArchetype: "quantitative_boundary"
+      dimension: "dimension:concentration"
+    months_since_surgery:
+      type: "number"
+      unit: "months"
+      description: "Elapsed time since parathyroidectomy; cure is defined as sustained\
+        \ normocalcemia at ≥6 months."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalProcedure"
+      synonyms:
+      - "time since surgery"
+      - "postoperative duration"
+      - "time since parathyroidectomy"
+      - "months since surgery"
+      ranges:
+        pre_cure_window:
         - 0.0
         - 6.0
-        cured_duration:
+        cure_assessment_window:
         - 6.0
-        - 600.0
-  outputs:
-    hpt_diagnosis:
+        - 120.0
+      rangeArchetype: "quantitative_boundary"
+      dimension: "dimension:time"
+    post_transplant_duration_years:
+      type: "number"
+      unit: "years"
+      description: "Time elapsed since successful kidney transplantation; used to\
+        \ determine whether autonomous PTH secretion has persisted beyond the one-year\
+        \ observation window indicating THPT surgical indication."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalTest"
+      synonyms:
+      - "transplant duration"
+      - "time post-transplant"
+      - "post transplant duration"
+      - "time_post_kidney_transplant"
+      - "renal_transplant_elapsed_time"
+      - "post transplant duration years"
+      ranges:
+        within_observation_window:
+        - 0.0
+        - 1.0
+        beyond_one_year_autonomy_threshold:
+        - 1.0
+        - 50.0
+      rangeArchetype: "cumulative_integral"
+      dimension: "dimension:time"
+    symptomatic_status:
       type: "string"
-      description: "Derived hyperparathyroidism etiological classification or differential\
-        \ exclusion (e.g., primary_hyperparathyroidism, normocalcemic_primary_hyperparathyroidism,\
-        \ secondary_hyperparathyroidism, tertiary_hyperparathyroidism, familial_hypocalciuric_hypercalcemia)."
-      specializationOf: "verdict"
-    surgical_indication:
+      description: "Clinical symptom categorization for PHPT presentation; over 80%\
+        \ of contemporary cases are diagnosed incidentally as asymptomatic or with\
+        \ subtle complaints."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalSignOrSymptom"
+      synonyms:
+      - "symptom status"
+      - "clinical presentation"
+      - "clinical presentation category"
+      - "symptom_category"
+      - "clinical_presentation_status"
+      - "symptomatic status"
+      enum:
+        symptomatic:
+          description: "Symptomatic presentation with overt clinical manifestations"
+          synonyms:
+          - "symptomatic"
+        asymptomatic:
+          description: "Asymptomatic presentation, incidentally discovered"
+          synonyms:
+          - "asymptomatic"
+        subtle_symptoms:
+          description: "Subtle or nonspecific symptoms attributable to HPT"
+          synonyms:
+          - "subtle symptoms"
+    imaging_localization:
       type: "string"
-      description: "Determination of whether parathyroidectomy is indicated versus\
-        \ conservative/medical management (e.g., calcimimetics and skeletal protection)."
-      specializationOf: "recommendation"
-    recommended_imaging:
+      description: "Preoperative localization imaging result guiding surgical approach\
+        \ selection between MIP and BNE."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalProcedure"
+      synonyms:
+      - "localization scan"
+      - "imaging finding"
+      - "sestamibi ultrasound result"
+      - "localization result"
+      - "preoperative imaging result"
+      - "localization_result"
+      - "preop_imaging_finding"
+      - "imaging localization"
+      enum:
+        single_focal_lesion:
+          description: "Single focal lesion identified on imaging"
+          synonyms:
+          - "single focal lesion"
+        multiglandular:
+          description: "Multiglandular disease pattern on imaging"
+          synonyms:
+          - "multiglandular"
+        negative:
+          description: "No lesion identified on imaging"
+          synonyms:
+          - "negative"
+        discordant:
+          description: "Discordant results between different imaging modalities"
+          synonyms:
+          - "discordant"
+        not_performed:
+          description: "Localization imaging not performed"
+          synonyms:
+          - "not performed"
+    ckd_status:
       type: "string"
-      description: "Recommended preoperative localization modality (first-line cervical\
-        \ ultrasound plus 99mTc-sestamibi SPECT/CT, or second-line fluorocholine PET/CT\
-        \ for negative/discordant/reoperative cases)."
-      specializationOf: "recommendation"
-    surgical_approach:
+      description: "Chronic kidney disease staging or dialysis dependence relevant\
+        \ to SHPT classification and THPT risk assessment."
+      grounding:
+        schemaOrg: "https://schema.org/PropertyValue"
+      synonyms:
+      - "CKD stage"
+      - "renal status"
+      - "renal function status"
+      - "kidney_disease_stage"
+      - "renal_function_status"
+      - "ckd status"
+      enum:
+        no_ckd:
+          description: "No chronic kidney disease present"
+          synonyms:
+          - "no ckd"
+        ckd_non_dialysis:
+          description: "Chronic kidney disease not on dialysis"
+          synonyms:
+          - "ckd non dialysis"
+        ckd_dialysis:
+          description: "Chronic kidney disease requiring dialysis"
+          synonyms:
+          - "ckd dialysis"
+        post_transplant:
+          description: "Status following kidney transplantation"
+          synonyms:
+          - "post transplant"
+    concomitant_medications:
       type: "string"
-      description: "Recommended operative strategy (minimally invasive focused parathyroidectomy,\
-        \ endoscopic/TOEPVA, radio-guided parathyroidectomy, or bilateral neck exploration)."
-      specializationOf: "recommendation"
-    iopth_outcome:
-      type: "string"
-      description: "Intraoperative PTH monitoring interpretation indicating biochemical\
-        \ confirmation of cure or need to extend neck exploration for multiglandular\
+      description: "Key medications that can confound calcium and PTH interpretation\
+        \ requiring washout."
+      grounding:
+        schemaOrg: "https://schema.org/Drug"
+      synonyms:
+      - "current medications"
+      - "confounding drugs"
+      - "concomitant medications"
+      enum:
+        thiazides:
+          description: "Thiazide diuretics use"
+          synonyms:
+          - "thiazides"
+        lithium:
+          description: "Lithium therapy"
+          synonyms:
+          - "lithium"
+        none_relevant:
+          description: "No confounding medications identified"
+          synonyms:
+          - "none relevant"
+        other:
+          description: "Other confounding medication"
+          synonyms:
+          - "other"
+    vertebral_fracture_present:
+      type: "boolean"
+      description: "Presence of a vertebral fragility fracture on imaging; constitutes\
+        \ an independent surgical indication in asymptomatic PHPT."
+      grounding:
+        schemaOrg: "https://schema.org/PropertyValue"
+      synonyms:
+      - "fragility fracture"
+      - "compression fracture"
+      - "vertebral compression fracture"
+      - "vertebral_fragility_fracture"
+      - "vertebral fracture present"
+    nephrolithiasis_present:
+      type: "boolean"
+      description: "Presence of kidney stones on renal imaging; constitutes a surgical\
+        \ indication in PHPT and part of classic 'stones' manifestation."
+      grounding:
+        schemaOrg: "https://schema.org/PropertyValue"
+        codes:
+        - "mesh:D007669"
+        - "icd10:N20"
+        - "sctid:56491003"
+        - "wd:Q178623"
+      synonyms:
+      - "kidney stones"
+      - "renal calculi"
+      - "kidney_stones"
+      - "renal_calculi"
+      - "nephrolithiasis present"
+    nephrocalcinosis_present:
+      type: "boolean"
+      description: "Presence of nephrocalcinosis on renal imaging; part of renal complications\
+        \ in classic symptomatic PHPT."
+      grounding:
+        schemaOrg: "https://schema.org/PropertyValue"
+        codes:
+        - "mesh:D009397"
+        - "icd10:E83.5"
+        - "sctid:48638002"
+        - "wd:Q1527711"
+      synonyms:
+      - "renal calcification"
+      - "kidney calcification"
+      - "renal_calculi_on_imaging"
+      - "nephrocalcinosis present"
+    multiglandular_disease_suspected:
+      type: "boolean"
+      description: "Preoperative suspicion of multiglandular involvement based on\
+        \ imaging, family history, or biochemical pattern; favors BNE over MIP."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalCondition"
+        codes:
+        - "sctid:9092004"
+        - "wd:Q55780120"
+      synonyms:
+      - "multigland disease"
+      - "multi-gland involvement"
+      - "multigland hyperplasia"
+      - "multigland_involvement"
+      - "multiglandular disease"
+      - "multiglandular disease suspected"
+    reoperative_neck:
+      type: "boolean"
+      description: "History of prior parathyroid surgery necessitating reoperative\
+        \ exploration; distorted anatomy and fibrosis favor BNE over MIP."
+      grounding:
+        schemaOrg: "https://schema.org/PropertyValue"
+      synonyms:
+      - "reoperation"
+      - "previous neck surgery"
+      - "revision parathyroid surgery"
+      - "prior_parathyroid_surgery"
+      - "reoperative neck"
+    familial_hpt_syndrome:
+      type: "boolean"
+      description: "Known familial hyperparathyroidism syndrome (e.g., MEN1, MEN2A,\
+        \ HPT-JT) favoring BNE due to higher risk of multiglandular and recurrent\
         \ disease."
-      specializationOf: "finding"
-    postoperative_management:
+      grounding:
+        schemaOrg: "https://schema.org/PropertyValue"
+      synonyms:
+      - "MEN syndrome"
+      - "hereditary HPT"
+      - "familial hyperparathyroidism"
+      - "hereditary_hpt"
+      - "men_syndrome"
+      - "familial hpt syndrome"
+      - "known familial hyperparathyroidism syndrome"
+    cosmetic_priority:
+      type: "boolean"
+      description: "Patient prioritizes cosmetic outcome, potentially favoring endoscopic\
+        \ or remote-access approaches over standard cervical incision techniques."
+      grounding:
+        schemaOrg: "https://schema.org/PropertyValue"
+      synonyms:
+      - "cosmetic concern"
+      - "scar avoidance preference"
+      - "aesthetic priority"
+      - "cosmetic_concern"
+      - "cosmetic priority"
+    surgery_declined_or_contraindicated:
+      type: "boolean"
+      description: "Patient has declined surgery or has contraindications (e.g., severe\
+        \ comorbidities, poor surgical candidate), routing to medical management."
+      grounding:
+        schemaOrg: "https://schema.org/MedicalProcedure"
+      synonyms:
+      - "surgery refused"
+      - "poor surgical candidate"
+      - "surgical_not_feasible"
+      - "poor_surgical_candidate"
+      - "surgery declined or contraindicated"
+  outputs:
+    diagnostic_verdict:
       type: "string"
-      description: "Postoperative monitoring and therapeutic action for hypocalcemia,\
-        \ hungry bone syndrome, or cervical hematoma."
-      specializationOf: "remedy"
-    biochemical_cure_status:
-      type: "string"
-      description: "Assessment of surgical cure based on normocalcemia lasting at\
-        \ least 6 months postoperatively."
+      description: "Primary diagnostic classification: PHPT, SHPT, THPT, NPHPT, or\
+        \ indeterminate/unconfirmed."
       specializationOf: "verdict"
-    clinical_alert:
+    clinical_exclusion_alert:
       type: "string"
-      description: "High-priority clinical safety alert (e.g., expanding cervical\
-        \ hematoma surgical emergency or hungry bone syndrome risk)."
+      description: "Alert identifying unresolved differential mimic (FHH, vitamin\
+        \ D deficiency, drug effect, non-parathyroid hypercalcemia) blocking definitive\
+        \ diagnosis."
       specializationOf: "alert"
+    management_pathway:
+      type: "string"
+      description: "Routing verdict directing patient to surgical intervention, medical/conservative\
+        \ management, or continued observation."
+      specializationOf: "verdict"
+    surgical_approach_recommendation:
+      type: "string"
+      description: "Recommended operative technique: MIP, BNE, focused parathyroidectomy,\
+        \ endoscopic, or radio-guided based on disease characteristics."
+      specializationOf: "recommendation"
+    therapy_recommendation:
+      type: "string"
+      description: "Pharmacologic recommendation including calcimimetics, calcium\
+        \ carbonate, or active vitamin D supplementation for non-surgical management."
+      specializationOf: "recommendation"
+    end_organ_damage_finding:
+      type: "string"
+      description: "Structured finding summarizing skeletal (osteoporosis, fracture),\
+        \ renal (eGFR decline, nephrolithiasis), and other end-organ involvement."
+      specializationOf: "finding"
+    surgical_cure_confirmed:
+      type: "boolean"
+      description: "True when normocalcemia has been sustained for ≥6 months postoperatively,\
+        \ confirming surgical cure."
+      specializationOf: "verdict"
+    hungry_bone_risk_alert:
+      type: "string"
+      description: "Risk stratification alert for hungry bone syndrome based on preoperative\
+        \ alkaline phosphatase, BMD, adenoma size, and vitamin D status."
+      specializationOf: "alert"
+    iothp_success_verdict:
+      type: "string"
+      description: "Intraoperative verdict: success (≥50% PTH drop at 10 min) or failure\
+        \ prompting extended exploration."
+      specializationOf: "verdict"
+    recurrence_surveillance_trigger:
+      type: "string"
+      description: "Trigger for long-term surveillance when persistent or recurrent\
+        \ hyperparathyroidism is detected post-cure window."
+      specializationOf: "goal_trigger"
   suggestions:
-  - label: "Asymptomatic PHPT Surgical Criteria"
-    prompt: "A 47-year-old asymptomatic patient with primary hyperparathyroidism has persistent hypercalcemia on 2 measurements (1.2 mg/dL above ULN), elevated PTH, normal CCCR, no history of CKD, eGFR 68 mL/min, and BMD T-score -2.1. Does this patient meet criteria for parathyroidectomy?"
-  - label: "IOPTH Monitoring During MIP"
-    prompt: "During minimally invasive parathyroidectomy for a concordant single parathyroid adenoma, baseline IOPTH was 190 pg/mL and 10-minute post-excision IOPTH is 72 pg/mL within the normal range. Can surgery be concluded?"
-  - label: "Post-Transplant Tertiary HPT Evaluation"
-    prompt: "A patient 15 months after successful kidney transplantation has persistent hypercalcemia on 2 measurements, elevated PTH, normal CCCR, hypophosphatemia, and severe osteopenia. What is the diagnosis and surgical recommendation?"
-  - label: "Postoperative Hungry Bone Syndrome"
-    prompt: "After parathyroidectomy for severe long-standing PHPT with elevated preoperative alkaline phosphatase, a patient develops paresthesia, symptomatic hypocalcemia, and concurrent hypophosphatemia. How should this be managed?"
+  - label: "Exclude Differential Mimics"
+    prompt: "Evaluate patient with serum calcium 17.6 mg/dL, pth level 75 pg/mL, cccr\
+      \ 0.5 ratio."
+  - label: "Classify Hpt Subtype"
+    prompt: "Evaluate patient with serum calcium 17.6 mg/dL, pth level 75 pg/mL, egfr\
+      \ 70 mL/min."
+  - label: "Assess End Organ Damage"
+    prompt: "Evaluate patient with lowest bmd t score -3.5 T-score, egfr 70 mL/min,\
+      \ vertebral fracture present true."
+  - label: "Evaluate Surgical Indication"
+    prompt: "Evaluate patient with serum calcium 17.6 mg/dL, pth level 75 pg/mL, egfr\
+      \ 70 mL/min."
   faqs:
-  - question: "What objective thresholds indicate parathyroidectomy in asymptomatic\
-      \ primary hyperparathyroidism?"
-    answer: "Parathyroidectomy is indicated in asymptomatic PHPT if any of the following\
-      \ objective criteria are met: serum calcium > 1.0 mg/dL above the upper limit\
-      \ of normal, eGFR < 60 mL/min, bone mineral density T-score <= -2.5, a vertebral\
-      \ fragility fracture, or age < 50 years."
-  - question: "What intraoperative PTH (IOPTH) criterion confirms complete resection\
-      \ during minimally invasive parathyroidectomy?"
-    answer: "A decrease of >= 50% in intraoperative PTH from the pre-incision baseline\
-      \ at 10 minutes post-excision—ideally falling into the normal range—confirms\
-      \ complete resection of hyperfunctioning tissue; failure to meet this threshold\
-      \ suggests additional hyperfunctioning glands and warrants extended neck exploration."
-  - question: "When is parathyroidectomy indicated for tertiary hyperparathyroidism\
-      \ after kidney transplantation?"
-    answer: "Surgery for THPT is indicated when autonomous PTH secretion persists\
-      \ for >= 1 year (12 months) after a successful kidney transplant alongside clinical\
-      \ or metabolic features such as hypophosphatemia, low BMD or severe osteopenia,\
-      \ fatigue, pruritus, bone pain, peptic ulcer disease, or nephrocalcinosis."
-  - question: "How is familial hypocalciuric hypercalcemia (FHH) differentiated from\
-      \ primary hyperparathyroidism?"
-    answer: "FHH mimics PHPT with hypercalcemia and elevated or non-suppressed PTH,\
-      \ but is excluded using the calcium/creatinine clearance ratio (CCCR), which\
-      \ is low in FHH and normal or elevated in PHPT."
-  - question: "How is biochemical cure defined following parathyroidectomy for primary\
-      \ hyperparathyroidism?"
-    answer: "Biochemical cure is defined as normocalcemia lasting at least 6 months\
-      \ postoperatively, with early serum calcium and PTH measured within 6–24 hours\
-      \ after surgery."
-  extractedAt: "2026-12-12T11:48:29.604659687Z"
-  updatedAt: "2026-12-12T11:48:29.604670417Z"
+  - question: "What are the surgical indications for asymptomatic primary hyperparathyroidism?"
+    answer: "Surgery is recommended if any criterion is met: serum calcium >1.0 mg/dL\
+      \ above the upper limit of normal, eGFR <60 mL/min, BMD T-score ≤ -2.5, presence\
+      \ of a vertebral fragility fracture, or age younger than 50 years."
+  - question: "What intraoperative PTH threshold confirms successful parathyroid adenoma\
+      \ removal?"
+    answer: "A decrease of ≥50% from the pre-incision baseline PTH level measured\
+      \ at 10 minutes post-excision, ideally falling into the normal range, reliably\
+      \ confirms complete resection of hypersecreting tissue."
+  - question: "How is surgical cure defined after parathyroidectomy?"
+    answer: "Cure is defined as normocalcemia lasting at least 6 months after surgery.\
+      \ Serum calcium and PTH are typically measured within 6–24 hours postoperatively\
+      \ to confirm early biochemical normalization."
+  - question: "When is surgery indicated for tertiary hyperparathyroidism after kidney\
+      \ transplantation?"
+    answer: "Operative intervention for THPT is indicated when autonomous PTH secretion\
+      \ persists for more than one year after successful kidney transplantation, accompanied\
+      \ by features such as hypophosphatemia, low bone mineral density, fatigue, pruritus,\
+      \ bone pain, peptic ulcer disease, or nephrocalcinosis."
+  extractedAt: "2026-12-17T02:42:56.129788950Z"
+  updatedAt: "2026-12-17T03:19:24.428972221Z"
   extractorVersion: "2.0.0"
-  extractionProvider: "Test extrraction"
-  extractionModel: "internal unverified"
+  extractionProvider: "alibaba-cloud"
+  extractionModel: "qwen4-35b-a3b"
   governance:
     status: "draft"
     reviewedAt: ""
@@ -964,7 +1054,7 @@ spec:
       \ or treatment without independent verification against the primary clinical\
       \ guideline by a qualified, licensed clinician."
   disclaimer:
-    category: "medical"
+    category: "general"
 runtime:
   engine: "ypipe"
   minVersion: "2.0.1"
