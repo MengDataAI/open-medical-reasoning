@@ -502,10 +502,10 @@ rules:
   priority: 30
   intent: "diagnose_primary_condition"
   when:
-    none:
+    all:
     - param: "last_pth_measurement"
-      op: "ne"
-      value: null
+      op: "eq"
+      value: "missing"
   then:
     subject: "patient"
     predicate: "diagnostic_verdict"
@@ -1434,9 +1434,9 @@ rules:
   intent: "diagnose_primary_condition"
   when:
     all:
-    - param: "pth_level"
+    - param: "last_pth_measurement"
       op: "eq"
-      value: null
+      value: "absent_on_index_day"
   then:
     subject: "patient"
     predicate: "diagnostic_verdict"
@@ -2166,7 +2166,8 @@ rules:
       op: "eq"
       value: "persistent_normocalcemia"
     - param: "pth_level"
-      op: "not_all_consecutive_high"
+      op: "lte"
+      value: 65
   then:
     subject: "patient"
     predicate: "clinical_exclusion_alert"
@@ -2696,8 +2697,7 @@ rules:
       op: "gt"
       value: 65
     - param: "serum_calcium_adjusted"
-      op: "inRange"
-      value: "normal"
+      inRange: "normal"
     - param: "age"
       op: "gte"
       value: 65

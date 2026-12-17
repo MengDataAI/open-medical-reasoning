@@ -136,7 +136,7 @@ Evaluate patient with serum calcium adjusted 3.8 mmol/L, pth level 75 ng/L, calc
 | `diagnostic_date` | string | — | Date of initial diagnosis or index date (day of BMD scan and laboratory evaluation). |
 | `last_calcium_measurement` | string | — | Date of most recent serum calcium measurement during follow-up. |
 | `last_bmd_measurement` | string | — | Date of most recent bone mineral density measurement. |
-| `last_pth_measurement` | string | — | Date of most recent PTH measurement during follow-up. |
+| `last_pth_measurement` | string | Enum: `within_28_days`, `missing`, `absent_on_index_day` | Date of most recent PTH measurement during follow-up. |
 | `interval_between_measurements_months` | number (months) | — | Average interval in months between consecutive calcium measurements during follow-up. |
 | `comorbidities` | string | Enum: `none_significant`, `significant_cardiovascular`, `severe_osteoporosis`, `multiple_comorbidities` | Relevant comorbid conditions affecting management decisions (e.g., cardiovascular disease, osteoporosis severity). |
 | `patient_preference_surgery` | string | Enum: `willing`, `unwilling`, `undecided` | Patient's stated preference regarding surgical intervention when indicated. |
