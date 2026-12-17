@@ -6,7 +6,7 @@
 # Source Copyright: Copyright© AE&M all rights reserved.
 # Source Attribution: Natalie E Cusano, Filomena Cetani. Normocalcemic primary hyperparathyroidism. Archives of Endocrinology and Metabolism (2022). DOI: 10.20945/2359-3997000000556. License: CC-BY-4.0
 # Modifications: Adapted and symbolized into structured YPipe KnowledgeModule artifacts from the upstream source (see ./NOTICE).
-# Extraction Model: internal unverified (provider: Test extrraction, extractor: v2.0.0)
+# Extraction Model: qwen4-35b-a3b (provider: alibaba-cloud, visionModel: gemini-4-neon-medium, extractor: v2.0.0)
 # License Details: Module: ./LICENSE, ./NOTICE, ./normocalcemic-primary-hyperparathyroidism-70be1be026.provenance.ypipe, ./README.md, ./structureddetails.md | Repo root: ../LICENSE, ../NOTICE, ../LICENSES/CC-BY-4.0.txt
 # Acquisition Sources: https://pubmed.ncbi.nlm.nih.gov/36382756/ , https://pmc.ncbi.nlm.nih.gov/articles/PMC10118830/ , https://openalex.org/W2263997665 , https://www.aem-sbem.com/wp-content/uploads/articles_xml/2359-4292-aem-66-05-0666/2359-4292-aem-66-05-0666.pdf
 # yaml-language-server: $schema=https://ypipe.com/schema/knowledgemodule/triples.schema.json
@@ -20,44 +20,55 @@ kind: "KnowledgeModuleTriples"
 module: "normocalcemic-primary-hyperparathyroidism-70be1be026"
 knowledgeModuleId: "8825a4b1-b615-4458-8b61-0c0640b47f02"
 packSchemaTypes:
-- "MedicalGuideline"
 - "MedicalScholarlyArticle"
+- "MedicalStudy"
 prefixes:
-  atc: "http://www.whocc.no/atc_ddd_index/?code="
-  yago: "http://yago-knowledge.org/resource/"
-  dbr: "http://dbpedia.org/resource/"
-  rdf: "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
-  yp: "https://ypipe.iunera.com/ns/"
-  loinc: "https://loinc.org/"
-  skos: "http://www.w3.org/2004/02/skos/core#"
-  sctid: "http://snomed.info/id/"
-  dc: "http://purl.org/dc/terms/"
-  schema: "https://schema.org/"
-  rdfs: "http://www.w3.org/2000/01/rdf-schema#"
   owl: "http://www.w3.org/2002/07/owl#"
-  openalex: "https://openalex.org/"
-  icd10: "http://hl7.org/fhir/sid/icd-10/"
-  wd: "http://www.wikidata.org/entity/"
+  rdfs: "http://www.w3.org/2000/01/rdf-schema#"
+  schema: "https://schema.org/"
+  dc: "http://purl.org/dc/terms/"
+  sctid: "http://snomed.info/id/"
+  skos: "http://www.w3.org/2004/02/skos/core#"
+  loinc: "https://loinc.org/"
+  yp: "https://ypipe.iunera.com/ns/"
+  rdf: "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+  dbr: "http://dbpedia.org/resource/"
+  yago: "http://yago-knowledge.org/resource/"
+  atc: "http://www.whocc.no/atc_ddd_index/?code="
   mesh: "http://id.nlm.nih.gov/mesh/"
+  wd: "http://www.wikidata.org/entity/"
+  icd10: "http://hl7.org/fhir/sid/icd-10/"
+  openalex: "https://openalex.org/"
 entities:
-- id: "hyperparathyroidism"
+- id: "normocalcemic_phpt"
   ontologyKind: "CLASS"
   schemaTypes:
   - "MedicalCondition"
-  prefLabel: "Hyperparathyroidism"
-  definition: "Endocrine disorder characterized by excessive secretion of parathyroid\
-    \ hormone."
+  prefLabel: "Normocalcemic Primary Hyperparathyroidism"
+  altLabels:
+  - "normocalcemic PHPT"
+  - "NPHPT"
+  broader: "primary_hyperparathyroidism"
+  subclassOf:
+  - "primary_hyperparathyroidism"
+  disjointWith:
+  - "hypercalcemic_phpt"
+  definition: "A phenotype of primary hyperparathyroidism defined by elevated PTH\
+    \ concentrations in the setting of persistently normal serum total and ionized\
+    \ calcium levels, after exclusion of secondary causes."
   uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "Primary hyperparathyroidism (PHPT) is a common endocrine disorder."
-  canonicalSymbol: "hyperparathyroidism"
+  evidenceQuote: "Normocalcemic PHPT can be diagnosed in patients with elevated parathyroid\
+    \ hormone (PTH) concentrations in the setting of persistently normal serum total\
+    \ and ionized calcium levels."
+  canonicalSymbol: "normocalcemic_phpt"
   entityClasses:
-  - "endocrine_disorder"
+  - "disease"
+  - "condition"
   codes:
-  - "mesh:D006961"
-  - "sctid:66999008"
-  - "icd10:E21.3"
+  - "mesh:D049950"
+  - "sctid:36348003"
   sameAs:
-  - "wd:Q1344835"
+  - "wd:Q2919083"
 - id: "primary_hyperparathyroidism"
   ontologyKind: "CLASS"
   schemaTypes:
@@ -65,229 +76,118 @@ entities:
   prefLabel: "Primary Hyperparathyroidism"
   altLabels:
   - "PHPT"
-  broader: "hyperparathyroidism"
-  subclassOf:
-  - "hyperparathyroidism"
-  disjointWith:
-  - "secondary_hyperparathyroidism"
-  definition: "Autonomous excess secretion of parathyroid hormone by one or more parathyroid\
-    \ glands."
+  definition: "A common endocrine disorder characterized by autonomous overproduction\
+    \ of parathyroid hormone, usually caused by a parathyroid adenoma."
   uplinksToCore: "schema:MedicalCondition"
   evidenceQuote: "Primary hyperparathyroidism (PHPT) is a common endocrine disorder."
   canonicalSymbol: "primary_hyperparathyroidism"
   entityClasses:
-  - "endocrine_disorder"
-  - "parathyroid_disorder"
+  - "disease"
+  - "condition"
   codes:
   - "mesh:D049950"
   - "sctid:36348003"
   - "icd10:E21.0"
   sameAs:
   - "wd:Q2919083"
-- id: "normocalcemic_phpt"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Normocalcemic Primary Hyperparathyroidism"
-  altLabels:
-  - "NPHPT"
-  - "normocalcemic disease"
-  broader: "primary_hyperparathyroidism"
-  subclassOf:
-  - "primary_hyperparathyroidism"
-  disjointWith:
-  - "hypercalcemic_phpt"
-  - "secondary_hyperparathyroidism"
-  definition: "A phenotype of primary hyperparathyroidism defined by consistently\
-    \ elevated PTH concentrations with persistently normal total and ionized serum\
-    \ calcium levels after rigorous exclusion of secondary causes."
-  uplinksToCore: "verdict"
-  evidenceQuote: "Normocalcemic PHPT can be diagnosed in patients with elevated parathyroid\
-    \ hormone (PTH) concentrations in the setting of persistently normal serum total\
-    \ and ionized calcium levels."
-  canonicalSymbol: "normocalcemic_phpt"
-  entityClasses:
-  - "clinical_diagnosis"
-  - "parathyroid_disorder"
-  codes:
-  - "sctid:190045361000119101"
+  - "wd:Q1344835"
 - id: "hypercalcemic_phpt"
   ontologyKind: "CLASS"
   schemaTypes:
   - "MedicalCondition"
   prefLabel: "Hypercalcemic Primary Hyperparathyroidism"
   altLabels:
-  - "traditional hypercalcemic PHPT"
-  - "classic hypercalcemic PHPT"
   - "classic PHPT"
+  - "traditional PHPT"
   broader: "primary_hyperparathyroidism"
   subclassOf:
   - "primary_hyperparathyroidism"
   disjointWith:
   - "normocalcemic_phpt"
-  definition: "Classic phenotype of primary hyperparathyroidism characterized by elevated\
-    \ parathyroid hormone concentrations accompanied by elevated total or ionized\
-    \ serum calcium levels."
-  uplinksToCore: "verdict"
+  definition: "The classic form of primary hyperparathyroidism defined by elevated\
+    \ PTH with elevated serum calcium levels."
+  uplinksToCore: "schema:MedicalCondition"
   evidenceQuote: "Patients with typical hypercalcemic PHPT can occasionally have normal\
     \ serum calcium levels and should not be classified as having normocalcemic disease."
   canonicalSymbol: "hypercalcemic_phpt"
   entityClasses:
-  - "clinical_diagnosis"
-  - "parathyroid_disorder"
+  - "disease"
+  - "condition"
+  codes:
+  - "mesh:D049950"
 - id: "secondary_hyperparathyroidism"
   ontologyKind: "CLASS"
   schemaTypes:
   - "MedicalCondition"
   prefLabel: "Secondary Hyperparathyroidism"
-  altLabels:
-  - "secondary forms of hyperparathyroidism"
-  - "SHPT"
   broader: "hyperparathyroidism"
-  subclassOf:
-  - "hyperparathyroidism"
   disjointWith:
   - "primary_hyperparathyroidism"
-  - "normocalcemic_phpt"
-  definition: "Compensatory elevation of parathyroid hormone in response to non-autonomous\
-    \ stimuli such as vitamin D deficiency, renal failure, medications, malabsorption,\
-    \ hypercalciuria, or phosphate disorders."
-  uplinksToCore: "verdict"
-  evidenceQuote: "A diagnosis of normocalcemic disease is one of exclusion of secondary\
-    \ forms of hyperparathyroidism, including vitamin D deficiency, renal failure,\
-    \ medications, malabsorption, and hypercalciuria."
+  definition: "Compensatory PTH elevation driven by an extraparathyroid stimulus such\
+    \ as vitamin D deficiency, chronic kidney disease, medication effects, malabsorption,\
+    \ hypercalciuria, or phosphate metabolism disorders."
+  uplinksToCore: "schema:MedicalCondition"
+  evidenceQuote: "Normocalcemic PHPT is a diagnosis of exclusion. Secondary causes\
+    \ of hyperparathyroidism are common, and a rigorous exclusion of secondary causes\
+    \ is needed."
   canonicalSymbol: "secondary_hyperparathyroidism"
   entityClasses:
-  - "clinical_diagnosis"
-  - "parathyroid_disorder"
+  - "disease"
+  - "condition"
   codes:
-  - "mesh:D006962"
-  - "icd10:E21.1"
+  - "mesh:D006961"
   - "sctid:91478007"
   sameAs:
-  - "wd:Q3622611"
-- id: "multiglandular_disease"
-  ontologyKind: "CLASS"
+  - "wd:Q1344835"
+- id: "pth_level"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Multiglandular Parathyroid Disease"
+  - "QuantitativeValue"
+  prefLabel: "Parathyroid Hormone Level"
   altLabels:
-  - "MGD"
-  broader: "primary_hyperparathyroidism"
-  subclassOf:
-  - "primary_hyperparathyroidism"
-  definition: "Pathologic involvement of multiple parathyroid glands, occurring at\
-    \ higher prevalence in normocalcemic PHPT and reducing localization sensitivity."
-  uplinksToCore: "finding"
-  evidenceQuote: "Normocalcemic PHPT has been reported to have a higher prevalence\
-    \ of multiglandular disease, ranging from 0 to 43% (Table 4) (35,59,64–70)."
-  canonicalSymbol: "multiglandular_disease"
+  - "PTH"
+  - "serum PTH"
+  - "PTH concentration"
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "pth_level"
   entityClasses:
-  - "parathyroid_pathology"
-  sameAs:
-  - "wd:Q12693744"
-- id: "metabolic_bone_disease"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Metabolic Bone Disease"
-  altLabels:
-  - "Metabolic Bone Diseases"
-  - "Bone Diseases, Metabolic"
-  definition: "Disorders of bone strength, remodeling, or mineral density frequently\
-    \ associated with parathyroid dysfunction."
-  uplinksToCore: "schema:MedicalCondition"
-  evidenceQuote: "It is increasingly being diagnosed in the setting of evaluation\
-    \ for nephrolithiasis or metabolic bone diseases."
-  canonicalSymbol: "metabolic_bone_disease"
-  entityClasses:
-  - "bone_status"
-  - "phpt_complication"
+  - "biomarker"
   codes:
-  - "mesh:D001851"
-  - "sctid:50279003"
-  sameAs:
-  - "wd:Q6822340"
-- id: "osteoporosis"
-  ontologyKind: "CLASS"
+  - "mesh:D010281"
+- id: "serum_calcium_total"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Osteoporosis"
+  - "QuantitativeValue"
+  prefLabel: "Total Serum Calcium"
   altLabels:
-  - "low bone mass with osteoporosis"
-  broader: "metabolic_bone_disease"
-  subclassOf:
-  - "metabolic_bone_disease"
-  disjointWith:
-  - "osteopenia"
-  definition: "Skeletal disorder characterized by reduced bone mineral density and\
-    \ increased fracture susceptibility, commonly prompting evaluation for normocalcemic\
-    \ PHPT."
-  uplinksToCore: "finding"
-  evidenceQuote: "Bisphosphonates therefore seem to be safe and effective for the\
-    \ treatment of osteoporosis in normocalcemic, as in hypercalcemic, PHPT."
-  canonicalSymbol: "osteoporosis"
+  - "serum calcium"
+  - "albumin-adjusted calcium"
+  - "albumin-adjusted serum calcium"
+  - "corrected serum calcium"
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "serum_calcium_total"
   entityClasses:
-  - "bone_status"
-  - "phpt_complication"
+  - "biomarker"
   codes:
-  - "mesh:D010024"
-  - "sctid:64859006"
+  - "mesh:D002118"
+  - "loinc:17861-6"
+  - "sctid:166700005"
   sameAs:
-  - "wd:Q165328"
-- id: "osteopenia"
-  ontologyKind: "CLASS"
+  - "wd:Q21028902"
+- id: "serum_calcium_ionized"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Osteopenia"
+  - "QuantitativeValue"
+  prefLabel: "Ionized Serum Calcium"
   altLabels:
-  - "reduced bone density"
-  broader: "metabolic_bone_disease"
-  subclassOf:
-  - "metabolic_bone_disease"
-  disjointWith:
-  - "osteoporosis"
-  definition: "Moderately reduced bone mineral density that may warrant antiresorptive\
-    \ therapy when accompanied by elevated FRAX fracture risk."
-  uplinksToCore: "finding"
-  evidenceQuote: "We would consider antiresorptive agents in patients with osteoporosis\
-    \ or with osteopenia and elevated fracture risk as calculated by the country-specific\
-    \ FRAX score."
-  canonicalSymbol: "osteopenia"
+  - "ionized calcium"
+  - "free calcium"
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "serum_calcium_ionized"
   entityClasses:
-  - "bone_status"
+  - "biomarker"
   codes:
-  - "sctid:312894000"
-  sameAs:
-  - "wd:Q1367706"
-- id: "fragility_fracture"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Fragility Fracture"
-  altLabels:
-  - "fracture"
-  - "vertebral fracture"
-  - "fractures"
-  broader: "metabolic_bone_disease"
-  subclassOf:
-  - "metabolic_bone_disease"
-  definition: "Skeletal fracture representing a symptomatic bone complication or disease\
-    \ progression in primary hyperparathyroidism."
-  uplinksToCore: "finding"
-  evidenceQuote: "The Fourth International Workshop for the Management of Asymptomatic\
-    \ PHPT recommended PTX for normocalcemic PHPT if the patient developed a progression\
-    \ of the disease (such as worsening BMD) or new symptoms (i.e., fractures, kidney\
-    \ stones) in a very similar way to hypercalcemic patients (4)."
-  canonicalSymbol: "fragility_fracture"
-  entityClasses:
-  - "bone_status"
-  - "phpt_complication"
-  - "disease_progression"
-  codes:
-  - "sctid:72704001"
-  sameAs:
-  - "wd:Q81841"
+  - "mesh:D002118"
 - id: "nephrolithiasis"
   ontologyKind: "CLASS"
   schemaTypes:
@@ -295,817 +195,843 @@ entities:
   prefLabel: "Nephrolithiasis"
   altLabels:
   - "kidney stones"
-  - "urinary stones"
-  - "kidney stone"
-  definition: "Formation of renal calculi representing a classical symptomatic renal\
-    \ complication of primary hyperparathyroidism."
-  uplinksToCore: "finding"
-  evidenceQuote: "A newer phenotype of the disease is being described, primarily in\
-    \ patients presenting with nephrolithiasis or osteoporosis."
+  - "renal calculi"
+  uplinksToCore: "schema:MedicalCondition"
   canonicalSymbol: "nephrolithiasis"
   entityClasses:
-  - "renal_complication"
-  - "phpt_complication"
-  - "disease_progression"
+  - "disease"
+  - "condition"
   codes:
   - "mesh:D007669"
   - "icd10:N20"
   - "sctid:56491003"
   sameAs:
   - "wd:Q178623"
-- id: "secondary_hyperparathyroidism_cause"
+- id: "metabolic_bone_disease"
   ontologyKind: "CLASS"
   schemaTypes:
   - "MedicalCondition"
-  prefLabel: "Secondary Hyperparathyroidism Cause"
+  prefLabel: "Metabolic Bone Disease"
   altLabels:
-  - "secondary cause of hyperparathyroidism"
-  - "secondary causes"
-  definition: "Physiologic, pathologic, or pharmacologic factor capable of elevating\
-    \ PTH independently of primary parathyroid autonomy that must be excluded before\
-    \ diagnosing normocalcemic PHPT."
-  uplinksToCore: "finding"
-  evidenceQuote: "Secondary causes of hyperparathyroidism are common, and a rigorous\
-    \ exclusion of secondary causes is needed."
-  canonicalSymbol: "secondary_hyperparathyroidism_cause"
+  - "bone disease"
+  - "osteoporosis"
+  - "bone diseases metabolic"
+  - "Metabolic Bone Diseases"
+  uplinksToCore: "schema:MedicalCondition"
+  canonicalSymbol: "metabolic_bone_disease"
   entityClasses:
-  - "secondary_cause"
+  - "disease"
+  - "condition"
+  codes:
+  - "mesh:D001851"
+  - "sctid:50279003"
+  sameAs:
+  - "wd:Q6822340"
 - id: "vitamin_d_deficiency"
   ontologyKind: "CLASS"
   schemaTypes:
   - "MedicalCondition"
   prefLabel: "Vitamin D Deficiency"
   altLabels:
-  - "low 25-hydroxyvitamin D"
-  broader: "secondary_hyperparathyroidism_cause"
-  subclassOf:
-  - "secondary_hyperparathyroidism_cause"
-  definition: "Insufficient serum 25-hydroxyvitamin D concentration (<20 ng/mL per\
-    \ Fourth International Workshop or <30 ng/mL per ESE) causing secondary elevation\
-    \ of PTH."
-  uplinksToCore: "finding"
+  - "25-hydroxyvitamin D deficiency"
+  definition: "Insufficient serum 25-hydroxyvitamin D levels (<20 ng/mL per Fourth\
+    \ International Workshop, <30 ng/mL per ESE) constituting a common secondary cause\
+    \ of hyperparathyroidism."
+  uplinksToCore: "schema:MedicalCondition"
   evidenceQuote: "Vitamin D is a common secondary cause of hyperparathyroidism, and\
     \ it may take months for secondary hyperparathyroidism to resolve after treatment\
     \ of vitamin D deficiency."
   canonicalSymbol: "vitamin_d_deficiency"
   entityClasses:
-  - "secondary_cause"
+  - "disease"
+  - "condition"
   codes:
   - "mesh:D014808"
   - "icd10:E55"
   - "sctid:34713006"
   sameAs:
   - "wd:Q4138762"
-- id: "chronic_kidney_disease"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Chronic Kidney Disease"
-  altLabels:
-  - "renal failure"
-  - "stage 3-5 chronic kidney disease"
-  - "CKD"
-  broader: "secondary_hyperparathyroidism_cause"
-  subclassOf:
-  - "secondary_hyperparathyroidism_cause"
-  definition: "Impaired renal function defined by eGFR <60 mL/min (stage 3-5 CKD)\
-    \ that causes secondary hyperparathyroidism."
-  uplinksToCore: "finding"
-  evidenceQuote: "To make a diagnosis of normocalcemic PHPT, eGFR should be at least\
-    \ 60 mL/min to exclude stage 3-5 chronic kidney disease as a cause of hyperparathyroidism\
-    \ (10,11)."
-  canonicalSymbol: "chronic_kidney_disease"
-  entityClasses:
-  - "secondary_cause"
-  codes:
-  - "mesh:D051436"
-  - "sctid:709044004"
-  - "icd10:N18.9"
-  sameAs:
-  - "wd:Q736715"
-- id: "malabsorption_or_low_calcium_intake"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Insufficient Calcium Intake or Malabsorption"
-  altLabels:
-  - "insufficient calcium intake"
-  - "malabsorption"
-  - "celiac disease"
-  - "gastric bypass"
-  - "low calcium intake"
-  broader: "secondary_hyperparathyroidism_cause"
-  subclassOf:
-  - "secondary_hyperparathyroidism_cause"
-  definition: "Inadequate dietary calcium absorption due to low calcium intake, celiac\
-    \ disease, or gastric bypass surgery resulting in secondary hyperparathyroidism."
-  uplinksToCore: "finding"
-  evidenceQuote: "Low calcium intake, celiac disease, and gastric bypass procedures\
-    \ can result in hyperparathyroidism (20,21)."
-  canonicalSymbol: "malabsorption_or_low_calcium_intake"
-  entityClasses:
-  - "secondary_cause"
-- id: "hypercalciuria"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Hypercalciuria"
-  altLabels:
-  - "elevated 24-hour urine calcium"
-  broader: "secondary_hyperparathyroidism_cause"
-  subclassOf:
-  - "secondary_hyperparathyroidism_cause"
-  definition: "Excessive urinary calcium excretion defined as 24-hour urine calcium\
-    \ >250 mg for women or >300 mg for men that must be excluded as a secondary cause\
-    \ of elevated PTH."
-  uplinksToCore: "finding"
-  evidenceQuote: "It has been recommended to exclude hypercalciuria, defined as a\
-    \ 24-hour urine calcium excretion >250 mg for women or >300 mg for men (22)."
-  canonicalSymbol: "hypercalciuria"
-  entityClasses:
-  - "secondary_cause"
-  codes:
-  - "sctid:71938000"
-  - "icd10:R82.994"
-  sameAs:
-  - "wd:Q2526358"
-- id: "phosphate_metabolism_disorder"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "MedicalCondition"
-  prefLabel: "Disorder of Phosphate Metabolism"
-  altLabels:
-  - "disorders of phosphate metabolism"
-  - "hypophosphatemia"
-  - "hyperphosphatemia"
-  broader: "secondary_hyperparathyroidism_cause"
-  subclassOf:
-  - "secondary_hyperparathyroidism_cause"
-  definition: "Abnormalities of extracellular phosphate homeostasis, including hypophosphatemia\
-    \ and hyperphosphatemia, that elevate PTH and must be excluded under ESE consensus\
-    \ criteria."
-  uplinksToCore: "finding"
-  evidenceQuote: "Since extracellular phosphate regulation involves change in PTH\
-    \ concentrations, both hypo- and hyperphosphatemia can cause hyperparathyroidism\
-    \ (23)."
-  canonicalSymbol: "phosphate_metabolism_disorder"
-  entityClasses:
-  - "secondary_cause"
-- id: "pth_elevating_medication"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "DrugClass"
-  prefLabel: "PTH-Elevating Medication"
-  altLabels:
-  - "offending medication"
-  - "medications causing hyperparathyroidism"
-  broader: "secondary_hyperparathyroidism_cause"
-  subclassOf:
-  - "secondary_hyperparathyroidism_cause"
-  definition: "Pharmacologic agent known or suspected to induce secondary elevations\
-    \ in parathyroid hormone concentration."
-  uplinksToCore: "schema:Drug"
-  evidenceQuote: "A diagnosis of normocalcemic disease is one of exclusion of secondary\
-    \ forms of hyperparathyroidism, including vitamin D deficiency, renal failure,\
-    \ medications, malabsorption, and hypercalciuria."
-  canonicalSymbol: "pth_elevating_medication"
-  entityClasses:
-  - "offending_medication_class"
-  - "secondary_cause"
-- id: "antiresorptive_medication"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "DrugClass"
-  prefLabel: "Antiresorptive Medication"
-  altLabels:
-  - "antiresorptive agents"
-  - "antiresorptive therapy"
-  - "antiresorptive medications"
-  broader: "pth_elevating_medication"
-  subclassOf:
-  - "pth_elevating_medication"
-  definition: "Drug class that inhibits skeletal calcium release, both treating osteoporosis\
-    \ and potentially inducing secondary elevations in PTH."
-  uplinksToCore: "schema:Drug"
-  evidenceQuote: "Antiresorptive medications, including bisphosphonates and denosumab,\
-    \ are a known cause of hyperparathyroidism by blocking calcium release from the\
-    \ skeleton (12–14)."
-  canonicalSymbol: "antiresorptive_medication"
-  entityClasses:
-  - "offending_medication_class"
-  - "osteoporosis_therapy"
-- id: "bisphosphonate"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "DrugClass"
-  prefLabel: "Bisphosphonate"
-  altLabels:
-  - "bisphosphonates"
-  - "bisphosphonate therapy"
-  broader: "antiresorptive_medication"
-  subclassOf:
-  - "antiresorptive_medication"
-  definition: "Class of antiresorptive medications effective for improving BMD in\
-    \ normocalcemic PHPT with osteoporosis while also capable of elevating PTH."
-  uplinksToCore: "schema:Drug"
-  evidenceQuote: "Bisphosphonates therefore seem to be safe and effective for the\
-    \ treatment of osteoporosis in normocalcemic, as in hypercalcemic, PHPT."
-  canonicalSymbol: "bisphosphonate"
-  entityClasses:
-  - "offending_medication_class"
-  - "antiresorptive_medication"
-  - "osteoporosis_therapy"
-  codes:
-  - "sctid:372907000"
-- id: "alendronate"
-  ontologyKind: "INDIVIDUAL"
-  schemaTypes:
-  - "Drug"
-  prefLabel: "Alendronate"
-  altLabels:
-  - "oral alendronate"
-  broader: "bisphosphonate"
-  subclassOf:
-  - "bisphosphonate"
-  definition: "Oral bisphosphonate shown to improve lumbar spine, femoral neck, and\
-    \ total hip BMD in postmenopausal women with normocalcemic PHPT when combined\
-    \ with cholecalciferol."
-  uplinksToCore: "remedy"
-  evidenceQuote: "One prospective open-label study evaluated the effects of oral alendronate\
-    \ in 30 postmenopausal women with normocalcemic PHPT (52)."
-  canonicalSymbol: "alendronate"
-  entityClasses:
-  - "bisphosphonate"
-  - "antiresorptive_medication"
-  - "osteoporosis_therapy"
-  codes:
-  - "sctid:391730008"
-- id: "zoledronic_acid"
-  ontologyKind: "INDIVIDUAL"
-  schemaTypes:
-  - "Drug"
-  prefLabel: "Zoledronic Acid"
-  altLabels:
-  - "zoledronic acid infusion"
-  broader: "bisphosphonate"
-  subclassOf:
-  - "bisphosphonate"
-  definition: "Intravenous bisphosphonate after which elevated PTH concentrations\
-    \ can persist for up to one year."
-  uplinksToCore: "schema:Drug"
-  evidenceQuote: "With zoledronic acid infusion, elevated PTH concentrations can persist\
-    \ for up to a year after the dose."
-  canonicalSymbol: "zoledronic_acid"
-  entityClasses:
-  - "bisphosphonate"
-  - "offending_medication_class"
-  codes:
-  - "sctid:134600006"
-- id: "denosumab"
-  ontologyKind: "INDIVIDUAL"
-  schemaTypes:
-  - "Drug"
-  prefLabel: "Denosumab"
-  altLabels:
-  - "denosumab therapy"
-  broader: "antiresorptive_medication"
-  subclassOf:
-  - "antiresorptive_medication"
-  definition: "Antiresorptive monoclonal antibody causing an exuberant increase in\
-    \ PTH peaking around 3 months post-dose."
-  uplinksToCore: "schema:Drug"
-  evidenceQuote: "Denosumab results in an exuberant increase in PTH concentrations\
-    \ peaking at around 3 months after the dose, with subsequently decline until the\
-    \ next dose."
-  canonicalSymbol: "denosumab"
-  entityClasses:
-  - "antiresorptive_medication"
-  - "offending_medication_class"
-  codes:
-  - "sctid:446321003"
-- id: "lithium"
-  ontologyKind: "INDIVIDUAL"
-  schemaTypes:
-  - "Drug"
-  prefLabel: "Lithium"
-  altLabels:
-  - "lithium therapy"
-  broader: "pth_elevating_medication"
-  subclassOf:
-  - "pth_elevating_medication"
-  definition: "Psychotropic agent that shifts parathyroid calcium sensing and can\
-    \ induce hyperparathyroidism."
-  uplinksToCore: "schema:Drug"
-  evidenceQuote: "By shifting calcium sensing, lithium can result in hyperparathyroidism\
-    \ (15)."
-  canonicalSymbol: "lithium"
-  entityClasses:
-  - "offending_medication_class"
-  codes:
-  - "sctid:85899009"
-- id: "diuretic"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "DrugClass"
-  prefLabel: "Diuretic"
-  altLabels:
-  - "diuretics"
-  broader: "pth_elevating_medication"
-  subclassOf:
-  - "pth_elevating_medication"
-  definition: "Class of renal-acting medications recommended for exclusion as a secondary\
-    \ cause of elevated PTH."
-  uplinksToCore: "schema:Drug"
-  evidenceQuote: "It is recommended to exclude diuretics as a cause of hyperparathyroidism."
-  canonicalSymbol: "diuretic"
-  entityClasses:
-  - "offending_medication_class"
-  codes:
-  - "sctid:372695000"
-- id: "hydrochlorothiazide"
-  ontologyKind: "INDIVIDUAL"
-  schemaTypes:
-  - "Drug"
-  prefLabel: "Hydrochlorothiazide"
-  altLabels:
-  - "thiazide diuretic"
-  - "thiazide diuretics"
-  broader: "diuretic"
-  subclassOf:
-  - "diuretic"
-  definition: "Thiazide diuretic both considered among diuretics to exclude and recommended\
-    \ by the ESE consensus as a diagnostic trial to resolve hypercalciuria-driven\
-    \ PTH elevation."
-  uplinksToCore: "schema:Drug"
-  evidenceQuote: "The European Society of Endocrinology Expert Consensus recommends\
-    \ a trial of hydrochlorothiazide to determine if improving the hypercalciuria\
-    \ can resolve the elevation in PTH concentrations (5)."
-  canonicalSymbol: "hydrochlorothiazide"
-  entityClasses:
-  - "diuretic"
-  - "offending_medication_class"
-- id: "furosemide"
-  ontologyKind: "INDIVIDUAL"
-  schemaTypes:
-  - "Drug"
-  prefLabel: "Furosemide"
-  altLabels:
-  - "loop diuretic"
-  broader: "diuretic"
-  subclassOf:
-  - "diuretic"
-  definition: "Loop diuretic mentioned among diuretics with an unclear relationship\
-    \ to PTH concentrations that should be excluded during diagnostic workup."
-  uplinksToCore: "schema:Drug"
-  evidenceQuote: "The relationship between the diuretics hydrochlorothiazide and furosemide\
-    \ and PTH concentrations is less clear (16,17)."
-  canonicalSymbol: "furosemide"
-  entityClasses:
-  - "diuretic"
-  - "offending_medication_class"
-- id: "proton_pump_inhibitor"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "DrugClass"
-  prefLabel: "Proton Pump Inhibitor"
-  altLabels:
-  - "proton pump inhibitors"
-  - "PPI"
-  broader: "pth_elevating_medication"
-  subclassOf:
-  - "pth_elevating_medication"
-  definition: "Acid-suppressing drug class with newer data indicating potential to\
-    \ elevate PTH concentrations."
-  uplinksToCore: "schema:Drug"
-  evidenceQuote: "Newer data also indicate that proton pump inhibitors (18) and SGLT-2\
-    \ inhibitors (19) may also result in elevated PTH concentrations."
-  canonicalSymbol: "proton_pump_inhibitor"
-  entityClasses:
-  - "offending_medication_class"
-- id: "sglt2_inhibitor"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "DrugClass"
-  prefLabel: "SGLT-2 Inhibitor"
-  altLabels:
-  - "SGLT-2 inhibitors"
-  - "SGLT2 inhibitor"
-  broader: "pth_elevating_medication"
-  subclassOf:
-  - "pth_elevating_medication"
-  definition: "Sodium-glucose cotransporter-2 inhibitor drug class with newer data\
-    \ indicating potential to elevate PTH concentrations."
-  uplinksToCore: "schema:Drug"
-  evidenceQuote: "Newer data also indicate that proton pump inhibitors (18) and SGLT-2\
-    \ inhibitors (19) may also result in elevated PTH concentrations."
-  canonicalSymbol: "sglt2_inhibitor"
-  entityClasses:
-  - "offending_medication_class"
-- id: "cinacalcet"
-  ontologyKind: "INDIVIDUAL"
-  schemaTypes:
-  - "Drug"
-  prefLabel: "Cinacalcet"
-  altLabels:
-  - "calcimimetic"
-  definition: "Calcimimetic approved by the FDA and EMA for hypercalcemia in PHPT\
-    \ when surgery is not feasible, but considered unreasonable in normocalcemic PHPT."
-  uplinksToCore: "remedy"
-  evidenceQuote: "Thus, in our opinion the use of cinacalcet in patients with normocalcemic\
-    \ PHPT patients is unreasonable."
-  canonicalSymbol: "cinacalcet"
-  entityClasses:
-  - "phpt_medical_therapy"
-- id: "cholecalciferol"
-  ontologyKind: "INDIVIDUAL"
-  schemaTypes:
-  - "Drug"
-  prefLabel: "Cholecalciferol"
-  altLabels:
-  - "vitamin D3"
-  - "vitamin D supplementation"
-  definition: "Vitamin D3 supplement co-administered with alendronate in a randomized\
-    \ study of postmenopausal women with normocalcemic PHPT."
-  uplinksToCore: "remedy"
-  evidenceQuote: "Patients were randomized to receive alendronate and cholecalciferol\
-    \ or cholecalciferol alone for 12 months."
-  canonicalSymbol: "cholecalciferol"
-  entityClasses:
-  - "vitamin_d_supplement"
-- id: "parathyroid_hormone"
+- id: "hydroxyvitamin_d_25"
   ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
-  - "MedicalTest"
-  prefLabel: "Parathyroid Hormone"
-  altLabels:
-  - "PTH"
-  - "serum PTH"
-  - "PTH concentrations"
-  definition: "Peptide hormone secreted by the parathyroid glands whose persistent\
-    \ elevation on multiple occasions at least 3 months apart is required to diagnose\
-    \ normocalcemic PHPT."
-  uplinksToCore: "dimension:concentration"
-  evidenceQuote: "The guidelines generally recommend that a diagnosis of normocalcemic\
-    \ PHPT be made in individuals with an elevated PTH concentration on multiple occasions\
-    \ at least three months apart, in the setting of consistently normal serum calcium\
-    \ (both total and ionized serum calcium)."
-  canonicalSymbol: "parathyroid_hormone"
-  entityClasses:
-  - "diagnostic_biomarker"
-  codes:
-  - "mesh:D010281"
-- id: "intraoperative_pth"
-  ontologyKind: "ATTRIBUTE_CONCEPT"
-  schemaTypes:
-  - "MedicalTest"
-  prefLabel: "Intraoperative Parathyroid Hormone"
-  altLabels:
-  - "ioPTH"
-  - "intraoperative PTH"
-  broader: "parathyroid_hormone"
-  subclassOf:
-  - "parathyroid_hormone"
-  definition: "Real-time intraoperative parathyroid hormone measurement used during\
-    \ parathyroidectomy to assess biochemical cure and guide conversion to four-gland\
-    \ exploration."
-  uplinksToCore: "dimension:concentration"
-  evidenceQuote: "Several authors have recommended using intraoperative PTH (ioPTH)\
-    \ in this context to guide appropriate resection considering that its decline\
-    \ might take longer than that observed during PTX for classic PHPT (72)."
-  canonicalSymbol: "intraoperative_pth"
-  entityClasses:
-  - "diagnostic_biomarker"
-  - "intraoperative_monitoring"
-- id: "serum_calcium"
-  ontologyKind: "ATTRIBUTE_CONCEPT"
-  schemaTypes:
-  - "MedicalTest"
-  prefLabel: "Serum Calcium"
-  altLabels:
-  - "Calcium"
-  - "serum total calcium"
-  - "albumin-adjusted total serum calcium"
-  - "SY7Q814VUP"
-  definition: "Total serum calcium concentration (albumin-adjusted) that must remain\
-    \ consistently normal to diagnose normocalcemic PHPT."
-  uplinksToCore: "dimension:concentration"
-  evidenceQuote: "Normocalcemic PHPT can be diagnosed in patients with elevated parathyroid\
-    \ hormone (PTH) concentrations in the setting of persistently normal serum total\
-    \ and ionized calcium levels."
-  canonicalSymbol: "serum_calcium"
-  entityClasses:
-  - "diagnostic_biomarker"
-  codes:
-  - "mesh:D002118"
-- id: "ionized_calcium"
-  ontologyKind: "ATTRIBUTE_CONCEPT"
-  schemaTypes:
-  - "MedicalTest"
-  prefLabel: "Ionized Calcium"
-  altLabels:
-  - "ionized serum calcium"
-  - "ionized calcium levels"
-  broader: "serum_calcium"
-  subclassOf:
-  - "serum_calcium"
-  definition: "Biologically active free calcium fraction required in normocalcemic\
-    \ PHPT evaluation because 4-64% of suspected cases reclassify to hypercalcemic\
-    \ PHPT upon its measurement."
-  uplinksToCore: "dimension:concentration"
-  evidenceQuote: "Ionized calcium should be measured as part of the evaluation of\
-    \ a patient suspected of having normocalcemic disease, since 4-64% of patients\
-    \ with a diagnosis of normocalcemic PHPT can be reclassified as having traditional\
-    \ hypercalcemic disease with measurement of ionized calcium levels (7–9)."
-  canonicalSymbol: "ionized_calcium"
-  entityClasses:
-  - "diagnostic_biomarker"
-- id: "vitamin_d_25oh"
-  ontologyKind: "ATTRIBUTE_CONCEPT"
-  schemaTypes:
-  - "MedicalTest"
+  - "QuantitativeValue"
   prefLabel: "25-Hydroxyvitamin D"
   altLabels:
   - "25(OH)D"
-  definition: "Circulating biomarker of vitamin D status required to be >=20 ng/mL\
-    \ (Fourth International Workshop) or >=30 ng/mL (ESE) to exclude vitamin D deficiency."
-  uplinksToCore: "dimension:concentration"
-  evidenceQuote: "The 25-hydroxyvitamin D level should be at minimum 20 ng/mL as per\
-    \ the Fourth International Workshop guidelines (3), and at least 30 ng/mL as per\
-    \ the European Society of Endocrinology Expert Consensus to make a diagnosis of\
-    \ normocalcemic disease (5)."
-  canonicalSymbol: "vitamin_d_25oh"
+  - "serum 25-hydroxyvitamin D"
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "hydroxyvitamin_d_25"
   entityClasses:
-  - "diagnostic_biomarker"
-- id: "egfr"
+  - "biomarker"
+  codes:
+  - "sctid:707053000"
+  sameAs:
+  - "wd:Q141504366"
+- id: "fourth_international_workshop_guidelines"
+  ontologyKind: "INDIVIDUAL"
+  schemaTypes:
+  - "MedicalGuideline"
+  prefLabel: "Fourth International Workshop on the Management of Asymptomatic Primary\
+    \ Hyperparathyroidism"
+  altLabels:
+  - "Fourth International Workshop guidelines"
+  - "2013 Workshop recommendations"
+  uplinksToCore: "schema:MedicalGuideline"
+  canonicalSymbol: "fourth_international_workshop_guidelines"
+  entityClasses:
+  - "guideline"
+- id: "ese_consensus_2021"
+  ontologyKind: "INDIVIDUAL"
+  schemaTypes:
+  - "MedicalGuideline"
+  prefLabel: "European Society of Endocrinology Educational Program of Parathyroid\
+    \ Disorders 2021"
+  altLabels:
+  - "ESE Expert Consensus"
+  - "ESE 2021 guidelines"
+  uplinksToCore: "schema:MedicalGuideline"
+  canonicalSymbol: "ese_consensus_2021"
+  entityClasses:
+  - "guideline"
+- id: "third_international_workshop_2008"
+  ontologyKind: "INDIVIDUAL"
+  schemaTypes:
+  - "MedicalGuideline"
+  prefLabel: "Third International Workshop on the Management of Asymptomatic Primary\
+    \ Hyperparathyroidism"
+  altLabels:
+  - "2008 Workshop"
+  uplinksToCore: "schema:MedicalGuideline"
+  canonicalSymbol: "third_international_workshop_2008"
+  entityClasses:
+  - "guideline"
+- id: "normocalcemic_phpt_symptomatic_presentation"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "MedicalCondition"
+  prefLabel: "Symptomatic Normocalcemic PHPT Presentation"
+  altLabels:
+  - "symptomatic normocalcemic primary hyperparathyroidism"
+  broader: "primary_hyperparathyroidism"
+  definition: "Clinical presentation of normocalcemic PHPT characterized by skeletal\
+    \ complications (osteoporosis, fragility fractures) or renal complications (nephrolithiasis)\
+    \ prompting diagnostic evaluation."
+  uplinksToCore: "schema:MedicalCondition"
+  canonicalSymbol: "normocalcemic_phpt_symptomatic_presentation"
+  entityClasses:
+  - "condition"
+  - "clinical_presentation"
+- id: "normocalcemic_phpt_asymptomatic_presentation"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "MedicalCondition"
+  prefLabel: "Asymptomatic Normocalcemic PHPT Presentation"
+  altLabels:
+  - "asymptomatic normocalcemic primary hyperparathyroidism"
+  broader: "primary_hyperparathyroidism"
+  definition: "Normocalcemic PHPT identified through biochemical testing in unselected\
+    \ populations without overt skeletal or renal complications, showing no significant\
+    \ differences from euparathyroid controls in clinical indices, bone turnover markers,\
+    \ or bone mass."
+  uplinksToCore: "schema:MedicalCondition"
+  canonicalSymbol: "normocalcemic_phpt_asymptomatic_presentation"
+  entityClasses:
+  - "condition"
+  - "clinical_presentation"
+- id: "selection_bias_normocalcemic_screening"
   ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
-  - "MedicalTest"
-  prefLabel: "Estimated Glomerular Filtration Rate"
+  - "Thing"
+  prefLabel: "Selection Bias in Normocalcemic PHPT Screening"
   altLabels:
-  - "GFR"
-  definition: "Measure of renal filtration function required to be at least 60 mL/min\
-    \ to exclude stage 3-5 chronic kidney disease as a cause of secondary hyperparathyroidism."
-  uplinksToCore: "dimension:flow_rate"
-  evidenceQuote: "To make a diagnosis of normocalcemic PHPT, eGFR should be at least\
-    \ 60 mL/min to exclude stage 3-5 chronic kidney disease as a cause of hyperparathyroidism\
-    \ (10,11)."
-  canonicalSymbol: "egfr"
+  - "screening selection bias"
+  definition: "The phenomenon whereby patients with normal serum calcium are only\
+    \ screened for parathyroid disease in the setting of fracture or nephrolithiasis,\
+    \ leading to symptomatic cohorts dominating the literature and potentially overestimating\
+    \ complication rates."
+  uplinksToCore: "schema:Thing"
+  canonicalSymbol: "selection_bias_normocalcemic_screening"
   entityClasses:
-  - "diagnostic_biomarker"
-- id: "urine_calcium_24h"
+  - "methodological_concept"
+- id: "nonclassical_manifestation_phpt"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "MedicalCondition"
+  prefLabel: "Nonclassical Manifestations of PHPT"
+  altLabels:
+  - "atypical PHPT complications"
+  broader: "primary_hyperparathyroidism"
+  definition: "Potential systemic complications of mild asymptomatic PHPT including\
+    \ hypertension, left ventricular hypertrophy, glucose intolerance, altered glucose\
+    \ metabolism, vascular stiffness, coronary artery calcium accumulation, and reduced\
+    \ quality of life, with mixed evidence across studies."
+  uplinksToCore: "schema:MedicalCondition"
+  canonicalSymbol: "nonclassical_manifestation_phpt"
+  entityClasses:
+  - "condition"
+  - "complication"
+- id: "euparathyroid_comparator"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "MedicalCondition"
+  prefLabel: "Euparathyroid Comparator State"
+  altLabels:
+  - "normal parathyroid function"
+  definition: "Reference physiological state with normal PTH and calcium levels used\
+    \ as a comparator in population-based studies showing no significant differences\
+    \ in clinical indices, bone turnover markers, or bone mass versus normocalcemic\
+    \ PHPT patients."
+  uplinksToCore: "schema:MedicalCondition"
+  canonicalSymbol: "euparathyroid_comparator"
+  entityClasses:
+  - "condition"
+  - "reference_state"
+- id: "secondary_hyperparathyroidism_comparator"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "MedicalCondition"
+  prefLabel: "Secondary Hyperparathyroidism Comparator"
+  broader: "secondary_hyperparathyroidism"
+  definition: "Compensatory PTH elevation from identifiable causes (vitamin D deficiency,\
+    \ CKD, medications, malabsorption) used as a comparator in population-based studies\
+    \ showing similar clinical indices to normocalcemic PHPT patients."
+  uplinksToCore: "schema:MedicalCondition"
+  canonicalSymbol: "secondary_hyperparathyroidism_comparator"
+  entityClasses:
+  - "condition"
+  - "comparator_state"
+- id: "alendronate_cholecalciferol_regimen"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "Drug"
+  - "MedicalTherapy"
+  prefLabel: "Alendronate Plus Cholecalciferol Combination Therapy"
+  altLabels:
+  - "oral alendronate and cholecalciferol"
+  broader: "antiresorptive_therapy"
+  definition: "Fixed combination regimen of oral alendronate (bisphosphonate) plus\
+    \ cholecalciferol (vitamin D3) evaluated prospectively for 12 months in postmenopausal\
+    \ women with normocalcemic PHPT, demonstrating significant BMD improvements at\
+    \ lumbar spine (+4.7%), femoral neck (+2.6%), and total hip (+4.0%)."
+  uplinksToCore: "schema:Drug"
+  canonicalSymbol: "alendronate_cholecalciferol_regimen"
+  entityClasses:
+  - "drug_regimen"
+  - "medical_therapy"
+- id: "cholecalciferol_monotherapy"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "Drug"
+  - "MedicalTherapy"
+  prefLabel: "Cholecalciferol Monotherapy"
+  altLabels:
+  - "vitamin D3 alone"
+  broader: "vitamin_d_supplementation"
+  definition: "Cholecalciferol (vitamin D3) administered alone without concurrent\
+    \ bisphosphonate, associated with significant BMD decreases at lumbar spine (-1.6%),\
+    \ femoral neck (-1.7%), and total hip (-1.4%) over 12 months in postmenopausal\
+    \ women with normocalcemic PHPT."
+  uplinksToCore: "schema:Drug"
+  canonicalSymbol: "cholecalciferol_monotherapy"
+  entityClasses:
+  - "drug_regimen"
+  - "medical_therapy"
+- id: "cinacalcet_normocalcemic_not_indicated"
   ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
-  - "MedicalTest"
-  prefLabel: "24-Hour Urine Calcium Excretion"
+  - "MedicalEntity"
+  prefLabel: "Cinacalcet Not Indicated for Normocalcemic PHPT"
   altLabels:
-  - "24h urine calcium"
-  definition: "Daily urinary calcium excretion measured to exclude hypercalciuria\
-    \ (>250 mg/24h in women or >300 mg/24h in men)."
-  uplinksToCore: "dimension:mass"
-  evidenceQuote: "It has been recommended to exclude hypercalciuria, defined as a\
-    \ 24-hour urine calcium excretion >250 mg for women or >300 mg for men (22)."
-  canonicalSymbol: "urine_calcium_24h"
+  - "cinacalcet contraindication in normocalcemic phenotype"
+  broader: "drug_indication_constraint"
+  definition: "Cinacalcet is FDA-approved for severe hypercalcemia in PHPT patients\
+    \ unable to undergo parathyroidectomy and EMA-approved for reduction of hypercalcemia\
+    \ when surgery is contraindicated; its use in normocalcemic PHPT is considered\
+    \ unreasonable because there is no hypercalcemia to reduce."
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "cinacalcet_normocalcemic_not_indicated"
   entityClasses:
-  - "diagnostic_biomarker"
-- id: "bone_mineral_density"
+  - "clinical_constraint"
+  - "drug_indication"
+- id: "frax_score_country_specific"
   ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
-  - "MedicalTest"
-  prefLabel: "Bone Mineral Density"
+  - "QuantitativeValue"
+  prefLabel: "Country-Specific FRAX Score"
   altLabels:
-  - "BMD"
-  - "bone density"
-  definition: "Quantitative skeletal mineral density measurement used to evaluate\
-    \ osteoporosis, disease progression, and response to medical or surgical therapy."
-  uplinksToCore: "finding"
-  evidenceQuote: "Successful PTX has been reported to be followed at 1 year by a significant\
-    \ individual BMD gain in nearly half of normocalcemic PHPT patients with osteoporosis\
-    \ (Table 4) (59,64,67,70)."
-  canonicalSymbol: "bone_mineral_density"
+  - "FRAX fracture probability calculator"
+  broader: "fracture_risk_assessment_tool"
+  definition: "Country-specific fracture risk assessment tool used to calculate 10-year\
+    \ probability of major osteoporotic fracture and hip fracture, guiding antiresorptive\
+    \ therapy decisions in patients with osteopenia and normocalcemic PHPT."
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "frax_score_country_specific"
   entityClasses:
-  - "diagnostic_biomarker"
-  - "clinical_outcome"
-- id: "parathyroid_localization_imaging"
+  - "clinical_assessment_tool"
+  - "biomarker"
+- id: "spontaneous_pth_normalization"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "MedicalEntity"
+  prefLabel: "Spontaneous PTH Normalization in Normocalcemic PHPT"
+  altLabels:
+  - "reversion to normal PTH levels"
+  broader: "natural_history_phenomenon"
+  definition: "Phenomenon whereby a proportion of patients initially diagnosed with\
+    \ normocalcemic PHPT spontaneously revert to having normal PTH levels without\
+    \ intervention, raising questions about the significance of the diagnosis when\
+    \ it represents only a transient biochemical signature."
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "spontaneous_pth_normalization"
+  entityClasses:
+  - "natural_history_concept"
+  - "clinical_presentation"
+- id: "bmd_change_percent"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "QuantitativeValue"
+  prefLabel: "Bone Mineral Density Change Percentage"
+  altLabels:
+  - "BMD percent change"
+  - "densitometric change"
+  broader: "bone_density_measurement"
+  definition: "Percentage change in bone mineral density at specific skeletal sites\
+    \ (lumbar spine, femoral neck, total hip, distal radius one-third) following pharmacologic\
+    \ intervention, used to evaluate treatment efficacy in normocalcemic PHPT."
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "bmd_change_percent"
+  entityClasses:
+  - "biomarker"
+  - "clinical_outcome_measure"
+- id: "parathyroidectomy_normocalcemic_phpt"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "ImagingTest"
-  prefLabel: "Parathyroid Localization Imaging"
+  - "MedicalProcedure"
+  prefLabel: "Parathyroidectomy for Normocalcemic PHPT"
   altLabels:
-  - "preoperative localization studies"
-  - "localization imaging"
-  definition: "Imaging modalities used preoperatively to identify hyperfunctioning\
-    \ parathyroid gland(s) and guide surgical planning."
-  uplinksToCore: "schema:ImagingTest"
-  evidenceQuote: "Preoperative localization studies are critical to the surgical management\
-    \ of PHPT."
-  canonicalSymbol: "parathyroid_localization_imaging"
+  - "PTX for normocalcemic PHPT"
+  - "surgery for normocalcemic primary hyperparathyroidism"
+  broader: "primary_hyperparathyroidism_management"
+  definition: "Surgical removal of parathyroid gland(s) indicated for normocalcemic\
+    \ PHPT patients with compelling indications, disease progression, symptoms, and\
+    \ a clear surgical target on localization studies."
+  uplinksToCore: "schema:MedicalProcedure"
+  canonicalSymbol: "parathyroidectomy_normocalcemic_phpt"
   entityClasses:
-  - "localization_modality"
-- id: "neck_ultrasonography"
+  - "medical_procedure"
+  - "surgical_intervention"
+- id: "neck_ultrasonography_localization"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "ImagingTest"
-  prefLabel: "Neck Ultrasonography"
+  - "MedicalProcedure"
+  prefLabel: "Neck Ultrasonography for Parathyroid Localization"
   altLabels:
-  - "neck ultrasound"
-  - "US"
-  broader: "parathyroid_localization_imaging"
-  subclassOf:
-  - "parathyroid_localization_imaging"
-  definition: "First-line sonographic imaging test to localize hyperfunctioning parathyroid\
-    \ gland(s) with 2-75% positivity in normocalcemic PHPT."
-  uplinksToCore: "schema:ImagingTest"
-  evidenceQuote: "Neck ultrasonography and 99mTc-sestamibi scintigraphy are generally\
-    \ the first-line imaging tests to localize the hyperfunctioning gland(s) (56)."
-  canonicalSymbol: "neck_ultrasonography"
+  - "neck US"
+  - "parathyroid ultrasound"
+  broader: "preoperative_localization_imaging"
+  definition: "First-line imaging test using ultrasonography to localize hyperfunctioning\
+    \ parathyroid gland(s); positivity rate ranges from 2% to 75% in normocalcemic\
+    \ PHPT depending on population and exclusion criteria."
+  uplinksToCore: "schema:MedicalProcedure"
+  canonicalSymbol: "neck_ultrasonography_localization"
   entityClasses:
-  - "first_line_localization_imaging"
-  - "localization_modality"
-- id: "tc99m_sestamibi_scintigraphy"
+  - "imaging_modality"
+  - "localization_tool"
+- id: "sestamibi_scintigraphy_localization"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "ImagingTest"
-  prefLabel: "99mTc-Sestamibi Scintigraphy"
+  - "MedicalProcedure"
+  prefLabel: "99mTc-Sestamibi Scintigraphy for Parathyroid Localization"
   altLabels:
-  - "scintigraphy"
-  - "Technetium-sestamibi scintigraphy"
-  broader: "parathyroid_localization_imaging"
-  subclassOf:
-  - "parathyroid_localization_imaging"
-  definition: "First-line nuclear medicine imaging modality for parathyroid localization\
-    \ with 0-56% positivity in normocalcemic PHPT."
-  uplinksToCore: "schema:ImagingTest"
-  evidenceQuote: "Neck ultrasonography and 99mTc-sestamibi scintigraphy are generally\
-    \ the first-line imaging tests to localize the hyperfunctioning gland(s) (56)."
-  canonicalSymbol: "tc99m_sestamibi_scintigraphy"
+  - "sestamibi scan"
+  - "99mTc-sestamibi scintigraphy"
+  - "radionuclide imaging"
+  broader: "preoperative_localization_imaging"
+  definition: "First-line nuclear medicine imaging using technetium-99m sestamibi\
+    \ to localize hyperfunctioning parathyroid glands; positivity rate ranges from\
+    \ 0% to 56% in normocalcemic PHPT."
+  uplinksToCore: "schema:MedicalProcedure"
+  canonicalSymbol: "sestamibi_scintigraphy_localization"
   entityClasses:
-  - "first_line_localization_imaging"
-  - "localization_modality"
-- id: "spect_ct"
+  - "imaging_modality"
+  - "localization_tool"
+- id: "spect_ct_localization"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "ImagingTest"
-  prefLabel: "SPECT-CT"
+  - "MedicalProcedure"
+  prefLabel: "SPECT-CT for Parathyroid Localization"
   altLabels:
-  - "single-photon emission computerized tomography"
-  broader: "parathyroid_localization_imaging"
-  subclassOf:
-  - "parathyroid_localization_imaging"
-  definition: "Combined SPECT and CT imaging modality superior to either technique\
-    \ alone, especially for ectopic glands, prior PTX, and coexistent thyroid disease."
-  uplinksToCore: "schema:ImagingTest"
-  evidenceQuote: "Indeed, SPECT-CT, a combination of SPECT and CT acquisitions, is\
-    \ superior to each technique alone, particularly true in patients with ectopic\
-    \ glands, prior PTX, and coexistence of thyroid disease (56)."
-  canonicalSymbol: "spect_ct"
+  - "single-photon emission computed tomography combined with CT"
+  broader: "preoperative_localization_imaging"
+  definition: "Combination of SPECT and CT acquisitions superior to each technique\
+    \ alone, particularly useful in patients with ectopic glands, prior PTX, and coexisting\
+    \ thyroid disease; reported positivity rate of 75% in one study."
+  uplinksToCore: "schema:MedicalProcedure"
+  canonicalSymbol: "spect_ct_localization"
   entityClasses:
-  - "advanced_localization_imaging"
-  - "localization_modality"
-- id: "four_dimensional_ct"
+  - "imaging_modality"
+  - "localization_tool"
+- id: "four_dimensional_ct_localization"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "ImagingTest"
-  prefLabel: "Four-Dimensional CT"
+  - "MedicalProcedure"
+  prefLabel: "Four-Dimensional CT for Parathyroid Localization"
   altLabels:
   - "4D-CT"
-  - "four-dimensional computed tomography"
-  broader: "parathyroid_localization_imaging"
-  subclassOf:
-  - "parathyroid_localization_imaging"
-  definition: "Multiphase computed tomography technique emerging for preoperative\
-    \ parathyroid localization with 56% sensitivity in normocalcemic PHPT."
-  uplinksToCore: "schema:ImagingTest"
-  evidenceQuote: "Four-dimensional CT (4D-CT) has recently emerged as a promising\
-    \ technique for preoperative localization of parathyroid lesions in patients with\
-    \ PHPT (61–63)."
-  canonicalSymbol: "four_dimensional_ct"
+  broader: "preoperative_localization_imaging"
+  definition: "Emerging promising technique for preoperative localization of parathyroid\
+    \ lesions; sensitivity of 56% in normocalcemic versus 75% in hypercalcemic PHPT\
+    \ in one comparative study."
+  uplinksToCore: "schema:MedicalProcedure"
+  canonicalSymbol: "four_dimensional_ct_localization"
   entityClasses:
-  - "advanced_localization_imaging"
-  - "localization_modality"
-- id: "f18_fluorocholine_pet_ct"
+  - "imaging_modality"
+  - "localization_tool"
+- id: "fluorocholine_pet_ct_localization"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "ImagingTest"
-  prefLabel: "18F-Fluorocholine PET/CT"
+  - "MedicalProcedure"
+  prefLabel: "18F-Fluorocholine PET/CT for Parathyroid Localization"
   altLabels:
-  - "18F-FCH-PET/CT"
-  - "PET/CT with 18F-Fluorocholine"
-  - "18-F-Choline PET-CT"
-  broader: "parathyroid_localization_imaging"
-  subclassOf:
-  - "parathyroid_localization_imaging"
-  definition: "Positron emission tomography-CT using 18F-Fluorocholine demonstrating\
-    \ a 69% detection rate in a small series of normocalcemic PHPT patients."
-  uplinksToCore: "schema:ImagingTest"
-  evidenceQuote: "The detection rate 18F-FCH-PET/CT was of 69% vs. 61% for neck ultrasound,\
-    \ and a complete failure of scintigraphy to detect any hyperfunctioning parathyroid\
-    \ gland (58)."
-  canonicalSymbol: "f18_fluorocholine_pet_ct"
+  - "18F-FCH PET/CT"
+  - "FCH-PET/CT"
+  broader: "preoperative_localization_imaging"
+  definition: "PET/CT using 18F-fluorocholine tracer shown to improve detection of\
+    \ pathologic parathyroid glands; detection rate of 69% vs. 61% for neck ultrasound\
+    \ in a small series of normocalcemic PHPT patients."
+  uplinksToCore: "schema:MedicalProcedure"
+  canonicalSymbol: "fluorocholine_pet_ct_localization"
   entityClasses:
-  - "advanced_localization_imaging"
-  - "localization_modality"
-- id: "parathyroidectomy"
+  - "imaging_modality"
+  - "localization_tool"
+- id: "intraoperative_pth_monitoring"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "SurgicalProcedure"
-  prefLabel: "Parathyroidectomy"
+  - "MedicalProcedure"
+  prefLabel: "Intraoperative PTH Monitoring"
   altLabels:
-  - "PTX"
-  - "parathyroid surgery"
-  definition: "Surgical resection of hyperfunctioning parathyroid gland(s) considered\
-    \ in normocalcemic PHPT only when there are compelling indications, experienced\
-    \ endocrine review, and a clear localization target."
-  uplinksToCore: "remedy"
-  evidenceQuote: "Surgery should be considered only in the setting of an expert multidisciplinary\
-    \ approach and only if there are compelling indications and a surgical target."
-  canonicalSymbol: "parathyroidectomy"
+  - "ioPTH"
+  broader: "surgical_guidance_technique"
+  definition: "Use of intraoperative PTH measurement to guide appropriate resection\
+    \ during parathyroidectomy; decline may take longer than observed in classic PHPT,\
+    \ informing decisions about focused versus bilateral exploration."
+  uplinksToCore: "schema:MedicalProcedure"
+  canonicalSymbol: "intraoperative_pth_monitoring"
   entityClasses:
-  - "surgical_recommendation"
-- id: "focused_parathyroid_exploration"
-  ontologyKind: "CLASS"
-  schemaTypes:
-  - "SurgicalProcedure"
-  prefLabel: "Focused Parathyroid Exploration"
-  altLabels:
-  - "focused exploration"
-  - "minimally invasive surgery"
-  - "targeted approach"
-  broader: "parathyroidectomy"
-  subclassOf:
-  - "parathyroidectomy"
-  disjointWith:
-  - "bilateral_cervical_exploration"
-  definition: "Minimally invasive single-gland parathyroidectomy utilized when multiple\
-    \ preoperative imaging modalities show concordant single-gland disease, guided\
-    \ by ioPTH."
-  uplinksToCore: "remedy"
-  evidenceQuote: "If more than one preoperative imaging technique provides concordant\
-    \ evidence for single-gland disease, then a focused exploration with ioPTH can\
-    \ be utilized."
-  canonicalSymbol: "focused_parathyroid_exploration"
-  entityClasses:
-  - "surgical_approach"
+  - "surgical_monitoring"
+  - "intraoperative_assessment"
 - id: "bilateral_cervical_exploration"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "SurgicalProcedure"
+  - "MedicalProcedure"
   prefLabel: "Bilateral Cervical Exploration"
   altLabels:
-  - "bilateral neck exploration"
   - "four-gland exploration"
-  broader: "parathyroidectomy"
-  subclassOf:
-  - "parathyroidectomy"
-  disjointWith:
-  - "focused_parathyroid_exploration"
-  definition: "Surgical exploration of all four parathyroid glands required for multiglandular\
-    \ disease or when ioPTH fails to indicate biochemical cure after single-gland\
-    \ excision."
-  uplinksToCore: "remedy"
-  evidenceQuote: "However, if ioPTH values indicate that single gland excision is\
-    \ not consistent with biochemical cure the surgeon should convert from a focused\
-    \ approach to four-gland exploration."
+  - "bilateral neck exploration"
+  broader: "parathyroidectomy_techniques"
+  definition: "Surgical approach exploring all four parathyroid glands bilaterally,\
+    \ required when multiglandular disease is suspected or when ioPTH indicates focused\
+    \ excision is insufficient for biochemical cure."
+  uplinksToCore: "schema:MedicalProcedure"
   canonicalSymbol: "bilateral_cervical_exploration"
   entityClasses:
-  - "surgical_approach"
-- id: "fourth_international_workshop_guideline"
-  ontologyKind: "INDIVIDUAL"
+  - "surgical_technique"
+- id: "focused_parathyroidectomy"
+  ontologyKind: "CLASS"
   schemaTypes:
-  - "MedicalGuideline"
-  prefLabel: "Fourth International Workshop on Asymptomatic PHPT (2013)"
+  - "MedicalProcedure"
+  prefLabel: "Focused Parathyroidectomy"
   altLabels:
-  - "Fourth International Workshop"
-  - "2013 Fourth International Workshop"
-  definition: "2013 international consensus guideline for asymptomatic PHPT specifying\
-    \ 25(OH)D >=20 ng/mL and recommending PTX upon disease progression or new symptoms."
-  uplinksToCore: "schema:MedicalGuideline"
-  evidenceQuote: "The 25-hydroxyvitamin D level should be at minimum 20 ng/mL as per\
-    \ the Fourth International Workshop guidelines (3), and at least 30 ng/mL as per\
-    \ the European Society of Endocrinology Expert Consensus to make a diagnosis of\
-    \ normocalcemic disease (5)."
-  canonicalSymbol: "fourth_international_workshop_guideline"
+  - "targeted parathyroidectomy"
+  - "minimally invasive parathyroidectomy"
+  broader: "parathyroidectomy_techniques"
+  definition: "Targeted surgical approach to remove a single identified hyperfunctioning\
+    \ gland, enabled by precise preoperative localization and confirmed by concordant\
+    \ imaging; may allow shorter operative time and decreased postoperative morbidity."
+  uplinksToCore: "schema:MedicalProcedure"
+  canonicalSymbol: "focused_parathyroidectomy"
   entityClasses:
-  - "guideline_standard"
-- id: "ese_expert_consensus_2021"
-  ontologyKind: "INDIVIDUAL"
+  - "surgical_technique"
+- id: "conversion_to_bilateral_exploration"
+  ontologyKind: "CLASS"
   schemaTypes:
-  - "MedicalGuideline"
-  prefLabel: "European Society of Endocrinology Expert Consensus (2021)"
+  - "ClinicalEvent"
+  prefLabel: "Conversion from Focused to Bilateral Neck Exploration"
   altLabels:
-  - "European Society of Endocrinology Expert Consensus"
-  - "ESE 2021"
-  - "European Society of Endocrinology Educational Program of Parathyroid Disorders"
-  definition: "2021 European Society of Endocrinology consensus requiring 25(OH)D\
-    \ >=30 ng/mL, exclusion of phosphate metabolism disorders, hydrochlorothiazide\
-    \ trial for hypercalciuria, and experienced endocrine review before surgery."
-  uplinksToCore: "schema:MedicalGuideline"
-  evidenceQuote: "A recent expert consensus of the European Society of Endocrinology\
-    \ stated that surgical intervention should be considered only after experienced\
-    \ endocrine review; in this case, only if there are compelling indications and\
-    \ a surgical target (5)."
-  canonicalSymbol: "ese_expert_consensus_2021"
+  - "surgical conversion"
+  broader: "surgical_complication_concept"
+  definition: "Intraoperative decision to convert from targeted/focused approach to\
+    \ bilateral neck exploration when ioPTH values indicate single gland excision\
+    \ is inconsistent with biochemical cure; increased risk in normocalcemic (13%)\
+    \ versus hypercalcemic (4%) PHPT."
+  uplinksToCore: "schema:ClinicalEvent"
+  canonicalSymbol: "conversion_to_bilateral_exploration"
   entityClasses:
-  - "guideline_standard"
+  - "surgical_event"
+  - "intraoperative_decision"
+- id: "multiglandular_disease_normocalcemic_phpt"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "DiseaseOrSyndrome"
+  prefLabel: "Multiglandular Disease in Normocalcemic PHPT"
+  altLabels:
+  - "multigland hyperplasia"
+  - "multi-gland involvement"
+  broader: "primary_hyperparathyroidism"
+  definition: "Involvement of more than one parathyroid gland in normocalcemic PHPT,\
+    \ with reported prevalence ranging from 0% to 43%; decreases success of preoperative\
+    \ localization and increases technical difficulty requiring bilateral cervical\
+    \ exploration."
+  uplinksToCore: "schema:DiseaseOrSyndrome"
+  canonicalSymbol: "multiglandular_disease_normocalcemic_phpt"
+  entityClasses:
+  - "disease_manifestation"
+  - "pathological_finding"
+- id: "smaller_adenoma_normocalcemic_phpt"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "DiseaseOrSyndrome"
+  prefLabel: "Smaller Adenomas in Normocalcemic PHPT"
+  broader: "primary_hyperparathyroidism"
+  definition: "Presence of smaller parathyroid adenomas contributing to lower efficacy\
+    \ of localization studies in normocalcemic PHPT compared to classic hypercalcemic\
+    \ disease."
+  uplinksToCore: "schema:DiseaseOrSyndrome"
+  canonicalSymbol: "smaller_adenoma_normocalcemic_phpt"
+  entityClasses:
+  - "pathological_finding"
+- id: "post_ptx_bmd_improvement"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "ClinicalOutcome"
+  prefLabel: "Post-Parathyroidectomy BMD Improvement in Normocalcemic PHPT"
+  broader: "surgical_outcome"
+  definition: "Significant individual BMD gain at 1 year post-parathyroidectomy reported\
+    \ in nearly half of normocalcemic PHPT patients with osteoporosis; lumbar spine\
+    \ improvements up to +33%, femoral neck up to +20%, distal radius up to +15% in\
+    \ some series."
+  uplinksToCore: "schema:ClinicalOutcome"
+  canonicalSymbol: "post_ptx_bmd_improvement"
+  entityClasses:
+  - "clinical_outcome_measure"
+- id: "post_ptx_nephrolithiasis_outcome"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "ClinicalOutcome"
+  prefLabel: "Post-Parathyroidectomy Nephrolithiasis Outcome in Normocalcemic PHPT"
+  broader: "surgical_outcome"
+  definition: "Effect of parathyroidectomy on kidney stones in normocalcemic PHPT;\
+    \ in one small study of 10 patients, no further evidence of stones in 4/10, persistence\
+    \ in 1, and stability in 5."
+  uplinksToCore: "schema:ClinicalOutcome"
+  canonicalSymbol: "post_ptx_nephrolithiasis_outcome"
+  entityClasses:
+  - "clinical_outcome_measure"
+- id: "post_ptx_quality_of_life_improvement"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "ClinicalOutcome"
+  prefLabel: "Post-Parathyroidectomy Quality of Life Improvement in Normocalcemic\
+    \ PHPT"
+  broader: "surgical_outcome"
+  definition: "QoL assessed by SF-36 questionnaire showing improvement in anxiety\
+    \ at 3 months, thirst at 6 months, and thirst and fatigue at 12 months after PTX\
+    \ in normocalcemic PHPT patients."
+  uplinksToCore: "schema:ClinicalOutcome"
+  canonicalSymbol: "post_ptx_quality_of_life_improvement"
+  entityClasses:
+  - "clinical_outcome_measure"
+  - "patient_reported_outcome"
+- id: "american_association_endocrine_surgeons_guidelines"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "Guideline"
+  prefLabel: "American Association of Endocrine Surgeons Guidelines"
+  altLabels:
+  - "AAES guidelines"
+  broader: "surgical_guideline"
+  definition: "Guidelines recommending surgery in symptomatic patients without differentiating\
+    \ between hypercalcemic and normocalcemic PHPT."
+  uplinksToCore: "schema:Guideline"
+  canonicalSymbol: "american_association_endocrine_surgeons_guidelines"
+  entityClasses:
+  - "guideline"
+- id: "experienced_endocrine_review"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "ClinicalProcess"
+  prefLabel: "Experienced Endocrine Review Prior to Surgery"
+  broader: "clinical_process"
+  definition: "Expert endocrine assessment required before considering surgical intervention\
+    \ in normocalcemic PHPT per ESE consensus, ensuring compelling indications and\
+    \ a surgical target exist."
+  uplinksToCore: "schema:ClinicalProcess"
+  canonicalSymbol: "experienced_endocrine_review"
+  entityClasses:
+  - "clinical_process"
+  - "precondition"
+- id: "individualized_surgical_discussion"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "ClinicalProcess"
+  prefLabel: "Individualized Surgical Discussion"
+  broader: "shared_decision_making"
+  definition: "Comprehensive exploration of patient expectations and individualized\
+    \ discussion regarding surgery prior to parathyroidectomy, emphasized as important\
+    \ in normocalcemic PHPT management."
+  uplinksToCore: "schema:ClinicalProcess"
+  canonicalSymbol: "individualized_surgical_discussion"
+  entityClasses:
+  - "clinical_process"
+  - "shared_decision_making"
+- id: "minimally_invasive_parathyroid_surgery"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "MedicalProcedure"
+  prefLabel: "Minimally Invasive Parathyroid Surgery"
+  altLabels:
+  - "MIPS"
+  broader: "parathyroidectomy_techniques"
+  definition: "Surgical approach enabled by precise preoperative localization, associated\
+    \ with shorter operative time and decreased postoperative morbidity."
+  uplinksToCore: "schema:MedicalProcedure"
+  canonicalSymbol: "minimally_invasive_parathyroid_surgery"
+  entityClasses:
+  - "surgical_technique"
+- id: "ectopic_parathyroid_gland"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "AnatomicalLocation"
+  prefLabel: "Ectopic Parathyroid Gland"
+  broader: "parathyroid_anatomy"
+  definition: "Parathyroid gland located outside its normal anatomical position, making\
+    \ localization more challenging; SPECT-CT is particularly useful in these cases."
+  uplinksToCore: "schema:AnatomicalLocation"
+  canonicalSymbol: "ectopic_parathyroid_gland"
+  entityClasses:
+  - "anatomical_concept"
+- id: "biochemical_cure_post_ptx"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "ClinicalOutcome"
+  prefLabel: "Biochemical Cure After Parathyroidectomy"
+  broader: "surgical_outcome"
+  definition: "Normalization of PTH levels after parathyroid surgery, used as an intraoperative\
+    \ endpoint guided by ioPTH monitoring to confirm adequate resection."
+  uplinksToCore: "schema:ClinicalOutcome"
+  canonicalSymbol: "biochemical_cure_post_ptx"
+  entityClasses:
+  - "clinical_outcome_measure"
+- id: "homa_ir"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "QuantitativeValue"
+  prefLabel: "Homeostatic Model Assessment of Insulin Resistance"
+  altLabels:
+  - "HOMA-IR"
+  - "insulin resistance index"
+  broader: "metabolic_assessment_formula"
+  definition: "Calculated index quantifying insulin resistance from fasting glucose\
+    \ and fasting insulin concentrations, shown to improve after parathyroidectomy\
+    \ in normocalcemic PHPT."
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "homa_ir"
+  entityClasses:
+  - "clinical_assessment_tool"
+- id: "homa_b"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "QuantitativeValue"
+  prefLabel: "Homeostatic Model Assessment of Beta-cell Function"
+  altLabels:
+  - "HOMA-B"
+  - "beta cell function index"
+  broader: "metabolic_assessment_formula"
+  definition: "Calculated index quantifying pancreatic beta-cell function from fasting\
+    \ glucose and fasting insulin concentrations, which did not change after parathyroidectomy\
+    \ in normocalcemic PHPT patients with prediabetes."
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "homa_b"
+  entityClasses:
+  - "clinical_assessment_tool"
+- id: "sf36_questionnaire"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "Questionnaire"
+  prefLabel: "Short Form-36 Version 2 Questionnaire"
+  altLabels:
+  - "SF-36 v.2"
+  - "Short Form-36"
+  broader: "patient_reported_outcome_measure"
+  definition: "Self-administered generic quality-of-life instrument with physical\
+    \ and mental component summary scores, used to assess QoL changes after parathyroidectomy\
+    \ in normocalcemic PHPT."
+  uplinksToCore: "schema:Questionnaire"
+  canonicalSymbol: "sf36_questionnaire"
+  entityClasses:
+  - "clinical_assessment_tool"
+  - "patient_reported_outcome"
+- id: "physical_component_summary_score"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "QuantitativeValue"
+  prefLabel: "Physical Component Summary Score"
+  altLabels:
+  - "PCS"
+  - "SF-36 physical score"
+  broader: "sf36_questionnaire"
+  definition: "Composite score from the SF-36 questionnaire measuring physical health-related\
+    \ quality of life, which showed significant improvement after parathyroidectomy\
+    \ in normocalcemic PHPT."
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "physical_component_summary_score"
+  entityClasses:
+  - "patient_reported_outcome"
+- id: "mental_component_summary_score"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "QuantitativeValue"
+  prefLabel: "Mental Component Summary Score"
+  altLabels:
+  - "MCS"
+  - "SF-36 mental score"
+  broader: "sf36_questionnaire"
+  definition: "Composite score from the SF-36 questionnaire measuring mental health-related\
+    \ quality of life, which showed no significant improvement after parathyroidectomy\
+    \ in normocalcemic PHPT."
+  uplinksToCore: "schema:QuantitativeValue"
+  canonicalSymbol: "mental_component_summary_score"
+  entityClasses:
+  - "patient_reported_outcome"
+- id: "prediabetes"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "MedicalCondition"
+  prefLabel: "Prediabetes"
+  altLabels:
+  - "impaired fasting glucose"
+  - "intermediate hyperglycemia"
+  broader: "glucose_metabolism_disorder"
+  definition: "Clinical state of intermediate glycemic control between normal glucose\
+    \ tolerance and diabetes, relevant as a comorbidity in normocalcemic PHPT where\
+    \ parathyroidectomy did not improve HbA1c or HOMA-B."
+  uplinksToCore: "schema:MedicalCondition"
+  canonicalSymbol: "prediabetes"
+  entityClasses:
+  - "disease"
+  - "condition"
+  codes:
+  - "icd10:R73.03"
+- id: "post_ptx_cardiovascular_improvement"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "ClinicalOutcome"
+  prefLabel: "Post-Parathyroidectomy Cardiovascular Risk Factor Improvement"
+  altLabels:
+  - "cardiovascular improvement after PTX"
+  broader: "post_surgical_outcome"
+  definition: "Improvement in blood pressure, serum total cholesterol, and HOMA-IR\
+    \ observed after parathyroidectomy in patients with normocalcemic PHPT, though\
+    \ guidelines do not recommend surgery solely for cardiovascular risk reduction."
+  uplinksToCore: "schema:ClinicalOutcome"
+  canonicalSymbol: "post_ptx_cardiovascular_improvement"
+  entityClasses:
+  - "clinical_outcome_measure"
+- id: "post_ptx_glycemic_no_change"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "ClinicalOutcome"
+  prefLabel: "No Glycemic Change After Parathyroidectomy in Prediabetic Normocalcemic\
+    \ PHPT"
+  altLabels:
+  - "no HbA1c or HOMA-B change after PTX"
+  broader: "post_surgical_outcome"
+  definition: "Finding that neither glycated hemoglobin nor HOMA-B index changed in\
+    \ normocalcemic PHPT patients with prediabetes undergoing parathyroid surgery\
+    \ or conservative follow-up for up to 8 months."
+  uplinksToCore: "schema:ClinicalOutcome"
+  canonicalSymbol: "post_ptx_glycemic_no_change"
+  entityClasses:
+  - "clinical_outcome_measure"
+- id: "qol_domain_anxiety"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "ClinicalFinding"
+  prefLabel: "Anxiety Domain of Quality of Life"
+  altLabels:
+  - "anxiety symptom domain"
+  broader: "sf36_questionnaire"
+  definition: "SF-36 quality-of-life domain measuring anxiety, which improved at 3\
+    \ months after parathyroidectomy in normocalcemic PHPT but was not sustained at\
+    \ later time points."
+  uplinksToCore: "schema:ClinicalFinding"
+  canonicalSymbol: "qol_domain_anxiety"
+  entityClasses:
+  - "patient_reported_outcome"
+- id: "qol_domain_thirst"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "ClinicalFinding"
+  prefLabel: "Thirst Domain of Quality of Life"
+  altLabels:
+  - "thirst symptom domain"
+  broader: "sf36_questionnaire"
+  definition: "SF-36 quality-of-life domain measuring excessive thirst, which remained\
+    \ improved at both 6 and 12 months after parathyroidectomy in normocalcemic PHPT."
+  uplinksToCore: "schema:ClinicalFinding"
+  canonicalSymbol: "qol_domain_thirst"
+  entityClasses:
+  - "patient_reported_outcome"
+- id: "qol_domain_fatigue"
+  ontologyKind: "ATTRIBUTE_CONCEPT"
+  schemaTypes:
+  - "ClinicalFinding"
+  prefLabel: "Fatigue Domain of Quality of Life"
+  altLabels:
+  - "fatigue symptom domain"
+  broader: "sf36_questionnaire"
+  definition: "SF-36 quality-of-life domain measuring fatigue, which was improved\
+    \ at 12 months after parathyroidectomy in normocalcemic PHPT."
+  uplinksToCore: "schema:ClinicalFinding"
+  canonicalSymbol: "qol_domain_fatigue"
+  entityClasses:
+  - "patient_reported_outcome"
+- id: "expert_multidisciplinary_surgical_approach"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "ClinicalProcess"
+  prefLabel: "Expert Multidisciplinary Surgical Approach"
+  altLabels:
+  - "multidisciplinary team evaluation for surgery"
+  broader: "clinical_process"
+  definition: "Recommended framework requiring experienced endocrine review and multidisciplinary\
+    \ discussion before recommending surgery for normocalcemic PHPT, ensuring compelling\
+    \ indications and a clear surgical target exist."
+  uplinksToCore: "schema:ClinicalProcess"
+  canonicalSymbol: "expert_multidisciplinary_surgical_approach"
+  entityClasses:
+  - "clinical_process"
+- id: "biochemical_signature_without_complications"
+  ontologyKind: "CLASS"
+  schemaTypes:
+  - "ClinicalConcept"
+  prefLabel: "Biochemical Signature Without Bone or Kidney Complications"
+  altLabels:
+  - "isolated biochemical PHPT signature"
+  broader: "clinical_concept"
+  definition: "The concept that normocalcemic PHPT may represent merely a biochemical\
+    \ signature in patients without bone or kidney complications, raising questions\
+    \ about its clinical significance and the appropriateness of intervention."
+  uplinksToCore: "schema:ClinicalConcept"
+  canonicalSymbol: "biochemical_signature_without_complications"
+  entityClasses:
+  - "methodological_concept"
+- id: "egfr"
+  uplinksToCore: "schema:MedicalEntity"
+- id: "urine_calcium_24h"
+  uplinksToCore: "schema:MedicalEntity"
+- id: "precise_localization"
+  uplinksToCore: "schema:MedicalEntity"
 - id: "humans"
   schemaTypes:
   - "MedicalEntity"
@@ -1114,6 +1040,24 @@ entities:
   canonicalSymbol: "humans"
   codes:
   - "mesh:D006801"
+- id: "parathyroid_hormone"
+  schemaTypes:
+  - "MedicalEntity"
+  prefLabel: "Parathyroid Hormone"
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "parathyroid_hormone"
+  codes:
+  - "mesh:D010281"
+- id: "sy7_q814_vup"
+  schemaTypes:
+  - "MedicalEntity"
+  prefLabel: "SY7Q814VUP"
+  altLabels:
+  - "Calcium"
+  uplinksToCore: "schema:MedicalEntity"
+  canonicalSymbol: "sy7_q814_vup"
+  codes:
+  - "mesh:D002118"
 - id: "medicine"
   schemaTypes:
   - "MedicalEntity"
@@ -1131,170 +1075,497 @@ entities:
   sameAs:
   - "openalex:T10516"
 relations:
-- id: "caused_by"
-  prefLabel: "caused_by"
-  altLabels:
-  - "induced by"
-  mapsToCoreRelation: "PRODUCED_BY"
-  domainClass: "secondary_hyperparathyroidism"
-  rangeClass: "secondary_hyperparathyroidism_cause"
-  evidenceQuote: "A diagnosis of normocalcemic disease is one of exclusion of secondary\
-    \ forms of hyperparathyroidism, including vitamin D deficiency, renal failure,\
-    \ medications, malabsorption, and hypercalciuria."
-- id: "excluded_by_cause"
-  prefLabel: "excluded_by_cause"
-  altLabels:
-  - "ruled out by"
-  - "excludes diagnosis"
+- id: "is_subtype_of"
+  prefLabel: "is subtype of"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "normocalcemic_phpt"
+  rangeClass: "primary_hyperparathyroidism"
+  transitive: true
+  evidenceQuote: "Normocalcemic primary hyperparathyroidism (PHPT) is a newer phenotype\
+    \ of PHPT."
+- id: "requires_elevated_pth"
+  prefLabel: "requires elevated PTH"
+  mapsToCoreRelation: "HAS_ATTRIBUTE"
+  domainClass: "normocalcemic_phpt"
+  rangeClass: "pth_level"
+  functional: true
+  evidenceQuote: "defined by elevated PTH concentrations in the setting of normal\
+    \ serum calcium levels"
+- id: "requires_normal_calcium"
+  prefLabel: "requires normal calcium"
+  mapsToCoreRelation: "HAS_ATTRIBUTE"
+  domainClass: "normocalcemic_phpt"
+  rangeClass: "serum_calcium_total"
+  functional: true
+  evidenceQuote: "defined by elevated PTH concentrations in the setting of normal\
+    \ serum calcium levels"
+- id: "excludes_secondary_causes"
+  prefLabel: "excludes secondary causes"
   mapsToCoreRelation: "NEGATED_BY"
   domainClass: "normocalcemic_phpt"
-  rangeClass: "secondary_hyperparathyroidism_cause"
-  evidenceQuote: "Normocalcemic PHPT is a diagnosis of exclusion. Secondary causes\
-    \ of hyperparathyroidism are common, and a rigorous exclusion of secondary causes\
-    \ is needed."
-- id: "diagnosed_using"
-  prefLabel: "diagnosed_using"
-  altLabels:
-  - "evaluated using"
-  mapsToCoreRelation: "USES_TOOL"
+  rangeClass: "secondary_hyperparathyroidism"
+  evidenceQuote: "A diagnosis of normocalcemic disease is one of exclusion of secondary\
+    \ forms of hyperparathyroidism"
+- id: "presents_with_nephrolithiasis"
+  prefLabel: "presents with nephrolithiasis"
+  mapsToCoreRelation: "HAS_CONDITION"
   domainClass: "normocalcemic_phpt"
-  rangeClass: "parathyroid_hormone"
+  rangeClass: "nephrolithiasis"
+  evidenceQuote: "It is increasingly being diagnosed in the setting of evaluation\
+    \ for nephrolithiasis or metabolic bone diseases."
+- id: "presents_with_bone_disease"
+  prefLabel: "presents with bone disease"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "normocalcemic_phpt"
+  rangeClass: "metabolic_bone_disease"
+  evidenceQuote: "It is increasingly being diagnosed in the setting of evaluation\
+    \ for nephrolithiasis or metabolic bone diseases."
+- id: "diagnosis_requires_repeat_measurement"
+  prefLabel: "diagnosis requires repeat measurement"
+  mapsToCoreRelation: "MISSING_PRECONDITION"
+  domainClass: "normocalcemic_phpt"
+  rangeClass: "repeat_pth_confirmed"
   evidenceQuote: "It is important to demonstrate that PTH values remain consistently\
     \ elevated and to measure ionized calcium levels to make the diagnosis."
-- id: "reclassifies_to"
-  prefLabel: "reclassifies_to"
-  altLabels:
-  - "reclassifies diagnosis to"
+- id: "normocalcemic_phpt_is_subtype_of_phpt"
+  prefLabel: "normocalcemic PHPT is a subtype of primary hyperparathyroidism"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "normocalcemic_phpt"
+  rangeClass: "primary_hyperparathyroidism"
+  functional: true
+  evidenceQuote: "A newer phenotype of the disease is being described, primarily in\
+    \ patients presenting with nephrolithiasis or osteoporosis."
+- id: "hypercalcemic_phpt_is_subtype_of_phpt"
+  prefLabel: "hypercalcemic PHPT is a subtype of primary hyperparathyroidism"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "hypercalcemic_phpt"
+  rangeClass: "primary_hyperparathyroidism"
+  functional: true
+  evidenceQuote: "Patients with typical hypercalcemic PHPT can occasionally have normal\
+    \ serum calcium levels and should not be classified as having normocalcemic disease."
+- id: "normocalcemic_phpt_requires_elevated_pth"
+  prefLabel: "normocalcemic PHPT requires elevated PTH"
+  mapsToCoreRelation: "HAS_VALUE"
+  domainClass: "normocalcemic_phpt"
+  rangeClass: "pth_level"
+  evidenceQuote: "Normocalcemic PHPT can be diagnosed in patients with elevated parathyroid\
+    \ hormone (PTH) concentrations in the setting of persistently normal serum total\
+    \ and ionized calcium levels."
+- id: "normocalcemic_phpt_requires_normal_calcium"
+  prefLabel: "normocalcemic PHPT requires normal serum calcium"
+  mapsToCoreRelation: "HAS_VALUE"
+  domainClass: "normocalcemic_phpt"
+  rangeClass: "serum_calcium_total"
+  evidenceQuote: "Normocalcemic PHPT can be diagnosed in patients with elevated parathyroid\
+    \ hormone (PTH) concentrations in the setting of persistently normal serum total\
+    \ and ionized calcium levels."
+- id: "ionized_calcium_reclassifies_to_hypercalcemic"
+  prefLabel: "ionized calcium measurement can reclassify normocalcemic to hypercalcemic\
+    \ PHPT"
   mapsToCoreRelation: "RESOLVED_TO"
-  domainClass: "ionized_calcium"
+  domainClass: "normocalcemic_phpt"
   rangeClass: "hypercalcemic_phpt"
   evidenceQuote: "Ionized calcium should be measured as part of the evaluation of\
     \ a patient suspected of having normocalcemic disease, since 4-64% of patients\
     \ with a diagnosis of normocalcemic PHPT can be reclassified as having traditional\
-    \ hypercalcemic disease with measurement of ionized calcium levels (7–9)."
-- id: "associated_with_complication"
-  prefLabel: "associated_with_complication"
-  altLabels:
-  - "manifests with"
+    \ hypercalcemic disease with measurement of ionized calcium levels."
+- id: "vitamin_d_deficiency_causes_secondary_hpt"
+  prefLabel: "vitamin D deficiency indicates secondary hyperparathyroidism"
   mapsToCoreRelation: "HAS_CONDITION"
-  domainClass: "normocalcemic_phpt"
-  rangeClass: "metabolic_bone_disease"
-  evidenceQuote: "A newer phenotype of the disease is being described, primarily in\
-    \ patients presenting with nephrolithiasis or osteoporosis."
-- id: "treats_condition"
-  prefLabel: "treats_condition"
-  altLabels:
-  - "treats"
-  mapsToCoreRelation: "TARGETS"
-  domainClass: "antiresorptive_medication"
-  rangeClass: "osteoporosis"
-  evidenceQuote: "Bisphosphonates therefore seem to be safe and effective for the\
-    \ treatment of osteoporosis in normocalcemic, as in hypercalcemic, PHPT."
-- id: "improves_metric"
-  prefLabel: "improves_metric"
-  altLabels:
-  - "improves outcome"
-  mapsToCoreRelation: "TARGETS"
-  domainClass: "parathyroidectomy"
-  rangeClass: "bone_mineral_density"
-  evidenceQuote: "Successful PTX has been reported to be followed at 1 year by a significant\
-    \ individual BMD gain in nearly half of normocalcemic PHPT patients with osteoporosis\
-    \ (Table 4) (59,64,67,70)."
-- id: "localizes_condition"
-  prefLabel: "localizes_condition"
-  altLabels:
-  - "localizes lesion in"
-  mapsToCoreRelation: "TARGETS"
-  domainClass: "parathyroid_localization_imaging"
-  rangeClass: "normocalcemic_phpt"
-  evidenceQuote: "Preoperative localization studies are critical to the surgical management\
-    \ of PHPT."
-- id: "first_line_before"
-  prefLabel: "first_line_before"
-  altLabels:
-  - "first-line imaging before"
-  mapsToCoreRelation: "PRECEDES"
-  domainClass: "parathyroid_localization_imaging"
-  rangeClass: "parathyroid_localization_imaging"
-  transitive: true
-  evidenceQuote: "Neck ultrasonography and 99mTc-sestamibi scintigraphy are generally\
-    \ the first-line imaging tests to localize the hyperfunctioning gland(s) (56)."
-- id: "converts_to_procedure"
-  prefLabel: "converts_to_procedure"
-  altLabels:
-  - "converts to"
-  mapsToCoreRelation: "PRECEDES"
-  domainClass: "focused_parathyroid_exploration"
-  rangeClass: "bilateral_cervical_exploration"
-  evidenceQuote: "However, if ioPTH values indicate that single gland excision is\
-    \ not consistent with biochemical cure the surgeon should convert from a focused\
-    \ approach to four-gland exploration."
-- id: "guided_by_biomarker"
-  prefLabel: "guided_by_biomarker"
-  altLabels:
-  - "guided by"
-  mapsToCoreRelation: "DEPENDS_ON"
-  domainClass: "parathyroidectomy"
-  rangeClass: "intraoperative_pth"
-  evidenceQuote: "Several authors have recommended using intraoperative PTH (ioPTH)\
-    \ in this context to guide appropriate resection considering that its decline\
-    \ might take longer than that observed during PTX for classic PHPT (72)."
-- id: "governed_by_guideline"
-  prefLabel: "governed_by_guideline"
-  altLabels:
-  - "governed by guideline"
+  domainClass: "secondary_hyperparathyroidism"
+  rangeClass: "vitamin_d_deficiency"
+  evidenceQuote: "Vitamin D is a common secondary cause of hyperparathyroidism, and\
+    \ it may take months for secondary hyperparathyroidism to resolve after treatment\
+    \ of vitamin D deficiency."
+- id: "ckd_causes_secondary_hpt"
+  prefLabel: "chronic kidney disease indicates secondary hyperparathyroidism"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "secondary_hyperparathyroidism"
+  rangeClass: "secondary_hyperparathyroidism"
+  evidenceQuote: "To make a diagnosis of normocalcemic PHPT, eGFR should be at least\
+    \ 60 mL/min to exclude stage 3-5 chronic kidney disease as a cause of hyperparathyroidism."
+- id: "antiresorptives_cause_secondary_hpt"
+  prefLabel: "antiresorptive medications indicate secondary hyperparathyroidism"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "secondary_hyperparathyroidism"
+  rangeClass: "secondary_hyperparathyroidism"
+  evidenceQuote: "Antiresorptive medications, including bisphosphonates and denosumab,\
+    \ are a known cause of hyperparathyroidism by blocking calcium release from the\
+    \ skeleton."
+- id: "lithium_causes_secondary_hpt"
+  prefLabel: "lithium therapy indicates secondary hyperparathyroidism"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "secondary_hyperparathyroidism"
+  rangeClass: "secondary_hyperparathyroidism"
+  evidenceQuote: "By shifting calcium sensing, lithium can result in hyperparathyroidism."
+- id: "diagnosis_governed_by_fourth_workshop"
+  prefLabel: "normocalcemic PHPT diagnosis governed by Fourth International Workshop\
+    \ guidelines"
   mapsToCoreRelation: "GOVERNED_BY_RULE"
   domainClass: "normocalcemic_phpt"
-  rangeClass: "fourth_international_workshop_guideline"
+  rangeClass: "fourth_international_workshop_guidelines"
+  evidenceQuote: "Diagnostic recommendations were made at the time of the Fourth International\
+    \ Workshop on the Management of Asymptomatic Primary Hyperparathyroidism in 2013."
+- id: "diagnosis_governed_by_ese_consensus"
+  prefLabel: "normocalcemic PHPT diagnosis governed by ESE 2021 consensus"
+  mapsToCoreRelation: "GOVERNED_BY_RULE"
+  domainClass: "normocalcemic_phpt"
+  rangeClass: "ese_consensus_2021"
   evidenceQuote: "Diagnostic recommendations were made at the time of the Fourth International\
     \ Workshop on the Management of Asymptomatic Primary Hyperparathyroidism in 2013\
-    \ (3,4) and the European Society of Endocrinology Educational Program of Parathyroid\
-    \ Disorders in 2021 (5)."
-- id: "unreasonable_for_condition"
-  prefLabel: "unreasonable_for_condition"
-  altLabels:
-  - "unreasonable for"
-  - "not indicated for"
-  mapsToCoreRelation: "NEGATED_BY"
-  domainClass: "cinacalcet"
+    \ and the European Society of Endocrinology Educational Program of Parathyroid\
+    \ Disorders in 2021."
+- id: "pth_level_parameter_of_normocalcemic_phpt"
+  prefLabel: "PTH level is a parameter of normocalcemic PHPT"
+  mapsToCoreRelation: "PARAMETER_OF"
+  domainClass: "pth_level"
   rangeClass: "normocalcemic_phpt"
-  evidenceQuote: "Thus, in our opinion the use of cinacalcet in patients with normocalcemic\
-    \ PHPT patients is unreasonable."
-- id: "evaluated_by_trial_of"
-  prefLabel: "evaluated_by_trial_of"
-  altLabels:
-  - "evaluated via therapeutic trial of"
-  mapsToCoreRelation: "DEPENDS_ON"
-  domainClass: "hypercalciuria"
-  rangeClass: "hydrochlorothiazide"
-  evidenceQuote: "The European Society of Endocrinology Expert Consensus recommends\
-    \ a trial of hydrochlorothiazide to determine if improving the hypercalciuria\
-    \ can resolve the elevation in PTH concentrations (5)."
+- id: "serum_calcium_total_parameter_of_normocalcemic_phpt"
+  prefLabel: "total serum calcium is a parameter of normocalcemic PHPT"
+  mapsToCoreRelation: "PARAMETER_OF"
+  domainClass: "serum_calcium_total"
+  rangeClass: "normocalcemic_phpt"
+- id: "serum_calcium_ionized_parameter_of_normocalcemic_phpt"
+  prefLabel: "ionized serum calcium is a parameter of normocalcemic PHPT"
+  mapsToCoreRelation: "PARAMETER_OF"
+  domainClass: "serum_calcium_ionized"
+  rangeClass: "normocalcemic_phpt"
+- id: "normocalcemic_phpt_targets_parathyroid_hormone"
+  prefLabel: "normocalcemic PHPT targets parathyroid hormone pathway"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "normocalcemic_phpt"
+  rangeClass: "pth_level"
+- id: "normocalcemic_phpt_has_condition_calcium"
+  prefLabel: "normocalcemic PHPT involves calcium homeostasis"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "normocalcemic_phpt"
+  rangeClass: "serum_calcium_total"
+- id: "normocalcemic_phpt_has_symptomatic_presentation"
+  prefLabel: "has symptomatic presentation"
+  mapsToCoreRelation: "HAS_PART"
+  domainClass: "primary_hyperparathyroidism"
+  rangeClass: "normocalcemic_phpt_symptomatic_presentation"
+  evidenceQuote: "Cohorts of patients with normocalcemic disease, however, typically\
+    \ present symptomatically."
+- id: "normocalcemic_phpt_has_asymptomatic_presentation"
+  prefLabel: "has asymptomatic presentation"
+  mapsToCoreRelation: "HAS_PART"
+  domainClass: "primary_hyperparathyroidism"
+  rangeClass: "normocalcemic_phpt_asymptomatic_presentation"
+  evidenceQuote: "Few population-based, unselected cohorts have been described."
+- id: "normocalcemic_phpt_indicates_complication_osteoporosis"
+  prefLabel: "indicates osteoporosis complication"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "normocalcemic_phpt_symptomatic_presentation"
+  rangeClass: "metabolic_bone_disease"
+  evidenceQuote: "kidney stones or vertebral fractures are more common if screening\
+    \ procedures are performed to evaluate for these complications as recommended\
+    \ per the guidelines"
+- id: "normocalcemic_phpt_indicates_complication_nephrolithiasis"
+  prefLabel: "indicates nephrolithiasis complication"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "normocalcemic_phpt_symptomatic_presentation"
+  rangeClass: "nephrolithiasis"
+  evidenceQuote: "kidney stones or vertebral fractures are more common if screening\
+    \ procedures are performed to evaluate for these complications"
+- id: "selection_bias_affects_normocalcemic_cohorts"
+  prefLabel: "selection bias affects normocalcemic cohort composition"
+  mapsToCoreRelation: "CONDITION_MODIFIER"
+  domainClass: "normocalcemic_phpt_symptomatic_presentation"
+  rangeClass: "selection_bias_normocalcemic_screening"
+  evidenceQuote: "This is most likely due to selection bias, where patients with normal\
+    \ serum calcium are only screened for parathyroid disease in the setting of fracture\
+    \ or nephrolithiasis."
+- id: "nonclassical_manifestations_specialize_phpt"
+  prefLabel: "nonclassical manifestations specialize PHPT complications"
+  mapsToCoreRelation: "SPECIALIZATION_OF"
+  domainClass: "nonclassical_manifestation_phpt"
+  rangeClass: "primary_hyperparathyroidism"
+  evidenceQuote: "studies investigating nonclassical manifestations of the mild, asymptomatic\
+    \ form of hypercalcemic PHPT have been mixed regarding possible complications\
+    \ such as hypertension, left ventricular hypertrophy, glucose intolerance, and\
+    \ quality of life"
+- id: "normocalcemic_phpt_compared_to_euparathyroid"
+  prefLabel: "compared to euparathyroid state"
+  mapsToCoreRelation: "REFERS_TO"
+  domainClass: "normocalcemic_phpt_asymptomatic_presentation"
+  rangeClass: "euparathyroid_comparator"
+  evidenceQuote: "there do not appear to be significant differences in clinical indices,\
+    \ bone turnover markers, or bone mass as compared to euparathyroid patients"
+- id: "normocalcemic_phpt_compared_to_secondary_hpt"
+  prefLabel: "compared to secondary hyperparathyroidism"
+  mapsToCoreRelation: "REFERS_TO"
+  domainClass: "normocalcemic_phpt_asymptomatic_presentation"
+  rangeClass: "secondary_hyperparathyroidism_comparator"
+  evidenceQuote: "or patients with secondary hyperparathyroidism"
+- id: "alendronate_plus_cholecalciferol_improves_bmd"
+  prefLabel: "alendronate plus cholecalciferol improves bone mineral density"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "alendronate_cholecalciferol_regimen"
+  rangeClass: "bmd_change_percent"
+  evidenceQuote: "Lumbar spine, femoral neck and total hip bone mineral density (BMD)\
+    \ improved in the alendronate and cholecalciferol cohort by 4.7%, 2.6% and 4.0%,\
+    \ respectively"
+- id: "cholecalciferol_alone_decreases_bmd"
+  prefLabel: "cholecalciferol monotherapy decreases bone mineral density"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "cholecalciferol_monotherapy"
+  rangeClass: "bmd_change_percent"
+  evidenceQuote: "BMD decreased significantly in the cholecalciferol-only group by\
+    \ –1.6%, –1.7% and –1.4%, respectively"
+- id: "cinacalcet_targets_hypercalcemia_only"
+  prefLabel: "cinacalcet targets hypercalcemia exclusively"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "cinacalcet_normocalcemic_not_indicated"
+  rangeClass: "hypercalcemic_phpt"
+  evidenceQuote: "Cinacalcet has been approved by the US Food and Drug administration\
+    \ (FDA) for the treatment of severe hypercalcemia in patients with PHPT who are\
+    \ unable to undergo parathyroidectomy"
+- id: "frax_governs_antiresorptive_decision"
+  prefLabel: "FRAX score governs antiresorptive therapy decision"
+  mapsToCoreRelation: "GOVERNED_BY_RULE"
+  domainClass: "frax_score_country_specific"
+  rangeClass: "alendronate_cholecalciferol_regimen"
+  evidenceQuote: "We would consider antiresorptive agents in patients with osteoporosis\
+    \ or with osteopenia and elevated fracture risk as calculated by the country-specific\
+    \ FRAX score."
+- id: "normocalcemic_phpt_can_progress_to_hypercalcemia"
+  prefLabel: "normocalcemic PHPT can progress to hypercalcemic disease"
+  mapsToCoreRelation: "PRECEDES"
+  domainClass: "normocalcemic_phpt"
+  rangeClass: "hypercalcemic_phpt"
+  evidenceQuote: "In a symptomatic cohort of 187 patients with normocalcemic PHPT,\
+    \ 36 patients (19%) became hypercalcemic"
+- id: "spontaneous_normalization_negates_phpt_diagnosis"
+  prefLabel: "spontaneous PTH normalization negates normocalcemic PHPT diagnosis"
+  mapsToCoreRelation: "NEGATED_BY"
+  domainClass: "normocalcemic_phpt"
+  rangeClass: "spontaneous_pth_normalization"
+  evidenceQuote: "its natural history remains still to be elucidated because a proportion\
+    \ of patients diagnosed with normocalcemic PHPT may spontaneously revert to having\
+    \ normal PTH levels"
+- id: "bisphosphonate_is_class_of_alendronate"
+  prefLabel: "bisphosphonate is parent class of alendronate"
+  mapsToCoreRelation: "IS_A"
+  domainClass: "alendronate_cholecalciferol_regimen"
+  rangeClass: "antiresorptive_therapy"
+- id: "requires_preoperative_localization"
+  prefLabel: "requires preoperative localization"
+  mapsToCoreRelation: "MISSING_PRECONDITION"
+  domainClass: "parathyroidectomy_normocalcemic_phpt"
+  rangeClass: "preoperative_localization_imaging"
+  evidenceQuote: "Preoperative localization studies are critical to the surgical management\
+    \ of PHPT."
+- id: "uses_neck_ultrasonography"
+  prefLabel: "uses neck ultrasonography"
+  mapsToCoreRelation: "USES_TOOL"
+  domainClass: "preoperative_localization_imaging"
+  rangeClass: "neck_ultrasonography_localization"
+  evidenceQuote: "Neck ultrasonography and 99mTc-sestamibi scintigraphy are generally\
+    \ the first-line imaging tests to localize the hyperfunctioning gland(s)."
+- id: "uses_sestamibi_scintigraphy"
+  prefLabel: "uses sestamibi scintigraphy"
+  mapsToCoreRelation: "USES_TOOL"
+  domainClass: "preoperative_localization_imaging"
+  rangeClass: "sestamibi_scintigraphy_localization"
+  evidenceQuote: "Neck ultrasonography and 99mTc-sestamibi scintigraphy are generally\
+    \ the first-line imaging tests to localize the hyperfunctioning gland(s)."
+- id: "uses_spect_ct"
+  prefLabel: "uses SPECT-CT"
+  mapsToCoreRelation: "USES_TOOL"
+  domainClass: "preoperative_localization_imaging"
+  rangeClass: "spect_ct_localization"
+  evidenceQuote: "SPECT-CT, a combination of SPECT and CT acquisitions, is superior\
+    \ to each technique alone, particularly true in patients with ectopic glands,\
+    \ prior PTX, and coexistence of thyroid disease."
+- id: "uses_4d_ct"
+  prefLabel: "uses 4D-CT"
+  mapsToCoreRelation: "USES_TOOL"
+  domainClass: "preoperative_localization_imaging"
+  rangeClass: "four_dimensional_ct_localization"
+  evidenceQuote: "Four-dimensional CT (4D-CT) has recently emerged as a promising\
+    \ technique for preoperative localization of parathyroid lesions in patients with\
+    \ PHPT."
+- id: "uses_fluorocholine_pet_ct"
+  prefLabel: "uses 18F-FCH PET/CT"
+  mapsToCoreRelation: "USES_TOOL"
+  domainClass: "preoperative_localization_imaging"
+  rangeClass: "fluorocholine_pet_ct_localization"
+  evidenceQuote: "PET/CT with 18F-Fluorocholine (18F-FCH) has been shown to improve\
+    \ the detection of pathologic parathyroid glands in hypercalcemic PHPT."
+- id: "multiglandular_disease_decreases_localization_success"
+  prefLabel: "multiglandular disease decreases localization success"
+  mapsToCoreRelation: "NEGATED_BY"
+  domainClass: "preoperative_localization_imaging"
+  rangeClass: "multiglandular_disease_normocalcemic_phpt"
+  evidenceQuote: "The lower efficacy of localization studies is based on the higher\
+    \ prevalence of multiglandular disease and presence of smaller adenomas."
+- id: "multiglandular_disease_requires_bilateral_exploration"
+  prefLabel: "multiglandular disease requires bilateral exploration"
+  mapsToCoreRelation: "GOVERNED_BY_RULE"
+  domainClass: "parathyroidectomy_normocalcemic_phpt"
+  rangeClass: "bilateral_cervical_exploration"
+  evidenceQuote: "Multiglandular disease may decrease the success of preoperative\
+    \ localization and has implications for the technical difficulty of the operation\
+    \ by requiring bilateral cervical exploration."
+- id: "iopth_guides_resection"
+  prefLabel: "ioPTH guides resection"
+  mapsToCoreRelation: "USES_TOOL"
+  domainClass: "parathyroidectomy_normocalcemic_phpt"
+  rangeClass: "intraoperative_pth_monitoring"
+  evidenceQuote: "Several authors have recommended using intraoperative PTH (ioPTH)\
+    \ in this context to guide appropriate resection."
+- id: "iopth_failure_triggers_conversion"
+  prefLabel: "ioPTH failure triggers conversion to bilateral exploration"
+  mapsToCoreRelation: "GOVERNED_BY_RULE"
+  domainClass: "focused_parathyroidectomy"
+  rangeClass: "bilateral_cervical_exploration"
+  evidenceQuote: "If ioPTH values indicate that single gland excision is not consistent\
+    \ with biochemical cure the surgeon should convert from a focused approach to\
+    \ four-gland exploration."
+- id: "precise_localization_enables_minimally_invasive"
+  prefLabel: "precise localization enables minimally invasive surgery"
+  mapsToCoreRelation: "SATISFIES_REQUIREMENT"
+  domainClass: "minimally_invasive_parathyroid_surgery"
+  rangeClass: "preoperative_localization_imaging"
+  evidenceQuote: "Precise preoperative localization may allow for a minimally invasive\
+    \ surgery with shorter operative time and decreased postoperative morbidity."
+- id: "experienced_endocrine_review_prerequisite"
+  prefLabel: "experienced endocrine review is prerequisite for surgery"
+  mapsToCoreRelation: "MISSING_PRECONDITION"
+  domainClass: "parathyroidectomy_normocalcemic_phpt"
+  rangeClass: "experienced_endocrine_review"
+  evidenceQuote: "Surgical intervention should be considered only after experienced\
+    \ endocrine review; in this case, only if there are compelling indications and\
+    \ a surgical target."
+- id: "parathyroidectomy_targets_multiglandular_disease"
+  prefLabel: "parathyroidectomy targets multiglandular disease"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "parathyroidectomy_normocalcemic_phpt"
+  rangeClass: "multiglandular_disease_normocalcemic_phpt"
+  evidenceQuote: "Normocalcemic PHPT has been reported to have a higher prevalence\
+    \ of multiglandular disease, ranging from 0 to 43%."
+- id: "parathyroidectomy_produces_bmd_improvement"
+  prefLabel: "parathyroidectomy produces BMD improvement"
+  mapsToCoreRelation: "PRODUCED_BY"
+  domainClass: "post_ptx_bmd_improvement"
+  rangeClass: "parathyroidectomy_normocalcemic_phpt"
+  evidenceQuote: "Successful PTX has been reported to be followed at 1 year by a significant\
+    \ individual BMD gain in nearly half of normocalcemic PHPT patients with osteoporosis."
+- id: "parathyroidectomy_produces_qol_improvement"
+  prefLabel: "parathyroidectomy produces quality of life improvement"
+  mapsToCoreRelation: "PRODUCED_BY"
+  domainClass: "post_ptx_quality_of_life_improvement"
+  rangeClass: "parathyroidectomy_normocalcemic_phpt"
+  evidenceQuote: "Patients with normocalcemic PHPT had improvement in some QoL domains\
+    \ after PTX."
+- id: "smaller_adenoma_reduces_localization_positivity"
+  prefLabel: "smaller adenoma reduces localization positivity"
+  mapsToCoreRelation: "NEGATED_BY"
+  domainClass: "preoperative_localization_imaging"
+  rangeClass: "smaller_adenoma_normocalcemic_phpt"
+  evidenceQuote: "The lower efficacy of localization studies is based on the higher\
+    \ prevalence of multiglandular disease and presence of smaller adenomas."
+- id: "spect_ct_superior_for_ectopic_glands"
+  prefLabel: "SPECT-CT superior for ectopic glands"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "spect_ct_localization"
+  rangeClass: "ectopic_parathyroid_gland"
+  evidenceQuote: "SPECT-CT, a combination of SPECT and CT acquisitions, is superior\
+    \ to each technique alone, particularly true in patients with ectopic glands,\
+    \ prior PTX, and coexistence of thyroid disease."
+- id: "biochemical_cure_endpoint_of_iopth"
+  prefLabel: "biochemical cure is endpoint of ioPTH monitoring"
+  mapsToCoreRelation: "REFERS_TO"
+  domainClass: "intraoperative_pth_monitoring"
+  rangeClass: "biochemical_cure_post_ptx"
+  evidenceQuote: "If ioPTH values indicate that single gland excision is not consistent\
+    \ with biochemical cure the surgeon should convert from a focused approach to\
+    \ four-gland exploration."
+- id: "homa_ir_is_part_of_cardiovascular_assessment"
+  prefLabel: "HOMA-IR is part of cardiovascular risk assessment"
+  mapsToCoreRelation: "PART_OF"
+  domainClass: "homa_ir"
+  rangeClass: "post_ptx_cardiovascular_improvement"
+  evidenceQuote: "One study showed that blood pressure, serum total cholesterol, and\
+    \ homeostatic model assessment-insulin resistance (HOMA-IR) improved after PTX."
+- id: "homa_b_is_parameter_of_glycemic_outcome"
+  prefLabel: "HOMA-B is parameter of glycemic outcome assessment"
+  mapsToCoreRelation: "PARAMETER_OF"
+  domainClass: "homa_b"
+  rangeClass: "post_ptx_glycemic_no_change"
+  evidenceQuote: "neither glycated hemoglobin levels nor the homeostatic model assessment-beta\
+    \ cell function (HOMA-B) index changed in patients with normocalcemic PHPT and\
+    \ prediabetes undergoing parathyroid surgery or conservative follow-up for up\
+    \ to 8 months"
+- id: "glycated_hemoglobin_is_parameter_of_glycemic_outcome"
+  prefLabel: "Glycated hemoglobin is parameter of glycemic outcome assessment"
+  mapsToCoreRelation: "PARAMETER_OF"
+  domainClass: "glycated_hemoglobin"
+  rangeClass: "post_ptx_glycemic_no_change"
+- id: "sf36_measures_qol_domains"
+  prefLabel: "SF-36 questionnaire measures quality-of-life domains"
+  mapsToCoreRelation: "CONTAINS_COMPONENT"
+  domainClass: "sf36_questionnaire"
+  rangeClass: "patient_reported_outcome"
+  evidenceQuote: "QoL was assessed by self-administered Short Form-36 v.2 Questionnaire."
+- id: "parathyroidectomy_targets_post_ptx_cardiovascular_improvement"
+  prefLabel: "Parathyroidectomy targets cardiovascular risk improvement"
+  mapsToCoreRelation: "TARGETS"
+  domainClass: "parathyroidectomy_normocalcemic_phpt"
+  rangeClass: "post_ptx_cardiovascular_improvement"
+- id: "guidelines_negate_surgery_for_cardiovascular_risk"
+  prefLabel: "Guidelines negate surgery recommendation for cardiovascular risk alone"
+  mapsToCoreRelation: "NEGATED_BY"
+  domainClass: "parathyroidectomy_normocalcemic_phpt"
+  rangeClass: "fourth_international_workshop_guidelines"
+  evidenceQuote: "the latest guidelines on the management of asymptomatic PHPT did\
+    \ not recommend parathyroid surgery to improve overall cardiovascular risk either\
+    \ for mild traditional hypercalcemic or normocalcemic PHPT because of the lack\
+    \ of evidence and contradictory findings."
+- id: "prediabetes_conditions_glycemic_outcome"
+  prefLabel: "Prediabetes conditions the glycemic outcome assessment"
+  mapsToCoreRelation: "HAS_CONDITION"
+  domainClass: "post_ptx_glycemic_no_change"
+  rangeClass: "prediabetes"
+- id: "expert_multidisciplinary_approach_governs_surgery"
+  prefLabel: "Expert multidisciplinary approach governs surgical recommendation"
+  mapsToCoreRelation: "GOVERNED_BY_RULE"
+  domainClass: "parathyroidectomy_normocalcemic_phpt"
+  rangeClass: "expert_multidisciplinary_surgical_approach"
+  evidenceQuote: "Surgery should be considered only in the setting of an expert multidisciplinary\
+    \ approach and only if there are compelling indications and a surgical target."
+- id: "biochemical_signature_questions_significance"
+  prefLabel: "Biochemical signature without complications questions clinical significance"
+  mapsToCoreRelation: "REFERS_TO"
+  domainClass: "normocalcemic_phpt"
+  rangeClass: "biochemical_signature_without_complications"
+  evidenceQuote: "there are questions regarding the significance of normocalcemic\
+    \ PHPT when it is just a biochemical signature in a patient without bone or kidney\
+    \ complications."
 taxonomies:
-- domainId: "medicine"
+- domainId: "medical_endocrinology"
   parentDomain: "medical"
   jsonLdType: "schema:MedicalSpecialty"
-  definition: "Clinical medicine encompassing diagnosis, natural history, and management\
-    \ of human diseases."
+  definition: "Endocrinology subspecialty covering parathyroid disorders including\
+    \ primary and secondary hyperparathyroidism."
 - domainId: "endocrinology"
   parentDomain: "medical"
   jsonLdType: "schema:MedicalSpecialty"
-  definition: "Endocrine and metabolic disorders including parathyroid disease and\
-    \ calcium-phosphate homeostasis."
-- domainId: "nephrology"
-  parentDomain: "medical"
-  jsonLdType: "schema:MedicalSpecialty"
-  definition: "Renal disorders including chronic kidney disease, hypercalciuria, and\
-    \ nephrolithiasis relevant to parathyroid evaluation."
-- domainId: "endocrine_surgery"
-  parentDomain: "medical"
-  jsonLdType: "schema:MedicalSpecialty"
-  definition: "Surgical management of endocrine glands including focused and bilateral\
-    \ parathyroidectomy."
+  definition: "The branch of medicine concerned with the endocrine system, including\
+    \ parathyroid disorders such as primary and secondary hyperparathyroidism."
 triples:
 - subject: "yp:pack_normocalcemic-primary-hyperparathyroidism-70be1be026"
   predicate: "dc:subject"
   object: "yp:entity_humans"
+  literal: false
+- subject: "yp:pack_normocalcemic-primary-hyperparathyroidism-70be1be026"
+  predicate: "dc:subject"
+  object: "yp:entity_parathyroid_hormone"
+  literal: false
+- subject: "yp:pack_normocalcemic-primary-hyperparathyroidism-70be1be026"
+  predicate: "dc:subject"
+  object: "yp:entity_sy7_q814_vup"
   literal: false
 - subject: "yp:pack_normocalcemic-primary-hyperparathyroidism-70be1be026"
   predicate: "dc:subject"
@@ -1305,154 +1576,290 @@ triples:
   object: "yp:entity_parathyroid_disorders_and_treatments"
   literal: false
 - subject: "yp:entity_normocalcemic_phpt"
-  predicate: "yp:pred_excluded_by_cause"
-  object: "yp:entity_vitamin_d_deficiency"
+  predicate: "yp:pred_is_subtype_of"
+  object: "yp:entity_primary_hyperparathyroidism"
   literal: false
 - subject: "yp:entity_normocalcemic_phpt"
-  predicate: "yp:pred_excluded_by_cause"
-  object: "yp:entity_chronic_kidney_disease"
+  predicate: "yp:pred_has_attribute"
+  object: "yp:entity_pth_level"
   literal: false
 - subject: "yp:entity_normocalcemic_phpt"
-  predicate: "yp:pred_excluded_by_cause"
-  object: "yp:entity_pth_elevating_medication"
+  predicate: "yp:pred_has_attribute"
+  object: "yp:entity_serum_calcium_total"
   literal: false
 - subject: "yp:entity_normocalcemic_phpt"
-  predicate: "yp:pred_excluded_by_cause"
-  object: "yp:entity_malabsorption_or_low_calcium_intake"
+  predicate: "yp:pred_negated_by"
+  object: "yp:entity_secondary_hyperparathyroidism"
   literal: false
 - subject: "yp:entity_normocalcemic_phpt"
-  predicate: "yp:pred_excluded_by_cause"
-  object: "yp:entity_hypercalciuria"
-  literal: false
-- subject: "yp:entity_normocalcemic_phpt"
-  predicate: "yp:pred_excluded_by_cause"
-  object: "yp:entity_phosphate_metabolism_disorder"
-  literal: false
-- subject: "yp:entity_normocalcemic_phpt"
-  predicate: "yp:pred_diagnosed_using"
-  object: "yp:entity_parathyroid_hormone"
-  literal: false
-- subject: "yp:entity_normocalcemic_phpt"
-  predicate: "yp:pred_diagnosed_using"
-  object: "yp:entity_serum_calcium"
-  literal: false
-- subject: "yp:entity_normocalcemic_phpt"
-  predicate: "yp:pred_diagnosed_using"
-  object: "yp:entity_ionized_calcium"
-  literal: false
-- subject: "yp:entity_normocalcemic_phpt"
-  predicate: "yp:pred_diagnosed_using"
-  object: "yp:entity_vitamin_d_25oh"
-  literal: false
-- subject: "yp:entity_normocalcemic_phpt"
-  predicate: "yp:pred_diagnosed_using"
-  object: "yp:entity_egfr"
-  literal: false
-- subject: "yp:entity_normocalcemic_phpt"
-  predicate: "yp:pred_diagnosed_using"
-  object: "yp:entity_urine_calcium_24h"
-  literal: false
-- subject: "yp:entity_normocalcemic_phpt"
-  predicate: "yp:pred_associated_with_complication"
-  object: "yp:entity_osteoporosis"
-  literal: false
-- subject: "yp:entity_normocalcemic_phpt"
-  predicate: "yp:pred_associated_with_complication"
-  object: "yp:entity_fragility_fracture"
-  literal: false
-- subject: "yp:entity_normocalcemic_phpt"
-  predicate: "yp:pred_associated_with_complication"
+  predicate: "yp:pred_has_condition"
   object: "yp:entity_nephrolithiasis"
   literal: false
 - subject: "yp:entity_normocalcemic_phpt"
-  predicate: "yp:pred_associated_with_complication"
-  object: "yp:entity_multiglandular_disease"
+  predicate: "yp:pred_has_condition"
+  object: "yp:entity_metabolic_bone_disease"
   literal: false
 - subject: "yp:entity_normocalcemic_phpt"
-  predicate: "yp:pred_governed_by_guideline"
-  object: "yp:entity_fourth_international_workshop_guideline"
+  predicate: "yp:pred_missing_precondition"
+  object: "yp:entity_repeat_pth_confirmed"
   literal: false
 - subject: "yp:entity_normocalcemic_phpt"
-  predicate: "yp:pred_governed_by_guideline"
-  object: "yp:entity_ese_expert_consensus_2021"
+  predicate: "yp:pred_is_a"
+  object: "yp:entity_primary_hyperparathyroidism"
   literal: false
-- subject: "yp:entity_secondary_hyperparathyroidism"
-  predicate: "yp:pred_caused_by"
+- subject: "yp:entity_normocalcemic_phpt"
+  predicate: "yp:pred_disjoint_with"
+  object: "yp:entity_hypercalcemic_phpt"
+  literal: false
+- subject: "yp:entity_normocalcemic_phpt"
+  predicate: "yp:pred_requires_parameter"
+  object: "yp:entity_pth_level"
+  literal: false
+- subject: "yp:entity_normocalcemic_phpt"
+  predicate: "yp:pred_requires_parameter"
+  object: "yp:entity_serum_calcium_total"
+  literal: false
+- subject: "yp:entity_normocalcemic_phpt"
+  predicate: "yp:pred_requires_parameter"
+  object: "yp:entity_serum_calcium_ionized"
+  literal: false
+- subject: "yp:entity_normocalcemic_phpt"
+  predicate: "yp:pred_requires_parameter"
+  object: "yp:entity_repeat_pth_confirmed"
+  literal: false
+- subject: "yp:entity_normocalcemic_phpt"
+  predicate: "yp:pred_excludes_condition"
   object: "yp:entity_vitamin_d_deficiency"
   literal: false
-- subject: "yp:entity_secondary_hyperparathyroidism"
-  predicate: "yp:pred_caused_by"
-  object: "yp:entity_chronic_kidney_disease"
+- subject: "yp:entity_normocalcemic_phpt"
+  predicate: "yp:pred_excludes_condition"
+  object: "yp:entity_secondary_hyperparathyroidism"
+  literal: false
+- subject: "yp:entity_normocalcemic_phpt"
+  predicate: "yp:pred_hypercalcemia_transition_rate_percent"
+  object: "19"
+  literal: true
+  datatype: "yp:xsd:decimal"
+- subject: "yp:entity_normocalcemic_phpt"
+  predicate: "yp:pred_progressive_disease_rate_percent"
+  object: "41"
+  literal: true
+  datatype: "yp:xsd:decimal"
+- subject: "yp:entity_normocalcemic_phpt"
+  predicate: "yp:pred_hypercalcemia_transition_within_two_years_percent"
+  object: "67"
+  literal: true
+  datatype: "yp:xsd:decimal"
+- subject: "yp:entity_normocalcemic_phpt"
+  predicate: "yp:pred_hypercalcemia_transition_after_four_years_percent"
+  object: "6"
+  literal: true
+  datatype: "yp:xsd:decimal"
+- subject: "yp:entity_hypercalcemic_phpt"
+  predicate: "yp:pred_is_a"
+  object: "yp:entity_primary_hyperparathyroidism"
   literal: false
 - subject: "yp:entity_secondary_hyperparathyroidism"
-  predicate: "yp:pred_caused_by"
-  object: "yp:entity_pth_elevating_medication"
+  predicate: "yp:pred_disjoint_with"
+  object: "yp:entity_primary_hyperparathyroidism"
   literal: false
-- subject: "yp:entity_secondary_hyperparathyroidism"
-  predicate: "yp:pred_caused_by"
-  object: "yp:entity_malabsorption_or_low_calcium_intake"
+- subject: "yp:entity_vitamin_d_deficiency"
+  predicate: "yp:pred_causes"
+  object: "yp:entity_secondary_hyperparathyroidism"
   literal: false
-- subject: "yp:entity_secondary_hyperparathyroidism"
-  predicate: "yp:pred_caused_by"
-  object: "yp:entity_hypercalciuria"
-  literal: false
-- subject: "yp:entity_secondary_hyperparathyroidism"
-  predicate: "yp:pred_caused_by"
-  object: "yp:entity_phosphate_metabolism_disorder"
-  literal: false
-- subject: "yp:entity_hypercalciuria"
-  predicate: "yp:pred_evaluated_by_trial_of"
-  object: "yp:entity_hydrochlorothiazide"
-  literal: false
-- subject: "yp:entity_alendronate"
-  predicate: "yp:pred_treats_condition"
-  object: "yp:entity_osteoporosis"
-  literal: false
-- subject: "yp:entity_alendronate"
-  predicate: "yp:pred_improves_metric"
-  object: "yp:entity_bone_mineral_density"
-  literal: false
-- subject: "yp:entity_cinacalcet"
-  predicate: "yp:pred_unreasonable_for_condition"
+- subject: "yp:entity_hydroxyvitamin_d_25"
+  predicate: "yp:pred_minimum_threshold_fourth_workshop"
+  object: "20"
+  literal: true
+  datatype: "yp:xsd:decimal"
+- subject: "yp:entity_hydroxyvitamin_d_25"
+  predicate: "yp:pred_minimum_threshold_ese"
+  object: "30"
+  literal: true
+  datatype: "yp:xsd:decimal"
+- subject: "yp:entity_fourth_international_workshop_guidelines"
+  predicate: "yp:pred_governs"
   object: "yp:entity_normocalcemic_phpt"
   literal: false
-- subject: "yp:entity_cinacalcet"
-  predicate: "yp:pred_treats_condition"
-  object: "yp:entity_hypercalcemic_phpt"
-  literal: false
-- subject: "yp:entity_ionized_calcium"
-  predicate: "yp:pred_reclassifies_to"
-  object: "yp:entity_hypercalcemic_phpt"
-  literal: false
-- subject: "yp:entity_neck_ultrasonography"
-  predicate: "yp:pred_first_line_before"
-  object: "yp:entity_four_dimensional_ct"
-  literal: false
-- subject: "yp:entity_tc99m_sestamibi_scintigraphy"
-  predicate: "yp:pred_first_line_before"
-  object: "yp:entity_f18_fluorocholine_pet_ct"
-  literal: false
-- subject: "yp:entity_spect_ct"
-  predicate: "yp:pred_localizes_condition"
+- subject: "yp:entity_ese_consensus_2021"
+  predicate: "yp:pred_governs"
   object: "yp:entity_normocalcemic_phpt"
   literal: false
-- subject: "yp:entity_four_dimensional_ct"
-  predicate: "yp:pred_localizes_condition"
-  object: "yp:entity_normocalcemic_phpt"
+- subject: "yp:entity_normocalcemic_phpt_symptomatic_presentation"
+  predicate: "yp:pred_evidencequote"
+  object: "Cohorts of patients with normocalcemic disease, however, typically present\
+    \ symptomatically."
+  literal: true
+- subject: "yp:entity_normocalcemic_phpt_asymptomatic_presentation"
+  predicate: "yp:pred_evidencequote"
+  object: "In these individuals identified through biochemical testing, there do not\
+    \ appear to be significant differences in clinical indices, bone turnover markers,\
+    \ or bone mass as compared to euparathyroid patients or patients with secondary\
+    \ hyperparathyroidism."
+  literal: true
+- subject: "yp:entity_selection_bias_normocalcemic_screening"
+  predicate: "yp:pred_evidencequote"
+  object: "This is most likely due to selection bias, where patients with normal serum\
+    \ calcium are only screened for parathyroid disease in the setting of fracture\
+    \ or nephrolithiasis."
+  literal: true
+- subject: "yp:entity_nonclassical_manifestation_phpt"
+  predicate: "yp:pred_evidencequote"
+  object: "Studies of glucose metabolism have not demonstrated any differences in\
+    \ hemoglobin A1c or insulin sensitivity in men and women with normocalcemic PHPT\
+    \ versus controls, however a few studies have shown a small but statistically\
+    \ significant increase in mean fasting glucose values."
+  literal: true
+- subject: "yp:entity_alendronate_cholecalciferol_regimen"
+  predicate: "yp:pred_improved_lumbar_spine_bmd_percent"
+  object: "4.7"
+  literal: true
+  datatype: "yp:xsd:decimal"
+- subject: "yp:entity_alendronate_cholecalciferol_regimen"
+  predicate: "yp:pred_improved_femoral_neck_bmd_percent"
+  object: "2.6"
+  literal: true
+  datatype: "yp:xsd:decimal"
+- subject: "yp:entity_alendronate_cholecalciferol_regimen"
+  predicate: "yp:pred_improved_total_hip_bmd_percent"
+  object: "4.0"
+  literal: true
+  datatype: "yp:xsd:decimal"
+- subject: "yp:entity_cholecalciferol_monotherapy"
+  predicate: "yp:pred_decreased_lumbar_spine_bmd_percent"
+  object: "-1.6"
+  literal: true
+  datatype: "yp:xsd:decimal"
+- subject: "yp:entity_cholecalciferol_monotherapy"
+  predicate: "yp:pred_decreased_femoral_neck_bmd_percent"
+  object: "-1.7"
+  literal: true
+  datatype: "yp:xsd:decimal"
+- subject: "yp:entity_cholecalciferol_monotherapy"
+  predicate: "yp:pred_decreased_total_hip_bmd_percent"
+  object: "-1.4"
+  literal: true
+  datatype: "yp:xsd:decimal"
+- subject: "yp:entity_parathyroidectomy_normocalcemic_phpt"
+  predicate: "yp:pred_requires_preoperative_localization"
+  object: "yp:entity_preoperative_localization_imaging"
   literal: false
-- subject: "yp:entity_f18_fluorocholine_pet_ct"
-  predicate: "yp:pred_localizes_condition"
-  object: "yp:entity_normocalcemic_phpt"
+- subject: "yp:entity_parathyroidectomy_normocalcemic_phpt"
+  predicate: "yp:pred_uses_neck_ultrasonography"
+  object: "yp:entity_neck_ultrasonography_localization"
   literal: false
-- subject: "yp:entity_parathyroidectomy"
-  predicate: "yp:pred_improves_metric"
-  object: "yp:entity_bone_mineral_density"
+- subject: "yp:entity_parathyroidectomy_normocalcemic_phpt"
+  predicate: "yp:pred_uses_sestamibi_scintigraphy"
+  object: "yp:entity_sestamibi_scintigraphy_localization"
   literal: false
-- subject: "yp:entity_focused_parathyroid_exploration"
-  predicate: "yp:pred_guided_by_biomarker"
-  object: "yp:entity_intraoperative_pth"
+- subject: "yp:entity_parathyroidectomy_normocalcemic_phpt"
+  predicate: "yp:pred_uses_spect_ct"
+  object: "yp:entity_spect_ct_localization"
   literal: false
-- subject: "yp:entity_focused_parathyroid_exploration"
-  predicate: "yp:pred_converts_to_procedure"
+- subject: "yp:entity_parathyroidectomy_normocalcemic_phpt"
+  predicate: "yp:pred_uses_4d_ct"
+  object: "yp:entity_four_dimensional_ct_localization"
+  literal: false
+- subject: "yp:entity_parathyroidectomy_normocalcemic_phpt"
+  predicate: "yp:pred_uses_fluorocholine_pet_ct"
+  object: "yp:entity_fluorocholine_pet_ct_localization"
+  literal: false
+- subject: "yp:entity_parathyroidectomy_normocalcemic_phpt"
+  predicate: "yp:pred_uses_iopth_monitoring"
+  object: "yp:entity_intraoperative_pth_monitoring"
+  literal: false
+- subject: "yp:entity_parathyroidectomy_normocalcemic_phpt"
+  predicate: "yp:pred_produces_bmd_improvement"
+  object: "yp:entity_post_ptx_bmd_improvement"
+  literal: false
+- subject: "yp:entity_parathyroidectomy_normocalcemic_phpt"
+  predicate: "yp:pred_produces_qol_improvement"
+  object: "yp:entity_post_ptx_quality_of_life_improvement"
+  literal: false
+- subject: "yp:entity_parathyroidectomy_normocalcemic_phpt"
+  predicate: "yp:pred_requires_experienced_endocrine_review"
+  object: "yp:entity_experienced_endocrine_review"
+  literal: false
+- subject: "yp:entity_parathyroidectomy_normocalcemic_phpt"
+  predicate: "yp:pred_requires_individualized_discussion"
+  object: "yp:entity_individualized_surgical_discussion"
+  literal: false
+- subject: "yp:entity_parathyroidectomy_normocalcemic_phpt"
+  predicate: "yp:pred_produced_by"
+  object: "yp:entity_post_ptx_cardiovascular_improvement"
+  literal: false
+- subject: "yp:entity_parathyroidectomy_normocalcemic_phpt"
+  predicate: "yp:pred_produced_by"
+  object: "yp:entity_post_ptx_quality_of_life_improvement"
+  literal: false
+- subject: "yp:entity_focused_parathyroidectomy"
+  predicate: "yp:pred_converts_to_bilateral_on_iopth_failure"
   object: "yp:entity_bilateral_cervical_exploration"
+  literal: false
+- subject: "yp:entity_multiglandular_disease_normocalcemic_phpt"
+  predicate: "yp:pred_decreases_localization_success"
+  object: "yp:entity_preoperative_localization_imaging"
+  literal: false
+- subject: "yp:entity_multiglandular_disease_normocalcemic_phpt"
+  predicate: "yp:pred_requires_bilateral_exploration"
+  object: "yp:entity_bilateral_cervical_exploration"
+  literal: false
+- subject: "yp:entity_sf36_questionnaire"
+  predicate: "yp:pred_contains_component"
+  object: "yp:entity_physical_component_summary_score"
+  literal: false
+- subject: "yp:entity_sf36_questionnaire"
+  predicate: "yp:pred_contains_component"
+  object: "yp:entity_mental_component_summary_score"
+  literal: false
+- subject: "yp:entity_sf36_questionnaire"
+  predicate: "yp:pred_contains_component"
+  object: "yp:entity_qol_domain_anxiety"
+  literal: false
+- subject: "yp:entity_sf36_questionnaire"
+  predicate: "yp:pred_contains_component"
+  object: "yp:entity_qol_domain_thirst"
+  literal: false
+- subject: "yp:entity_sf36_questionnaire"
+  predicate: "yp:pred_contains_component"
+  object: "yp:entity_qol_domain_fatigue"
+  literal: false
+- subject: "yp:entity_post_ptx_cardiovascular_improvement"
+  predicate: "yp:pred_has_attribute"
+  object: "yp:entity_blood_pressure_systolic"
+  literal: false
+- subject: "yp:entity_post_ptx_cardiovascular_improvement"
+  predicate: "yp:pred_has_attribute"
+  object: "yp:entity_serum_total_cholesterol"
+  literal: false
+- subject: "yp:entity_post_ptx_cardiovascular_improvement"
+  predicate: "yp:pred_has_attribute"
+  object: "yp:entity_homa_ir"
+  literal: false
+- subject: "yp:entity_post_ptx_glycemic_no_change"
+  predicate: "yp:pred_has_attribute"
+  object: "yp:entity_glycated_hemoglobin"
+  literal: false
+- subject: "yp:entity_post_ptx_glycemic_no_change"
+  predicate: "yp:pred_has_attribute"
+  object: "yp:entity_homa_b"
+  literal: false
+- subject: "yp:entity_egfr"
+  predicate: "yp:pred_minimum_threshold_for_diagnosis"
+  object: "60"
+  literal: true
+  datatype: "yp:xsd:decimal"
+- subject: "yp:entity_urine_calcium_24h"
+  predicate: "yp:pred_hypercalciuria_threshold_female"
+  object: "250"
+  literal: true
+  datatype: "yp:xsd:decimal"
+- subject: "yp:entity_urine_calcium_24h"
+  predicate: "yp:pred_hypercalciuria_threshold_male"
+  object: "300"
+  literal: true
+  datatype: "yp:xsd:decimal"
+- subject: "yp:entity_precise_localization"
+  predicate: "yp:pred_enables_minimally_invasive_surgery"
+  object: "yp:entity_minimally_invasive_parathyroid_surgery"
   literal: false

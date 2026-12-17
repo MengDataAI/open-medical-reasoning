@@ -6,7 +6,7 @@
 # Source Copyright: Copyright© AE&M all rights reserved.
 # Source Attribution: Natalie E Cusano, Filomena Cetani. Normocalcemic primary hyperparathyroidism. Archives of Endocrinology and Metabolism (2022). DOI: 10.20945/2359-3997000000556. License: CC-BY-4.0
 # Modifications: Adapted and symbolized into structured YPipe KnowledgeModule artifacts from the upstream source (see ./NOTICE).
-# Extraction Model: internal unverified (provider: Test extrraction, extractor: v2.0.0)
+# Extraction Model: qwen4-35b-a3b (provider: alibaba-cloud, visionModel: gemini-4-neon-medium, extractor: v2.0.0)
 # License Details: Module: ./LICENSE, ./NOTICE, ./normocalcemic-primary-hyperparathyroidism-70be1be026.provenance.ypipe, ./README.md, ./structureddetails.md | Repo root: ../LICENSE, ../NOTICE, ../LICENSES/CC-BY-4.0.txt
 # Acquisition Sources: https://pubmed.ncbi.nlm.nih.gov/36382756/ , https://pmc.ncbi.nlm.nih.gov/articles/PMC10118830/ , https://openalex.org/W2263997665 , https://www.aem-sbem.com/wp-content/uploads/articles_xml/2359-4292-aem-66-05-0666/2359-4292-aem-66-05-0666.pdf
 # yaml-language-server: $schema=https://ypipe.com/schema/knowledgemodule/rules.schema.json
@@ -20,868 +20,1661 @@ kind: "KnowledgeModuleRules"
 module: "normocalcemic-primary-hyperparathyroidism-70be1be026"
 knowledgeModuleId: "8825a4b1-b615-4458-8b61-0c0640b47f02"
 rules:
-- evidence:
+- id: "axiom_normocalcemic_phpt_definition"
+  modality: "AXIOM"
+  priority: 28
+  intent: "diagnose_normocalcemic_phpt"
+  when:
+    all:
+    - param: "pth_level"
+      op: "gt"
+      value: 65.0
+    - param: "serum_calcium_total"
+      inRange: "normal"
+    - param: "serum_calcium_ionized"
+      inRange: "normal"
+    - param: "repeat_pth_confirmed"
+      op: "eq"
+      value: true
+    none:
+    - param: "hydroxyvitamin_d_25"
+      op: "lt"
+      value: 20.0
+    - param: "egfr"
+      op: "lt"
+      value: 60.0
+    - param: "antiresorptive_use"
+      op: "ne"
+      value: "none"
+    - param: "lithium_use"
+      op: "eq"
+      value: true
+    - param: "thiazide_use"
+      op: "eq"
+      value: true
+    - param: "malabsorption_history"
+      op: "eq"
+      value: true
+    - param: "gastric_bypass_history"
+      op: "eq"
+      value: true
+    - param: "urine_calcium_24h"
+      op: "gt"
+      value: 250.0
+    - param: "phosphate_level"
+      op: "lt"
+      value: 2.5
+    - param: "phosphate_level"
+      op: "gt"
+      value: 4.5
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "confirmed_normocalcemic_phpt"
+    confidence: 0.95
+  evidence:
+    section: "Diagnosis"
     quote: "The guidelines generally recommend that a diagnosis of normocalcemic PHPT\
       \ be made in individuals with an elevated PTH concentration on multiple occasions\
       \ at least three months apart, in the setting of consistently normal serum calcium\
       \ (both total and ionized serum calcium)."
-    section: "Diagnosis"
     line: "14"
-  id: "exclude_normal_pth"
-  intent: "diagnose_normocalcemic_phpt"
+- id: "constraint_vitamin_d_deficiency_blocks_dx"
   modality: "CONSTRAINT"
   priority: 30
-  then:
-    confidence: 1
-    predicate: "clinical_diagnosis"
-    subject: "patient"
-    value: "normal_parathyroid_status"
+  intent: "exclude_secondary_hyperparathyroidism"
   when:
     all:
-    - op: "eq"
-      param: "pth_status"
-      value: "normal"
-- evidence:
-    quote: "Patients with typical hypercalcemic PHPT can occasionally have normal\
-      \ serum calcium levels and should not be classified as having normocalcemic\
-      \ disease. Ionized calcium should be measured as part of the evaluation of a\
-      \ patient suspected of having normocalcemic disease, since 4-64% of patients\
-      \ with a diagnosis of normocalcemic PHPT can be reclassified as having traditional\
-      \ hypercalcemic disease with measurement of ionized calcium levels (7–9)."
+    - param: "hydroxyvitamin_d_25"
+      op: "lt"
+      value: 20.0
+  then:
+    subject: "patient"
+    predicate: "clinical_exclusion_alert"
+    value: "vitamin_d_deficiency_active"
+    confidence: 1.0
+  evidence:
     section: "Diagnosis"
-    line: "14"
-  id: "exclude_hypercalcemic_phpt_total_or_ionized"
-  intent: "diagnose_normocalcemic_phpt"
-  modality: "CONSTRAINT"
-  priority: 30
-  then:
-    confidence: 1
-    predicate: "clinical_diagnosis"
-    subject: "patient"
-    value: "hypercalcemic_phpt"
-  when:
-    all:
-    - op: "eq"
-      param: "pth_status"
-      value: "elevated"
-    any:
-    - op: "eq"
-      param: "total_calcium_status"
-      value: "elevated"
-    - op: "eq"
-      param: "ionized_calcium_status"
-      value: "elevated"
-- evidence:
-    quote: "Normocalcemic PHPT can be diagnosed in patients with elevated parathyroid\
-      \ hormone (PTH) concentrations in the setting of persistently normal serum total\
-      \ and ionized calcium levels."
-    section: "INTRODUCTION"
-    line: "9"
-  id: "exclude_hypocalcemia_secondary_hpt"
-  intent: "diagnose_normocalcemic_phpt"
-  modality: "CONSTRAINT"
-  priority: 30
-  then:
-    confidence: 1
-    predicate: "clinical_diagnosis"
-    subject: "patient"
-    value: "secondary_hyperparathyroidism"
-  when:
-    all:
-    - op: "eq"
-      param: "pth_status"
-      value: "elevated"
-    any:
-    - op: "eq"
-      param: "total_calcium_status"
-      value: "low"
-    - op: "eq"
-      param: "ionized_calcium_status"
-      value: "low"
-- evidence:
-    quote: "It is important to demonstrate that PTH values remain consistently elevated\
-      \ and to measure ionized calcium levels to make the diagnosis."
-    section: "Abstract"
-    line: "4"
-  id: "exclude_missing_ionized_calcium"
-  intent: "diagnose_normocalcemic_phpt"
-  modality: "CONSTRAINT"
-  priority: 30
-  then:
-    confidence: 1
-    predicate: "clinical_diagnosis"
-    subject: "patient"
-    value: "incomplete_workup"
-  when:
-    all:
-    - op: "eq"
-      param: "pth_status"
-      value: "elevated"
-    - op: "eq"
-      param: "total_calcium_status"
-      value: "normal"
-    - op: "eq"
-      param: "ionized_calcium_status"
-      value: "not_measured"
-- evidence:
-    quote: "The guidelines generally recommend that a diagnosis of normocalcemic PHPT\
-      \ be made in individuals with an elevated PTH concentration on multiple occasions\
-      \ at least three months apart, in the setting of consistently normal serum calcium\
-      \ (both total and ionized serum calcium)."
-    section: "Diagnosis"
-    line: "14"
-  id: "exclude_non_persistent_pth"
-  intent: "diagnose_normocalcemic_phpt"
-  modality: "CONSTRAINT"
-  priority: 30
-  then:
-    confidence: 1
-    predicate: "clinical_diagnosis"
-    subject: "patient"
-    value: "transient_pth_elevation"
-  when:
-    all:
-    - op: "eq"
-      param: "pth_status"
-      value: "elevated"
-    - op: "eq"
-      param: "total_calcium_status"
-      value: "normal"
-    any:
-    - inRange: "single_or_none"
-      param: "elevated_pth_occasions"
-    - inRange: "insufficient_interval"
-      param: "pth_measurement_interval_months"
-- evidence:
     quote: "The 25-hydroxyvitamin D level should be at minimum 20 ng/mL as per the\
       \ Fourth International Workshop guidelines (3), and at least 30 ng/mL as per\
       \ the European Society of Endocrinology Expert Consensus to make a diagnosis\
       \ of normocalcemic disease (5)."
-    section: "Diagnosis"
     line: "18"
-  id: "exclude_vitamin_d_deficiency_fourth_workshop"
-  intent: "diagnose_normocalcemic_phpt"
+- id: "constraint_vitamin_d_deficiency_verdict_override"
   modality: "CONSTRAINT"
   priority: 30
-  then:
-    confidence: 1
-    predicate: "secondary_causes_identified"
-    subject: "patient"
-    value: "vitamin_d_deficiency"
+  intent: "exclude_secondary_hyperparathyroidism"
   when:
     all:
-    - op: "eq"
-      param: "pth_status"
-      value: "elevated"
-    - inRange: "deficient"
-      param: "vitamin_d_25oh"
-- evidence:
+    - param: "hydroxyvitamin_d_25"
+      op: "lt"
+      value: 20.0
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "excluded_secondary_cause"
+    confidence: 1.0
+  evidence:
+    section: "Diagnosis"
+    quote: "Vitamin D is a common secondary cause of hyperparathyroidism, and it may\
+      \ take months for secondary hyperparathyroidism to resolve after treatment of\
+      \ vitamin D deficiency."
+    line: "18"
+- id: "constraint_vitamin_d_insufficient_ese_alert"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "exclude_secondary_hyperparathyroidism"
+  when:
+    all:
+    - param: "hydroxyvitamin_d_25"
+      op: "gte"
+      value: 20.0
+    - param: "hydroxyvitamin_d_25"
+      op: "lt"
+      value: 30.0
+  then:
+    subject: "patient"
+    predicate: "clinical_exclusion_alert"
+    value: "vitamin_d_insufficient_ese_threshold"
+    confidence: 0.9
+  evidence:
+    section: "Diagnosis"
     quote: "The 25-hydroxyvitamin D level should be at minimum 20 ng/mL as per the\
       \ Fourth International Workshop guidelines (3), and at least 30 ng/mL as per\
       \ the European Society of Endocrinology Expert Consensus to make a diagnosis\
       \ of normocalcemic disease (5)."
-    section: "Diagnosis"
     line: "18"
-  id: "exclude_vitamin_d_insufficiency_ese"
-  intent: "diagnose_normocalcemic_phpt"
+- id: "constraint_ckd_blocks_dx"
   modality: "CONSTRAINT"
   priority: 30
-  then:
-    confidence: 1
-    predicate: "secondary_causes_identified"
-    subject: "patient"
-    value: "vitamin_d_deficiency"
+  intent: "exclude_secondary_hyperparathyroidism"
   when:
     all:
-    - op: "eq"
-      param: "pth_status"
-      value: "elevated"
-    - op: "eq"
-      param: "guideline_standard"
-      value: "ese_2021"
-    - inRange: "insufficient_ese"
-      param: "vitamin_d_25oh"
-- evidence:
+    - param: "egfr"
+      op: "lt"
+      value: 60.0
+  then:
+    subject: "patient"
+    predicate: "clinical_exclusion_alert"
+    value: "ckd_stage_3_to_5_active"
+    confidence: 1.0
+  evidence:
+    section: "Diagnosis"
     quote: "To make a diagnosis of normocalcemic PHPT, eGFR should be at least 60\
       \ mL/min to exclude stage 3-5 chronic kidney disease as a cause of hyperparathyroidism\
       \ (10,11)."
-    section: "Diagnosis"
     line: "19"
-  id: "exclude_ckd_stage_3_to_5"
-  intent: "diagnose_normocalcemic_phpt"
+- id: "constraint_ckd_verdict_override"
   modality: "CONSTRAINT"
   priority: 30
-  then:
-    confidence: 1
-    predicate: "secondary_causes_identified"
-    subject: "patient"
-    value: "chronic_kidney_disease"
+  intent: "exclude_secondary_hyperparathyroidism"
   when:
     all:
-    - op: "eq"
-      param: "pth_status"
-      value: "elevated"
-    - inRange: "ckd_stage_3_to_5"
-      param: "egfr"
-- evidence:
+    - param: "egfr"
+      op: "lt"
+      value: 60.0
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "excluded_secondary_cause"
+    confidence: 1.0
+  evidence:
+    section: "Diagnosis"
+    quote: "PTH levels rise as eGFR falls. To make a diagnosis of normocalcemic PHPT,\
+      \ eGFR should be at least 60 mL/min to exclude stage 3-5 chronic kidney disease\
+      \ as a cause of hyperparathyroidism (10,11)."
+    line: "19"
+- id: "constraint_antiresorptive_blocks_dx"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "exclude_secondary_hyperparathyroidism"
+  when:
+    any:
+    - param: "antiresorptive_use"
+      op: "ne"
+      value: "none"
+  then:
+    subject: "patient"
+    predicate: "clinical_exclusion_alert"
+    value: "antiresorptive_medication_effect"
+    confidence: 1.0
+  evidence:
+    section: "Diagnosis"
+    quote: "Antiresorptive medications, including bisphosphonates and denosumab, are\
+      \ a known cause of hyperparathyroidism by blocking calcium release from the\
+      \ skeleton (12–14). With zoledronic acid infusion, elevated PTH concentrations\
+      \ can persist for up to a year after the dose. Denosumab results in an exuberant\
+      \ increase in PTH concentrations peaking at around 3 months after the dose,\
+      \ with subsequently decline until the next dose."
+    line: "20"
+- id: "constraint_antiresorptive_verdict_override"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "exclude_secondary_hyperparathyroidism"
+  when:
+    any:
+    - param: "antiresorptive_use"
+      op: "ne"
+      value: "none"
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "excluded_secondary_cause"
+    confidence: 1.0
+  evidence:
+    section: "Diagnosis"
     quote: "Antiresorptive medications, including bisphosphonates and denosumab, are\
       \ a known cause of hyperparathyroidism by blocking calcium release from the\
       \ skeleton (12–14)."
-    section: "Diagnosis"
     line: "20"
-  id: "exclude_offending_medications"
-  intent: "diagnose_normocalcemic_phpt"
+- id: "constraint_lithium_blocks_dx"
   modality: "CONSTRAINT"
   priority: 30
-  then:
-    confidence: 1
-    predicate: "secondary_causes_identified"
-    subject: "patient"
-    value: "offending_medication"
+  intent: "exclude_secondary_hyperparathyroidism"
   when:
     all:
-    - op: "eq"
-      param: "pth_status"
-      value: "elevated"
-    any:
-    - op: "eq"
-      param: "offending_medication_class"
-      value: "bisphosphonate"
-    - op: "eq"
-      param: "offending_medication_class"
-      value: "denosumab"
-    - op: "eq"
-      param: "offending_medication_class"
-      value: "lithium"
-    - op: "eq"
-      param: "offending_medication_class"
-      value: "diuretic"
-    - op: "eq"
-      param: "offending_medication_class"
-      value: "ppi"
-    - op: "eq"
-      param: "offending_medication_class"
-      value: "sglt2_inhibitor"
-    - op: "eq"
-      param: "offending_medication_class"
-      value: "multiple"
-- evidence:
-    quote: "Low calcium intake, celiac disease, and gastric bypass procedures can\
-      \ result in hyperparathyroidism (20,21). Patients should be advised to have\
-      \ sufficient calcium intake through diet and/or supplements."
-    section: "Diagnosis"
-    line: "21"
-  id: "exclude_malabsorption_or_low_calcium_intake"
-  intent: "diagnose_normocalcemic_phpt"
-  modality: "CONSTRAINT"
-  priority: 30
-  then:
-    confidence: 1
-    predicate: "secondary_causes_identified"
-    subject: "patient"
-    value: "malabsorption_or_low_calcium_intake"
-  when:
-    all:
-    - op: "eq"
-      param: "pth_status"
-      value: "elevated"
-    - op: "eq"
-      param: "malabsorption_or_low_calcium_intake"
+    - param: "lithium_use"
+      op: "eq"
       value: true
-- evidence:
-    quote: "It has been recommended to exclude hypercalciuria, defined as a 24-hour\
-      \ urine calcium excretion >250 mg for women or >300 mg for men (22)."
+  then:
+    subject: "patient"
+    predicate: "clinical_exclusion_alert"
+    value: "lithium_induced_hpt_active"
+    confidence: 1.0
+  evidence:
     section: "Diagnosis"
-    line: "22"
-  id: "exclude_hypercalciuria_female"
-  intent: "diagnose_normocalcemic_phpt"
+    quote: "By shifting calcium sensing, lithium can result in hyperparathyroidism\
+      \ (15)."
+    line: "20"
+- id: "constraint_lithium_verdict_override"
   modality: "CONSTRAINT"
   priority: 30
-  then:
-    confidence: 1
-    predicate: "secondary_causes_identified"
-    subject: "patient"
-    value: "hypercalciuria"
+  intent: "exclude_secondary_hyperparathyroidism"
   when:
     all:
-    - op: "eq"
-      param: "pth_status"
-      value: "elevated"
-    - op: "eq"
-      param: "sex"
-      value: "female"
-    - op: "gt"
-      param: "urine_calcium_24h"
-      value: 250
-- evidence:
-    quote: "It has been recommended to exclude hypercalciuria, defined as a 24-hour\
-      \ urine calcium excretion >250 mg for women or >300 mg for men (22)."
+    - param: "lithium_use"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "excluded_secondary_cause"
+    confidence: 1.0
+  evidence:
     section: "Diagnosis"
-    line: "22"
-  id: "exclude_hypercalciuria_male"
-  intent: "diagnose_normocalcemic_phpt"
+    quote: "By shifting calcium sensing, lithium can result in hyperparathyroidism\
+      \ (15)."
+    line: "20"
+- id: "constraint_diuretic_blocks_dx"
   modality: "CONSTRAINT"
   priority: 30
-  then:
-    confidence: 1
-    predicate: "secondary_causes_identified"
-    subject: "patient"
-    value: "hypercalciuria"
+  intent: "exclude_secondary_hyperparathyroidism"
   when:
     all:
-    - op: "eq"
-      param: "pth_status"
-      value: "elevated"
-    - op: "eq"
-      param: "sex"
-      value: "male"
-    - op: "gt"
-      param: "urine_calcium_24h"
-      value: 300
-- evidence:
+    - param: "thiazide_use"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "clinical_exclusion_alert"
+    value: "diuretic_effect_unresolved"
+    confidence: 0.9
+  evidence:
+    section: "Diagnosis"
+    quote: "The relationship between the diuretics hydrochlorothiazide and furosemide\
+      \ and PTH concentrations is less clear (16,17). It is recommended to exclude\
+      \ diuretics as a cause of hyperparathyroidism."
+    line: "20"
+- id: "constraint_diuretic_verdict_override"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "exclude_secondary_hyperparathyroidism"
+  when:
+    all:
+    - param: "thiazide_use"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "excluded_secondary_cause"
+    confidence: 0.9
+  evidence:
+    section: "Diagnosis"
+    quote: "It is recommended to exclude diuretics as a cause of hyperparathyroidism."
+    line: "20"
+- id: "constraint_malabsorption_blocks_dx"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "exclude_secondary_hyperparathyroidism"
+  when:
+    all:
+    - param: "malabsorption_history"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "clinical_exclusion_alert"
+    value: "calcium_malabsorption_active"
+    confidence: 1.0
+  evidence:
+    section: "Diagnosis"
+    quote: "Low calcium intake, celiac disease, and gastric bypass procedures can\
+      \ result in hyperparathyroidism (20,21)."
+    line: "21"
+- id: "constraint_malabsorption_verdict_override"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "exclude_secondary_hyperparathyroidism"
+  when:
+    all:
+    - param: "malabsorption_history"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "excluded_secondary_cause"
+    confidence: 1.0
+  evidence:
+    section: "Diagnosis"
+    quote: "Low calcium intake, celiac disease, and gastric bypass procedures can\
+      \ result in hyperparathyroidism (20,21)."
+    line: "21"
+- id: "constraint_gastric_bypass_blocks_dx"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "exclude_secondary_hyperparathyroidism"
+  when:
+    all:
+    - param: "gastric_bypass_history"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "clinical_exclusion_alert"
+    value: "gastric_bypass_malabsorption_active"
+    confidence: 1.0
+  evidence:
+    section: "Diagnosis"
+    quote: "Low calcium intake, celiac disease, and gastric bypass procedures can\
+      \ result in hyperparathyroidism (20,21)."
+    line: "21"
+- id: "constraint_gastric_bypass_verdict_override"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "exclude_secondary_hyperparathyroidism"
+  when:
+    all:
+    - param: "gastric_bypass_history"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "excluded_secondary_cause"
+    confidence: 1.0
+  evidence:
+    section: "Diagnosis"
+    quote: "Low calcium intake, celiac disease, and gastric bypass procedures can\
+      \ result in hyperparathyroidism (20,21)."
+    line: "21"
+- id: "constraint_hypercalciuria_blocks_dx"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "exclude_secondary_hyperparathyroidism"
+  when:
+    all:
+    - param: "urine_calcium_24h"
+      op: "gt"
+      value: 250.0
+  then:
+    subject: "patient"
+    predicate: "clinical_exclusion_alert"
+    value: "hypercalciuria_unresolved"
+    confidence: 0.95
+  evidence:
+    section: "Diagnosis"
+    quote: "It has been recommended to exclude hypercalciuria, defined as a 24-hour\
+      \ urine calcium excretion >250 mg for women or >300 mg for men (22)."
+    line: "22"
+- id: "constraint_hypercalciuria_verdict_override"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "exclude_secondary_hyperparathyroidism"
+  when:
+    all:
+    - param: "urine_calcium_24h"
+      op: "gt"
+      value: 250.0
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "excluded_secondary_cause"
+    confidence: 0.95
+  evidence:
+    section: "Diagnosis"
+    quote: "It has been recommended to exclude hypercalciuria, defined as a 24-hour\
+      \ urine calcium excretion >250 mg for women or >300 mg for men (22)."
+    line: "22"
+- id: "constraint_phosphate_disorder_blocks_dx"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "exclude_secondary_hyperparathyroidism"
+  when:
+    any:
+    - param: "phosphate_level"
+      op: "lt"
+      value: 2.5
+    - param: "phosphate_level"
+      op: "gt"
+      value: 4.5
+  then:
+    subject: "patient"
+    predicate: "clinical_exclusion_alert"
+    value: "phosphate_metabolism_disorder"
+    confidence: 1.0
+  evidence:
+    section: "Diagnosis"
     quote: "Since extracellular phosphate regulation involves change in PTH concentrations,\
       \ both hypo- and hyperphosphatemia can cause hyperparathyroidism (23). The European\
       \ Society of Endocrinology Expert Consensus recommends exclusion of disorders\
       \ of phosphate metabolism for a diagnosis of normocalcemic PHPT."
-    section: "Diagnosis"
     line: "23"
-  id: "exclude_phosphate_metabolism_disorder"
-  intent: "diagnose_normocalcemic_phpt"
+- id: "constraint_phosphate_disorder_verdict_override"
   modality: "CONSTRAINT"
   priority: 30
-  then:
-    confidence: 1
-    predicate: "secondary_causes_identified"
-    subject: "patient"
-    value: "phosphate_metabolism_disorder"
-  when:
-    all:
-    - op: "eq"
-      param: "pth_status"
-      value: "elevated"
-    - op: "eq"
-      param: "phosphate_metabolism_disorder"
-      value: true
-- evidence:
-    quote: "A diagnosis of normocalcemic disease is one of exclusion of secondary\
-      \ forms of hyperparathyroidism, including vitamin D deficiency, renal failure,\
-      \ medications, malabsorption, and hypercalciuria."
-    section: "Abstract"
-    line: "4"
-  id: "classify_secondary_hyperparathyroidism"
-  intent: "diagnose_normocalcemic_phpt"
-  modality: "CONSTRAINT"
-  priority: 25
-  then:
-    confidence: 1
-    predicate: "clinical_diagnosis"
-    subject: "patient"
-    value: "secondary_hyperparathyroidism"
+  intent: "exclude_secondary_hyperparathyroidism"
   when:
     any:
-    - predicate: "secondary_causes_identified"
-      subject: "patient"
-      value: "vitamin_d_deficiency"
-    - predicate: "secondary_causes_identified"
-      subject: "patient"
-      value: "chronic_kidney_disease"
-    - predicate: "secondary_causes_identified"
-      subject: "patient"
-      value: "offending_medication"
-    - predicate: "secondary_causes_identified"
-      subject: "patient"
-      value: "malabsorption_or_low_calcium_intake"
-    - predicate: "secondary_causes_identified"
-      subject: "patient"
-      value: "hypercalciuria"
-    - predicate: "secondary_causes_identified"
-      subject: "patient"
-      value: "phosphate_metabolism_disorder"
-    none:
-    - predicate: "clinical_diagnosis"
-      subject: "patient"
-      value: "hypercalcemic_phpt"
-- evidence:
-    quote: "The guidelines generally recommend that a diagnosis of normocalcemic PHPT\
-      \ be made in individuals with an elevated PTH concentration on multiple occasions\
-      \ at least three months apart, in the setting of consistently normal serum calcium\
-      \ (both total and ionized serum calcium)."
-    section: "Diagnosis"
-    line: "14"
-  id: "diagnose_confirmed_normocalcemic_phpt"
-  intent: "diagnose_normocalcemic_phpt"
-  modality: "INFERENCE"
-  priority: 20
+    - param: "phosphate_level"
+      op: "lt"
+      value: 2.5
+    - param: "phosphate_level"
+      op: "gt"
+      value: 4.5
   then:
-    confidence: 1
-    predicate: "clinical_diagnosis"
     subject: "patient"
-    value: "normocalcemic_phpt"
+    predicate: "diagnostic_verdict"
+    value: "excluded_secondary_cause"
+    confidence: 1.0
+  evidence:
+    section: "Diagnosis"
+    quote: "Since extracellular phosphate regulation involves change in PTH concentrations,\
+      \ both hypo- and hyperphosphatemia can cause hyperparathyroidism (23). The European\
+      \ Society of Endocrinology Expert Consensus recommends exclusion of disorders\
+      \ of phosphate metabolism for a diagnosis of normocalcemic PHPT."
+    line: "23"
+- id: "normative_measure_ionized_calcium"
+  modality: "NORMATIVE"
+  priority: 20
+  intent: "diagnose_normocalcemic_phpt"
   when:
     all:
-    - op: "eq"
-      param: "pth_status"
-      value: "elevated"
-    - inRange: "multiple"
-      param: "elevated_pth_occasions"
-    - inRange: "sufficient_interval"
-      param: "pth_measurement_interval_months"
-    - op: "eq"
-      param: "total_calcium_status"
-      value: "normal"
-    - op: "eq"
-      param: "ionized_calcium_status"
-      value: "normal"
-    - op: "gte"
-      param: "vitamin_d_25oh"
-      value: 20
-    - inRange: "preserved_renal_function"
-      param: "egfr"
+    - param: "pth_level"
+      op: "gt"
+      value: 65.0
+    - param: "serum_calcium_total"
+      inRange: "normal"
     none:
-    - predicate: "clinical_diagnosis"
-      subject: "patient"
-      value: "hypercalcemic_phpt"
-    - predicate: "clinical_diagnosis"
-      subject: "patient"
-      value: "secondary_hyperparathyroidism"
-    - predicate: "clinical_diagnosis"
-      subject: "patient"
-      value: "incomplete_workup"
-    - predicate: "clinical_diagnosis"
-      subject: "patient"
-      value: "transient_pth_elevation"
-    - predicate: "secondary_causes_identified"
-      subject: "patient"
-      value: "vitamin_d_deficiency"
-    - predicate: "secondary_causes_identified"
-      subject: "patient"
-      value: "chronic_kidney_disease"
-    - predicate: "secondary_causes_identified"
-      subject: "patient"
-      value: "offending_medication"
-    - predicate: "secondary_causes_identified"
-      subject: "patient"
-      value: "malabsorption_or_low_calcium_intake"
-    - predicate: "secondary_causes_identified"
-      subject: "patient"
-      value: "hypercalciuria"
-    - predicate: "secondary_causes_identified"
-      subject: "patient"
-      value: "phosphate_metabolism_disorder"
-- evidence:
+    - param: "serum_calcium_ionized"
+      op: "gte"
+      value: 5.3
+  then:
+    subject: "patient"
+    predicate: "monitoring_schedule_recommendation"
+    value: "measure_ionized_calcium_required"
+    confidence: 0.95
+  evidence:
+    section: "Diagnosis"
+    quote: "Ionized calcium should be measured as part of the evaluation of a patient\
+      \ suspected of having normocalcemic disease, since 4-64% of patients with a\
+      \ diagnosis of normocalcemic PHPT can be reclassified as having traditional\
+      \ hypercalcemic disease with measurement of ionized calcium levels (7–9)."
+    line: "14"
+- id: "inference_reclassify_hypercalcemic_phpt"
+  modality: "INFERENCE"
+  priority: 22
+  intent: "diagnose_normocalcemic_phpt"
+  when:
+    all:
+    - param: "pth_level"
+      op: "gt"
+      value: 65.0
+    - param: "serum_calcium_ionized"
+      op: "gte"
+      value: 5.3
+    none:
+    - param: "hydroxyvitamin_d_25"
+      op: "lt"
+      value: 20.0
+    - param: "egfr"
+      op: "lt"
+      value: 60.0
+    - param: "antiresorptive_use"
+      op: "ne"
+      value: "none"
+    - param: "lithium_use"
+      op: "eq"
+      value: true
+    - param: "thiazide_use"
+      op: "eq"
+      value: true
+    - param: "malabsorption_history"
+      op: "eq"
+      value: true
+    - param: "gastric_bypass_history"
+      op: "eq"
+      value: true
+    - param: "urine_calcium_24h"
+      op: "gt"
+      value: 250.0
+    - param: "phosphate_level"
+      op: "lt"
+      value: 2.5
+    - param: "phosphate_level"
+      op: "gt"
+      value: 4.5
+    - param: "serum_calcium_ionized"
+      op: "lt"
+      value: 0
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "reclassified_hypercalcemic_phpt"
+    confidence: 0.95
+  evidence:
+    section: "Diagnosis"
+    quote: "Ionized calcium should be measured as part of the evaluation of a patient\
+      \ suspected of having normocalcemic disease, since 4-64% of patients with a\
+      \ diagnosis of normocalcemic PHPT can be reclassified as having traditional\
+      \ hypercalcemic disease with measurement of ionized calcium levels (7–9)."
+    line: "14"
+- id: "normative_hctz_trial_hypercalciuria"
+  modality: "NORMATIVE"
+  priority: 18
+  intent: "exclude_secondary_hyperparathyroidism"
+  when:
+    all:
+    - param: "urine_calcium_24h"
+      op: "gt"
+      value: 250.0
+  then:
+    subject: "patient"
+    predicate: "therapy_recommendation"
+    value: "hctz_trial_for_hypercalciuria"
+    confidence: 0.9
+  evidence:
+    section: "Diagnosis"
+    quote: "The European Society of Endocrinology Expert Consensus recommends a trial\
+      \ of hydrochlorothiazide to determine if improving the hypercalciuria can resolve\
+      \ the elevation in PTH concentrations (5)."
+    line: "22"
+- id: "inference_suspected_pending_confirmation"
+  modality: "INFERENCE"
+  priority: 15
+  intent: "diagnose_normocalcemic_phpt"
+  when:
+    all:
+    - param: "pth_level"
+      op: "gt"
+      value: 65.0
+    - param: "serum_calcium_total"
+      inRange: "normal"
+    - param: "repeat_pth_confirmed"
+      op: "eq"
+      value: false
+    none:
+    - param: "hydroxyvitamin_d_25"
+      op: "lt"
+      value: 20.0
+    - param: "egfr"
+      op: "lt"
+      value: 60.0
+    - param: "lithium_use"
+      op: "eq"
+      value: true
+    - param: "thiazide_use"
+      op: "eq"
+      value: true
+    - param: "malabsorption_history"
+      op: "eq"
+      value: true
+    - param: "gastric_bypass_history"
+      op: "eq"
+      value: true
+    - param: "urine_calcium_24h"
+      op: "gt"
+      value: 250.0
+    - param: "phosphate_level"
+      op: "lt"
+      value: 2.5
+    - param: "phosphate_level"
+      op: "gt"
+      value: 4.5
+    - param: "serum_calcium_ionized"
+      op: "gte"
+      value: 5.3
+    - param: "antiresorptive_use"
+      op: "ne"
+      value: "none"
+  then:
+    subject: "patient"
+    predicate: "diagnostic_verdict"
+    value: "suspected_normocalcemic_phpt"
+    confidence: 0.9
+  evidence:
+    section: "Diagnosis"
+    quote: "The importance of repeated measurements has been demonstrated by a lack\
+      \ of persistence of hyperparathyroidism in some patients diagnosed with normocalcemic\
+      \ disease and concern for misclassification of individuals with secondary hyperparathyroidism."
+    line: "14"
+- id: "normative_exclude_all_secondary_causes"
+  modality: "NORMATIVE"
+  priority: 20
+  intent: "exclude_secondary_hyperparathyroidism"
+  when:
+    all:
+    - param: "pth_level"
+      op: "gt"
+      value: 65.0
+    - param: "serum_calcium_total"
+      inRange: "normal"
+  then:
+    subject: "patient"
+    predicate: "monitoring_schedule_recommendation"
+    value: "rigorous_secondary_cause_exclusion"
+    confidence: 1.0
+  evidence:
+    section: "Diagnosis"
+    quote: "Normocalcemic PHPT is a diagnosis of exclusion. Secondary causes of hyperparathyroidism\
+      \ are common, and a rigorous exclusion of secondary causes is needed."
+    line: "16"
+- id: "normative_ensure_calcium_intake"
+  modality: "NORMATIVE"
+  priority: 15
+  intent: "exclude_secondary_hyperparathyroidism"
+  when:
+    all:
+    - param: "pth_level"
+      op: "gt"
+      value: 65.0
+    - param: "serum_calcium_total"
+      inRange: "normal"
+  then:
+    subject: "patient"
+    predicate: "therapy_recommendation"
+    value: "ensure_sufficient_calcium_intake"
+    confidence: 0.9
+  evidence:
+    section: "Diagnosis"
+    quote: "Patients should be advised to have sufficient calcium intake through diet\
+      \ and/or supplements."
+    line: "21"
+- id: "inference_symptomatic_detection_pathway"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_organ_involvement"
+  when:
+    all:
+    - param: "symptomatic_status"
+      op: "eq"
+      value: "symptomatic"
+    - param: "pth_level"
+      op: "gt"
+      value: 65.0
+    none:
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      op: "eq"
+      value: "excluded_secondary_cause"
+  then:
+    subject: "patient"
+    predicate: "progression_risk_finding"
+    value: "symptomatic_presentation_likely_detected_via_fracture_or_stones"
+    confidence: 0.85
+  evidence:
+    section: "Clinical presentation"
+    quote: "Cohorts of patients with normocalcemic disease, however, typically present\
+      \ symptomatically. This is most likely due to selection bias, where patients\
+      \ with normal serum calcium are only screened for parathyroid disease in the\
+      \ setting of fracture or nephrolithiasis."
+    line: "29"
+- id: "inference_asymptomatic_no_significant_differences_vs_controls"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_organ_involvement"
+  when:
+    all:
+    - param: "symptomatic_status"
+      op: "eq"
+      value: "asymptomatic"
+    - param: "pth_level"
+      op: "gt"
+      value: 65.0
+    none:
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      op: "eq"
+      value: "excluded_secondary_cause"
+  then:
+    subject: "patient"
+    predicate: "progression_risk_finding"
+    value: "no_significant_difference_vs_euparathyroid_controls"
+    confidence: 0.8
+  evidence:
+    section: "Clinical presentation"
+    quote: "In these individuals identified through biochemical testing, there do\
+      \ not appear to be significant differences in clinical indices, bone turnover\
+      \ markers, or bone mass as compared to euparathyroid patients or patients with\
+      \ secondary hyperparathyroidism."
+    line: "29"
+- id: "inference_glucose_metabolism_no_hba1c_difference"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_organ_involvement"
+  when:
+    all:
+    - param: "pth_level"
+      op: "gt"
+      value: 65.0
+    - param: "serum_calcium_total"
+      op: "gte"
+      value: 8.5
+    - param: "serum_calcium_total"
+      op: "lte"
+      value: 10.2
+    none:
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      op: "eq"
+      value: "excluded_secondary_cause"
+  then:
+    subject: "patient"
+    predicate: "cardiovascular_risk_finding"
+    value: "no_hba1c_or_insulin_sensitivity_difference"
+    confidence: 0.8
+  evidence:
+    section: "Clinical presentation"
+    quote: "Studies of glucose metabolism have not demonstrated any differences in\
+      \ hemoglobin A1c or insulin sensitivity in men and women with normocalcemic\
+      \ PHPT versus controls, however a few studies have shown a small but statistically\
+      \ significant increase in mean fasting glucose values"
+    line: "31"
+- id: "inference_vascular_risk_no_difference"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_organ_involvement"
+  when:
+    all:
+    - param: "pth_level"
+      op: "gt"
+      value: 65.0
+    - param: "serum_calcium_total"
+      op: "gte"
+      value: 8.5
+    - param: "serum_calcium_total"
+      op: "lte"
+      value: 10.2
+    none:
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      op: "eq"
+      value: "excluded_secondary_cause"
+  then:
+    subject: "patient"
+    predicate: "cardiovascular_risk_finding"
+    value: "no_arterial_compliance_difference_found"
+    confidence: 0.8
+  evidence:
+    section: "Clinical presentation"
+    quote: "Studies using echocardiography or various noninvasive measures of arterial\
+      \ compliance as surrogate markers for vascular risk found no differences in\
+      \ individuals with normocalcemic disease"
+    line: "31"
+- id: "inference_coronary_calcium_mixed_evidence"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_organ_involvement"
+  when:
+    all:
+    - param: "pth_level"
+      op: "gt"
+      value: 65.0
+    - param: "serum_calcium_total"
+      op: "gte"
+      value: 8.5
+    - param: "serum_calcium_total"
+      op: "lte"
+      value: 10.2
+    none:
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      op: "eq"
+      value: "excluded_secondary_cause"
+  then:
+    subject: "patient"
+    predicate: "cardiovascular_risk_finding"
+    value: "coronary_calcium_score_evidence_mixed"
+    confidence: 0.75
+  evidence:
+    section: "Clinical presentation"
+    quote: "While one study showed an increase in coronary artery calcium score in\
+      \ patients with normocalcemic PHPT, another found no difference"
+    line: "31"
+- id: "inference_small_qol_reduction_normocalcemic"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_organ_involvement"
+  when:
+    all:
+    - param: "pth_level"
+      op: "gt"
+      value: 65.0
+    - param: "serum_calcium_total"
+      op: "gte"
+      value: 8.5
+    - param: "serum_calcium_total"
+      op: "lte"
+      value: 10.2
+    none:
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      op: "eq"
+      value: "excluded_secondary_cause"
+  then:
+    subject: "patient"
+    predicate: "quality_of_life_finding"
+    value: "small_but_significant_qol_reduction_possible"
+    confidence: 0.75
+  evidence:
+    section: "Clinical presentation"
+    quote: "One study demonstrated small but significant reductions in quality of\
+      \ life in individuals with normocalcemic disease"
+    line: "31"
+- id: "inference_screening_for_complications_recommended"
+  modality: "NORMATIVE"
+  priority: 18
+  intent: "assess_organ_involvement"
+  when:
+    all:
+    - param: "pth_level"
+      op: "gt"
+      value: 65.0
+    - param: "serum_calcium_total"
+      op: "gte"
+      value: 8.5
+    - param: "serum_calcium_total"
+      op: "lte"
+      value: 10.2
+    none:
+    - subject: "patient"
+      predicate: "diagnostic_verdict"
+      op: "eq"
+      value: "excluded_secondary_cause"
+  then:
+    subject: "patient"
+    predicate: "monitoring_schedule_recommendation"
+    value: "screen_kidney_stones_and_vertebral_fractures"
+    confidence: 0.9
+  evidence:
+    section: "Clinical presentation"
+    quote: "kidney stones or vertebral fractures are more common if screening procedures\
+      \ are performed to evaluate for these complications as recommended per the guidelines"
+    line: "29"
+- id: "reactive_transition_hypercalcemia_early_followup"
+  modality: "REACTIVE"
+  priority: 22
+  intent: "monitor_longitudinal_progression"
+  when:
+    all:
+    - param: "months_since_diagnosis"
+      op: "lte"
+      value: 24
+    - param: "current_serum_calcium_total"
+      op: "gt"
+      value: 10.2
+  then:
+    subject: "patient"
+    predicate: "progression_risk_finding"
+    value: "transitioned_to_hypercalcemia_early"
+    confidence: 0.9
+  evidence:
+    section: "Natural history"
+    quote: "The majority (67%) of these patients transitioned to hypercalcemia within\
+      \ the first two years of follow-up"
+    line: "34"
+- id: "reactive_transition_hypercalcemia_intermediate_followup"
+  modality: "REACTIVE"
+  priority: 22
+  intent: "monitor_longitudinal_progression"
+  when:
+    all:
+    - param: "months_since_diagnosis"
+      op: "gt"
+      value: 24
+    - param: "months_since_diagnosis"
+      op: "lte"
+      value: 48
+    - param: "current_serum_calcium_total"
+      op: "gt"
+      value: 10.2
+  then:
+    subject: "patient"
+    predicate: "progression_risk_finding"
+    value: "transitioned_to_hypercalcemia_intermediate"
+    confidence: 0.85
+  evidence:
+    section: "Natural history"
+    quote: "Another study demonstrated that 7 of 37 (19%) of patients developed hypercalcemia\
+      \ over a median of three years"
+    line: "34"
+- id: "reactive_transition_hypercalcemia_extended_followup"
+  modality: "REACTIVE"
+  priority: 22
+  intent: "monitor_longitudinal_progression"
+  when:
+    all:
+    - param: "months_since_diagnosis"
+      op: "gt"
+      value: 48
+    - param: "current_serum_calcium_total"
+      op: "gt"
+      value: 10.2
+  then:
+    subject: "patient"
+    predicate: "progression_risk_finding"
+    value: "transitioned_to_hypercalcemia_late"
+    confidence: 0.8
+  evidence:
+    section: "Natural history"
+    quote: "however, a small cohort (6%) became hypercalcemic after four years"
+    line: "34"
+- id: "inference_disease_progression_evidence_detected"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "monitor_longitudinal_progression"
+  when:
+    all:
+    - param: "disease_progression_evidence"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "progression_risk_finding"
+    value: "progressive_disease_evidence_present"
+    confidence: 0.9
+  evidence:
+    section: "Natural history"
+    quote: "During this monitoring period, 41% of patients showed evidence of progressive\
+      \ disease, including hypercalcemia, new hypercalciuria, kidney stone, and/or\
+      \ fracture."
+    line: "34"
+- id: "normative_bisphosphonate_for_osteoporosis"
+  modality: "NORMATIVE"
+  priority: 18
+  intent: "select_medical_management"
+  when:
+    all:
+    - param: "lowest_bmd_t_score"
+      op: "lte"
+      value: -2.5
+    none:
+    - param: "hydroxyvitamin_d_25"
+      op: "lt"
+      value: 30
+    - param: "egfr"
+      op: "lt"
+      value: 60
+    - param: "antiresorptive_use"
+      op: "ne"
+      value: "none"
+    - param: "lithium_use"
+      op: "eq"
+      value: true
+    - param: "thiazide_use"
+      op: "eq"
+      value: true
+    - param: "malabsorption_history"
+      op: "eq"
+      value: true
+    - param: "gastric_bypass_history"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "therapy_recommendation"
+    value: "bisphosphonate_plus_cholecalciferol"
+    confidence: 0.9
+  evidence:
+    section: "Medical therapy"
+    quote: "Bisphosphonates therefore seem to be safe and effective for the treatment\
+      \ of osteoporosis in normocalcemic, as in hypercalcemic, PHPT."
+    line: "39"
+- id: "normative_bisphosphonate_for_osteopenia_high_frax"
+  modality: "NORMATIVE"
+  priority: 18
+  intent: "select_medical_management"
+  when:
+    all:
+    - param: "lowest_bmd_t_score"
+      op: "gt"
+      value: -2.5
+    - param: "lowest_bmd_t_score"
+      op: "lte"
+      value: -1.0
+    - param: "fracture_risk_assessment"
+      op: "eq"
+      value: "high"
+    none:
+    - param: "hydroxyvitamin_d_25"
+      op: "lt"
+      value: 20
+    - param: "egfr"
+      op: "lt"
+      value: 60
+    - param: "antiresorptive_use"
+      op: "ne"
+      value: "none"
+    - param: "lithium_use"
+      op: "eq"
+      value: true
+    - param: "thiazide_use"
+      op: "eq"
+      value: true
+    - param: "malabsorption_history"
+      op: "eq"
+      value: true
+    - param: "gastric_bypass_history"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "therapy_recommendation"
+    value: "bisphosphonate_plus_cholecalciferol"
+    confidence: 0.9
+  evidence:
+    section: "Medical therapy"
+    quote: "We would consider antiresorptive agents in patients with osteoporosis\
+      \ or with osteopenia and elevated fracture risk as calculated by the country-specific\
+      \ FRAX score."
+    line: "39"
+- id: "constraint_cinacalcet_unreasonable_normocalcemic"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "select_medical_management"
+  when:
+    all:
+    - param: "serum_calcium_total"
+      op: "gte"
+      value: 8.5
+    - param: "serum_calcium_total"
+      op: "lte"
+      value: 10.2
+  then:
+    subject: "patient"
+    predicate: "therapy_recommendation"
+    value: "cinacalcet_not_indicated"
+    confidence: 0.95
+  evidence:
+    section: "Medical therapy"
+    quote: "Thus, in our opinion the use of cinacalcet in patients with normocalcemic\
+      \ PHPT patients is unreasonable."
+    line: "41"
+- id: "normative_no_pharmacotherapy_indication_conservative_monitoring"
+  modality: "NORMATIVE"
+  priority: 10
+  intent: "select_medical_management"
+  when:
+    all:
+    - param: "lowest_bmd_t_score"
+      op: "gt"
+      value: -2.5
+  then:
+    subject: "patient"
+    predicate: "therapy_recommendation"
+    value: "conservative_monitoring_no_antiresorptive"
+    confidence: 0.8
+  evidence:
+    section: "Medical therapy"
+    quote: "We would consider antiresorptive agents in patients with osteoporosis\
+      \ or with osteopenia and elevated fracture risk as calculated by the country-specific\
+      \ FRAX score."
+    line: "39"
+- id: "normative_pth_indicated_for_disease_progression"
+  modality: "NORMATIVE"
+  priority: 18
+  intent: "route_surgical_management"
+  when:
+    all:
+    - param: "disease_progression_evidence"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "management_pathway"
+    value: "surgical_evaluation"
+    confidence: 0.95
+  evidence:
+    section: "Surgery (Part 1/2)"
+    quote: "The Fourth International Workshop for the Management of Asymptomatic PHPT\
+      \ recommended PTX for normocalcemic PHPT if the patient developed a progression\
+      \ of the disease (such as worsening BMD) or new symptoms (i.e., fractures, kidney\
+      \ stones) in a very similar way to hypercalcemic patients"
+    line: "44"
+- id: "normative_pth_indicated_for_new_symptoms"
+  modality: "NORMATIVE"
+  priority: 18
+  intent: "route_surgical_management"
+  when:
+    any:
+    - param: "fracture_history"
+      op: "eq"
+      value: true
+    - param: "nephrolithiasis_present"
+      op: "eq"
+      value: true
+    none:
+    - param: "imaging_localization"
+      op: "eq"
+      value: "negative"
+    - param: "imaging_localization"
+      op: "eq"
+      value: "not_performed"
+  then:
+    subject: "patient"
+    predicate: "management_pathway"
+    value: "surgical_evaluation"
+    confidence: 0.95
+  evidence:
+    section: "Surgery (Part 1/2)"
+    quote: "The Fourth International Workshop for the Management of Asymptomatic PHPT\
+      \ recommended PTX for normocalcemic PHPT if the patient developed a progression\
+      \ of the disease (such as worsening BMD) or new symptoms (i.e., fractures, kidney\
+      \ stones) in a very similar way to hypercalcemic patients"
+    line: "44"
+- id: "normative_aaes_surgery_symptomatic_no_phpt_subtype_distinction"
+  modality: "NORMATIVE"
+  priority: 18
+  intent: "route_surgical_management"
+  when:
+    all:
+    - param: "symptomatic_status"
+      op: "eq"
+      value: "symptomatic"
+    none:
+    - param: "imaging_localization"
+      op: "eq"
+      value: "negative"
+    - param: "imaging_localization"
+      op: "eq"
+      value: "not_performed"
+  then:
+    subject: "patient"
+    predicate: "management_pathway"
+    value: "surgical_evaluation"
+    confidence: 0.95
+  evidence:
+    section: "Surgery (Part 1/2)"
+    quote: "Similarly, the guidelines of the American Association of Endocrine Surgeons\
+      \ recommended surgery in symptomatic patients, without differentiating between\
+      \ hypercalcemic PHPT and normocalcemic PHPT"
+    line: "44"
+- id: "constraint_ese_requires_expert_review_and_target"
+  modality: "CONSTRAINT"
+  priority: 30
+  intent: "route_surgical_management"
+  when:
+    any:
+    - param: "imaging_localization"
+      op: "eq"
+      value: "negative"
+    - param: "imaging_localization"
+      op: "eq"
+      value: "not_performed"
+  then:
+    subject: "patient"
+    predicate: "management_pathway"
+    value: "no_surgical_target_available"
+    confidence: 0.95
+  evidence:
+    section: "Surgery (Part 1/2)"
+    quote: "A recent expert consensus of the European Society of Endocrinology stated\
+      \ that surgical intervention should be considered only after experienced endocrine\
+      \ review; in this case, only if there are compelling indications and a surgical\
+      \ target"
+    line: "44"
+- id: "normative_individualized_surgical_discussion"
+  modality: "NORMATIVE"
+  priority: 15
+  intent: "route_surgical_management"
+  when:
+    all:
+    - param: "symptomatic_status"
+      op: "eq"
+      value: "symptomatic"
+  then:
+    subject: "patient"
+    predicate: "therapy_recommendation"
+    value: "individualized_surgical_discussion_required"
+    confidence: 0.9
+  evidence:
+    section: "Surgery (Part 1/2)"
+    quote: "In our opinion, it is also important that discussion regarding surgery\
+      \ be individualized, and patient expectations also be comprehensively explored\
+      \ prior to surgery."
+    line: "44"
+- id: "normative_full_surgical_criteria_authors_opinion"
+  modality: "NORMATIVE"
+  priority: 18
+  intent: "route_surgical_management"
+  when:
+    all:
+    - param: "repeat_pth_confirmed"
+      op: "eq"
+      value: true
+    - param: "symptomatic_status"
+      op: "eq"
+      value: "symptomatic"
+    - param: "imaging_localization"
+      op: "ne"
+      value: "negative"
+    none:
+    - param: "imaging_localization"
+      op: "eq"
+      value: "not_performed"
+  then:
+    subject: "patient"
+    predicate: "management_pathway"
+    value: "surgical_evaluation_with_expert_referral"
+    confidence: 0.9
+  evidence:
+    section: "Surgery (Part 1/2)"
+    quote: "We would consider surgery in patients with normocalcemic PHPT if the diagnosis\
+      \ has been clearly established with a long-standing history of elevated PTH\
+      \ values, symptoms, and a clear target on localization studies and/or referral\
+      \ to an experienced surgeon."
+    line: "44"
+- id: "normative_preoperative_localization_critical"
+  modality: "NORMATIVE"
+  priority: 18
+  intent: "route_surgical_management"
+  when:
+    all:
+    - param: "symptomatic_status"
+      op: "eq"
+      value: "symptomatic"
+    - param: "imaging_localization"
+      op: "eq"
+      value: "not_performed"
+  then:
+    subject: "patient"
+    predicate: "monitoring_schedule_recommendation"
+    value: "preoperative_localization_required_before_surgery"
+    confidence: 0.95
+  evidence:
+    section: "Surgery (Part 1/2)"
+    quote: "Preoperative localization studies are critical to the surgical management\
+      \ of PHPT. Precise preoperative localization may allow for a minimally invasive\
+      \ surgery with shorter operative time and decreased postoperative morbidity."
+    line: "46"
+- id: "normative_first_line_localization_modalities"
+  modality: "NORMATIVE"
+  priority: 15
+  intent: "route_surgical_management"
+  when:
+    all:
+    - param: "symptomatic_status"
+      op: "eq"
+      value: "symptomatic"
+    - param: "imaging_localization"
+      op: "eq"
+      value: "not_performed"
+  then:
+    subject: "patient"
+    predicate: "localization_suitability_finding"
+    value: "ultrasound_and_sestamibi_first_line"
+    confidence: 0.95
+  evidence:
+    section: "Surgery (Part 1/2)"
+    quote: "Neck ultrasonography and 99mTc-sestamibi scintigraphy are generally the\
+      \ first-line imaging tests to localize the hyperfunctioning gland(s)"
+    line: "46"
+- id: "inference_normocalcemic_lower_localization_positivity"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "route_surgical_management"
+  when:
+    all:
+    - param: "symptomatic_status"
+      op: "eq"
+      value: "symptomatic"
+  then:
+    subject: "patient"
+    predicate: "localization_suitability_finding"
+    value: "lower_positivity_than_hypercalcemic_phpt"
+    confidence: 0.9
+  evidence:
+    section: "Surgery (Part 1/2)"
+    quote: "Patients with normocalcemic PHPT generally have less positive localization\
+      \ studies compared to patients with classic hypercalcemic disease"
+    line: "50"
+- id: "inference_multiglandular_reduces_localization_success"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "route_surgical_management"
+  when:
+    all:
+    - param: "multiglandular_disease_suspected"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "localization_suitability_finding"
+    value: "reduced_localization_success_multiglandular"
+    confidence: 0.9
+  evidence:
+    section: "Surgery (Part 1/2)"
+    quote: "Of note, multiglandular disease may decrease the success of preoperative\
+      \ localization and has implications for the technical difficulty of the operation\
+      \ by requiring bilateral cervical exploration"
+    line: "52"
+- id: "normative_iopth_guide_resection_multiglandular"
+  modality: "NORMATIVE"
+  priority: 15
+  intent: "route_surgical_management"
+  when:
+    all:
+    - param: "multiglandular_disease_suspected"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "therapy_recommendation"
+    value: "use_iopth_to_guide_resection"
+    confidence: 0.85
+  evidence:
+    section: "Surgery (Part 1/2)"
+    quote: "Several authors have recommended using intraoperative PTH (ioPTH) in this\
+      \ context to guide appropriate resection considering that its decline might\
+      \ take longer than that observed during PTX for classic PHPT"
+    line: "52"
+- id: "normative_focused_exploration_concordant_single_gland"
+  modality: "NORMATIVE"
+  priority: 15
+  intent: "route_surgical_management"
+  when:
+    all:
+    - param: "imaging_localization"
+      op: "eq"
+      value: "single_focal_lesion"
+    - param: "multiglandular_disease_suspected"
+      op: "eq"
+      value: false
+  then:
+    subject: "patient"
+    predicate: "therapy_recommendation"
+    value: "focused_exploration_with_iopth"
+    confidence: 0.9
+  evidence:
+    section: "Surgery (Part 1/2)"
+    quote: "If more than one preoperative imaging technique provides concordant evidence\
+      \ for single-gland disease, then a focused exploration with ioPTH can be utilized."
+    line: "52"
+- id: "normative_convert_to_bilateral_if_iopth_fails"
+  modality: "NORMATIVE"
+  priority: 18
+  intent: "route_surgical_management"
+  when:
+    all:
+    - param: "imaging_localization"
+      op: "eq"
+      value: "single_focal_lesion"
+  then:
+    subject: "patient"
+    predicate: "therapy_recommendation"
+    value: "convert_to_four_gland_exploration_if_iopth_fails"
+    confidence: 0.95
+  evidence:
+    section: "Surgery (Part 1/2)"
+    quote: "However, if ioPTH values indicate that single gland excision is not consistent\
+      \ with biochemical cure the surgeon should convert from a focused approach to\
+      \ four-gland exploration."
+    line: "52"
+- id: "inference_higher_conversion_risk_normocalcemic"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "route_surgical_management"
+  when:
+    all:
+    - param: "multiglandular_disease_suspected"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "localization_suitability_finding"
+    value: "higher_conversion_risk_vs_hypercalcemic_phpt"
+    confidence: 0.9
+  evidence:
+    section: "Surgery (Part 1/2)"
+    quote: "An increased risk of conversion from a targeted approach to bilateral\
+      \ neck exploration has been reported in patients with normocalcemic compared\
+      \ to hypercalcemic PHPT (13% vs. 4%; p < 0.001, respectively)"
+    line: "52"
+- id: "inference_post_ptx_bmd_improvement_osteoporosis"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_organ_involvement"
+  when:
+    all:
+    - param: "lowest_bmd_t_score"
+      inRange: "osteoporosis"
+  then:
+    subject: "patient"
+    predicate: "progression_risk_finding"
+    value: "bmd_gain_expected_post_ptx_osteoporosis"
+    confidence: 0.85
+  evidence:
+    section: "Surgery (Part 1/2)"
+    quote: "Successful PTX has been reported to be followed at 1 year by a significant\
+      \ individual BMD gain in nearly half of normocalcemic PHPT patients with osteoporosis"
+    line: "56"
+- id: "inference_post_ptx_nephrolithiasis_mixed_outcome"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_organ_involvement"
+  when:
+    all:
+    - param: "nephrolithiasis_present"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "progression_risk_finding"
+    value: "nephrolithiasis_outcome_mixed_post_ptx"
+    confidence: 0.75
+  evidence:
+    section: "Surgery (Part 1/2)"
+    quote: "Only one study evaluated the effect of PTX on nephrolithiasis. The study\
+      \ included only 10 patients, with no further evidence of kidney stones present\
+      \ in 4/10 patients, persistence in one and stability in five"
+    line: "58"
+- id: "normative_no_surgical_indication_conservative_monitoring"
+  modality: "NORMATIVE"
+  priority: 10
+  intent: "route_surgical_management"
+  when:
+    all:
+    - param: "symptomatic_status"
+      op: "eq"
+      value: "asymptomatic"
+    - param: "disease_progression_evidence"
+      op: "eq"
+      value: false
+    none:
+    - param: "fracture_history"
+      op: "eq"
+      value: true
+    - param: "nephrolithiasis_present"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "management_pathway"
+    value: "conservative_monitoring_no_surgery"
+    confidence: 0.9
+  evidence:
+    section: "Surgery (Part 1/2)"
     quote: "With all these concerns, caution should be used in recommending surgery\
       \ for normocalcemic PHPT. Surgery should be considered only in the setting of\
       \ an expert multidisciplinary approach and only if there are compelling indications\
       \ and a surgical target."
-    section: "Surgery"
     line: "64"
-  id: "defer_surgery_without_compelling_indications"
-  intent: "evaluate_surgical_candidacy"
+- id: "inference_post_ptx_cardiovascular_improvement"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_organ_involvement"
+  then:
+    subject: "patient"
+    predicate: "cardiovascular_risk_finding"
+    value: "bp_cholesterol_homa_ir_improve_post_ptx"
+    confidence: 0.85
+  evidence:
+    section: "Surgery (Part 2/2)"
+    quote: "One study showed that blood pressure, serum total cholesterol, and homeostatic\
+      \ model assessment-insulin resistance (HOMA-IR) improved after PTX (73)."
+    line: "60"
+- id: "inference_post_ptx_no_glycemic_change_prediabetes"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_organ_involvement"
+  when:
+    all:
+    - param: "prediabetes_status"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "cardiovascular_risk_finding"
+    value: "no_hba1c_or_homa_b_change_post_ptx"
+    confidence: 0.85
+  evidence:
+    section: "Surgery (Part 2/2)"
+    quote: "Conversely, neither glycated hemoglobin levels nor the homeostatic model\
+      \ assessment-beta cell function (HOMA-B) index changed in patients with normocalcemic\
+      \ PHPT and prediabetes undergoing parathyroid surgery or conservative follow-up\
+      \ for up to 8 months, indicating a minor impact of parathyroid surgery on these\
+      \ outcomes (74)."
+    line: "60"
+- id: "constraint_no_surgery_for_cardiovascular_risk_alone"
   modality: "CONSTRAINT"
+  priority: 30
+  intent: "route_surgical_management"
+  when:
+    none:
+    - param: "symptomatic_status"
+      op: "eq"
+      value: "symptomatic"
+    - param: "disease_progression_evidence"
+      op: "eq"
+      value: true
+  then:
+    subject: "patient"
+    predicate: "management_pathway"
+    value: "surgery_not_recommended_for_cv_risk_alone"
+    confidence: 0.95
+  evidence:
+    section: "Surgery (Part 2/2)"
+    quote: "Of note, the latest guidelines on the management of asymptomatic PHPT\
+      \ (4) did not recommend parathyroid surgery to improve overall cardiovascular\
+      \ risk either for mild traditional hypercalcemic or normocalcemic PHPT because\
+      \ of the lack of evidence and contradictory findings."
+    line: "60"
+- id: "inference_qol_anxiety_improves_3_months_post_ptx"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_organ_involvement"
+  when:
+    all:
+    - param: "months_since_diagnosis"
+      op: "lte"
+      value: 6.0
+  then:
+    subject: "patient"
+    predicate: "quality_of_life_finding"
+    value: "anxiety_improves_at_3_months_post_ptx"
+    confidence: 0.85
+  evidence:
+    section: "Surgery (Part 2/2)"
+    quote: "There was an improvement in anxiety at 3 months, while only thirst was\
+      \ still improved at 6 months, and thirst and fatigue at 12 months."
+    line: "62"
+- id: "inference_qol_thirst_improves_6_months_post_ptx"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_organ_involvement"
+  when:
+    all:
+    - param: "months_since_diagnosis"
+      op: "lte"
+      value: 6.0
+  then:
+    subject: "patient"
+    predicate: "quality_of_life_finding"
+    value: "thirst_improves_at_6_months_post_ptx"
+    confidence: 0.85
+  evidence:
+    section: "Surgery (Part 2/2)"
+    quote: "There was an improvement in anxiety at 3 months, while only thirst was\
+      \ still improved at 6 months, and thirst and fatigue at 12 months."
+    line: "62"
+- id: "inference_qol_thirst_fatigue_improve_12_months_post_ptx"
+  modality: "INFERENCE"
+  priority: 20
+  intent: "assess_organ_involvement"
+  when:
+    all:
+    - param: "months_since_diagnosis"
+      op: "lte"
+      value: 12.0
+  then:
+    subject: "patient"
+    predicate: "quality_of_life_finding"
+    value: "thirst_and_fatigue_improve_at_12_months_post_ptx"
+    confidence: 0.85
+  evidence:
+    section: "Surgery (Part 2/2)"
+    quote: "There was an improvement in anxiety at 3 months, while only thirst was\
+      \ still improved at 6 months, and thirst and fatigue at 12 months."
+    line: "62"
+- id: "reactive_spontaneous_pth_normalization_possible"
+  modality: "REACTIVE"
+  priority: 22
+  intent: "monitor_longitudinal_progression"
+  when:
+    all:
+    - param: "current_pth_level"
+      op: "lt"
+      value: 65.0
+  then:
+    subject: "patient"
+    predicate: "progression_risk_finding"
+    value: "spontaneous_pth_normalization_observed"
+    confidence: 0.8
+  evidence:
+    section: "Surgery (Part 2/2)"
+    quote: "Finally, its natural history remains still to be elucidated because a\
+      \ proportion of patients diagnosed with normocalcemic PHPT may spontaneously\
+      \ revert to having normal PTH levels."
+    line: "64"
+- id: "normative_caution_surgery_expert_multidisciplinary_only"
+  modality: "NORMATIVE"
   priority: 18
-  then:
-    confidence: 1
-    predicate: "surgical_recommendation"
-    subject: "patient"
-    value: "conservative_monitoring_no_surgery"
+  intent: "route_surgical_management"
   when:
     all:
-    - predicate: "clinical_diagnosis"
-      subject: "patient"
-      value: "normocalcemic_phpt"
-    - op: "eq"
-      param: "nephrolithiasis_present"
-      value: false
-    - op: "eq"
-      param: "disease_progression"
-      value: false
-    any:
-    - op: "eq"
-      param: "bone_status"
-      value: "normal"
-    - op: "eq"
-      param: "bone_status"
-      value: "osteopenia_low_risk"
-- evidence:
-    quote: "A recent expert consensus of the European Society of Endocrinology stated\
-      \ that surgical intervention should be considered only after experienced endocrine\
-      \ review; in this case, only if there are compelling indications and a surgical\
-      \ target (5)."
-    section: "Surgery"
-    line: "44"
-  id: "require_endocrine_review_and_target_before_surgery"
-  intent: "evaluate_surgical_candidacy"
-  modality: "CONSTRAINT"
-  priority: 16
-  then:
-    confidence: 1
-    predicate: "surgical_recommendation"
-    subject: "patient"
-    value: "require_experienced_endocrine_review_and_surgical_target"
-  when:
-    all:
-    - predicate: "clinical_diagnosis"
-      subject: "patient"
-      value: "normocalcemic_phpt"
-    any:
-    - op: "eq"
-      param: "experienced_endocrine_review"
-      value: false
-    - op: "eq"
-      param: "localization_target_identified"
-      value: false
+    - param: "symptomatic_status"
+      op: "eq"
+      value: "symptomatic"
+    - param: "imaging_localization"
+      op: "ne"
+      value: "not_performed"
     none:
-    - predicate: "surgical_recommendation"
-      subject: "patient"
-      value: "conservative_monitoring_no_surgery"
-- evidence:
-    quote: "Bisphosphonates therefore seem to be safe and effective for the treatment\
-      \ of osteoporosis in normocalcemic, as in hypercalcemic, PHPT. We would consider\
-      \ antiresorptive agents in patients with osteoporosis or with osteopenia and\
-      \ elevated fracture risk as calculated by the country-specific FRAX score."
-    section: "Medical therapy"
-    line: "39"
-  id: "recommend_antiresorptive_therapy"
-  intent: "evaluate_medical_management"
+    - param: "imaging_localization"
+      op: "eq"
+      value: "negative"
+  then:
+    subject: "patient"
+    predicate: "therapy_recommendation"
+    value: "surgery_expert_multidisciplinary_with_target_only"
+    confidence: 0.95
+  evidence:
+    section: "Surgery (Part 2/2)"
+    quote: "With all these concerns, caution should be used in recommending surgery\
+      \ for normocalcemic PHPT. Surgery should be considered only in the setting of\
+      \ an expert multidisciplinary approach and only if there are compelling indications\
+      \ and a surgical target."
+    line: "64"
+- id: "inference_biochemical_signature_without_complications_questionable"
   modality: "INFERENCE"
-  priority: 15
-  then:
-    confidence: 0.9
-    predicate: "medical_therapy_recommendation"
-    subject: "patient"
-    value: "consider_antiresorptive_bisphosphonate_therapy"
+  priority: 20
+  intent: "assess_organ_involvement"
   when:
     all:
-    - predicate: "clinical_diagnosis"
-      subject: "patient"
-      value: "normocalcemic_phpt"
-    any:
-    - op: "eq"
-      param: "bone_status"
-      value: "osteoporosis"
-    - op: "eq"
-      param: "bone_status"
-      value: "osteopenia_elevated_frax"
-    - op: "eq"
-      param: "bone_status"
-      value: "fragility_fracture"
-    - op: "eq"
-      param: "bone_status"
-      value: "worsening_bmd"
-- evidence:
-    quote: "The Fourth International Workshop for the Management of Asymptomatic PHPT\
-      \ recommended PTX for normocalcemic PHPT if the patient developed a progression\
-      \ of the disease (such as worsening BMD) or new symptoms (i.e., fractures, kidney\
-      \ stones) in a very similar way to hypercalcemic patients (4)."
-    section: "Surgery"
-    line: "44"
-  id: "recommend_parathyroidectomy_with_compelling_indications"
-  intent: "evaluate_surgical_candidacy"
-  modality: "INFERENCE"
-  priority: 15
-  then:
-    confidence: 0.9
-    predicate: "surgical_recommendation"
-    subject: "patient"
-    value: "consider_parathyroidectomy"
-  when:
-    all:
-    - predicate: "clinical_diagnosis"
-      subject: "patient"
-      value: "normocalcemic_phpt"
-    - op: "eq"
-      param: "experienced_endocrine_review"
-      value: true
-    - op: "eq"
-      param: "localization_target_identified"
-      value: true
-    any:
-    - op: "eq"
-      param: "bone_status"
-      value: "osteoporosis"
-    - op: "eq"
-      param: "bone_status"
-      value: "worsening_bmd"
-    - op: "eq"
-      param: "bone_status"
-      value: "fragility_fracture"
-    - op: "eq"
-      param: "nephrolithiasis_present"
-      value: true
-    - op: "eq"
-      param: "disease_progression"
-      value: true
-    none:
-    - predicate: "surgical_recommendation"
-      subject: "patient"
-      value: "conservative_monitoring_no_surgery"
-    - predicate: "surgical_recommendation"
-      subject: "patient"
-      value: "require_experienced_endocrine_review_and_surgical_target"
-- evidence:
-    quote: "Normocalcemic PHPT is a diagnosis of exclusion. Secondary causes of hyperparathyroidism\
-      \ are common, and a rigorous exclusion of secondary causes is needed."
-    section: "Diagnosis"
-    line: "16"
-  id: "confirm_no_secondary_causes"
-  intent: "diagnose_normocalcemic_phpt"
-  modality: "INFERENCE"
-  priority: 10
-  then:
-    confidence: 1
-    predicate: "secondary_causes_identified"
-    subject: "patient"
-    value: "none"
-  when:
-    all:
-    - predicate: "clinical_diagnosis"
-      subject: "patient"
-      value: "normocalcemic_phpt"
-- evidence:
-    quote: "Ionized calcium should be measured as part of the evaluation of a patient\
-      \ suspected of having normocalcemic disease, since 4-64% of patients with a\
-      \ diagnosis of normocalcemic PHPT can be reclassified as having traditional\
-      \ hypercalcemic disease with measurement of ionized calcium levels (7–9)."
-    section: "Diagnosis"
-    line: "14"
-  id: "alert_ionized_calcium_reclassification"
-  intent: "diagnose_normocalcemic_phpt"
-  modality: "NORMATIVE"
-  priority: 10
-  then:
-    confidence: 1
-    predicate: "clinical_alert"
-    subject: "patient"
-    value: "reclassified_to_hypercalcemic_phpt_by_ionized_calcium"
-  when:
-    all:
-    - op: "eq"
-      param: "pth_status"
-      value: "elevated"
-    - op: "eq"
-      param: "total_calcium_status"
-      value: "normal"
-    - op: "eq"
-      param: "ionized_calcium_status"
-      value: "elevated"
-- evidence:
-    quote: "Ionized calcium should be measured as part of the evaluation of a patient\
-      \ suspected of having normocalcemic disease, since 4-64% of patients with a\
-      \ diagnosis of normocalcemic PHPT can be reclassified as having traditional\
-      \ hypercalcemic disease with measurement of ionized calcium levels (7–9)."
-    section: "Diagnosis"
-    line: "14"
-  id: "recommend_measure_ionized_calcium"
-  intent: "diagnose_normocalcemic_phpt"
-  modality: "NORMATIVE"
-  priority: 10
-  then:
-    confidence: 1
-    predicate: "workup_recommendation"
-    subject: "patient"
-    value: "measure_ionized_calcium"
-  when:
-    all:
-    - op: "eq"
-      param: "pth_status"
-      value: "elevated"
-    - op: "eq"
-      param: "total_calcium_status"
-      value: "normal"
-    - op: "eq"
-      param: "ionized_calcium_status"
-      value: "not_measured"
-- evidence:
-    quote: "The guidelines generally recommend that a diagnosis of normocalcemic PHPT\
-      \ be made in individuals with an elevated PTH concentration on multiple occasions\
-      \ at least three months apart, in the setting of consistently normal serum calcium\
-      \ (both total and ionized serum calcium)."
-    section: "Diagnosis"
-    line: "14"
-  id: "recommend_repeat_pth_and_calcium"
-  intent: "diagnose_normocalcemic_phpt"
-  modality: "NORMATIVE"
-  priority: 10
-  then:
-    confidence: 1
-    predicate: "workup_recommendation"
-    subject: "patient"
-    value: "repeat_pth_and_calcium_at_least_3_months_apart"
-  when:
-    all:
-    - predicate: "clinical_diagnosis"
-      subject: "patient"
-      value: "transient_pth_elevation"
-- evidence:
-    quote: "Vitamin D is a common secondary cause of hyperparathyroidism, and it may\
-      \ take months for secondary hyperparathyroidism to resolve after treatment of\
-      \ vitamin D deficiency."
-    section: "Diagnosis"
-    line: "18"
-  id: "recommend_replete_vitamin_d_and_retest"
-  intent: "diagnose_normocalcemic_phpt"
-  modality: "NORMATIVE"
-  priority: 10
-  then:
-    confidence: 1
-    predicate: "workup_recommendation"
-    subject: "patient"
-    value: "replete_vitamin_d_and_reassess_pth_and_calcium"
-  when:
-    all:
-    - predicate: "secondary_causes_identified"
-      subject: "patient"
-      value: "vitamin_d_deficiency"
-- evidence:
-    quote: "Patients should be advised to have sufficient calcium intake through diet\
-      \ and/or supplements."
-    section: "Diagnosis"
-    line: "21"
-  id: "recommend_optimize_calcium_intake"
-  intent: "diagnose_normocalcemic_phpt"
-  modality: "NORMATIVE"
-  priority: 10
-  then:
-    confidence: 1
-    predicate: "workup_recommendation"
-    subject: "patient"
-    value: "ensure_sufficient_dietary_or_supplemental_calcium_intake"
-  when:
-    all:
-    - op: "eq"
-      param: "malabsorption_or_low_calcium_intake"
-      value: true
-- evidence:
-    quote: "The European Society of Endocrinology Expert Consensus recommends a trial\
-      \ of hydrochlorothiazide to determine if improving the hypercalciuria can resolve\
-      \ the elevation in PTH concentrations (5)."
-    section: "Diagnosis"
-    line: "22"
-  id: "recommend_hctz_trial_for_hypercalciuria"
-  intent: "diagnose_normocalcemic_phpt"
-  modality: "NORMATIVE"
-  priority: 10
-  then:
-    confidence: 1
-    predicate: "workup_recommendation"
-    subject: "patient"
-    value: "trial_hydrochlorothiazide_and_recheck_pth"
-  when:
-    all:
-    - predicate: "secondary_causes_identified"
-      subject: "patient"
-      value: "hypercalciuria"
-- evidence:
-    quote: "Thus, in our opinion the use of cinacalcet in patients with normocalcemic\
-      \ PHPT patients is unreasonable."
-    section: "Medical therapy"
-    line: "41"
-  id: "avoid_cinacalcet_in_normocalcemic_phpt"
-  intent: "evaluate_medical_management"
-  modality: "NORMATIVE"
-  priority: 10
-  then:
-    confidence: 1
-    predicate: "medical_therapy_recommendation"
-    subject: "patient"
-    value: "avoid_cinacalcet"
-  when:
-    all:
-    - predicate: "clinical_diagnosis"
-      subject: "patient"
-      value: "normocalcemic_phpt"
-- evidence:
-    quote: "Given the small sample size of this study, larger studies are needed to\
-      \ evaluate the impact of cinacalcet on patients with normocalcemic PHPT."
-    section: "Medical therapy"
-    line: "41"
-  id: "alert_cinacalcet_unreasonable_for_stones"
-  intent: "evaluate_medical_management"
-  modality: "NORMATIVE"
-  priority: 10
-  then:
-    confidence: 0.9
-    predicate: "clinical_alert"
-    subject: "patient"
-    value: "cinacalcet_unreasonable_despite_nephrolithiasis"
-  when:
-    all:
-    - predicate: "clinical_diagnosis"
-      subject: "patient"
-      value: "normocalcemic_phpt"
-    - op: "eq"
-      param: "nephrolithiasis_present"
-      value: true
-- evidence:
-    quote: "If more than one preoperative imaging technique provides concordant evidence\
-      \ for single-gland disease, then a focused exploration with ioPTH can be utilized."
-    section: "Surgery"
-    line: "52"
-  id: "recommend_focused_exploration_with_iopth"
-  intent: "evaluate_surgical_candidacy"
-  modality: "NORMATIVE"
-  priority: 10
-  then:
-    confidence: 0.9
-    predicate: "surgical_recommendation"
-    subject: "patient"
-    value: "focused_exploration_with_iopth"
-  when:
-    all:
-    - predicate: "surgical_recommendation"
-      subject: "patient"
-      value: "consider_parathyroidectomy"
-    - op: "eq"
-      param: "concordant_single_gland_imaging"
-      value: true
-    none:
-    - op: "eq"
-      param: "iopth_cure_achieved"
+    - param: "fracture_history"
+      op: "eq"
       value: false
-- evidence:
-    quote: "However, if ioPTH values indicate that single gland excision is not consistent\
-      \ with biochemical cure the surgeon should convert from a focused approach to\
-      \ four-gland exploration."
-    section: "Surgery"
-    line: "52"
-  id: "convert_to_bilateral_four_gland_exploration"
-  intent: "evaluate_surgical_candidacy"
-  modality: "NORMATIVE"
-  priority: 10
-  then:
-    confidence: 1
-    predicate: "surgical_recommendation"
-    subject: "patient"
-    value: "bilateral_four_gland_exploration"
-  when:
-    all:
-    - predicate: "surgical_recommendation"
-      subject: "patient"
-      value: "consider_parathyroidectomy"
-    any:
-    - op: "eq"
-      param: "concordant_single_gland_imaging"
+    - param: "nephrolithiasis_present"
+      op: "eq"
       value: false
-    - op: "eq"
-      param: "iopth_cure_achieved"
-      value: false
-- evidence:
-    quote: "An increased risk of conversion from a targeted approach to bilateral\
-      \ neck exploration has been reported in patients with normocalcemic compared\
-      \ to hypercalcemic PHPT (13% vs. 4%; p < 0.001, respectively) (68)."
-    section: "Surgery"
-    line: "52"
-  id: "alert_multiglandular_disease_and_conversion_risk"
-  intent: "evaluate_surgical_candidacy"
-  modality: "NORMATIVE"
-  priority: 10
   then:
-    confidence: 1
-    predicate: "clinical_alert"
     subject: "patient"
-    value: "high_risk_multiglandular_disease_and_conversion_to_bilateral_exploration"
-  when:
-    all:
-    - predicate: "surgical_recommendation"
-      subject: "patient"
-      value: "consider_parathyroidectomy"
+    predicate: "progression_risk_finding"
+    value: "biochemical_signature_significance_questionable"
+    confidence: 0.75
+  evidence:
+    section: "Surgery (Part 2/2)"
+    quote: "Moreover, there are questions regarding the significance of normocalcemic\
+      \ PHPT when it is just a biochemical signature in a patient without bone or\
+      \ kidney complications."
+    line: "64"
