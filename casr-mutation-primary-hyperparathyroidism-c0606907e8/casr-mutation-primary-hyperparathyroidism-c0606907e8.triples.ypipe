@@ -1,9 +1,9 @@
 # Risk & Liability: Automated neuro-symbolic symbolization provided "AS IS" FOR USE AT YOUR OWN RISK without warranty; may contain symbolization errors or omissions. Not medical, legal, financial, or professional advice — verify against the authoritative primary source with a qualified professional.
 # KnowledgeModuleID: 27d914da-a34a-46de-82fc-6fb0dcfefdf4
-# SPDX-FileCopyrightText: 2023 Peyton Russell, Mc Anto Antony. Coexistence of a Calcium-Sensing Receptor Mutation and Primary Hyperparathyroidism. Cureus (2023). DOI: 10.7759/cureus.46980. License: CC-BY-3.0
+# SPDX-FileCopyrightText: 2023 Coexistence of a Calcium-Sensing Receptor Mutation and Primary Hyperparathyroidism. Cureus (2023). DOI: 10.7759/cureus.46980. License: CC-BY-3.0
 # SPDX-License-Identifier: CC-BY-4.0
 # Source License: CC-BY-3.0
-# Source Attribution: Peyton Russell, Mc Anto Antony. Coexistence of a Calcium-Sensing Receptor Mutation and Primary Hyperparathyroidism. Cureus (2023). DOI: 10.7759/cureus.46980. License: CC-BY-3.0
+# Source Attribution: Coexistence of a Calcium-Sensing Receptor Mutation and Primary Hyperparathyroidism. Cureus (2023). DOI: 10.7759/cureus.46980. License: CC-BY-3.0
 # Modifications: Adapted and symbolized into structured YPipe KnowledgeModule artifacts from the upstream source (see ./NOTICE).
 # Extraction Model: qwen4-35b-a3b (provider: alibaba-cloud, visionModel: gemini-4-neon-medium, extractor: v2.0.0)
 # License Details: Module: ./LICENSE, ./NOTICE, ./casr-mutation-primary-hyperparathyroidism-c0606907e8.provenance.ypipe, ./README.md, ./structureddetails.md | Repo root: ../LICENSE, ../NOTICE, ../LICENSES/CC-BY-4.0.txt
@@ -22,6 +22,12 @@ packSchemaTypes:
 - "MedicalScholarlyArticle"
 - "MedicalStudy"
 prefixes:
+  wd: "http://www.wikidata.org/entity/"
+  mesh: "http://id.nlm.nih.gov/mesh/"
+  atc: "http://www.whocc.no/atc_ddd_index/?code="
+  yago: "http://yago-knowledge.org/resource/"
+  dbr: "http://dbpedia.org/resource/"
+  rdf: "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
   yp: "https://ypipe.iunera.com/ns/"
   loinc: "https://loinc.org/"
   skos: "http://www.w3.org/2004/02/skos/core#"
@@ -32,12 +38,6 @@ prefixes:
   owl: "http://www.w3.org/2002/07/owl#"
   openalex: "https://openalex.org/"
   icd10: "http://hl7.org/fhir/sid/icd-10/"
-  wd: "http://www.wikidata.org/entity/"
-  mesh: "http://id.nlm.nih.gov/mesh/"
-  atc: "http://www.whocc.no/atc_ddd_index/?code="
-  yago: "http://yago-knowledge.org/resource/"
-  dbr: "http://dbpedia.org/resource/"
-  rdf: "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
 entities:
 - id: "primary_hyperparathyroidism"
   ontologyKind: "CLASS"
@@ -263,6 +263,7 @@ entities:
   - "treatment"
   codes:
   - "sctid:53304009"
+  - "mesh:D016105"
   sameAs:
   - "wd:Q7136153"
 - id: "hypercalcemia"
@@ -714,6 +715,8 @@ entities:
   - "gnomAD"
   uplinksToCore: "schema:MedicalEntity"
   canonicalSymbol: "gnomad_database"
+  sameAs:
+  - "wd:Q111264907"
 - id: "calcium_supplement"
   ontologyKind: "INDIVIDUAL"
   schemaTypes:

@@ -16,7 +16,7 @@ This repository directory contains the machine-verifiable **neuro-symbolic AI** 
 > [!NOTE]
 > **AI-Generated Content Notice:** All KnowledgeModules, symbolic rules, formulas, ontology triples, summaries, and documentation in this repository are **AI-generated** via automated symbolization of published medical studies and clinical guidelines. Always verify outputs against the authoritative primary publication.
 
-**KnowledgeModuleID:** `27d914da-a34a-46de-82fc-6fb0dcfefdf4` · **Slug:** `casr-mutation-primary-hyperparathyroidism-c0606907e8` · **Domain:** `medicine` · **Document Type:** `research_article` · **PMID:** [38021951](https://pubmed.ncbi.nlm.nih.gov/38021951/) · **DOI:** [10.7759/cureus.46980](https://doi.org/10.7759/cureus.46980) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `draft` · **Extracted:** `2026-12-16T16:29:24.100923153Z` (v2.0.0)
+**KnowledgeModuleID:** `27d914da-a34a-46de-82fc-6fb0dcfefdf4` · **Slug:** `casr-mutation-primary-hyperparathyroidism-c0606907e8` · **Domain:** `medicine` · **Document Type:** `research_article` · **PMID:** [38021951](https://pubmed.ncbi.nlm.nih.gov/38021951/) · **DOI:** [10.7759/cureus.46980](https://doi.org/10.7759/cureus.46980) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `auto_reviewed` · **Extracted:** `2026-12-16T16:29:24.100923153Z` (v2.0.0)
 
 - **Classification Areas:** `endocrinology/hyperparathyroidism` · `endocrinology/genetic-disorders` · `nephrology/nephrolithiasis`
 - **Keywords:** `primary hyperparathyroidism` · `CaSR mutation` · `familial hypocalciuric hypercalcemia` · `parathyroid adenoma` · `calcium-to-creatinine clearance ratio` · `PTH-mediated hypercalcemia` · `nephrolithiasis` · `osteoporosis` · `parathyroidectomy` · `sestamibi scan` · `dexa t-score` · `genetic testing`
@@ -36,7 +36,7 @@ This neuro-symbolic AI study and its underlying knowledge module are indexed on 
 
 ### Verification Summary
 
-- **Verification Gate:** **VERIFIED** (`34/34` simulation tests passed · `967` ontology triples · `62` symbolic rules)
+- **Verification Gate:** **VERIFIED** (`34/34` simulation tests passed · `969` ontology triples · `62` symbolic rules)
 
 ## Neuro-Symbolic AI Execution in YPipe
 
@@ -53,7 +53,8 @@ Attach this module to a YPipe `YAgent` or `SmartPipes` workflow manifest:
 ```yaml
 spec:
   knowledgeModules:
-    - casr-mutation-primary-hyperparathyroidism-c0606907e8/casr-mutation-primary-hyperparathyroidism-c0606907e8.knowledgemodule.ypipe
+    - uri: "./casr-mutation-primary-hyperparathyroidism-c0606907e8/casr-mutation-primary-hyperparathyroidism-c0606907e8.knowledgemodule.ypipe"
+      version: "latest"
 ```
 
 Download **[YPipe Free (macOS, Windows, Linux)](https://ypipe.com/download)** or connect your AI assistant via the **[YPipe MCP Server](https://ypipe.com/mcp/)** (`https://ypipe.com/mcp` → local `http://127.0.0.1:12000/mcp`).
@@ -333,7 +334,7 @@ Evaluate patient with serum calcium 17.5 mg/dL, intact pth 75 pg/mL, imaging loc
 | `hypocalciuria` | Hypocalciuria | `urinary_abnormality` | `sctid:86353007`, `wd:Q12248844` |
 | `osteoporosis` | Osteoporosis | `bone_disorder` | `mesh:D010024`, `sctid:64859006`, `wd:Q165328` |
 | `nephrolithiasis` | Nephrolithiasis | `renal_disorder` | `mesh:D007669`, `icd10:N20`, `sctid:56491003`, `wd:Q178623` |
-| `parathyroidectomy` | Parathyroidectomy | `surgical_procedure` | `sctid:53304009`, `wd:Q7136153` |
+| `parathyroidectomy` | Parathyroidectomy | `surgical_procedure` | `sctid:53304009`, `mesh:D016105`, `wd:Q7136153` |
 | `hypercalcemia` | Hypercalcemia | `electrolyte_abnormality` | `mesh:D006934`, `sctid:66931009`, `icd10:E83.52`, `wd:Q1474877` |
 | `exon_7_casr` | Exon 7 of CaSR Gene | `calcium_sensing_receptor` | — |
 | `normocalcemic_phpt` | Normocalcemic Primary Hyperparathyroidism | `primary_hyperparathyroidism` | `sctid:190045361000119101` |
@@ -370,7 +371,7 @@ Evaluate patient with serum calcium 17.5 mg/dL, intact pth 75 pg/mL, imaging loc
 - **Legal & Provenance Files:** [Module `./LICENSE`](./LICENSE) · [Module `./NOTICE`](./NOTICE) · [Module `./casr-mutation-primary-hyperparathyroidism-c0606907e8.provenance.ypipe`](./casr-mutation-primary-hyperparathyroidism-c0606907e8.provenance.ypipe)
 - **No Endorsement:** Attribution is provided solely to credit the original source(s). No endorsement of [YPipe](https://ypipe.com) or this derived KnowledgeModule by the original authors, medical societies, standards bodies, or publishers is implied.
 - **Domain Disclaimer:** USE AT YOUR OWN RISK — NOT MEDICAL ADVICE: Automated neuro-symbolic clinical symbolization provided "AS IS" without warranty of any kind; may contain extraction, formula, or threshold errors. Never use for patient diagnosis or treatment without independent verification against the primary clinical guideline by a qualified, licensed clinician.
-- **Governance & Review Status:** `draft`
+- **Governance & Review Status:** `auto_reviewed`
 - **Automated Extraction Provenance:** YPipe KnowledgeModule Extractor `v2.0.0` — model `qwen4-35b-a3b` (provider: `alibaba-cloud`)
 
 ### Acquisition Sources
