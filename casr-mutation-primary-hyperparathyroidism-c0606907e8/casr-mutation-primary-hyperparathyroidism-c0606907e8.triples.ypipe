@@ -1,9 +1,8 @@
 # Risk & Liability: Automated neuro-symbolic symbolization provided "AS IS" FOR USE AT YOUR OWN RISK without warranty; may contain symbolization errors or omissions. Not medical, legal, financial, or professional advice — verify against the authoritative primary source with a qualified professional.
 # KnowledgeModuleID: 27d914da-a34a-46de-82fc-6fb0dcfefdf4
-# SPDX-FileCopyrightText: Copyright © 2023, Russell et al.
+# SPDX-FileCopyrightText: 2023 Peyton Russell, Mc Anto Antony. Coexistence of a Calcium-Sensing Receptor Mutation and Primary Hyperparathyroidism. Cureus (2023). DOI: 10.7759/cureus.46980. License: CC-BY-3.0
 # SPDX-License-Identifier: CC-BY-4.0
 # Source License: CC-BY-3.0
-# Source Copyright: Copyright © 2023, Russell et al.
 # Source Attribution: Peyton Russell, Mc Anto Antony. Coexistence of a Calcium-Sensing Receptor Mutation and Primary Hyperparathyroidism. Cureus (2023). DOI: 10.7759/cureus.46980. License: CC-BY-3.0
 # Modifications: Adapted and symbolized into structured YPipe KnowledgeModule artifacts from the upstream source (see ./NOTICE).
 # Extraction Model: qwen4-35b-a3b (provider: alibaba-cloud, visionModel: gemini-4-neon-medium, extractor: v2.0.0)
@@ -23,34 +22,32 @@ packSchemaTypes:
 - "MedicalScholarlyArticle"
 - "MedicalStudy"
 prefixes:
-  icd10: "http://hl7.org/fhir/sid/icd-10/"
-  openalex: "https://openalex.org/"
-  owl: "http://www.w3.org/2002/07/owl#"
-  rdfs: "http://www.w3.org/2000/01/rdf-schema#"
-  schema: "https://schema.org/"
-  dc: "http://purl.org/dc/terms/"
-  sctid: "http://snomed.info/id/"
-  skos: "http://www.w3.org/2004/02/skos/core#"
-  loinc: "https://loinc.org/"
   yp: "https://ypipe.iunera.com/ns/"
-  rdf: "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
-  dbr: "http://dbpedia.org/resource/"
-  yago: "http://yago-knowledge.org/resource/"
-  atc: "http://www.whocc.no/atc_ddd_index/?code="
-  mesh: "http://id.nlm.nih.gov/mesh/"
+  loinc: "https://loinc.org/"
+  skos: "http://www.w3.org/2004/02/skos/core#"
+  sctid: "http://snomed.info/id/"
+  dc: "http://purl.org/dc/terms/"
+  schema: "https://schema.org/"
+  rdfs: "http://www.w3.org/2000/01/rdf-schema#"
+  owl: "http://www.w3.org/2002/07/owl#"
+  openalex: "https://openalex.org/"
+  icd10: "http://hl7.org/fhir/sid/icd-10/"
   wd: "http://www.wikidata.org/entity/"
+  mesh: "http://id.nlm.nih.gov/mesh/"
+  atc: "http://www.whocc.no/atc_ddd_index/?code="
+  yago: "http://yago-knowledge.org/resource/"
+  dbr: "http://dbpedia.org/resource/"
+  rdf: "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
 entities:
 - id: "primary_hyperparathyroidism"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "Disease"
-  - "DiseaseOrMedicalCondition"
   - "MedicalCondition"
   prefLabel: "Primary Hyperparathyroidism"
   altLabels:
   - "PHPT"
   broader: "endocrine_disorder"
-  uplinksToCore: "schema:Disease"
+  uplinksToCore: "schema:MedicalCondition"
   canonicalSymbol: "primary_hyperparathyroidism"
   entityClasses:
   - "disease"
@@ -64,14 +61,12 @@ entities:
 - id: "familial_hypocalciuric_hypercalcemia"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "Disease"
-  - "DiseaseOrMedicalCondition"
   - "MedicalCondition"
   prefLabel: "Familial Hypocalciuric Hypercalcemia"
   altLabels:
   - "FHH"
   broader: "genetic_disorder"
-  uplinksToCore: "schema:Disease"
+  uplinksToCore: "schema:MedicalCondition"
   canonicalSymbol: "familial_hypocalciuric_hypercalcemia"
   entityClasses:
   - "disease"
@@ -83,7 +78,6 @@ entities:
   ontologyKind: "CLASS"
   schemaTypes:
   - "Gene"
-  - "GeneOrGeneProduct"
   prefLabel: "Calcium-Sensing Receptor"
   altLabels:
   - "CaSR"
@@ -103,8 +97,6 @@ entities:
 - id: "parathyroid_adenoma"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "Disease"
-  - "DiseaseOrMedicalCondition"
   - "MedicalCondition"
   prefLabel: "Parathyroid Adenoma"
   altLabels:
@@ -112,7 +104,7 @@ entities:
   - "benign parathyroid neoplasm"
   - "single-gland parathyroid adenoma"
   broader: "benign_neoplasm"
-  uplinksToCore: "schema:Disease"
+  uplinksToCore: "schema:MedicalCondition"
   canonicalSymbol: "parathyroid_adenoma"
   entityClasses:
   - "disease"
@@ -126,12 +118,10 @@ entities:
 - id: "hypercellular_parathyroid_adenoma"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "Disease"
-  - "DiseaseOrMedicalCondition"
   - "MedicalCondition"
   prefLabel: "Hypercellular Parathyroid Adenoma"
   broader: "parathyroid_adenoma"
-  uplinksToCore: "schema:Disease"
+  uplinksToCore: "schema:MedicalCondition"
   canonicalSymbol: "hypercellular_parathyroid_adenoma"
   entityClasses:
   - "disease"
@@ -142,7 +132,7 @@ entities:
   ontologyKind: "CLASS"
   schemaTypes:
   - "QuantitativeValue"
-  - "GeneOrGeneProduct"
+  - "Gene"
   - "Substance"
   prefLabel: "Parathyroid Hormone"
   altLabels:
@@ -203,7 +193,7 @@ entities:
   ontologyKind: "CLASS"
   schemaTypes:
   - "QuantitativeValue"
-  - "DiseaseOrMedicalCondition"
+  - "MedicalCondition"
   - "MedicalSign"
   prefLabel: "Hypocalciuria"
   altLabels:
@@ -222,12 +212,10 @@ entities:
 - id: "osteoporosis"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "Disease"
-  - "DiseaseOrMedicalCondition"
   - "MedicalCondition"
   prefLabel: "Osteoporosis"
   broader: "bone_disorder"
-  uplinksToCore: "schema:Disease"
+  uplinksToCore: "schema:MedicalCondition"
   canonicalSymbol: "osteoporosis"
   entityClasses:
   - "disease"
@@ -240,8 +228,6 @@ entities:
 - id: "nephrolithiasis"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "Disease"
-  - "DiseaseOrMedicalCondition"
   - "MedicalCondition"
   prefLabel: "Nephrolithiasis"
   altLabels:
@@ -249,7 +235,7 @@ entities:
   - "renal calculi"
   - "urolithiasis"
   broader: "renal_disorder"
-  uplinksToCore: "schema:Disease"
+  uplinksToCore: "schema:MedicalCondition"
   canonicalSymbol: "nephrolithiasis"
   entityClasses:
   - "disease"
@@ -263,14 +249,14 @@ entities:
 - id: "parathyroidectomy"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "MedicalProcedure"
+  - "SurgicalProcedure"
   prefLabel: "Parathyroidectomy"
   altLabels:
   - "parathyroid surgery"
   - "bilateral cervical neck exploration"
   - "surgical parathyroid gland removal"
   broader: "surgical_procedure"
-  uplinksToCore: "schema:MedicalProcedure"
+  uplinksToCore: "schema:SurgicalProcedure"
   canonicalSymbol: "parathyroidectomy"
   entityClasses:
   - "surgical_procedure"
@@ -283,7 +269,6 @@ entities:
   ontologyKind: "CLASS"
   schemaTypes:
   - "QuantitativeValue"
-  - "DiseaseOrMedicalCondition"
   - "MedicalCondition"
   prefLabel: "Hypercalcemia"
   altLabels:
@@ -304,7 +289,6 @@ entities:
   ontologyKind: "CLASS"
   schemaTypes:
   - "Gene"
-  - "GenomicRegion"
   prefLabel: "Exon 7 of CaSR Gene"
   altLabels:
   - "Q926R mutation"
@@ -320,13 +304,12 @@ entities:
 - id: "normocalcemic_phpt"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "DiseaseOrMedicalCondition"
   - "MedicalCondition"
   prefLabel: "Normocalcemic Primary Hyperparathyroidism"
   altLabels:
   - "normocalcemic PHPT"
   broader: "primary_hyperparathyroidism"
-  uplinksToCore: "schema:DiseaseOrMedicalCondition"
+  uplinksToCore: "schema:MedicalCondition"
   canonicalSymbol: "normocalcemic_phpt"
   entityClasses:
   - "disease"
@@ -336,12 +319,12 @@ entities:
 - id: "parathyroid_hyperplasia"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "DiseaseOrMedicalCondition"
+  - "MedicalCondition"
   prefLabel: "Parathyroid Hyperplasia"
   altLabels:
   - "four-gland hyperplasia"
   broader: "endocrine_disorder"
-  uplinksToCore: "schema:DiseaseOrMedicalCondition"
+  uplinksToCore: "schema:MedicalCondition"
   canonicalSymbol: "parathyroid_hyperplasia"
   entityClasses:
   - "disease"
@@ -353,12 +336,12 @@ entities:
 - id: "parathyroid_carcinoma"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "DiseaseOrMedicalCondition"
+  - "MedicalCondition"
   prefLabel: "Parathyroid Carcinoma"
   altLabels:
   - "parathyroid malignancy"
   broader: "malignant_neoplasm"
-  uplinksToCore: "schema:DiseaseOrMedicalCondition"
+  uplinksToCore: "schema:MedicalCondition"
   canonicalSymbol: "parathyroid_carcinoma"
   entityClasses:
   - "disease"
@@ -370,10 +353,10 @@ entities:
 - id: "nephrocalcinosis"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "DiseaseOrMedicalCondition"
+  - "MedicalCondition"
   prefLabel: "Nephrocalcinosis"
   broader: "renal_disorder"
-  uplinksToCore: "schema:DiseaseOrMedicalCondition"
+  uplinksToCore: "schema:MedicalCondition"
   canonicalSymbol: "nephrocalcinosis"
   entityClasses:
   - "disease"
@@ -388,14 +371,14 @@ entities:
 - id: "multiple_endocrine_neoplasia_type_1"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "DiseaseOrMedicalCondition"
+  - "MedicalCondition"
   prefLabel: "Multiple Endocrine Neoplasia Type 1"
   altLabels:
   - "MEN1"
   - "MEN 1"
   - "Werner-Morrison syndrome"
   broader: "genetic_disorder"
-  uplinksToCore: "schema:DiseaseOrMedicalCondition"
+  uplinksToCore: "schema:MedicalCondition"
   canonicalSymbol: "multiple_endocrine_neoplasia_type_1"
   entityClasses:
   - "disease"
@@ -409,14 +392,14 @@ entities:
 - id: "multiple_endocrine_neoplasia_type_2a"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "DiseaseOrMedicalCondition"
+  - "MedicalCondition"
   prefLabel: "Multiple Endocrine Neoplasia Type 2A"
   altLabels:
   - "MEN2A"
   - "MEN 2A"
   - "Sipple syndrome"
   broader: "genetic_disorder"
-  uplinksToCore: "schema:DiseaseOrMedicalCondition"
+  uplinksToCore: "schema:MedicalCondition"
   canonicalSymbol: "multiple_endocrine_neoplasia_type_2a"
   entityClasses:
   - "disease"
@@ -430,10 +413,10 @@ entities:
 - id: "isolated_familial_hyperparathyroidism"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "DiseaseOrMedicalCondition"
+  - "MedicalCondition"
   prefLabel: "Isolated Familial Hyperparathyroidism"
   broader: "genetic_disorder"
-  uplinksToCore: "schema:DiseaseOrMedicalCondition"
+  uplinksToCore: "schema:MedicalCondition"
   canonicalSymbol: "isolated_familial_hyperparathyroidism"
   entityClasses:
   - "disease"
@@ -442,12 +425,12 @@ entities:
 - id: "neonatal_severe_hyperparathyroidism"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "DiseaseOrMedicalCondition"
+  - "MedicalCondition"
   prefLabel: "Neonatal Severe Hyperparathyroidism"
   altLabels:
   - "NSHPT"
   broader: "genetic_disorder"
-  uplinksToCore: "schema:DiseaseOrMedicalCondition"
+  uplinksToCore: "schema:MedicalCondition"
   canonicalSymbol: "neonatal_severe_hyperparathyroidism"
   entityClasses:
   - "disease"
@@ -458,10 +441,10 @@ entities:
 - id: "bartter_syndrome"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "DiseaseOrMedicalCondition"
+  - "MedicalCondition"
   prefLabel: "Bartter Syndrome"
   broader: "genetic_disorder"
-  uplinksToCore: "schema:DiseaseOrMedicalCondition"
+  uplinksToCore: "schema:MedicalCondition"
   canonicalSymbol: "bartter_syndrome"
   entityClasses:
   - "disease"
@@ -474,14 +457,14 @@ entities:
 - id: "casr_inactivating_mutation"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "GeneticVariant"
+  - "MedicalEntity"
   - "MedicalCondition"
   prefLabel: "CaSR Inactivating Mutation"
   altLabels:
   - "loss-of-function CaSR mutation"
   - "inactivating CASR mutation"
   broader: "genetic_variant"
-  uplinksToCore: "schema:GeneticVariant"
+  uplinksToCore: "schema:MedicalEntity"
   canonicalSymbol: "casr_inactivating_mutation"
   entityClasses:
   - "genetic_variant"
@@ -489,7 +472,7 @@ entities:
 - id: "q926r_casr_variant"
   ontologyKind: "INDIVIDUAL"
   schemaTypes:
-  - "GeneticVariant"
+  - "MedicalEntity"
   - "MedicalCondition"
   prefLabel: "Q926R CaSR Variant"
   altLabels:
@@ -498,7 +481,7 @@ entities:
   - "glutamine to arginine at position 926"
   - "p.Q926R"
   broader: "casr_gene"
-  uplinksToCore: "schema:GeneticVariant"
+  uplinksToCore: "schema:MedicalEntity"
   canonicalSymbol: "q926r_casr_variant"
   entityClasses:
   - "genetic_variant"
@@ -506,10 +489,10 @@ entities:
 - id: "bone_demineralization"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "DiseaseOrMedicalCondition"
+  - "Bone"
   prefLabel: "Bone Demineralization"
   broader: "bone_disorder"
-  uplinksToCore: "schema:DiseaseOrMedicalCondition"
+  uplinksToCore: "schema:Bone"
   canonicalSymbol: "bone_demineralization"
   entityClasses:
   - "clinical_finding"
@@ -517,12 +500,12 @@ entities:
 - id: "vertebral_fracture"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "DiseaseOrMedicalCondition"
+  - "MedicalCondition"
   prefLabel: "Vertebral Fracture"
   altLabels:
   - "spinal fracture"
   broader: "bone_disorder"
-  uplinksToCore: "schema:DiseaseOrMedicalCondition"
+  uplinksToCore: "schema:MedicalCondition"
   canonicalSymbol: "vertebral_fracture"
   entityClasses:
   - "clinical_finding"
@@ -532,12 +515,12 @@ entities:
 - id: "hypophosphatemia"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "DiseaseOrMedicalCondition"
+  - "MedicalCondition"
   prefLabel: "Hypophosphatemia"
   altLabels:
   - "low serum phosphate"
   broader: "electrolyte_abnormality"
-  uplinksToCore: "schema:DiseaseOrMedicalCondition"
+  uplinksToCore: "schema:MedicalCondition"
   canonicalSymbol: "hypophosphatemia"
   entityClasses:
   - "clinical_finding"
@@ -547,13 +530,13 @@ entities:
 - id: "vitamin_d_deficiency"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "DiseaseOrMedicalCondition"
+  - "MedicalCondition"
   prefLabel: "Vitamin D Deficiency"
   altLabels:
   - "low vitamin D"
   - "deficient vitamin D levels"
   broader: "nutritional_disorder"
-  uplinksToCore: "schema:DiseaseOrMedicalCondition"
+  uplinksToCore: "schema:MedicalCondition"
   canonicalSymbol: "vitamin_d_deficiency"
   entityClasses:
   - "disease"
@@ -620,29 +603,33 @@ entities:
   canonicalSymbol: "distal_renal_tubule"
   entityClasses:
   - "anatomical_structure"
+  sameAs:
+  - "wd:Q27990955"
 - id: "sodium_phosphate_co_transporter"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "GeneOrGeneProduct"
+  - "Gene"
   prefLabel: "Sodium-Phosphate Co-Transporter"
   altLabels:
   - "NaPi cotransporter"
-  uplinksToCore: "schema:GeneOrGeneProduct"
+  uplinksToCore: "schema:Gene"
   canonicalSymbol: "sodium_phosphate_co_transporter"
   entityClasses:
   - "protein"
 - id: "alpha_1_hydroxylase"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "GeneOrGeneProduct"
+  - "Gene"
   prefLabel: "1-Alpha Hydroxylase"
   altLabels:
   - "CYP27B1"
   - "renal 1-alpha hydroxylase"
-  uplinksToCore: "schema:GeneOrGeneProduct"
+  uplinksToCore: "schema:Gene"
   canonicalSymbol: "alpha_1_hydroxylase"
   entityClasses:
   - "protein"
+  sameAs:
+  - "wd:Q1149122"
 - id: "denosumab"
   ontologyKind: "INDIVIDUAL"
   schemaTypes:
@@ -687,6 +674,8 @@ entities:
   - "treatment"
   codes:
   - "sctid:23433006"
+  sameAs:
+  - "wd:Q139200"
 - id: "parathyroid_ultrasound"
   ontologyKind: "CLASS"
   schemaTypes:
@@ -709,6 +698,8 @@ entities:
   canonicalSymbol: "right_superior_parathyroid_gland"
   entityClasses:
   - "anatomical_structure"
+  sameAs:
+  - "wd:Q66545211"
 - id: "exac_database"
   ontologyKind: "INDIVIDUAL"
   prefLabel: "Exome Aggregation Consortium Database"
@@ -735,6 +726,8 @@ entities:
   - "treatment"
   codes:
   - "sctid:438581000124107"
+  sameAs:
+  - "wd:Q28403082"
 - id: "vitamin_d_supplement"
   ontologyKind: "INDIVIDUAL"
   schemaTypes:
@@ -823,11 +816,11 @@ entities:
 - id: "osteopenia"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "DiseaseOrMedicalCondition"
+  - "Bone"
   prefLabel: "Osteopenia"
   altLabels:
   - "low bone mass"
-  uplinksToCore: "schema:DiseaseOrMedicalCondition"
+  uplinksToCore: "schema:Bone"
   canonicalSymbol: "osteopenia"
   entityClasses:
   - "bone_disorder"
@@ -868,11 +861,11 @@ entities:
 - id: "atypical_parathyroid_hyperplasia"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "DiseaseOrMedicalCondition"
+  - "MedicalCondition"
   prefLabel: "Atypical Hyperplasia of the Parathyroid"
   altLabels:
   - "atypical parathyroid hyperplasia"
-  uplinksToCore: "schema:DiseaseOrMedicalCondition"
+  uplinksToCore: "schema:MedicalCondition"
   canonicalSymbol: "parathyroid_hyperplasia"
   entityClasses:
   - "histopathological_finding"
@@ -930,7 +923,7 @@ entities:
 - id: "sporadic_germline_casr_mutation"
   uplinksToCore: "schema:MedicalEntity"
 - id: "genetic_testing_indication_phpt"
-  uplinksToCore: "schema:MedicalEntity"
+  uplinksToCore: "schema:MedicalTest"
 - id: "coexisting_casr_mutation_and_phpt"
   uplinksToCore: "schema:MedicalEntity"
 - id: "conclusions_section"

@@ -1,9 +1,8 @@
 # Risk & Liability: Automated neuro-symbolic symbolization provided "AS IS" FOR USE AT YOUR OWN RISK without warranty; may contain symbolization errors or omissions. Not medical, legal, financial, or professional advice — verify against the authoritative primary source with a qualified professional.
 # KnowledgeModuleID: 27d914da-a34a-46de-82fc-6fb0dcfefdf4
-# SPDX-FileCopyrightText: Copyright © 2023, Russell et al.
+# SPDX-FileCopyrightText: 2023 Peyton Russell, Mc Anto Antony. Coexistence of a Calcium-Sensing Receptor Mutation and Primary Hyperparathyroidism. Cureus (2023). DOI: 10.7759/cureus.46980. License: CC-BY-3.0
 # SPDX-License-Identifier: CC-BY-4.0
 # Source License: CC-BY-3.0
-# Source Copyright: Copyright © 2023, Russell et al.
 # Source Attribution: Peyton Russell, Mc Anto Antony. Coexistence of a Calcium-Sensing Receptor Mutation and Primary Hyperparathyroidism. Cureus (2023). DOI: 10.7759/cureus.46980. License: CC-BY-3.0
 # Modifications: Adapted and symbolized into structured YPipe KnowledgeModule artifacts from the upstream source (see ./NOTICE).
 # Extraction Model: qwen4-35b-a3b (provider: alibaba-cloud, visionModel: gemini-4-neon-medium, extractor: v2.0.0)
@@ -90,9 +89,8 @@ spec:
     - name: "Peyton Russell"
     - name: "Mc Anto Antony"
     license: "CC-BY-3.0"
-    attribution: "Peyton Russell, Mc Anto Antony. Coexistence of a Calcium-Sensing\
-      \ Receptor Mutation and Primary Hyperparathyroidism. Cureus (2023). DOI: 10.7759/cureus.46980.\
-      \ License: CC-BY-3.0"
+    attribution: "Coexistence of a Calcium-Sensing Receptor Mutation and Primary Hyperparathyroidism.\
+      \ Cureus (2023). DOI: 10.7759/cureus.46980. License: CC-BY-3.0"
     location:
       placeName: "Charleston"
       region: "South Carolina"
@@ -115,15 +113,33 @@ spec:
       countryCode: "US"
     pmcid: "PMC10640877"
     openAlexWorkId: "W4387614369"
-    canonicalStudyKey: "doi:10.7759/cureus.46980"
+    canonicalStudyKey: "text:coexistence of a calcium sensing receptor mutation and\
+      \ primary hyperparathyroidism abstract primary hyperparathyroidism phpt and\
+      \ familial hypocalciuric hypercalcemia fhh are the main differential diagnoses\
+      \ in a patient presenting with parathyroid hormone pth mediated hypercalcemia\
+      \ phpt is most often caused by a single gland parathyroid adenoma and fhh is\
+      \ the result of an inactivating mutation of the calcium sensing receptor casr\
+      \ gene in this paper we present a unique case of the co existence of an inactivating\
+      \ casr gene mutation and phpt due to a single gland parathyroid adenoma the\
+      \ patient is a 67 year old female with a history of recurrent nephrolithiasis\
+      \ who presented with hypercalcemia elevated pth level and hypocalciuria as a\
+      \ result of the patient s hypocalciuria familial hypocalciuric hypercalcemia\
+      \ was suspected and genetic testing was pursued casr gene analysis revealed\
+      \ a heterogeneous inactivating mutation of the casr gene additionally nuclear\
+      \ imaging with technetium sestamibi revealed a large focus of activity on the\
+      \ right side of the neck suspicious of a parathyroid adenoma this was resected\
+      \ and confirmed to be a hypercellular parathyroid adenoma two years after her\
+      \ surgery the patient continues to have normal calcium levels with no further\
+      \ episodes of nephrolithiasis she is currently undergoing treatment"
     identifiers:
       doi: "10.7759/cureus.46980"
       pmid: "38021951"
       pmcid: "PMC10640877"
       openAlexWorkId: "W4387614369"
       url: "https://pubmed.ncbi.nlm.nih.gov/38021951"
-      bibKey: "coexistence of a calcium sensing receptor mutation and primary hyperparathyroidism|peyton\
-        \ russell|2023"
+    publicationTypes:
+    - "Case Reports"
+    - "Journal Article"
   sub_intents:
   - name: "screen_differential_exclusions"
     description: "Pre-analytic screening to identify and exclude secondary causes\
@@ -320,13 +336,19 @@ spec:
         elevated:
         - 10.0
         - 25.0
+      rangeArchetype: "quantitative_boundary"
+      dimension: "dimension:concentration"
     intact_pth:
       type: "number"
       unit: "pg/mL"
-      description: "Serum intact parathyroid hormone concentration; normal range 15–\
-        65 pg/mL, with PHPT typically exceeding 65 pg/mL."
+      description: "Serum intact parathyroid hormone concentration; normal range [15,\
+        \ 65) pg/mL, with PHPT typically exceeding 65 pg/mL."
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
+        codes:
+        - "mesh:D010281"
+        - "sctid:4076007"
+        - "wd:Q202476"
       synonyms:
       - "pth"
       - "iPTH"
@@ -351,6 +373,8 @@ spec:
         elevated:
         - 65.0
         - 1000.0
+      rangeArchetype: "quantitative_boundary"
+      dimension: "dimension:concentration"
     vitamin_d3_level:
       type: "number"
       unit: "ng/mL"
@@ -358,6 +382,9 @@ spec:
         \ <20 ng/mL, sufficiency >30 ng/mL."
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
+        codes:
+        - "sctid:707053000"
+        - "wd:Q141504366"
       synonyms:
       - "25-oh vitamin d"
       - "vitamin d"
@@ -382,6 +409,8 @@ spec:
         sufficient:
         - 30.0
         - 100.0
+      rangeArchetype: "quantitative_boundary"
+      dimension: "dimension:concentration"
     serum_phosphorus:
       type: "number"
       unit: "mg/dL"
@@ -394,11 +423,13 @@ spec:
       - "serum phosphate"
       - "inorganic phosphorus"
       - "serum phosphorus"
+      rangeArchetype: "quantitative_boundary"
+      dimension: "dimension:concentration"
     urine_calcium_24h:
       type: "number"
       unit: "mg/24h"
-      description: "Total urinary calcium excretion over 24 hours; normal range 100–\
-        300 mg/24h, with values below 100 mg/24h suggesting hypocalciuria."
+      description: "Total urinary calcium excretion over 24 hours; normal range [100,\
+        \ 300) mg/24h, with values below 100 mg/24h suggesting hypocalciuria."
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
@@ -423,11 +454,12 @@ spec:
         hypercalciuria:
         - 300.0
         - 10000.0
+      rangeArchetype: "cumulative_integral"
     urine_creatinine_24h:
       type: "number"
       unit: "mg/24h"
       description: "Total urinary creatinine excretion over 24 hours, used as denominator\
-        \ in CCCR calculation; normal range 740–1570 mg/24h."
+        \ in CCCR calculation; normal range [740, 1570) mg/24h."
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
       synonyms:
@@ -450,6 +482,7 @@ spec:
         high:
         - 1570.0
         - 5000.0
+      rangeArchetype: "cumulative_integral"
     urine_volume_24h:
       type: "number"
       unit: "cc"
@@ -461,6 +494,7 @@ spec:
       - "24-hour urine volume"
       - "urine output"
       - "urine volume 24h"
+      rangeArchetype: "cumulative_integral"
     serum_creatinine:
       type: "number"
       unit: "mg/dL"
@@ -468,7 +502,7 @@ spec:
         \ urine collection, used as a component in the calcium-to-creatinine clearance\
         \ ratio (CCCR) calculation."
       grounding:
-        schemaOrg: "https://schema.org/MedicalTest"
+        schemaOrg: "https://schema.org/BloodTest"
       synonyms:
       - "creatinine"
       - "serum creat"
@@ -491,6 +525,8 @@ spec:
         elevated:
         - 1.3
         - 20.0
+      rangeArchetype: "quantitative_boundary"
+      dimension: "dimension:concentration"
     cccr:
       type: "number"
       description: "Calcium-to-creatinine clearance ratio; dimensionless value calculated\
@@ -520,12 +556,15 @@ spec:
         phpt_consistent:
         - 0.02
         - 1.0
+      rangeArchetype: "quantitative_boundary"
     lowest_bmd_t_score:
       type: "number"
       description: "Lowest dual-energy X-ray absorptiometry (DEXA) T-score across\
         \ all measured sites; osteoporosis defined as T-score ≤ −2.5."
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
+        codes:
+        - "wd:Q444351"
       synonyms:
       - "t-score"
       - "dexa t-score"
@@ -552,12 +591,18 @@ spec:
         normal:
         - -1.0
         - 10.0
+      rangeArchetype: "quantitative_boundary"
     nephrolithiasis_history:
       type: "string"
       description: "Patient-reported or radiologically confirmed history of kidney\
         \ stones, a common complication of PHPT."
       grounding:
         schemaOrg: "https://schema.org/PropertyValue"
+        codes:
+        - "mesh:D007669"
+        - "icd10:N20"
+        - "sctid:56491003"
+        - "wd:Q178623"
       synonyms:
       - "kidney stones"
       - "renal calculi"
@@ -651,6 +696,8 @@ spec:
       - "diagnostic age"
       - "age of onset"
       - "age at diagnosis"
+      rangeArchetype: "quantitative_boundary"
+      dimension: "dimension:time"
     symptomatic_status:
       type: "string"
       description: "Clinical symptom classification for PHPT-related manifestations\
@@ -727,7 +774,7 @@ spec:
         \ by the patient or is contraindicated due to comorbidities, routing to medical\
         \ management."
       grounding:
-        schemaOrg: "https://schema.org/MedicalProcedure"
+        schemaOrg: "https://schema.org/SurgicalProcedure"
       synonyms:
       - "surgery refused"
       - "non-surgical candidate"
@@ -763,6 +810,8 @@ spec:
         elevated:
         - 10.0
         - 25.0
+      rangeArchetype: "quantitative_boundary"
+      dimension: "dimension:concentration"
     post_op_intact_pth:
       type: "number"
       unit: "pg/mL"
@@ -774,13 +823,15 @@ spec:
       - "post-surgical pth"
       - "post-op pth"
       - "post op intact pth"
+      rangeArchetype: "quantitative_boundary"
+      dimension: "dimension:concentration"
     months_since_surgery:
       type: "number"
       unit: "months"
       description: "Elapsed time since parathyroidectomy, used to contextualize surveillance\
         \ interval and assess durability of cure."
       grounding:
-        schemaOrg: "https://schema.org/MedicalProcedure"
+        schemaOrg: "https://schema.org/SurgicalProcedure"
       synonyms:
       - "time since surgery"
       - "post-operative duration"
@@ -804,6 +855,8 @@ spec:
         long_term_followup:
         - 24.0
         - 600.0
+      rangeArchetype: "quantitative_boundary"
+      dimension: "dimension:time"
     repeat_dexa_t_score:
       type: "number"
       description: "Follow-up DEXA T-score obtained during post-operative surveillance\
@@ -833,6 +886,7 @@ spec:
         normal:
         - -1.0
         - 10.0
+      rangeArchetype: "quantitative_boundary"
     nephrolithiasis_recurrence:
       type: "boolean"
       description: "Whether kidney stone episodes have recurred after parathyroidectomy,\
@@ -1055,7 +1109,7 @@ spec:
     studyHash: "489402b802"
     knowledgeModuleId: "9e078415-e1df-362e-be59-708edc44688c"
   extractedAt: "2026-12-16T16:29:24.100923153Z"
-  updatedAt: "2026-12-16T16:29:24.100960351Z"
+  updatedAt: "2026-12-22T12:26:12.598159346Z"
   extractorVersion: "2.0.0"
   extractionProvider: "alibaba-cloud"
   extractionModel: "qwen4-35b-a3b"
@@ -1078,4 +1132,4 @@ runtime:
   downloadUrl: "https://ypipe.com/download"
   mcpUrl: "https://ypipe.com/mcp"
   localMcpUrl: "http://127.0.0.1:12000/mcp"
-  launchUrl: "https://ypipe.com/reasoning/?knowledgemodule=https://github.com/neurosymbolic-ai/open-medical-reasoning/blob/main/casr-mutation-primary-hyperparathyroidism-c0606907e8/casr-mutation-primary-hyperparathyroidism-c0606907e8.knowledgemodule.ypipe"
+  launchUrl: "https://ypipe.com/reasoning/?knowledgemodule=https://github.com/schmichri/test-knowledgemodules-v5/blob/main/casr-mutation-primary-hyperparathyroidism-c0606907e8/casr-mutation-primary-hyperparathyroidism-c0606907e8.knowledgemodule.ypipe"
