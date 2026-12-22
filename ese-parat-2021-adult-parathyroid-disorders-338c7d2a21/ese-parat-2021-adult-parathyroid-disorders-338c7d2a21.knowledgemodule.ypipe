@@ -1,9 +1,8 @@
 # Risk & Liability: Automated neuro-symbolic symbolization provided "AS IS" FOR USE AT YOUR OWN RISK without warranty; may contain symbolization errors or omissions. Not medical, legal, financial, or professional advice — verify against the authoritative primary source with a qualified professional.
 # KnowledgeModuleID: 2ea47de1-d8a2-4da8-b91f-0e316a21acf1
-# SPDX-FileCopyrightText: © The authors
+# SPDX-FileCopyrightText: 2022 Jens Bollerslev, Lars Rejnmark, Alexandra Zahn et al.. European expert consensus on practical management of specific aspects of parathyroid disorders in adults and in pregnancy: recommendations of the ESE Educational Program of Parathyroid Disorders (PARAT 2021). European Journal of Endocrinology (2022). DOI: 10.1530/EJE-21-1044. License: CC-BY-4.0
 # SPDX-License-Identifier: CC-BY-4.0
 # Source License: CC-BY-4.0
-# Source Copyright: © The authors
 # Source Attribution: Jens Bollerslev, Lars Rejnmark, Alexandra Zahn et al.. European expert consensus on practical management of specific aspects of parathyroid disorders in adults and in pregnancy: recommendations of the ESE Educational Program of Parathyroid Disorders (PARAT 2021). European Journal of Endocrinology (2022). DOI: 10.1530/EJE-21-1044. License: CC-BY-4.0
 # Modifications: Adapted and symbolized into structured YPipe KnowledgeModule artifacts from the upstream source (see ./NOTICE).
 # Extraction Model: qwen4-35b-a3b (provider: alibaba-cloud, visionModel: gemini-4-neon-medium, extractor: v2.0.0)
@@ -119,11 +118,10 @@ spec:
     - name: "Claudio Marcocci"
     - name: "Peter Kamenicky"
     license: "CC-BY-4.0"
-    attribution: "Jens Bollerslev, Lars Rejnmark, Alexandra Zahn et al.. European\
-      \ expert consensus on practical management of specific aspects of parathyroid\
-      \ disorders in adults and in pregnancy: recommendations of the ESE Educational\
-      \ Program of Parathyroid Disorders (PARAT 2021). European Journal of Endocrinology\
-      \ (2022). DOI: 10.1530/EJE-21-1044. License: CC-BY-4.0"
+    attribution: "European expert consensus on practical management of specific aspects\
+      \ of parathyroid disorders in adults and in pregnancy: recommendations of the\
+      \ ESE Educational Program of Parathyroid Disorders (PARAT 2021). European Journal\
+      \ of Endocrinology (2022). DOI: 10.1530/EJE-21-1044. License: CC-BY-4.0"
     location:
       placeName: "Oslo"
       region: "Oslo"
@@ -374,13 +372,35 @@ spec:
       region: "Europe"
     pmcid: "PMC8789028"
     openAlexWorkId: "W4200018189"
-    canonicalStudyKey: "doi:10.1530/eje-21-1044"
+    canonicalStudyKey: "text:european expert consensus on practical management of\
+      \ specific aspects of parathyroid disorders in adults and in pregnancy recommendations\
+      \ of the ese educational program of parathyroid disorders abstract this european\
+      \ expert consensus statement provides recommendations for the diagnosis and\
+      \ management of primary hyperparathyroidism phpt chronic hypoparathyroidism\
+      \ in adults hypopt and parathyroid disorders in relation to pregnancy and lactation\
+      \ specified areas of interest and unmet needs identified by experts at the second\
+      \ ese educational program of parathyroid disorders parat in 2019 were discussed\
+      \ during two virtual workshops in 2021 and subsequently developed by working\
+      \ groups with interest in the specified areas phpt is a common endocrine disease\
+      \ however its differential diagnosing to familial hypocalciuric hypercalcemia\
+      \ fhh the definition and clinical course of normocalcemic phpt and the optimal\
+      \ management of its recurrence after surgery represent areas of uncertainty\
+      \ requiring clarifications hypopt is an orphan disease characterized by low\
+      \ calcium concentrations due to insufficient pth secretion most often secondary\
+      \ to neck surgery prevention and prediction of surgical injury to the parathyroid\
+      \ glands are essential to limit the disease related burden long term treatment\
+      \ modalities including the place for pth replacement therapy and the optimal\
+      \ biochemical monitoring and imaging surveillance for complications to treatment\
+      \ in"
     identifiers:
       doi: "10.1530/eje-21-1044"
       pmid: "34863037"
       pmcid: "PMC8789028"
       openAlexWorkId: "W4200018189"
       url: "https://pubmed.ncbi.nlm.nih.gov/34863037"
+    publicationTypes:
+    - "Consensus Statement"
+    - "Journal Article"
   sub_intents:
   - name: "exclude_secondary_and_genetic_mimics"
     description: "Rules out secondary causes of hyperparathyroidism (vitamin D deficiency,\
@@ -516,7 +536,7 @@ spec:
         \ The abstract identifies low calcium concentrations as the hallmark of HypoPT\
         \ and elevated calcium as characteristic of PHPT."
       grounding:
-        schemaOrg: "https://schema.org/MedicalTest"
+        schemaOrg: "https://schema.org/BloodTest"
       synonyms:
       - "total calcium"
       - "calcium level"
@@ -547,6 +567,19 @@ spec:
         severe_hypercalcemic_pregnancy_risk:
         - 2.85
         - 10.0
+      enum:
+        hypocalcemic:
+          description: "hypocalcemic"
+        normal:
+          description: "normal"
+        hypercalcemic:
+          description: "hypercalcemic"
+        acute_severe_hypocalcemia:
+          description: "acute severe hypocalcemia"
+        mild_hypercalcemic:
+          description: "mild hypercalcemic"
+        severe_hypercalcemic_pregnancy_risk:
+          description: "severe hypercalcemic pregnancy risk"
     albumin_adjusted_calcium:
       type: "number"
       unit: "mmol/L"
@@ -578,6 +611,17 @@ spec:
         severe_hypercalcemic_pregnancy_risk:
         - 2.85
         - 10.0
+      enum:
+        hypocalcemic:
+          description: "hypocalcemic"
+        normal:
+          description: "normal"
+        hypercalcemic:
+          description: "hypercalcemic"
+        mild_hypercalcemic:
+          description: "mild hypercalcemic"
+        severe_hypercalcemic_pregnancy_risk:
+          description: "severe hypercalcemic pregnancy risk"
     ionized_calcium:
       type: "number"
       unit: "mmol/L"
@@ -615,6 +659,19 @@ spec:
         surgical_threshold:
         - 1.45
         - 5.0
+      enum:
+        hypocalcemic:
+          description: "hypocalcemic"
+        normal:
+          description: "normal"
+        hypercalcemic:
+          description: "hypercalcemic"
+        acute_severe_hypocalcemia:
+          description: "acute severe hypocalcemia"
+        mildly_elevated:
+          description: "mildly elevated"
+        surgical_threshold:
+          description: "surgical threshold"
     pth_concentration:
       type: "number"
       unit: "pg/mL"
@@ -623,6 +680,10 @@ spec:
         \ PTH is characteristic of PHPT."
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
+        codes:
+        - "mesh:D010281"
+        - "sctid:4076007"
+        - "wd:Q202476"
       synonyms:
       - "PTH"
       - "parathyroid hormone level"
@@ -653,6 +714,19 @@ spec:
         normal_function_predicted:
         - 10.0
         - 500.0
+      enum:
+        low:
+          description: "low"
+        normal:
+          description: "normal"
+        elevated:
+          description: "elevated"
+        low_hyopt_risk:
+          description: "low hyopt risk"
+        intermediate:
+          description: "intermediate"
+        normal_function_predicted:
+          description: "normal function predicted"
     serum_phosphate:
       type: "number"
       unit: "mg/dL"
@@ -712,6 +786,15 @@ spec:
         high:
         - 50.0
         - 200.0
+      enum:
+        deficient:
+          description: "deficient"
+        insufficient:
+          description: "insufficient"
+        sufficient:
+          description: "sufficient"
+        high:
+          description: "high"
     egfr:
       type: "number"
       unit: "mL/min/1.73m²"
@@ -735,6 +818,11 @@ spec:
         normal:
         - 60.0
         - 200.0
+      enum:
+        impaired:
+          description: "impaired"
+        normal:
+          description: "normal"
     urinary_calcium_24h:
       type: "number"
       unit: "mg/24h"
@@ -784,7 +872,7 @@ spec:
       description: "Plasma or serum calcium concentration used in the CCCR formula\
         \ calculation."
       grounding:
-        schemaOrg: "https://schema.org/MedicalTest"
+        schemaOrg: "https://schema.org/BloodTest"
       synonyms:
       - "serum calcium"
       - "plasma calcium level"
@@ -816,7 +904,7 @@ spec:
         \ confirmed PHPT cases have CCCR <0.01). Not validated in renal impairment,\
         \ vitamin D insufficiency, or pregnancy."
       grounding:
-        schemaOrg: "https://schema.org/MedicalTest"
+        schemaOrg: "https://schema.org/BloodTest"
       synonyms:
       - "calcium-to-creatinine clearance ratio"
       - "calcium excretion fraction"
@@ -831,6 +919,11 @@ spec:
         normal_range:
         - 0.01
         - 1.0
+      enum:
+        low_suggestive_fhh:
+          description: "low suggestive fhh"
+        normal_range:
+          description: "normal range"
     alkaline_phosphatase:
       type: "number"
       unit: "U/L"
@@ -862,7 +955,7 @@ spec:
         \ used to distinguish recurrent PHPT (>6 months) from persistent PHPT (<6\
         \ months)."
       grounding:
-        schemaOrg: "https://schema.org/MedicalProcedure"
+        schemaOrg: "https://schema.org/SurgicalProcedure"
       synonyms:
       - "post-surgical interval"
       - "time since operation"
@@ -881,6 +974,11 @@ spec:
         recurrent_risk_phase:
         - 6.0
         - 600.0
+      enum:
+        persistent_phase:
+          description: "persistent phase"
+        recurrent_risk_phase:
+          description: "recurrent risk phase"
     months_post_partum:
       type: "number"
       unit: "months"
@@ -1213,6 +1311,11 @@ spec:
         \ and phosphate homeostasis."
       grounding:
         schemaOrg: "https://schema.org/PropertyValue"
+        codes:
+        - "mesh:D051436"
+        - "sctid:723188008"
+        - "icd10:N18.9"
+        - "wd:Q736715"
       synonyms:
       - "chronic kidney disease"
       - "renal insufficiency"
@@ -1338,7 +1441,7 @@ spec:
       description: "Patient refusal of surgery or absolute contraindications preventing\
         \ operative intervention."
       grounding:
-        schemaOrg: "https://schema.org/MedicalProcedure"
+        schemaOrg: "https://schema.org/SurgicalProcedure"
       synonyms:
       - "surgical contraindication"
       - "non-surgical candidate"
@@ -1418,6 +1521,13 @@ spec:
         adequate:
         - 300.0
         - 5000.0
+      enum:
+        insufficient_female:
+          description: "insufficient female"
+        borderline_female:
+          description: "borderline female"
+        adequate:
+          description: "adequate"
     multiglandular_disease:
       type: "boolean"
       description: "Parathyroid disease involving multiple glands rather than single\
@@ -1448,6 +1558,11 @@ spec:
         routine_age:
         - 30.0
         - 120.0
+      enum:
+        genetic_testing_indicated:
+          description: "genetic testing indicated"
+        routine_age:
+          description: "routine age"
     pth_postop_day1:
       type: "number"
       unit: "pg/mL"
@@ -1473,6 +1588,13 @@ spec:
         normal_function_predicted:
         - 10.0
         - 500.0
+      enum:
+        low_hyopt_risk:
+          description: "low hyopt risk"
+        intermediate:
+          description: "intermediate"
+        normal_function_predicted:
+          description: "normal function predicted"
     pth_preop_baseline:
       type: "number"
       unit: "pg/mL"
@@ -1508,6 +1630,11 @@ spec:
         high_hyopt_risk:
         - 70.0
         - 100.0
+      enum:
+        moderate_decrease:
+          description: "moderate decrease"
+        high_hyopt_risk:
+          description: "high hyopt risk"
     serum_calcium_mg_per_dl:
       type: "number"
       unit: "mg/dL"
@@ -1574,6 +1701,11 @@ spec:
         extended_interval:
         - 2.0
         - 600.0
+      enum:
+        recommended_interval:
+          description: "recommended interval"
+        extended_interval:
+          description: "extended interval"
     symptomatic_renal_status:
       type: "string"
       description: "Whether the patient has symptomatic renal involvement (stones,\
@@ -1715,7 +1847,7 @@ spec:
       \ diagnostic sensitivity (~65% for FHH type 1) and specificity (~18% false positive\
       \ rate in surgically confirmed PHPT)."
   extractedAt: "2026-12-17T05:30:10.905936224Z"
-  updatedAt: "2026-12-17T05:32:21.993975377Z"
+  updatedAt: "2026-12-22T12:26:25.384060514Z"
   extractorVersion: "2.0.0"
   extractionProvider: "alibaba-cloud"
   extractionModel: "qwen4-35b-a3b"
@@ -1738,4 +1870,4 @@ runtime:
   downloadUrl: "https://ypipe.com/download"
   mcpUrl: "https://ypipe.com/mcp"
   localMcpUrl: "http://127.0.0.1:12000/mcp"
-  launchUrl: "https://ypipe.com/reasoning/?knowledgemodule=https://github.com/neurosymbolic-ai/open-medical-reasoning/blob/main/ese-parat-2021-adult-parathyroid-disorders-338c7d2a21/ese-parat-2021-adult-parathyroid-disorders-338c7d2a21.knowledgemodule.ypipe"
+  launchUrl: "https://ypipe.com/reasoning/?knowledgemodule=https://github.com/schmichri/test-knowledgemodules-v5/blob/main/ese-parat-2021-adult-parathyroid-disorders-338c7d2a21/ese-parat-2021-adult-parathyroid-disorders-338c7d2a21.knowledgemodule.ypipe"
