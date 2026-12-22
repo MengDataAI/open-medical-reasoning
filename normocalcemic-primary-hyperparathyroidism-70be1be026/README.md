@@ -1,8 +1,8 @@
-<!-- Risk & Liability: Automated neuro-symbolic symbolization provided "AS IS" FOR USE AT YOUR OWN RISK without warranty; not medical, legal, financial, or professional advice. | KnowledgeModuleID: 8825a4b1-b615-4458-8b61-0c0640b47f02 | SPDX-FileCopyrightText: 2022 Natalie E Cusano, Filomena Cetani. Normocalcemic primary hyperparathyroidism. Archives of Endocrinology and Metabolism (2022). DOI: 10.20945/2359-3997000000556. License: CC-BY-4.0 | SPDX-License-Identifier: CC-BY-4.0 | Source Attribution: Natalie E Cusano, Filomena Cetani. Normocalcemic primary hyperparathyroidism. Archives of Endocrinology and Metabolism (2022). DOI: 10.20945/2359-3997000000556. License: CC-BY-4.0 | License Details: Module: ./LICENSE, ./NOTICE, ./normocalcemic-primary-hyperparathyroidism-70be1be026.provenance.ypipe -->
+<!-- Risk & Liability: Automated neuro-symbolic symbolization provided "AS IS" FOR USE AT YOUR OWN RISK without warranty; not medical, legal, financial, or professional advice. | KnowledgeModuleID: 8825a4b1-b615-4458-8b61-0c0640b47f02 | SPDX-FileCopyrightText: 2022 Normocalcemic primary hyperparathyroidism. Archives of Endocrinology and Metabolism (2022). DOI: 10.20945/2359-3997000000556. License: CC-BY-4.0 | SPDX-License-Identifier: CC-BY-4.0 | Source Attribution: Normocalcemic primary hyperparathyroidism. Archives of Endocrinology and Metabolism (2022). DOI: 10.20945/2359-3997000000556. License: CC-BY-4.0 | License Details: Module: ./LICENSE, ./NOTICE, ./normocalcemic-primary-hyperparathyroidism-70be1be026.provenance.ypipe -->
 
 # Normocalcemic Primary Hyperparathyroidism: Diagnosis, Management, and Monitoring — Neuro-Symbolic AI KnowledgeModule for YPipe
 
-[![Run Normocalcemic Primary Hyperparathyroidism: Diagnosis, Management, and Monitoring locally in YPipe](https://img.shields.io/badge/Run_Locally_in_YPipe-Launch_YAgent-0F62FE?style=for-the-badge&logo=rocket&logoColor=white)](https://ypipe.com/reasoning/?knowledgemodule=https://github.com/neurosymbolic-ai/open-medical-reasoning/blob/main/normocalcemic-primary-hyperparathyroidism-70be1be026/normocalcemic-primary-hyperparathyroidism-70be1be026.knowledgemodule.ypipe) [![Normocalcemic Primary Hyperparathyroidism: Diagnosis, Management, and Monitoring — Study Detail Page on ypipe.com](https://img.shields.io/badge/Study_Detail_Page-ypipe.com%2Freasoning-1F2937?style=for-the-badge&logo=bookstack&logoColor=white)](https://ypipe.com/reasoning/open-medical-reasoning/normocalcemic-primary-hyperparathyroidism-70be1be026/) [![Download YPipe Free for macOS, Windows, and Linux](https://img.shields.io/badge/Download_YPipe-macOS_%C2%B7_Win_%C2%B7_Linux-C7123A?style=for-the-badge&logo=download&logoColor=white)](https://ypipe.com/download)
+[![Run Normocalcemic Primary Hyperparathyroidism: Diagnosis, Management, and Monitoring locally in YPipe](https://img.shields.io/badge/Run_Locally_in_YPipe-Launch_YAgent-0F62FE?style=for-the-badge&logo=rocket&logoColor=white)](https://ypipe.com/reasoning/?knowledgemodule=https://github.com/schmichri/test-knowledgemodules-v5/blob/main/normocalcemic-primary-hyperparathyroidism-70be1be026/normocalcemic-primary-hyperparathyroidism-70be1be026.knowledgemodule.ypipe) [![Normocalcemic Primary Hyperparathyroidism: Diagnosis, Management, and Monitoring — Study Detail Page on ypipe.com](https://img.shields.io/badge/Study_Detail_Page-ypipe.com%2Freasoning-1F2937?style=for-the-badge&logo=bookstack&logoColor=white)](https://ypipe.com/reasoning/test-knowledgemodules-v5/normocalcemic-primary-hyperparathyroidism-70be1be026/) [![Download YPipe Free for macOS, Windows, and Linux](https://img.shields.io/badge/Download_YPipe-macOS_%C2%B7_Win_%C2%B7_Linux-C7123A?style=for-the-badge&logo=download&logoColor=white)](https://ypipe.com/download)
 
 This repository directory contains the machine-verifiable **neuro-symbolic AI** symbolization of **Normocalcemic Primary Hyperparathyroidism: Diagnosis, Management, and Monitoring** (_Archives of Endocrinology and Metabolism_, 2022, PMID: [36382756](https://pubmed.ncbi.nlm.nih.gov/36382756/), DOI: [10.20945/2359-3997000000556](https://doi.org/10.20945/2359-3997000000556)), packaged as an executable KnowledgeModule for **[YPipe](https://ypipe.com)** — **The Sovereign AI Platform**. Built for the **neuro-symbolic YPipe Manifold Engine**, this module combines local and on-premise **800M–32B** language models with deterministic symbolic rules, half-open parameter ranges, algebraic formulas, and RDF/SKOS ontology triples so domain thresholds execute with zero arithmetic or threshold hallucination.
 
@@ -16,7 +16,7 @@ This repository directory contains the machine-verifiable **neuro-symbolic AI** 
 > [!NOTE]
 > **AI-Generated Content Notice:** All KnowledgeModules, symbolic rules, formulas, ontology triples, summaries, and documentation in this repository are **AI-generated** via automated symbolization of published medical studies and clinical guidelines. Always verify outputs against the authoritative primary publication.
 
-**KnowledgeModuleID:** `8825a4b1-b615-4458-8b61-0c0640b47f02` · **Slug:** `normocalcemic-primary-hyperparathyroidism-70be1be026` · **Domain:** `medicine` · **Document Type:** `research_article` · **PMID:** [36382756](https://pubmed.ncbi.nlm.nih.gov/36382756/) · **DOI:** [10.20945/2359-3997000000556](https://doi.org/10.20945/2359-3997000000556) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `draft` · **Extracted:** `2026-12-17T01:46:13.279499358Z` (v2.0.0)
+**KnowledgeModuleID:** `8825a4b1-b615-4458-8b61-0c0640b47f02` · **Slug:** `normocalcemic-primary-hyperparathyroidism-70be1be026` · **Domain:** `medicine` · **Document Type:** `research_article` · **PMID:** [36382756](https://pubmed.ncbi.nlm.nih.gov/36382756/) · **DOI:** [10.20945/2359-3997000000556](https://doi.org/10.20945/2359-3997000000556) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `auto_reviewed` · **Extracted:** `2026-12-17T01:46:13.279499358Z` (v2.0.0)
 
 - **Classification Areas:** `endocrinology/hyperparathyroidism`
 - **Keywords:** `normocalcemic primary hyperparathyroidism` · `PTH` · `serum calcium` · `ionized calcium` · `vitamin D deficiency` · `parathyroidectomy` · `bisphosphonate` · `cinacalcet` · `localization imaging` · `multiglandular disease` · `secondary hyperparathyroidism exclusion` · `bone mineral density`
@@ -27,16 +27,16 @@ A comprehensive review of normocalcemic PHPT covering diagnostic criteria (persi
 
 ## Run & Reproduce Locally
 
-This neuro-symbolic AI study and its underlying knowledge module are indexed on the **[YPipe Reasoning Hub](https://ypipe.com/reasoning/open-medical-reasoning/normocalcemic-primary-hyperparathyroidism-70be1be026/)**.
+This neuro-symbolic AI study and its underlying knowledge module are indexed on the **[YPipe Reasoning Hub](https://ypipe.com/reasoning/test-knowledgemodules-v5/normocalcemic-primary-hyperparathyroidism-70be1be026/)**.
 
-- **Study Detail Page & Reasoning Trace:** Browse **[Normocalcemic Primary Hyperparathyroidism: Diagnosis, Management, and Monitoring on ypipe.com/reasoning](https://ypipe.com/reasoning/open-medical-reasoning/normocalcemic-primary-hyperparathyroidism-70be1be026/)** to inspect the hosted study overview, neuro-symbolic reasoning trace, and benchmark reproducibility notes.
-- **Direct Launch & Local Execution:** **[Run Normocalcemic Primary Hyperparathyroidism: Diagnosis, Management, and Monitoring locally in YPipe / YAgent](https://ypipe.com/reasoning/?knowledgemodule=https://github.com/neurosymbolic-ai/open-medical-reasoning/blob/main/normocalcemic-primary-hyperparathyroidism-70be1be026/normocalcemic-primary-hyperparathyroidism-70be1be026.knowledgemodule.ypipe)** to pre-load and execute this module directly in the local YPipe desktop runtime (`llama.cpp` + deterministic symbolic verification) without sending data to external cloud APIs.
+- **Study Detail Page & Reasoning Trace:** Browse **[Normocalcemic Primary Hyperparathyroidism: Diagnosis, Management, and Monitoring on ypipe.com/reasoning](https://ypipe.com/reasoning/test-knowledgemodules-v5/normocalcemic-primary-hyperparathyroidism-70be1be026/)** to inspect the hosted study overview, neuro-symbolic reasoning trace, and benchmark reproducibility notes.
+- **Direct Launch & Local Execution:** **[Run Normocalcemic Primary Hyperparathyroidism: Diagnosis, Management, and Monitoring locally in YPipe / YAgent](https://ypipe.com/reasoning/?knowledgemodule=https://github.com/schmichri/test-knowledgemodules-v5/blob/main/normocalcemic-primary-hyperparathyroidism-70be1be026/normocalcemic-primary-hyperparathyroidism-70be1be026.knowledgemodule.ypipe)** to pre-load and execute this module directly in the local YPipe desktop runtime (`llama.cpp` + deterministic symbolic verification) without sending data to external cloud APIs.
 - **Download YPipe (Free Community Edition):** Install **[YPipe for macOS, Windows, or Linux](https://ypipe.com/download)** to evaluate inputs 100% locally.
 - **Connect Claude, ChatGPT, Cursor & AI Agents (MCP):** Inspect `knowledgemodule: "normocalcemic-primary-hyperparathyroidism-70be1be026"` via **[YPipe MCP Server (`https://ypipe.com/mcp`)](https://ypipe.com/mcp/)** (`ypipe_inspect_module`), and upgrade your `"ypipe"` MCP URL in-place to `http://127.0.0.1:12000/mcp` once YPipe is running locally for full deterministic `ypipe_evaluate` execution.
 
 ### Verification Summary
 
-- **Verification Gate:** **VERIFIED** (`33/33` simulation tests passed · `1053` ontology triples · `67` symbolic rules)
+- **Verification Gate:** **VERIFIED** (`33/33` simulation tests passed · `1054` ontology triples · `67` symbolic rules)
 
 ## Neuro-Symbolic AI Execution in YPipe
 
@@ -53,7 +53,8 @@ Attach this module to a YPipe `YAgent` or `SmartPipes` workflow manifest:
 ```yaml
 spec:
   knowledgeModules:
-    - normocalcemic-primary-hyperparathyroidism-70be1be026/normocalcemic-primary-hyperparathyroidism-70be1be026.knowledgemodule.ypipe
+    - uri: "./normocalcemic-primary-hyperparathyroidism-70be1be026/normocalcemic-primary-hyperparathyroidism-70be1be026.knowledgemodule.ypipe"
+      version: "latest"
 ```
 
 Download **[YPipe Free (macOS, Windows, Linux)](https://ypipe.com/download)** or connect your AI assistant via the **[YPipe MCP Server](https://ypipe.com/mcp/)** (`https://ypipe.com/mcp` → local `http://127.0.0.1:12000/mcp`).
@@ -65,25 +66,25 @@ Use these example prompts in **[YPipe](https://ypipe.com)** (`YAgent` or `SmartP
 ### 1. Diagnose Normocalcemic Phpt
 
 ```text
-Evaluate patient with pth level 75 pg/mL, serum calcium total 9.5 mg/dL, serum calcium ionized 4.9 mg/dL.
+Evaluate patient with pth level 92 pg/mL, serum calcium total 9.4 mg/dL, serum calcium ionized 4.9 mg/dL, repeat pth confirmed present, hydroxyvitamin d 25 35 ng/mL, egfr 85 mL/min, antiresorptive use none, no lithium use, no thiazide use, no malabsorption history, no gastric bypass history, urine calcium 24h 180 mg/24h, phosphate level 3.5 mg/dL.
 ```
 
 ### 2. Exclude Secondary Hyperparathyroidism
 
 ```text
-Evaluate patient with hydroxyvitamin d 25 35 ng/mL, egfr 70 mL/min, antiresorptive use none.
+A 55-year-old postmenopausal woman has persistently elevated PTH of 88 pg/mL confirmed over two visits four months apart. Total serum calcium is 9.2 mg/dL, ionized calcium is 4.8 mg/dL. Her 25-hydroxyvitamin D level is 25 ng/mL — above the Fourth International Workshop minimum of 20 ng/mL but below the European Society of Endocrinology threshold of 30 ng/mL. Her eGFR is 90 mL/min, she uses no antiresorptive drugs, no lithium, no thiazides, no malabsorption history, 24-hour urine calcium is 150 mg, and serum phosphate is 3.2 mg/dL.
 ```
 
 ### 3. Assess Organ Involvement
 
 ```text
-Evaluate patient with lowest bmd t score -3.0, fracture history present, nephrolithiasis present present.
+A 68-year-old postmenopausal woman with confirmed normocalcemic PHPT (PTH 92 pg/mL, total calcium 9.3 mg/dL, ionized calcium 4.9 mg/dL) underwent parathyroidectomy 4 months ago. She has osteoporosis with a lowest BMD T-score of -2.8 and a history of fragility fracture. She also has prediabetes. She is symptomatic. 25-hydroxyvitamin D is 28 ng/mL, eGFR 70 mL/min, no current antiresorptive use, no lithium, no thiazides, no malabsorption, no gastric bypass, urine calcium 150 mg, phosphate 3.2 mg/dL. No nephrolithiasis. Imaging localization showed a single focal lesion. Disease progression evidence is present. Months since diagnosis: 4. Current PTH post-op is 35 pg/mL. Current serum calcium is 9.4 mg/dL.
 ```
 
 ### 4. Route Surgical Management
 
 ```text
-Evaluate patient with symptomatic status symptomatic, imaging localization single focal lesion, disease progression evidence present.
+Evaluate patient with pth level 105 pg/mL, serum calcium total 9.5 mg/dL, serum calcium ionized 5.1 mg/dL, hydroxyvitamin d 25 38 ng/mL, egfr 70 mL/min, repeat pth confirmed present, antiresorptive use none, no lithium use, no thiazide use, no malabsorption history, no gastric bypass history, nephrolithiasis present present, no fracture history, symptomatic status symptomatic, imaging localization inconclusive, no disease progression evidence, multiglandular disease suspected present.
 ```
 
 ## Diagnoses & Clinical Classifications
@@ -111,25 +112,25 @@ Evaluate patient with symptomatic status symptomatic, imaging localization singl
 | **Normocalcemic PHPT Transitioned to Hypercalcemic Disease** (`normocalcemic_phpt_transitioned_hypercalcemic`) | `complication` | Patient with previously confirmed normocalcemic PHPT now demonstrating elevated serum calcium on repeat measurement during longitudinal follow-up. Approximately 19% of patients experience this transition. | `current_serum_calcium_total`, `months_since_diagnosis`, `current_pth_level` | — |
 | **Progressive Normocalcemic PHPT** (`normocalcemic_phpt_progressive_disease`) | `complication` | Evidence of disease progression in normocalcemic PHPT including any combination of: new hypercalcemia, new hypercalciuria, kidney stone development, and/or fracture. | `months_since_diagnosis`, `current_serum_calcium_total`, `nephrolithiasis_present`, `fracture_history` | — |
 | **Normocalcemic PHPT Surgical Candidate** (`normocalcemic_phpt_surgical_candidate`) | `target_state` | Diagnosis clearly established with long-standing elevated PTH values, symptoms (fractures, kidney stones), disease progression (worsening BMD), and a clear target on localization studies, following expert endocrine review. | `pth_level`, `serum_calcium_total`, `serum_calcium_ionized`, `symptomatic_status`, `disease_progression_evidence`, `imaging_localization`, `lowest_bmd_t_score`, `fracture_history`, `nephrolithiasis_present` | — |
-| **Prediabetes** (`prediabetes`) | `complication` | Clinical state of elevated glycated hemoglobin (HbA1c 5.7–6.4%) or impaired fasting glucose, relevant as a comorbidity in normocalcemic PHPT where parathyroidectomy was shown not to improve HbA1c or HOMA-B levels. | `prediabetes_status` | `icd10:R73.03` |
+| **Prediabetes** (`prediabetes`) | `complication` | Clinical state of elevated glycated hemoglobin (HbA1c 5.7–6.4%) or impaired fasting glucose, relevant as a comorbidity in normocalcemic PHPT where parathyroidectomy was shown not to improve HbA1c or HOMA-B levels. | `prediabetes_status` | `icd10:R73.03`, `sctid:714628002` |
 
 ## Parameters, Ranges & Deterministic Formulas
 
 | Parameter | Type & Unit | Ranges / Enum / Formula | Description |
 | --- | --- | --- | --- |
-| `pth_level` | number (pg/mL) | `low`: [0.0, 15.0), `normal`: [15.0, 65.0), `elevated`: [65.0, 1000.0) | Serum parathyroid hormone concentration measured by immunoassay; must be persistently elevated above reference range for normocalcemic PHPT diagnosis. |
-| `serum_calcium_total` | number (mg/dL) | `low`: [0.0, 8.5), `normal`: [8.5, 10.2), `elevated`: [10.2, 25.0) | Total serum calcium concentration, optionally albumin-adjusted; must be consistently within normal range for normocalcemic PHPT diagnosis. |
-| `serum_calcium_ionized` | number (mg/dL) | `low`: [0.0, 4.5), `normal`: [4.5, 5.3), `elevated`: [5.3, 10.0) | Ionized (free) serum calcium concentration, the physiologically active fraction; measurement can reclassify 4-64% of suspected normocalcemic patients as having traditional hypercalcemic disease. |
-| `hydroxyvitamin_d_25` | number (ng/mL) | `deficient`: [0.0, 20.0), `insufficient`: [20.0, 30.0), `sufficient`: [30.0, 100.0), `toxic`: [100.0, 200.0) | Serum 25-hydroxyvitamin D concentration used to assess vitamin D status and exclude deficiency as a secondary cause of hyperparathyroidism. |
-| `egfr` | number (mL/min) | `impaired`: [0.0, 60.0), `normal`: [60.0, 200.0) | Estimated glomerular filtration rate used to screen for chronic kidney disease as a secondary cause of elevated PTH; must be at least 60 mL/min to exclude stage 3-5 CKD. |
+| `pth_level` | number (pg/mL) | `low`: [0.0, 15.0), `normal`: [15.0, 65.0), `elevated`: [65.0, 1000.0); Enum: `low`, `normal`, `elevated` | Serum parathyroid hormone concentration measured by immunoassay; must be persistently elevated above reference range for normocalcemic PHPT diagnosis. |
+| `serum_calcium_total` | number (mg/dL) | `low`: [0.0, 8.5), `normal`: [8.5, 10.2), `elevated`: [10.2, 25.0); Enum: `low`, `normal`, `elevated` | Total serum calcium concentration, optionally albumin-adjusted; must be consistently within normal range for normocalcemic PHPT diagnosis. |
+| `serum_calcium_ionized` | number (mg/dL) | `low`: [0.0, 4.5), `normal`: [4.5, 5.3), `elevated`: [5.3, 10.0); Enum: `low`, `normal`, `elevated` | Ionized (free) serum calcium concentration, the physiologically active fraction; measurement can reclassify 4-64% of suspected normocalcemic patients as having traditional hypercalcemic disease. |
+| `hydroxyvitamin_d_25` | number (ng/mL) | `deficient`: [0.0, 20.0), `insufficient`: [20.0, 30.0), `sufficient`: [30.0, 100.0), `toxic`: [100.0, 200.0); Enum: `deficient`, `insufficient`, `sufficient`, `toxic` | Serum 25-hydroxyvitamin D concentration used to assess vitamin D status and exclude deficiency as a secondary cause of hyperparathyroidism. |
+| `egfr` | number (mL/min) | `impaired`: [0.0, 60.0), `normal`: [60.0, 200.0); Enum: `impaired`, `normal` | Estimated glomerular filtration rate used to screen for chronic kidney disease as a secondary cause of elevated PTH; must be at least 60 mL/min to exclude stage 3-5 CKD. |
 | `repeat_pth_confirmed` | boolean | — | Whether elevated PTH has been confirmed on at least two separate occasions at least three months apart with consistently normal calcium. |
-| `urine_calcium_24h` | number (mg/24h) | `normal`: [0.0, 250.0), `borderline`: [250.0, 300.0), `hypercalciuria`: [300.0, 1000.0) | 24-hour urinary calcium excretion used to identify hypercalciuria as a potential secondary cause of hyperparathyroidism. Thresholds: >250 mg for women, >300 mg for men. |
-| `phosphate_level` | number (mg/dL) | `hypophosphatemia`: [0.0, 2.5), `normal`: [2.5, 4.5), `hyperphosphatemia`: [4.5, 20.0) | Serum inorganic phosphate concentration to exclude phosphate metabolism disorders as a cause of secondary hyperparathyroidism. |
+| `urine_calcium_24h` | number (mg/24h) | `normal`: [0.0, 250.0), `borderline`: [250.0, 300.0), `hypercalciuria`: [300.0, 1000.0); Enum: `normal`, `borderline`, `hypercalciuria` | 24-hour urinary calcium excretion used to identify hypercalciuria as a potential secondary cause of hyperparathyroidism. Thresholds: >250 mg for women, >300 mg for men. |
+| `phosphate_level` | number (mg/dL) | `hypophosphatemia`: [0.0, 2.5), `normal`: [2.5, 4.5), `hyperphosphatemia`: [4.5, 20.0); Enum: `hypophosphatemia`, `normal`, `hyperphosphatemia` | Serum inorganic phosphate concentration to exclude phosphate metabolism disorders as a cause of secondary hyperparathyroidism. |
 | `antiresorptive_use` | string | Enum: `none`, `oral_bisphosphonate`, `iv_bisphosphonate`, `denosumab` | Current or recent use of antiresorptive medications that block calcium release from bone and cause secondary hyperparathyroidism. |
 | `lithium_use` | boolean | — | Current lithium therapy, which shifts calcium sensing receptor set-point and causes secondary hyperparathyroidism mimicking normocalcemic PHPT. |
 | `thiazide_use` | boolean | — | Current thiazide or loop diuretic use, which alters calcium handling and may elevate PTH concentrations. |
 | `malabsorption_history` | boolean | — | History of conditions causing calcium malabsorption including celiac disease, gastric bypass surgery, or chronic low dietary calcium intake. |
-| `lowest_bmd_t_score` | number | `osteoporosis`: [-10.0, -2.5), `osteopenia`: [-2.5, -1.0), `normal`: [-1.0, 10.0) | Lowest DXA-derived T-score across measured skeletal sites (lumbar spine, femoral neck, total hip, or distal radius one-third). Used to determine osteoporosis status and guide antiresorptive therapy selection. |
+| `lowest_bmd_t_score` | number | `osteoporosis`: [-10.0, -2.5), `osteopenia`: [-2.5, -1.0), `normal`: [-1.0, 10.0); Enum: `osteoporosis`, `osteopenia`, `normal` | Lowest DXA-derived T-score across measured skeletal sites (lumbar spine, femoral neck, total hip, or distal radius one-third). Used to determine osteoporosis status and guide antiresorptive therapy selection. |
 | `fracture_history` | boolean | — | History of any fragility or vertebral fracture suggestive of skeletal complication from hyperparathyroidism. |
 | `nephrolithiasis_present` | boolean | — | Presence of kidney stones on imaging or clinical history indicating renal complication of hyperparathyroidism. |
 | `symptomatic_status` | string | Enum: `symptomatic`, `asymptomatic` | Clinical presentation status categorizing whether the patient has symptomatic or asymptomatic disease. |
@@ -137,9 +138,9 @@ Evaluate patient with symptomatic status symptomatic, imaging localization singl
 | `disease_progression_evidence` | boolean | — | Evidence of disease progression including worsening BMD, new fractures, new nephrolithiasis, or rising calcium levels during follow-up. |
 | `multiglandular_disease_suspected` | boolean | — | Suspicion of multiglandular involvement based on imaging concordance patterns or intraoperative findings, which increases surgical complexity and conversion risk. |
 | `fracture_risk_assessment` | string | Enum: `high`, `intermediate`, `low` | Composite fracture risk category derived from country-specific FRAX score or clinical judgment to guide antiresorptive therapy selection in patients with normocalcemic PHPT who have osteopenia. |
-| `months_since_diagnosis` | number (months) | `early_followup`: [0.0, 24.0), `intermediate_followup`: [24.0, 48.0), `extended_followup`: [48.0, 360.0) | Elapsed time since initial diagnosis of normocalcemic PHPT, used to contextualize monitoring frequency and progression risk. |
-| `current_pth_level` | number (pg/mL) | `low`: [0.0, 15.0), `normal`: [15.0, 65.0), `elevated`: [65.0, 1000.0) | Most recent serum PTH measurement during longitudinal follow-up to track persistence or spontaneous normalization. |
-| `current_serum_calcium_total` | number (mg/dL) | `low`: [0.0, 8.5), `normal`: [8.5, 10.2), `elevated`: [10.2, 25.0) | Most recent total serum calcium measurement during follow-up to detect transition from normocalcemic to hypercalcemic PHPT. |
+| `months_since_diagnosis` | number (months) | `early_followup`: [0.0, 24.0), `intermediate_followup`: [24.0, 48.0), `extended_followup`: [48.0, 360.0); Enum: `early_followup`, `intermediate_followup`, `extended_followup` | Elapsed time since initial diagnosis of normocalcemic PHPT, used to contextualize monitoring frequency and progression risk. |
+| `current_pth_level` | number (pg/mL) | `low`: [0.0, 15.0), `normal`: [15.0, 65.0), `elevated`: [65.0, 1000.0); Enum: `low`, `normal`, `elevated` | Most recent serum PTH measurement during longitudinal follow-up to track persistence or spontaneous normalization. |
+| `current_serum_calcium_total` | number (mg/dL) | `low`: [0.0, 8.5), `normal`: [8.5, 10.2), `elevated`: [10.2, 25.0); Enum: `low`, `normal`, `elevated` | Most recent total serum calcium measurement during follow-up to detect transition from normocalcemic to hypercalcemic PHPT. |
 | `gastric_bypass_history` | boolean | — | History of gastric bypass surgery, which causes calcium malabsorption and secondary hyperparathyroidism. |
 | `prediabetes_status` | boolean | — | Whether the patient has prediabetes, a relevant clinical context for evaluating whether parathyroidectomy impacts glycemic control outcomes such as HOMA-B and HbA1c in normocalcemic PHPT. |
 
@@ -404,7 +405,7 @@ Evaluate patient with symptomatic status symptomatic, imaging localization singl
 
 ## Attribution, License & Acquisition Sources
 
-- **Required Source Attribution:** Natalie E Cusano, Filomena Cetani. Normocalcemic primary hyperparathyroidism. Archives of Endocrinology and Metabolism (2022). DOI: 10.20945/2359-3997000000556. License: CC-BY-4.0
+- **Required Source Attribution:** Normocalcemic primary hyperparathyroidism. Archives of Endocrinology and Metabolism (2022). DOI: 10.20945/2359-3997000000556. License: CC-BY-4.0
 - **Source Institutions:** [Lenox Hill Hospital](https://ror.org/0231d2y50) (New York, United States) · [Azienda Ospedaliera Universitaria Pisana](https://ror.org/05xrcj819) (Pisa, Tuscany, Italy)
 - **Study Location:** New York, United States
 - **Origin Study Language:** `en`
@@ -412,7 +413,7 @@ Evaluate patient with symptomatic status symptomatic, imaging localization singl
 - **Legal & Provenance Files:** [Module `./LICENSE`](./LICENSE) · [Module `./NOTICE`](./NOTICE) · [Module `./normocalcemic-primary-hyperparathyroidism-70be1be026.provenance.ypipe`](./normocalcemic-primary-hyperparathyroidism-70be1be026.provenance.ypipe)
 - **No Endorsement:** Attribution is provided solely to credit the original source(s). No endorsement of [YPipe](https://ypipe.com) or this derived KnowledgeModule by the original authors, medical societies, standards bodies, or publishers is implied.
 - **Domain Disclaimer:** USE AT YOUR OWN RISK — NOT MEDICAL ADVICE: Automated neuro-symbolic clinical symbolization provided "AS IS" without warranty of any kind; may contain extraction, formula, or threshold errors. Never use for patient diagnosis or treatment without independent verification against the primary clinical guideline by a qualified, licensed clinician.
-- **Governance & Review Status:** `draft`
+- **Governance & Review Status:** `auto_reviewed`
 - **Automated Extraction Provenance:** YPipe KnowledgeModule Extractor `v2.0.0` — model `qwen4-35b-a3b` (provider: `alibaba-cloud`)
 
 ### Acquisition Sources

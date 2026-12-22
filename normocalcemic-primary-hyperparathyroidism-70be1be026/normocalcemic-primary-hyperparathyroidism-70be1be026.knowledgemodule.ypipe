@@ -1,10 +1,9 @@
 # Risk & Liability: Automated neuro-symbolic symbolization provided "AS IS" FOR USE AT YOUR OWN RISK without warranty; may contain symbolization errors or omissions. Not medical, legal, financial, or professional advice — verify against the authoritative primary source with a qualified professional.
 # KnowledgeModuleID: 8825a4b1-b615-4458-8b61-0c0640b47f02
-# SPDX-FileCopyrightText: Copyright© AE&M all rights reserved.
+# SPDX-FileCopyrightText: 2022 Normocalcemic primary hyperparathyroidism. Archives of Endocrinology and Metabolism (2022). DOI: 10.20945/2359-3997000000556. License: CC-BY-4.0
 # SPDX-License-Identifier: CC-BY-4.0
 # Source License: CC-BY-4.0
-# Source Copyright: Copyright© AE&M all rights reserved.
-# Source Attribution: Natalie E Cusano, Filomena Cetani. Normocalcemic primary hyperparathyroidism. Archives of Endocrinology and Metabolism (2022). DOI: 10.20945/2359-3997000000556. License: CC-BY-4.0
+# Source Attribution: Normocalcemic primary hyperparathyroidism. Archives of Endocrinology and Metabolism (2022). DOI: 10.20945/2359-3997000000556. License: CC-BY-4.0
 # Modifications: Adapted and symbolized into structured YPipe KnowledgeModule artifacts from the upstream source (see ./NOTICE).
 # Extraction Model: qwen4-35b-a3b (provider: alibaba-cloud, visionModel: gemini-4-neon-medium, extractor: v2.0.0)
 # License Details: Module: ./LICENSE, ./NOTICE, ./normocalcemic-primary-hyperparathyroidism-70be1be026.provenance.ypipe, ./README.md, ./structureddetails.md | Repo root: ../LICENSE, ../NOTICE, ../LICENSES/CC-BY-4.0.txt
@@ -20,6 +19,7 @@ kind: "KnowledgeModule"
 metadata:
   name: "normocalcemic-primary-hyperparathyroidism-70be1be026"
   namespace: "studies"
+  version: "1.0.0"
 spec:
   schemaVersion: 2
   knowledgeModuleId: "8825a4b1-b615-4458-8b61-0c0640b47f02"
@@ -316,6 +316,7 @@ spec:
     - "prediabetes_status"
     codes:
     - "icd10:R73.03"
+    - "sctid:714628002"
   triples_file: "normocalcemic-primary-hyperparathyroidism-70be1be026.triples.ypipe"
   rules_file: "normocalcemic-primary-hyperparathyroidism-70be1be026.rules.ypipe"
   applicability:
@@ -338,9 +339,8 @@ spec:
     - name: "Natalie E Cusano"
     - name: "Filomena Cetani"
     license: "CC-BY-4.0"
-    attribution: "Natalie E Cusano, Filomena Cetani. Normocalcemic primary hyperparathyroidism.\
-      \ Archives of Endocrinology and Metabolism (2022). DOI: 10.20945/2359-3997000000556.\
-      \ License: CC-BY-4.0"
+    attribution: "Normocalcemic primary hyperparathyroidism. Archives of Endocrinology\
+      \ and Metabolism (2022). DOI: 10.20945/2359-3997000000556. License: CC-BY-4.0"
     location:
       placeName: "New York"
       region: "New York"
@@ -363,13 +363,34 @@ spec:
       countryCode: "IT"
     pmcid: "PMC10118830"
     openAlexWorkId: "W2263997665"
-    canonicalStudyKey: "doi:10.20945/2359-3997000000556"
+    canonicalStudyKey: "text:normocalcemic primary hyperparathyroidism abstract normocalcemic\
+      \ primary hyperparathyroidism phpt is a newer phenotype of phpt defined by elevated\
+      \ pth concentrations in the setting of normal serum calcium levels it is increasingly\
+      \ being diagnosed in the setting of evaluation for nephrolithiasis or metabolic\
+      \ bone diseases it is important to demonstrate that pth values remain consistently\
+      \ elevated and to measure ionized calcium levels to make the diagnosis a diagnosis\
+      \ of normocalcemic disease is one of exclusion of secondary forms of hyperparathyroidism\
+      \ including vitamin d deficiency renal failure medications malabsorption and\
+      \ hypercalciuria lack of rigorous diagnostic criteria and selection bias of\
+      \ the studied populations may explain the different rates of bone and renal\
+      \ complications the natural history still remains unknown caution should be\
+      \ used in recommending surgery unless clearly indicated here we will review\
+      \ the diagnostic features epidemiology clinical presentation natural history\
+      \ medical and surgical management of normocalcemic phpt introduction primary\
+      \ hyperparathyroidism phpt is a common endocrine disorder in the developed world\
+      \ is now usually an incidental diagnosis made when asymptomatic hypercalcemia\
+      \ is detected on routine blood tests symptomatic disease defined by kidney stones\
+      \ and fractures and remembered by the mnemonic bones stones abdominal groans\
+      \ and psychiatric overtones is still prevalent in some areas"
     identifiers:
       doi: "10.20945/2359-3997000000556"
       pmid: "36382756"
       pmcid: "PMC10118830"
       openAlexWorkId: "W2263997665"
       url: "https://pubmed.ncbi.nlm.nih.gov/36382756"
+    publicationTypes:
+    - "Review"
+    - "Journal Article"
   sub_intents:
   - name: "diagnose_normocalcemic_phpt"
     description: "Establishes the diagnosis of normocalcemic PHPT by confirming persistently\
@@ -505,6 +526,8 @@ spec:
         \ diagnosis."
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
+        codes:
+        - "mesh:D010281"
       synonyms:
       - "PTH"
       - "parathyroid hormone"
@@ -524,6 +547,13 @@ spec:
         elevated:
         - 65.0
         - 1000.0
+      enum:
+        low:
+          description: "low"
+        normal:
+          description: "normal"
+        elevated:
+          description: "elevated"
     serum_calcium_total:
       type: "number"
       unit: "mg/dL"
@@ -531,6 +561,11 @@ spec:
         \ must be consistently within normal range for normocalcemic PHPT diagnosis."
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
+        codes:
+        - "mesh:D002118"
+        - "loinc:17861-6"
+        - "sctid:166700005"
+        - "wd:Q21028902"
       synonyms:
       - "total calcium"
       - "albumin-adjusted calcium"
@@ -550,6 +585,13 @@ spec:
         elevated:
         - 10.2
         - 25.0
+      enum:
+        low:
+          description: "low"
+        normal:
+          description: "normal"
+        elevated:
+          description: "elevated"
     serum_calcium_ionized:
       type: "number"
       unit: "mg/dL"
@@ -558,6 +600,8 @@ spec:
         \ patients as having traditional hypercalcemic disease."
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
+        codes:
+        - "mesh:D002118"
       synonyms:
       - "ionized calcium"
       - "free calcium"
@@ -577,6 +621,13 @@ spec:
         elevated:
         - 5.3
         - 10.0
+      enum:
+        low:
+          description: "low"
+        normal:
+          description: "normal"
+        elevated:
+          description: "elevated"
     hydroxyvitamin_d_25:
       type: "number"
       unit: "ng/mL"
@@ -584,6 +635,9 @@ spec:
         \ D status and exclude deficiency as a secondary cause of hyperparathyroidism."
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
+        codes:
+        - "sctid:707053000"
+        - "wd:Q141504366"
       synonyms:
       - "25(OH)D"
       - "vitamin D level"
@@ -605,6 +659,15 @@ spec:
         toxic:
         - 100.0
         - 200.0
+      enum:
+        deficient:
+          description: "deficient"
+        insufficient:
+          description: "insufficient"
+        sufficient:
+          description: "sufficient"
+        toxic:
+          description: "toxic"
     egfr:
       type: "number"
       unit: "mL/min"
@@ -627,6 +690,11 @@ spec:
         normal:
         - 60.0
         - 200.0
+      enum:
+        impaired:
+          description: "impaired"
+        normal:
+          description: "normal"
     repeat_pth_confirmed:
       type: "boolean"
       description: "Whether elevated PTH has been confirmed on at least two separate\
@@ -660,6 +728,13 @@ spec:
         hypercalciuria:
         - 300.0
         - 1000.0
+      enum:
+        normal:
+          description: "normal"
+        borderline:
+          description: "borderline"
+        hypercalciuria:
+          description: "hypercalciuria"
     phosphate_level:
       type: "number"
       unit: "mg/dL"
@@ -684,6 +759,13 @@ spec:
         hyperphosphatemia:
         - 4.5
         - 20.0
+      enum:
+        hypophosphatemia:
+          description: "hypophosphatemia"
+        normal:
+          description: "normal"
+        hyperphosphatemia:
+          description: "hyperphosphatemia"
     antiresorptive_use:
       type: "string"
       description: "Current or recent use of antiresorptive medications that block\
@@ -771,6 +853,13 @@ spec:
         normal:
         - -1.0
         - 10.0
+      enum:
+        osteoporosis:
+          description: "osteoporosis"
+        osteopenia:
+          description: "osteopenia"
+        normal:
+          description: "normal"
     fracture_history:
       type: "boolean"
       description: "History of any fragility or vertebral fracture suggestive of skeletal\
@@ -790,6 +879,11 @@ spec:
         \ renal complication of hyperparathyroidism."
       grounding:
         schemaOrg: "https://schema.org/PropertyValue"
+        codes:
+        - "mesh:D007669"
+        - "icd10:N20"
+        - "sctid:56491003"
+        - "wd:Q178623"
       synonyms:
       - "kidney stones"
       - "renal calculi"
@@ -921,6 +1015,13 @@ spec:
         extended_followup:
         - 48.0
         - 360.0
+      enum:
+        early_followup:
+          description: "early followup"
+        intermediate_followup:
+          description: "intermediate followup"
+        extended_followup:
+          description: "extended followup"
     current_pth_level:
       type: "number"
       unit: "pg/mL"
@@ -945,6 +1046,13 @@ spec:
         elevated:
         - 65.0
         - 1000.0
+      enum:
+        low:
+          description: "low"
+        normal:
+          description: "normal"
+        elevated:
+          description: "elevated"
     current_serum_calcium_total:
       type: "number"
       unit: "mg/dL"
@@ -969,6 +1077,13 @@ spec:
         elevated:
         - 10.2
         - 25.0
+      enum:
+        low:
+          description: "low"
+        normal:
+          description: "normal"
+        elevated:
+          description: "elevated"
     gastric_bypass_history:
       type: "boolean"
       description: "History of gastric bypass surgery, which causes calcium malabsorption\
@@ -987,6 +1102,9 @@ spec:
         \ such as HOMA-B and HbA1c in normocalcemic PHPT."
       grounding:
         schemaOrg: "https://schema.org/PropertyValue"
+        codes:
+        - "icd10:R73.03"
+        - "sctid:714628002"
       synonyms:
       - "impaired_fasting_glucose"
       - "impaired_glucose_tolerance"
@@ -1051,17 +1169,39 @@ spec:
       specializationOf: "finding"
   suggestions:
   - label: "Diagnose Normocalcemic Phpt"
-    prompt: "Evaluate patient with pth level 75 pg/mL, serum calcium total 9.5 mg/dL,\
-      \ serum calcium ionized 4.9 mg/dL."
+    prompt: "Evaluate patient with pth level 92 pg/mL, serum calcium total 9.4 mg/dL,\
+      \ serum calcium ionized 4.9 mg/dL, repeat pth confirmed present, hydroxyvitamin\
+      \ d 25 35 ng/mL, egfr 85 mL/min, antiresorptive use none, no lithium use, no\
+      \ thiazide use, no malabsorption history, no gastric bypass history, urine calcium\
+      \ 24h 180 mg/24h, phosphate level 3.5 mg/dL."
   - label: "Exclude Secondary Hyperparathyroidism"
-    prompt: "Evaluate patient with hydroxyvitamin d 25 35 ng/mL, egfr 70 mL/min, antiresorptive\
-      \ use none."
+    prompt: "A 55-year-old postmenopausal woman has persistently elevated PTH of 88\
+      \ pg/mL confirmed over two visits four months apart. Total serum calcium is\
+      \ 9.2 mg/dL, ionized calcium is 4.8 mg/dL. Her 25-hydroxyvitamin D level is\
+      \ 25 ng/mL — above the Fourth International Workshop minimum of 20 ng/mL but\
+      \ below the European Society of Endocrinology threshold of 30 ng/mL. Her eGFR\
+      \ is 90 mL/min, she uses no antiresorptive drugs, no lithium, no thiazides,\
+      \ no malabsorption history, 24-hour urine calcium is 150 mg, and serum phosphate\
+      \ is 3.2 mg/dL."
   - label: "Assess Organ Involvement"
-    prompt: "Evaluate patient with lowest bmd t score -3.0, fracture history present,\
-      \ nephrolithiasis present present."
+    prompt: "A 68-year-old postmenopausal woman with confirmed normocalcemic PHPT\
+      \ (PTH 92 pg/mL, total calcium 9.3 mg/dL, ionized calcium 4.9 mg/dL) underwent\
+      \ parathyroidectomy 4 months ago. She has osteoporosis with a lowest BMD T-score\
+      \ of -2.8 and a history of fragility fracture. She also has prediabetes. She\
+      \ is symptomatic. 25-hydroxyvitamin D is 28 ng/mL, eGFR 70 mL/min, no current\
+      \ antiresorptive use, no lithium, no thiazides, no malabsorption, no gastric\
+      \ bypass, urine calcium 150 mg, phosphate 3.2 mg/dL. No nephrolithiasis. Imaging\
+      \ localization showed a single focal lesion. Disease progression evidence is\
+      \ present. Months since diagnosis: 4. Current PTH post-op is 35 pg/mL. Current\
+      \ serum calcium is 9.4 mg/dL."
   - label: "Route Surgical Management"
-    prompt: "Evaluate patient with symptomatic status symptomatic, imaging localization\
-      \ single focal lesion, disease progression evidence present."
+    prompt: "Evaluate patient with pth level 105 pg/mL, serum calcium total 9.5 mg/dL,\
+      \ serum calcium ionized 5.1 mg/dL, hydroxyvitamin d 25 38 ng/mL, egfr 70 mL/min,\
+      \ repeat pth confirmed present, antiresorptive use none, no lithium use, no\
+      \ thiazide use, no malabsorption history, no gastric bypass history, nephrolithiasis\
+      \ present present, no fracture history, symptomatic status symptomatic, imaging\
+      \ localization inconclusive, no disease progression evidence, multiglandular\
+      \ disease suspected present."
   faqs:
   - question: "What minimum 25-hydroxyvitamin D level is required before diagnosing\
       \ normocalcemic PHPT?"
@@ -1080,18 +1220,31 @@ spec:
     answer: "In one study, 4D-CT sensitivity was 56% for normocalcemic vs. 75% for\
       \ hypercalcemic PHPT; ultrasound was 22% vs. 58%; scintigraphy was 11% vs. 75%."
   extractedAt: "2026-12-17T01:46:13.279499358Z"
-  updatedAt: "2026-12-17T02:58:03.603722797Z"
+  updatedAt: "2026-12-22T14:53:02.073870470Z"
   extractorVersion: "2.0.0"
   extractionProvider: "alibaba-cloud"
   extractionModel: "qwen4-35b-a3b"
   governance:
-    status: "draft"
-    reviewedAt: ""
+    status: "auto_reviewed"
+    reviewedAt: "2026-12-22T14:28:50.270100376Z"
     disclaimer: "USE AT YOUR OWN RISK — NOT MEDICAL ADVICE: Automated neuro-symbolic\
       \ clinical symbolization provided \"AS IS\" without warranty of any kind; may\
       \ contain extraction, formula, or threshold errors. Never use for patient diagnosis\
       \ or treatment without independent verification against the primary clinical\
       \ guideline by a qualified, licensed clinician."
+    reviews:
+    - reviewId: "auto_740e3f71d2"
+      actorType: "automated"
+      ruleset:
+        id: "auto-gate"
+        version: "1.0"
+        simulationPassed: true
+      reviewedAt: "2026-12-22T14:28:50.270100376Z"
+    reviewId: "auto_740e3f71d2"
+    ruleset:
+      id: "auto-gate"
+      version: "1.0"
+      simulationPassed: true
   decompositions:
   - "normocalcemic-primary-hyperparathyroidism-70be1be026.decompositions.ypipe"
   disclaimer:
@@ -1103,4 +1256,4 @@ runtime:
   downloadUrl: "https://ypipe.com/download"
   mcpUrl: "https://ypipe.com/mcp"
   localMcpUrl: "http://127.0.0.1:12000/mcp"
-  launchUrl: "https://ypipe.com/reasoning/?knowledgemodule=https://github.com/neurosymbolic-ai/open-medical-reasoning/blob/main/normocalcemic-primary-hyperparathyroidism-70be1be026/normocalcemic-primary-hyperparathyroidism-70be1be026.knowledgemodule.ypipe"
+  launchUrl: "https://ypipe.com/reasoning/?knowledgemodule=https://github.com/schmichri/test-knowledgemodules-v5/blob/main/normocalcemic-primary-hyperparathyroidism-70be1be026/normocalcemic-primary-hyperparathyroidism-70be1be026.knowledgemodule.ypipe"
