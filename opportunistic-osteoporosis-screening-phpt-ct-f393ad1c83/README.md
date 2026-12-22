@@ -16,7 +16,7 @@ This repository directory contains the machine-verifiable **neuro-symbolic AI** 
 > [!NOTE]
 > **AI-Generated Content Notice:** All KnowledgeModules, symbolic rules, formulas, ontology triples, summaries, and documentation in this repository are **AI-generated** via automated symbolization of published medical studies and clinical guidelines. Always verify outputs against the authoritative primary publication.
 
-**KnowledgeModuleID:** `b270a395-542b-3970-9fad-b3199bfe644a` · **Slug:** `opportunistic-osteoporosis-screening-phpt-ct-f393ad1c83` · **Domain:** `medicine:endocrinology` · **Document Type:** `research_article` · **PMID:** [41767397](https://pubmed.ncbi.nlm.nih.gov/41767397/) · **DOI:** [10.3389/fendo.2026.1710379](https://doi.org/10.3389/fendo.2026.1710379) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `draft` · **Extracted:** `2026-12-19T12:28:08.317294436Z` (v2.0.0)
+**KnowledgeModuleID:** `b270a395-542b-3970-9fad-b3199bfe644a` · **Slug:** `opportunistic-osteoporosis-screening-phpt-ct-f393ad1c83` · **Domain:** `medicine:endocrinology` · **Document Type:** `research_article` · **PMID:** [41767397](https://pubmed.ncbi.nlm.nih.gov/41767397/) · **DOI:** [10.3389/fendo.2026.1710379](https://doi.org/10.3389/fendo.2026.1710379) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `auto_reviewed` · **Extracted:** `2026-12-19T12:28:08.317294436Z` (v2.0.0)
 
 - **Classification Areas:** `endocrinology/hyperparathyroidism` · `radiology/bone-densitometry` · `endocrinology/osteoporosis`
 - **Keywords:** `primary hyperparathyroidism` · `osteoporosis` · `quantitative CT` · `bone mineral density` · `opportunistic screening` · `parathyroid hormone` · `vertebral attenuation` · `diagnostic accuracy`
@@ -53,7 +53,8 @@ Attach this module to a YPipe `YAgent` or `SmartPipes` workflow manifest:
 ```yaml
 spec:
   knowledgeModules:
-    - opportunistic-osteoporosis-screening-phpt-ct-f393ad1c83/opportunistic-osteoporosis-screening-phpt-ct-f393ad1c83.knowledgemodule.ypipe
+    - uri: "./opportunistic-osteoporosis-screening-phpt-ct-f393ad1c83/opportunistic-osteoporosis-screening-phpt-ct-f393ad1c83.knowledgemodule.ypipe"
+      version: "latest"
 ```
 
 Download **[YPipe Free (macOS, Windows, Linux)](https://ypipe.com/download)** or connect your AI assistant via the **[YPipe MCP Server](https://ypipe.com/mcp/)** (`https://ypipe.com/mcp` → local `http://127.0.0.1:12000/mcp`).
@@ -312,7 +313,7 @@ Evaluate patient with qct vbmd l1 l3 average 58.2 mg/cm³, l2 cbmd percentage -8
 - **Legal & Provenance Files:** [Module `./LICENSE`](./LICENSE) · [Module `./NOTICE`](./NOTICE) · [Module `./opportunistic-osteoporosis-screening-phpt-ct-f393ad1c83.provenance.ypipe`](./opportunistic-osteoporosis-screening-phpt-ct-f393ad1c83.provenance.ypipe)
 - **No Endorsement:** Attribution is provided solely to credit the original source(s). No endorsement of [YPipe](https://ypipe.com) or this derived KnowledgeModule by the original authors, medical societies, standards bodies, or publishers is implied.
 - **Domain Disclaimer:** USE AT YOUR OWN RISK — NOT MEDICAL ADVICE: Automated neuro-symbolic clinical symbolization provided "AS IS" without warranty of any kind; may contain extraction, formula, or threshold errors. Never use for patient diagnosis or treatment without independent verification against the primary clinical guideline by a qualified, licensed clinician.
-- **Governance & Review Status:** `draft`
+- **Governance & Review Status:** `auto_reviewed`
 - **Automated Extraction Provenance:** YPipe KnowledgeModule Extractor `v2.0.0` — model `qwen4-35b-a3b` (provider: `alibaba-cloud`)
 
 ### Acquisition Sources
