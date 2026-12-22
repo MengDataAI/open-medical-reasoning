@@ -16,7 +16,7 @@ This repository directory contains the machine-verifiable **neuro-symbolic AI** 
 > [!NOTE]
 > **AI-Generated Content Notice:** All KnowledgeModules, symbolic rules, formulas, ontology triples, summaries, and documentation in this repository are **AI-generated** via automated symbolization of published medical studies and clinical guidelines. Always verify outputs against the authoritative primary publication.
 
-**KnowledgeModuleID:** `83a39df5-211e-3e0b-a689-8bb6d085aafb` · **Slug:** `cortical-trabecular-bone-compartment-assessment-d85001ff78` · **Domain:** `medicine` · **Document Type:** `practice_guideline` · **PMID:** [43174544](https://pubmed.ncbi.nlm.nih.gov/43174544/) · **DOI:** [10.3390/diagnostics16234148](https://doi.org/10.3390/diagnostics16234148) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `draft` · **Extracted:** `2026-12-20T02:12:06.919962664Z` (v2.0.0)
+**KnowledgeModuleID:** `83a39df5-211e-3e0b-a689-8bb6d085aafb` · **Slug:** `cortical-trabecular-bone-compartment-assessment-d85001ff78` · **Domain:** `medicine` · **Document Type:** `practice_guideline` · **PMID:** [43174544](https://pubmed.ncbi.nlm.nih.gov/43174544/) · **DOI:** [10.3390/diagnostics16234148](https://doi.org/10.3390/diagnostics16234148) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `auto_reviewed` · **Extracted:** `2026-12-20T02:12:06.919962664Z` (v2.0.0)
 
 - **Classification Areas:** `endocrinology/metabolic-bone-disease` · `radiology/bone-imaging` · `orthopedics/osteoporosis`
 - **Keywords:** `cortical bone` · `trabecular bone` · `bone mineral density` · `quantitative computed tomography` · `high-resolution peripheral quantitative computed tomography` · `bone histomorphometry` · `chronic kidney disease` · `type 2 diabetes mellitus` · `hyperparathyroidism` · `fracture risk` · `cortical porosity` · `bone remodeling`
@@ -36,7 +36,7 @@ This neuro-symbolic AI study and its underlying knowledge module are indexed on 
 
 ### Verification Summary
 
-- **Verification Gate:** **VERIFIED** (`49/49` simulation tests passed · `2257` ontology triples · `136` symbolic rules)
+- **Verification Gate:** **VERIFIED** (`49/49` simulation tests passed · `2258` ontology triples · `136` symbolic rules)
 
 ## Neuro-Symbolic AI Execution in YPipe
 
@@ -53,7 +53,8 @@ Attach this module to a YPipe `YAgent` or `SmartPipes` workflow manifest:
 ```yaml
 spec:
   knowledgeModules:
-    - cortical-trabecular-bone-compartment-assessment-d85001ff78/cortical-trabecular-bone-compartment-assessment-d85001ff78.knowledgemodule.ypipe
+    - uri: "./cortical-trabecular-bone-compartment-assessment-d85001ff78/cortical-trabecular-bone-compartment-assessment-d85001ff78.knowledgemodule.ypipe"
+      version: "latest"
 ```
 
 Download **[YPipe Free (macOS, Windows, Linux)](https://ypipe.com/download)** or connect your AI assistant via the **[YPipe MCP Server](https://ypipe.com/mcp/)** (`https://ypipe.com/mcp` → local `http://127.0.0.1:12000/mcp`).
@@ -553,7 +554,7 @@ Evaluate patient with age 72 years, sex female, ckd stage stage 3b, serum pth 11
 | `trabecular_bone` | Trabecular Bone | `bone_tissue` | `sctid:261229008`, `wd:Q2671642` |
 | `bone_tissue` | Bone Tissue | — | `sctid:134359009`, `wd:Q83692` |
 | `areal_bone_mineral_density` | Areal Bone Mineral Density | `bone_mineral_density` | — |
-| `bone_mineral_density` | Bone Mineral Density | — | `wd:Q2304401` |
+| `bone_mineral_density` | Bone Mineral Density | — | `mesh:D015519`, `wd:Q2304401` |
 | `dual_energy_x_ray_absorptiometry` | Dual-Energy X-Ray Absorptiometry | `bone_imaging_modality` | `sctid:241686001`, `wd:Q27095064` |
 | `quantitative_computed_tomography` | Quantitative Computed Tomography | `bone_imaging_modality` | `wd:Q17083560` |
 | `high_resolution_peripheral_quantitative_computed_tomography` | High-Resolution Peripheral Quantitative Computed Tomography | `quantitative_computed_tomography` | `wd:Q17083560` |
@@ -597,7 +598,7 @@ Evaluate patient with age 72 years, sex female, ckd stage stage 3b, serum pth 11
 - **Legal & Provenance Files:** [Module `./LICENSE`](./LICENSE) · [Module `./NOTICE`](./NOTICE) · [Module `./cortical-trabecular-bone-compartment-assessment-d85001ff78.provenance.ypipe`](./cortical-trabecular-bone-compartment-assessment-d85001ff78.provenance.ypipe)
 - **No Endorsement:** Attribution is provided solely to credit the original source(s). No endorsement of [YPipe](https://ypipe.com) or this derived KnowledgeModule by the original authors, medical societies, standards bodies, or publishers is implied.
 - **Domain Disclaimer:** USE AT YOUR OWN RISK — NOT MEDICAL ADVICE: Automated neuro-symbolic clinical symbolization provided "AS IS" without warranty of any kind; may contain extraction, formula, or threshold errors. Never use for patient diagnosis or treatment without independent verification against the primary clinical guideline by a qualified, licensed clinician.
-- **Governance & Review Status:** `draft`
+- **Governance & Review Status:** `auto_reviewed`
 - **Automated Extraction Provenance:** YPipe KnowledgeModule Extractor `v2.0.0` — model `qwen4-35b-a3b` (provider: `alibaba-cloud`)
 
 ### Acquisition Sources
