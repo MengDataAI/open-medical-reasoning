@@ -16,7 +16,7 @@ This repository directory contains the machine-verifiable **neuro-symbolic AI** 
 > [!NOTE]
 > **AI-Generated Content Notice:** All KnowledgeModules, symbolic rules, formulas, ontology triples, summaries, and documentation in this repository are **AI-generated** via automated symbolization of published medical studies and clinical guidelines. Always verify outputs against the authoritative primary publication.
 
-**KnowledgeModuleID:** `6a827813-5161-313b-a469-19f9665b7b3d` · **Slug:** `parathyroid-adenoma-anatomical-distribution-meta-analysis-fb6795c89c` · **Domain:** `medicine` · **Document Type:** `practice_guideline` · **PMID:** [43214893](https://pubmed.ncbi.nlm.nih.gov/43214893/) · **DOI:** [10.1016/j.sopen.2026.11.003](https://doi.org/10.1016/j.sopen.2026.11.003) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `draft` · **Extracted:** `2026-12-22T11:48:47.606355599Z` (v2.0.0)
+**KnowledgeModuleID:** `6a827813-5161-313b-a469-19f9665b7b3d` · **Slug:** `parathyroid-adenoma-anatomical-distribution-meta-analysis-fb6795c89c` · **Domain:** `medicine` · **Document Type:** `practice_guideline` · **PMID:** [43214893](https://pubmed.ncbi.nlm.nih.gov/43214893/) · **DOI:** [10.1016/j.sopen.2026.11.003](https://doi.org/10.1016/j.sopen.2026.11.003) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `auto_reviewed` · **Extracted:** `2026-12-22T11:48:47.606355599Z` (v2.0.0)
 
 - **Classification Areas:** `endocrinology/hyperparathyroidism` · `surgery/parathyroid`
 - **Keywords:** `primary hyperparathyroidism` · `parathyroid adenoma` · `anatomical distribution` · `quadrant proportion` · `minimally invasive parathyroidectomy` · `bilateral exploration` · `inferior gland predominance` · `preoperative localization`
@@ -53,7 +53,8 @@ Attach this module to a YPipe `YAgent` or `SmartPipes` workflow manifest:
 ```yaml
 spec:
   knowledgeModules:
-    - parathyroid-adenoma-anatomical-distribution-meta-analysis-fb6795c89c/parathyroid-adenoma-anatomical-distribution-meta-analysis-fb6795c89c.knowledgemodule.ypipe
+    - uri: "./parathyroid-adenoma-anatomical-distribution-meta-analysis-fb6795c89c/parathyroid-adenoma-anatomical-distribution-meta-analysis-fb6795c89c.knowledgemodule.ypipe"
+      version: "latest"
 ```
 
 Download **[YPipe Free (macOS, Windows, Linux)](https://ypipe.com/download)** or connect your AI assistant via the **[YPipe MCP Server](https://ypipe.com/mcp/)** (`https://ypipe.com/mcp` → local `http://127.0.0.1:12000/mcp`).
@@ -279,7 +280,7 @@ A 70-year-old man presents with hypercalcemia (serum calcium 11.6 mg/dL) and ele
 - **Legal & Provenance Files:** [Module `./LICENSE`](./LICENSE) · [Module `./NOTICE`](./NOTICE) · [Module `./parathyroid-adenoma-anatomical-distribution-meta-analysis-fb6795c89c.provenance.ypipe`](./parathyroid-adenoma-anatomical-distribution-meta-analysis-fb6795c89c.provenance.ypipe)
 - **No Endorsement:** Attribution is provided solely to credit the original source(s). No endorsement of [YPipe](https://ypipe.com) or this derived KnowledgeModule by the original authors, medical societies, standards bodies, or publishers is implied.
 - **Domain Disclaimer:** USE AT YOUR OWN RISK — NOT MEDICAL ADVICE: Automated neuro-symbolic clinical symbolization provided "AS IS" without warranty of any kind; may contain extraction, formula, or threshold errors. Never use for patient diagnosis or treatment without independent verification against the primary clinical guideline by a qualified, licensed clinician.
-- **Governance & Review Status:** `draft`
+- **Governance & Review Status:** `auto_reviewed`
 - **Automated Extraction Provenance:** YPipe KnowledgeModule Extractor `v2.0.0` — model `qwen4-35b-a3b` (provider: `alibaba-cloud`)
 
 ### Acquisition Sources
