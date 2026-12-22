@@ -1,9 +1,9 @@
 # Risk & Liability: Automated neuro-symbolic symbolization provided "AS IS" FOR USE AT YOUR OWN RISK without warranty; may contain symbolization errors or omissions. Not medical, legal, financial, or professional advice — verify against the authoritative primary source with a qualified professional.
 # KnowledgeModuleID: 54cd935f-3631-40aa-b9ba-9b647ec8a98d
-# SPDX-FileCopyrightText: 2024 Ana-Maria Gheorghe, Claudiu Nistor, Aurelian-Emil Ranetti et al.. Osteoporosis and Normocalcemic Primary Hyperparathyroidism (Conservatively or Surgically Managed). Journal of Clinical Medicine (2024). DOI: 10.3390/jcm13216325. License: CC-BY-4.0
+# SPDX-FileCopyrightText: 2024 Osteoporosis and Normocalcemic Primary Hyperparathyroidism (Conservatively or Surgically Managed). Journal of Clinical Medicine (2024). DOI: 10.3390/jcm13216325. License: CC-BY-4.0
 # SPDX-License-Identifier: CC-BY-4.0
 # Source License: CC-BY-4.0
-# Source Attribution: Ana-Maria Gheorghe, Claudiu Nistor, Aurelian-Emil Ranetti et al.. Osteoporosis and Normocalcemic Primary Hyperparathyroidism (Conservatively or Surgically Managed). Journal of Clinical Medicine (2024). DOI: 10.3390/jcm13216325. License: CC-BY-4.0
+# Source Attribution: Osteoporosis and Normocalcemic Primary Hyperparathyroidism (Conservatively or Surgically Managed). Journal of Clinical Medicine (2024). DOI: 10.3390/jcm13216325. License: CC-BY-4.0
 # Modifications: Adapted and symbolized into structured YPipe KnowledgeModule artifacts from the upstream source (see ./NOTICE).
 # Extraction Model: qwen4-35b-a3b (provider: alibaba-cloud, visionModel: gemini-4-neon-medium, extractor: v2.0.0)
 # License Details: Module: ./LICENSE, ./NOTICE, ./osteoporosis-normocalcemic-primary-hyperparathyroidism-5745806913.provenance.ypipe, ./README.md, ./structureddetails.md | Repo root: ../LICENSE, ../NOTICE, ../LICENSES/CC-BY-4.0.txt
@@ -22,6 +22,12 @@ packSchemaTypes:
 - "MedicalScholarlyArticle"
 - "MedicalStudy"
 prefixes:
+  wd: "http://www.wikidata.org/entity/"
+  mesh: "http://id.nlm.nih.gov/mesh/"
+  atc: "http://www.whocc.no/atc_ddd_index/?code="
+  yago: "http://yago-knowledge.org/resource/"
+  dbr: "http://dbpedia.org/resource/"
+  rdf: "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
   yp: "https://ypipe.iunera.com/ns/"
   loinc: "https://loinc.org/"
   skos: "http://www.w3.org/2004/02/skos/core#"
@@ -32,12 +38,6 @@ prefixes:
   owl: "http://www.w3.org/2002/07/owl#"
   openalex: "https://openalex.org/"
   icd10: "http://hl7.org/fhir/sid/icd-10/"
-  wd: "http://www.wikidata.org/entity/"
-  mesh: "http://id.nlm.nih.gov/mesh/"
-  atc: "http://www.whocc.no/atc_ddd_index/?code="
-  yago: "http://yago-knowledge.org/resource/"
-  dbr: "http://dbpedia.org/resource/"
-  rdf: "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
 entities:
 - id: "normocalcemic_phpt_class"
   ontologyKind: "CLASS"
@@ -325,7 +325,7 @@ entities:
 - id: "osteoporosis_classification"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "MedicalEntity"
+  - "Bone"
   - "Class"
   prefLabel: "WHO Osteoporosis Classification by T-Score"
   altLabels:
@@ -335,7 +335,7 @@ entities:
   definition: "Classification system defining osteoporosis as T-score ≤ −2.5, osteopenia\
     \ as T-score between −1.0 and −2.5, and normal bone density as T-score ≥ −1.0\
     \ at central DXA sites."
-  uplinksToCore: "schema:MedicalEntity"
+  uplinksToCore: "schema:Bone"
   evidenceQuote: "Osteoporosis was defined as osteoporotic fracture and/or T-score\
     \ lower than −2.5 SD at central DXA."
   canonicalSymbol: "osteoporosis_classification"
@@ -345,7 +345,7 @@ entities:
 - id: "osteopenia_classification"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "MedicalEntity"
+  - "Bone"
   - "Class"
   prefLabel: "Osteopenia / Low Bone Mass Classification"
   altLabels:
@@ -353,7 +353,7 @@ entities:
   broader: "diagnostic_classification"
   definition: "DXA-defined category of T-score between −1.0 and −2.5 SD, representing\
     \ bone density below normal young adult reference but above the osteoporotic threshold."
-  uplinksToCore: "schema:MedicalEntity"
+  uplinksToCore: "schema:Bone"
   evidenceQuote: "A lower prevalence of both osteoporosis and osteopenia in subjects\
     \ with NPHPT compared to the hypercalcemic variant (osteoporosis: 42.4% versus\
     \ 50%, osteopenia: 30.3% versus 38.6%, p = 0.008)."
@@ -482,6 +482,8 @@ entities:
   entityClasses:
   - "bone_quality"
   - "imaging_metric"
+  sameAs:
+  - "wd:Q257906"
 - id: "cortical_vs_trabecular_bone_phpt"
   ontologyKind: "CLASS"
   schemaTypes:
@@ -1098,7 +1100,7 @@ entities:
 - id: "urolithiasis_nphpt_concept"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "MedicalEntity"
+  - "DiagnosticProcedure"
   prefLabel: "Urolithiasis in NPHPT"
   altLabels:
   - "kidney stones in normocalcemic PHPT"
@@ -1107,7 +1109,7 @@ entities:
   definition: "Formation of kidney stones in patients diagnosed with normocalcemic\
     \ primary hyperparathyroidism, representing one of the classical complications\
     \ of PHPT with a reported prevalence of 14% to 18%."
-  uplinksToCore: "schema:MedicalEntity"
+  uplinksToCore: "schema:DiagnosticProcedure"
   evidenceQuote: "Similar to PHPT, patients with NPHPT develop kidney stones with\
     \ a prevalence of 14% to 18%. The prevalence might however be influenced by the\
     \ selection bias from diagnosing NPHPT following screening in patients with kidney\
@@ -1118,7 +1120,7 @@ entities:
 - id: "cardiovascular_complications_nphpt_expanded"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "MedicalEntity"
+  - "Artery"
   prefLabel: "Expanded Cardiovascular Complications in NPHPT"
   altLabels:
   - "cardio-metabolic co-morbidities in NPHPT"
@@ -1128,7 +1130,7 @@ entities:
     \ large artery stiffness, coronary calcifications, and atherosclerosis that may\
     \ occur in patients with NPHPT, though cardiovascular risk is not currently part\
     \ of surgical indications for PHPT."
-  uplinksToCore: "schema:MedicalEntity"
+  uplinksToCore: "schema:Artery"
   evidenceQuote: "Another important topic (which is currently controversial and widely\
     \ discussed) involves secondary hypertension, large artery stiffness, and coronary\
     \ calcifications in PHPT; one patient may present anomalies in the bone and mineral\
@@ -1140,14 +1142,14 @@ entities:
 - id: "metabolic_syndrome_nphpt_concept"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "MedicalEntity"
+  - "MedicalCause"
   prefLabel: "Metabolic Syndrome in NPHPT"
   altLabels:
   - "metabolic co-morbidity in NPHPT"
   broader: "metabolic_complications_nphpt_concept"
   definition: "Metabolic syndrome observed more frequently in NPHPT patients compared\
     \ to the general population, with a direct causal link remaining debatable."
-  uplinksToCore: "schema:MedicalEntity"
+  uplinksToCore: "schema:MedicalCause"
   evidenceQuote: "Metabolic syndrome is also a more common finding compared to in\
     \ the general population, but a direct link is debatable."
   canonicalSymbol: "metabolic_syndrome_nphpt_concept"
@@ -1189,14 +1191,14 @@ entities:
 - id: "cardiovascular_surgical_indication_gap"
   ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
-  - "MedicalEntity"
+  - "SurgicalProcedure"
   prefLabel: "Evidence Gap for Cardiovascular Surgical Indications in PHPT"
   altLabels:
   - "limited cardiovascular data for surgery eligibility"
   definition: "The current absence of cardiovascular risk as a criterion for parathyroidectomy\
     \ in PHPT guidelines, attributable to limited and conflicting data on cardiovascular\
     \ outcomes following surgery."
-  uplinksToCore: "schema:MedicalEntity"
+  uplinksToCore: "schema:SurgicalProcedure"
   evidenceQuote: "Due to the limited and conflicting data, cardiovascular risk is\
     \ not part of the surgical indications in PHPT."
   canonicalSymbol: "cardiovascular_surgical_indication_gap"
@@ -1222,14 +1224,14 @@ entities:
 - id: "parathyroidectomy_cardiovascular_benefit_uncertainty"
   ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
-  - "MedicalEntity"
+  - "SurgicalProcedure"
   prefLabel: "Uncertain Cardiovascular Benefit of Parathyroidectomy"
   altLabels:
   - "unclear pathogenic pathways for post-surgical cardiovascular improvement"
   definition: "The observation that parathyroidectomy may lower cardiovascular morbidity\
     \ and mortality in surgery candidates, but the underlying pathogenic pathways\
     \ remain unclear."
-  uplinksToCore: "schema:MedicalEntity"
+  uplinksToCore: "schema:SurgicalProcedure"
   evidenceQuote: "Parathyroidectomy may lower cardiovascular morbidity and mortality\
     \ in a group of surgery candidates, but the pathogenic pathways are not yet clear."
   canonicalSymbol: "parathyroidectomy_cardiovascular_benefit_uncertainty"

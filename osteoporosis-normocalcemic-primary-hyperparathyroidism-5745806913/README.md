@@ -16,7 +16,7 @@ This repository directory contains the machine-verifiable **neuro-symbolic AI** 
 > [!NOTE]
 > **AI-Generated Content Notice:** All KnowledgeModules, symbolic rules, formulas, ontology triples, summaries, and documentation in this repository are **AI-generated** via automated symbolization of published medical studies and clinical guidelines. Always verify outputs against the authoritative primary publication.
 
-**KnowledgeModuleID:** `54cd935f-3631-40aa-b9ba-9b647ec8a98d` · **Slug:** `osteoporosis-normocalcemic-primary-hyperparathyroidism-5745806913` · **Domain:** `medicine` · **Document Type:** `research_article` · **PMID:** [39518465](https://pubmed.ncbi.nlm.nih.gov/39518465/) · **DOI:** [10.3390/jcm13216325](https://doi.org/10.3390/jcm13216325) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `draft` · **Extracted:** `2026-12-17T03:50:37.495970401Z` (v2.0.0)
+**KnowledgeModuleID:** `54cd935f-3631-40aa-b9ba-9b647ec8a98d` · **Slug:** `osteoporosis-normocalcemic-primary-hyperparathyroidism-5745806913` · **Domain:** `medicine` · **Document Type:** `research_article` · **PMID:** [39518465](https://pubmed.ncbi.nlm.nih.gov/39518465/) · **DOI:** [10.3390/jcm13216325](https://doi.org/10.3390/jcm13216325) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `auto_reviewed` · **Extracted:** `2026-12-17T03:50:37.495970401Z` (v2.0.0)
 
 - **Classification Areas:** `endocrinology/hyperparathyroidism`
 - **Keywords:** `normocalcemic primary hyperparathyroidism` · `NPHPT` · `osteoporosis` · `bone mineral density` · `DXA` · `parathyroidectomy` · `bone turnover markers` · `trabecular bone score` · `fracture prevalence` · `secondary hyperparathyroidism exclusion` · `vitamin D` · `PTH`
@@ -36,7 +36,7 @@ This neuro-symbolic AI study and its underlying knowledge module are indexed on 
 
 ### Verification Summary
 
-- **Verification Gate:** **VERIFIED** (`44/44` simulation tests passed · `1280` ontology triples · `123` symbolic rules)
+- **Verification Gate:** **VERIFIED** (`44/44` simulation tests passed · `1281` ontology triples · `123` symbolic rules)
 
 ## Neuro-Symbolic AI Execution in YPipe
 
@@ -53,7 +53,8 @@ Attach this module to a YPipe `YAgent` or `SmartPipes` workflow manifest:
 ```yaml
 spec:
   knowledgeModules:
-    - osteoporosis-normocalcemic-primary-hyperparathyroidism-5745806913/osteoporosis-normocalcemic-primary-hyperparathyroidism-5745806913.knowledgemodule.ypipe
+    - uri: "./osteoporosis-normocalcemic-primary-hyperparathyroidism-5745806913/osteoporosis-normocalcemic-primary-hyperparathyroidism-5745806913.knowledgemodule.ypipe"
+      version: "latest"
 ```
 
 Download **[YPipe Free (macOS, Windows, Linux)](https://ypipe.com/download)** or connect your AI assistant via the **[YPipe MCP Server](https://ypipe.com/mcp/)** (`https://ypipe.com/mcp` → local `http://127.0.0.1:12000/mcp`).
@@ -551,7 +552,7 @@ Evaluate patient with lumbar t score 4.5 SD, femoral neck t score 4.5 SD, fractu
 | `cholecalciferol_supplementation_protocol` | Cholecalciferol Supplementation Protocol Before NPHPT Confirmation | `pre_diagnostic_protocol` | — |
 | `selection_bias_surgery_candidates_concept` | Selection Bias in Surgery-Candidate NPHPT Cohorts | `epidemiological_bias_concept` | — |
 | `dihydroxyvitamin_d_1_25_marker` | 1,25-Dihydroxyvitamin D | `vitamin_d_metabolite` | `sctid:707019004`, `wd:Q141504318` |
-| `bone_strain_index_concept` | Bone Strain Index (BSI) | `bone_quality` | — |
+| `bone_strain_index_concept` | Bone Strain Index (BSI) | `bone_quality` | `wd:Q257906` |
 | `cortical_vs_trabecular_bone_phpt` | Cortical Versus Trabecular Bone Involvement in PHPT | `endocrine_disorder` | — |
 | `hrpqct_methodology` | High-Resolution Peripheral Quantitative Computed Tomography (HR-pQCT) | `imaging_metric` | — |
 | `fracture_prevalence_nphpt_concept` | Fracture Prevalence in NPHPT | `bone_involvement_finding` | — |
@@ -578,7 +579,7 @@ Evaluate patient with lumbar t score 4.5 SD, femoral neck t score 4.5 SD, fractu
 - **Legal & Provenance Files:** [Module `./LICENSE`](./LICENSE) · [Module `./NOTICE`](./NOTICE) · [Module `./osteoporosis-normocalcemic-primary-hyperparathyroidism-5745806913.provenance.ypipe`](./osteoporosis-normocalcemic-primary-hyperparathyroidism-5745806913.provenance.ypipe)
 - **No Endorsement:** Attribution is provided solely to credit the original source(s). No endorsement of [YPipe](https://ypipe.com) or this derived KnowledgeModule by the original authors, medical societies, standards bodies, or publishers is implied.
 - **Domain Disclaimer:** USE AT YOUR OWN RISK — NOT MEDICAL ADVICE: Automated neuro-symbolic clinical symbolization provided "AS IS" without warranty of any kind; may contain extraction, formula, or threshold errors. Never use for patient diagnosis or treatment without independent verification against the primary clinical guideline by a qualified, licensed clinician.
-- **Governance & Review Status:** `draft`
+- **Governance & Review Status:** `auto_reviewed`
 - **Automated Extraction Provenance:** YPipe KnowledgeModule Extractor `v2.0.0` — model `qwen4-35b-a3b` (provider: `alibaba-cloud`)
 
 ### Acquisition Sources
