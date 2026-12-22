@@ -16,7 +16,7 @@ This repository directory contains the machine-verifiable **neuro-symbolic AI** 
 > [!NOTE]
 > **AI-Generated Content Notice:** All KnowledgeModules, symbolic rules, formulas, ontology triples, summaries, and documentation in this repository are **AI-generated** via automated symbolization of published medical studies and clinical guidelines. Always verify outputs against the authoritative primary publication.
 
-**KnowledgeModuleID:** `419f9ba4-3d03-4267-ab70-cccabec591c0` · **Slug:** `normocalcemic-hyperparathyroidism-prevalence-natural-history-e322178dac` · **Domain:** `medicine` · **Document Type:** `research_article` · **PMID:** [32072184](https://pubmed.ncbi.nlm.nih.gov/32072184/) · **DOI:** [10.1210/clinem/dgaa084](https://doi.org/10.1210/clinem/dgaa084) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `draft` · **Extracted:** `2026-12-17T02:04:52.990753714Z` (v2.0.0)
+**KnowledgeModuleID:** `419f9ba4-3d03-4267-ab70-cccabec591c0` · **Slug:** `normocalcemic-hyperparathyroidism-prevalence-natural-history-e322178dac` · **Domain:** `medicine` · **Document Type:** `research_article` · **PMID:** [32072184](https://pubmed.ncbi.nlm.nih.gov/32072184/) · **DOI:** [10.1210/clinem/dgaa084](https://doi.org/10.1210/clinem/dgaa084) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `auto_reviewed` · **Extracted:** `2026-12-17T02:04:52.990753714Z` (v2.0.0)
 
 - **Classification Areas:** `endocrinology/hyperparathyroidism`
 - **Keywords:** `normocalcemic hyperparathyroidism` · `NPHPT` · `primary hyperparathyroidism` · `PTH` · `adjusted calcium` · `prevalence` · `natural history` · `intermittent hypercalcemia` · `secondary hyperparathyroidism` · `vitamin D` · `eGFR` · `Mahalanobis distance`
@@ -53,7 +53,8 @@ Attach this module to a YPipe `YAgent` or `SmartPipes` workflow manifest:
 ```yaml
 spec:
   knowledgeModules:
-    - normocalcemic-hyperparathyroidism-prevalence-natural-history-e322178dac/normocalcemic-hyperparathyroidism-prevalence-natural-history-e322178dac.knowledgemodule.ypipe
+    - uri: "./normocalcemic-hyperparathyroidism-prevalence-natural-history-e322178dac/normocalcemic-hyperparathyroidism-prevalence-natural-history-e322178dac.knowledgemodule.ypipe"
+      version: "latest"
 ```
 
 Download **[YPipe Free (macOS, Windows, Linux)](https://ypipe.com/download)** or connect your AI assistant via the **[YPipe MCP Server](https://ypipe.com/mcp/)** (`https://ypipe.com/mcp` → local `http://127.0.0.1:12000/mcp`).
@@ -518,7 +519,7 @@ Evaluate patient with serum calcium adjusted 3.8 mmol/L, pth level 75 ng/L, calc
 - **Legal & Provenance Files:** [Module `./LICENSE`](./LICENSE) · [Module `./NOTICE`](./NOTICE) · [Module `./normocalcemic-hyperparathyroidism-prevalence-natural-history-e322178dac.provenance.ypipe`](./normocalcemic-hyperparathyroidism-prevalence-natural-history-e322178dac.provenance.ypipe)
 - **No Endorsement:** Attribution is provided solely to credit the original source(s). No endorsement of [YPipe](https://ypipe.com) or this derived KnowledgeModule by the original authors, medical societies, standards bodies, or publishers is implied.
 - **Domain Disclaimer:** USE AT YOUR OWN RISK — NOT MEDICAL ADVICE: Automated neuro-symbolic clinical symbolization provided "AS IS" without warranty of any kind; may contain extraction, formula, or threshold errors. Never use for patient diagnosis or treatment without independent verification against the primary clinical guideline by a qualified, licensed clinician.
-- **Governance & Review Status:** `draft`
+- **Governance & Review Status:** `auto_reviewed`
 - **Jurisdiction:** United Kingdom
 - **Automated Extraction Provenance:** YPipe KnowledgeModule Extractor `v2.0.0` — model `qwen4-35b-a3b` (provider: `alibaba-cloud`)
 
