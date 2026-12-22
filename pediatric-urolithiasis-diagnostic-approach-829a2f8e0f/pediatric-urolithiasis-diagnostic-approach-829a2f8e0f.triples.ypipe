@@ -1,12 +1,11 @@
 # Risk & Liability: Automated neuro-symbolic symbolization provided "AS IS" FOR USE AT YOUR OWN RISK without warranty; may contain symbolization errors or omissions. Not medical, legal, financial, or professional advice — verify against the authoritative primary source with a qualified professional.
 # KnowledgeModuleID: 34f97949-e48c-4768-98d1-60cd3987f76d
-# SPDX-FileCopyrightText: © 2026 by the authors.
+# SPDX-FileCopyrightText: 2026 Justyna Pięta, Michał Szyszka, Patryk Lipiński et al.. Urolithiasis in Children—Clinical Picture, Pathogenesis, and Diagnostic Approach. Biomolecules (2026). DOI: 10.3390/biom16010119. License: CC-BY-4.0
 # SPDX-License-Identifier: CC-BY-4.0
 # Source License: CC-BY-4.0
-# Source Copyright: © 2026 by the authors.
 # Source Attribution: Justyna Pięta, Michał Szyszka, Patryk Lipiński et al.. Urolithiasis in Children—Clinical Picture, Pathogenesis, and Diagnostic Approach. Biomolecules (2026). DOI: 10.3390/biom16010119. License: CC-BY-4.0
 # Modifications: Adapted and symbolized into structured YPipe KnowledgeModule artifacts from the upstream source (see ./NOTICE).
-# Extraction Model: internal (provider: Test extraction, extractor: v2.0.0)
+# Extraction Model: internal (provider: Test extraction, visionModel: gemini-4-neon-medium, extractor: v2.0.0)
 # License Details: Module: ./LICENSE, ./NOTICE, ./pediatric-urolithiasis-diagnostic-approach-829a2f8e0f.provenance.ypipe, ./README.md, ./structureddetails.md | Repo root: ../LICENSE, ../NOTICE, ../LICENSES/CC-BY-4.0.txt
 # Acquisition Sources: https://pubmed.ncbi.nlm.nih.gov/41594659/ , https://pmc.ncbi.nlm.nih.gov/articles/PMC12838794/ , https://openalex.org/W7119513289 , https://www.mdpi.com/2218-273X/16/1/119/pdf?version=1767955352
 # yaml-language-server: $schema=https://ypipe.com/schema/knowledgemodule/triples.schema.json
@@ -23,10 +22,6 @@ packSchemaTypes:
 - "MedicalGuideline"
 - "MedicalScholarlyArticle"
 prefixes:
-  atc: "http://www.whocc.no/atc_ddd_index/?code="
-  yago: "http://yago-knowledge.org/resource/"
-  dbr: "http://dbpedia.org/resource/"
-  rdf: "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
   yp: "https://ypipe.iunera.com/ns/"
   loinc: "https://loinc.org/"
   skos: "http://www.w3.org/2004/02/skos/core#"
@@ -39,6 +34,10 @@ prefixes:
   icd10: "http://hl7.org/fhir/sid/icd-10/"
   wd: "http://www.wikidata.org/entity/"
   mesh: "http://id.nlm.nih.gov/mesh/"
+  atc: "http://www.whocc.no/atc_ddd_index/?code="
+  yago: "http://yago-knowledge.org/resource/"
+  dbr: "http://dbpedia.org/resource/"
+  rdf: "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
 entities:
 - id: "urolithiasis"
   ontologyKind: "CLASS"
@@ -200,7 +199,7 @@ entities:
 - id: "infectious_urolithiasis"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "MedicalCondition"
+  - "InfectiousDisease"
   prefLabel: "Infectious Urolithiasis"
   altLabels:
   - "infection stones"
@@ -211,7 +210,7 @@ entities:
   definition: "Urinary stone disease driven by chronic bacterial urinary tract infection\
     \ with urease-producing organisms causing urine alkalinization and struvite or\
     \ apatite precipitation."
-  uplinksToCore: "schema:MedicalCondition"
+  uplinksToCore: "schema:InfectiousDisease"
   evidenceQuote: "Infectious urolithiasis refers to a form of urinary stone disease\
     \ in which chronic bacterial infection or colonization of the urinary tract plays\
     \ a significant role in its pathogenesis."
@@ -284,7 +283,7 @@ entities:
 - id: "chronic_kidney_disease"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "MedicalCondition"
+  - "InfectiousDisease"
   prefLabel: "Chronic Kidney Disease"
   altLabels:
   - "CKD"
@@ -294,7 +293,7 @@ entities:
   - "kidney_disease"
   definition: "Progressive and persistent loss of kidney function over time, heightened\
     \ in monogenic stone diseases and chronic infectious urolithiasis."
-  uplinksToCore: "schema:MedicalCondition"
+  uplinksToCore: "schema:InfectiousDisease"
   evidenceQuote: "Finally, the risk of chronic kidney disease (CKD) and end-stage\
     \ kidney disease (ESKD) is substantially increased in patients with monogenic\
     \ stone diseases such as primary hyperoxaluria, cystinuria, Dent disease, and\
@@ -681,6 +680,9 @@ entities:
   - "omim:602522"
   - "omim:613090"
   - "omim:300971"
+  - "sctid:707742001"
+  sameAs:
+  - "wd:Q790971"
 - id: "fhhnc"
   ontologyKind: "CLASS"
   schemaTypes:
@@ -734,6 +736,8 @@ entities:
   - "hyperoxaluria_subtype"
   - "hyperoxaluria_etiology"
   - "monogenic_nephrolithiasis"
+  codes:
+  - "icd10:E72.539"
 - id: "primary_hyperoxaluria_type_1"
   ontologyKind: "CLASS"
   schemaTypes:
@@ -761,6 +765,7 @@ entities:
   - "hyperoxaluria_subtype"
   codes:
   - "omim:259900"
+  - "icd10:E72.530"
 - id: "primary_hyperoxaluria_type_2"
   ontologyKind: "CLASS"
   schemaTypes:
@@ -839,6 +844,7 @@ entities:
   - "metabolic_etiology"
   codes:
   - "omim:220100"
+  - "icd10:E72.01"
 - id: "lesch_nyhan_syndrome"
   ontologyKind: "CLASS"
   schemaTypes:
@@ -862,6 +868,7 @@ entities:
   - "purine_metabolism_disorder"
   codes:
   - "omim:300322"
+  - "icd10:E79.1"
 - id: "glycogen_storage_disease_type_1"
   ontologyKind: "CLASS"
   schemaTypes:
@@ -976,6 +983,11 @@ entities:
   canonicalSymbol: "gene"
   entityClasses:
   - "genetic_locus"
+  codes:
+  - "mesh:D005796"
+  - "sctid:67271001"
+  sameAs:
+  - "wd:Q7187"
 - id: "cyp24a1"
   ontologyKind: "INDIVIDUAL"
   schemaTypes:
@@ -1760,14 +1772,14 @@ entities:
 - id: "diagnostic_modality"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "MedicalTest"
+  - "ImagingTest"
   prefLabel: "Diagnostic Modality"
   altLabels:
   - "diagnostic test"
   - "diagnostic procedure"
   definition: "Imaging, biochemical, or molecular procedure used to detect urinary\
     \ stones or determine their underlying etiology."
-  uplinksToCore: "schema:MedicalTest"
+  uplinksToCore: "schema:ImagingTest"
   evidenceQuote: "Any child with nephrolithiasis requires a careful metabolic evaluation,\
     \ including blood tests, urinalysis, and, in many cases, molecular diagnosis."
   canonicalSymbol: "diagnostic_modality"
@@ -1787,7 +1799,7 @@ entities:
   - "diagnostic_modality"
   definition: "Non-ionizing first-line imaging modality recommended for initial diagnosis\
     \ of pediatric urolithiasis and nephrocalcinosis."
-  uplinksToCore: "schema:MedicalTest"
+  uplinksToCore: "schema:ImagingTest"
   evidenceQuote: "In contrast to adults, where non-contrast CT is the preferred method\
     \ for diagnosing urolithiasis, ultrasound (US) is recommended as the initial diagnostic\
     \ tool in children due to its non-ionizing nature [115]."
@@ -1807,7 +1819,7 @@ entities:
   - "diagnostic_modality"
   definition: "Secondary diagnostic imaging modality recommended in children when\
     \ a stone is not visualized on ultrasound despite high clinical suspicion."
-  uplinksToCore: "schema:MedicalTest"
+  uplinksToCore: "schema:ImagingTest"
   evidenceQuote: "In cases where a calculus is not visible despite a high likelihood\
     \ of urolithiasis, it is advised to proceed with computed tomography (CT) without\
     \ contrast as a secondary diagnostic tool."
@@ -1828,7 +1840,7 @@ entities:
   - "diagnostic_modality"
   definition: "Radiation-free 3D imaging modality providing detailed anatomical visualization\
     \ for detecting urinary tract malformations and assessing renal function."
-  uplinksToCore: "schema:MedicalTest"
+  uplinksToCore: "schema:ImagingTest"
   evidenceQuote: "Additionally, MR urography allows assessment of renal function by\
     \ analyzing parenchymal uptake of the contrast agent and urinary excretion."
   canonicalSymbol: "mr_urography"
@@ -1907,7 +1919,7 @@ entities:
 - id: "allopurinol_test"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "MedicalTest"
+  - "BloodTest"
   prefLabel: "Allopurinol Test"
   altLabels:
   - "allopurinol loading test"
@@ -1916,7 +1928,7 @@ entities:
   - "diagnostic_modality"
   definition: "Pharmacological diagnostic test in which detection of blood oxypurinol\
     \ after allopurinol administration confirms type 1 xanthinuria."
-  uplinksToCore: "schema:MedicalTest"
+  uplinksToCore: "schema:BloodTest"
   evidenceQuote: "If a patient is given allopurinol (a xanthine oxidase inhibitor)\
     \ and oxypurinol is detected in their blood, it confirms Type 1 xanthinuria."
   canonicalSymbol: "allopurinol_test"
@@ -2521,7 +2533,7 @@ entities:
 - id: "radiopaque_calculus"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "MedicalEntity"
+  - "ImagingTest"
   prefLabel: "Radiopaque Calculus"
   altLabels:
   - "radiopaque stone"
@@ -2544,7 +2556,7 @@ entities:
 - id: "radiolucent_calculus"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "MedicalEntity"
+  - "ImagingTest"
   prefLabel: "Radiolucent Calculus"
   altLabels:
   - "radiolucent stone"
@@ -2824,7 +2836,7 @@ entities:
   - "radiographic imaging"
   definition: "Medical imaging method used to detect urinary tract calculi, nephrocalcinosis,\
     \ or urinary tract malformations."
-  uplinksToCore: "schema:MedicalProcedure"
+  uplinksToCore: "schema:DiagnosticProcedure"
   evidenceQuote: "8.2. Diagnostic Imaging."
   canonicalSymbol: "diagnostic_imaging_modality"
   entityClasses:
