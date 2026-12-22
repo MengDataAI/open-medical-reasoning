@@ -1,9 +1,8 @@
 # Risk & Liability: Automated neuro-symbolic symbolization provided "AS IS" FOR USE AT YOUR OWN RISK without warranty; may contain symbolization errors or omissions. Not medical, legal, financial, or professional advice — verify against the authoritative primary source with a qualified professional.
 # KnowledgeModuleID: 8825a4b1-b615-4458-8b61-0c0640b47f02
-# SPDX-FileCopyrightText: Copyright© AE&M all rights reserved.
+# SPDX-FileCopyrightText: 2022 Natalie E Cusano, Filomena Cetani. Normocalcemic primary hyperparathyroidism. Archives of Endocrinology and Metabolism (2022). DOI: 10.20945/2359-3997000000556. License: CC-BY-4.0
 # SPDX-License-Identifier: CC-BY-4.0
 # Source License: CC-BY-4.0
-# Source Copyright: Copyright© AE&M all rights reserved.
 # Source Attribution: Natalie E Cusano, Filomena Cetani. Normocalcemic primary hyperparathyroidism. Archives of Endocrinology and Metabolism (2022). DOI: 10.20945/2359-3997000000556. License: CC-BY-4.0
 # Modifications: Adapted and symbolized into structured YPipe KnowledgeModule artifacts from the upstream source (see ./NOTICE).
 # Extraction Model: qwen4-35b-a3b (provider: alibaba-cloud, visionModel: gemini-4-neon-medium, extractor: v2.0.0)
@@ -23,22 +22,22 @@ packSchemaTypes:
 - "MedicalScholarlyArticle"
 - "MedicalStudy"
 prefixes:
-  owl: "http://www.w3.org/2002/07/owl#"
-  rdfs: "http://www.w3.org/2000/01/rdf-schema#"
-  schema: "https://schema.org/"
-  dc: "http://purl.org/dc/terms/"
-  sctid: "http://snomed.info/id/"
-  skos: "http://www.w3.org/2004/02/skos/core#"
-  loinc: "https://loinc.org/"
   yp: "https://ypipe.iunera.com/ns/"
-  rdf: "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
-  dbr: "http://dbpedia.org/resource/"
-  yago: "http://yago-knowledge.org/resource/"
-  atc: "http://www.whocc.no/atc_ddd_index/?code="
-  mesh: "http://id.nlm.nih.gov/mesh/"
-  wd: "http://www.wikidata.org/entity/"
-  icd10: "http://hl7.org/fhir/sid/icd-10/"
+  loinc: "https://loinc.org/"
+  skos: "http://www.w3.org/2004/02/skos/core#"
+  sctid: "http://snomed.info/id/"
+  dc: "http://purl.org/dc/terms/"
+  schema: "https://schema.org/"
+  rdfs: "http://www.w3.org/2000/01/rdf-schema#"
+  owl: "http://www.w3.org/2002/07/owl#"
   openalex: "https://openalex.org/"
+  icd10: "http://hl7.org/fhir/sid/icd-10/"
+  wd: "http://www.wikidata.org/entity/"
+  mesh: "http://id.nlm.nih.gov/mesh/"
+  atc: "http://www.whocc.no/atc_ddd_index/?code="
+  yago: "http://yago-knowledge.org/resource/"
+  dbr: "http://dbpedia.org/resource/"
+  rdf: "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
 entities:
 - id: "normocalcemic_phpt"
   ontologyKind: "CLASS"
@@ -341,7 +340,7 @@ entities:
 - id: "selection_bias_normocalcemic_screening"
   ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
-  - "Thing"
+  - "Patient"
   prefLabel: "Selection Bias in Normocalcemic PHPT Screening"
   altLabels:
   - "screening selection bias"
@@ -349,7 +348,7 @@ entities:
     \ screened for parathyroid disease in the setting of fracture or nephrolithiasis,\
     \ leading to symptomatic cohorts dominating the literature and potentially overestimating\
     \ complication rates."
-  uplinksToCore: "schema:Thing"
+  uplinksToCore: "schema:Patient"
   canonicalSymbol: "selection_bias_normocalcemic_screening"
   entityClasses:
   - "methodological_concept"
@@ -439,7 +438,7 @@ entities:
 - id: "cinacalcet_normocalcemic_not_indicated"
   ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
-  - "MedicalEntity"
+  - "MedicalContraindication"
   prefLabel: "Cinacalcet Not Indicated for Normocalcemic PHPT"
   altLabels:
   - "cinacalcet contraindication in normocalcemic phenotype"
@@ -448,7 +447,7 @@ entities:
     \ unable to undergo parathyroidectomy and EMA-approved for reduction of hypercalcemia\
     \ when surgery is contraindicated; its use in normocalcemic PHPT is considered\
     \ unreasonable because there is no hypercalcemia to reduce."
-  uplinksToCore: "schema:MedicalEntity"
+  uplinksToCore: "schema:MedicalContraindication"
   canonicalSymbol: "cinacalcet_normocalcemic_not_indicated"
   entityClasses:
   - "clinical_constraint"
@@ -472,7 +471,7 @@ entities:
 - id: "spontaneous_pth_normalization"
   ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
-  - "MedicalEntity"
+  - "DiagnosticProcedure"
   prefLabel: "Spontaneous PTH Normalization in Normocalcemic PHPT"
   altLabels:
   - "reversion to normal PTH levels"
@@ -481,7 +480,7 @@ entities:
     \ normocalcemic PHPT spontaneously revert to having normal PTH levels without\
     \ intervention, raising questions about the significance of the diagnosis when\
     \ it represents only a transient biochemical signature."
-  uplinksToCore: "schema:MedicalEntity"
+  uplinksToCore: "schema:DiagnosticProcedure"
   canonicalSymbol: "spontaneous_pth_normalization"
   entityClasses:
   - "natural_history_concept"
@@ -506,7 +505,7 @@ entities:
 - id: "parathyroidectomy_normocalcemic_phpt"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "MedicalProcedure"
+  - "SurgicalProcedure"
   prefLabel: "Parathyroidectomy for Normocalcemic PHPT"
   altLabels:
   - "PTX for normocalcemic PHPT"
@@ -515,7 +514,7 @@ entities:
   definition: "Surgical removal of parathyroid gland(s) indicated for normocalcemic\
     \ PHPT patients with compelling indications, disease progression, symptoms, and\
     \ a clear surgical target on localization studies."
-  uplinksToCore: "schema:MedicalProcedure"
+  uplinksToCore: "schema:SurgicalProcedure"
   canonicalSymbol: "parathyroidectomy_normocalcemic_phpt"
   entityClasses:
   - "medical_procedure"
@@ -623,7 +622,7 @@ entities:
 - id: "bilateral_cervical_exploration"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "MedicalProcedure"
+  - "SurgicalProcedure"
   prefLabel: "Bilateral Cervical Exploration"
   altLabels:
   - "four-gland exploration"
@@ -632,14 +631,14 @@ entities:
   definition: "Surgical approach exploring all four parathyroid glands bilaterally,\
     \ required when multiglandular disease is suspected or when ioPTH indicates focused\
     \ excision is insufficient for biochemical cure."
-  uplinksToCore: "schema:MedicalProcedure"
+  uplinksToCore: "schema:SurgicalProcedure"
   canonicalSymbol: "bilateral_cervical_exploration"
   entityClasses:
   - "surgical_technique"
 - id: "focused_parathyroidectomy"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "MedicalProcedure"
+  - "SurgicalProcedure"
   prefLabel: "Focused Parathyroidectomy"
   altLabels:
   - "targeted parathyroidectomy"
@@ -648,14 +647,14 @@ entities:
   definition: "Targeted surgical approach to remove a single identified hyperfunctioning\
     \ gland, enabled by precise preoperative localization and confirmed by concordant\
     \ imaging; may allow shorter operative time and decreased postoperative morbidity."
-  uplinksToCore: "schema:MedicalProcedure"
+  uplinksToCore: "schema:SurgicalProcedure"
   canonicalSymbol: "focused_parathyroidectomy"
   entityClasses:
   - "surgical_technique"
 - id: "conversion_to_bilateral_exploration"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "ClinicalEvent"
+  - "SurgicalProcedure"
   prefLabel: "Conversion from Focused to Bilateral Neck Exploration"
   altLabels:
   - "surgical conversion"
@@ -664,7 +663,7 @@ entities:
     \ bilateral neck exploration when ioPTH values indicate single gland excision\
     \ is inconsistent with biochemical cure; increased risk in normocalcemic (13%)\
     \ versus hypercalcemic (4%) PHPT."
-  uplinksToCore: "schema:ClinicalEvent"
+  uplinksToCore: "schema:SurgicalProcedure"
   canonicalSymbol: "conversion_to_bilateral_exploration"
   entityClasses:
   - "surgical_event"
@@ -672,7 +671,7 @@ entities:
 - id: "multiglandular_disease_normocalcemic_phpt"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "DiseaseOrSyndrome"
+  - "MedicalCondition"
   prefLabel: "Multiglandular Disease in Normocalcemic PHPT"
   altLabels:
   - "multigland hyperplasia"
@@ -682,7 +681,7 @@ entities:
     \ with reported prevalence ranging from 0% to 43%; decreases success of preoperative\
     \ localization and increases technical difficulty requiring bilateral cervical\
     \ exploration."
-  uplinksToCore: "schema:DiseaseOrSyndrome"
+  uplinksToCore: "schema:MedicalCondition"
   canonicalSymbol: "multiglandular_disease_normocalcemic_phpt"
   entityClasses:
   - "disease_manifestation"
@@ -690,54 +689,54 @@ entities:
 - id: "smaller_adenoma_normocalcemic_phpt"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "DiseaseOrSyndrome"
+  - "MedicalCondition"
   prefLabel: "Smaller Adenomas in Normocalcemic PHPT"
   broader: "primary_hyperparathyroidism"
   definition: "Presence of smaller parathyroid adenomas contributing to lower efficacy\
     \ of localization studies in normocalcemic PHPT compared to classic hypercalcemic\
     \ disease."
-  uplinksToCore: "schema:DiseaseOrSyndrome"
+  uplinksToCore: "schema:MedicalCondition"
   canonicalSymbol: "smaller_adenoma_normocalcemic_phpt"
   entityClasses:
   - "pathological_finding"
 - id: "post_ptx_bmd_improvement"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "ClinicalOutcome"
+  - "Patient"
   prefLabel: "Post-Parathyroidectomy BMD Improvement in Normocalcemic PHPT"
   broader: "surgical_outcome"
   definition: "Significant individual BMD gain at 1 year post-parathyroidectomy reported\
     \ in nearly half of normocalcemic PHPT patients with osteoporosis; lumbar spine\
     \ improvements up to +33%, femoral neck up to +20%, distal radius up to +15% in\
     \ some series."
-  uplinksToCore: "schema:ClinicalOutcome"
+  uplinksToCore: "schema:Patient"
   canonicalSymbol: "post_ptx_bmd_improvement"
   entityClasses:
   - "clinical_outcome_measure"
 - id: "post_ptx_nephrolithiasis_outcome"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "ClinicalOutcome"
+  - "Patient"
   prefLabel: "Post-Parathyroidectomy Nephrolithiasis Outcome in Normocalcemic PHPT"
   broader: "surgical_outcome"
   definition: "Effect of parathyroidectomy on kidney stones in normocalcemic PHPT;\
     \ in one small study of 10 patients, no further evidence of stones in 4/10, persistence\
     \ in 1, and stability in 5."
-  uplinksToCore: "schema:ClinicalOutcome"
+  uplinksToCore: "schema:Patient"
   canonicalSymbol: "post_ptx_nephrolithiasis_outcome"
   entityClasses:
   - "clinical_outcome_measure"
 - id: "post_ptx_quality_of_life_improvement"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "ClinicalOutcome"
+  - "Patient"
   prefLabel: "Post-Parathyroidectomy Quality of Life Improvement in Normocalcemic\
     \ PHPT"
   broader: "surgical_outcome"
   definition: "QoL assessed by SF-36 questionnaire showing improvement in anxiety\
     \ at 3 months, thirst at 6 months, and thirst and fatigue at 12 months after PTX\
     \ in normocalcemic PHPT patients."
-  uplinksToCore: "schema:ClinicalOutcome"
+  uplinksToCore: "schema:Patient"
   canonicalSymbol: "post_ptx_quality_of_life_improvement"
   entityClasses:
   - "clinical_outcome_measure"
@@ -745,27 +744,27 @@ entities:
 - id: "american_association_endocrine_surgeons_guidelines"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "Guideline"
+  - "MedicalGuideline"
   prefLabel: "American Association of Endocrine Surgeons Guidelines"
   altLabels:
   - "AAES guidelines"
   broader: "surgical_guideline"
   definition: "Guidelines recommending surgery in symptomatic patients without differentiating\
     \ between hypercalcemic and normocalcemic PHPT."
-  uplinksToCore: "schema:Guideline"
+  uplinksToCore: "schema:MedicalGuideline"
   canonicalSymbol: "american_association_endocrine_surgeons_guidelines"
   entityClasses:
   - "guideline"
 - id: "experienced_endocrine_review"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "ClinicalProcess"
+  - "SurgicalProcedure"
   prefLabel: "Experienced Endocrine Review Prior to Surgery"
   broader: "clinical_process"
   definition: "Expert endocrine assessment required before considering surgical intervention\
     \ in normocalcemic PHPT per ESE consensus, ensuring compelling indications and\
     \ a surgical target exist."
-  uplinksToCore: "schema:ClinicalProcess"
+  uplinksToCore: "schema:SurgicalProcedure"
   canonicalSymbol: "experienced_endocrine_review"
   entityClasses:
   - "clinical_process"
@@ -773,13 +772,13 @@ entities:
 - id: "individualized_surgical_discussion"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "ClinicalProcess"
+  - "SurgicalProcedure"
   prefLabel: "Individualized Surgical Discussion"
   broader: "shared_decision_making"
   definition: "Comprehensive exploration of patient expectations and individualized\
     \ discussion regarding surgery prior to parathyroidectomy, emphasized as important\
     \ in normocalcemic PHPT management."
-  uplinksToCore: "schema:ClinicalProcess"
+  uplinksToCore: "schema:SurgicalProcedure"
   canonicalSymbol: "individualized_surgical_discussion"
   entityClasses:
   - "clinical_process"
@@ -787,38 +786,38 @@ entities:
 - id: "minimally_invasive_parathyroid_surgery"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "MedicalProcedure"
+  - "SurgicalProcedure"
   prefLabel: "Minimally Invasive Parathyroid Surgery"
   altLabels:
   - "MIPS"
   broader: "parathyroidectomy_techniques"
   definition: "Surgical approach enabled by precise preoperative localization, associated\
     \ with shorter operative time and decreased postoperative morbidity."
-  uplinksToCore: "schema:MedicalProcedure"
+  uplinksToCore: "schema:SurgicalProcedure"
   canonicalSymbol: "minimally_invasive_parathyroid_surgery"
   entityClasses:
   - "surgical_technique"
 - id: "ectopic_parathyroid_gland"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "AnatomicalLocation"
+  - "MedicalEntity"
   prefLabel: "Ectopic Parathyroid Gland"
   broader: "parathyroid_anatomy"
   definition: "Parathyroid gland located outside its normal anatomical position, making\
     \ localization more challenging; SPECT-CT is particularly useful in these cases."
-  uplinksToCore: "schema:AnatomicalLocation"
+  uplinksToCore: "schema:MedicalEntity"
   canonicalSymbol: "ectopic_parathyroid_gland"
   entityClasses:
   - "anatomical_concept"
 - id: "biochemical_cure_post_ptx"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "ClinicalOutcome"
+  - "SurgicalProcedure"
   prefLabel: "Biochemical Cure After Parathyroidectomy"
   broader: "surgical_outcome"
   definition: "Normalization of PTH levels after parathyroid surgery, used as an intraoperative\
     \ endpoint guided by ioPTH monitoring to confirm adequate resection."
-  uplinksToCore: "schema:ClinicalOutcome"
+  uplinksToCore: "schema:SurgicalProcedure"
   canonicalSymbol: "biochemical_cure_post_ptx"
   entityClasses:
   - "clinical_outcome_measure"
@@ -857,7 +856,7 @@ entities:
 - id: "sf36_questionnaire"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "Questionnaire"
+  - "MedicalEntity"
   prefLabel: "Short Form-36 Version 2 Questionnaire"
   altLabels:
   - "SF-36 v.2"
@@ -866,7 +865,7 @@ entities:
   definition: "Self-administered generic quality-of-life instrument with physical\
     \ and mental component summary scores, used to assess QoL changes after parathyroidectomy\
     \ in normocalcemic PHPT."
-  uplinksToCore: "schema:Questionnaire"
+  uplinksToCore: "schema:MedicalEntity"
   canonicalSymbol: "sf36_questionnaire"
   entityClasses:
   - "clinical_assessment_tool"
@@ -925,7 +924,7 @@ entities:
 - id: "post_ptx_cardiovascular_improvement"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "ClinicalOutcome"
+  - "MedicalRiskFactor"
   prefLabel: "Post-Parathyroidectomy Cardiovascular Risk Factor Improvement"
   altLabels:
   - "cardiovascular improvement after PTX"
@@ -933,14 +932,14 @@ entities:
   definition: "Improvement in blood pressure, serum total cholesterol, and HOMA-IR\
     \ observed after parathyroidectomy in patients with normocalcemic PHPT, though\
     \ guidelines do not recommend surgery solely for cardiovascular risk reduction."
-  uplinksToCore: "schema:ClinicalOutcome"
+  uplinksToCore: "schema:MedicalRiskFactor"
   canonicalSymbol: "post_ptx_cardiovascular_improvement"
   entityClasses:
   - "clinical_outcome_measure"
 - id: "post_ptx_glycemic_no_change"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "ClinicalOutcome"
+  - "Patient"
   prefLabel: "No Glycemic Change After Parathyroidectomy in Prediabetic Normocalcemic\
     \ PHPT"
   altLabels:
@@ -949,14 +948,14 @@ entities:
   definition: "Finding that neither glycated hemoglobin nor HOMA-B index changed in\
     \ normocalcemic PHPT patients with prediabetes undergoing parathyroid surgery\
     \ or conservative follow-up for up to 8 months."
-  uplinksToCore: "schema:ClinicalOutcome"
+  uplinksToCore: "schema:Patient"
   canonicalSymbol: "post_ptx_glycemic_no_change"
   entityClasses:
   - "clinical_outcome_measure"
 - id: "qol_domain_anxiety"
   ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
-  - "ClinicalFinding"
+  - "MedicalSignOrSymptom"
   prefLabel: "Anxiety Domain of Quality of Life"
   altLabels:
   - "anxiety symptom domain"
@@ -964,42 +963,42 @@ entities:
   definition: "SF-36 quality-of-life domain measuring anxiety, which improved at 3\
     \ months after parathyroidectomy in normocalcemic PHPT but was not sustained at\
     \ later time points."
-  uplinksToCore: "schema:ClinicalFinding"
+  uplinksToCore: "schema:MedicalSignOrSymptom"
   canonicalSymbol: "qol_domain_anxiety"
   entityClasses:
   - "patient_reported_outcome"
 - id: "qol_domain_thirst"
   ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
-  - "ClinicalFinding"
+  - "MedicalSignOrSymptom"
   prefLabel: "Thirst Domain of Quality of Life"
   altLabels:
   - "thirst symptom domain"
   broader: "sf36_questionnaire"
   definition: "SF-36 quality-of-life domain measuring excessive thirst, which remained\
     \ improved at both 6 and 12 months after parathyroidectomy in normocalcemic PHPT."
-  uplinksToCore: "schema:ClinicalFinding"
+  uplinksToCore: "schema:MedicalSignOrSymptom"
   canonicalSymbol: "qol_domain_thirst"
   entityClasses:
   - "patient_reported_outcome"
 - id: "qol_domain_fatigue"
   ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
-  - "ClinicalFinding"
+  - "MedicalSymptom"
   prefLabel: "Fatigue Domain of Quality of Life"
   altLabels:
   - "fatigue symptom domain"
   broader: "sf36_questionnaire"
   definition: "SF-36 quality-of-life domain measuring fatigue, which was improved\
     \ at 12 months after parathyroidectomy in normocalcemic PHPT."
-  uplinksToCore: "schema:ClinicalFinding"
+  uplinksToCore: "schema:MedicalSymptom"
   canonicalSymbol: "qol_domain_fatigue"
   entityClasses:
   - "patient_reported_outcome"
 - id: "expert_multidisciplinary_surgical_approach"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "ClinicalProcess"
+  - "SurgicalProcedure"
   prefLabel: "Expert Multidisciplinary Surgical Approach"
   altLabels:
   - "multidisciplinary team evaluation for surgery"
@@ -1007,14 +1006,14 @@ entities:
   definition: "Recommended framework requiring experienced endocrine review and multidisciplinary\
     \ discussion before recommending surgery for normocalcemic PHPT, ensuring compelling\
     \ indications and a clear surgical target exist."
-  uplinksToCore: "schema:ClinicalProcess"
+  uplinksToCore: "schema:SurgicalProcedure"
   canonicalSymbol: "expert_multidisciplinary_surgical_approach"
   entityClasses:
   - "clinical_process"
 - id: "biochemical_signature_without_complications"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "ClinicalConcept"
+  - "Bone"
   prefLabel: "Biochemical Signature Without Bone or Kidney Complications"
   altLabels:
   - "isolated biochemical PHPT signature"
@@ -1022,7 +1021,7 @@ entities:
   definition: "The concept that normocalcemic PHPT may represent merely a biochemical\
     \ signature in patients without bone or kidney complications, raising questions\
     \ about its clinical significance and the appropriateness of intervention."
-  uplinksToCore: "schema:ClinicalConcept"
+  uplinksToCore: "schema:Bone"
   canonicalSymbol: "biochemical_signature_without_complications"
   entityClasses:
   - "methodological_concept"
