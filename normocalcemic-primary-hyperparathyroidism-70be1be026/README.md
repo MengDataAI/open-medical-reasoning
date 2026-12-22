@@ -16,7 +16,7 @@ This repository directory contains the machine-verifiable **neuro-symbolic AI** 
 > [!NOTE]
 > **AI-Generated Content Notice:** All KnowledgeModules, symbolic rules, formulas, ontology triples, summaries, and documentation in this repository are **AI-generated** via automated symbolization of published medical studies and clinical guidelines. Always verify outputs against the authoritative primary publication.
 
-**KnowledgeModuleID:** `8825a4b1-b615-4458-8b61-0c0640b47f02` · **Slug:** `normocalcemic-primary-hyperparathyroidism-70be1be026` · **Domain:** `medicine` · **Document Type:** `research_article` · **PMID:** [36382756](https://pubmed.ncbi.nlm.nih.gov/36382756/) · **DOI:** [10.20945/2359-3997000000556](https://doi.org/10.20945/2359-3997000000556) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `draft` · **Extracted:** `2026-12-17T01:46:13.279499358Z` (v2.0.0)
+**KnowledgeModuleID:** `8825a4b1-b615-4458-8b61-0c0640b47f02` · **Slug:** `normocalcemic-primary-hyperparathyroidism-70be1be026` · **Domain:** `medicine` · **Document Type:** `research_article` · **PMID:** [36382756](https://pubmed.ncbi.nlm.nih.gov/36382756/) · **DOI:** [10.20945/2359-3997000000556](https://doi.org/10.20945/2359-3997000000556) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `auto_reviewed` · **Extracted:** `2026-12-17T01:46:13.279499358Z` (v2.0.0)
 
 - **Classification Areas:** `endocrinology/hyperparathyroidism`
 - **Keywords:** `normocalcemic primary hyperparathyroidism` · `PTH` · `serum calcium` · `ionized calcium` · `vitamin D deficiency` · `parathyroidectomy` · `bisphosphonate` · `cinacalcet` · `localization imaging` · `multiglandular disease` · `secondary hyperparathyroidism exclusion` · `bone mineral density`
@@ -36,7 +36,7 @@ This neuro-symbolic AI study and its underlying knowledge module are indexed on 
 
 ### Verification Summary
 
-- **Verification Gate:** **VERIFIED** (`33/33` simulation tests passed · `1053` ontology triples · `67` symbolic rules)
+- **Verification Gate:** **VERIFIED** (`33/33` simulation tests passed · `1054` ontology triples · `67` symbolic rules)
 
 ## Neuro-Symbolic AI Execution in YPipe
 
@@ -53,7 +53,8 @@ Attach this module to a YPipe `YAgent` or `SmartPipes` workflow manifest:
 ```yaml
 spec:
   knowledgeModules:
-    - normocalcemic-primary-hyperparathyroidism-70be1be026/normocalcemic-primary-hyperparathyroidism-70be1be026.knowledgemodule.ypipe
+    - uri: "./normocalcemic-primary-hyperparathyroidism-70be1be026/normocalcemic-primary-hyperparathyroidism-70be1be026.knowledgemodule.ypipe"
+      version: "latest"
 ```
 
 Download **[YPipe Free (macOS, Windows, Linux)](https://ypipe.com/download)** or connect your AI assistant via the **[YPipe MCP Server](https://ypipe.com/mcp/)** (`https://ypipe.com/mcp` → local `http://127.0.0.1:12000/mcp`).
@@ -111,7 +112,7 @@ Evaluate patient with pth level 105 pg/mL, serum calcium total 9.5 mg/dL, serum 
 | **Normocalcemic PHPT Transitioned to Hypercalcemic Disease** (`normocalcemic_phpt_transitioned_hypercalcemic`) | `complication` | Patient with previously confirmed normocalcemic PHPT now demonstrating elevated serum calcium on repeat measurement during longitudinal follow-up. Approximately 19% of patients experience this transition. | `current_serum_calcium_total`, `months_since_diagnosis`, `current_pth_level` | — |
 | **Progressive Normocalcemic PHPT** (`normocalcemic_phpt_progressive_disease`) | `complication` | Evidence of disease progression in normocalcemic PHPT including any combination of: new hypercalcemia, new hypercalciuria, kidney stone development, and/or fracture. | `months_since_diagnosis`, `current_serum_calcium_total`, `nephrolithiasis_present`, `fracture_history` | — |
 | **Normocalcemic PHPT Surgical Candidate** (`normocalcemic_phpt_surgical_candidate`) | `target_state` | Diagnosis clearly established with long-standing elevated PTH values, symptoms (fractures, kidney stones), disease progression (worsening BMD), and a clear target on localization studies, following expert endocrine review. | `pth_level`, `serum_calcium_total`, `serum_calcium_ionized`, `symptomatic_status`, `disease_progression_evidence`, `imaging_localization`, `lowest_bmd_t_score`, `fracture_history`, `nephrolithiasis_present` | — |
-| **Prediabetes** (`prediabetes`) | `complication` | Clinical state of elevated glycated hemoglobin (HbA1c 5.7–6.4%) or impaired fasting glucose, relevant as a comorbidity in normocalcemic PHPT where parathyroidectomy was shown not to improve HbA1c or HOMA-B levels. | `prediabetes_status` | `icd10:R73.03` |
+| **Prediabetes** (`prediabetes`) | `complication` | Clinical state of elevated glycated hemoglobin (HbA1c 5.7–6.4%) or impaired fasting glucose, relevant as a comorbidity in normocalcemic PHPT where parathyroidectomy was shown not to improve HbA1c or HOMA-B levels. | `prediabetes_status` | `icd10:R73.03`, `sctid:714628002` |
 
 ## Parameters, Ranges & Deterministic Formulas
 
@@ -412,7 +413,7 @@ Evaluate patient with pth level 105 pg/mL, serum calcium total 9.5 mg/dL, serum 
 - **Legal & Provenance Files:** [Module `./LICENSE`](./LICENSE) · [Module `./NOTICE`](./NOTICE) · [Module `./normocalcemic-primary-hyperparathyroidism-70be1be026.provenance.ypipe`](./normocalcemic-primary-hyperparathyroidism-70be1be026.provenance.ypipe)
 - **No Endorsement:** Attribution is provided solely to credit the original source(s). No endorsement of [YPipe](https://ypipe.com) or this derived KnowledgeModule by the original authors, medical societies, standards bodies, or publishers is implied.
 - **Domain Disclaimer:** USE AT YOUR OWN RISK — NOT MEDICAL ADVICE: Automated neuro-symbolic clinical symbolization provided "AS IS" without warranty of any kind; may contain extraction, formula, or threshold errors. Never use for patient diagnosis or treatment without independent verification against the primary clinical guideline by a qualified, licensed clinician.
-- **Governance & Review Status:** `draft`
+- **Governance & Review Status:** `auto_reviewed`
 - **Automated Extraction Provenance:** YPipe KnowledgeModule Extractor `v2.0.0` — model `qwen4-35b-a3b` (provider: `alibaba-cloud`)
 
 ### Acquisition Sources
