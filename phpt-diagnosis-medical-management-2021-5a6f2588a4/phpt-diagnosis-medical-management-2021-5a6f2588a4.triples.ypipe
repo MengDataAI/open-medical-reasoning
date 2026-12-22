@@ -1,9 +1,8 @@
 # Risk & Liability: Automated neuro-symbolic symbolization provided "AS IS" FOR USE AT YOUR OWN RISK without warranty; may contain symbolization errors or omissions. Not medical, legal, financial, or professional advice — verify against the authoritative primary source with a qualified professional.
 # KnowledgeModuleID: 58a8a3a5-f209-4659-abdd-bbe78ee8d55a
-# SPDX-FileCopyrightText: © 2021 by the authors.
+# SPDX-FileCopyrightText: 2021 Karel Dandurand, Dalal S Ali, Aliya A Khan. Primary Hyperparathyroidism: A Narrative Review of Diagnosis and Medical Management. Journal of Clinical Medicine (2021). DOI: 10.3390/jcm10081604. License: CC-BY-4.0
 # SPDX-License-Identifier: CC-BY-4.0
 # Source License: CC-BY-4.0
-# Source Copyright: © 2021 by the authors.
 # Source Attribution: Karel Dandurand, Dalal S Ali, Aliya A Khan. Primary Hyperparathyroidism: A Narrative Review of Diagnosis and Medical Management. Journal of Clinical Medicine (2021). DOI: 10.3390/jcm10081604. License: CC-BY-4.0
 # Modifications: Adapted and symbolized into structured YPipe KnowledgeModule artifacts from the upstream source (see ./NOTICE).
 # Extraction Model: qwen4-35b-a3b (provider: alibaba-cloud, visionModel: gemini-4-neon-medium, extractor: v2.0.0)
@@ -23,6 +22,7 @@ packSchemaTypes:
 - "MedicalScholarlyArticle"
 - "MedicalStudy"
 prefixes:
+  yp: "https://ypipe.iunera.com/ns/"
   loinc: "https://loinc.org/"
   skos: "http://www.w3.org/2004/02/skos/core#"
   sctid: "http://snomed.info/id/"
@@ -38,12 +38,10 @@ prefixes:
   yago: "http://yago-knowledge.org/resource/"
   dbr: "http://dbpedia.org/resource/"
   rdf: "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
-  yp: "https://ypipe.iunera.com/ns/"
 entities:
 - id: "primary_hyperparathyroidism"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "Disease"
   - "MedicalCondition"
   prefLabel: "Primary Hyperparathyroidism"
   altLabels:
@@ -52,7 +50,7 @@ entities:
   broader: "hyperparathyroidism"
   subclassOf:
   - "hyperparathyroidism"
-  uplinksToCore: "schema:Disease"
+  uplinksToCore: "schema:MedicalCondition"
   canonicalSymbol: "primary_hyperparathyroidism"
   entityClasses:
   - "disease"
@@ -66,12 +64,11 @@ entities:
 - id: "hyperparathyroidism"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "Disease"
   - "MedicalCondition"
   prefLabel: "Hyperparathyroidism"
   altLabels:
   - "parathyroid excess"
-  uplinksToCore: "schema:Disease"
+  uplinksToCore: "schema:MedicalCondition"
   canonicalSymbol: "hyperparathyroidism"
   entityClasses:
   - "disease"
@@ -85,14 +82,13 @@ entities:
 - id: "familial_hypocalciuric_hypercalcemia"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "Disease"
-  - "GeneticDisorder"
   - "MedicalCondition"
+  - "MedicalEntity"
   prefLabel: "Familial Hypocalciuric Hypercalcemia"
   altLabels:
   - "FHH"
   broader: "hypocalciuric_hypercalcemia"
-  uplinksToCore: "schema:Disease"
+  uplinksToCore: "schema:MedicalCondition"
   canonicalSymbol: "familial_hypocalciuric_hypercalcemia"
   entityClasses:
   - "disease"
@@ -102,15 +98,15 @@ entities:
 - id: "fhh1"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "Disease"
-  - "GeneticSubtype"
+  - "MedicalCondition"
+  - "MedicalProcedureType"
   prefLabel: "FHH Type 1"
   altLabels:
   - "FHH1"
   broader: "familial_hypocalciuric_hypercalcemia"
   subclassOf:
   - "familial_hypocalciuric_hypercalcemia"
-  uplinksToCore: "schema:Disease"
+  uplinksToCore: "schema:MedicalCondition"
   canonicalSymbol: "fhh1"
   entityClasses:
   - "disease_subtype"
@@ -121,15 +117,15 @@ entities:
 - id: "fhh2"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "Disease"
-  - "GeneticSubtype"
+  - "MedicalCondition"
+  - "MedicalProcedureType"
   prefLabel: "FHH Type 2"
   altLabels:
   - "FHH2"
   broader: "familial_hypocalciuric_hypercalcemia"
   subclassOf:
   - "familial_hypocalciuric_hypercalcemia"
-  uplinksToCore: "schema:Disease"
+  uplinksToCore: "schema:MedicalCondition"
   canonicalSymbol: "fhh2"
   entityClasses:
   - "disease_subtype"
@@ -140,15 +136,15 @@ entities:
 - id: "fhh3"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "Disease"
-  - "GeneticSubtype"
+  - "MedicalCondition"
+  - "MedicalProcedureType"
   prefLabel: "FHH Type 3"
   altLabels:
   - "FHH3"
   broader: "familial_hypocalciuric_hypercalcemia"
   subclassOf:
   - "familial_hypocalciuric_hypercalcemia"
-  uplinksToCore: "schema:Disease"
+  uplinksToCore: "schema:MedicalCondition"
   canonicalSymbol: "fhh3"
   entityClasses:
   - "disease_subtype"
@@ -196,7 +192,6 @@ entities:
   schemaTypes:
   - "TherapeuticProcedure"
   - "SurgicalProcedure"
-  - "MedicalProcedure"
   prefLabel: "Parathyroidectomy"
   altLabels:
   - "PTX"
@@ -209,13 +204,14 @@ entities:
   - "surgery"
   codes:
   - "sctid:53304009"
+  - "mesh:D016105"
   sameAs:
   - "wd:Q7136153"
 - id: "calcium_sensing_receptor"
   ontologyKind: "INDIVIDUAL"
   schemaTypes:
   - "Protein"
-  - "GeneProduct"
+  - "Gene"
   prefLabel: "Calcium-Sensing Receptor"
   altLabels:
   - "CaSR"
@@ -233,8 +229,7 @@ entities:
   ontologyKind: "INDIVIDUAL"
   schemaTypes:
   - "Protein"
-  - "Hormone"
-  - "Biomarker"
+  - "MedicalEntity"
   - "QuantitativeValue"
   prefLabel: "Parathyroid Hormone"
   altLabels:
@@ -255,7 +250,7 @@ entities:
   ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
   - "QuantitativeValue"
-  - "Biomarker"
+  - "MedicalEntity"
   prefLabel: "Serum Calcium"
   altLabels:
   - "total calcium"
@@ -274,9 +269,8 @@ entities:
 - id: "nephrolithiasis"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "Disease"
-  - "ClinicalFinding"
   - "MedicalCondition"
+  - "MedicalEntity"
   prefLabel: "Nephrolithiasis"
   altLabels:
   - "kidney stones"
@@ -285,7 +279,7 @@ entities:
   - "renal_calculi"
   - "renal_stones"
   broader: "renal_disorder"
-  uplinksToCore: "schema:Disease"
+  uplinksToCore: "schema:MedicalCondition"
   canonicalSymbol: "nephrolithiasis"
   entityClasses:
   - "disease"
@@ -300,15 +294,14 @@ entities:
 - id: "nephrocalcinosis"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "Disease"
-  - "ClinicalFinding"
   - "MedicalCondition"
+  - "MedicalEntity"
   prefLabel: "Nephrocalcinosis"
   altLabels:
   - "renal calcification"
   - "renal_parenchymal_calcification"
   broader: "renal_disorder"
-  uplinksToCore: "schema:Disease"
+  uplinksToCore: "schema:MedicalCondition"
   canonicalSymbol: "nephrocalcinosis"
   entityClasses:
   - "disease"
@@ -323,12 +316,10 @@ entities:
 - id: "osteoporosis"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "Disease"
-  - "ClinicalCondition"
   - "MedicalCondition"
   prefLabel: "Osteoporosis"
   broader: "skeletal_condition"
-  uplinksToCore: "schema:Disease"
+  uplinksToCore: "schema:MedicalCondition"
   canonicalSymbol: "osteoporosis"
   entityClasses:
   - "disease"
@@ -343,8 +334,6 @@ entities:
   schemaTypes:
   - "TherapeuticProcedure"
   - "DrugClass"
-  - "Therapy"
-  - "TherapyClass"
   prefLabel: "Antiresorptive Therapy"
   altLabels:
   - "antiresorptive"
@@ -379,7 +368,7 @@ entities:
   ontologyKind: "INDIVIDUAL"
   schemaTypes:
   - "Drug"
-  - "BiologicAgent"
+  - "MedicalEntity"
   prefLabel: "Denosumab"
   altLabels:
   - "Prolia"
@@ -403,7 +392,6 @@ entities:
   schemaTypes:
   - "TherapeuticProcedure"
   - "DrugClass"
-  - "Therapy"
   prefLabel: "Hormone Replacement Therapy"
   altLabels:
   - "HRT"
@@ -436,16 +424,15 @@ entities:
 - id: "multiple_endocrine_neoplasia_type_1"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "Disease"
-  - "Syndrome"
   - "MedicalCondition"
+  - "TypeAndQuantityNode"
   prefLabel: "Multiple Endocrine Neoplasia Type 1"
   altLabels:
   - "MEN1"
   - "MEN 1"
   - "Werner-Morrison syndrome"
   broader: "syndromic_hyperparathyroidism"
-  uplinksToCore: "schema:Disease"
+  uplinksToCore: "schema:MedicalCondition"
   canonicalSymbol: "multiple_endocrine_neoplasia_type_1"
   entityClasses:
   - "disease"
@@ -459,14 +446,14 @@ entities:
 - id: "hyperparathyroidism_jaw_tumor_syndrome"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "Disease"
-  - "Syndrome"
+  - "MedicalCondition"
+  - "MedicalEntity"
   prefLabel: "Hyperparathyroidism-Jaw Tumor Syndrome"
   altLabels:
   - "HPT-JT syndrome"
   - "HPT-JT"
   broader: "syndromic_hyperparathyroidism"
-  uplinksToCore: "schema:Disease"
+  uplinksToCore: "schema:MedicalCondition"
   canonicalSymbol: "hyperparathyroidism_jaw_tumor_syndrome"
   entityClasses:
   - "disease"
@@ -477,12 +464,11 @@ entities:
 - id: "parathyroid_carcinoma"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "Disease"
-  - "Neoplasm"
-  - "DiseaseOrSyndrome"
+  - "MedicalCondition"
+  - "MedicalEntity"
   prefLabel: "Parathyroid Carcinoma"
   broader: "parathyroid_neoplasm"
-  uplinksToCore: "schema:Disease"
+  uplinksToCore: "schema:MedicalCondition"
   canonicalSymbol: "parathyroid_carcinoma"
   entityClasses:
   - "disease"
@@ -494,14 +480,13 @@ entities:
 - id: "parathyroid_adenoma"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "Disease"
-  - "Neoplasm"
   - "MedicalCondition"
+  - "MedicalEntity"
   prefLabel: "Parathyroid Adenoma"
   altLabels:
   - "solitary parathyroid adenoma"
   broader: "parathyroid_neoplasm"
-  uplinksToCore: "schema:Disease"
+  uplinksToCore: "schema:MedicalCondition"
   canonicalSymbol: "parathyroid_adenoma"
   entityClasses:
   - "disease"
@@ -515,7 +500,7 @@ entities:
   ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
   - "QuantitativeValue"
-  - "ClinicalMeasurement"
+  - "Bone"
   prefLabel: "Bone Mineral Density"
   altLabels:
   - "BMD"
@@ -525,12 +510,14 @@ entities:
   entityClasses:
   - "biomarker"
   - "measurement"
+  codes:
+  - "mesh:D015519"
   sameAs:
   - "wd:Q2304401"
 - id: "dxa_scan"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "DiagnosticImaging"
+  - "ImagingTest"
   - "MedicalProcedure"
   - "MedicalDevice"
   prefLabel: "Dual-Energy X-Ray Absorptiometry"
@@ -538,7 +525,7 @@ entities:
   - "DXA"
   - "DEXA"
   broader: "imaging_modality"
-  uplinksToCore: "schema:DiagnosticImaging"
+  uplinksToCore: "schema:ImagingTest"
   canonicalSymbol: "dxa_scan"
   entityClasses:
   - "procedure"
@@ -551,7 +538,7 @@ entities:
   ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
   - "QuantitativeValue"
-  - "ClinicalMeasurement"
+  - "Bone"
   prefLabel: "Trabecular Bone Score"
   altLabels:
   - "TBS"
@@ -566,7 +553,7 @@ entities:
 - id: "hrpqct"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "DiagnosticImaging"
+  - "ImagingTest"
   - "MedicalProcedure"
   - "MedicalDevice"
   prefLabel: "High-Resolution Peripheral Quantitative Computed Tomography"
@@ -574,7 +561,7 @@ entities:
   - "HRpQCT"
   - "high-resolution peripheral QCT"
   broader: "imaging_modality"
-  uplinksToCore: "schema:DiagnosticImaging"
+  uplinksToCore: "schema:ImagingTest"
   canonicalSymbol: "hrpqct"
   entityClasses:
   - "procedure"
@@ -582,14 +569,13 @@ entities:
 - id: "vitamin_d"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "Vitamin"
-  - "Nutrient"
+  - "MedicalEntity"
   prefLabel: "Vitamin D"
   altLabels:
   - "cholecalciferol"
   - "25-hydroxyvitamin D"
   broader: "fat_soluble_vitamin"
-  uplinksToCore: "schema:Vitamin"
+  uplinksToCore: "schema:MedicalEntity"
   canonicalSymbol: "vitamin_d"
   entityClasses:
   - "nutrient"
@@ -601,18 +587,18 @@ entities:
 - id: "calcium"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "Mineral"
-  - "Nutrient"
-  - "ChemicalElement"
+  - "MedicalEntity"
   prefLabel: "Calcium"
   broader: "essential_mineral"
-  uplinksToCore: "schema:Mineral"
+  uplinksToCore: "schema:MedicalEntity"
   canonicalSymbol: "calcium"
   entityClasses:
   - "nutrient"
   - "mineral"
   codes:
   - "sctid:767113005"
+  sameAs:
+  - "wd:Q706"
 - id: "lithium"
   ontologyKind: "CLASS"
   schemaTypes:
@@ -693,8 +679,7 @@ entities:
 - id: "asymptomatic_phpt"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "DiseaseSubtype"
-  - "ClinicalPresentation"
+  - "MedicalEntity"
   - "MedicalCondition"
   prefLabel: "Asymptomatic Primary Hyperparathyroidism"
   altLabels:
@@ -702,7 +687,7 @@ entities:
   broader: "primary_hyperparathyroidism"
   subclassOf:
   - "primary_hyperparathyroidism"
-  uplinksToCore: "schema:DiseaseSubtype"
+  uplinksToCore: "schema:MedicalEntity"
   canonicalSymbol: "asymptomatic_phpt"
   entityClasses:
   - "disease_subtype"
@@ -714,8 +699,7 @@ entities:
 - id: "symptomatic_phpt"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "DiseaseSubtype"
-  - "ClinicalPresentation"
+  - "MedicalEntity"
   - "MedicalCondition"
   prefLabel: "Symptomatic Primary Hyperparathyroidism"
   altLabels:
@@ -724,7 +708,7 @@ entities:
   broader: "primary_hyperparathyroidism"
   subclassOf:
   - "primary_hyperparathyroidism"
-  uplinksToCore: "schema:DiseaseSubtype"
+  uplinksToCore: "schema:MedicalEntity"
   canonicalSymbol: "symptomatic_phpt"
   entityClasses:
   - "disease_subtype"
@@ -734,14 +718,13 @@ entities:
 - id: "chronic_kidney_disease"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "Disease"
   - "MedicalCondition"
   prefLabel: "Chronic Kidney Disease"
   altLabels:
   - "CKD"
   - "chronic_renal_insufficiency"
   broader: "renal_disorder"
-  uplinksToCore: "schema:Disease"
+  uplinksToCore: "schema:MedicalCondition"
   canonicalSymbol: "chronic_kidney_disease"
   entityClasses:
   - "disease"
@@ -754,11 +737,10 @@ entities:
 - id: "hungry_bone_syndrome"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "ClinicalComplication"
-  - "Syndrome"
+  - "Bone"
   prefLabel: "Hungry Bone Syndrome"
   broader: "postoperative_complication"
-  uplinksToCore: "schema:ClinicalComplication"
+  uplinksToCore: "schema:Bone"
   canonicalSymbol: "hungry_bone_syndrome"
   entityClasses:
   - "complication"
@@ -770,10 +752,10 @@ entities:
 - id: "postoperative_hypocalcemia"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "ClinicalComplication"
+  - "MedicalEntity"
   prefLabel: "Postoperative Hypocalcemia"
   broader: "postoperative_complication"
-  uplinksToCore: "schema:ClinicalComplication"
+  uplinksToCore: "schema:MedicalEntity"
   canonicalSymbol: "postoperative_hypocalcemia"
   entityClasses:
   - "complication"
@@ -782,7 +764,7 @@ entities:
   prefLabel: "Osteoclast-Mediated Bone Resorption"
   altLabels:
   - "bone resorption"
-  uplinksToCore: "schema:MedicalEntity"
+  uplinksToCore: "schema:Bone"
   canonicalSymbol: "osteoclast_mediated_bone_resorption"
   entityClasses:
   - "clinical_finding"
@@ -939,30 +921,37 @@ entities:
 - id: "cortical_bone"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "AnatomicalStructure"
+  - "Bone"
   prefLabel: "Cortical Bone"
   altLabels:
   - "compact bone"
   broader: "bone_tissue"
-  uplinksToCore: "schema:AnatomicalStructure"
+  uplinksToCore: "schema:Bone"
   canonicalSymbol: "cortical_bone"
   entityClasses:
   - "anatomical_structure"
+  codes:
+  - "mesh:D000071538"
+  sameAs:
+  - "wd:Q1594789"
 - id: "trabecular_bone"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "AnatomicalStructure"
+  - "Bone"
   prefLabel: "Trabecular Bone"
   altLabels:
   - "cancellous bone"
   - "spongy bone"
   broader: "bone_tissue"
-  uplinksToCore: "schema:AnatomicalStructure"
+  uplinksToCore: "schema:Bone"
   canonicalSymbol: "trabecular_bone"
   entityClasses:
   - "anatomical_structure"
   codes:
   - "sctid:261229008"
+  - "mesh:D000071556"
+  sameAs:
+  - "wd:Q1759640"
 - id: "vertebral_fracture"
   ontologyKind: "CLASS"
   schemaTypes:
@@ -1218,13 +1207,13 @@ entities:
 - id: "hypercalcemic_crisis"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "DiseaseOrSyndrome"
+  - "MedicalCondition"
   prefLabel: "Hypercalcemic Crisis"
   altLabels:
   - "acute severe hypercalcemia"
   - "hypercalcemia crisis"
   broader: "symptomatic_phpt"
-  uplinksToCore: "schema:DiseaseOrSyndrome"
+  uplinksToCore: "schema:MedicalCondition"
   canonicalSymbol: "hypercalcemic_crisis"
   entityClasses:
   - "complication"
@@ -1232,13 +1221,13 @@ entities:
 - id: "parathyroid_gland_hyperplasia"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "DiseaseOrSyndrome"
+  - "MedicalCondition"
   prefLabel: "Parathyroid Gland Hyperplasia"
   altLabels:
   - "parathyroid hyperplasia"
   - "multiglandular hyperplasia"
   broader: "hyperparathyroidism"
-  uplinksToCore: "schema:DiseaseOrSyndrome"
+  uplinksToCore: "schema:MedicalCondition"
   canonicalSymbol: "parathyroid_gland_hyperplasia"
   entityClasses:
   - "endocrine_disorder"
@@ -1365,7 +1354,7 @@ entities:
   ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
   - "QualitativeValue"
-  - "TherapyEffect"
+  - "TherapeuticProcedure"
   prefLabel: "Denosumab Skeletal Protection Effect"
   altLabels:
   - "denosumab BMD benefit"
@@ -1378,7 +1367,7 @@ entities:
   ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
   - "QualitativeValue"
-  - "TherapyEffect"
+  - "TherapeuticProcedure"
   prefLabel: "Cinacalcet Serum Calcium Lowering Effect"
   altLabels:
   - "cinacalcet hypocalcemic effect"
@@ -1390,13 +1379,13 @@ entities:
 - id: "pharmacologic_intervention_eligibility"
   ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
-  - "MedicalEntity"
-  - "ClinicalDecision"
+  - "MedicalTherapy"
+  - "Pharmacy"
   prefLabel: "Pharmacologic Intervention Eligibility"
   altLabels:
   - "medical management eligibility"
   - "drug therapy candidacy"
-  uplinksToCore: "schema:MedicalEntity"
+  uplinksToCore: "schema:MedicalTherapy"
   canonicalSymbol: "pharmacologic_intervention_eligibility"
   entityClasses:
   - "clinical_finding"
@@ -1414,12 +1403,12 @@ entities:
 - id: "cinacalcet_gi_side_effects"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "ClinicalFinding"
+  - "MedicalEntity"
   prefLabel: "Cinacalcet Gastrointestinal Side Effects"
   altLabels:
   - "cinacalcet nausea"
   - "cinacalcet vomiting"
-  uplinksToCore: "schema:ClinicalFinding"
+  uplinksToCore: "schema:MedicalEntity"
   canonicalSymbol: "cinacalcet_gi_side_effects"
   entityClasses:
   - "clinical_finding"
@@ -1427,9 +1416,9 @@ entities:
 - id: "cinacalcet_hypocalcemia_risk"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "ClinicalFinding"
+  - "MedicalEntity"
   prefLabel: "Cinacalcet-Induced Hypocalcemia"
-  uplinksToCore: "schema:ClinicalFinding"
+  uplinksToCore: "schema:MedicalEntity"
   canonicalSymbol: "cinacalcet_hypocalcemia_risk"
   entityClasses:
   - "clinical_finding"
@@ -1437,34 +1426,34 @@ entities:
 - id: "combination_therapy_cinacalcet_bisphosphonate"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "TherapyClass"
+  - "TherapeuticProcedure"
   prefLabel: "Combination Therapy: Cinacalcet Plus Bisphosphonate"
   altLabels:
   - "cinacalcet-bisphosphonate combination"
-  uplinksToCore: "schema:TherapyClass"
+  uplinksToCore: "schema:TherapeuticProcedure"
   canonicalSymbol: "combination_therapy_cinacalcet_bisphosphonate"
   entityClasses:
   - "therapy"
 - id: "combination_therapy_cinacalcet_denosumab"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "TherapyClass"
+  - "TherapeuticProcedure"
   prefLabel: "Combination Therapy: Cinacalcet Plus Denosumab"
   altLabels:
   - "cinacalcet-denosumab combination"
-  uplinksToCore: "schema:TherapyClass"
+  uplinksToCore: "schema:TherapeuticProcedure"
   canonicalSymbol: "combination_therapy_cinacalcet_denosumab"
   entityClasses:
   - "therapy"
 - id: "secondary_hyperparathyroidism_dialysis"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "DiseaseOrSyndrome"
+  - "MedicalCondition"
   prefLabel: "Secondary Hyperparathyroidism in Dialysis Patients"
   altLabels:
   - "renal osteodystrophy-related hyperparathyroidism"
   broader: "hyperparathyroidism"
-  uplinksToCore: "schema:DiseaseOrSyndrome"
+  uplinksToCore: "schema:MedicalCondition"
   canonicalSymbol: "secondary_hyperparathyroidism_dialysis"
   entityClasses:
   - "disease"
@@ -1472,11 +1461,11 @@ entities:
 - id: "medical_management_evidence_gap_fracture_risk"
   ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
-  - "ObservationalItem"
+  - "MedicalEntity"
   prefLabel: "Evidence Gap: Medical Intervention Impact on Fracture Risk"
   altLabels:
   - "fracture risk data gap in medical management"
-  uplinksToCore: "schema:ObservationalItem"
+  uplinksToCore: "schema:MedicalEntity"
   canonicalSymbol: "medical_management_evidence_gap_fracture_risk"
   entityClasses:
   - "clinical_finding"

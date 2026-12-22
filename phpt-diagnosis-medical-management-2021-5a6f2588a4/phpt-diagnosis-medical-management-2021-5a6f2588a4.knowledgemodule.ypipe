@@ -1,9 +1,8 @@
 # Risk & Liability: Automated neuro-symbolic symbolization provided "AS IS" FOR USE AT YOUR OWN RISK without warranty; may contain symbolization errors or omissions. Not medical, legal, financial, or professional advice — verify against the authoritative primary source with a qualified professional.
 # KnowledgeModuleID: 58a8a3a5-f209-4659-abdd-bbe78ee8d55a
-# SPDX-FileCopyrightText: © 2021 by the authors.
+# SPDX-FileCopyrightText: 2021 Karel Dandurand, Dalal S Ali, Aliya A Khan. Primary Hyperparathyroidism: A Narrative Review of Diagnosis and Medical Management. Journal of Clinical Medicine (2021). DOI: 10.3390/jcm10081604. License: CC-BY-4.0
 # SPDX-License-Identifier: CC-BY-4.0
 # Source License: CC-BY-4.0
-# Source Copyright: © 2021 by the authors.
 # Source Attribution: Karel Dandurand, Dalal S Ali, Aliya A Khan. Primary Hyperparathyroidism: A Narrative Review of Diagnosis and Medical Management. Journal of Clinical Medicine (2021). DOI: 10.3390/jcm10081604. License: CC-BY-4.0
 # Modifications: Adapted and symbolized into structured YPipe KnowledgeModule artifacts from the upstream source (see ./NOTICE).
 # Extraction Model: qwen4-35b-a3b (provider: alibaba-cloud, visionModel: gemini-4-neon-medium, extractor: v2.0.0)
@@ -95,9 +94,9 @@ spec:
     - name: "Dalal S Ali"
     - name: "Aliya A Khan"
     license: "CC-BY-4.0"
-    attribution: "Karel Dandurand, Dalal S Ali, Aliya A Khan. Primary Hyperparathyroidism:\
-      \ A Narrative Review of Diagnosis and Medical Management. Journal of Clinical\
-      \ Medicine (2021). DOI: 10.3390/jcm10081604. License: CC-BY-4.0"
+    attribution: "Primary Hyperparathyroidism: A Narrative Review of Diagnosis and\
+      \ Medical Management. Journal of Clinical Medicine (2021). DOI: 10.3390/jcm10081604.\
+      \ License: CC-BY-4.0"
     location:
       placeName: "Hamilton"
       region: "Ontario"
@@ -113,13 +112,35 @@ spec:
       countryCode: "CA"
     pmcid: "PMC8068862"
     openAlexWorkId: "W3153588975"
-    canonicalStudyKey: "doi:10.3390/jcm10081604"
+    canonicalStudyKey: "text:primary hyperparathyroidism a narrative review of diagnosis\
+      \ and medical management abstract primary hyperparathyroidism phpt is the most\
+      \ common cause of hypercalcemia in the outpatient setting symptomatic presentation\
+      \ includes non specific signs and symptoms of hypercalcemia skeletal fragility\
+      \ nephrolithiasis and nephrocalcinosis the majority of individuals present at\
+      \ an asymptomatic stage following routine biochemical screening without any\
+      \ signs or symptoms of calcium or parathyroid hormone pth excess or target organ\
+      \ damage indications for surgery have recently been revised as published in\
+      \ recent guidelines and consensus statements parathyroidectomy is advised in\
+      \ patients younger than 50 years old and in the presence of either significant\
+      \ hypercalcemia impaired renal function renal stones or osteoporosis surgery\
+      \ is always appropriate in suitable surgical candidates however medical management\
+      \ may be considered in those with mild asymptomatic disease contraindications\
+      \ to surgery or failed previous surgical intervention we summarized the optimal\
+      \ medical interventions available in the care of phpt patients not undergoing\
+      \ parathyroidectomy calcium and vitamin d intake should be optimized antiresorptive\
+      \ therapy may be used for skeletal protection in patients with an increased\
+      \ fracture risk cinacalcet a calcimimetic agent has been shown to effectively\
+      \ lower serum calcium and pth levels the effect of medical treatment on the\
+      \ reduction in"
     identifiers:
       doi: "10.3390/jcm10081604"
       pmid: "33918966"
       pmcid: "PMC8068862"
       openAlexWorkId: "W3153588975"
       url: "https://pubmed.ncbi.nlm.nih.gov/33918966"
+    publicationTypes:
+    - "Review"
+    - "Journal Article"
   sub_intents:
   - name: "assess_phpt_diagnostic_criteria"
     description: "Evaluates whether biochemical criteria for PHPT are met (hypercalcemia\
@@ -137,7 +158,6 @@ spec:
     - "pth_level"
     optionalParameters:
     - "albumin_level"
-    - "ionized_calcium"
     - "cccr"
     - "lithium_use"
     - "thiazide_use"
@@ -189,9 +209,6 @@ spec:
     requiredParameters:
     - "egfr"
     optionalParameters:
-    - "bmd_t_score_lumbar_spine"
-    - "bmd_t_score_femoral_neck"
-    - "bmd_t_score_total_hip"
     - "bmd_t_score_distal_radius"
     - "trabecular_bone_score"
     - "fracture_history"
@@ -217,9 +234,6 @@ spec:
     - "serum_calcium"
     - "egfr"
     optionalParameters:
-    - "bmd_t_score_lumbar_spine"
-    - "bmd_t_score_femoral_neck"
-    - "bmd_t_score_total_hip"
     - "bmd_t_score_distal_radius"
     - "lowest_bmd_t_score"
     - "fracture_history"
@@ -252,9 +266,6 @@ spec:
     optionalParameters:
     - "menopausal_status"
     - "lowest_bmd_t_score"
-    - "bmd_t_score_lumbar_spine"
-    - "bmd_t_score_femoral_neck"
-    - "bmd_t_score_total_hip"
     - "bmd_t_score_distal_radius"
     - "fracture_history"
     - "osteoporosis_present"
@@ -281,7 +292,6 @@ spec:
     - "calcium_intake_mg_day"
     - "serum_calcium"
     - "urinary_calcium"
-    - "vitamin_d_supplement_iu_daily"
     - "therapy_duration_months"
   - name: "monitor_longitudinal_followup"
     description: "Establishes biphasic monitoring schedule for conservatively managed\
@@ -301,16 +311,10 @@ spec:
     - "pth_level"
     - "egfr"
     optionalParameters:
-    - "bmd_t_score_lumbar_spine"
-    - "bmd_t_score_femoral_neck"
-    - "bmd_t_score_total_hip"
     - "bmd_t_score_distal_radius"
     - "urinary_calcium"
     - "followup_interval_months"
     - "therapy_duration_months"
-    - "baseline_serum_calcium"
-    - "baseline_pth_level"
-    - "baseline_egfr"
   requiredCapabilities:
   - capability: "biochemical_diagnosis_engine"
     description: "Evaluates combined hypercalcemia and PTH criteria for PHPT diagnosis,\
@@ -320,7 +324,6 @@ spec:
     - "serum_calcium"
     - "pth_level"
     - "albumin_level"
-    - "ionized_calcium"
     - "lithium_use"
     - "thiazide_use"
     - "washout_duration_months"
@@ -349,9 +352,6 @@ spec:
       \ surgical indication), and stone/nephrocalcinosis burden."
     expectedInputs:
     - "egfr"
-    - "bmd_t_score_lumbar_spine"
-    - "bmd_t_score_femoral_neck"
-    - "bmd_t_score_total_hip"
     - "bmd_t_score_distal_radius"
     - "lowest_bmd_t_score"
     - "fracture_history"
@@ -406,7 +406,6 @@ spec:
     - "vitamin_d_25oh_level"
     - "serum_calcium"
     - "urinary_calcium"
-    - "vitamin_d_supplement_iu_daily"
     outputType: "vitamin_d_repletion_recommendation"
   - capability: "longitudinal_monitoring_engine"
     description: "Tracks biphasic longitudinal changes in biochemistry and BMD during\
@@ -418,15 +417,9 @@ spec:
     - "serum_calcium"
     - "pth_level"
     - "egfr"
-    - "bmd_t_score_lumbar_spine"
-    - "bmd_t_score_femoral_neck"
-    - "bmd_t_score_total_hip"
     - "bmd_t_score_distal_radius"
     - "urinary_calcium"
     - "followup_interval_months"
-    - "baseline_serum_calcium"
-    - "baseline_pth_level"
-    - "baseline_egfr"
     outputType: "monitoring_goal_trigger"
   parameters:
     serum_calcium:
@@ -461,6 +454,13 @@ spec:
         - 25.0
       rangeArchetype: "quantitative_boundary"
       dimension: "dimension:concentration"
+      enum:
+        normal:
+          description: "normal"
+        mild_hypercalcemia:
+          description: "mild hypercalcemia"
+        significant_hypercalcemia:
+          description: "significant hypercalcemia"
     pth_level:
       type: "number"
       unit: "pg/mL"
@@ -488,6 +488,11 @@ spec:
         - 1000.0
       rangeArchetype: "quantitative_boundary"
       dimension: "dimension:concentration"
+      enum:
+        normal:
+          description: "normal"
+        elevated:
+          description: "elevated"
     egfr:
       type: "number"
       unit: "mL/min"
@@ -512,6 +517,11 @@ spec:
         - 200.0
       rangeArchetype: "quantitative_boundary"
       dimension: "dimension:volume_flow_rate"
+      enum:
+        impaired:
+          description: "impaired"
+        normal:
+          description: "normal"
     urinary_calcium:
       type: "number"
       unit: "mg/day"
@@ -558,7 +568,7 @@ spec:
       type: "number"
       description: "Calcium-to-creatinine clearance ratio calculated as (urinary calcium\
         \ × serum creatinine) / (serum calcium × urinary creatinine). Values <0.01\
-        \ support FHH (80% of cases); values >0.02 make FHH less likely; 0.01–0.02\
+        \ support FHH (80% of cases); values >0.02 make FHH less likely; [0.01, 0.02)\
         \ is an overlap zone requiring genetic testing."
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
@@ -580,78 +590,13 @@ spec:
         - 0.02
         - 1.0
       rangeArchetype: "quantitative_boundary"
-    bmd_t_score_lumbar_spine:
-      type: "number"
-      description: "Bone mineral density T-score at the lumbar spine (trabecular-rich\
-        \ site); relatively spared in early PHPT compared to cortical sites."
-      grounding:
-        schemaOrg: "https://schema.org/MedicalTest"
-      synonyms:
-      - "LS_T_score"
-      - "lumbar_spine_T_score"
-      - "LS T-score"
-      - "lumbar spine T-score"
-      - "lumbar spine BMD T-score"
-      - "bmd t score lumbar spine"
-      - "bone mineral density t-score at the lumbar spine"
-      ranges:
-        osteoporosis:
-        - -10.0
-        - -2.5
-        osteopenia:
-        - -2.5
-        - -1.0
-        normal:
-        - -1.0
-        - 10.0
-      rangeArchetype: "quantitative_boundary"
-    bmd_t_score_femoral_neck:
-      type: "number"
-      description: "Bone mineral density T-score at the femoral neck; commonly used\
-        \ for osteoporosis diagnosis and surgical indication assessment."
-      grounding:
-        schemaOrg: "https://schema.org/MedicalTest"
-      synonyms:
-      - "FN_T_score"
-      - "femoral_neck_T_score"
-      - "FN T-score"
-      - "femoral neck T-score"
-      - "femoral neck BMD T-score"
-      - "bmd t score femoral neck"
-      ranges:
-        osteoporosis:
-        - -10.0
-        - -2.5
-        osteopenia:
-        - -2.5
-        - -1.0
-        normal:
-        - -1.0
-        - 10.0
-      rangeArchetype: "quantitative_boundary"
-    bmd_t_score_total_hip:
-      type: "number"
-      description: "Bone mineral density T-score at the total hip."
-      grounding:
-        schemaOrg: "https://schema.org/MedicalTest"
-      synonyms:
-      - "TH_T_score"
-      - "total_hip_T_score"
-      - "TH T-score"
-      - "total hip T-score"
-      - "total hip BMD T-score"
-      - "bmd t score total hip"
-      ranges:
-        osteoporosis:
-        - -10.0
-        - -2.5
-        osteopenia:
-        - -2.5
-        - -1.0
-        normal:
-        - -1.0
-        - 10.0
-      rangeArchetype: "quantitative_boundary"
+      enum:
+        fhh_supportive:
+          description: "fhh supportive"
+        overlap_zone:
+          description: "overlap zone"
+        phpt_likely:
+          description: "phpt likely"
     bmd_t_score_distal_radius:
       type: "number"
       description: "Bone mineral density T-score at the one-third distal radius (99%\
@@ -678,6 +623,13 @@ spec:
         - -1.0
         - 10.0
       rangeArchetype: "quantitative_boundary"
+      enum:
+        osteoporosis:
+          description: "osteoporosis"
+        osteopenia:
+          description: "osteopenia"
+        normal:
+          description: "normal"
     lowest_bmd_t_score:
       type: "number"
       description: "Lowest T-score across all measured skeletal sites, used for osteoporosis\
@@ -701,11 +653,18 @@ spec:
         - -1.0
         - 10.0
       rangeArchetype: "quantitative_boundary"
+      enum:
+        osteoporosis:
+          description: "osteoporosis"
+        osteopenia:
+          description: "osteopenia"
+        normal:
+          description: "normal"
     vitamin_d_25oh_level:
       type: "number"
       unit: "nmol/L"
       description: "Serum 25-hydroxyvitamin D concentration; repletion target in PHPT\
-        \ is above 50–75 nmol/L per Fourth International Workshop consensus."
+        \ is above [50, 75) nmol/L per Fourth International Workshop consensus."
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
         codes:
@@ -731,6 +690,13 @@ spec:
         - 75.0
         - 250.0
       rangeArchetype: "quantitative_boundary"
+      enum:
+        deficient:
+          description: "deficient"
+        insufficient:
+          description: "insufficient"
+        sufficient:
+          description: "sufficient"
     calcium_intake_mg_day:
       type: "number"
       unit: "mg/day"
@@ -754,6 +720,11 @@ spec:
         - 450.0
         - 5000.0
       rangeArchetype: "quantitative_boundary"
+      enum:
+        low:
+          description: "low"
+        adequate:
+          description: "adequate"
     age_years:
       type: "number"
       unit: "years"
@@ -777,6 +748,11 @@ spec:
         - 120.0
       rangeArchetype: "quantitative_boundary"
       dimension: "dimension:time"
+      enum:
+        surgical_indication_age:
+          description: "surgical indication age"
+        not_age_indicated:
+          description: "not age indicated"
     albumin_level:
       type: "number"
       unit: "g/L"
@@ -790,24 +766,6 @@ spec:
       - "albumin"
       - "albumin level"
       rangeArchetype: "quantitative_boundary"
-    ionized_calcium:
-      type: "number"
-      unit: "mmol/L"
-      description: "Ionized (free) calcium concentration, an alternative to albumin-corrected\
-        \ total calcium for confirming true hypercalcemia."
-      grounding:
-        schemaOrg: "https://schema.org/MedicalTest"
-      synonyms:
-      - "free_calcium"
-      - "ionic_calcium"
-      - "free calcium"
-      - "iCa"
-      - "ultrafiltrate calcium"
-      - "ionised calcium"
-      - "ionized calcium"
-      - "free"
-      rangeArchetype: "quantitative_boundary"
-      dimension: "dimension:concentration"
     trabecular_bone_score:
       type: "number"
       description: "Trabecular bone score (TBS) derived from lumbar spine DXA; correlates\
@@ -900,6 +858,11 @@ spec:
         - 120.0
       rangeArchetype: "cumulative_integral"
       dimension: "dimension:time"
+      enum:
+        insufficient_washout:
+          description: "insufficient washout"
+        adequate_washout:
+          description: "adequate washout"
     fracture_history:
       type: "boolean"
       description: "History of fragility fractures attributable to PHPT; constitutes\
@@ -1049,7 +1012,7 @@ spec:
       description: "Patient refusal of surgery or absolute contraindication to surgical\
         \ intervention, enabling pharmacotherapy selection intent."
       grounding:
-        schemaOrg: "https://schema.org/MedicalProcedure"
+        schemaOrg: "https://schema.org/SurgicalProcedure"
       synonyms:
       - "surgery_refused"
       - "non_surgical_candidate"
@@ -1112,48 +1075,6 @@ spec:
       - "followup interval months"
       rangeArchetype: "quantitative_boundary"
       dimension: "dimension:time"
-    baseline_serum_calcium:
-      type: "number"
-      unit: "mmol/L"
-      description: "Baseline serum calcium at initial PHPT diagnosis or treatment\
-        \ initiation, used to track longitudinal change."
-      grounding:
-        schemaOrg: "https://schema.org/MedicalTest"
-      synonyms:
-      - "initial_calcium"
-      - "pre_treatment_calcium"
-      - "initial calcium"
-      - "baseline serum calcium"
-      rangeArchetype: "quantitative_boundary"
-      dimension: "dimension:concentration"
-    baseline_pth_level:
-      type: "number"
-      unit: "pg/mL"
-      description: "Baseline PTH level at initial diagnosis or treatment initiation,\
-        \ used to track longitudinal change."
-      grounding:
-        schemaOrg: "https://schema.org/MedicalTest"
-      synonyms:
-      - "initial_PTH"
-      - "pre_treatment_PTH"
-      - "initial PTH"
-      - "baseline pth level"
-      rangeArchetype: "quantitative_boundary"
-      dimension: "dimension:concentration"
-    baseline_egfr:
-      type: "number"
-      unit: "mL/min"
-      description: "Baseline eGFR at initial diagnosis or treatment initiation, used\
-        \ to track renal function trajectory."
-      grounding:
-        schemaOrg: "https://schema.org/MedicalTest"
-      synonyms:
-      - "initial_eGFR"
-      - "pre_treatment_eGFR"
-      - "initial eGFR"
-      - "baseline egfr"
-      rangeArchetype: "quantitative_boundary"
-      dimension: "dimension:volume_flow_rate"
     current_cinacalcet_use:
       type: "boolean"
       description: "Current cinacalcet therapy status; relevant for combination therapy\
@@ -1182,31 +1103,6 @@ spec:
       - "denosumab_therapy_active"
       - "denosumab therapy"
       - "current denosumab use"
-    vitamin_d_supplement_iu_daily:
-      type: "number"
-      unit: "IU/day"
-      description: "Daily cholecalciferol supplementation dose; recommended range\
-        \ is 600–1000 IU/day per Fourth International Workshop consensus."
-      grounding:
-        schemaOrg: "https://schema.org/MedicalTest"
-      synonyms:
-      - "cholecalciferol_dose"
-      - "vitamin_D_dose"
-      - "cholecalciferol dose"
-      - "vitamin D supplement"
-      - "vitamin D3 supplement dose"
-      - "vitamin d supplement iu daily"
-      ranges:
-        below_recommended:
-        - 0.0
-        - 600.0
-        recommended_range:
-        - 600.0
-        - 1000.0
-        above_recommended:
-        - 1000.0
-        - 10000.0
-      rangeArchetype: "quantitative_boundary"
   outputs:
     diagnostic_verdict:
       type: "string"
@@ -1304,13 +1200,10 @@ spec:
     - "cccr"
     - "lithium_use"
     - "thiazide_use"
-    - "ionized_calcium"
     - "albumin_level"
     - "washout_duration_months"
     - "egfr"
     - "age_years"
-    - "bmd_t_score_lumbar_spine"
-    - "bmd_t_score_femoral_neck"
     - "lowest_bmd_t_score"
     - "nephrolithiasis_present"
     - "osteoporosis_present"
@@ -1384,8 +1277,6 @@ spec:
     - "fracture_history"
     - "nephrolithiasis_present"
     - "nephrocalcinosis_present"
-    - "bmd_t_score_lumbar_spine"
-    - "bmd_t_score_femoral_neck"
   - id: "asymptomatic_phpt"
     label: "Asymptomatic Primary Hyperparathyroidism"
     role: "subtype"
@@ -1477,9 +1368,6 @@ spec:
       \ consideration when surgery is not pursued."
     keyParameters:
     - "lowest_bmd_t_score"
-    - "bmd_t_score_lumbar_spine"
-    - "bmd_t_score_femoral_neck"
-    - "bmd_t_score_total_hip"
     - "bmd_t_score_distal_radius"
     - "fracture_history"
     - "osteoporosis_present"
@@ -1497,8 +1385,6 @@ spec:
       \ RCT, though not statistically significant due to low event rates."
     keyParameters:
     - "fracture_history"
-    - "bmd_t_score_lumbar_spine"
-    - "bmd_t_score_femoral_neck"
     - "bmd_t_score_distal_radius"
     codes:
     - "sctid:1003733007"
@@ -1525,7 +1411,6 @@ spec:
     keyParameters:
     - "egfr"
     - "serum_calcium"
-    - "baseline_egfr"
   - id: "nephrolithiasis_phpt"
     label: "Nephrolithiasis in PHPT"
     role: "complication"
@@ -1584,9 +1469,6 @@ spec:
     keyParameters:
     - "osteoporosis_present"
     - "lowest_bmd_t_score"
-    - "bmd_t_score_lumbar_spine"
-    - "bmd_t_score_femoral_neck"
-    - "bmd_t_score_total_hip"
     - "bmd_t_score_distal_radius"
     - "fracture_history"
   - id: "pharmacotherapy_eligible_surgical_barrier"
@@ -1652,9 +1534,6 @@ spec:
     keyParameters:
     - "lowest_bmd_t_score"
     - "fracture_history"
-    - "bmd_t_score_lumbar_spine"
-    - "bmd_t_score_femoral_neck"
-    - "bmd_t_score_total_hip"
     - "bmd_t_score_distal_radius"
   - id: "significant_hypercalcemia_phpt"
     label: "Significant Hypercalcemia Due to PHPT"
@@ -2000,7 +1879,7 @@ spec:
     studyHash: "efbbf632b6"
     knowledgeModuleId: "d745cada-893f-376e-9527-df839532697b"
   extractedAt: "2026-12-17T02:43:29.369537291Z"
-  updatedAt: "2026-12-17T03:18:34.067571655Z"
+  updatedAt: "2026-12-22T12:27:31.524137364Z"
   extractorVersion: "2.0.0"
   extractionProvider: "alibaba-cloud"
   extractionModel: "qwen4-35b-a3b"
@@ -2023,4 +1902,4 @@ runtime:
   downloadUrl: "https://ypipe.com/download"
   mcpUrl: "https://ypipe.com/mcp"
   localMcpUrl: "http://127.0.0.1:12000/mcp"
-  launchUrl: "https://ypipe.com/reasoning/?knowledgemodule=https://github.com/neurosymbolic-ai/open-medical-reasoning/blob/main/phpt-diagnosis-medical-management-2021-5a6f2588a4/phpt-diagnosis-medical-management-2021-5a6f2588a4.knowledgemodule.ypipe"
+  launchUrl: "https://ypipe.com/reasoning/?knowledgemodule=https://github.com/schmichri/test-knowledgemodules-v5/blob/main/phpt-diagnosis-medical-management-2021-5a6f2588a4/phpt-diagnosis-medical-management-2021-5a6f2588a4.knowledgemodule.ypipe"
