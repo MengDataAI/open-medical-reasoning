@@ -1,9 +1,8 @@
 # Risk & Liability: Automated neuro-symbolic symbolization provided "AS IS" FOR USE AT YOUR OWN RISK without warranty; may contain symbolization errors or omissions. Not medical, legal, financial, or professional advice — verify against the authoritative primary source with a qualified professional.
 # KnowledgeModuleID: 419f9ba4-3d03-4267-ab70-cccabec591c0
-# SPDX-FileCopyrightText: © Endocrine Society 2020.
+# SPDX-FileCopyrightText: 2021 Marian Schini, Richard M Jacques, Eleanor Oakes et al.. Normocalcemic Hyperparathyroidism: Study of its Prevalence and Natural History. The Journal of Clinical Endocrinology & Metabolism (2021). DOI: 10.1210/clinem/dgaa084. License: CC-BY-4.0
 # SPDX-License-Identifier: CC-BY-4.0
 # Source License: CC-BY-4.0
-# Source Copyright: © Endocrine Society 2020.
 # Source Attribution: Marian Schini, Richard M Jacques, Eleanor Oakes et al.. Normocalcemic Hyperparathyroidism: Study of its Prevalence and Natural History. The Journal of Clinical Endocrinology & Metabolism (2021). DOI: 10.1210/clinem/dgaa084. License: CC-BY-4.0
 # Modifications: Adapted and symbolized into structured YPipe KnowledgeModule artifacts from the upstream source (see ./NOTICE).
 # Extraction Model: qwen4-35b-a3b (provider: alibaba-cloud, visionModel: gemini-4-neon-medium, extractor: v2.0.0)
@@ -266,9 +265,8 @@ spec:
     - name: "Jennifer S Walsh"
     - name: "Richard Eastell"
     license: "CC-BY-4.0"
-    attribution: "Marian Schini, Richard M Jacques, Eleanor Oakes et al.. Normocalcemic\
-      \ Hyperparathyroidism: Study of its Prevalence and Natural History. The Journal\
-      \ of Clinical Endocrinology & Metabolism (2021). DOI: 10.1210/clinem/dgaa084.\
+    attribution: "Normocalcemic Hyperparathyroidism: Study of its Prevalence and Natural\
+      \ History. The Journal of Clinical Endocrinology & Metabolism (2021). DOI: 10.1210/clinem/dgaa084.\
       \ License: CC-BY-4.0"
     location:
       placeName: "Sheffield"
@@ -305,13 +303,32 @@ spec:
       countryCode: "GB"
     pmcid: "PMC7069345"
     openAlexWorkId: "W3008087201"
-    canonicalStudyKey: "doi:10.1210/clinem/dgaa084"
+    canonicalStudyKey: "text:normocalcemic hyperparathyroidism study of its prevalence\
+      \ and natural history abstract context normocalcemic hyperparathyroidism nphpt\
+      \ is characterized by persistently normal calcium levels and elevated parathyroid\
+      \ hormone pth values after excluding other causes of secondary hyperparathyroidism\
+      \ the prevalence of the disease varies greatly and the data on the natural history\
+      \ of this disease are sparse and inconclusive objectives the objectives of this\
+      \ study are to describe the prevalence of nphpt and its natural history in a\
+      \ referral population and to compare the variability of serum calcium with a\
+      \ group of patients with primary hyperparathyroidism phpt design a retrospective\
+      \ study was conducted over 5 years setting the setting for this study was a\
+      \ metabolic bone referral center patients a total of 6280 patients were referred\
+      \ for a bone mineral density measurement bmd main outcome measures the prevalence\
+      \ and natural history of nphpt and variability of calcium were the main outcome\
+      \ measures results we identified nphpt patients using data from the day of the\
+      \ bmd measurement we excluded patients with low estimated glomerular filtration\
+      \ rate egfr or vitamin d or with no measurements available based on the evaluation\
+      \ of their medical files we identified 11 patients with nphpt prevalence 0 18\
+      \ only 4 patients"
     identifiers:
       doi: "10.1210/clinem/dgaa084"
       pmid: "32072184"
       pmcid: "PMC7069345"
       openAlexWorkId: "W3008087201"
       url: "https://pubmed.ncbi.nlm.nih.gov/32072184"
+    publicationTypes:
+    - "Journal Article"
   sub_intents:
   - name: "diagnose_primary_condition"
     description: "Evaluates primary biochemical diagnostic criteria for NPHPT and\
@@ -387,7 +404,6 @@ spec:
     - "symptom_status"
     - "age"
     - "comorbidities"
-    - "patient_preference_surgery"
   - name: "monitor_longitudinal_followup"
     description: "Establishes monitoring frequency and surveillance protocols for\
       \ NPHPT patients including annual calcium/PTH testing and periodic BMD assessment."
@@ -400,9 +416,7 @@ spec:
       diagnostic_category: "nphpt"
     requiredParameters:
     - "diagnostic_date"
-    - "last_calcium_measurement"
     optionalParameters:
-    - "last_bmd_measurement"
     - "last_pth_measurement"
   requiredCapabilities:
   - capability: "biochemical_classification_engine"
@@ -442,7 +456,6 @@ spec:
     - "symptom_status"
     - "age"
     - "comorbidities"
-    - "patient_preference_surgery"
   - capability: "monitoring_protocol_generator"
     description: "Generates individualized monitoring schedules specifying frequency\
       \ of calcium, PTH, and BMD testing based on diagnostic category and current\
@@ -450,15 +463,13 @@ spec:
     expectedInputs:
     - "diagnostic_category"
     - "diagnostic_date"
-    - "last_calcium_measurement"
-    - "last_bmd_measurement"
   parameters:
     serum_calcium_adjusted:
       type: "number"
       unit: "mmol/L"
       description: "Albumin-adjusted serum calcium concentration; mean values compared\
-        \ across NPHPT, PHPT, and control groups. Reference interval 2.20-2.60 mmol/L\
-        \ (8.8-10.4 mg/dL)."
+        \ across NPHPT, PHPT, and control groups. Reference interval [2.20, 2.60)\
+        \ mmol/L (8.8-10.4 mg/dL)."
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
         codes:
@@ -486,6 +497,13 @@ spec:
         high:
         - 2.6
         - 5.0
+      enum:
+        low:
+          description: "low"
+        normal:
+          description: "normal"
+        high:
+          description: "high"
     measured_calcium:
       type: "number"
       unit: "mmol/L"
@@ -505,8 +523,8 @@ spec:
       type: "number"
       unit: "ng/L"
       description: "Intact parathyroid hormone concentration measured by second-generation\
-        \ immunoassay. Reference interval 15-65 ng/L (1.6-6.9 pmol/L). Similar between\
-        \ NPHPT and PHPT groups."
+        \ immunoassay. Reference interval [15, 65) ng/L (1.6-6.9 pmol/L). Similar\
+        \ between NPHPT and PHPT groups."
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
         codes:
@@ -532,6 +550,13 @@ spec:
         high:
         - 65.0
         - 2000.0
+      enum:
+        low:
+          description: "low"
+        normal:
+          description: "normal"
+        high:
+          description: "high"
     vitamin_d_25oh:
       type: "number"
       unit: "nmol/L"
@@ -560,6 +585,11 @@ spec:
         sufficient:
         - 50.0
         - 250.0
+      enum:
+        deficient:
+          description: "deficient"
+        sufficient:
+          description: "sufficient"
     egfr:
       type: "number"
       unit: "mL/min/1.73m²"
@@ -589,6 +619,11 @@ spec:
         normal:
         - 60.0
         - 200.0
+      enum:
+        impaired:
+          description: "impaired"
+        normal:
+          description: "normal"
     kappa:
       type: "number"
       unit: "mg/dL"
@@ -919,22 +954,6 @@ spec:
       - "initial evaluation date"
       - "diagnostic date"
       - "date of initial diagnosis or index date"
-    last_calcium_measurement:
-      type: "string"
-      description: "Date of most recent serum calcium measurement during follow-up."
-      grounding:
-        schemaOrg: "https://schema.org/PropertyValue"
-      synonyms:
-      - "latest calcium test date"
-      - "last calcium measurement"
-    last_bmd_measurement:
-      type: "string"
-      description: "Date of most recent bone mineral density measurement."
-      grounding:
-        schemaOrg: "https://schema.org/PropertyValue"
-      synonyms:
-      - "latest DXA scan date"
-      - "last bmd measurement"
     last_pth_measurement:
       type: "string"
       description: "Date of most recent PTH measurement during follow-up."
@@ -990,29 +1009,6 @@ spec:
           description: "Multiple concurrent comorbid conditions"
           synonyms:
           - "multiple comorbidities"
-    patient_preference_surgery:
-      type: "string"
-      description: "Patient's stated preference regarding surgical intervention when\
-        \ indicated."
-      grounding:
-        schemaOrg: "https://schema.org/MedicalProcedure"
-      synonyms:
-      - "surgical willingness"
-      - "patient choice"
-      - "patient preference surgery"
-      enum:
-        willing:
-          description: "Patient willing to undergo surgery"
-          synonyms:
-          - "willing"
-        unwilling:
-          description: "Patient unwilling to undergo surgery"
-          synonyms:
-          - "unwilling"
-        undecided:
-          description: "Patient undecided about surgery"
-          synonyms:
-          - "undecided"
     serum_creatinine:
       type: "number"
       unit: "μmol/L"
@@ -1065,6 +1061,11 @@ spec:
         low_normal:
         - -2.0
         - 10.0
+      enum:
+        very_low:
+          description: "very low"
+        low_normal:
+          description: "low normal"
     least_significant_change_pct:
       type: "number"
       unit: "%"
@@ -1206,7 +1207,7 @@ spec:
       \ hyperparathyroidism rather than NPHPT. The authors note some researchers recommend\
       \ a higher cutoff of 75 nmol/L."
   extractedAt: "2026-12-17T02:04:52.990753714Z"
-  updatedAt: "2026-12-17T03:10:37.593750875Z"
+  updatedAt: "2026-12-22T12:26:41.577314652Z"
   extractorVersion: "2.0.0"
   extractionProvider: "alibaba-cloud"
   extractionModel: "qwen4-35b-a3b"
@@ -1227,4 +1228,4 @@ runtime:
   downloadUrl: "https://ypipe.com/download"
   mcpUrl: "https://ypipe.com/mcp"
   localMcpUrl: "http://127.0.0.1:12000/mcp"
-  launchUrl: "https://ypipe.com/reasoning/?knowledgemodule=https://github.com/neurosymbolic-ai/open-medical-reasoning/blob/main/normocalcemic-hyperparathyroidism-prevalence-natural-history-e322178dac/normocalcemic-hyperparathyroidism-prevalence-natural-history-e322178dac.knowledgemodule.ypipe"
+  launchUrl: "https://ypipe.com/reasoning/?knowledgemodule=https://github.com/schmichri/test-knowledgemodules-v5/blob/main/normocalcemic-hyperparathyroidism-prevalence-natural-history-e322178dac/normocalcemic-hyperparathyroidism-prevalence-natural-history-e322178dac.knowledgemodule.ypipe"

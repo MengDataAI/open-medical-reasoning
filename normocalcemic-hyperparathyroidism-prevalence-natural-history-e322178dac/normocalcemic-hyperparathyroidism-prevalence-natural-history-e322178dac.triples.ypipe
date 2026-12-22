@@ -1,9 +1,8 @@
 # Risk & Liability: Automated neuro-symbolic symbolization provided "AS IS" FOR USE AT YOUR OWN RISK without warranty; may contain symbolization errors or omissions. Not medical, legal, financial, or professional advice — verify against the authoritative primary source with a qualified professional.
 # KnowledgeModuleID: 419f9ba4-3d03-4267-ab70-cccabec591c0
-# SPDX-FileCopyrightText: © Endocrine Society 2020.
+# SPDX-FileCopyrightText: 2021 Marian Schini, Richard M Jacques, Eleanor Oakes et al.. Normocalcemic Hyperparathyroidism: Study of its Prevalence and Natural History. The Journal of Clinical Endocrinology & Metabolism (2021). DOI: 10.1210/clinem/dgaa084. License: CC-BY-4.0
 # SPDX-License-Identifier: CC-BY-4.0
 # Source License: CC-BY-4.0
-# Source Copyright: © Endocrine Society 2020.
 # Source Attribution: Marian Schini, Richard M Jacques, Eleanor Oakes et al.. Normocalcemic Hyperparathyroidism: Study of its Prevalence and Natural History. The Journal of Clinical Endocrinology & Metabolism (2021). DOI: 10.1210/clinem/dgaa084. License: CC-BY-4.0
 # Modifications: Adapted and symbolized into structured YPipe KnowledgeModule artifacts from the upstream source (see ./NOTICE).
 # Extraction Model: qwen4-35b-a3b (provider: alibaba-cloud, visionModel: gemini-4-neon-medium, extractor: v2.0.0)
@@ -23,28 +22,27 @@ packSchemaTypes:
 - "MedicalScholarlyArticle"
 - "MedicalStudy"
 prefixes:
-  owl: "http://www.w3.org/2002/07/owl#"
-  rdfs: "http://www.w3.org/2000/01/rdf-schema#"
-  schema: "https://schema.org/"
-  dc: "http://purl.org/dc/terms/"
-  sctid: "http://snomed.info/id/"
-  skos: "http://www.w3.org/2004/02/skos/core#"
-  loinc: "https://loinc.org/"
   yp: "https://ypipe.iunera.com/ns/"
-  rdf: "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
-  dbr: "http://dbpedia.org/resource/"
-  yago: "http://yago-knowledge.org/resource/"
-  atc: "http://www.whocc.no/atc_ddd_index/?code="
-  mesh: "http://id.nlm.nih.gov/mesh/"
-  wd: "http://www.wikidata.org/entity/"
-  icd10: "http://hl7.org/fhir/sid/icd-10/"
+  loinc: "https://loinc.org/"
+  skos: "http://www.w3.org/2004/02/skos/core#"
+  sctid: "http://snomed.info/id/"
+  dc: "http://purl.org/dc/terms/"
+  schema: "https://schema.org/"
+  rdfs: "http://www.w3.org/2000/01/rdf-schema#"
+  owl: "http://www.w3.org/2002/07/owl#"
   openalex: "https://openalex.org/"
+  icd10: "http://hl7.org/fhir/sid/icd-10/"
+  wd: "http://www.wikidata.org/entity/"
+  mesh: "http://id.nlm.nih.gov/mesh/"
+  atc: "http://www.whocc.no/atc_ddd_index/?code="
+  yago: "http://yago-knowledge.org/resource/"
+  dbr: "http://dbpedia.org/resource/"
+  rdf: "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
 entities:
 - id: "nphpt"
   ontologyKind: "CLASS"
   schemaTypes:
   - "MedicalCondition"
-  - "DiseaseOrSyndrome"
   prefLabel: "Normocalcemic Hyperparathyroidism"
   altLabels:
   - "NPHPT"
@@ -70,7 +68,6 @@ entities:
   ontologyKind: "CLASS"
   schemaTypes:
   - "MedicalCondition"
-  - "DiseaseOrSyndrome"
   prefLabel: "Primary Hyperparathyroidism"
   altLabels:
   - "PHPT"
@@ -97,9 +94,8 @@ entities:
   schemaTypes:
   - "Observation"
   - "QuantitativeValue"
-  - "ClinicalPattern"
+  - "Patient"
   - "MedicalCondition"
-  - "ClinicalFinding"
   prefLabel: "Intermittent Hypercalcemia"
   altLabels:
   - "episodic hypercalcemia"
@@ -122,9 +118,8 @@ entities:
   schemaTypes:
   - "Observation"
   - "QuantitativeValue"
-  - "ClinicalPattern"
+  - "Patient"
   - "MedicalCondition"
-  - "ClinicalFinding"
   prefLabel: "Persistent Normocalcemia"
   altLabels:
   - "consistent normocalcemia"
@@ -196,7 +191,6 @@ entities:
   ontologyKind: "CLASS"
   schemaTypes:
   - "MedicalCondition"
-  - "DiseaseOrSyndrome"
   prefLabel: "Secondary Hyperparathyroidism"
   altLabels:
   - "secondary HPT"
@@ -222,8 +216,8 @@ entities:
   ontologyKind: "CLASS"
   schemaTypes:
   - "Class"
-  - "ScientificHypothesis"
-  - "MedicalEntity"
+  - "Statement"
+  - "PathologyTest"
   prefLabel: "NPHPT as Mild Form of PHPT Hypothesis"
   altLabels:
   - "normocalcemic hyperparathyroidism is a mild form of primary hyperparathyroidism"
@@ -233,7 +227,7 @@ entities:
   definition: "Hypothesis that normocalcemic hyperparathyroidism represents a mild\
     \ form of primary hyperparathyroidism supported by similar calcium variability,\
     \ similar underlying pathology, and PARAT consensus statement."
-  uplinksToCore: "schema:MedicalEntity"
+  uplinksToCore: "schema:PathologyTest"
   evidenceQuote: "We believe that NPHPT is a variant of PHPT. This issue has been\
     \ recently addressed by the first European Society of Endocrinology Workshop (PARAT)."
   canonicalSymbol: "nphpt_mild_phpt_hypothesis"
@@ -313,7 +307,7 @@ entities:
   ontologyKind: "CLASS"
   schemaTypes:
   - "Event"
-  - "NamedDay"
+  - "Bone"
   prefLabel: "Index Day"
   altLabels:
   - "baseline date"
@@ -357,7 +351,7 @@ entities:
 - id: "dxa_scanner_hologic"
   ontologyKind: "INDIVIDUAL"
   schemaTypes:
-  - "Device"
+  - "Energy"
   - "MedicalDevice"
   prefLabel: "Hologic DXA Scanner"
   altLabels:
@@ -372,7 +366,7 @@ entities:
   definition: "Three Hologic dual-energy X-ray absorptiometry scanners used at the\
     \ Metabolic Bone Centre for BMD measurement of lumbar spine and proximal femur,\
     \ cross-calibrated at installation, with LSC of 4.5%."
-  uplinksToCore: "schema:Device"
+  uplinksToCore: "schema:Energy"
   evidenceQuote: "BMD was performed using dual-energy X-ray absorptiometry (DXA) of\
     \ the lumbar spine and the proximal femur in posteroanterior projection. At the\
     \ time of the study, there were 3 Hologic DXA scanners within the center."
@@ -400,9 +394,7 @@ entities:
 - id: "mahalanobis_distance_classification"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "ClinicalFormula"
-  - "Thing"
-  - "StatisticalMethod"
+  - "Distance"
   prefLabel: "Mahalanobis Distance Classification Method"
   altLabels:
   - "bivariate statistical approach"
@@ -413,7 +405,7 @@ entities:
   definition: "A multivariate statistical approach using Mahalanobis distance to define\
     \ an ellipse boundary separating 'normal' individuals from outliers in bivariate\
     \ adjusted calcium and PTH space, with outlier threshold MD² > χ²₂,₀.₉₇₅ = 7.378."
-  uplinksToCore: "schema:Thing"
+  uplinksToCore: "schema:Distance"
   evidenceQuote: "Mahalanobis distance is a multidimensional generalization of the\
     \ concept of measuring the number of SDs away an observation is from the mean\
     \ of a distribution."
@@ -445,8 +437,8 @@ entities:
 - id: "log10_transformation_ca_pth"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "ClinicalFormula"
-  - "StatisticalMethod"
+  - "MedicalEntity"
+  - "StatisticalVariable"
   prefLabel: "Log10 Transformation of Calcium and PTH"
   altLabels:
   - "log transformation"
@@ -466,8 +458,7 @@ entities:
 - id: "within_subject_variability_anova"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "ClinicalFormula"
-  - "StatisticalMethod"
+  - "MedicalEntity"
   prefLabel: "Within-Subject Variability ANOVA Method"
   altLabels:
   - "pooled within-subject SD"
@@ -488,8 +479,7 @@ entities:
 - id: "mixed_linear_model_followup"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "ClinicalFormula"
-  - "StatisticalMethod"
+  - "MedicalEntity"
   prefLabel: "Mixed Linear Model for Follow-Up Analysis"
   altLabels:
   - "mixed effects model"
@@ -511,8 +501,7 @@ entities:
 - id: "mann_whitney_urine_calcium_test"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "ClinicalFormula"
-  - "StatisticalMethod"
+  - "MedicalTest"
   prefLabel: "Mann-Whitney Test for Urine Calcium Comparison"
   altLabels:
   - "Mann-Whitney U test"
@@ -547,7 +536,7 @@ entities:
 - id: "ellipse_normal_boundary"
   ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
-  - "ClinicalClassificationBoundary"
+  - "Patient"
   prefLabel: "Mahalanobis Ellipse Normal Boundary"
   altLabels:
   - "normal ellipse"
@@ -568,8 +557,7 @@ entities:
   ontologyKind: "CLASS"
   schemaTypes:
   - "Class"
-  - "MedicalClassificationSystem"
-  - "ClinicalClassificationSystem"
+  - "Patient"
   prefLabel: "Ten Category Biochemical Classification System"
   altLabels:
   - "10-category system"
@@ -582,7 +570,7 @@ entities:
     \ normoparathyroid hypercalcemia, normoparathyroid hypocalcemia, unclassified\
     \ abnormal) based on Mahalanobis ellipse membership and laboratory reference intervals\
     \ for adjusted calcium and PTH."
-  uplinksToCore: "schema:MedicalClassificationSystem"
+  uplinksToCore: "schema:Patient"
   evidenceQuote: "Patients were divided into 10 categories based on their laboratory\
     \ intervals for adjusted calcium and PTH."
   canonicalSymbol: "ten_category_biochemical_classification"
@@ -613,7 +601,7 @@ entities:
   ontologyKind: "CLASS"
   schemaTypes:
   - "QuantitativeValue"
-  - "ClinicalCriterion"
+  - "SurgicalProcedure"
   prefLabel: "FHH Exclusion Criteria"
   altLabels:
   - "familial hypocalciuric hypercalcemia rule-out"
@@ -622,7 +610,7 @@ entities:
   definition: "Criteria to exclude FHH from PHPT diagnosis: 24-hour urine calcium\
     \ >2.5 mmol/24h or fractional excretion >0.02, or surgically proven PHPT with\
     \ correction of hypercalcemia after parathyroidectomy."
-  uplinksToCore: "schema:MedicalEntity"
+  uplinksToCore: "schema:SurgicalProcedure"
   evidenceQuote: "To include only patients with PHPT in this group, one or more of\
     \ the following criteria were used: 24-hour urine calcium greater than 2.5 mmol/24\
     \ h or fractional excretion greater than 0.02; or surgically proven PHPT."
@@ -754,7 +742,7 @@ entities:
 - id: "parat_consensus"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "ConsensusStatement"
+  - "Statement"
   prefLabel: "First PARAT Consensus Statement"
   altLabels:
   - "PARAT workshop"
@@ -765,7 +753,7 @@ entities:
     \ Workshop on Asymptomatic Primary Hyperparathyroidism noting that individual\
     \ variation in total calcium is 4 times narrower than the population reference\
     \ interval."
-  uplinksToCore: "schema:ConsensusStatement"
+  uplinksToCore: "schema:Statement"
   canonicalSymbol: "parat_consensus"
   entityClasses:
   - "clinical_classification_system"
@@ -777,7 +765,7 @@ entities:
   definition: "Observation from several studies that multiglandular disease is more\
     \ common in NPHPT patients compared to PHPT patients, though not all studies reach\
     \ statistical significance."
-  uplinksToCore: "schema:MedicalEntity"
+  uplinksToCore: "schema:MedicalStudy"
   evidenceQuote: "A few studies report that multiglandular disease is more common\
     \ in NPHPT but not all reach statistical significance."
   canonicalSymbol: "multiglandular_disease_nphpt_association"
@@ -789,7 +777,7 @@ entities:
   broader: "pathophysiological_concept"
   definition: "Most studies report that the average parathyroid adenoma weight was\
     \ lower in the NPHPT group compared to the PHPT group of patients."
-  uplinksToCore: "schema:MedicalEntity"
+  uplinksToCore: "schema:MedicalStudy"
   evidenceQuote: "Most studies report that the average adenoma weight was lower in\
     \ the NPHPT group compared to the PHPT group of patients."
   canonicalSymbol: "adenoma_weight_nphpt_vs_phpt"
@@ -802,7 +790,7 @@ entities:
   definition: "Finding that truly persistent normocalcemia throughout follow-up is\
     \ rare in NPHPT patients; if international guidelines were strictly applied requiring\
     \ consistent normocalcemia, the prevalence would be zero."
-  uplinksToCore: "schema:MedicalEntity"
+  uplinksToCore: "schema:MedicalGuideline"
   evidenceQuote: "If the international guidelines were strictly applied, the prevalence\
     \ of NPHPT in this population would be zero."
   canonicalSymbol: "persistent_normocalcemia_rare_finding"
@@ -816,7 +804,7 @@ entities:
   definition: "Finding from Czech Republic study that mean baseline calcium of patients\
     \ who remained normocalcemic was significantly lower than those who became hypercalcemic,\
     \ suggesting baseline calcium level predicts disease progression."
-  uplinksToCore: "schema:MedicalEntity"
+  uplinksToCore: "schema:MedicalStudy"
   evidenceQuote: "The mean baseline calcium of patients who remained normocalcemic\
     \ was significantly lower than the ones that became hypercalcemic."
   canonicalSymbol: "baseline_calcium_predictor_progression"
@@ -826,7 +814,7 @@ entities:
 - id: "calcium_sensing_receptor_snp_rs17251221"
   ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
-  - "GeneticVariant"
+  - "Patient"
   prefLabel: "Calcium Sensing Receptor SNP rs17251221 (A986S)"
   altLabels:
   - "CASR A986S"
@@ -835,7 +823,7 @@ entities:
   definition: "Single-nucleotide polymorphism in the calcium sensing receptor gene\
     \ linked to PTH resistance; the S allele is associated with higher PTH levels\
     \ in NPHPT patients."
-  uplinksToCore: "schema:GeneticVariant"
+  uplinksToCore: "schema:Patient"
   evidenceQuote: "the fact that the single-nucleotide polymorphism rs17251221 (A986S)\
     \ in the calcium sensing receptor has been linked to PTH resistance"
   canonicalSymbol: "calcium_sensing_receptor_snp_rs17251221"
@@ -847,7 +835,7 @@ entities:
 - id: "pth_resistance"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "PathophiologicalProcess"
+  - "MedicalEntity"
   prefLabel: "Parathyroid Hormone Resistance"
   altLabels:
   - "PTH resistance"
@@ -855,7 +843,7 @@ entities:
   definition: "Reduced biological response to parathyroid hormone, potentially caused\
     \ by calcium sensing receptor mutations, proposed as an underlying mechanism for\
     \ NPHPT."
-  uplinksToCore: "schema:PathophiologicalProcess"
+  uplinksToCore: "schema:MedicalEntity"
   evidenceQuote: "Based on the hypothesis that NPHPT can be caused by PTH resistance"
   canonicalSymbol: "pth_resistance"
   entityClasses:
@@ -863,7 +851,7 @@ entities:
 - id: "age_related_pth_reference_interval"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "ClinicalReferenceInterval"
+  - "MedicalEntity"
   prefLabel: "Age-Related PTH Reference Interval"
   altLabels:
   - "age-adjusted PTH reference range"
@@ -871,7 +859,7 @@ entities:
   definition: "Proposed age-specific upper limit for PTH reference interval, since\
     \ PTH increases with age independent of 25(OH)D, ionized calcium, phosphate, and\
     \ renal function."
-  uplinksToCore: "schema:ClinicalReferenceInterval"
+  uplinksToCore: "schema:MedicalEntity"
   evidenceQuote: "It has been previously suggested that age-related PTH reference\
     \ intervals should be established"
   canonicalSymbol: "age_related_pth_reference_interval"
@@ -881,7 +869,7 @@ entities:
 - id: "loss_of_calcium_homeostasis_parathyroid_tumor"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "PathophysiologicalProcess"
+  - "MedicalCause"
   prefLabel: "Loss of Calcium Homeostasis by Parathyroid Tumor"
   altLabels:
   - "parathyroid tumor calcium homeostasis loss"
@@ -889,7 +877,7 @@ entities:
   definition: "Mechanism whereby a parathyroid tumor causes increased variability\
     \ of serum calcium, with calcium varying by more than 0.25 mmol/L from month to\
     \ month after conversion to PHPT."
-  uplinksToCore: "schema:PathophysiologicalProcess"
+  uplinksToCore: "schema:MedicalCause"
   evidenceQuote: "The authors suggested this could be a loss of calcium homeostasis\
     \ by a parathyroid tumor."
   canonicalSymbol: "loss_of_calcium_homeostasis_parathyroid_tumor"
@@ -898,7 +886,7 @@ entities:
 - id: "international_guidelines_monitoring"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "ClinicalPracticeGuideline"
+  - "MedicalGuideline"
   prefLabel: "International Guidelines for NPHPT/PHPT Monitoring"
   altLabels:
   - "guidelines on asymptomatic PHPT monitoring"
@@ -906,14 +894,14 @@ entities:
   definition: "Recommendations that calcium and PTH should be tested every year and\
     \ BMD check performed every 1 to 2 years; progression to hypercalcemia warrants\
     \ treatment per asymptomatic PHPT guidelines."
-  uplinksToCore: "schema:ClinicalPracticeGuideline"
+  uplinksToCore: "schema:MedicalGuideline"
   canonicalSymbol: "international_guidelines_monitoring"
   entityClasses:
   - "clinical_guideline"
 - id: "overdiagnosis_nphpt_age"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "ClinicalRisk"
+  - "MedicalEntity"
   prefLabel: "Overdiagnosis of NPHPT Due to Current PTH Reference Interval"
   altLabels:
   - "NPHPT overdiagnosis older individuals"
@@ -921,7 +909,7 @@ entities:
   definition: "Risk that using current non-age-adjusted PTH reference intervals leads\
     \ to overdiagnosis of NPHPT in older individuals who may have age-appropriate\
     \ PTH elevations."
-  uplinksToCore: "schema:ClinicalRisk"
+  uplinksToCore: "schema:MedicalEntity"
   canonicalSymbol: "overdiagnosis_nphpt_age"
   entityClasses:
   - "clinical_risk"
@@ -929,7 +917,7 @@ entities:
 - id: "nphpt_age_adjusted_definition_proposal"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "ClassificationMethod"
+  - "DiagnosticProcedure"
   prefLabel: "Age-Adjusted PTH Reference Interval Definition for NPHPT"
   altLabels:
   - "age-adjusted PTH approach"
@@ -937,7 +925,7 @@ entities:
   definition: "Proposed definitional framework where PTH reference intervals are adjusted\
     \ for age, which may eliminate the NPHPT diagnosis entirely since PTH increases\
     \ with age independent of calcium, vitamin D, phosphate, and renal function."
-  uplinksToCore: "schema:ClassificationMethod"
+  uplinksToCore: "schema:DiagnosticProcedure"
   evidenceQuote: "If we adjust the reference interval for PTH for age and use the\
     \ current definition, NPHPT may not exist, as shown in this study."
   canonicalSymbol: "nphpt_age_adjusted_definition_proposal"
@@ -946,7 +934,7 @@ entities:
 - id: "nphpt_average_calcium_definition_proposal"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "ClassificationMethod"
+  - "MedicalEntity"
   prefLabel: "Average Calcium Definition for NPHPT"
   altLabels:
   - "mean calcium approach"
@@ -955,7 +943,7 @@ entities:
   definition: "Proposed definitional framework where NPHPT is defined as having the\
     \ average calcium within normal limits rather than requiring persistently normal\
     \ values, relaxing the strict persistence criterion."
-  uplinksToCore: "schema:ClassificationMethod"
+  uplinksToCore: "schema:MedicalEntity"
   evidenceQuote: "Another approach would be to revisit the current definition, and\
     \ NPHPT should be defined as having the average calcium within normal limits (and\
     \ not requiring it to be persistently normal)."
@@ -965,7 +953,7 @@ entities:
 - id: "nphpt_as_phpt_variant_model"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "DiseaseClassificationModel"
+  - "MedicalGuideline"
   prefLabel: "NPHPT as Mild Variant of PHPT Model"
   altLabels:
   - "PARAT consensus model"
@@ -975,7 +963,7 @@ entities:
     \ of PHPT and managed according to current PHPT guidelines, supported by similar\
     \ pathology, adenoma characteristics, and calcium variability patterns between\
     \ the two conditions."
-  uplinksToCore: "schema:DiseaseClassificationModel"
+  uplinksToCore: "schema:MedicalGuideline"
   evidenceQuote: "Another way forward would be to consider NPHPT as a variant of PHPT\
     \ and follow-up and treat according to the current guidelines as suggested in\
     \ the consensus statement of the first PARAT."
@@ -1007,13 +995,13 @@ entities:
 - id: "ckd_epi_equation_accuracy_impact"
   ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
-  - "MeasurementMethodology"
+  - "Patient"
   prefLabel: "CKD-EPI Equation Accuracy Impact on Borderline eGFR"
   broader: "egfr"
   definition: "The implementation of the CKD-EPI equation may improve accuracy in\
     \ patients with eGFR of 50-60 mL/min/1.73m², potentially reducing clustering as\
     \ CKD but increasing identification of older individuals with CKD."
-  uplinksToCore: "schema:MeasurementMethodology"
+  uplinksToCore: "schema:Patient"
   evidenceQuote: "The impact of implementing the CKD-EPI equation is that it may have\
     \ improved the accuracy in patients with an eGFR of 50 to 60 mL/min/1.73 m2 and\
     \ might have resulted in fewer people being clustered as CKD. However, it might\
@@ -1024,7 +1012,7 @@ entities:
 - id: "continuous_observation_recommendation"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "ClinicalManagementProtocol"
+  - "Observation"
   prefLabel: "Continuous Observation for Persistent Hypercalcemic Hyperparathyroidism"
   altLabels:
   - "watchful waiting protocol"
@@ -1032,7 +1020,7 @@ entities:
     \ calcium: continuous observation for development of persistent hypercalcemic\
     \ hyperparathyroidism, with surgery decisions deferred until persistently high\
     \ calcium levels are confirmed."
-  uplinksToCore: "schema:ClinicalManagementProtocol"
+  uplinksToCore: "schema:Observation"
   evidenceQuote: "Our recommendation for managing a patient with high PTH and normal\
     \ calcium is continuous observation for the development of persistent hypercalcemic\
     \ hyperparathyroidism."
@@ -1059,12 +1047,12 @@ entities:
 - id: "figure_five_mean_calcium_groups"
   ontologyKind: "INDIVIDUAL"
   schemaTypes:
-  - "NamedIndividual"
+  - "Patient"
   prefLabel: "Figure 5 Mean Calcium Grouping"
   definition: "Figure demonstrating that if mean calcium were used instead of individual\
     \ measurements, 10 of 11 NPHPT patients and 16 of 17 PHPT patients would retain\
     \ their respective classifications."
-  uplinksToCore: "schema:NamedIndividual"
+  uplinksToCore: "schema:Patient"
   canonicalSymbol: "figure_five_mean_calcium_groups"
   entityClasses:
   - "clinical_classification_boundary"
@@ -1091,7 +1079,7 @@ entities:
 - id: "phpt_mean_urine_calcium_24h"
   uplinksToCore: "schema:MedicalEntity"
 - id: "nphpt_strict_guideline_prevalence"
-  uplinksToCore: "schema:MedicalEntity"
+  uplinksToCore: "schema:MedicalGuideline"
 - id: "s_allele_carriers_nphpt"
   uplinksToCore: "schema:MedicalEntity"
 - id: "no_association_s_allele_phpt"
@@ -1148,9 +1136,9 @@ entities:
   - "mesh:D015415"
 - id: "bone_density"
   schemaTypes:
-  - "MedicalEntity"
+  - "Bone"
   prefLabel: "Bone Density"
-  uplinksToCore: "schema:MedicalEntity"
+  uplinksToCore: "schema:Bone"
   canonicalSymbol: "bone_density"
   codes:
   - "mesh:D015519"
@@ -1166,9 +1154,9 @@ entities:
   - "mesh:D002118"
 - id: "case_control_studies"
   schemaTypes:
-  - "MedicalEntity"
+  - "MedicalStudy"
   prefLabel: "Case-Control Studies"
-  uplinksToCore: "schema:MedicalEntity"
+  uplinksToCore: "schema:MedicalStudy"
   canonicalSymbol: "case_control_studies"
   codes:
   - "mesh:D016022"
@@ -1182,9 +1170,9 @@ entities:
   - "mesh:D005260"
 - id: "follow_up_studies"
   schemaTypes:
-  - "MedicalEntity"
+  - "MedicalStudy"
   prefLabel: "Follow-Up Studies"
-  uplinksToCore: "schema:MedicalEntity"
+  uplinksToCore: "schema:MedicalStudy"
   canonicalSymbol: "follow_up_studies"
   codes:
   - "mesh:D005500"
@@ -1240,9 +1228,9 @@ entities:
   - "mesh:D011379"
 - id: "retrospective_studies"
   schemaTypes:
-  - "MedicalEntity"
+  - "MedicalStudy"
   prefLabel: "Retrospective Studies"
-  uplinksToCore: "schema:MedicalEntity"
+  uplinksToCore: "schema:MedicalStudy"
   canonicalSymbol: "retrospective_studies"
   codes:
   - "mesh:D012189"
