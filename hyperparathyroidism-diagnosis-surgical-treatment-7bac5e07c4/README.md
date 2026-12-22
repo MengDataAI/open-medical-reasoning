@@ -16,7 +16,7 @@ This repository directory contains the machine-verifiable **neuro-symbolic AI** 
 > [!NOTE]
 > **AI-Generated Content Notice:** All KnowledgeModules, symbolic rules, formulas, ontology triples, summaries, and documentation in this repository are **AI-generated** via automated symbolization of published medical studies and clinical guidelines. Always verify outputs against the authoritative primary publication.
 
-**KnowledgeModuleID:** `0ac043ca-f5c4-4ada-bac9-7cf2da3089cf` · **Slug:** `hyperparathyroidism-diagnosis-surgical-treatment-7bac5e07c4` · **Domain:** `medicine` · **Document Type:** `research_article` · **PMID:** [42434307](https://pubmed.ncbi.nlm.nih.gov/42434307/) · **DOI:** [10.3389/fendo.2026.1809252](https://doi.org/10.3389/fendo.2026.1809252) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `draft` · **Extracted:** `2026-12-17T02:42:56.129788950Z` (v2.0.0)
+**KnowledgeModuleID:** `0ac043ca-f5c4-4ada-bac9-7cf2da3089cf` · **Slug:** `hyperparathyroidism-diagnosis-surgical-treatment-7bac5e07c4` · **Domain:** `medicine` · **Document Type:** `research_article` · **PMID:** [42434307](https://pubmed.ncbi.nlm.nih.gov/42434307/) · **DOI:** [10.3389/fendo.2026.1809252](https://doi.org/10.3389/fendo.2026.1809252) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `auto_reviewed` · **Extracted:** `2026-12-17T02:42:56.129788950Z` (v2.0.0)
 
 - **Classification Areas:** `endocrinology/hyperparathyroidism`
 - **Keywords:** `hyperparathyroidism` · `parathyroidectomy` · `parathyroid hormone` · `hypercalcemia` · `intraoperative PTH monitoring` · `minimally invasive parathyroidectomy` · `secondary hyperparathyroidism` · `tertiary hyperparathyroidism` · `normocalcemic primary hyperparathyroidism` · `hungry bone syndrome` · `calcimimetics` · `bilateral neck exploration`
@@ -36,7 +36,7 @@ This neuro-symbolic AI study and its underlying knowledge module are indexed on 
 
 ### Verification Summary
 
-- **Verification Gate:** **VERIFIED** (`41/41` simulation tests passed · `1506` ontology triples · `89` symbolic rules)
+- **Verification Gate:** **VERIFIED** (`41/41` simulation tests passed · `1507` ontology triples · `89` symbolic rules)
 
 ## Neuro-Symbolic AI Execution in YPipe
 
@@ -53,7 +53,8 @@ Attach this module to a YPipe `YAgent` or `SmartPipes` workflow manifest:
 ```yaml
 spec:
   knowledgeModules:
-    - hyperparathyroidism-diagnosis-surgical-treatment-7bac5e07c4/hyperparathyroidism-diagnosis-surgical-treatment-7bac5e07c4.knowledgemodule.ypipe
+    - uri: "./hyperparathyroidism-diagnosis-surgical-treatment-7bac5e07c4/hyperparathyroidism-diagnosis-surgical-treatment-7bac5e07c4.knowledgemodule.ypipe"
+      version: "latest"
 ```
 
 Download **[YPipe Free (macOS, Windows, Linux)](https://ypipe.com/download)** or connect your AI assistant via the **[YPipe MCP Server](https://ypipe.com/mcp/)** (`https://ypipe.com/mcp` → local `http://127.0.0.1:12000/mcp`).
@@ -450,7 +451,7 @@ Evaluate patient with serum calcium 17.6 mg/dL, pth level 75 pg/mL, egfr 70 mL/m
 - **Legal & Provenance Files:** [Module `./LICENSE`](./LICENSE) · [Module `./NOTICE`](./NOTICE) · [Module `./hyperparathyroidism-diagnosis-surgical-treatment-7bac5e07c4.provenance.ypipe`](./hyperparathyroidism-diagnosis-surgical-treatment-7bac5e07c4.provenance.ypipe)
 - **No Endorsement:** Attribution is provided solely to credit the original source(s). No endorsement of [YPipe](https://ypipe.com) or this derived KnowledgeModule by the original authors, medical societies, standards bodies, or publishers is implied.
 - **Domain Disclaimer:** USE AT YOUR OWN RISK — NOT MEDICAL ADVICE: Automated neuro-symbolic clinical symbolization provided "AS IS" without warranty of any kind; may contain extraction, formula, or threshold errors. Never use for patient diagnosis or treatment without independent verification against the primary clinical guideline by a qualified, licensed clinician.
-- **Governance & Review Status:** `draft`
+- **Governance & Review Status:** `auto_reviewed`
 - **Automated Extraction Provenance:** YPipe KnowledgeModule Extractor `v2.0.0` — model `qwen4-35b-a3b` (provider: `alibaba-cloud`)
 
 ### Acquisition Sources
