@@ -1,9 +1,8 @@
 # Risk & Liability: Automated neuro-symbolic symbolization provided "AS IS" FOR USE AT YOUR OWN RISK without warranty; may contain symbolization errors or omissions. Not medical, legal, financial, or professional advice — verify against the authoritative primary source with a qualified professional.
 # KnowledgeModuleID: a3a4520f-6dd6-49ca-a081-76a9a2e891af
-# SPDX-FileCopyrightText: © The Author(s) 2024
+# SPDX-FileCopyrightText: 2024 Sietse van Mossel, Sopany Saing, Natasha Appelman-Dijkstra et al.. Cost-effectiveness of one-stop-shop [18F]Fluorocholine PET/CT to localise parathyroid adenomas in patients suffering from primary hyperparathyroidism. European Journal of Nuclear Medicine and Molecular Imaging (2024). DOI: 10.1007/s00259-024-06771-1. License: CC-BY-4.0
 # SPDX-License-Identifier: CC-BY-4.0
 # Source License: CC-BY-4.0
-# Source Copyright: © The Author(s) 2024
 # Source Attribution: Sietse van Mossel, Sopany Saing, Natasha Appelman-Dijkstra et al.. Cost-effectiveness of one-stop-shop [18F]Fluorocholine PET/CT to localise parathyroid adenomas in patients suffering from primary hyperparathyroidism. European Journal of Nuclear Medicine and Molecular Imaging (2024). DOI: 10.1007/s00259-024-06771-1. License: CC-BY-4.0
 # Modifications: Adapted and symbolized into structured YPipe KnowledgeModule artifacts from the upstream source (see ./NOTICE).
 # Extraction Model: qwen4-35b-a3b (provider: alibaba-cloud, visionModel: gemini-4-neon-medium, extractor: v2.0.0)
@@ -98,9 +97,8 @@ spec:
     - name: "Lioe-Fee de Geus-Oei"
     - name: "Dennis Vriens"
     license: "CC-BY-4.0"
-    attribution: "Sietse van Mossel, Sopany Saing, Natasha Appelman-Dijkstra et al..\
-      \ Cost-effectiveness of one-stop-shop [18F]Fluorocholine PET/CT to localise\
-      \ parathyroid adenomas in patients suffering from primary hyperparathyroidism.\
+    attribution: "Cost-effectiveness of one-stop-shop [18F]Fluorocholine PET/CT to\
+      \ localise parathyroid adenomas in patients suffering from primary hyperparathyroidism.\
       \ European Journal of Nuclear Medicine and Molecular Imaging (2024). DOI: 10.1007/s00259-024-06771-1.\
       \ License: CC-BY-4.0"
     location:
@@ -159,13 +157,33 @@ spec:
       countryCode: "NL"
     pmcid: "PMC11457719"
     openAlexWorkId: "W4399354615"
-    canonicalStudyKey: "doi:10.1007/s00259-024-06771-1"
+    canonicalStudyKey: "text:cost effectiveness of one stop shop 18f fluorocholine\
+      \ pet ct to localise parathyroid adenomas in patients suffering from primary\
+      \ hyperparathyroidism abstract purpose we conducted a cost effectiveness analysis\
+      \ in which we compared a preoperative 18f fluorocholine pet ct based one stop\
+      \ shop imaging strategy with current best practice in which 18f fluorocholine\
+      \ pet ct is only recommended after negative or inconclusive 99mtc tc methoxy\
+      \ isobutyl isonitrile spect ct for patients suffering from primary hyperparathyroidism\
+      \ we investigated whether the one stop shop strategy performs as well as current\
+      \ best practice but at lower costs methods we developed a cohort level state\
+      \ transition model to evaluate both imaging strategies respecting an intraoperative\
+      \ parathyroid hormone monitored treatment setting as well as a traditional treatment\
+      \ setting the model reflects patients hospital journeys after biochemically\
+      \ diagnosed primary hyperparathyroidism a cycle length of twelve months and\
+      \ a lifetime horizon were used we conducted probabilistic analyses simulating\
+      \ 50 000 cohorts to assess joint parameter uncertainty the incremental net monetary\
+      \ benefit and cost for each quality adjusted life year were estimated furthermore\
+      \ threshold analyses regarding the tariff of 18f fluorocholine pet ct and the\
+      \ sensitivity of 99mtc tc methoxy isobutyl isonitrile spect ct were performed\
+      \ results the simulated"
     identifiers:
       doi: "10.1007/s00259-024-06771-1"
       pmid: "38837058"
       pmcid: "PMC11457719"
       openAlexWorkId: "W4399354615"
       url: "https://pubmed.ncbi.nlm.nih.gov/38837058"
+    publicationTypes:
+    - "Journal Article"
   sub_intents:
   - name: "diagnose_primary_hyperparathyroidism"
     description: "Confirms biochemical diagnosis of primary hyperparathyroidism by\
@@ -274,7 +292,6 @@ spec:
     - "intact_pth"
     optionalParameters:
     - "imaging_localization_result"
-    - "bone_density_t_score"
     - "renal_function_status"
     - "fracture_history"
     - "surgery_declined_or_contraindicated"
@@ -299,7 +316,6 @@ spec:
     optionalParameters:
     - "time_since_initial_treatment"
     - "postoperative_pth_nadir"
-    - "bone_density_t_score"
     - "renal_function_status"
     - "secondary_disorder_present"
   requiredCapabilities:
@@ -339,7 +355,6 @@ spec:
     expectedInputs:
     - "serum_calcium"
     - "intact_pth"
-    - "bone_density_t_score"
     - "fracture_history"
     - "renal_function_status"
     - "surgery_declined_or_contraindicated"
@@ -360,7 +375,7 @@ spec:
       description: "Serum total calcium concentration used to establish hypercalcemia\
         \ as part of the biochemical diagnostic criteria for primary hyperparathyroidism."
       grounding:
-        schemaOrg: "https://schema.org/MedicalTest"
+        schemaOrg: "https://schema.org/BloodTest"
         codes:
         - "loinc:17861-6"
         - "sctid:166700005"
@@ -384,6 +399,13 @@ spec:
         - 25.0
       rangeArchetype: "quantitative_boundary"
       dimension: "dimension:concentration"
+      enum:
+        low:
+          description: "low"
+        normal:
+          description: "normal"
+        elevated:
+          description: "elevated"
     intact_pth:
       type: "number"
       unit: "pg/mL"
@@ -413,6 +435,13 @@ spec:
         - 1000.0
       rangeArchetype: "quantitative_boundary"
       dimension: "dimension:concentration"
+      enum:
+        low:
+          description: "low"
+        normal:
+          description: "normal"
+        elevated:
+          description: "elevated"
     serum_vitamin_d:
       type: "number"
       unit: "ng/mL"
@@ -511,7 +540,7 @@ spec:
         \ single focal parathyroid adenoma, multiglandular disease, or no localisable\
         \ lesion was identified, guiding surgical approach selection."
       grounding:
-        schemaOrg: "https://schema.org/MedicalProcedure"
+        schemaOrg: "https://schema.org/SurgicalProcedure"
       synonyms:
       - "localisation result"
       - "imaging finding"
@@ -578,7 +607,7 @@ spec:
         \ scanning, which varies between institutions and countries and directly influences\
         \ the cost-effectiveness of the one-stop-shop imaging strategy."
       grounding:
-        schemaOrg: "https://schema.org/MedicalTest"
+        schemaOrg: "https://schema.org/ImagingTest"
       synonyms:
       - "PET/CT tariff"
       - "FCH PET/CT cost"
@@ -597,6 +626,11 @@ spec:
         - 1445.0
       rangeArchetype: "quantitative_boundary"
       dimension: "dimension:currency"
+      enum:
+        below_cost_effectiveness_threshold:
+          description: "below cost effectiveness threshold"
+        at_or_above_cost_effectiveness_threshold:
+          description: "at or above cost effectiveness threshold"
     mibi_spect_ct_sensitivity:
       type: "number"
       unit: "%"
@@ -622,6 +656,11 @@ spec:
         - 90.0
       rangeArchetype: "ratio_fraction"
       dimension: "dimension:ratio"
+      enum:
+        low_sensitivity:
+          description: "low sensitivity"
+        high_sensitivity:
+          description: "high sensitivity"
     willingness_to_pay_threshold:
       type: "number"
       unit: "EUR"
@@ -648,20 +687,11 @@ spec:
         - 100000.0
       rangeArchetype: "quantitative_boundary"
       dimension: "dimension:currency"
-    bone_density_t_score:
-      type: "number"
-      description: "Lowest T-score across measured skeletal sites (lumbar spine, hip,\
-        \ or distal radius) used to assess bone involvement in primary hyperparathyroidism\
-        \ and guide pharmacotherapy selection."
-      grounding:
-        schemaOrg: "https://schema.org/MedicalTest"
-      synonyms:
-      - "T-score"
-      - "BMD T-score"
-      - "lowest T-score"
-      - "bone density t score"
-      - "lowest t-score across measured skeletal sites"
-      rangeArchetype: "quantitative_boundary"
+      enum:
+        below_recommended:
+          description: "below recommended"
+        dutch_recommended_or_above:
+          description: "dutch recommended or above"
     fracture_history:
       type: "boolean"
       description: "Whether the patient has a history of fragility fractures, which\
@@ -745,7 +775,7 @@ spec:
         \ or is contraindicated due to comorbidities, redirecting management toward\
         \ pharmacotherapy and active surveillance."
       grounding:
-        schemaOrg: "https://schema.org/MedicalProcedure"
+        schemaOrg: "https://schema.org/SurgicalProcedure"
       synonyms:
       - "surgery refused"
       - "non-surgical candidate"
@@ -1262,7 +1292,7 @@ spec:
     studyHash: "4e23a728d2"
     knowledgeModuleId: "f8f25fff-6146-3a37-93e1-7210549b1c12"
   extractedAt: "2026-12-17T01:30:26.047279097Z"
-  updatedAt: "2026-12-17T03:05:28.456889626Z"
+  updatedAt: "2026-12-22T12:26:31.023896694Z"
   extractorVersion: "2.0.0"
   extractionProvider: "alibaba-cloud"
   extractionModel: "qwen4-35b-a3b"
@@ -1283,4 +1313,4 @@ runtime:
   downloadUrl: "https://ypipe.com/download"
   mcpUrl: "https://ypipe.com/mcp"
   localMcpUrl: "http://127.0.0.1:12000/mcp"
-  launchUrl: "https://ypipe.com/reasoning/?knowledgemodule=https://github.com/neurosymbolic-ai/open-medical-reasoning/blob/main/fch-pet-ct-one-stop-shop-cost-effectiveness-phpt-3b39eca198/fch-pet-ct-one-stop-shop-cost-effectiveness-phpt-3b39eca198.knowledgemodule.ypipe"
+  launchUrl: "https://ypipe.com/reasoning/?knowledgemodule=https://github.com/schmichri/test-knowledgemodules-v5/blob/main/fch-pet-ct-one-stop-shop-cost-effectiveness-phpt-3b39eca198/fch-pet-ct-one-stop-shop-cost-effectiveness-phpt-3b39eca198.knowledgemodule.ypipe"
