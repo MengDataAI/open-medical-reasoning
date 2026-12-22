@@ -16,7 +16,7 @@ This repository directory contains the machine-verifiable **neuro-symbolic AI** 
 > [!NOTE]
 > **AI-Generated Content Notice:** All KnowledgeModules, symbolic rules, formulas, ontology triples, summaries, and documentation in this repository are **AI-generated** via automated symbolization of published medical studies and clinical guidelines. Always verify outputs against the authoritative primary publication.
 
-**KnowledgeModuleID:** `3783162e-3717-3444-b35a-c93371464bba` · **Slug:** `shpt-phosphorus-reduction-prediction-tptx-52e0e9b921` · **Domain:** `medical` · **Document Type:** `research_article` · **PMID:** [40510469](https://pubmed.ncbi.nlm.nih.gov/40510469/) · **DOI:** [10.3389/fendo.2025.1584602](https://doi.org/10.3389/fendo.2025.1584602) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `draft` · **Extracted:** `2026-12-21T06:07:58.585169608Z` (v2.0.0)
+**KnowledgeModuleID:** `3783162e-3717-3444-b35a-c93371464bba` · **Slug:** `shpt-phosphorus-reduction-prediction-tptx-52e0e9b921` · **Domain:** `medical` · **Document Type:** `research_article` · **PMID:** [40510469](https://pubmed.ncbi.nlm.nih.gov/40510469/) · **DOI:** [10.3389/fendo.2025.1584602](https://doi.org/10.3389/fendo.2025.1584602) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `auto_reviewed` · **Extracted:** `2026-12-21T06:07:58.585169608Z` (v2.0.0)
 
 - **Classification Areas:** `endocrinology/hyperparathyroidism` · `nephrology/ckd-mineral-bone-disorder`
 - **Keywords:** `secondary hyperparathyroidism` · `total parathyroidectomy` · `serum phosphorus` · `hyperphosphatemia` · `alkaline phosphatase` · `iPTH` · `FT3` · `predictive scoring model` · `bone pain` · `CKD-MBD`
@@ -53,7 +53,8 @@ Attach this module to a YPipe `YAgent` or `SmartPipes` workflow manifest:
 ```yaml
 spec:
   knowledgeModules:
-    - shpt-phosphorus-reduction-prediction-tptx-52e0e9b921/shpt-phosphorus-reduction-prediction-tptx-52e0e9b921.knowledgemodule.ypipe
+    - uri: "./shpt-phosphorus-reduction-prediction-tptx-52e0e9b921/shpt-phosphorus-reduction-prediction-tptx-52e0e9b921.knowledgemodule.ypipe"
+      version: "latest"
 ```
 
 Download **[YPipe Free (macOS, Windows, Linux)](https://ypipe.com/download)** or connect your AI assistant via the **[YPipe MCP Server](https://ypipe.com/mcp/)** (`https://ypipe.com/mcp` → local `http://127.0.0.1:12000/mcp`).
@@ -541,7 +542,7 @@ A 52-year-old female with CKD-related SHPT undergoes first-time total parathyroi
 - **Legal & Provenance Files:** [Module `./LICENSE`](./LICENSE) · [Module `./NOTICE`](./NOTICE) · [Module `./shpt-phosphorus-reduction-prediction-tptx-52e0e9b921.provenance.ypipe`](./shpt-phosphorus-reduction-prediction-tptx-52e0e9b921.provenance.ypipe)
 - **No Endorsement:** Attribution is provided solely to credit the original source(s). No endorsement of [YPipe](https://ypipe.com) or this derived KnowledgeModule by the original authors, medical societies, standards bodies, or publishers is implied.
 - **Domain Disclaimer:** USE AT YOUR OWN RISK — NOT MEDICAL ADVICE: Automated neuro-symbolic clinical symbolization provided "AS IS" without warranty of any kind; may contain extraction, formula, or threshold errors. Never use for patient diagnosis or treatment without independent verification against the primary clinical guideline by a qualified, licensed clinician.
-- **Governance & Review Status:** `draft`
+- **Governance & Review Status:** `auto_reviewed`
 - **Automated Extraction Provenance:** YPipe KnowledgeModule Extractor `v2.0.0` — model `qwen4-35b-a3b` (provider: `alibaba-cloud`)
 
 ### Acquisition Sources
