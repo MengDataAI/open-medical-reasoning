@@ -16,7 +16,7 @@ This repository directory contains the machine-verifiable **neuro-symbolic AI** 
 > [!NOTE]
 > **AI-Generated Content Notice:** All KnowledgeModules, symbolic rules, formulas, ontology triples, summaries, and documentation in this repository are **AI-generated** via automated symbolization of published medical studies and clinical guidelines. Always verify outputs against the authoritative primary publication.
 
-**KnowledgeModuleID:** `63a2a741-1cce-41c3-8f47-4b2844714438` · **Slug:** `hpt-jt-cdc73-recurrent-phpt-1012654130` · **Domain:** `medicine` · **Document Type:** `research_article` · **PMID:** [37654924](https://pubmed.ncbi.nlm.nih.gov/37654924/) · **DOI:** [10.7759/cureus.42732](https://doi.org/10.7759/cureus.42732) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `draft` · **Extracted:** `2026-12-17T01:21:53.328897169Z` (v2.0.0)
+**KnowledgeModuleID:** `63a2a741-1cce-41c3-8f47-4b2844714438` · **Slug:** `hpt-jt-cdc73-recurrent-phpt-1012654130` · **Domain:** `medicine` · **Document Type:** `research_article` · **PMID:** [37654924](https://pubmed.ncbi.nlm.nih.gov/37654924/) · **DOI:** [10.7759/cureus.42732](https://doi.org/10.7759/cureus.42732) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `auto_reviewed` · **Extracted:** `2026-12-17T01:21:53.328897169Z` (v2.0.0)
 
 - **Classification Areas:** `endocrinology/hyperparathyroidism`
 - **Keywords:** `hyperparathyroid jaw tumor syndrome` · `CDC73 mutation` · `primary hyperparathyroidism` · `normocalcemic hyperparathyroidism` · `parathyroid adenoma` · `genetic screening` · `recurrent hyperparathyroidism` · `atypical parathyroid pathology`
@@ -36,7 +36,7 @@ This neuro-symbolic AI study and its underlying knowledge module are indexed on 
 
 ### Verification Summary
 
-- **Verification Gate:** **VERIFIED** (`28/28` simulation tests passed · `890` ontology triples · `40` symbolic rules)
+- **Verification Gate:** **VERIFIED** (`28/28` simulation tests passed · `892` ontology triples · `40` symbolic rules)
 
 ## Neuro-Symbolic AI Execution in YPipe
 
@@ -53,7 +53,8 @@ Attach this module to a YPipe `YAgent` or `SmartPipes` workflow manifest:
 ```yaml
 spec:
   knowledgeModules:
-    - hpt-jt-cdc73-recurrent-phpt-1012654130/hpt-jt-cdc73-recurrent-phpt-1012654130.knowledgemodule.ypipe
+    - uri: "./hpt-jt-cdc73-recurrent-phpt-1012654130/hpt-jt-cdc73-recurrent-phpt-1012654130.knowledgemodule.ypipe"
+      version: "latest"
 ```
 
 Download **[YPipe Free (macOS, Windows, Linux)](https://ypipe.com/download)** or connect your AI assistant via the **[YPipe MCP Server](https://ypipe.com/mcp/)** (`https://ypipe.com/mcp` → local `http://127.0.0.1:12000/mcp`).
@@ -286,7 +287,7 @@ Evaluate patient with serum calcium 18.1 mg/dL, gfr 70 mL/min, bmd t score 4.5.
 | `parathyroid_adenoma_entity` | Parathyroid Adenoma | `hyperparathyroidism` | `icd10:D35.1`, `sctid:128474007`, `wd:Q4057495` |
 | `brown_tumor` | Brown Tumor | — | `wd:Q4976425` |
 | `autosomal_dominant_inheritance_entity` | Autosomal Dominant Inheritance | — | `sctid:263681008`, `wd:Q116406` |
-| `parathyroidectomy_procedure` | Parathyroidectomy | `surgical_procedure` | `sctid:53304009`, `wd:Q7136153` |
+| `parathyroidectomy_procedure` | Parathyroidectomy | `surgical_procedure` | `sctid:53304009`, `mesh:D016105`, `wd:Q7136153` |
 
 ## Module Files
 
@@ -310,7 +311,7 @@ Evaluate patient with serum calcium 18.1 mg/dL, gfr 70 mL/min, bmd t score 4.5.
 - **Legal & Provenance Files:** [Module `./LICENSE`](./LICENSE) · [Module `./NOTICE`](./NOTICE) · [Module `./hpt-jt-cdc73-recurrent-phpt-1012654130.provenance.ypipe`](./hpt-jt-cdc73-recurrent-phpt-1012654130.provenance.ypipe)
 - **No Endorsement:** Attribution is provided solely to credit the original source(s). No endorsement of [YPipe](https://ypipe.com) or this derived KnowledgeModule by the original authors, medical societies, standards bodies, or publishers is implied.
 - **Domain Disclaimer:** USE AT YOUR OWN RISK — NOT MEDICAL ADVICE: Automated neuro-symbolic clinical symbolization provided "AS IS" without warranty of any kind; may contain extraction, formula, or threshold errors. Never use for patient diagnosis or treatment without independent verification against the primary clinical guideline by a qualified, licensed clinician.
-- **Governance & Review Status:** `draft`
+- **Governance & Review Status:** `auto_reviewed`
 - **Automated Extraction Provenance:** YPipe KnowledgeModule Extractor `v2.0.0` — model `qwen4-35b-a3b` (provider: `alibaba-cloud`)
 
 ### Acquisition Sources
