@@ -49,6 +49,14 @@
           "pattern": "^[a-z0-9][a-z0-9-]*$"
         },
         "knowledgeModuleId": { "type": "string" },
+        "version": {
+          "type": "string",
+          "description": "Semantic version of the KnowledgeModule artifact (metadata.version)."
+        },
+        "sourceVersion": {
+          "type": "string",
+          "description": "Upstream source/dataset edition formalized by the KnowledgeModule (spec.applicability.sourceVersion)."
+        },
         "name": { "type": "string", "minLength": 1 },
         "description": { "type": "string" },
         "domain": { "type": "string" },
@@ -66,6 +74,7 @@
         "applicabilityStatus": { "type": "string" },
         "supersedes": {
           "type": "array",
+          "description": "RFC 3986 URIs of prior KnowledgeModules or upstream sources superseded by this module.",
           "items": { "type": "string" }
         },
         "softwareVersions": {
