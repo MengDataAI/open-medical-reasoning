@@ -1,9 +1,9 @@
 # Risk & Liability: Automated neuro-symbolic symbolization provided "AS IS" FOR USE AT YOUR OWN RISK without warranty; may contain symbolization errors or omissions. Not medical, legal, financial, or professional advice — verify against the authoritative primary source with a qualified professional.
 # KnowledgeModuleID: a3a4520f-6dd6-49ca-a081-76a9a2e891af
-# SPDX-FileCopyrightText: 2024 Sietse van Mossel, Sopany Saing, Natasha Appelman-Dijkstra et al.. Cost-effectiveness of one-stop-shop [18F]Fluorocholine PET/CT to localise parathyroid adenomas in patients suffering from primary hyperparathyroidism. European Journal of Nuclear Medicine and Molecular Imaging (2024). DOI: 10.1007/s00259-024-06771-1. License: CC-BY-4.0
+# SPDX-FileCopyrightText: 2024 Cost-effectiveness of one-stop-shop [18F]Fluorocholine PET/CT to localise parathyroid adenomas in patients suffering from primary hyperparathyroidism. European Journal of Nuclear Medicine and Molecular Imaging (2024). DOI: 10.1007/s00259-024-06771-1. License: CC-BY-4.0
 # SPDX-License-Identifier: CC-BY-4.0
 # Source License: CC-BY-4.0
-# Source Attribution: Sietse van Mossel, Sopany Saing, Natasha Appelman-Dijkstra et al.. Cost-effectiveness of one-stop-shop [18F]Fluorocholine PET/CT to localise parathyroid adenomas in patients suffering from primary hyperparathyroidism. European Journal of Nuclear Medicine and Molecular Imaging (2024). DOI: 10.1007/s00259-024-06771-1. License: CC-BY-4.0
+# Source Attribution: Cost-effectiveness of one-stop-shop [18F]Fluorocholine PET/CT to localise parathyroid adenomas in patients suffering from primary hyperparathyroidism. European Journal of Nuclear Medicine and Molecular Imaging (2024). DOI: 10.1007/s00259-024-06771-1. License: CC-BY-4.0
 # Modifications: Adapted and symbolized into structured YPipe KnowledgeModule artifacts from the upstream source (see ./NOTICE).
 # Extraction Model: qwen4-35b-a3b (provider: alibaba-cloud, visionModel: gemini-4-neon-medium, extractor: v2.0.0)
 # License Details: Module: ./LICENSE, ./NOTICE, ./fch-pet-ct-one-stop-shop-cost-effectiveness-phpt-3b39eca198.provenance.ypipe, ./README.md, ./structureddetails.md | Repo root: ../LICENSE, ../NOTICE, ../LICENSES/CC-BY-4.0.txt
@@ -22,6 +22,12 @@ packSchemaTypes:
 - "MedicalScholarlyArticle"
 - "MedicalStudy"
 prefixes:
+  wd: "http://www.wikidata.org/entity/"
+  mesh: "http://id.nlm.nih.gov/mesh/"
+  atc: "http://www.whocc.no/atc_ddd_index/?code="
+  yago: "http://yago-knowledge.org/resource/"
+  dbr: "http://dbpedia.org/resource/"
+  rdf: "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
   yp: "https://ypipe.iunera.com/ns/"
   loinc: "https://loinc.org/"
   skos: "http://www.w3.org/2004/02/skos/core#"
@@ -32,12 +38,6 @@ prefixes:
   owl: "http://www.w3.org/2002/07/owl#"
   openalex: "https://openalex.org/"
   icd10: "http://hl7.org/fhir/sid/icd-10/"
-  wd: "http://www.wikidata.org/entity/"
-  mesh: "http://id.nlm.nih.gov/mesh/"
-  atc: "http://www.whocc.no/atc_ddd_index/?code="
-  yago: "http://yago-knowledge.org/resource/"
-  dbr: "http://dbpedia.org/resource/"
-  rdf: "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
 entities:
 - id: "primary_hyperparathyroidism"
   ontologyKind: "CLASS"
@@ -1105,7 +1105,7 @@ entities:
 - id: "structural_uncertainty_stand_alone_vs_sequential_imaging"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "MedicalEntity"
+  - "ImagingTest"
   prefLabel: "Structural Uncertainty from Stand-Alone vs Sequential Imaging Models"
   altLabels:
   - "imaging_model_structural_uncertainty"
@@ -1113,34 +1113,34 @@ entities:
     \ consideration of sequential imaging pathways, there is a profound source of\
     \ structural uncertainty implying that cost-effectiveness of imaging across the\
     \ PHPT care pathway remains uncertain."
-  uplinksToCore: "schema:MedicalEntity"
+  uplinksToCore: "schema:ImagingTest"
   canonicalSymbol: "structural_uncertainty_stand_alone_vs_sequential_imaging"
   entityClasses:
   - "modeling_method"
 - id: "cochrane_review_surgical_protocol_variability"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "MedicalEntity"
+  - "SurgicalProcedure"
   prefLabel: "Cochrane Review on Surgical Protocol Variability"
   definition: "A recent Cochrane review discussed considerable uncertainty surrounding\
     \ total PHPT care pathway cost estimates, which might be explained by differences\
     \ in hospital charges for surgical procedures as well as differences in surgical\
     \ protocols."
-  uplinksToCore: "schema:MedicalEntity"
+  uplinksToCore: "schema:SurgicalProcedure"
   canonicalSymbol: "cochrane_review_surgical_protocol_variability"
   entityClasses:
   - "study_design"
 - id: "four_dimensional_ct"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "MedicalEntity"
+  - "ImagingTest"
   prefLabel: "4-Dimensional CT"
   altLabels:
   - "4d_ct"
   definition: "Four-dimensional computed tomography used as part of conventional imaging\
     \ in the American cost-effectiveness study comparing stand-alone imaging approaches\
     \ for parathyroid localisation."
-  uplinksToCore: "schema:MedicalEntity"
+  uplinksToCore: "schema:ImagingTest"
   canonicalSymbol: "four_dimensional_ct"
   entityClasses:
   - "imaging_modality"
@@ -1263,14 +1263,14 @@ entities:
 - id: "sequential_imaging_clinical_patterns"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "MedicalEntity"
+  - "ImagingTest"
   prefLabel: "Sequential Imaging Clinical Patterns"
   altLabels:
   - "multiple lines of sequential imaging"
   definition: "Clinical patterns analysing multiple lines of sequential imaging rather\
     \ than stand-alone imaging, required for comprehensive evidence base for guideline\
     \ improvement in parathyroid localisation."
-  uplinksToCore: "schema:MedicalEntity"
+  uplinksToCore: "schema:ImagingTest"
   canonicalSymbol: "sequential_imaging_clinical_patterns"
   entityClasses:
   - "clinical_concept"
