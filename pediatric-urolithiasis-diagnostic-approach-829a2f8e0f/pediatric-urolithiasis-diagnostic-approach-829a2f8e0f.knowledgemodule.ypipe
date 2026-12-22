@@ -1,12 +1,11 @@
 # Risk & Liability: Automated neuro-symbolic symbolization provided "AS IS" FOR USE AT YOUR OWN RISK without warranty; may contain symbolization errors or omissions. Not medical, legal, financial, or professional advice — verify against the authoritative primary source with a qualified professional.
 # KnowledgeModuleID: 34f97949-e48c-4768-98d1-60cd3987f76d
-# SPDX-FileCopyrightText: © 2026 by the authors.
+# SPDX-FileCopyrightText: 2026 Urolithiasis in Children—Clinical Picture, Pathogenesis, and Diagnostic Approach. Biomolecules (2026). DOI: 10.3390/biom16010119. License: CC-BY-4.0
 # SPDX-License-Identifier: CC-BY-4.0
 # Source License: CC-BY-4.0
-# Source Copyright: © 2026 by the authors.
-# Source Attribution: Justyna Pięta, Michał Szyszka, Patryk Lipiński et al.. Urolithiasis in Children—Clinical Picture, Pathogenesis, and Diagnostic Approach. Biomolecules (2026). DOI: 10.3390/biom16010119. License: CC-BY-4.0
+# Source Attribution: Urolithiasis in Children—Clinical Picture, Pathogenesis, and Diagnostic Approach. Biomolecules (2026). DOI: 10.3390/biom16010119. License: CC-BY-4.0
 # Modifications: Adapted and symbolized into structured YPipe KnowledgeModule artifacts from the upstream source (see ./NOTICE).
-# Extraction Model: internal (provider: Test extraction, extractor: v2.0.0)
+# Extraction Model: internal (provider: Test extraction, visionModel: gemini-4-neon-medium, extractor: v2.0.0)
 # License Details: Module: ./LICENSE, ./NOTICE, ./pediatric-urolithiasis-diagnostic-approach-829a2f8e0f.provenance.ypipe, ./README.md, ./structureddetails.md | Repo root: ../LICENSE, ../NOTICE, ../LICENSES/CC-BY-4.0.txt
 # Acquisition Sources: https://pubmed.ncbi.nlm.nih.gov/41594659/ , https://pmc.ncbi.nlm.nih.gov/articles/PMC12838794/ , https://openalex.org/W7119513289 , https://www.mdpi.com/2218-273X/16/1/119/pdf?version=1767955352
 # yaml-language-server: $schema=https://ypipe.com/schema/knowledgemodule/knowledgemodule.schema.json
@@ -20,6 +19,7 @@ kind: "KnowledgeModule"
 metadata:
   name: "pediatric-urolithiasis-diagnostic-approach-829a2f8e0f"
   namespace: "studies"
+  version: "1.0.0"
 spec:
   schemaVersion: 2
   knowledgeModuleId: "34f97949-e48c-4768-98d1-60cd3987f76d"
@@ -89,8 +89,6 @@ spec:
     - "ultrasound_stone_detected"
     - "high_urolithiasis_suspicion"
     - "patient_age_years"
-    - "upper_urinary_tract_dilation"
-    - "stone_radiopacity"
   - id: "obstructive_infected_urolithiasis_emergency"
     label: "Obstructive Infected Urolithiasis Emergency"
     role: "target_state"
@@ -117,8 +115,9 @@ spec:
     - "hypomagnesemia_with_hypermagnesuria"
     - "elevated_25ohd_without_supplementation"
     - "urine_24h_calcium_mg_per_kg"
-    - "spot_urine_ca_cr_ratio"
     - "patient_age_years"
+    codes:
+    - "wd:Q56013814"
   - id: "primary_hyperoxaluria"
     label: "Primary Hyperoxaluria (Types I-III)"
     role: "subtype"
@@ -131,6 +130,8 @@ spec:
     - "positive_urine_oxalate_count"
     - "elevated_urinary_oxalate_metabolite"
     - "fat_malabsorption_or_dietary_oxalate_excess"
+    codes:
+    - "icd10:E72.539"
   - id: "cystinuria"
     label: "Cystinuria"
     role: "subtype"
@@ -141,11 +142,9 @@ spec:
       \ for diagnosis."
     keyParameters:
     - "urinary_cystine_elevated_or_crystals"
-    - "stone_radiopacity"
-    - "hexagonal_cystine_crystals_present"
-    - "urine_24h_cystine_mg_per_1_73m2"
-    - "urine_24h_cystine_mg"
-    - "spot_urine_cystine_cr_ratio"
+    codes:
+    - "omim:220100"
+    - "icd10:E72.01"
   - id: "renal_hypouricemia"
     label: "Renal Hypouricemia"
     role: "subtype"
@@ -155,7 +154,6 @@ spec:
     keyParameters:
     - "serum_uric_acid"
     - "fractional_uric_acid_excretion"
-    - "stone_radiopacity"
   - id: "xanthinuria"
     label: "Xanthinuria (Types I and II)"
     role: "subtype"
@@ -180,7 +178,6 @@ spec:
       \ activity, and biallelic APRT variants."
     keyParameters:
     - "urine_2_8_dha_or_low_rbc_aprt"
-    - "stone_radiopacity"
   - id: "hypocitraturia_and_drta"
     label: "Hypocitraturia and Distal Renal Tubular Acidosis"
     role: "subtype"
@@ -204,7 +201,6 @@ spec:
     - "urease_producing_bacteria_culture"
     - "urine_ph"
     - "active_uti_signs"
-    - "urinary_tract_structural_anomaly"
   - id: "nephrocalcinosis"
     label: "Nephrocalcinosis"
     role: "complication"
@@ -214,7 +210,11 @@ spec:
       \ CKD/ESKD and requiring specialized nephrology and molecular workup."
     keyParameters:
     - "nephrocalcinosis_detected"
-    - "nephrocalcinosis_pattern"
+    codes:
+    - "mesh:D009397"
+    - "icd10:E83.5"
+    - "sctid:48638002"
+    - "wd:Q1527711"
   - id: "incomplete_distal_renal_tubular_acidosis"
     label: "Incomplete Distal Renal Tubular Acidosis"
     role: "subtype"
@@ -309,9 +309,8 @@ spec:
     - name: "Patryk Lipiński"
     - name: "Piotr Skrzypczyk"
     license: "CC-BY-4.0"
-    attribution: "Justyna Pięta, Michał Szyszka, Patryk Lipiński et al.. Urolithiasis\
-      \ in Children—Clinical Picture, Pathogenesis, and Diagnostic Approach. Biomolecules\
-      \ (2026). DOI: 10.3390/biom16010119. License: CC-BY-4.0"
+    attribution: "Urolithiasis in Children—Clinical Picture, Pathogenesis, and Diagnostic\
+      \ Approach. Biomolecules (2026). DOI: 10.3390/biom16010119. License: CC-BY-4.0"
     institutions:
     - name: "Medical University of Warsaw"
       type: "education"
@@ -322,15 +321,34 @@ spec:
       countryCode: "PL"
     pmcid: "PMC12838794"
     openAlexWorkId: "W7119513289"
-    canonicalStudyKey: "doi:10.3390/biom16010119"
+    canonicalStudyKey: "text:urolithiasis in children clinical picture pathogenesis\
+      \ and diagnostic approach abstract as in adults urolithiasis is a significant\
+      \ health problem in children from an early age having a very negative impact\
+      \ on health and quality of life and potentially leading to kidney function impairment\
+      \ the occurrence of deposits in the urinary tract in a child is almost always\
+      \ the result of significant predisposing factors including metabolic defects\
+      \ involving the kidney or the entire body often inherited in a mendelian fashion\
+      \ urinary tract defects or urinary tract infections among metabolic disturbances\
+      \ idiopathic hypercalciuria preceded by hypocitraturia is the most common one\
+      \ any child with nephrolithiasis requires a careful metabolic evaluation including\
+      \ blood tests urinalysis and in many cases molecular diagnosis this narrative\
+      \ review presents the epidemiology pathophysiology and diagnostic process in\
+      \ children with nephrolithiasis special emphasis is put on pathophysiological\
+      \ pathways leading to metabolic kidney stone disease and metabolic diagnostic\
+      \ steps in children with urolithiasis as metabolic disturbances are the most\
+      \ common cause of recurrent urolithiasis in europe and north america nephrolithiasis\
+      \ should be treated as a symptom of renal or systemic disorders and in every\
+      \ child the cause of these disorders should be sought to prevent recurrence\
+      \ 1 introduction urolithiasis is"
     identifiers:
       doi: "10.3390/biom16010119"
       pmid: "41594659"
       pmcid: "PMC12838794"
       openAlexWorkId: "W7119513289"
       url: "https://pubmed.ncbi.nlm.nih.gov/41594659"
-      bibKey: "urolithiasis in children clinical picture pathogenesis and diagnostic\
-        \ approach|justyna pieta|2026"
+    publicationTypes:
+    - "Review"
+    - "Journal Article"
   sub_intents:
   - name: "triage_pediatric_urolithiasis_red_flags"
     description: "Triage acute red flags (fever, active UTI, obstructing stone) that\
@@ -354,7 +372,7 @@ spec:
     description: "Select age-appropriate diagnostic imaging (first-line ultrasound,\
       \ second-line non-contrast CT, or CAKUT workup) and urine collection method\
       \ (spot ratio vs 24-hour collection)."
-    specializationOf: "procedural_recipe"
+    specializationOf: "action_directive"
     keywords:
     - "ultrasound"
     - "non-contrast ct"
@@ -408,10 +426,7 @@ spec:
     - "serum_hypoxanthine"
     - "urine_xanthine_to_creatinine"
     - "urine_hypoxanthine_to_creatinine"
-    - "urine_24h_oxalate_mg_per_1_73m2"
     - "urine_24h_uric_acid_mg_per_1_73m2"
-    - "urine_24h_cystine_mg_per_1_73m2"
-    - "urine_24h_cystine_mg"
   - name: "evaluate_infectious_and_structural_urolithiasis"
     description: "Assess infectious struvite urolithiasis driven by urease-producing\
       \ bacteria and coexisting urinary tract structural anomalies or neurogenic bladder."
@@ -458,19 +473,8 @@ spec:
     - "blood_ph_status"
     - "urine_24h_creatinine_mg_per_kg"
     - "urine_24h_calcium_mg_per_kg"
-    - "spot_urine_ca_cr_ratio"
-    - "urine_24h_magnesium_mg_per_1_73m2"
-    - "spot_urine_mg_cr_ratio"
     - "urine_24h_uric_acid_mg_per_1_73m2"
-    - "urine_24h_uric_acid_mg_per_kg"
-    - "spot_urine_ua_cr_ratio"
-    - "urine_24h_oxalate_mg_per_1_73m2"
-    - "spot_urine_ox_cr_ratio"
     - "urine_24h_citrate_mg_per_1_73m2"
-    - "spot_urine_citrate_cr_ratio"
-    - "urine_24h_cystine_mg_per_1_73m2"
-    - "urine_24h_cystine_mg"
-    - "spot_urine_cystine_cr_ratio"
     - "urine_ph"
   - name: "assess_genetic_testing_indications"
     description: "Determine indications for targeted genetic testing or next-generation\
@@ -547,6 +551,7 @@ spec:
       - "pediatric age"
       multiValued: false
       dimension: "time"
+      rangeArchetype: "quantitative_boundary"
     fever_present:
       type: "boolean"
       description: "Whether the child has fever at presentation (a critical red flag\
@@ -599,16 +604,6 @@ spec:
       - "Goldflam sign"
       - "hydronephrosis"
       multiValued: false
-    acute_renal_colic:
-      type: "boolean"
-      description: "Whether the patient is presenting with an acute episode of renal\
-        \ colic requiring immediate medical help."
-      grounding:
-        schemaOrg: "https://schema.org/PropertyValue"
-      synonyms:
-      - "renal colic"
-      - "acute flank pain"
-      multiValued: false
     ultrasound_stone_detected:
       type: "boolean"
       description: "Whether a urinary calculus is visualized on initial renal/bladder\
@@ -647,74 +642,15 @@ spec:
         \ is detected on ultrasound."
       grounding:
         schemaOrg: "https://schema.org/PropertyValue"
+        codes:
+        - "mesh:D009397"
+        - "icd10:E83.5"
+        - "sctid:48638002"
+        - "wd:Q1527711"
       synonyms:
       - "renal parenchymal calcification"
       - "nephrocalcinosis"
       multiValued: false
-    nephrocalcinosis_pattern:
-      type: "string"
-      description: "Anatomical pattern of nephrocalcinosis on ultrasound (medullary\
-        \ vs cortical)."
-      grounding:
-        schemaOrg: "https://schema.org/PropertyValue"
-      synonyms:
-      - "nephrocalcinosis type"
-      multiValued: false
-      enum:
-        medullary:
-          description: "Medullary nephrocalcinosis, associated with congenital tubulopathies\
-            \ (dRTA, FHHNC), PH1, SLC34A1/SLC34A3, Dent disease, or prematurity/vitamin\
-            \ D overdose."
-          synonyms:
-          - "medullary"
-        cortical:
-          description: "Cortical nephrocalcinosis, associated with renal vascular\
-            \ thrombosis."
-          synonyms:
-          - "cortical"
-        none:
-          description: "No nephrocalcinosis present."
-          synonyms:
-          - "absent"
-          - "none"
-    stone_radiopacity:
-      type: "string"
-      description: "Radiographic opacity of the urinary stone on X-ray or CT imaging."
-      grounding:
-        schemaOrg: "https://schema.org/PropertyValue"
-      synonyms:
-      - "radiopacity"
-      - "ct stone density"
-      - "calculus radiopacity"
-      - "stone density on X-ray"
-      multiValued: false
-      enum:
-        radiopaque:
-          description: "Radiopaque stone containing metal cations (calcium oxalate,\
-            \ calcium phosphate, struvite, hydroxyapatite)."
-          synonyms:
-          - "radiopaque"
-          - "radiopaque stone"
-          - "calcified stone"
-          - "opaque stone"
-          - "calcium stone on X-ray"
-        radiolucent:
-          description: "Radiolucent stone poorly visualized on plain X-ray (uric acid,\
-            \ xanthine, 2,8-dihydroxyadenine, cystine)."
-          synonyms:
-          - "radiolucent"
-          - "radiolucent stone"
-          - "radiolucent kidney stone"
-          - "radiolucent urinary stone"
-          - "radiolucent calculus"
-          - "lucent stone"
-          - "non-opaque stone"
-          - "non-opaque calculus"
-        unknown:
-          description: "Stone radiopacity not assessed or unknown."
-          synonyms:
-          - "not assessed"
-          - "indeterminate"
     urine_ph:
       type: "number"
       unit: "pH"
@@ -733,6 +669,7 @@ spec:
       - "alkaline urine pH"
       multiValued: false
       dimension: "acidity"
+      rangeArchetype: "quantitative_boundary"
     blood_ph_status:
       type: "string"
       description: "Systemic acid-base status from blood gas analysis, evaluated alongside\
@@ -778,6 +715,10 @@ spec:
         \ ratio."
       grounding:
         schemaOrg: "https://schema.org/PropertyValue"
+        codes:
+        - "sctid:71938000"
+        - "icd10:R82.994"
+        - "wd:Q2526358"
       synonyms:
       - "hypercalciuria"
       - "elevated urine calcium"
@@ -888,6 +829,11 @@ spec:
         confirmed_hyperoxaluria:
         - 2.0
         - 100.0
+      enum:
+        insufficient_for_confirmation:
+          description: "insufficient for confirmation"
+        confirmed_hyperoxaluria:
+          description: "confirmed hyperoxaluria"
     elevated_urinary_oxalate_metabolite:
       type: "string"
       description: "Specific urinary oxalate pathway metabolite elevated in patients\
@@ -936,6 +882,9 @@ spec:
         \ secondary enteric hyperoxaluria."
       grounding:
         schemaOrg: "https://schema.org/PropertyValue"
+        codes:
+        - "sctid:56654004"
+        - "icd10:E72.549"
       synonyms:
       - "fat malabsorption"
       - "intestinal malabsorption"
@@ -994,6 +943,13 @@ spec:
         hyperuricemia:
         - 7.0
         - 30.0
+      enum:
+        hypouricemia:
+          description: "hypouricemia"
+        normal:
+          description: "normal"
+        hyperuricemia:
+          description: "hyperuricemia"
     fractional_uric_acid_excretion:
       type: "number"
       unit: "%"
@@ -1008,6 +964,7 @@ spec:
       - "feua"
       multiValued: false
       dimension: "ratio"
+      rangeArchetype: "ratio_fraction"
     serum_xanthine:
       type: "number"
       unit: "umol/L"
@@ -1028,6 +985,11 @@ spec:
         elevated:
         - 9.0
         - 500.0
+      enum:
+        normal:
+          description: "normal"
+        elevated:
+          description: "elevated"
     serum_hypoxanthine:
       type: "number"
       unit: "umol/L"
@@ -1048,6 +1010,11 @@ spec:
         elevated:
         - 10.0
         - 500.0
+      enum:
+        normal:
+          description: "normal"
+        elevated:
+          description: "elevated"
     urine_xanthine_to_creatinine:
       type: "number"
       unit: "umol/mmol"
@@ -1070,6 +1037,11 @@ spec:
         elevated:
         - 25.0
         - 2000.0
+      enum:
+        normal:
+          description: "normal"
+        elevated:
+          description: "elevated"
     urine_hypoxanthine_to_creatinine:
       type: "number"
       unit: "umol/mmol"
@@ -1092,6 +1064,11 @@ spec:
         elevated:
         - 30.0
         - 2000.0
+      enum:
+        normal:
+          description: "normal"
+        elevated:
+          description: "elevated"
     allopurinol_test_oxypurinol_detected:
       type: "boolean"
       description: "Whether oxypurinol is detected in blood following an allopurinol\
@@ -1128,6 +1105,8 @@ spec:
         \ values (24h urine or spot citrate-to-creatinine ratio)."
       grounding:
         schemaOrg: "https://schema.org/PropertyValue"
+        codes:
+        - "icd10:R82.991"
       synonyms:
       - "low urine citrate"
       - "hypocitraturia"
@@ -1157,82 +1136,6 @@ spec:
       - "fern-leaf crystals"
       - "magnesium ammonium phosphate crystals"
       multiValued: false
-    urinary_tract_structural_anomaly:
-      type: "boolean"
-      description: "Presence of congenital anomalies of the kidney and urinary tract\
-        \ (CAKUT such as VUR, UPJ/UVJ obstruction, posterior urethral valves) or neurogenic\
-        \ bladder."
-      grounding:
-        schemaOrg: "https://schema.org/PropertyValue"
-      synonyms:
-      - "congenital anomalies of the kidney and urinary tract"
-      - "cakut"
-      - "neurogenic bladder"
-      - "vesicoureteral reflux"
-      - "VUR"
-      - "UPJ obstruction"
-      - "UVJ obstruction"
-      - "posterior urethral valves"
-      - "urinary tract malformation"
-      multiValued: false
-    acquired_lithogenic_risk_factor:
-      type: "string"
-      description: "Acquired or environmental risk factor predisposing to pediatric\
-        \ stone formation."
-      grounding:
-        schemaOrg: "https://schema.org/PropertyValue"
-      synonyms:
-      - "environmental risk factor"
-      - "lithogenic medication"
-      - "drug-induced stone risk"
-      multiValued: false
-      enum:
-        ketogenic_diet:
-          description: "Ketogenic diet causing systemic/urine acidification, hypocitraturia,\
-            \ hyperuricosuria, and hypercalciuria."
-          synonyms:
-          - "keto diet"
-        carbonic_anhydrase_inhibitor:
-          description: "Carbonic anhydrase inhibitors (topiramate, acetazolamide)\
-            \ inducing metabolic acidosis and hypocitraturia."
-          synonyms:
-          - "topiramate"
-          - "acetazolamide"
-        corticosteroids_or_loop_diuretics:
-          description: "Corticosteroids or loop diuretics increasing urinary calcium\
-            \ excretion."
-          synonyms:
-          - "steroids"
-          - "furosemide"
-          - "loop diuretics"
-        crystallizing_drugs:
-          description: "Drugs directly crystallizing in the urinary tract (acyclovir,\
-            \ ceftriaxone)."
-          synonyms:
-          - "acyclovir"
-          - "ceftriaxone"
-          - "sulfonamides"
-          - "methotrexate"
-        obesity_or_dietary_risk:
-          description: "Obesity, metabolic syndrome, high fructose/salt/vitamin C/D\
-            \ intake, or low fluid intake."
-          synonyms:
-          - "obesity"
-          - "high salt diet"
-          - "high fructose"
-          - "low fluid intake"
-          - "vitamin C supplement"
-          - "vitamin D supplement"
-        immobilization:
-          description: "Prolonged immobilization increasing bone resorption and hypercalciuria."
-          synonyms:
-          - "immobility"
-          - "bed rest"
-        none:
-          description: "No acquired lithogenic risk factor identified."
-          synonyms:
-          - "none"
-          - "no risk factor"
     patient_sex:
       type: "string"
       description: "Biological sex of the pediatric patient, required for sex-specific\
@@ -1258,18 +1161,6 @@ spec:
           - "girl"
           - "girls"
           - "F"
-    bladder_control_achieved:
-      type: "boolean"
-      description: "Whether the child has achieved bladder control (determines feasibility\
-        \ of 24-hour urine collection and gauze straining vs diaper inspection and\
-        \ spot urine testing)."
-      grounding:
-        schemaOrg: "https://schema.org/PropertyValue"
-      synonyms:
-      - "toilet trained"
-      - "continent"
-      - "not diapered"
-      multiValued: false
     residual_calculi_present:
       type: "boolean"
       description: "Whether calculi remain present in the urinary tract (stones should\
@@ -1281,17 +1172,6 @@ spec:
       - "residual stones"
       - "stones still present"
       - "unremoved calculi"
-      multiValued: false
-    upper_urinary_tract_dilation:
-      type: "boolean"
-      description: "Whether upper urinary tract dilation is observed on ultrasonography\
-        \ without a directly visualized stone (suggestive of a mid-ureteral calculus)."
-      grounding:
-        schemaOrg: "https://schema.org/PropertyValue"
-      synonyms:
-      - "hydronephrosis"
-      - "pelvicalyceal dilation"
-      - "ureteral dilation"
       multiValued: false
     urinary_tract_malformation_suspected:
       type: "boolean"
@@ -1398,31 +1278,6 @@ spec:
           - "elevated serum phosphate"
           - "hyperphosphatemia"
           - "high P"
-    serum_magnesium_status:
-      type: "string"
-      description: "Serum magnesium status (Table 4: decreased in FHHNC, Fanconi syndrome,\
-        \ and sometimes Bartter or Dent disease)."
-      grounding:
-        schemaOrg: "https://schema.org/PropertyValue"
-      synonyms:
-      - "serum Mg"
-      - "magnesemia"
-      multiValued: false
-      enum:
-        low:
-          description: "Hypomagnesemia below reference range"
-          synonyms:
-          - "hypomagnesemia"
-          - "low Mg"
-        normal:
-          description: "Normal serum magnesium concentration"
-          synonyms:
-          - "normomagnesemia"
-        elevated:
-          description: "Hypermagnesemia above reference range"
-          synonyms:
-          - "hypermagnesemia"
-          - "high Mg"
     serum_pth_status:
       type: "string"
       description: "Serum parathyroid hormone (PTH) status (Table 4: elevated in PHPT;\
@@ -1537,26 +1392,6 @@ spec:
           - "elevated 1,25(OH)2D"
           - "elevated serum 1,25(OH)2D"
           - "high calcitriol"
-    granulomatous_disease_present:
-      type: "boolean"
-      description: "Presence of a granulomatous disease (e.g., sarcoidosis) causing\
-        \ macrophage 1-alpha-hydroxylase overactivity and elevated 1,25(OH)2D."
-      grounding:
-        schemaOrg: "https://schema.org/MedicalCondition"
-      synonyms:
-      - "sarcoidosis"
-      - "granulomatous disorder"
-      multiValued: false
-    hexagonal_cystine_crystals_present:
-      type: "boolean"
-      description: "Presence of hexagonal cystine crystals on urinalysis microscopy\
-        \ (unequivocal indication of cystinuria)."
-      grounding:
-        schemaOrg: "https://schema.org/PropertyValue"
-      synonyms:
-      - "cystine crystalluria"
-      - "hexagonal crystals"
-      multiValued: false
     urine_24h_creatinine_mg_per_kg:
       type: "number"
       unit: "mg/kg/24h"
@@ -1576,6 +1411,7 @@ spec:
       - "urine creatinine"
       multiValued: false
       dimension: "mass_rate"
+      rangeArchetype: "cumulative_integral"
     urine_24h_calcium_mg_per_kg:
       type: "number"
       unit: "mg/kg/24h"
@@ -1603,53 +1439,11 @@ spec:
         hypercalciuria:
         - 4.0
         - 50.0
-    spot_urine_ca_cr_ratio:
-      type: "number"
-      unit: "mg/mg"
-      description: "Spot urinary calcium-to-creatinine ratio in mg/mg (e.g. 0.18,\
-        \ 0.35, 0.90). Hoppe upper limits: <1y <0.81, 1-3y <0.53, 3-5y <0.39, 5-7y\
-        \ <0.28, 7-17y <0.21 mg/mg."
-      grounding:
-        schemaOrg: "https://schema.org/MedicalTest"
-      synonyms:
-      - "spot urinary calcium-to-creatinine ratio"
-      - "spot urine calcium/creatinine ratio"
-      - "UCa/Cr"
-      - "calcium creatinine ratio"
-      multiValued: false
-      dimension: "ratio"
-    urine_24h_magnesium_mg_per_1_73m2:
-      type: "number"
-      unit: "mg/1.73m2/24h"
-      description: "24-hour urinary magnesium excretion normalized to BSA in children\
-        \ >2 years (e.g. 70, 110 mg/1.73m2/24h). Normal is >88 mg/1.73m2/24h."
-      grounding:
-        schemaOrg: "https://schema.org/MedicalTest"
-      synonyms:
-      - "24-hour urinary magnesium"
-      - "24-hour urine magnesium"
-      - "24h urine magnesium"
-      - "24h magnesuria"
-      - "daily urinary magnesium"
-      - "urinary magnesium"
-      - "urine magnesium"
-      multiValued: false
-      dimension: "mass_rate"
-    spot_urine_mg_cr_ratio:
-      type: "number"
-      unit: "mg/mg"
-      description: "Spot urinary magnesium-to-creatinine ratio in mg/mg (e.g. 0.12,\
-        \ 0.30). Age-dependent lower limits from Table 3 (0-1y >0.48 down to 14-17y\
-        \ >0.13 mg/mg)."
-      grounding:
-        schemaOrg: "https://schema.org/MedicalTest"
-      synonyms:
-      - "spot urinary magnesium-to-creatinine ratio"
-      - "spot urine magnesium/creatinine ratio"
-      - "UMg/Cr"
-      - "magnesium creatinine ratio"
-      multiValued: false
-      dimension: "ratio"
+      enum:
+        normal:
+          description: "normal"
+        hypercalciuria:
+          description: "hypercalciuria"
     urine_24h_uric_acid_mg_per_1_73m2:
       type: "number"
       unit: "mg/1.73m2/24h"
@@ -1676,75 +1470,11 @@ spec:
         hyperuricosuria:
         - 815.0
         - 5000.0
-    urine_24h_uric_acid_mg_per_kg:
-      type: "number"
-      unit: "mg/kg/24h"
-      description: "24-hour urinary uric acid excretion normalized to body weight\
-        \ (e.g. 7.5, 13.5 mg/kg/24h). Normal: <1y <12.9, 1-5y <11, >5y <9 mg/kg/24h."
-      grounding:
-        schemaOrg: "https://schema.org/MedicalTest"
-      synonyms:
-      - "weight-normalized 24-hour urinary uric acid"
-      - "24-hour urinary uric acid"
-      - "24-hour urine uric acid"
-      - "daily urinary uric acid"
-      - "24h uricosuria per kg"
-      multiValued: false
-      dimension: "mass_rate"
-    spot_urine_ua_cr_ratio:
-      type: "number"
-      unit: "mg/mg"
-      description: "Spot urinary uric acid-to-creatinine ratio in mg/mg (e.g. 0.5,\
-        \ 1.8). Normal: <1y <2.2, 1-3y <1.9, 3-5y <1.5, 5-10y <0.9, >10y <0.6 mg/mg."
-      grounding:
-        schemaOrg: "https://schema.org/MedicalTest"
-      synonyms:
-      - "spot urinary uric acid-to-creatinine ratio"
-      - "spot urine uric acid/creatinine ratio"
-      - "UUa/Cr"
-      - "uric acid creatinine ratio"
-      multiValued: false
-      dimension: "ratio"
-    urine_24h_oxalate_mg_per_1_73m2:
-      type: "number"
-      unit: "mg/1.73m2/24h"
-      description: "24-hour urinary oxalate excretion normalized to BSA (e.g. 30,\
-        \ 62 mg/1.73m2/24h). Normal is <45 mg/1.73m2/24h (or <0.5 mmol/1.73m2/24h)."
-      grounding:
-        schemaOrg: "https://schema.org/MedicalTest"
-      synonyms:
-      - "24-hour urinary oxalate"
-      - "24-hour urine oxalate"
-      - "24h urine oxalate"
-      - "24h oxaluria"
-      - "daily urinary oxalate"
-      - "urinary oxalate"
-      - "urine oxalate"
-      multiValued: false
-      rangeArchetype: "quantitative_boundary"
-      dimension: "mass_rate"
-      ranges:
+      enum:
         normal:
-        - 0.0
-        - 45.0
-        hyperoxaluria:
-        - 45.0
-        - 500.0
-    spot_urine_ox_cr_ratio:
-      type: "number"
-      unit: "mg/mg"
-      description: "Spot urinary oxalate-to-creatinine ratio in mg/mg (e.g. 0.025,\
-        \ 0.095). Normal: <6m <0.180, 6m-2y <0.140, 2-5y <0.080, 6-12y <0.063, >12y\
-        \ <0.031 mg/mg."
-      grounding:
-        schemaOrg: "https://schema.org/MedicalTest"
-      synonyms:
-      - "spot urinary oxalate-to-creatinine ratio"
-      - "spot urine oxalate-to-creatinine ratio"
-      - "UOx/Cr"
-      - "oxalate creatinine ratio"
-      multiValued: false
-      dimension: "ratio"
+          description: "normal"
+        hyperuricosuria:
+          description: "hyperuricosuria"
     urine_24h_citrate_mg_per_1_73m2:
       type: "number"
       unit: "mg/1.73m2/24h"
@@ -1764,64 +1494,7 @@ spec:
       - "urine citrate"
       multiValued: false
       dimension: "mass_rate"
-    spot_urine_citrate_cr_ratio:
-      type: "number"
-      unit: "mg/mg"
-      description: "Spot urinary citrate-to-creatinine ratio in mg/mg (e.g. 0.20,\
-        \ 0.50). Normal: 0-5y >0.42, >5y >0.25 mg/mg."
-      grounding:
-        schemaOrg: "https://schema.org/MedicalTest"
-      synonyms:
-      - "spot urinary citrate-to-creatinine ratio"
-      - "spot urine citrate/creatinine ratio"
-      - "UCit/Cr"
-      - "citrate creatinine ratio"
-      multiValued: false
-      dimension: "ratio"
-    urine_24h_cystine_mg_per_1_73m2:
-      type: "number"
-      unit: "mg/1.73m2/24h"
-      description: "24-hour urinary cystine excretion normalized to BSA for children\
-        \ <10 years (normal <13 mg/1.73m2/24h)."
-      grounding:
-        schemaOrg: "https://schema.org/MedicalTest"
-      synonyms:
-      - "24-hour urinary cystine"
-      - "24-hour urine cystine"
-      - "24h urine cystine"
-      - "daily urinary cystine"
-      - "24h cystinuria BSA"
-      multiValued: false
-      dimension: "mass_rate"
-    urine_24h_cystine_mg:
-      type: "number"
-      unit: "mg/24h"
-      description: "24-hour urinary cystine excretion for children >10 years (normal\
-        \ <48 mg/24h)."
-      grounding:
-        schemaOrg: "https://schema.org/MedicalTest"
-      synonyms:
-      - "24-hour urinary cystine"
-      - "24-hour urine cystine"
-      - "24h urine cystine"
-      - "daily urinary cystine"
-      - "24h cystinuria total"
-      multiValued: false
-      dimension: "mass_rate"
-    spot_urine_cystine_cr_ratio:
-      type: "number"
-      unit: "mg/mg"
-      description: "Spot urinary cystine-to-creatinine ratio in mg/mg (Table 3 age-dependent\
-        \ cutoffs)."
-      grounding:
-        schemaOrg: "https://schema.org/MedicalTest"
-      synonyms:
-      - "spot urinary cystine-to-creatinine ratio"
-      - "spot cystine-to-creatinine ratio"
-      - "UCys/Cr"
-      - "cystine creatinine ratio"
-      multiValued: false
-      dimension: "ratio"
+      rangeArchetype: "cumulative_integral"
     pharmacological_prevention_initiated:
       type: "boolean"
       description: "Whether pharmacological stone-recurrence prevention has been initiated\
@@ -1858,6 +1531,11 @@ spec:
         recurrent:
         - 2.0
         - 100.0
+      enum:
+        single_episode:
+          description: "single episode"
+        recurrent:
+          description: "recurrent"
     bilateral_or_massive_urolithiasis:
       type: "boolean"
       description: "Presence of bilateral kidney stones or massive urolithiasis (indication\
@@ -1934,11 +1612,6 @@ spec:
       description: "Targeted molecular genetic testing recommendation based on biochemical\
         \ phenotype and clinical suspicion."
       specializationOf: "recommendation"
-    clinical_finding_summary:
-      type: "string"
-      description: "Concise diagnostic finding summarizing radiopacity implications,\
-        \ nephrocalcinosis risk, and acquired or structural contributors."
-      specializationOf: "finding"
     urine_collection_validity:
       type: "string"
       description: "Validity assessment of a 24-hour urine collection based on 24h\
@@ -2053,18 +1726,31 @@ spec:
       \ by the EAU and 2021 consensus conference. Chemical analysis is outdated because\
       \ it destroys the stone and prevents further testing."
   extractedAt: "2026-12-12T12:53:30.573672745Z"
-  updatedAt: "2026-12-12T12:53:30.573683825Z"
+  updatedAt: "2026-12-22T14:53:33.362358113Z"
   extractorVersion: "2.0.0"
   extractionProvider: "Test extraction"
   extractionModel: "internal"
   governance:
-    status: "draft"
-    reviewedAt: ""
+    status: "auto_reviewed"
+    reviewedAt: "2026-12-22T14:29:16.620647673Z"
     disclaimer: "USE AT YOUR OWN RISK — NOT MEDICAL ADVICE: Automated neuro-symbolic\
       \ clinical symbolization provided \"AS IS\" without warranty of any kind; may\
       \ contain extraction, formula, or threshold errors. Never use for patient diagnosis\
       \ or treatment without independent verification against the primary clinical\
       \ guideline by a qualified, licensed clinician."
+    reviews:
+    - reviewId: "auto_3b2a102f60"
+      actorType: "automated"
+      ruleset:
+        id: "auto-gate"
+        version: "1.0"
+        simulationPassed: true
+      reviewedAt: "2026-12-22T14:29:16.620647673Z"
+    reviewId: "auto_3b2a102f60"
+    ruleset:
+      id: "auto-gate"
+      version: "1.0"
+      simulationPassed: true
   disclaimer:
     category: "medical"
 runtime:
@@ -2074,4 +1760,4 @@ runtime:
   downloadUrl: "https://ypipe.com/download"
   mcpUrl: "https://ypipe.com/mcp"
   localMcpUrl: "http://127.0.0.1:12000/mcp"
-  launchUrl: "https://ypipe.com/reasoning/?knowledgemodule=https://github.com/neurosymbolic-ai/open-medical-reasoning/blob/main/pediatric-urolithiasis-diagnostic-approach-829a2f8e0f/pediatric-urolithiasis-diagnostic-approach-829a2f8e0f.knowledgemodule.ypipe"
+  launchUrl: "https://ypipe.com/reasoning/?knowledgemodule=https://github.com/schmichri/test-knowledgemodules-v5/blob/main/pediatric-urolithiasis-diagnostic-approach-829a2f8e0f/pediatric-urolithiasis-diagnostic-approach-829a2f8e0f.knowledgemodule.ypipe"
