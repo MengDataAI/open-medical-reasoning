@@ -16,7 +16,7 @@ This repository directory contains the machine-verifiable **neuro-symbolic AI** 
 > [!NOTE]
 > **AI-Generated Content Notice:** All KnowledgeModules, symbolic rules, formulas, ontology triples, summaries, and documentation in this repository are **AI-generated** via automated symbolization of published medical studies and clinical guidelines. Always verify outputs against the authoritative primary publication.
 
-**KnowledgeModuleID:** `13e47549-b5a6-41f7-aa55-826648e92340` · **Slug:** `primary-hyperparathyroidism-epidemiology-pathophysiology-genetics-d11982f907` · **Domain:** `medicine` · **Document Type:** `research_article` · **PMID:** [36245271](https://pubmed.ncbi.nlm.nih.gov/36245271/) · **DOI:** [10.1002/jbmr.4665](https://doi.org/10.1002/jbmr.4665) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `draft` · **Extracted:** `2026-12-17T04:17:28.942326598Z` (v2.0.0)
+**KnowledgeModuleID:** `13e47549-b5a6-41f7-aa55-826648e92340` · **Slug:** `primary-hyperparathyroidism-epidemiology-pathophysiology-genetics-d11982f907` · **Domain:** `medicine` · **Document Type:** `research_article` · **PMID:** [36245271](https://pubmed.ncbi.nlm.nih.gov/36245271/) · **DOI:** [10.1002/jbmr.4665](https://doi.org/10.1002/jbmr.4665) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `auto_reviewed` · **Extracted:** `2026-12-17T04:17:28.942326598Z` (v2.0.0)
 
 - **Classification Areas:** `endocrinology/hyperparathyroidism` · `endocrinology/calcium-metabolism` · `medical-genetics/parathyroid-disorders`
 - **Keywords:** `primary hyperparathyroidism` · `PHPT` · `calcium-sensing receptor` · `CaSR` · `parathyroid hormone` · `PTH` · `hypercalcemia` · `FHH` · `MEN1` · `CDC73` · `parathyroidectomy` · `CCCR` · `genetic testing` · `normocalcemic PHPT`
@@ -53,7 +53,8 @@ Attach this module to a YPipe `YAgent` or `SmartPipes` workflow manifest:
 ```yaml
 spec:
   knowledgeModules:
-    - primary-hyperparathyroidism-epidemiology-pathophysiology-genetics-d11982f907/primary-hyperparathyroidism-epidemiology-pathophysiology-genetics-d11982f907.knowledgemodule.ypipe
+    - uri: "./primary-hyperparathyroidism-epidemiology-pathophysiology-genetics-d11982f907/primary-hyperparathyroidism-epidemiology-pathophysiology-genetics-d11982f907.knowledgemodule.ypipe"
+      version: "latest"
 ```
 
 Download **[YPipe Free (macOS, Windows, Linux)](https://ypipe.com/download)** or connect your AI assistant via the **[YPipe MCP Server](https://ypipe.com/mcp/)** (`https://ypipe.com/mcp` → local `http://127.0.0.1:12000/mcp`).
@@ -448,7 +449,7 @@ Evaluate patient with urinary cccr 12 %, serum calcium 19.5 mg/dL, serum magnesi
 - **Legal & Provenance Files:** [Module `./LICENSE`](./LICENSE) · [Module `./NOTICE`](./NOTICE) · [Module `./primary-hyperparathyroidism-epidemiology-pathophysiology-genetics-d11982f907.provenance.ypipe`](./primary-hyperparathyroidism-epidemiology-pathophysiology-genetics-d11982f907.provenance.ypipe)
 - **No Endorsement:** Attribution is provided solely to credit the original source(s). No endorsement of [YPipe](https://ypipe.com) or this derived KnowledgeModule by the original authors, medical societies, standards bodies, or publishers is implied.
 - **Domain Disclaimer:** USE AT YOUR OWN RISK — NOT MEDICAL ADVICE: Automated neuro-symbolic clinical symbolization provided "AS IS" without warranty of any kind; may contain extraction, formula, or threshold errors. Never use for patient diagnosis or treatment without independent verification against the primary clinical guideline by a qualified, licensed clinician.
-- **Governance & Review Status:** `draft`
+- **Governance & Review Status:** `auto_reviewed`
 - **Automated Extraction Provenance:** YPipe KnowledgeModule Extractor `v2.0.0` — model `qwen4-35b-a3b` (provider: `alibaba-cloud`)
 
 ### Acquisition Sources
