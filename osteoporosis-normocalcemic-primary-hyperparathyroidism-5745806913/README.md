@@ -1,8 +1,8 @@
-<!-- Risk & Liability: Automated neuro-symbolic symbolization provided "AS IS" FOR USE AT YOUR OWN RISK without warranty; not medical, legal, financial, or professional advice. | KnowledgeModuleID: 54cd935f-3631-40aa-b9ba-9b647ec8a98d | SPDX-FileCopyrightText: 2024 Ana-Maria Gheorghe, Claudiu Nistor, Aurelian-Emil Ranetti et al.. Osteoporosis and Normocalcemic Primary Hyperparathyroidism (Conservatively or Surgically Managed). Journal of Clinical Medicine (2024). DOI: 10.3390/jcm13216325. License: CC-BY-4.0 | SPDX-License-Identifier: CC-BY-4.0 | Source Attribution: Ana-Maria Gheorghe, Claudiu Nistor, Aurelian-Emil Ranetti et al.. Osteoporosis and Normocalcemic Primary Hyperparathyroidism (Conservatively or Surgically Managed). Journal of Clinical Medicine (2024). DOI: 10.3390/jcm13216325. License: CC-BY-4.0 | License Details: Module: ./LICENSE, ./NOTICE, ./osteoporosis-normocalcemic-primary-hyperparathyroidism-5745806913.provenance.ypipe -->
+<!-- Risk & Liability: Automated neuro-symbolic symbolization provided "AS IS" FOR USE AT YOUR OWN RISK without warranty; not medical, legal, financial, or professional advice. | KnowledgeModuleID: 54cd935f-3631-40aa-b9ba-9b647ec8a98d | SPDX-FileCopyrightText: 2024 Osteoporosis and Normocalcemic Primary Hyperparathyroidism (Conservatively or Surgically Managed). Journal of Clinical Medicine (2024). DOI: 10.3390/jcm13216325. License: CC-BY-4.0 | SPDX-License-Identifier: CC-BY-4.0 | Source Attribution: Osteoporosis and Normocalcemic Primary Hyperparathyroidism (Conservatively or Surgically Managed). Journal of Clinical Medicine (2024). DOI: 10.3390/jcm13216325. License: CC-BY-4.0 | License Details: Module: ./LICENSE, ./NOTICE, ./osteoporosis-normocalcemic-primary-hyperparathyroidism-5745806913.provenance.ypipe -->
 
 # Osteoporosis and Normocalcemic Primary Hyperparathyroidism (Conservatively or Surgically Managed) — Neuro-Symbolic AI KnowledgeModule for YPipe
 
-[![Run Osteoporosis and Normocalcemic Primary Hyperparathyroidism (Conservatively or Surgically Managed) locally in YPipe](https://img.shields.io/badge/Run_Locally_in_YPipe-Launch_YAgent-0F62FE?style=for-the-badge&logo=rocket&logoColor=white)](https://ypipe.com/reasoning/?knowledgemodule=https://github.com/neurosymbolic-ai/open-medical-reasoning/blob/main/osteoporosis-normocalcemic-primary-hyperparathyroidism-5745806913/osteoporosis-normocalcemic-primary-hyperparathyroidism-5745806913.knowledgemodule.ypipe) [![Osteoporosis and Normocalcemic Primary Hyperparathyroidism (Conservatively or Surgically Managed) — Study Detail Page on ypipe.com](https://img.shields.io/badge/Study_Detail_Page-ypipe.com%2Freasoning-1F2937?style=for-the-badge&logo=bookstack&logoColor=white)](https://ypipe.com/reasoning/open-medical-reasoning/osteoporosis-normocalcemic-primary-hyperparathyroidism-5745806913/) [![Download YPipe Free for macOS, Windows, and Linux](https://img.shields.io/badge/Download_YPipe-macOS_%C2%B7_Win_%C2%B7_Linux-C7123A?style=for-the-badge&logo=download&logoColor=white)](https://ypipe.com/download)
+[![Run Osteoporosis and Normocalcemic Primary Hyperparathyroidism (Conservatively or Surgically Managed) locally in YPipe](https://img.shields.io/badge/Run_Locally_in_YPipe-Launch_YAgent-0F62FE?style=for-the-badge&logo=rocket&logoColor=white)](https://ypipe.com/reasoning/?knowledgemodule=https://github.com/schmichri/test-knowledgemodules-v5/blob/main/osteoporosis-normocalcemic-primary-hyperparathyroidism-5745806913/osteoporosis-normocalcemic-primary-hyperparathyroidism-5745806913.knowledgemodule.ypipe) [![Osteoporosis and Normocalcemic Primary Hyperparathyroidism (Conservatively or Surgically Managed) — Study Detail Page on ypipe.com](https://img.shields.io/badge/Study_Detail_Page-ypipe.com%2Freasoning-1F2937?style=for-the-badge&logo=bookstack&logoColor=white)](https://ypipe.com/reasoning/test-knowledgemodules-v5/osteoporosis-normocalcemic-primary-hyperparathyroidism-5745806913/) [![Download YPipe Free for macOS, Windows, and Linux](https://img.shields.io/badge/Download_YPipe-macOS_%C2%B7_Win_%C2%B7_Linux-C7123A?style=for-the-badge&logo=download&logoColor=white)](https://ypipe.com/download)
 
 This repository directory contains the machine-verifiable **neuro-symbolic AI** symbolization of **Osteoporosis and Normocalcemic Primary Hyperparathyroidism (Conservatively or Surgically Managed)** (_Journal of Clinical Medicine_, 2024, PMID: [39518465](https://pubmed.ncbi.nlm.nih.gov/39518465/), DOI: [10.3390/jcm13216325](https://doi.org/10.3390/jcm13216325)), packaged as an executable KnowledgeModule for **[YPipe](https://ypipe.com)** — **The Sovereign AI Platform**. Built for the **neuro-symbolic YPipe Manifold Engine**, this module combines local and on-premise **800M–32B** language models with deterministic symbolic rules, half-open parameter ranges, algebraic formulas, and RDF/SKOS ontology triples so domain thresholds execute with zero arithmetic or threshold hallucination.
 
@@ -16,7 +16,7 @@ This repository directory contains the machine-verifiable **neuro-symbolic AI** 
 > [!NOTE]
 > **AI-Generated Content Notice:** All KnowledgeModules, symbolic rules, formulas, ontology triples, summaries, and documentation in this repository are **AI-generated** via automated symbolization of published medical studies and clinical guidelines. Always verify outputs against the authoritative primary publication.
 
-**KnowledgeModuleID:** `54cd935f-3631-40aa-b9ba-9b647ec8a98d` · **Slug:** `osteoporosis-normocalcemic-primary-hyperparathyroidism-5745806913` · **Domain:** `medicine` · **Document Type:** `research_article` · **PMID:** [39518465](https://pubmed.ncbi.nlm.nih.gov/39518465/) · **DOI:** [10.3390/jcm13216325](https://doi.org/10.3390/jcm13216325) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `draft` · **Extracted:** `2026-12-17T03:50:37.495970401Z` (v2.0.0)
+**KnowledgeModuleID:** `54cd935f-3631-40aa-b9ba-9b647ec8a98d` · **Slug:** `osteoporosis-normocalcemic-primary-hyperparathyroidism-5745806913` · **Domain:** `medicine` · **Document Type:** `research_article` · **PMID:** [39518465](https://pubmed.ncbi.nlm.nih.gov/39518465/) · **DOI:** [10.3390/jcm13216325](https://doi.org/10.3390/jcm13216325) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `auto_reviewed` · **Extracted:** `2026-12-17T03:50:37.495970401Z` (v2.0.0)
 
 - **Classification Areas:** `endocrinology/hyperparathyroidism`
 - **Keywords:** `normocalcemic primary hyperparathyroidism` · `NPHPT` · `osteoporosis` · `bone mineral density` · `DXA` · `parathyroidectomy` · `bone turnover markers` · `trabecular bone score` · `fracture prevalence` · `secondary hyperparathyroidism exclusion` · `vitamin D` · `PTH`
@@ -27,16 +27,16 @@ Narrative review analyzing bone status and mineral metabolism in normocalcemic p
 
 ## Run & Reproduce Locally
 
-This neuro-symbolic AI study and its underlying knowledge module are indexed on the **[YPipe Reasoning Hub](https://ypipe.com/reasoning/open-medical-reasoning/osteoporosis-normocalcemic-primary-hyperparathyroidism-5745806913/)**.
+This neuro-symbolic AI study and its underlying knowledge module are indexed on the **[YPipe Reasoning Hub](https://ypipe.com/reasoning/test-knowledgemodules-v5/osteoporosis-normocalcemic-primary-hyperparathyroidism-5745806913/)**.
 
-- **Study Detail Page & Reasoning Trace:** Browse **[Osteoporosis and Normocalcemic Primary Hyperparathyroidism (Conservatively or Surgically Managed) on ypipe.com/reasoning](https://ypipe.com/reasoning/open-medical-reasoning/osteoporosis-normocalcemic-primary-hyperparathyroidism-5745806913/)** to inspect the hosted study overview, neuro-symbolic reasoning trace, and benchmark reproducibility notes.
-- **Direct Launch & Local Execution:** **[Run Osteoporosis and Normocalcemic Primary Hyperparathyroidism (Conservatively or Surgically Managed) locally in YPipe / YAgent](https://ypipe.com/reasoning/?knowledgemodule=https://github.com/neurosymbolic-ai/open-medical-reasoning/blob/main/osteoporosis-normocalcemic-primary-hyperparathyroidism-5745806913/osteoporosis-normocalcemic-primary-hyperparathyroidism-5745806913.knowledgemodule.ypipe)** to pre-load and execute this module directly in the local YPipe desktop runtime (`llama.cpp` + deterministic symbolic verification) without sending data to external cloud APIs.
+- **Study Detail Page & Reasoning Trace:** Browse **[Osteoporosis and Normocalcemic Primary Hyperparathyroidism (Conservatively or Surgically Managed) on ypipe.com/reasoning](https://ypipe.com/reasoning/test-knowledgemodules-v5/osteoporosis-normocalcemic-primary-hyperparathyroidism-5745806913/)** to inspect the hosted study overview, neuro-symbolic reasoning trace, and benchmark reproducibility notes.
+- **Direct Launch & Local Execution:** **[Run Osteoporosis and Normocalcemic Primary Hyperparathyroidism (Conservatively or Surgically Managed) locally in YPipe / YAgent](https://ypipe.com/reasoning/?knowledgemodule=https://github.com/schmichri/test-knowledgemodules-v5/blob/main/osteoporosis-normocalcemic-primary-hyperparathyroidism-5745806913/osteoporosis-normocalcemic-primary-hyperparathyroidism-5745806913.knowledgemodule.ypipe)** to pre-load and execute this module directly in the local YPipe desktop runtime (`llama.cpp` + deterministic symbolic verification) without sending data to external cloud APIs.
 - **Download YPipe (Free Community Edition):** Install **[YPipe for macOS, Windows, or Linux](https://ypipe.com/download)** to evaluate inputs 100% locally.
 - **Connect Claude, ChatGPT, Cursor & AI Agents (MCP):** Inspect `knowledgemodule: "osteoporosis-normocalcemic-primary-hyperparathyroidism-5745806913"` via **[YPipe MCP Server (`https://ypipe.com/mcp`)](https://ypipe.com/mcp/)** (`ypipe_inspect_module`), and upgrade your `"ypipe"` MCP URL in-place to `http://127.0.0.1:12000/mcp` once YPipe is running locally for full deterministic `ypipe_evaluate` execution.
 
 ### Verification Summary
 
-- **Verification Gate:** **VERIFIED** (`44/44` simulation tests passed · `1277` ontology triples · `123` symbolic rules)
+- **Verification Gate:** **VERIFIED** (`44/44` simulation tests passed · `1281` ontology triples · `123` symbolic rules)
 
 ## Neuro-Symbolic AI Execution in YPipe
 
@@ -53,7 +53,8 @@ Attach this module to a YPipe `YAgent` or `SmartPipes` workflow manifest:
 ```yaml
 spec:
   knowledgeModules:
-    - osteoporosis-normocalcemic-primary-hyperparathyroidism-5745806913/osteoporosis-normocalcemic-primary-hyperparathyroidism-5745806913.knowledgemodule.ypipe
+    - uri: "./osteoporosis-normocalcemic-primary-hyperparathyroidism-5745806913/osteoporosis-normocalcemic-primary-hyperparathyroidism-5745806913.knowledgemodule.ypipe"
+      version: "latest"
 ```
 
 Download **[YPipe Free (macOS, Windows, Linux)](https://ypipe.com/download)** or connect your AI assistant via the **[YPipe MCP Server](https://ypipe.com/mcp/)** (`https://ypipe.com/mcp` → local `http://127.0.0.1:12000/mcp`).
@@ -113,27 +114,27 @@ Evaluate patient with lumbar t score 4.5 SD, femoral neck t score 4.5 SD, fractu
 
 | Parameter | Type & Unit | Ranges / Enum / Formula | Description |
 | --- | --- | --- | --- |
-| `pth_level` | number (pg/mL) | `low`: [0.0, 15.0), `normal`: [15.0, 65.0), `elevated`: [65.0, 1000.0) | Serum intact parathormone concentration measured by immunoassay; elevated PTH is a defining criterion for both NPHPT and hypercalcemic PHPT. |
-| `measured_total_calcium` | number (mmol/L) | `low`: [0.0, 2.2), `normal`: [2.2, 2.6), `elevated`: [2.6, 4.0) | Unadjusted total serum calcium concentration measured directly by laboratory assay before albumin correction; used as input to the albumin-adjusted calcium formula. |
-| `albumin_adjusted_calcium` | number (mmol/L) | Formula: `albumin_adjusted_calcium = measured_total_calcium + 0.02 * (4.0 - albumin_level)`; `low`: [0.0, 2.2), `normal`: [2.2, 2.6), `elevated`: [2.6, 4.0) | Total serum calcium adjusted for albumin level using laboratory-specific correction formula; must be within normal range for NPHPT diagnosis. |
-| `ionized_calcium` | number (mmol/L) | `low`: [0.0, 1.1), `normal`: [1.1, 1.32), `elevated`: [1.32, 2.0) | Free (hydrated cation) serum calcium measured directly by ion-selective electrode or analyzer; must be normal for NPHPT confirmation per current guidelines. |
+| `pth_level` | number (pg/mL) | `low`: [0.0, 15.0), `normal`: [15.0, 65.0), `elevated`: [65.0, 1000.0); Enum: `low`, `normal`, `elevated` | Serum intact parathormone concentration measured by immunoassay; elevated PTH is a defining criterion for both NPHPT and hypercalcemic PHPT. |
+| `measured_total_calcium` | number (mmol/L) | `low`: [0.0, 2.2), `normal`: [2.2, 2.6), `elevated`: [2.6, 4.0); Enum: `low`, `normal`, `elevated` | Unadjusted total serum calcium concentration measured directly by laboratory assay before albumin correction; used as input to the albumin-adjusted calcium formula. |
+| `albumin_adjusted_calcium` | number (mmol/L) | Formula: `albumin_adjusted_calcium = measured_total_calcium + 0.02 * (4.0 - albumin_level)`; `low`: [0.0, 2.2), `normal`: [2.2, 2.6), `elevated`: [2.6, 4.0); Enum: `low`, `normal`, `elevated` | Total serum calcium adjusted for albumin level using laboratory-specific correction formula; must be within normal range for NPHPT diagnosis. |
+| `ionized_calcium` | number (mmol/L) | `low`: [0.0, 1.1), `normal`: [1.1, 1.32), `elevated`: [1.32, 2.0); Enum: `low`, `normal`, `elevated` | Free (hydrated cation) serum calcium measured directly by ion-selective electrode or analyzer; must be normal for NPHPT confirmation per current guidelines. |
 | `serum_phosphorus` | number (mmol/L) | — | Serum inorganic phosphate concentration; no specific diagnostic criterion for NPHPT but measured similarly to hypercalcemic PHPT. |
-| `vitamin_d_25ohd` | number (ng/mL) | `deficient_low_threshold`: [0.0, 20.0), `insufficient_mid_threshold`: [20.0, 24.0), `insufficient_high_threshold`: [24.0, 30.0), `sufficient`: [30.0, 150.0) | Serum 25-hydroxyvitamin D concentration reflecting vitamin D stores; deficiency must be excluded before confirming NPHPT. Cut-off thresholds varied across studies (20, 24, or 30 ng/mL). |
-| `egfr` | number (mL/min/1.73m2) | `impaired`: [0.0, 60.0), `normal`: [60.0, 200.0) | Estimated glomerular filtration rate used to assess kidney function; CKD at stages higher than G3 (eGFR <60 mL/min/1.73 m²) must be excluded as secondary cause of hyperparathyroidism. |
-| `albumin_level` | number (g/dL) | `low`: [0.0, 3.5), `borderline`: [3.5, 4.0), `normal`: [4.0, 5.5) | Serum albumin concentration used for calcium adjustment calculations. Levels below 4 g/dL require adjustment to avoid underestimation of hypoalbuminemia. |
-| `lumbar_t_score` | number (SD) | `osteoporosis`: [-10.0, -2.5), `osteopenia`: [-2.5, -1.0), `normal`: [-1.0, 10.0) | DXA-derived T-score at the lumbar spine (L1-L4), comparing patient BMD to young adult reference mean; used to classify osteoporosis severity in NPHPT. |
-| `femoral_neck_t_score` | number (SD) | `osteoporosis`: [-10.0, -2.5), `osteopenia`: [-2.5, -1.0), `normal`: [-1.0, 10.0) | DXA-derived T-score at the femoral neck; used alongside lumbar T-score for skeletal assessment in NPHPT. |
-| `distal_radius_t_score` | number (SD) | `osteoporosis`: [-10.0, -2.5), `osteopenia`: [-2.5, -1.0), `normal`: [-1.0, 10.0) | DXA-derived T-score at the third distal radius (one-third radius), a cortical bone site relevant in PHPT where cortical bone may be preferentially affected. |
-| `lowest_bmd_t_score` | number (SD) | `osteoporosis`: [-10.0, -2.5), `osteopenia`: [-2.5, -1.0), `normal`: [-1.0, 10.0) | Lowest T-score across all measured DXA sites (lumbar spine, femoral neck, total hip, distal radius), used for overall osteoporosis classification per WHO criteria. |
-| `tbs_value` | number | `compromised`: [0.0, 1.2), `normal`: [1.2, 3.0) | Trabecular Bone Score derived from lumbar spine DXA, reflecting bone microarchitecture quality independent of BMD; found similar in NPHPT versus controls in the single available study. |
-| `bsi_lumbar` | number | `normal`: [0.0, 2.2), `elevated_fracture_risk`: [2.2, 10.0) | Bone Strain Index at the lumbar spine calculated from DXA scans, reflecting bone deformation under load. Higher BSI indicates greater strain and potentially weaker bone. A lumbar BSI >2.2 independently predicted vertebral fractures in PHPT. |
+| `vitamin_d_25ohd` | number (ng/mL) | `deficient_low_threshold`: [0.0, 20.0), `insufficient_mid_threshold`: [20.0, 24.0), `insufficient_high_threshold`: [24.0, 30.0), `sufficient`: [30.0, 150.0); Enum: `deficient_low_threshold`, `insufficient_mid_threshold`, `insufficient_high_threshold`, `sufficient` | Serum 25-hydroxyvitamin D concentration reflecting vitamin D stores; deficiency must be excluded before confirming NPHPT. Cut-off thresholds varied across studies (20, 24, or 30 ng/mL). |
+| `egfr` | number (mL/min/1.73m2) | `impaired`: [0.0, 60.0), `normal`: [60.0, 200.0); Enum: `impaired`, `normal` | Estimated glomerular filtration rate used to assess kidney function; CKD at stages higher than G3 (eGFR <60 mL/min/1.73 m²) must be excluded as secondary cause of hyperparathyroidism. |
+| `albumin_level` | number (g/dL) | `low`: [0.0, 3.5), `borderline`: [3.5, 4.0), `normal`: [4.0, 5.5); Enum: `low`, `borderline`, `normal` | Serum albumin concentration used for calcium adjustment calculations. Levels below 4 g/dL require adjustment to avoid underestimation of hypoalbuminemia. |
+| `lumbar_t_score` | number (SD) | `osteoporosis`: [-10.0, -2.5), `osteopenia`: [-2.5, -1.0), `normal`: [-1.0, 10.0); Enum: `osteoporosis`, `osteopenia`, `normal` | DXA-derived T-score at the lumbar spine (L1-L4), comparing patient BMD to young adult reference mean; used to classify osteoporosis severity in NPHPT. |
+| `femoral_neck_t_score` | number (SD) | `osteoporosis`: [-10.0, -2.5), `osteopenia`: [-2.5, -1.0), `normal`: [-1.0, 10.0); Enum: `osteoporosis`, `osteopenia`, `normal` | DXA-derived T-score at the femoral neck; used alongside lumbar T-score for skeletal assessment in NPHPT. |
+| `distal_radius_t_score` | number (SD) | `osteoporosis`: [-10.0, -2.5), `osteopenia`: [-2.5, -1.0), `normal`: [-1.0, 10.0); Enum: `osteoporosis`, `osteopenia`, `normal` | DXA-derived T-score at the third distal radius (one-third radius), a cortical bone site relevant in PHPT where cortical bone may be preferentially affected. |
+| `lowest_bmd_t_score` | number (SD) | `osteoporosis`: [-10.0, -2.5), `osteopenia`: [-2.5, -1.0), `normal`: [-1.0, 10.0); Enum: `osteoporosis`, `osteopenia`, `normal` | Lowest T-score across all measured DXA sites (lumbar spine, femoral neck, total hip, distal radius), used for overall osteoporosis classification per WHO criteria. |
+| `tbs_value` | number | `compromised`: [0.0, 1.2), `normal`: [1.2, 3.0); Enum: `compromised`, `normal` | Trabecular Bone Score derived from lumbar spine DXA, reflecting bone microarchitecture quality independent of BMD; found similar in NPHPT versus controls in the single available study. |
+| `bsi_lumbar` | number | `normal`: [0.0, 2.2), `elevated_fracture_risk`: [2.2, 10.0); Enum: `normal`, `elevated_fracture_risk` | Bone Strain Index at the lumbar spine calculated from DXA scans, reflecting bone deformation under load. Higher BSI indicates greater strain and potentially weaker bone. A lumbar BSI >2.2 independently predicted vertebral fractures in PHPT. |
 | `bsi_femoral_neck` | number | — | Bone Strain Index at the femoral neck calculated from DXA scans, reflecting bone deformation and strength at this site. |
 | `fracture_history` | string | Enum: `none`, `prior_fractures_any_time`, `fractures_within_five_years`, `vertebral_fractures_only`, `moderate_severe_vertebral_fractures` | History of low-trauma or osteoporotic fractures relevant to NPHPT skeletal assessment; prevalence varied between 7.4% and 42.8% across studies. |
 | `osteocalcin` | number (ng/mL) | — | Serum osteocalcin level reflecting osteoblast-mediated bone formation; found lower in NPHPT versus hypercalcemic PHPT in multiple studies. |
 | `p1np` | number (ng/mL) | — | Serum procollagen type I N-terminal propeptide, a bone formation marker reflecting osteoblast activity; lower in NPHPT versus hypercalcemic PHPT. |
 | `beta_ctx` | number (ng/mL) | — | Serum β-cross-linked C-telopeptide of type I collagen, a bone resorption marker reflecting osteoclast activity; lower in NPHPT versus hypercalcemic PHPT. |
 | `alkaline_phosphatase` | number (IU/L) | — | Serum alkaline phosphatase (total, bone-specific, or enzyme activity) reflecting bone formation activity; significantly lower in NPHPT versus hypercalcemic PHPT in one study. |
-| `age` | number (years) | `adult_young`: [18.0, 40.0), `adult_mid`: [40.0, 55.0), `adult_older`: [55.0, 70.0), `elderly`: [70.0, 120.0) | Patient age in years at time of assessment; relevant for age- and sex-dependent calcium reference ranges proposed by Schini et al. |
+| `age` | number (years) | `adult_young`: [18.0, 40.0), `adult_mid`: [40.0, 55.0), `adult_older`: [55.0, 70.0), `elderly`: [70.0, 120.0); Enum: `adult_young`, `adult_mid`, `adult_older`, `elderly` | Patient age in years at time of assessment; relevant for age- and sex-dependent calcium reference ranges proposed by Schini et al. |
 | `sex` | string | Enum: `male`, `female` | Patient biological sex relevant to age-dependent calcium reference ranges and osteoporosis risk. |
 | `current_medications` | string | Enum: `none_relevant`, `bisphosphonate`, `denosumab`, `cinacalcet`, `foscarnet`, `cisplatin`, `other_interfering_agent` | List of currently active medications that may cause or mask secondary hyperparathyroidism. |
 | `malabsorption_history` | boolean | — | Whether the patient has a history of malabsorption syndrome that could cause secondary hyperparathyroidism. |
@@ -146,7 +147,7 @@ Evaluate patient with lumbar t score 4.5 SD, femoral neck t score 4.5 SD, fractu
 | `surveillance_interval_months` | number (months) | — | Planned interval between follow-up assessments for conservatively managed NPHPT patients. |
 | `multidisciplinary_review` | boolean | — | Whether the patient's case has been reviewed by a multidisciplinary team including endocrinology and surgery for management decisions. |
 | `surgery_candidates_flag` | boolean | — | Whether the patient was identified as a parathyroidectomy candidate in the source studies, introducing potential selection bias toward more advanced disease. |
-| `least_significant_change_calcium` | number (mmol/L) | `below_threshold`: [0.0, 0.25), `at_or_above_threshold`: [0.25, 10.0) | Proposed threshold for albumin-adjusted calcium variation indicating a meaningful change in overall presentation (normocalcemic vs hypercalcemic). Schini et al. proposed 0.25 mmol/L (1 mg/dL) as this threshold. |
+| `least_significant_change_calcium` | number (mmol/L) | `below_threshold`: [0.0, 0.25), `at_or_above_threshold`: [0.25, 10.0); Enum: `below_threshold`, `at_or_above_threshold` | Proposed threshold for albumin-adjusted calcium variation indicating a meaningful change in overall presentation (normocalcemic vs hypercalcemic). Schini et al. proposed 0.25 mmol/L (1 mg/dL) as this threshold. |
 
 ## Extracted Symbolic Rules & Evidence Provenance
 
@@ -533,15 +534,15 @@ Evaluate patient with lumbar t score 4.5 SD, femoral neck t score 4.5 SD, fractu
 | `normocalcemic_phpt_class` | Normocalcemic Primary Hyperparathyroidism | `primary_hyperparathyroidism_class` | `sctid:190045361000119101` |
 | `primary_hyperparathyroidism_class` | Primary Hyperparathyroidism | — | `mesh:D049950`, `sctid:36348003`, `icd10:E21.0`, `wd:Q2919083` |
 | `bone_turnover_markers_concept` | Bone Turnover Markers | — | `wd:Q2891049` |
-| `trabecular_bone_score_concept` | Trabecular Bone Score (TBS) | `bone_quality` | — |
-| `parathyroidectomy_procedure` | Parathyroidectomy | — | `sctid:53304009`, `wd:Q7136153` |
+| `trabecular_bone_score_concept` | Trabecular Bone Score (TBS) | `bone_quality` | `wd:Q543534` |
+| `parathyroidectomy_procedure` | Parathyroidectomy | — | `sctid:53304009`, `mesh:D016105`, `wd:Q7136153` |
 | `secondary_hyperparathyroidism_class` | Secondary Hyperparathyroidism | — | `mesh:D006962`, `icd10:E21.1`, `sctid:91478007`, `wd:Q3622611` |
 | `cardiovascular_complications_nphpt_concept` | Cardiovascular Complications of NPHPT | — | — |
 | `metabolic_complications_nphpt_concept` | Metabolic Complications of NPHPT | — | — |
 | `narrative_review_methodology_concept` | Narrative Review Methodology | — | — |
 | `long_term_surveillance_concept` | Long-Term Surveillance in Conservatively Managed NPHPT | — | — |
 | `mineral_metabolism_panel_concept` | Mineral Metabolism Panel | `endocrine_function_assessment` | — |
-| `calcium_load_test_concept` | Calcium Load Test | `dynamic_endocrine_function_test` | — |
+| `calcium_load_test_concept` | Calcium Load Test | `dynamic_endocrine_function_test` | `wd:Q93691187` |
 | `calcium_creatinine_ratio_concept` | Urinary Calcium-to-Creatinine Ratio | `urinary_mineral_assessment` | — |
 | `nphpt_selection_criteria_heterogeneity_concept` | NPHPT Diagnostic Criteria Heterogeneity | `diagnostic_criteria_variability` | — |
 | `osteoporosis_classification` | WHO Osteoporosis Classification by T-Score | `diagnostic_classification` | — |
@@ -551,7 +552,7 @@ Evaluate patient with lumbar t score 4.5 SD, femoral neck t score 4.5 SD, fractu
 | `cholecalciferol_supplementation_protocol` | Cholecalciferol Supplementation Protocol Before NPHPT Confirmation | `pre_diagnostic_protocol` | — |
 | `selection_bias_surgery_candidates_concept` | Selection Bias in Surgery-Candidate NPHPT Cohorts | `epidemiological_bias_concept` | — |
 | `dihydroxyvitamin_d_1_25_marker` | 1,25-Dihydroxyvitamin D | `vitamin_d_metabolite` | `sctid:707019004`, `wd:Q141504318` |
-| `bone_strain_index_concept` | Bone Strain Index (BSI) | `bone_quality` | — |
+| `bone_strain_index_concept` | Bone Strain Index (BSI) | `bone_quality` | `wd:Q257906` |
 | `cortical_vs_trabecular_bone_phpt` | Cortical Versus Trabecular Bone Involvement in PHPT | `endocrine_disorder` | — |
 | `hrpqct_methodology` | High-Resolution Peripheral Quantitative Computed Tomography (HR-pQCT) | `imaging_metric` | — |
 | `fracture_prevalence_nphpt_concept` | Fracture Prevalence in NPHPT | `bone_involvement_finding` | — |
@@ -570,7 +571,7 @@ Evaluate patient with lumbar t score 4.5 SD, femoral neck t score 4.5 SD, fractu
 
 ## Attribution, License & Acquisition Sources
 
-- **Required Source Attribution:** Ana-Maria Gheorghe, Claudiu Nistor, Aurelian-Emil Ranetti et al.. Osteoporosis and Normocalcemic Primary Hyperparathyroidism (Conservatively or Surgically Managed). Journal of Clinical Medicine (2024). DOI: 10.3390/jcm13216325. License: CC-BY-4.0
+- **Required Source Attribution:** Osteoporosis and Normocalcemic Primary Hyperparathyroidism (Conservatively or Surgically Managed). Journal of Clinical Medicine (2024). DOI: 10.3390/jcm13216325. License: CC-BY-4.0
 - **Source Institutions:** [Carol Davila University of Medicine and Pharmacy](https://ror.org/04fm87419) (Bucharest, București, Romania) · [Institutul Național de Endocrinologie C.I. Parhon](https://ror.org/02b4rb907) (Bucharest, București, Romania) · [Spitalul Universitar de Urgenţă Militar Central Dr. Carol Davila](https://ror.org/03h2qaw95) (Bucharest, Romania) · [Lucian Blaga University of Sibiu](https://ror.org/026gdz537) (Sibiu, Sibiu County, Romania)
 - **Study Location:** Bucharest, București, Romania
 - **Origin Study Language:** `en`
@@ -578,7 +579,7 @@ Evaluate patient with lumbar t score 4.5 SD, femoral neck t score 4.5 SD, fractu
 - **Legal & Provenance Files:** [Module `./LICENSE`](./LICENSE) · [Module `./NOTICE`](./NOTICE) · [Module `./osteoporosis-normocalcemic-primary-hyperparathyroidism-5745806913.provenance.ypipe`](./osteoporosis-normocalcemic-primary-hyperparathyroidism-5745806913.provenance.ypipe)
 - **No Endorsement:** Attribution is provided solely to credit the original source(s). No endorsement of [YPipe](https://ypipe.com) or this derived KnowledgeModule by the original authors, medical societies, standards bodies, or publishers is implied.
 - **Domain Disclaimer:** USE AT YOUR OWN RISK — NOT MEDICAL ADVICE: Automated neuro-symbolic clinical symbolization provided "AS IS" without warranty of any kind; may contain extraction, formula, or threshold errors. Never use for patient diagnosis or treatment without independent verification against the primary clinical guideline by a qualified, licensed clinician.
-- **Governance & Review Status:** `draft`
+- **Governance & Review Status:** `auto_reviewed`
 - **Automated Extraction Provenance:** YPipe KnowledgeModule Extractor `v2.0.0` — model `qwen4-35b-a3b` (provider: `alibaba-cloud`)
 
 ### Acquisition Sources
