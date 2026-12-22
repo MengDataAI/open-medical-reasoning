@@ -16,7 +16,7 @@ This repository directory contains the machine-verifiable **neuro-symbolic AI** 
 > [!NOTE]
 > **AI-Generated Content Notice:** All KnowledgeModules, symbolic rules, formulas, ontology triples, summaries, and documentation in this repository are **AI-generated** via automated symbolization of published medical studies and clinical guidelines. Always verify outputs against the authoritative primary publication.
 
-**KnowledgeModuleID:** `34f97949-e48c-4768-98d1-60cd3987f76d` · **Slug:** `pediatric-urolithiasis-diagnostic-approach-829a2f8e0f` · **Domain:** `medicine` · **Document Type:** `practice_guideline` · **PMID:** [41594659](https://pubmed.ncbi.nlm.nih.gov/41594659/) · **DOI:** [10.3390/biom16010119](https://doi.org/10.3390/biom16010119) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `draft` · **Extracted:** `2026-12-12T12:53:30.573672745Z` (v2.0.0)
+**KnowledgeModuleID:** `34f97949-e48c-4768-98d1-60cd3987f76d` · **Slug:** `pediatric-urolithiasis-diagnostic-approach-829a2f8e0f` · **Domain:** `medicine` · **Document Type:** `practice_guideline` · **PMID:** [41594659](https://pubmed.ncbi.nlm.nih.gov/41594659/) · **DOI:** [10.3390/biom16010119](https://doi.org/10.3390/biom16010119) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `auto_reviewed` · **Extracted:** `2026-12-12T12:53:30.573672745Z` (v2.0.0)
 
 - **Classification Areas:** `pediatrics/nephrology` · `nephrology/urolithiasis` · `urology/urolithiasis` · `genetics/inborn-errors-of-metabolism` · `urology/pediatric-urolithiasis` · `genetics/monogenic-nephrolithiasis`
 - **Keywords:** `pediatric urolithiasis` · `nephrolithiasis` · `nephrocalcinosis` · `idiopathic hypercalciuria` · `primary hyperoxaluria` · `cystinuria` · `renal hypouricemia` · `xanthinuria` · `aprt deficiency` · `hypocitraturia` · `distal renal tubular acidosis` · `struvite stones` · `renal ultrasound` · `24-hour urine collection` · `ultrasonography` · `unenhanced low-dose CT` · `infrared spectroscopy` · `hypercalciuria` · `hyperoxaluria` · `renal tubular acidosis` · `1,25-dihydroxyvitamin D` · `next-generation sequencing` · `cascade genetic testing`
@@ -53,7 +53,8 @@ Attach this module to a YPipe `YAgent` or `SmartPipes` workflow manifest:
 ```yaml
 spec:
   knowledgeModules:
-    - pediatric-urolithiasis-diagnostic-approach-829a2f8e0f/pediatric-urolithiasis-diagnostic-approach-829a2f8e0f.knowledgemodule.ypipe
+    - uri: "./pediatric-urolithiasis-diagnostic-approach-829a2f8e0f/pediatric-urolithiasis-diagnostic-approach-829a2f8e0f.knowledgemodule.ypipe"
+      version: "latest"
 ```
 
 Download **[YPipe Free (macOS, Windows, Linux)](https://ypipe.com/download)** or connect your AI assistant via the **[YPipe MCP Server](https://ypipe.com/mcp/)** (`https://ypipe.com/mcp` → local `http://127.0.0.1:12000/mcp`).
@@ -347,7 +348,7 @@ A 6-year-old boy (patient age 6 years) with no active UTI and no residual calcul
 - **Legal & Provenance Files:** [Module `./LICENSE`](./LICENSE) · [Module `./NOTICE`](./NOTICE) · [Module `./pediatric-urolithiasis-diagnostic-approach-829a2f8e0f.provenance.ypipe`](./pediatric-urolithiasis-diagnostic-approach-829a2f8e0f.provenance.ypipe)
 - **No Endorsement:** Attribution is provided solely to credit the original source(s). No endorsement of [YPipe](https://ypipe.com) or this derived KnowledgeModule by the original authors, medical societies, standards bodies, or publishers is implied.
 - **Domain Disclaimer:** USE AT YOUR OWN RISK — NOT MEDICAL ADVICE: Automated neuro-symbolic clinical symbolization provided "AS IS" without warranty of any kind; may contain extraction, formula, or threshold errors. Never use for patient diagnosis or treatment without independent verification against the primary clinical guideline by a qualified, licensed clinician.
-- **Governance & Review Status:** `draft`
+- **Governance & Review Status:** `auto_reviewed`
 - **Jurisdiction:** Europe / Global
 - **Automated Extraction Provenance:** YPipe KnowledgeModule Extractor `v2.0.0` — model `internal` (provider: `Test extraction`)
 
