@@ -16,7 +16,7 @@ This repository directory contains the machine-verifiable **neuro-symbolic AI** 
 > [!NOTE]
 > **AI-Generated Content Notice:** All KnowledgeModules, symbolic rules, formulas, ontology triples, summaries, and documentation in this repository are **AI-generated** via automated symbolization of published medical studies and clinical guidelines. Always verify outputs against the authoritative primary publication.
 
-**KnowledgeModuleID:** `8b8bf07e-a569-3e92-bd3c-1f292e79d0a3` · **Slug:** `older-adult-surgical-optimization-67a49cfdbc` · **Domain:** `medicine` · **Document Type:** `practice_guideline` · **PMID:** [43186081](https://pubmed.ncbi.nlm.nih.gov/43186081/) · **DOI:** [10.1186/s13741-025-00593-x](https://doi.org/10.1186/s13741-025-00593-x) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `draft` · **Extracted:** `2026-12-20T02:10:13.877276534Z` (v2.0.0)
+**KnowledgeModuleID:** `8b8bf07e-a569-3e92-bd3c-1f292e79d0a3` · **Slug:** `older-adult-surgical-optimization-67a49cfdbc` · **Domain:** `medicine` · **Document Type:** `practice_guideline` · **PMID:** [43186081](https://pubmed.ncbi.nlm.nih.gov/43186081/) · **DOI:** [10.1186/s13741-025-00593-x](https://doi.org/10.1186/s13741-025-00593-x) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `auto_reviewed` · **Extracted:** `2026-12-20T02:10:13.877276534Z` (v2.0.0)
 
 - **Classification Areas:** `geriatrics/perioperative-medicine` · `anesthesiology/risk-assessment`
 - **Keywords:** `frailty` · `prehabilitation` · `comprehensive geriatric assessment` · `postoperative delirium` · `Beers Criteria` · `perioperative optimization` · `older adults` · `surgical risk`
@@ -36,7 +36,7 @@ This neuro-symbolic AI study and its underlying knowledge module are indexed on 
 
 ### Verification Summary
 
-- **Verification Gate:** **VERIFIED** (`44/44` simulation tests passed · `2069` ontology triples · `118` symbolic rules)
+- **Verification Gate:** **VERIFIED** (`44/44` simulation tests passed · `2073` ontology triples · `118` symbolic rules)
 
 ## Neuro-Symbolic AI Execution in YPipe
 
@@ -53,7 +53,8 @@ Attach this module to a YPipe `YAgent` or `SmartPipes` workflow manifest:
 ```yaml
 spec:
   knowledgeModules:
-    - older-adult-surgical-optimization-67a49cfdbc/older-adult-surgical-optimization-67a49cfdbc.knowledgemodule.ypipe
+    - uri: "./older-adult-surgical-optimization-67a49cfdbc/older-adult-surgical-optimization-67a49cfdbc.knowledgemodule.ypipe"
+      version: "latest"
 ```
 
 Download **[YPipe Free (macOS, Windows, Linux)](https://ypipe.com/download)** or connect your AI assistant via the **[YPipe MCP Server](https://ypipe.com/mcp/)** (`https://ypipe.com/mcp` → local `http://127.0.0.1:12000/mcp`).
@@ -561,7 +562,7 @@ A 78-year-old male with severe cardiac disease and severe pulmonary disease is s
 - **Legal & Provenance Files:** [Module `./LICENSE`](./LICENSE) · [Module `./NOTICE`](./NOTICE) · [Module `./older-adult-surgical-optimization-67a49cfdbc.provenance.ypipe`](./older-adult-surgical-optimization-67a49cfdbc.provenance.ypipe)
 - **No Endorsement:** Attribution is provided solely to credit the original source(s). No endorsement of [YPipe](https://ypipe.com) or this derived KnowledgeModule by the original authors, medical societies, standards bodies, or publishers is implied.
 - **Domain Disclaimer:** USE AT YOUR OWN RISK — NOT MEDICAL ADVICE: Automated neuro-symbolic clinical symbolization provided "AS IS" without warranty of any kind; may contain extraction, formula, or threshold errors. Never use for patient diagnosis or treatment without independent verification against the primary clinical guideline by a qualified, licensed clinician.
-- **Governance & Review Status:** `draft`
+- **Governance & Review Status:** `auto_reviewed`
 - **Automated Extraction Provenance:** YPipe KnowledgeModule Extractor `v2.0.0` — model `qwen4-35b-a3b` (provider: `alibaba-cloud`)
 
 ### Acquisition Sources
