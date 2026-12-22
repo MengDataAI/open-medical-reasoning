@@ -16,7 +16,7 @@ This repository directory contains the machine-verifiable **neuro-symbolic AI** 
 > [!NOTE]
 > **AI-Generated Content Notice:** All KnowledgeModules, symbolic rules, formulas, ontology triples, summaries, and documentation in this repository are **AI-generated** via automated symbolization of published medical studies and clinical guidelines. Always verify outputs against the authoritative primary publication.
 
-**KnowledgeModuleID:** `2ea47de1-d8a2-4da8-b91f-0e316a21acf1` · **Slug:** `ese-parat-2021-adult-parathyroid-disorders-338c7d2a21` · **Domain:** `medicine` · **Document Type:** `practice_guideline` · **PMID:** [34863037](https://pubmed.ncbi.nlm.nih.gov/34863037/) · **DOI:** [10.1530/EJE-21-1044](https://doi.org/10.1530/EJE-21-1044) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `draft` · **Extracted:** `2026-12-17T05:30:10.905936224Z` (v2.0.0)
+**KnowledgeModuleID:** `2ea47de1-d8a2-4da8-b91f-0e316a21acf1` · **Slug:** `ese-parat-2021-adult-parathyroid-disorders-338c7d2a21` · **Domain:** `medicine` · **Document Type:** `practice_guideline` · **PMID:** [34863037](https://pubmed.ncbi.nlm.nih.gov/34863037/) · **DOI:** [10.1530/EJE-21-1044](https://doi.org/10.1530/EJE-21-1044) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `auto_reviewed` · **Extracted:** `2026-12-17T05:30:10.905936224Z` (v2.0.0)
 
 - **Classification Areas:** `endocrinology/hyperparathyroidism` · `endocrinology/hypoparathyroidism` · `endocrinology/pregnancy`
 - **Keywords:** `primary hyperparathyroidism` · `hypoparathyroidism` · `familial hypocalciuric hypercalcemia` · `normocalcemic PHPT` · `recurrent PHPT` · `pregnancy` · `lactation` · `parathyroidectomy` · `PTH replacement therapy` · `hungry bone syndrome` · `calcium metabolism` · `vitamin D`
@@ -51,7 +51,8 @@ Attach this module to a YPipe `YAgent` or `SmartPipes` workflow manifest:
 ```yaml
 spec:
   knowledgeModules:
-    - ese-parat-2021-adult-parathyroid-disorders-338c7d2a21/ese-parat-2021-adult-parathyroid-disorders-338c7d2a21.knowledgemodule.ypipe
+    - uri: "./ese-parat-2021-adult-parathyroid-disorders-338c7d2a21/ese-parat-2021-adult-parathyroid-disorders-338c7d2a21.knowledgemodule.ypipe"
+      version: "latest"
 ```
 
 Download **[YPipe Free (macOS, Windows, Linux)](https://ypipe.com/download)** or connect your AI assistant via the **[YPipe MCP Server](https://ypipe.com/mcp/)** (`https://ypipe.com/mcp` → local `http://127.0.0.1:12000/mcp`).
@@ -1244,7 +1245,7 @@ Evaluate patient with serum calcium 6.4 mmol/L, symptomatic status asymptomatic,
 - **Legal & Provenance Files:** [Module `./LICENSE`](./LICENSE) · [Module `./NOTICE`](./NOTICE) · [Module `./ese-parat-2021-adult-parathyroid-disorders-338c7d2a21.provenance.ypipe`](./ese-parat-2021-adult-parathyroid-disorders-338c7d2a21.provenance.ypipe)
 - **No Endorsement:** Attribution is provided solely to credit the original source(s). No endorsement of [YPipe](https://ypipe.com) or this derived KnowledgeModule by the original authors, medical societies, standards bodies, or publishers is implied.
 - **Domain Disclaimer:** USE AT YOUR OWN RISK — NOT MEDICAL ADVICE: Automated neuro-symbolic clinical symbolization provided "AS IS" without warranty of any kind; may contain extraction, formula, or threshold errors. Never use for patient diagnosis or treatment without independent verification against the primary clinical guideline by a qualified, licensed clinician.
-- **Governance & Review Status:** `draft`
+- **Governance & Review Status:** `auto_reviewed`
 - **Jurisdiction:** European
 - **Automated Extraction Provenance:** YPipe KnowledgeModule Extractor `v2.0.0` — model `qwen4-35b-a3b` (provider: `alibaba-cloud`)
 
