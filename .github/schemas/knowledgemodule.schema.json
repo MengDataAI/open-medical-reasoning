@@ -29,7 +29,10 @@
           "type": "string",
           "default": "default"
         },
-        "version": { "type": "string" }
+        "version": {
+          "type": "string",
+          "description": "Semantic version of this KnowledgeModule artifact (e.g. '1.0.0', '1.1.0', '2.0.0')."
+        }
       },
       "not": { "required": ["review"] }
     },
@@ -147,8 +150,16 @@
         },
         "domain": {
           "type": "string",
-          "pattern": "^[a-z][a-z0-9_]*$",
-          "description": "Broad macro-discipline in snake_case (e.g. medicine, pharmacology, finance, law, engineering, computer_science, natural_sciences, enterprise_operations, general_knowledge)."
+          "pattern": "^[a-z][a-z0-9_]*(:[a-z][a-z0-9_]*)*$",
+          "description": "Primary domain or hierarchical domain:subdomain identifier (e.g. medical, medical:pharmacology, finance, finance:annual_report, law, computing, computing:devops, engineering, science, creative_work:howto, medicine, general_knowledge)."
+        },
+        "domains": {
+          "type": "array",
+          "description": "Optional additional domain or hierarchical domain:subdomain identifiers when a KnowledgeModule spans multiple taxonomy branches (e.g. [\"finance:regulatory_capital\", \"law:regulatory_compliance\"]).",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*(:[a-z][a-z0-9_]*)*$"
+          }
         },
         "areas": {
           "type": "array",
@@ -182,10 +193,32 @@
           "properties": {
             "status": {
               "type": "string",
-              "enum": ["draft", "ai_extracted", "unreviewed_draft", "reviewed", "domain_reviewed", "peer_reviewed", "author_endorsed", "approved", "deprecated"]
+              "enum": [
+                "draft",
+                "ai_extracted",
+                "unreviewed_draft",
+                "auto_reviewed",
+                "reviewed",
+                "domain_reviewed",
+                "peer_reviewed",
+                "author_endorsed",
+                "approved",
+                "deprecated"
+              ]
             },
             "reviewedBy": { "type": "string" },
             "reviewedAt": { "type": "string" },
+            "reviewId": { "type": "string" },
+            "reviewTokenId": { "type": "string" },
+            "reviewTokenHash": { "type": "string" },
+            "ruleset": {
+              "$ref": "#/$defs/autoReviewRulesetSpec"
+            },
+            "reviews": {
+              "type": "array",
+              "description": "Additive layered review ledger stacking automated QA passes ('auto_*'), internal editor passes ('ed_*'), and external author/peer reviews ('rev_*') without overwriting prior review records.",
+              "items": { "$ref": "#/$defs/governanceReviewEntry" }
+            },
             "disclaimer": { "type": "string" }
           }
         },
@@ -214,8 +247,19 @@
               "type": "string",
               "enum": ["active", "superseded", "draft", "deprecated"]
             },
-            "supersedes": { "type": "array", "items": { "type": "string" } },
-            "supersededBy": { "type": "string" },
+            "sourceVersion": {
+              "type": "string",
+              "description": "Upstream clinical, legal, or dataset edition formalized by this KnowledgeModule (e.g. 'WHO-ATC-2026', 'KDIGO-2024', 'Beers-2023')."
+            },
+            "supersedes": {
+              "type": "array",
+              "description": "RFC 3986 URIs of prior KnowledgeModules (.knowledgemodule.ypipe) or canonical upstream source URIs (e.g. https://doi.org/...) superseded by this module.",
+              "items": { "type": "string" }
+            },
+            "supersededBy": {
+              "type": "string",
+              "description": "RFC 3986 URI of the newer KnowledgeModule (.knowledgemodule.ypipe) or canonical upstream source URI that supersedes this module."
+            },
             "effectiveFrom": { "type": "string" },
             "validUntil": { "type": "string" },
             "jurisdiction": { "type": "string" },
@@ -242,6 +286,11 @@
             },
             "url": { "type": "string" },
             "title": { "type": "string" },
+            "publicationTypes": {
+              "type": "array",
+              "description": "Source-grounded publication, study-design, or web-content genres (e.g. Practice Guideline, Systematic Review, Meta-Analysis, Randomized Controlled Trial, Validation Study, Technical Article, Blog Post, How-To Guide, Report, Legislation / Statute).",
+              "items": { "type": "string" }
+            },
             "journal": { "type": "string" },
             "year": { "type": ["integer", "string"] },
             "language": { "type": "string" },
@@ -340,10 +389,12 @@
         },
         "outputs": {
           "type": "object",
+          "description": "Typed conclusion predicates derived by rules in .rules.ypipe (verdicts, alerts, statuses, conditions, properties, or recommendations).",
           "additionalProperties": { "$ref": "#/$defs/outputSpec" }
         },
         "sub_intents": {
           "type": "array",
+          "description": "Directed acyclic workflow of evaluable sub-questions inside the module. Entry sub-intents (empty triggerConditions) run immediately; downstream sub-intents wake up when triggerConditions are satisfied (or opportunistically when non-falsified and specific slots are provided).",
           "items": { "$ref": "#/$defs/subIntentSpec" }
         },
         "suggestions": {
@@ -370,6 +421,16 @@
               "answer": { "type": "string", "minLength": 1 }
             }
           }
+        },
+        "imports": {
+          "type": "array",
+          "description": "URI-addressed external KnowledgeModules imported by this module for shared ontology triples, decompositions, or rules.",
+          "items": { "$ref": "#/$defs/moduleImportSpec" }
+        },
+        "references": {
+          "type": "array",
+          "description": "External studies and guidelines cited by rules or triples in this module, carrying each cited work's deterministically derived canonicalStudyKey, studyHash, distributed knowledgeModuleId, and optional executable moduleUri + version.",
+          "items": { "$ref": "#/$defs/referenceStudySpec" }
         }
       },
       "not": { "required": ["seo"] }
@@ -462,9 +523,23 @@
       "required": ["type"],
       "additionalProperties": true,
       "properties": {
-        "type": { "type": "string", "enum": ["string", "number", "boolean", "array", "object"] },
-        "description": { "type": "string" },
-        "specializationOf": { "type": "string" },
+        "type": {
+          "type": "string",
+          "enum": ["string", "number", "boolean", "array", "object"],
+          "description": "Primitive value type emitted when a rule derives this output predicate."
+        },
+        "description": {
+          "type": "string",
+          "description": "Human- and AI-readable explanation of what this derived output predicate represents."
+        },
+        "specializationOf": {
+          "type": "string",
+          "description": "Core fact supertype from core_fact_base.json (e.g. verdict, alert, status, condition, property, metric, measurement, capability)."
+        },
+        "exclusive": {
+          "type": "boolean",
+          "description": "Optional single-winner preemption flag on verdict outputs; when true, only the highest-priority firing tier within this module is retained per subject."
+        },
         "conceptType": {
           "type": "string",
           "description": "Optional ontology class ID in .triples.ypipe entities[] emitted by this output."
@@ -476,14 +551,167 @@
       "required": ["name"],
       "additionalProperties": true,
       "properties": {
-        "name": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
-        "description": { "type": "string" },
-        "specializationOf": { "type": "string" },
-        "keywords": { "type": "array", "items": { "type": "string" } },
-        "cohort_condition": { "type": ["object", "string"] },
-        "triggerConditions": { "type": "object" },
-        "requiredParameters": { "type": "array", "items": { "type": "string" } },
-        "optionalParameters": { "type": "array", "items": { "type": "string" } }
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "description": "Unique lower_snake_case identifier of this sub-intent within the module, referenced by rule.intent in .rules.ypipe."
+        },
+        "description": {
+          "type": "string",
+          "description": "Concise explanation of the specific decision, check, or workflow stage evaluated by this sub-intent."
+        },
+        "specializationOf": {
+          "type": "string",
+          "description": "Either one of the 13 root system_intents (e.g. reasoning_assess, action_directive, synthesis_directive, rule_directive, fact_statement) or a parent sub-intent name in the same module whose root ancestor is a system_intent."
+        },
+        "keywords": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Domain terms and user-query phrases used for semantic routing and sub-intent matching."
+        },
+        "scope": {
+          "type": ["object", "string"],
+          "description": "Entity/context applicability guard (e.g. {\"postmenopausal_female\": true}, {\"entity_type\": \"bank\"}, or a boolean expression). When an input entity contradicts scope, the sub-intent evaluates to EXCLUDED instead of INCOMPLETE or MATCHED."
+        },
+        "triggerConditions": {
+          "type": "object",
+          "description": "Upstream activation guard forming an acyclic DAG across sub_intents. Empty or omitted on entry-point sub-intents (always active). Non-empty maps (e.g. {\"diagnostic_verdict\": \"phpt_confirmed\"} or {\"egfr_range\": \"impaired\"}) keep the sub-intent DORMANT until upstream facts or non-falsified sub-intent-specific slots activate it."
+        },
+        "requiredParameters": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Parameter keys from spec.parameters that must be present (or computed) once this sub-intent is active and in-scope; missing keys mark the active sub-intent INCOMPLETE and populate missingInputs for gap-filling."
+        },
+        "optionalParameters": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Supplemental parameter keys from spec.parameters consumed by rules in this sub-intent that refine reasoning when available without blocking completeness."
+        }
+      },
+      "not": { "required": ["cohort_condition", "cohortCondition"] }
+    },
+    "referenceStudySpec": {
+      "type": "object",
+      "required": ["id"],
+      "additionalProperties": true,
+      "properties": {
+        "id": { "type": "string", "pattern": "^ref_[a-z0-9_]+$" },
+        "marker": { "type": "string" },
+        "title": { "type": "string" },
+        "authors": { "type": "string" },
+        "journal": { "type": "string" },
+        "year": { "type": ["integer", "string"] },
+        "doi": { "type": "string" },
+        "pmid": { "type": "string" },
+        "pmcid": { "type": "string" },
+        "url": { "type": "string" },
+        "rawCitation": { "type": "string" },
+        "canonicalStudyKey": {
+          "type": "string",
+          "description": "Deterministic canonical study key (doi:... > bib:... > pmid:... > pmcid:... > url:...) matching SlugCollisionResolver."
+        },
+        "studyHash": {
+          "type": "string",
+          "description": "Deterministic 10-char SHA-256 hex suffix derived from canonicalStudyKey (matching the -<hash> suffix of any distributed KnowledgeModule slug for that study)."
+        },
+        "knowledgeModuleId": {
+          "type": "string",
+          "description": "Deterministic RFC-4122 UUID derived from canonicalStudyKey that the referenced paper's KnowledgeModule receives when extracted anywhere."
+        },
+        "moduleUri": {
+          "type": "string",
+          "description": "Optional RFC 3986 URI pointing directly to the symbolized .knowledgemodule.ypipe manifest when this cited reference exists as an executable KnowledgeModule."
+        },
+        "version": {
+          "type": "string",
+          "description": "Optional version selector ('latest', exact SemVer such as '1.0.0', or SemVer range '^1.0.0') when moduleUri is specified."
+        }
+      },
+      "not": { "required": ["resolvedModuleSlug"] }
+    },
+    "moduleImportSpec": {
+      "type": "object",
+      "required": ["alias", "uri"],
+      "additionalProperties": true,
+      "properties": {
+        "alias": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "description": "Local alias prefix used within this module to reference the imported KnowledgeModule (e.g. 'who_atc')."
+        },
+        "uri": {
+          "type": "string",
+          "minLength": 1,
+          "description": "RFC 3986 URI locating the imported .knowledgemodule.ypipe manifest (e.g. https://github.com/..., classpath:..., file:///..., or relative ../...)."
+        },
+        "version": {
+          "type": "string",
+          "default": "latest",
+          "description": "Target module version selector: 'latest' (default), exact SemVer (e.g. '1.2.0'), or SemVer range (e.g. '^1.0.0')."
+        },
+        "digest": {
+          "type": "string",
+          "description": "Optional SHA-256 cryptographic content lock (e.g. 'sha256:...')."
+        }
+      },
+      "not": { "required": ["slug"] }
+    },
+    "governanceReviewEntry": {
+      "type": "object",
+      "required": ["reviewId", "actorType", "reviewedAt"],
+      "additionalProperties": true,
+      "properties": {
+        "reviewId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Uniform review pass identifier ('auto_<10hex>' for automated QA, 'ed_<10hex>' for editor triage, 'rev_<10hex>' for token-authenticated author/peer review)."
+        },
+        "actorType": {
+          "type": "string",
+          "enum": ["automated", "editor", "author", "peer_reviewer"]
+        },
+        "ruleset": {
+          "$ref": "#/$defs/autoReviewRulesetSpec"
+        },
+        "reviewedBy": { "type": "string" },
+        "reviewTokenId": { "type": "string" },
+        "reviewTokenHash": { "type": "string" },
+        "approvedRules": { "type": "integer", "minimum": 0 },
+        "flaggedRules": { "type": "integer", "minimum": 0 },
+        "reviewedAt": { "type": "string", "minLength": 1 }
+      }
+    },
+    "autoReviewRulesetSpec": {
+      "type": "object",
+      "required": ["id"],
+      "additionalProperties": true,
+      "description": "Structured automated review ruleset descriptor. Only 'id' is mandatory; optional threshold and gate properties are populated as applicable and remain extensible.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Logical identifier of the automated review ruleset (e.g. 'auto-gate', 'confidence-cutoff')."
+        },
+        "version": {
+          "type": "string",
+          "description": "Optional ruleset version (e.g. '1.0')."
+        },
+        "confirmCutoff": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "Optional minimum rule confidence threshold auto-confirmed by this pass (e.g. 0.90)."
+        },
+        "quarantineMin": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "Optional minimum extraction quarantine floor enforced by this pass (e.g. 0.75)."
+        },
+        "simulationPassed": {
+          "type": "boolean",
+          "description": "Optional flag indicating all deterministic simulation tests passed."
+        }
       }
     }
   }

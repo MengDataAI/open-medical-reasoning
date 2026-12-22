@@ -93,10 +93,21 @@
       "properties": {
         "subject": { "type": "string" },
         "predicate": { "type": "string" },
-        "value": { "type": ["string", "number", "boolean"] },
+        "value": {
+          "oneOf": [
+            { "type": ["string", "number", "boolean"] },
+            {
+              "type": "array",
+              "items": { "type": ["string", "number", "boolean"] }
+            }
+          ]
+        },
         "param": { "type": "string" },
         "inRange": { "type": "string" },
-        "op": { "type": "string", "enum": ["lt", "<", "lte", "<=", "gt", ">", "gte", ">=", "eq", "==", "=", "ne", "!=", "contains"] },
+        "op": {
+          "type": "string",
+          "enum": ["lt", "<", "lte", "<=", "gt", ">", "gte", ">=", "eq", "==", "=", "ne", "!=", "contains", "in", "not_in"]
+        },
         "expr": { "type": "string" },
         "otherParam": { "type": "string" },
         "tripleSubject": { "type": "string" },
@@ -140,7 +151,12 @@
         "section": { "type": "string" },
         "page": { "type": ["integer", "string"] },
         "line": { "type": ["integer", "string"] },
-        "quote": { "type": "string", "minLength": 1 }
+        "quote": { "type": "string", "minLength": 1 },
+        "cites": {
+          "type": "array",
+          "description": "IDs of external studies in spec.references[] (e.g. 'ref_7') cited within this rule's verbatim evidence quote.",
+          "items": { "type": "string" }
+        }
       }
     }
   }

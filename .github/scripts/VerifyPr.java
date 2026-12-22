@@ -99,8 +99,12 @@ public class VerifyPr {
         Set<String> slugs = new LinkedHashSet<>();
 
         boolean isRootDocsOnlyPr = touched.stream().allMatch(VerifyPr::isAllowedRootDocsPath);
+        boolean isGithubSchemasOnlyPr = !isRootDocsOnlyPr
+                && touched.stream().allMatch(rel -> rel.replace('\\', '/').startsWith(".github/"));
         if (isRootDocsOnlyPr) {
             verifyRootDocsPr(repoRoot, touched, errors);
+        } else if (isGithubSchemasOnlyPr) {
+            verifyGithubSchemasAndScriptsPr(repoRoot, schemasDir, touched, errors);
         } else {
             for (String relPath : touched) {
                 Path p = Path.of(relPath);
@@ -138,6 +142,8 @@ public class VerifyPr {
         summary.append("## YPipe KnowledgeModule PR Verification Gate (Java · ypipe.com/v2)\n\n");
         if (isRootDocsOnlyPr) {
             summary.append("- **PR Type:** `Root Repository Docs & Assets Update`\n");
+        } else if (isGithubSchemasOnlyPr) {
+            summary.append("- **PR Type:** `Repository Schemas & Verification Scripts Sync`\n");
         } else if (!slugs.isEmpty()) {
             summary.append("- **Module Slug(s):** `").append(String.join(", ", slugs)).append("`\n");
         }
@@ -196,6 +202,38 @@ public class VerifyPr {
             return ROOT_DOCS_ALLOWED_EXTENSIONS.stream().anyMatch(lower::endsWith);
         }
         return false;
+    }
+
+    private static void verifyGithubSchemasAndScriptsPr(
+            Path repoRoot,
+            Path schemasDir,
+            List<String> touched,
+            List<String> errors) throws IOException {
+        for (String rel : touched) {
+            String normalized = rel.replace('\\', '/');
+            Path full = repoRoot.resolve(normalized);
+            if (!Files.isRegularFile(full)) {
+                continue;
+            }
+            if (normalized.endsWith(".schema.json")) {
+                try {
+                    String raw = Files.readString(full, StandardCharsets.UTF_8);
+                    JSON.readTree(raw);
+                    SCHEMA_FACTORY.getSchema(raw);
+                } catch (Exception e) {
+                    errors.add("Invalid JSON Schema in '" + normalized + "': " + e.getMessage());
+                }
+            } else if (normalized.endsWith(".yml") || normalized.endsWith(".yaml")) {
+                try {
+                    YAML.readTree(Files.readString(full, StandardCharsets.UTF_8));
+                } catch (Exception e) {
+                    errors.add("Invalid YAML workflow in '" + normalized + "': " + e.getMessage());
+                }
+            }
+        }
+        if (!Files.isRegularFile(schemasDir.resolve("knowledgemodule.schema.json"))) {
+            errors.add("Missing required .github/schemas/knowledgemodule.schema.json");
+        }
     }
 
     private static void verifyRootDocsPr(Path repoRoot, List<String> touched, List<String> errors) throws IOException {

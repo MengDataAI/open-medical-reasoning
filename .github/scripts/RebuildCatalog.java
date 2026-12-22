@@ -35,6 +35,8 @@ public class RebuildCatalog {
 
     private record ModuleMeta(
             String slug,
+            String version,
+            String sourceVersion,
             String label,
             String domain,
             List<String> areas,
@@ -90,6 +92,8 @@ public class RebuildCatalog {
             Map<String, Object> item = new LinkedHashMap<>();
             item.put("@type", "Dataset");
             item.put("identifier", m.slug());
+            if (!m.version().isBlank()) item.put("version", m.version());
+            if (!m.sourceVersion().isBlank()) item.put("sourceVersion", m.sourceVersion());
             item.put("name", m.label());
             if (!m.domain().isBlank()) item.put("domain", m.domain());
             if (!m.areas().isEmpty()) item.put("areas", m.areas());
@@ -370,6 +374,8 @@ public class RebuildCatalog {
 
                 modules.add(new ModuleMeta(
                         slug,
+                        meta.path("version").asText(""),
+                        app.path("sourceVersion").asText(""),
                         firstNonBlank(spec.path("label").asText(""), slug),
                         spec.path("domain").asText(""),
                         extractStringList(spec.path("areas")),

@@ -48,6 +48,32 @@
       "additionalProperties": true,
       "properties": {
         "reviewer": { "type": "string", "minLength": 1 },
+        "actorType": {
+          "type": "string",
+          "enum": ["automated", "editor", "author", "peer_reviewer"],
+          "description": "Actor tier that produced this vote ('automated' for confidence-cutoff / deterministic gate auto-review; 'editor', 'author', or 'peer_reviewer' for human review)."
+        },
+        "reviewId": {
+          "type": "string",
+          "description": "Uniform review identifier ('auto_<10hex>', 'ed_<10hex>', or 'rev_<10hex>')."
+        },
+        "ruleset": {
+          "type": "object",
+          "required": ["id"],
+          "additionalProperties": true,
+          "description": "Structured automated review ruleset descriptor when actorType is 'automated' (only 'id' is mandatory; optional threshold/check properties are populated as applicable).",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Logical identifier of the automated review ruleset (e.g. 'auto-gate', 'confidence-cutoff')."
+            },
+            "version": { "type": "string" },
+            "confirmCutoff": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+            "quarantineMin": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+            "simulationPassed": { "type": "boolean" }
+          }
+        },
         "affiliation": { "type": "string" },
         "orcid": { "type": "string" },
         "status": {

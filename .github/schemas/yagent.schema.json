@@ -106,11 +106,30 @@
         { "type": "string" },
         {
           "type": "object",
-          "required": ["ref"],
+          "anyOf": [
+            { "required": ["uri"] },
+            { "required": ["ref"] }
+          ],
           "additionalProperties": true,
           "properties": {
-            "ref": { "type": "string" },
-            "uri": { "type": "string" },
+            "uri": {
+              "type": "string",
+              "minLength": 1,
+              "description": "RFC 3986 URI locating the attached .knowledgemodule.ypipe manifest (e.g. https://github.com/..., classpath:..., file:///..., or manifest-relative ./module.knowledgemodule.ypipe)."
+            },
+            "ref": {
+              "type": "string",
+              "description": "Optional logical registry locator or URI alias for backward compatibility."
+            },
+            "version": {
+              "type": "string",
+              "default": "latest",
+              "description": "Target KnowledgeModule version selector: 'latest' (default), exact SemVer (e.g. '1.2.0'), or SemVer range (e.g. '^1.0.0')."
+            },
+            "digest": {
+              "type": "string",
+              "description": "Optional SHA-256 cryptographic content lock (e.g. 'sha256:...')."
+            },
             "triggerConditions": { "type": "object" },
             "variableMappings": { "type": "object" }
           }
