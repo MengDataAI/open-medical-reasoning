@@ -1,8 +1,8 @@
-<!-- Risk & Liability: Automated neuro-symbolic symbolization provided "AS IS" FOR USE AT YOUR OWN RISK without warranty; not medical, legal, financial, or professional advice. | KnowledgeModuleID: 27d914da-a34a-46de-82fc-6fb0dcfefdf4 | SPDX-FileCopyrightText: 2023 Peyton Russell, Mc Anto Antony. Coexistence of a Calcium-Sensing Receptor Mutation and Primary Hyperparathyroidism. Cureus (2023). DOI: 10.7759/cureus.46980. License: CC-BY-3.0 | SPDX-License-Identifier: CC-BY-4.0 | Source Attribution: Peyton Russell, Mc Anto Antony. Coexistence of a Calcium-Sensing Receptor Mutation and Primary Hyperparathyroidism. Cureus (2023). DOI: 10.7759/cureus.46980. License: CC-BY-3.0 | License Details: Module: ./LICENSE, ./NOTICE, ./casr-mutation-primary-hyperparathyroidism-c0606907e8.provenance.ypipe -->
+<!-- Risk & Liability: Automated neuro-symbolic symbolization provided "AS IS" FOR USE AT YOUR OWN RISK without warranty; not medical, legal, financial, or professional advice. | KnowledgeModuleID: 27d914da-a34a-46de-82fc-6fb0dcfefdf4 | SPDX-FileCopyrightText: 2023 Coexistence of a Calcium-Sensing Receptor Mutation and Primary Hyperparathyroidism. Cureus (2023). DOI: 10.7759/cureus.46980. License: CC-BY-3.0 | SPDX-License-Identifier: CC-BY-4.0 | Source Attribution: Coexistence of a Calcium-Sensing Receptor Mutation and Primary Hyperparathyroidism. Cureus (2023). DOI: 10.7759/cureus.46980. License: CC-BY-3.0 | License Details: Module: ./LICENSE, ./NOTICE, ./casr-mutation-primary-hyperparathyroidism-c0606907e8.provenance.ypipe -->
 
 # Coexistence of a Calcium-Sensing Receptor Mutation and Primary Hyperparathyroidism — Neuro-Symbolic AI KnowledgeModule for YPipe
 
-[![Run Coexistence of a Calcium-Sensing Receptor Mutation and Primary Hyperparathyroidism locally in YPipe](https://img.shields.io/badge/Run_Locally_in_YPipe-Launch_YAgent-0F62FE?style=for-the-badge&logo=rocket&logoColor=white)](https://ypipe.com/reasoning/?knowledgemodule=https://github.com/neurosymbolic-ai/open-medical-reasoning/blob/main/casr-mutation-primary-hyperparathyroidism-c0606907e8/casr-mutation-primary-hyperparathyroidism-c0606907e8.knowledgemodule.ypipe) [![Coexistence of a Calcium-Sensing Receptor Mutation and Primary Hyperparathyroidism — Study Detail Page on ypipe.com](https://img.shields.io/badge/Study_Detail_Page-ypipe.com%2Freasoning-1F2937?style=for-the-badge&logo=bookstack&logoColor=white)](https://ypipe.com/reasoning/open-medical-reasoning/casr-mutation-primary-hyperparathyroidism-c0606907e8/) [![Download YPipe Free for macOS, Windows, and Linux](https://img.shields.io/badge/Download_YPipe-macOS_%C2%B7_Win_%C2%B7_Linux-C7123A?style=for-the-badge&logo=download&logoColor=white)](https://ypipe.com/download)
+[![Run Coexistence of a Calcium-Sensing Receptor Mutation and Primary Hyperparathyroidism locally in YPipe](https://img.shields.io/badge/Run_Locally_in_YPipe-Launch_YAgent-0F62FE?style=for-the-badge&logo=rocket&logoColor=white)](https://ypipe.com/reasoning/?knowledgemodule=https://github.com/schmichri/test-knowledgemodules-v5/blob/main/casr-mutation-primary-hyperparathyroidism-c0606907e8/casr-mutation-primary-hyperparathyroidism-c0606907e8.knowledgemodule.ypipe) [![Coexistence of a Calcium-Sensing Receptor Mutation and Primary Hyperparathyroidism — Study Detail Page on ypipe.com](https://img.shields.io/badge/Study_Detail_Page-ypipe.com%2Freasoning-1F2937?style=for-the-badge&logo=bookstack&logoColor=white)](https://ypipe.com/reasoning/test-knowledgemodules-v5/casr-mutation-primary-hyperparathyroidism-c0606907e8/) [![Download YPipe Free for macOS, Windows, and Linux](https://img.shields.io/badge/Download_YPipe-macOS_%C2%B7_Win_%C2%B7_Linux-C7123A?style=for-the-badge&logo=download&logoColor=white)](https://ypipe.com/download)
 
 This repository directory contains the machine-verifiable **neuro-symbolic AI** symbolization of **Coexistence of a Calcium-Sensing Receptor Mutation and Primary Hyperparathyroidism** (_Cureus_, 2023, PMID: [38021951](https://pubmed.ncbi.nlm.nih.gov/38021951/), DOI: [10.7759/cureus.46980](https://doi.org/10.7759/cureus.46980)), packaged as an executable KnowledgeModule for **[YPipe](https://ypipe.com)** — **The Sovereign AI Platform**. Built for the **neuro-symbolic YPipe Manifold Engine**, this module combines local and on-premise **800M–32B** language models with deterministic symbolic rules, half-open parameter ranges, algebraic formulas, and RDF/SKOS ontology triples so domain thresholds execute with zero arithmetic or threshold hallucination.
 
@@ -16,7 +16,7 @@ This repository directory contains the machine-verifiable **neuro-symbolic AI** 
 > [!NOTE]
 > **AI-Generated Content Notice:** All KnowledgeModules, symbolic rules, formulas, ontology triples, summaries, and documentation in this repository are **AI-generated** via automated symbolization of published medical studies and clinical guidelines. Always verify outputs against the authoritative primary publication.
 
-**KnowledgeModuleID:** `27d914da-a34a-46de-82fc-6fb0dcfefdf4` · **Slug:** `casr-mutation-primary-hyperparathyroidism-c0606907e8` · **Domain:** `medicine` · **Document Type:** `research_article` · **PMID:** [38021951](https://pubmed.ncbi.nlm.nih.gov/38021951/) · **DOI:** [10.7759/cureus.46980](https://doi.org/10.7759/cureus.46980) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `draft` · **Extracted:** `2026-12-16T16:29:24.100923153Z` (v2.0.0)
+**KnowledgeModuleID:** `27d914da-a34a-46de-82fc-6fb0dcfefdf4` · **Slug:** `casr-mutation-primary-hyperparathyroidism-c0606907e8` · **Domain:** `medicine` · **Document Type:** `research_article` · **PMID:** [38021951](https://pubmed.ncbi.nlm.nih.gov/38021951/) · **DOI:** [10.7759/cureus.46980](https://doi.org/10.7759/cureus.46980) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `auto_reviewed` · **Extracted:** `2026-12-16T16:29:24.100923153Z` (v2.0.0)
 
 - **Classification Areas:** `endocrinology/hyperparathyroidism` · `endocrinology/genetic-disorders` · `nephrology/nephrolithiasis`
 - **Keywords:** `primary hyperparathyroidism` · `CaSR mutation` · `familial hypocalciuric hypercalcemia` · `parathyroid adenoma` · `calcium-to-creatinine clearance ratio` · `PTH-mediated hypercalcemia` · `nephrolithiasis` · `osteoporosis` · `parathyroidectomy` · `sestamibi scan` · `dexa t-score` · `genetic testing`
@@ -27,16 +27,16 @@ Case report documenting an exceedingly rare co-occurrence of an inactivating CaS
 
 ## Run & Reproduce Locally
 
-This neuro-symbolic AI study and its underlying knowledge module are indexed on the **[YPipe Reasoning Hub](https://ypipe.com/reasoning/open-medical-reasoning/casr-mutation-primary-hyperparathyroidism-c0606907e8/)**.
+This neuro-symbolic AI study and its underlying knowledge module are indexed on the **[YPipe Reasoning Hub](https://ypipe.com/reasoning/test-knowledgemodules-v5/casr-mutation-primary-hyperparathyroidism-c0606907e8/)**.
 
-- **Study Detail Page & Reasoning Trace:** Browse **[Coexistence of a Calcium-Sensing Receptor Mutation and Primary Hyperparathyroidism on ypipe.com/reasoning](https://ypipe.com/reasoning/open-medical-reasoning/casr-mutation-primary-hyperparathyroidism-c0606907e8/)** to inspect the hosted study overview, neuro-symbolic reasoning trace, and benchmark reproducibility notes.
-- **Direct Launch & Local Execution:** **[Run Coexistence of a Calcium-Sensing Receptor Mutation and Primary Hyperparathyroidism locally in YPipe / YAgent](https://ypipe.com/reasoning/?knowledgemodule=https://github.com/neurosymbolic-ai/open-medical-reasoning/blob/main/casr-mutation-primary-hyperparathyroidism-c0606907e8/casr-mutation-primary-hyperparathyroidism-c0606907e8.knowledgemodule.ypipe)** to pre-load and execute this module directly in the local YPipe desktop runtime (`llama.cpp` + deterministic symbolic verification) without sending data to external cloud APIs.
+- **Study Detail Page & Reasoning Trace:** Browse **[Coexistence of a Calcium-Sensing Receptor Mutation and Primary Hyperparathyroidism on ypipe.com/reasoning](https://ypipe.com/reasoning/test-knowledgemodules-v5/casr-mutation-primary-hyperparathyroidism-c0606907e8/)** to inspect the hosted study overview, neuro-symbolic reasoning trace, and benchmark reproducibility notes.
+- **Direct Launch & Local Execution:** **[Run Coexistence of a Calcium-Sensing Receptor Mutation and Primary Hyperparathyroidism locally in YPipe / YAgent](https://ypipe.com/reasoning/?knowledgemodule=https://github.com/schmichri/test-knowledgemodules-v5/blob/main/casr-mutation-primary-hyperparathyroidism-c0606907e8/casr-mutation-primary-hyperparathyroidism-c0606907e8.knowledgemodule.ypipe)** to pre-load and execute this module directly in the local YPipe desktop runtime (`llama.cpp` + deterministic symbolic verification) without sending data to external cloud APIs.
 - **Download YPipe (Free Community Edition):** Install **[YPipe for macOS, Windows, or Linux](https://ypipe.com/download)** to evaluate inputs 100% locally.
 - **Connect Claude, ChatGPT, Cursor & AI Agents (MCP):** Inspect `knowledgemodule: "casr-mutation-primary-hyperparathyroidism-c0606907e8"` via **[YPipe MCP Server (`https://ypipe.com/mcp`)](https://ypipe.com/mcp/)** (`ypipe_inspect_module`), and upgrade your `"ypipe"` MCP URL in-place to `http://127.0.0.1:12000/mcp` once YPipe is running locally for full deterministic `ypipe_evaluate` execution.
 
 ### Verification Summary
 
-- **Verification Gate:** **VERIFIED** (`34/34` simulation tests passed · `978` ontology triples · `62` symbolic rules)
+- **Verification Gate:** **VERIFIED** (`34/34` simulation tests passed · `969` ontology triples · `62` symbolic rules)
 
 ## Neuro-Symbolic AI Execution in YPipe
 
@@ -53,7 +53,8 @@ Attach this module to a YPipe `YAgent` or `SmartPipes` workflow manifest:
 ```yaml
 spec:
   knowledgeModules:
-    - casr-mutation-primary-hyperparathyroidism-c0606907e8/casr-mutation-primary-hyperparathyroidism-c0606907e8.knowledgemodule.ypipe
+    - uri: "./casr-mutation-primary-hyperparathyroidism-c0606907e8/casr-mutation-primary-hyperparathyroidism-c0606907e8.knowledgemodule.ypipe"
+      version: "latest"
 ```
 
 Download **[YPipe Free (macOS, Windows, Linux)](https://ypipe.com/download)** or connect your AI assistant via the **[YPipe MCP Server](https://ypipe.com/mcp/)** (`https://ypipe.com/mcp` → local `http://127.0.0.1:12000/mcp`).
@@ -91,11 +92,11 @@ Evaluate patient with serum calcium 17.5 mg/dL, intact pth 75 pg/mL, imaging loc
 | Parameter | Type & Unit | Ranges / Enum / Formula | Description |
 | --- | --- | --- | --- |
 | `serum_calcium` | number (mg/dL) | `low`: [0.0, 8.6), `normal`: [8.6, 10.0), `elevated`: [10.0, 25.0); Enum: `low`, `normal`, `elevated` | Corrected serum calcium level adjusted for albumin, the primary biomarker for hypercalcemia assessment in PHPT. |
-| `intact_pth` | number (pg/mL) | `low`: [0.0, 15.0), `normal`: [15.0, 65.0), `elevated`: [65.0, 1000.0); Enum: `low`, `normal`, `elevated` | Serum intact parathyroid hormone concentration; normal range 15–65 pg/mL, with PHPT typically exceeding 65 pg/mL. |
+| `intact_pth` | number (pg/mL) | `low`: [0.0, 15.0), `normal`: [15.0, 65.0), `elevated`: [65.0, 1000.0); Enum: `low`, `normal`, `elevated` | Serum intact parathyroid hormone concentration; normal range [15, 65) pg/mL, with PHPT typically exceeding 65 pg/mL. |
 | `vitamin_d3_level` | number (ng/mL) | `deficient`: [0.0, 20.0), `insufficient`: [20.0, 30.0), `sufficient`: [30.0, 100.0); Enum: `deficient`, `insufficient`, `sufficient` | Serum 25-hydroxyvitamin D concentration; deficiency defined as <20 ng/mL, sufficiency >30 ng/mL. |
 | `serum_phosphorus` | number (mg/dL) | — | Serum inorganic phosphate level; typically low in PHPT due to PTH-mediated renal phosphate wasting. |
-| `urine_calcium_24h` | number (mg/24h) | `hypocalciuria`: [0.0, 100.0), `normal`: [100.0, 300.0), `hypercalciuria`: [300.0, 10000.0); Enum: `hypocalciuria`, `normal`, `hypercalciuria` | Total urinary calcium excretion over 24 hours; normal range 100–300 mg/24h, with values below 100 mg/24h suggesting hypocalciuria. |
-| `urine_creatinine_24h` | number (mg/24h) | `low`: [0.0, 740.0), `normal`: [740.0, 1570.0), `high`: [1570.0, 5000.0); Enum: `low`, `normal`, `high` | Total urinary creatinine excretion over 24 hours, used as denominator in CCCR calculation; normal range 740–1570 mg/24h. |
+| `urine_calcium_24h` | number (mg/24h) | `hypocalciuria`: [0.0, 100.0), `normal`: [100.0, 300.0), `hypercalciuria`: [300.0, 10000.0); Enum: `hypocalciuria`, `normal`, `hypercalciuria` | Total urinary calcium excretion over 24 hours; normal range [100, 300) mg/24h, with values below 100 mg/24h suggesting hypocalciuria. |
+| `urine_creatinine_24h` | number (mg/24h) | `low`: [0.0, 740.0), `normal`: [740.0, 1570.0), `high`: [1570.0, 5000.0); Enum: `low`, `normal`, `high` | Total urinary creatinine excretion over 24 hours, used as denominator in CCCR calculation; normal range [740, 1570) mg/24h. |
 | `urine_volume_24h` | number (cc) | — | Total 24-hour urine volume collected, used for completeness verification of timed urine specimen. |
 | `serum_creatinine` | number (mg/dL) | `low`: [0.0, 0.7), `normal`: [0.7, 1.3), `elevated`: [1.3, 20.0); Enum: `low`, `normal`, `elevated` | Serum creatinine concentration measured at the time of 24-hour urine collection, used as a component in the calcium-to-creatinine clearance ratio (CCCR) calculation. |
 | `cccr` | number | Formula: `(urine_calcium_24h * serum_creatinine) / (serum_calcium * urine_creatinine_24h)`; `fhh_consistent`: [0.0, 0.01), `intermediate`: [0.01, 0.02), `phpt_consistent`: [0.02, 1.0); Enum: `fhh_consistent`, `intermediate`, `phpt_consistent` | Calcium-to-creatinine clearance ratio; dimensionless value calculated from 24-hour urine measurements. Values below 0.01 suggest FHH; values above 0.02 are consistent with PHPT. |
@@ -333,7 +334,7 @@ Evaluate patient with serum calcium 17.5 mg/dL, intact pth 75 pg/mL, imaging loc
 | `hypocalciuria` | Hypocalciuria | `urinary_abnormality` | `sctid:86353007`, `wd:Q12248844` |
 | `osteoporosis` | Osteoporosis | `bone_disorder` | `mesh:D010024`, `sctid:64859006`, `wd:Q165328` |
 | `nephrolithiasis` | Nephrolithiasis | `renal_disorder` | `mesh:D007669`, `icd10:N20`, `sctid:56491003`, `wd:Q178623` |
-| `parathyroidectomy` | Parathyroidectomy | `surgical_procedure` | `sctid:53304009`, `wd:Q7136153` |
+| `parathyroidectomy` | Parathyroidectomy | `surgical_procedure` | `sctid:53304009`, `mesh:D016105`, `wd:Q7136153` |
 | `hypercalcemia` | Hypercalcemia | `electrolyte_abnormality` | `mesh:D006934`, `sctid:66931009`, `icd10:E83.52`, `wd:Q1474877` |
 | `exon_7_casr` | Exon 7 of CaSR Gene | `calcium_sensing_receptor` | — |
 | `normocalcemic_phpt` | Normocalcemic Primary Hyperparathyroidism | `primary_hyperparathyroidism` | `sctid:190045361000119101` |
@@ -362,15 +363,15 @@ Evaluate patient with serum calcium 17.5 mg/dL, intact pth 75 pg/mL, imaging loc
 
 ## Attribution, License & Acquisition Sources
 
-- **Required Source Attribution:** Peyton Russell, Mc Anto Antony. Coexistence of a Calcium-Sensing Receptor Mutation and Primary Hyperparathyroidism. Cureus (2023). DOI: 10.7759/cureus.46980. License: CC-BY-3.0
+- **Required Source Attribution:** Coexistence of a Calcium-Sensing Receptor Mutation and Primary Hyperparathyroidism. Cureus (2023). DOI: 10.7759/cureus.46980. License: CC-BY-3.0
 - **Source Institutions:** [Medical University of South Carolina](https://ror.org/012jban78) (Charleston, South Carolina, United States) · [AnMed Health](https://ror.org/019ph5n64) (Anderson, South Carolina, United States)
 - **Study Location:** Charleston, South Carolina, United States
 - **Origin Study Language:** `en`
-- **Module Output License (`SPDX-License-Identifier`):** `CC-BY-4.0` (Upstream source license: `CC-BY-3.0`) — [License Terms](https://creativecommons.org/licenses/by/3.0/)
+- **Module Output License (`SPDX-License-Identifier`):** `CC-BY-4.0` (Upstream source license: `CC-BY-3.0`)
 - **Legal & Provenance Files:** [Module `./LICENSE`](./LICENSE) · [Module `./NOTICE`](./NOTICE) · [Module `./casr-mutation-primary-hyperparathyroidism-c0606907e8.provenance.ypipe`](./casr-mutation-primary-hyperparathyroidism-c0606907e8.provenance.ypipe)
 - **No Endorsement:** Attribution is provided solely to credit the original source(s). No endorsement of [YPipe](https://ypipe.com) or this derived KnowledgeModule by the original authors, medical societies, standards bodies, or publishers is implied.
 - **Domain Disclaimer:** USE AT YOUR OWN RISK — NOT MEDICAL ADVICE: Automated neuro-symbolic clinical symbolization provided "AS IS" without warranty of any kind; may contain extraction, formula, or threshold errors. Never use for patient diagnosis or treatment without independent verification against the primary clinical guideline by a qualified, licensed clinician.
-- **Governance & Review Status:** `draft`
+- **Governance & Review Status:** `auto_reviewed`
 - **Automated Extraction Provenance:** YPipe KnowledgeModule Extractor `v2.0.0` — model `qwen4-35b-a3b` (provider: `alibaba-cloud`)
 
 ### Acquisition Sources
