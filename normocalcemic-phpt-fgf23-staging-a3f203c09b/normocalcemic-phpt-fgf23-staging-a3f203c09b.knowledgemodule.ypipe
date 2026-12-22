@@ -1,9 +1,8 @@
 # Risk & Liability: Automated neuro-symbolic symbolization provided "AS IS" FOR USE AT YOUR OWN RISK without warranty; may contain symbolization errors or omissions. Not medical, legal, financial, or professional advice — verify against the authoritative primary source with a qualified professional.
 # KnowledgeModuleID: ca7515be-f43d-4e6a-9d89-633af84413a1
-# SPDX-FileCopyrightText: Copyright © 2023 Chertok Shacham, Maman, Lazareva, Masalha, Mahagna, Sela and Ishay
+# SPDX-FileCopyrightText: 2023 Elena Chertok Shacham, Nimra Maman, Tatyana Lazareva et al.. Normocalcemic primary hyperparathyroidism is an early stage of primary hyperparathyroidism according to fibroblast growth factor 23 level. Frontiers in Endocrinology (2023). DOI: 10.3389/fendo.2023.1152464. License: CC-BY-4.0
 # SPDX-License-Identifier: CC-BY-4.0
 # Source License: CC-BY-4.0
-# Source Copyright: Copyright © 2023 Chertok Shacham, Maman, Lazareva, Masalha, Mahagna, Sela and Ishay
 # Source Attribution: Elena Chertok Shacham, Nimra Maman, Tatyana Lazareva et al.. Normocalcemic primary hyperparathyroidism is an early stage of primary hyperparathyroidism according to fibroblast growth factor 23 level. Frontiers in Endocrinology (2023). DOI: 10.3389/fendo.2023.1152464. License: CC-BY-4.0
 # Modifications: Adapted and symbolized into structured YPipe KnowledgeModule artifacts from the upstream source (see ./NOTICE).
 # Extraction Model: qwen4-35b-a3b (provider: alibaba-cloud, visionModel: gemini-4-neon-medium, extractor: v2.0.0)
@@ -233,10 +232,9 @@ spec:
     - name: "Gala Sela"
     - name: "Avraham Ishay"
     license: "CC-BY-4.0"
-    attribution: "Elena Chertok Shacham, Nimra Maman, Tatyana Lazareva et al.. Normocalcemic\
-      \ primary hyperparathyroidism is an early stage of primary hyperparathyroidism\
-      \ according to fibroblast growth factor 23 level. Frontiers in Endocrinology\
-      \ (2023). DOI: 10.3389/fendo.2023.1152464. License: CC-BY-4.0"
+    attribution: "Normocalcemic primary hyperparathyroidism is an early stage of primary\
+      \ hyperparathyroidism according to fibroblast growth factor 23 level. Frontiers\
+      \ in Endocrinology (2023). DOI: 10.3389/fendo.2023.1152464. License: CC-BY-4.0"
     location:
       placeName: "Afula"
       region: "Northern District"
@@ -265,13 +263,32 @@ spec:
       countryCode: "IL"
     pmcid: "PMC10098304"
     openAlexWorkId: "W4361271100"
-    canonicalStudyKey: "doi:10.3389/fendo.2023.1152464"
+    canonicalStudyKey: "text:normocalcemic primary hyperparathyroidism is an early\
+      \ stage of primary hyperparathyroidism according to fibroblast growth factor\
+      \ 23 level abstract introduction normocalcemic primary hyperparathyroidism is\
+      \ a variant of primary hyperparathyroidism with consistently normal albumin\
+      \ adjusted or free ionized calcium levels it may be an early stage of classic\
+      \ primary hyperparathyroidism or could represent primary kidney or bone disorder\
+      \ characterized by permanent elevation of pth level aim of the study the study\
+      \ aims to compare the fgf 23 levels in patients with phpt nphpt and normal calcium\
+      \ and pth levels methods our study included patients who were referred to the\
+      \ endocrinology clinic with a presumptive diagnosis of primary hyperparathyroidism\
+      \ an isolated increased level of pth or reduced bone densitometry for each patient\
+      \ we performed blood analysis of fgf 23 calcium phosphate vitamin d 25 oh d3\
+      \ estimated glomerular filtration rate egfr bone turnover markers and urine\
+      \ analysis for calcium creatinine ratio results our study included 105 patients\
+      \ thirty patients with hypercalcemic hyperparathyroidism hphpt group thirty\
+      \ patients with elevated pth and normal calcium levels nphpt group and 45 patients\
+      \ with normal calcium and pth levels in the control group fgf 23 level was 59\
+      \ 5 23 pg ml in the nphpt group 77 33"
     identifiers:
       doi: "10.3389/fendo.2023.1152464"
       pmid: "37065752"
       pmcid: "PMC10098304"
       openAlexWorkId: "W4361271100"
       url: "https://pubmed.ncbi.nlm.nih.gov/37065752"
+    publicationTypes:
+    - "Journal Article"
   sub_intents:
   - name: "classify_phpt_subtype"
     description: "Classifies patients into HPHPT, NPHPT, or normal based on repeated\
@@ -369,6 +386,13 @@ spec:
         elevated:
         - 10.2
         - 25.0
+      enum:
+        low:
+          description: "low"
+        normal:
+          description: "normal"
+        elevated:
+          description: "elevated"
     pth_level:
       type: "number"
       unit: "pg/mL"
@@ -399,11 +423,18 @@ spec:
         elevated:
         - 65.0
         - 1000.0
+      enum:
+        low:
+          description: "low"
+        normal:
+          description: "normal"
+        elevated:
+          description: "elevated"
     fgf23_level:
       type: "number"
       unit: "pg/mL"
       description: "Fibroblast growth factor 23 measured by chemiluminescent immunoassay\
-        \ (Liaison systems); reference range 23.2–95.4 pg/mL assessed in 910 healthy\
+        \ (Liaison systems); reference range [23.2, 95.4) pg/mL assessed in 910 healthy\
         \ controls."
       grounding:
         schemaOrg: "https://schema.org/MedicalTest"
@@ -429,6 +460,13 @@ spec:
         elevated:
         - 95.4
         - 10000.0
+      enum:
+        deficient:
+          description: "deficient"
+        reference_normal:
+          description: "reference normal"
+        elevated:
+          description: "elevated"
     phosphate_level:
       type: "number"
       unit: "mg/dL"
@@ -456,6 +494,13 @@ spec:
         high:
         - 4.5
         - 20.0
+      enum:
+        low:
+          description: "low"
+        normal:
+          description: "normal"
+        high:
+          description: "high"
     vitamin_d_25oh:
       type: "number"
       unit: "nmol/L"
@@ -486,6 +531,13 @@ spec:
         sufficient:
         - 75.0
         - 250.0
+      enum:
+        deficient:
+          description: "deficient"
+        insufficient:
+          description: "insufficient"
+        sufficient:
+          description: "sufficient"
     egfr:
       type: "number"
       unit: "mL/min/1.73m²"
@@ -511,6 +563,11 @@ spec:
         normal:
         - 60.0
         - 200.0
+      enum:
+        impaired:
+          description: "impaired"
+        normal:
+          description: "normal"
     bmd_t_score_spine:
       type: "number"
       unit: "T-score"
@@ -536,6 +593,13 @@ spec:
         normal:
         - -1.0
         - 10.0
+      enum:
+        osteoporosis:
+          description: "osteoporosis"
+        osteopenia:
+          description: "osteopenia"
+        normal:
+          description: "normal"
     previous_fractures:
       type: "boolean"
       description: "History of fragility fractures within 10 years prior to index\
@@ -688,7 +752,7 @@ spec:
     answer: "No significant differences were found in BMD (hip or spine), CTX, or\
       \ P1NP levels between the three study groups."
   extractedAt: "2026-12-17T01:42:13.756956947Z"
-  updatedAt: "2026-12-17T03:06:54.357035988Z"
+  updatedAt: "2026-12-22T12:26:47.228585103Z"
   extractorVersion: "2.0.0"
   extractionProvider: "alibaba-cloud"
   extractionModel: "qwen4-35b-a3b"
@@ -709,4 +773,4 @@ runtime:
   downloadUrl: "https://ypipe.com/download"
   mcpUrl: "https://ypipe.com/mcp"
   localMcpUrl: "http://127.0.0.1:12000/mcp"
-  launchUrl: "https://ypipe.com/reasoning/?knowledgemodule=https://github.com/neurosymbolic-ai/open-medical-reasoning/blob/main/normocalcemic-phpt-fgf23-staging-a3f203c09b/normocalcemic-phpt-fgf23-staging-a3f203c09b.knowledgemodule.ypipe"
+  launchUrl: "https://ypipe.com/reasoning/?knowledgemodule=https://github.com/schmichri/test-knowledgemodules-v5/blob/main/normocalcemic-phpt-fgf23-staging-a3f203c09b/normocalcemic-phpt-fgf23-staging-a3f203c09b.knowledgemodule.ypipe"

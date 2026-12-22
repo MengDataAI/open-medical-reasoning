@@ -1,9 +1,8 @@
 # Risk & Liability: Automated neuro-symbolic symbolization provided "AS IS" FOR USE AT YOUR OWN RISK without warranty; may contain symbolization errors or omissions. Not medical, legal, financial, or professional advice — verify against the authoritative primary source with a qualified professional.
 # KnowledgeModuleID: ca7515be-f43d-4e6a-9d89-633af84413a1
-# SPDX-FileCopyrightText: Copyright © 2023 Chertok Shacham, Maman, Lazareva, Masalha, Mahagna, Sela and Ishay
+# SPDX-FileCopyrightText: 2023 Elena Chertok Shacham, Nimra Maman, Tatyana Lazareva et al.. Normocalcemic primary hyperparathyroidism is an early stage of primary hyperparathyroidism according to fibroblast growth factor 23 level. Frontiers in Endocrinology (2023). DOI: 10.3389/fendo.2023.1152464. License: CC-BY-4.0
 # SPDX-License-Identifier: CC-BY-4.0
 # Source License: CC-BY-4.0
-# Source Copyright: Copyright © 2023 Chertok Shacham, Maman, Lazareva, Masalha, Mahagna, Sela and Ishay
 # Source Attribution: Elena Chertok Shacham, Nimra Maman, Tatyana Lazareva et al.. Normocalcemic primary hyperparathyroidism is an early stage of primary hyperparathyroidism according to fibroblast growth factor 23 level. Frontiers in Endocrinology (2023). DOI: 10.3389/fendo.2023.1152464. License: CC-BY-4.0
 # Modifications: Adapted and symbolized into structured YPipe KnowledgeModule artifacts from the upstream source (see ./NOTICE).
 # Extraction Model: qwen4-35b-a3b (provider: alibaba-cloud, visionModel: gemini-4-neon-medium, extractor: v2.0.0)
@@ -23,22 +22,22 @@ packSchemaTypes:
 - "MedicalScholarlyArticle"
 - "MedicalStudy"
 prefixes:
-  owl: "http://www.w3.org/2002/07/owl#"
-  rdfs: "http://www.w3.org/2000/01/rdf-schema#"
-  schema: "https://schema.org/"
-  dc: "http://purl.org/dc/terms/"
-  sctid: "http://snomed.info/id/"
-  skos: "http://www.w3.org/2004/02/skos/core#"
-  loinc: "https://loinc.org/"
   yp: "https://ypipe.iunera.com/ns/"
-  rdf: "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
-  dbr: "http://dbpedia.org/resource/"
-  yago: "http://yago-knowledge.org/resource/"
-  atc: "http://www.whocc.no/atc_ddd_index/?code="
-  mesh: "http://id.nlm.nih.gov/mesh/"
-  wd: "http://www.wikidata.org/entity/"
-  icd10: "http://hl7.org/fhir/sid/icd-10/"
+  loinc: "https://loinc.org/"
+  skos: "http://www.w3.org/2004/02/skos/core#"
+  sctid: "http://snomed.info/id/"
+  dc: "http://purl.org/dc/terms/"
+  schema: "https://schema.org/"
+  rdfs: "http://www.w3.org/2000/01/rdf-schema#"
+  owl: "http://www.w3.org/2002/07/owl#"
   openalex: "https://openalex.org/"
+  icd10: "http://hl7.org/fhir/sid/icd-10/"
+  wd: "http://www.wikidata.org/entity/"
+  mesh: "http://id.nlm.nih.gov/mesh/"
+  atc: "http://www.whocc.no/atc_ddd_index/?code="
+  yago: "http://yago-knowledge.org/resource/"
+  dbr: "http://dbpedia.org/resource/"
+  rdf: "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
 entities:
 - id: "serum_calcium"
   ontologyKind: "ATTRIBUTE_CONCEPT"
@@ -217,7 +216,7 @@ entities:
   ontologyKind: "CLASS"
   schemaTypes:
   - "MedicalCondition"
-  - "yp:Schema:MedicalCondition"
+  - "MedicalEntity"
   prefLabel: "Hypercalcemic Primary Hyperparathyroidism"
   altLabels:
   - "classic PHPT"
@@ -236,7 +235,7 @@ entities:
   ontologyKind: "CLASS"
   schemaTypes:
   - "MedicalCondition"
-  - "yp:Schema:MedicalCondition"
+  - "MedicalEntity"
   prefLabel: "Normocalcemic Primary Hyperparathyroidism"
   altLabels:
   - "normocalcemic PHPT"
@@ -256,7 +255,7 @@ entities:
   ontologyKind: "CLASS"
   schemaTypes:
   - "MedicalCondition"
-  - "yp:Schema:MedicalCondition"
+  - "MedicalEntity"
   prefLabel: "Primary Hyperparathyroidism"
   altLabels:
   - "PHPT"
@@ -277,9 +276,7 @@ entities:
 - id: "fgf23_phpt_axis"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "PhysiologicalProcess"
   - "MedicalEntity"
-  - "yp:Schema:MedicalEntity"
   prefLabel: "FGF-23 PHPT Regulatory Axis"
   altLabels:
   - "FGF23-PTH regulatory axis"
@@ -291,7 +288,7 @@ entities:
   definition: "Physiological relationship whereby FGF-23 levels increase incrementally\
     \ from normal through NPHPT to HPHPT, positively correlated with PTH, suggesting\
     \ adaptive counteraction of PTH-induced active vitamin D metabolite increase."
-  uplinksToCore: "schema:PhysiologicalProcess"
+  uplinksToCore: "schema:MedicalEntity"
   evidenceQuote: "FGF23 levels are significantly changed by autonomous PTH hypersecretion.\
     \ The amplitude of these changes seems to be related to the severity of the PHPT."
   canonicalSymbol: "fgf23_phpt_axis"
@@ -404,7 +401,7 @@ entities:
 - id: "bone_turnover_marker"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "yp:Schema:MedicalEntity"
+  - "MedicalEntity"
   - "Class"
   prefLabel: "Bone Turnover Marker"
   altLabels:
@@ -413,7 +410,7 @@ entities:
   broader: "biomarker"
   definition: "Biochemical marker of bone remodeling encompassing resorption markers\
     \ (CTX) and formation markers (P1NP)."
-  uplinksToCore: "schema:yp:Schema:MedicalEntity"
+  uplinksToCore: "schema:MedicalEntity"
   canonicalSymbol: "bone_turnover_marker"
   entityClasses:
   - "biomarker"
@@ -422,8 +419,6 @@ entities:
   ontologyKind: "CLASS"
   schemaTypes:
   - "MedicalEntity"
-  - "yp:Schema:MedicalEntity"
-  - "yp:statusn:Concept"
   prefLabel: "NPHPT as Early Stage of Classic PHPT Concept"
   altLabels:
   - "normocalcemic PHPT early stage"
@@ -447,14 +442,14 @@ entities:
 - id: "fgfr1_receptor"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "yp:Schema:MedicalEntity"
+  - "MedicalEntity"
   prefLabel: "FGFR1 Receptor"
   altLabels:
   - "fibroblast growth factor receptor 1"
   broader: "receptor_protein"
   definition: "Receptor in the kidney that binds FGF-23 in the presence of its co-receptor\
     \ klotho to downregulate sodium phosphate type II and III co-transporters."
-  uplinksToCore: "schema:yp:Schema:MedicalEntity"
+  uplinksToCore: "schema:MedicalEntity"
   canonicalSymbol: "fgfr1_receptor"
   entityClasses:
   - "protein"
@@ -462,14 +457,14 @@ entities:
 - id: "klotho_coreceptor"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "yp:Schema:MedicalEntity"
+  - "MedicalEntity"
   prefLabel: "Klotho Co-Receptor"
   altLabels:
   - "alpha-klotho"
   broader: "co_receptor_protein"
   definition: "Co-receptor required for FGF-23 to bind FGFR1 in the kidney and exert\
     \ phosphaturic effects."
-  uplinksToCore: "schema:yp:Schema:MedicalEntity"
+  uplinksToCore: "schema:MedicalEntity"
   canonicalSymbol: "klotho_coreceptor"
   entityClasses:
   - "protein"
@@ -477,14 +472,14 @@ entities:
 - id: "trpv5_channel"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "yp:Schema:MedicalEntity"
+  - "MedicalEntity"
   prefLabel: "TRPV5 Calcium Channel"
   altLabels:
   - "transient receptor potential vanilloid-5"
   broader: "ion_channel"
   definition: "Epithelial calcium channel in distal renal tubules whose mediated calcium\
     \ reabsorption is increased by both FGF-23 and PTH."
-  uplinksToCore: "schema:yp:Schema:MedicalEntity"
+  uplinksToCore: "schema:MedicalEntity"
   canonicalSymbol: "trpv5_channel"
   entityClasses:
   - "protein"
@@ -492,7 +487,7 @@ entities:
 - id: "casr_polymorphism"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "yp:Schema:MedicalEntity"
+  - "MedicalEntity"
   prefLabel: "Calcium-Sensing Receptor Polymorphism"
   altLabels:
   - "CaSR polymorphism"
@@ -500,56 +495,56 @@ entities:
   definition: "Genetic variation in the calcium-sensing receptor proposed as a mechanism\
     \ maintaining normal ionized serum calcium in some PHPT patients through altered\
     \ parathyroid sensing."
-  uplinksToCore: "schema:yp:Schema:MedicalEntity"
+  uplinksToCore: "schema:MedicalEntity"
   canonicalSymbol: "casr_polymorphism"
   entityClasses:
   - "genetic_mechanism"
 - id: "bone_kidney_axis"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "yp:Schema:MedicalEntity"
+  - "MedicalEntity"
   prefLabel: "Bone-Kidney Axis"
   altLabels:
   - "bone-kidney regulatory axis"
   broader: "physiological_system"
   definition: "Counter-regulatory axis whereby FGF-23 protects against hyperphosphatemia,\
     \ vitamin D toxicity, and soft-tissue calcifications in chronic renal failure."
-  uplinksToCore: "schema:yp:Schema:MedicalEntity"
+  uplinksToCore: "schema:MedicalEntity"
   canonicalSymbol: "bone_kidney_axis"
   entityClasses:
   - "physiological_mechanism"
 - id: "partial_pth_resistance"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "yp:Schema:MedicalEntity"
+  - "MedicalEntity"
   prefLabel: "Partial PTH Resistance"
   altLabels:
   - "resistance to PTH in bone and kidney"
   broader: "pathophysiological_mechanism"
   definition: "Hypothesized mechanism whereby partial resistance to PTH in bone and\
     \ kidney maintains normal ionized serum calcium in some patients with PHPT."
-  uplinksToCore: "schema:yp:Schema:MedicalEntity"
+  uplinksToCore: "schema:MedicalEntity"
   canonicalSymbol: "partial_pth_resistance"
   entityClasses:
   - "physiological_mechanism"
 - id: "ckd_epi_equation"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "yp:Schema:MedicalEntity"
+  - "MedicalEntity"
   prefLabel: "CKD-EPI Equation"
   altLabels:
   - "Chronic Kidney Disease Epidemiology Collaboration equation"
   broader: "clinical_formula"
   definition: "Equation used to calculate estimated glomerular filtration rate from\
     \ serum creatinine, age, and sex."
-  uplinksToCore: "schema:yp:Schema:MedicalEntity"
+  uplinksToCore: "schema:MedicalEntity"
   canonicalSymbol: "ckd_epi_equation"
   entityClasses:
   - "clinical_formula"
 - id: "dxa_scan"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "yp:Schema:MedicalEntity"
+  - "MedicalEntity"
   prefLabel: "Dual-Energy X-Ray Absorptiometry"
   altLabels:
   - "DXA"
@@ -557,7 +552,7 @@ entities:
   broader: "densitometry"
   definition: "Bone densitometry technique measuring BMD at lumbar spine and proximal\
     \ femur in posteroanterior projection."
-  uplinksToCore: "schema:yp:Schema:MedicalEntity"
+  uplinksToCore: "schema:MedicalEntity"
   canonicalSymbol: "dxa_scan"
   entityClasses:
   - "diagnostic_procedure"
@@ -569,7 +564,7 @@ entities:
   ontologyKind: "CLASS"
   schemaTypes:
   - "Class"
-  - "yp:statusn:Concept"
+  - "MedicalEntity"
   prefLabel: "Positive Correlation Between FGF23 and PTH in PHPT"
   altLabels:
   - "fgf23_pth_axis"
@@ -589,7 +584,7 @@ entities:
   ontologyKind: "CLASS"
   schemaTypes:
   - "Class"
-  - "yp:statusn:Concept"
+  - "MedicalEntity"
   prefLabel: "Negative Correlation Between FGF23 and eGFR"
   broader: "clinical_finding"
   definition: "Significant negative correlation between FGF23 and eGFR across all\
@@ -607,7 +602,7 @@ entities:
   ontologyKind: "CLASS"
   schemaTypes:
   - "Class"
-  - "yp:statusn:Concept"
+  - "MedicalEntity"
   prefLabel: "Negative Correlation Between FGF23 and Phosphate Levels"
   broader: "clinical_finding"
   definition: "Significant negative correlation between FGF23 and phosphate levels\
@@ -640,7 +635,7 @@ entities:
   ontologyKind: "CLASS"
   schemaTypes:
   - "Class"
-  - "yp:statusn:Concept"
+  - "MedicalEntity"
   prefLabel: "No Significant Correlation Between FGF23 and Serum Calcium or 25OHD"
   broader: "clinical_finding"
   definition: "Finding that no significant correlations exist between FGF23 levels\
@@ -683,7 +678,7 @@ entities:
   ontologyKind: "CLASS"
   schemaTypes:
   - "Class"
-  - "yp:statusn:Concept"
+  - "MedicalEntity"
   prefLabel: "Incremental FGF23 Rise Across PHPT Spectrum"
   altLabels:
   - "fgf23_staging_gradient"
@@ -702,7 +697,7 @@ entities:
   ontologyKind: "CLASS"
   schemaTypes:
   - "Class"
-  - "yp:statusn:Concept"
+  - "MedicalEntity"
   prefLabel: "FGF23 Adaptive Counteraction of PTH-Induced Active Vitamin D Metabolite"
   altLabels:
   - "FGF23 compensatory mechanism"
@@ -851,7 +846,7 @@ entities:
   ontologyKind: "CLASS"
   schemaTypes:
   - "Class"
-  - "yp:statusn:Concept"
+  - "MedicalEntity"
   prefLabel: "Aging and Low Estrogen Status Hypothesis for NPHPT"
   altLabels:
   - "aging_low_estrogen_hypothesis"
@@ -871,7 +866,7 @@ entities:
   ontologyKind: "CLASS"
   schemaTypes:
   - "Class"
-  - "yp:statusn:Concept"
+  - "MedicalEntity"
   prefLabel: "Partial PTH Resistance Hypothesis for NPHPT"
   altLabels:
   - "partial PTH resistance in bone and kidney"
@@ -890,7 +885,7 @@ entities:
   ontologyKind: "CLASS"
   schemaTypes:
   - "Class"
-  - "yp:statusn:Concept"
+  - "MedicalEntity"
   prefLabel: "NPHPT as Heterogeneous Disease Concept"
   altLabels:
   - "NPHPT pathophysiological heterogeneity"
@@ -1004,7 +999,7 @@ entities:
   ontologyKind: "CLASS"
   schemaTypes:
   - "Class"
-  - "yp:IAO:0000030"
+  - "MedicalEntity"
   prefLabel: "FGF23 Severity Relationship Concept"
   altLabels:
   - "FGF23-PHPT severity correlation"
@@ -1046,24 +1041,24 @@ entities:
 - id: "current_osteoporosis_medication"
   ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
-  - "CodedValue"
+  - "Drug"
   prefLabel: "Current Osteoporosis Medication"
   altLabels:
   - "osteoporosis_drug"
   broader: "medication_status"
-  uplinksToCore: "schema:CodedValue"
+  uplinksToCore: "schema:Drug"
   canonicalSymbol: "current_osteoporosis_medication"
   entityClasses:
   - "medication"
 - id: "phpt_subtype"
   ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
-  - "CodedValue"
+  - "MedicalEntity"
   prefLabel: "PHPT Subtype Classification"
   altLabels:
   - "hyperparathyroidism_classification"
   broader: "diagnostic_classification"
-  uplinksToCore: "schema:CodedValue"
+  uplinksToCore: "schema:MedicalEntity"
   canonicalSymbol: "phpt_subtype"
   entityClasses:
   - "diagnostic_classification"
@@ -1296,7 +1291,7 @@ entities:
 - id: "fgf23_phosphatemia_disorder_context"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "yp:statusn:Concept"
+  - "MedicalEntity"
   prefLabel: "FGF23 Role in Phosphate-Wasting Disorders and CKD Context"
   broader: "physiological_mechanism"
   definition: "Contextual framing that FGF23 importance is well-known in phosphate-wasting\
@@ -1312,7 +1307,7 @@ entities:
 - id: "fgf23_postparathyroidectomy_discordance"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "yp:statusn:Concept"
+  - "MedicalEntity"
   prefLabel: "Discordant FGF23 Changes After Parathyroidectomy"
   broader: "clinical_finding"
   definition: "Literature observation that some studies failed to demonstrate change\
@@ -1328,7 +1323,7 @@ entities:
 - id: "yamashita_predictors_fgf23"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "yp:statusn:Concept"
+  - "MedicalEntity"
   prefLabel: "Yamashita Predictors of FGF23 in PHPT"
   broader: "clinical_finding"
   definition: "Per Yamashita et al., after regression analysis only serum calcium\
@@ -1345,7 +1340,7 @@ entities:
 - id: "nphpt_fracture_prevalence_finding"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "yp:statusn:Concept"
+  - "MedicalEntity"
   prefLabel: "Lower Fracture Prevalence in NPHPT vs HPHPT"
   broader: "clinical_finding"
   definition: "This study found that patients with NPHPT had a lower prevalence of\
@@ -1474,7 +1469,7 @@ entities:
 - id: "autonomous_pth_hypersecretion_driver"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "yp:IAO:0000030"
+  - "MedicalEntity"
   prefLabel: "Autonomous PTH Hypersecretion Driver"
   altLabels:
   - "autonomous parathyroid hormone overproduction"
@@ -1489,7 +1484,7 @@ entities:
 - id: "fgf23_progression_criterion_evidence_gap"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "yp:IAO:0000030"
+  - "MedicalEntity"
   prefLabel: "FGF23 Progression Criterion Evidence Gap"
   altLabels:
   - "FGF23 as PHPT progression marker - unconfirmed"
