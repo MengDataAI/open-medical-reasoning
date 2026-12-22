@@ -16,7 +16,7 @@ This repository directory contains the machine-verifiable **neuro-symbolic AI** 
 > [!NOTE]
 > **AI-Generated Content Notice:** All KnowledgeModules, symbolic rules, formulas, ontology triples, summaries, and documentation in this repository are **AI-generated** via automated symbolization of published medical studies and clinical guidelines. Always verify outputs against the authoritative primary publication.
 
-**KnowledgeModuleID:** `58a8a3a5-f209-4659-abdd-bbe78ee8d55a` · **Slug:** `phpt-diagnosis-medical-management-2021-5a6f2588a4` · **Domain:** `medicine` · **Document Type:** `research_article` · **PMID:** [33918966](https://pubmed.ncbi.nlm.nih.gov/33918966/) · **DOI:** [10.3390/jcm10081604](https://doi.org/10.3390/jcm10081604) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `draft` · **Extracted:** `2026-12-17T02:43:29.369537291Z` (v2.0.0)
+**KnowledgeModuleID:** `58a8a3a5-f209-4659-abdd-bbe78ee8d55a` · **Slug:** `phpt-diagnosis-medical-management-2021-5a6f2588a4` · **Domain:** `medicine` · **Document Type:** `research_article` · **PMID:** [33918966](https://pubmed.ncbi.nlm.nih.gov/33918966/) · **DOI:** [10.3390/jcm10081604](https://doi.org/10.3390/jcm10081604) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `auto_reviewed` · **Extracted:** `2026-12-17T02:43:29.369537291Z` (v2.0.0)
 
 - **Classification Areas:** `endocrinology/hyperparathyroidism` · `endocrinology/calcium-metabolism` · `nephrology/nephrolithiasis`
 - **Keywords:** `primary_hyperparathyroidism` · `hypercalcemia` · `parathyroid_hormone` · `cinacalcet` · `parathyroidectomy` · `familial_hypocalciuric_hypercalcemia` · `bone_mineral_density` · `denosumab` · `bisphosphonate` · `vitamin_D` · `nephrolithiasis` · `osteoporosis`
@@ -53,7 +53,8 @@ Attach this module to a YPipe `YAgent` or `SmartPipes` workflow manifest:
 ```yaml
 spec:
   knowledgeModules:
-    - phpt-diagnosis-medical-management-2021-5a6f2588a4/phpt-diagnosis-medical-management-2021-5a6f2588a4.knowledgemodule.ypipe
+    - uri: "./phpt-diagnosis-medical-management-2021-5a6f2588a4/phpt-diagnosis-medical-management-2021-5a6f2588a4.knowledgemodule.ypipe"
+      version: "latest"
 ```
 
 Download **[YPipe Free (macOS, Windows, Linux)](https://ypipe.com/download)** or connect your AI assistant via the **[YPipe MCP Server](https://ypipe.com/mcp/)** (`https://ypipe.com/mcp` → local `http://127.0.0.1:12000/mcp`).
@@ -447,7 +448,7 @@ Evaluate patient with age years 60 years, serum calcium 13 mmol/L, egfr 70 mL/mi
 - **Legal & Provenance Files:** [Module `./LICENSE`](./LICENSE) · [Module `./NOTICE`](./NOTICE) · [Module `./phpt-diagnosis-medical-management-2021-5a6f2588a4.provenance.ypipe`](./phpt-diagnosis-medical-management-2021-5a6f2588a4.provenance.ypipe)
 - **No Endorsement:** Attribution is provided solely to credit the original source(s). No endorsement of [YPipe](https://ypipe.com) or this derived KnowledgeModule by the original authors, medical societies, standards bodies, or publishers is implied.
 - **Domain Disclaimer:** USE AT YOUR OWN RISK — NOT MEDICAL ADVICE: Automated neuro-symbolic clinical symbolization provided "AS IS" without warranty of any kind; may contain extraction, formula, or threshold errors. Never use for patient diagnosis or treatment without independent verification against the primary clinical guideline by a qualified, licensed clinician.
-- **Governance & Review Status:** `draft`
+- **Governance & Review Status:** `auto_reviewed`
 - **Automated Extraction Provenance:** YPipe KnowledgeModule Extractor `v2.0.0` — model `qwen4-35b-a3b` (provider: `alibaba-cloud`)
 
 ### Acquisition Sources
