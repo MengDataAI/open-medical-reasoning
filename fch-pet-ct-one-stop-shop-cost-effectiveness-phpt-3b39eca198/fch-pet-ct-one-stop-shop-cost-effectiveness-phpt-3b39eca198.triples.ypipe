@@ -1,10 +1,9 @@
 # Risk & Liability: Automated neuro-symbolic symbolization provided "AS IS" FOR USE AT YOUR OWN RISK without warranty; may contain symbolization errors or omissions. Not medical, legal, financial, or professional advice — verify against the authoritative primary source with a qualified professional.
 # KnowledgeModuleID: a3a4520f-6dd6-49ca-a081-76a9a2e891af
-# SPDX-FileCopyrightText: © The Author(s) 2024
+# SPDX-FileCopyrightText: 2024 Cost-effectiveness of one-stop-shop [18F]Fluorocholine PET/CT to localise parathyroid adenomas in patients suffering from primary hyperparathyroidism. European Journal of Nuclear Medicine and Molecular Imaging (2024). DOI: 10.1007/s00259-024-06771-1. License: CC-BY-4.0
 # SPDX-License-Identifier: CC-BY-4.0
 # Source License: CC-BY-4.0
-# Source Copyright: © The Author(s) 2024
-# Source Attribution: Sietse van Mossel, Sopany Saing, Natasha Appelman-Dijkstra et al.. Cost-effectiveness of one-stop-shop [18F]Fluorocholine PET/CT to localise parathyroid adenomas in patients suffering from primary hyperparathyroidism. European Journal of Nuclear Medicine and Molecular Imaging (2024). DOI: 10.1007/s00259-024-06771-1. License: CC-BY-4.0
+# Source Attribution: Cost-effectiveness of one-stop-shop [18F]Fluorocholine PET/CT to localise parathyroid adenomas in patients suffering from primary hyperparathyroidism. European Journal of Nuclear Medicine and Molecular Imaging (2024). DOI: 10.1007/s00259-024-06771-1. License: CC-BY-4.0
 # Modifications: Adapted and symbolized into structured YPipe KnowledgeModule artifacts from the upstream source (see ./NOTICE).
 # Extraction Model: qwen4-35b-a3b (provider: alibaba-cloud, visionModel: gemini-4-neon-medium, extractor: v2.0.0)
 # License Details: Module: ./LICENSE, ./NOTICE, ./fch-pet-ct-one-stop-shop-cost-effectiveness-phpt-3b39eca198.provenance.ypipe, ./README.md, ./structureddetails.md | Repo root: ../LICENSE, ../NOTICE, ../LICENSES/CC-BY-4.0.txt
@@ -23,28 +22,27 @@ packSchemaTypes:
 - "MedicalScholarlyArticle"
 - "MedicalStudy"
 prefixes:
-  owl: "http://www.w3.org/2002/07/owl#"
-  rdfs: "http://www.w3.org/2000/01/rdf-schema#"
-  schema: "https://schema.org/"
-  dc: "http://purl.org/dc/terms/"
-  sctid: "http://snomed.info/id/"
-  skos: "http://www.w3.org/2004/02/skos/core#"
-  loinc: "https://loinc.org/"
-  yp: "https://ypipe.iunera.com/ns/"
-  rdf: "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
-  dbr: "http://dbpedia.org/resource/"
-  yago: "http://yago-knowledge.org/resource/"
-  atc: "http://www.whocc.no/atc_ddd_index/?code="
-  mesh: "http://id.nlm.nih.gov/mesh/"
   wd: "http://www.wikidata.org/entity/"
-  icd10: "http://hl7.org/fhir/sid/icd-10/"
+  mesh: "http://id.nlm.nih.gov/mesh/"
+  atc: "http://www.whocc.no/atc_ddd_index/?code="
+  yago: "http://yago-knowledge.org/resource/"
+  dbr: "http://dbpedia.org/resource/"
+  rdf: "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+  yp: "https://ypipe.iunera.com/ns/"
+  loinc: "https://loinc.org/"
+  skos: "http://www.w3.org/2004/02/skos/core#"
+  sctid: "http://snomed.info/id/"
+  dc: "http://purl.org/dc/terms/"
+  schema: "https://schema.org/"
+  rdfs: "http://www.w3.org/2000/01/rdf-schema#"
+  owl: "http://www.w3.org/2002/07/owl#"
   openalex: "https://openalex.org/"
+  icd10: "http://hl7.org/fhir/sid/icd-10/"
 entities:
 - id: "primary_hyperparathyroidism"
   ontologyKind: "CLASS"
   schemaTypes:
   - "MedicalCondition"
-  - "Disease"
   prefLabel: "Primary Hyperparathyroidism"
   altLabels:
   - "PHPT"
@@ -67,7 +65,7 @@ entities:
   - "MedicalTest"
   - "MedicalProcedure"
   - "DiagnosticProcedure"
-  - "ImagingModality"
+  - "ImagingTest"
   prefLabel: "[18F]Fluorocholine PET/CT"
   altLabels:
   - "[18F]FCH PET/CT"
@@ -87,7 +85,7 @@ entities:
   - "MedicalTest"
   - "MedicalProcedure"
   - "DiagnosticProcedure"
-  - "ImagingModality"
+  - "ImagingTest"
   prefLabel: "[99mTc]Tc-MIBI SPECT/CT"
   altLabels:
   - "sestamibi SPECT/CT"
@@ -105,8 +103,7 @@ entities:
   schemaTypes:
   - "MedicalTherapy"
   - "MedicalProcedure"
-  - "ClinicalStrategy"
-  - "Plan"
+  - "ImagingTest"
   prefLabel: "One-Stop-Shop Imaging Strategy"
   altLabels:
   - "one-stop-shop strategy"
@@ -121,8 +118,7 @@ entities:
   schemaTypes:
   - "MedicalTherapy"
   - "MedicalProcedure"
-  - "ClinicalStrategy"
-  - "Plan"
+  - "ImagingTest"
   prefLabel: "Current Best Practice Imaging Strategy"
   altLabels:
   - "sequential imaging strategy"
@@ -136,7 +132,6 @@ entities:
   ontologyKind: "CLASS"
   schemaTypes:
   - "MedicalCondition"
-  - "Disease"
   prefLabel: "Parathyroid Adenoma"
   altLabels:
   - "solitary parathyroid adenoma"
@@ -158,7 +153,7 @@ entities:
   ontologyKind: "CLASS"
   schemaTypes:
   - "QuantitativeValue"
-  - "HealthEconomicMetric"
+  - "HealthAndBeautyBusiness"
   prefLabel: "Incremental Net Monetary Benefit"
   altLabels:
   - "INMB"
@@ -173,7 +168,7 @@ entities:
   ontologyKind: "CLASS"
   schemaTypes:
   - "QuantitativeValue"
-  - "HealthEconomicMetric"
+  - "HealthAndBeautyBusiness"
   prefLabel: "Quality-Adjusted Life Year"
   altLabels:
   - "QALY"
@@ -186,12 +181,12 @@ entities:
 - id: "cohort_level_state_transition_model"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "ModelingMethod"
+  - "MedicalEntity"
   prefLabel: "Cohort-Level State Transition Model"
   altLabels:
   - "cSTM"
   - "Markov state transition model"
-  uplinksToCore: "schema:ModelingMethod"
+  uplinksToCore: "schema:MedicalEntity"
   canonicalSymbol: "cohort_level_state_transition_model"
   entityClasses:
   - "modeling_method"
@@ -200,11 +195,11 @@ entities:
 - id: "threshold_analysis"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "AnalyticalMethod"
+  - "MedicalEntity"
   prefLabel: "Threshold Analysis"
   altLabels:
   - "decision curve analysis"
-  uplinksToCore: "schema:AnalyticalMethod"
+  uplinksToCore: "schema:MedicalEntity"
   canonicalSymbol: "threshold_analysis"
   entityClasses:
   - "modeling_method"
@@ -216,7 +211,7 @@ entities:
   schemaTypes:
   - "MedicalProcedure"
   - "DiagnosticProcedure"
-  - "IntraoperativeMonitoring"
+  - "MedicalEntity"
   prefLabel: "Intraoperative Parathyroid Hormone Monitoring"
   altLabels:
   - "ioPTH monitoring"
@@ -265,13 +260,13 @@ entities:
 - id: "interchangeable_imaging_strategies"
   ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
-  - "MedicalEntity"
+  - "ImagingTest"
   - "QualitativeValue"
   prefLabel: "Interchangeable Imaging Strategies"
   altLabels:
   - "equivalent imaging strategies"
   - "cost-equivalent imaging strategies"
-  uplinksToCore: "schema:MedicalEntity"
+  uplinksToCore: "schema:ImagingTest"
   canonicalSymbol: "interchangeable_imaging_strategies"
   entityClasses:
   - "clinical_strategy"
@@ -307,11 +302,10 @@ entities:
 - id: "parathyroid_hyperplasia"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "Disease"
   - "MedicalCondition"
   prefLabel: "Parathyroid Hyperplasia"
   broader: "primary_hyperparathyroidism"
-  uplinksToCore: "schema:Disease"
+  uplinksToCore: "schema:MedicalCondition"
   canonicalSymbol: "parathyroid_hyperplasia"
   entityClasses:
   - "disease"
@@ -322,24 +316,22 @@ entities:
 - id: "multiple_parathyroid_adenomas"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "Disease"
   - "MedicalCondition"
   prefLabel: "Multiple Parathyroid Adenomas"
   altLabels:
   - "multiglandular adenomatous disease"
   broader: "primary_hyperparathyroidism"
-  uplinksToCore: "schema:Disease"
+  uplinksToCore: "schema:MedicalCondition"
   canonicalSymbol: "multiple_parathyroid_adenomas"
   entityClasses:
   - "disease"
 - id: "parathyroid_carcinoma"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "Disease"
   - "MedicalCondition"
   prefLabel: "Parathyroid Carcinoma"
   broader: "primary_hyperparathyroidism"
-  uplinksToCore: "schema:Disease"
+  uplinksToCore: "schema:MedicalCondition"
   canonicalSymbol: "parathyroid_carcinoma"
   entityClasses:
   - "disease"
@@ -350,35 +342,32 @@ entities:
 - id: "persistent_hyperparathyroidism"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "Disease"
   - "MedicalCondition"
   prefLabel: "Persistent Hyperparathyroidism"
   altLabels:
   - "uncured hyperparathyroidism"
-  uplinksToCore: "schema:Disease"
+  uplinksToCore: "schema:MedicalCondition"
   canonicalSymbol: "persistent_hyperparathyroidism"
   entityClasses:
   - "disease"
 - id: "recurrent_hyperparathyroidism"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "Disease"
   - "MedicalCondition"
   prefLabel: "Recurrent Hyperparathyroidism"
-  uplinksToCore: "schema:Disease"
+  uplinksToCore: "schema:MedicalCondition"
   canonicalSymbol: "recurrent_hyperparathyroidism"
   entityClasses:
   - "disease"
 - id: "hypoparathyroidism"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "Disease"
   - "MedicalCondition"
   prefLabel: "Hypoparathyroidism"
   altLabels:
   - "post-surgical hypoparathyroidism"
   - "persistent hypoparathyroidism"
-  uplinksToCore: "schema:Disease"
+  uplinksToCore: "schema:MedicalCondition"
   canonicalSymbol: "hypoparathyroidism"
   entityClasses:
   - "disease"
@@ -392,7 +381,7 @@ entities:
   ontologyKind: "CLASS"
   schemaTypes:
   - "DiagnosticProcedure"
-  - "ImagingModality"
+  - "ImagingTest"
   prefLabel: "Cervical Ultrasonography"
   altLabels:
   - "US"
@@ -405,34 +394,33 @@ entities:
 - id: "osteoporosis_with_fractures"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "Disease"
   - "MedicalCondition"
   prefLabel: "Osteoporosis With Fractures"
   altLabels:
   - "osteoporosis with or without fractures"
-  uplinksToCore: "schema:Disease"
+  uplinksToCore: "schema:MedicalCondition"
   canonicalSymbol: "osteoporosis_with_fractures"
   entityClasses:
   - "disease"
 - id: "neurological_symptoms_phpt"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "Sign"
-  - "Symptom"
+  - "MedicalSignOrSymptom"
+  - "MedicalSymptom"
   prefLabel: "Neurological Symptoms of PHPT"
-  uplinksToCore: "schema:Sign"
+  uplinksToCore: "schema:MedicalSignOrSymptom"
   canonicalSymbol: "neurological_symptoms_phpt"
   entityClasses:
   - "symptom"
 - id: "renal_events_phpt"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "Sign"
+  - "MedicalSignOrSymptom"
   - "MedicalCondition"
   prefLabel: "Renal Events of PHPT"
   altLabels:
   - "renal complications"
-  uplinksToCore: "schema:Sign"
+  uplinksToCore: "schema:MedicalSignOrSymptom"
   canonicalSymbol: "renal_events_phpt"
   entityClasses:
   - "disease"
@@ -440,7 +428,7 @@ entities:
   ontologyKind: "INDIVIDUAL"
   schemaTypes:
   - "Organization"
-  - "ResearchRegistry"
+  - "SurgicalProcedure"
   prefLabel: "European Endocrine Surgical Quality Registry"
   altLabels:
   - "EUROCRINE"
@@ -451,23 +439,22 @@ entities:
 - id: "cheers_reporting_standard"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "ReportingGuideline"
+  - "Report"
   prefLabel: "Consolidated Health Economic Evaluation Reporting Standards"
   altLabels:
   - "CHEERS"
-  uplinksToCore: "schema:ReportingGuideline"
+  uplinksToCore: "schema:Report"
   canonicalSymbol: "cheers_reporting_standard"
   entityClasses:
   - "reporting_standard"
 - id: "secondary_disorders_phpt"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "Disease"
   - "MedicalCondition"
   prefLabel: "Secondary Disorders of PHPT"
   altLabels:
   - "secondary disorders including neurological, cardiovascular, bone and renal events"
-  uplinksToCore: "schema:Disease"
+  uplinksToCore: "schema:MedicalCondition"
   canonicalSymbol: "secondary_disorders_phpt"
   entityClasses:
   - "disease"
@@ -507,9 +494,9 @@ entities:
 - id: "network_meta_analysis"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "StudyDesign"
+  - "MedicalStudy"
   prefLabel: "Network Meta-Analysis"
-  uplinksToCore: "schema:StudyDesign"
+  uplinksToCore: "schema:MedicalStudy"
   canonicalSymbol: "network_meta_analysis"
   entityClasses:
   - "study_design"
@@ -536,6 +523,8 @@ entities:
   - "clinical_strategy"
   codes:
   - "sctid:424313000"
+  sameAs:
+  - "wd:Q2161551"
 - id: "secondary_parathyroidectomy"
   ontologyKind: "CLASS"
   prefLabel: "Secondary Parathyroidectomy"
@@ -550,7 +539,7 @@ entities:
   prefLabel: "Bisphosphonate Therapy"
   altLabels:
   - "bisphosphonates"
-  uplinksToCore: "schema:MedicalEntity"
+  uplinksToCore: "schema:TherapeuticProcedure"
   canonicalSymbol: "bisphosphonate_therapy"
   entityClasses:
   - "pharmacological_agent"
@@ -561,18 +550,20 @@ entities:
   prefLabel: "Denosumab Therapy"
   altLabels:
   - "denosumab"
-  uplinksToCore: "schema:MedicalEntity"
+  uplinksToCore: "schema:TherapeuticProcedure"
   canonicalSymbol: "denosumab_therapy"
   entityClasses:
   - "pharmacological_agent"
   codes:
   - "sctid:700139004"
+  sameAs:
+  - "wd:Q408283"
 - id: "calcimimetic_therapy"
   ontologyKind: "CLASS"
   prefLabel: "Calcimimetic Therapy"
   altLabels:
   - "calcimimetics"
-  uplinksToCore: "schema:MedicalEntity"
+  uplinksToCore: "schema:TherapeuticProcedure"
   canonicalSymbol: "calcimimetic_therapy"
   entityClasses:
   - "pharmacological_agent"
@@ -593,7 +584,7 @@ entities:
   definition: "Five health states in the cSTM representing distinct clinical conditions\
     \ patients can occupy during their hospital journey after biochemically diagnosed\
     \ PHPT."
-  uplinksToCore: "schema:MedicalEntity"
+  uplinksToCore: "schema:DiagnosticProcedure"
   canonicalSymbol: "health_state_model"
   entityClasses:
   - "modeling_method"
@@ -618,7 +609,7 @@ entities:
   definition: "Consultation of an expert panel consisting of medical imaging specialists,\
     \ an endocrinologist specialised in bone and mineral diseases, and a surgeon specialised\
     \ in endocrine neck surgery to discuss imaging strategies and treatment settings."
-  uplinksToCore: "schema:MedicalEntity"
+  uplinksToCore: "schema:MedicalTestPanel"
   canonicalSymbol: "expert_panel_consultation"
   entityClasses:
   - "clinical_concept"
@@ -631,7 +622,7 @@ entities:
   definition: "Intraoperative procedure where minimally invasive parathyroidectomy\
     \ is immediately converted to explorative neck dissection based on ioPTH monitoring\
     \ results."
-  uplinksToCore: "schema:MedicalEntity"
+  uplinksToCore: "schema:MedicalProcedure"
   canonicalSymbol: "mip_conversion_to_neck_dissection"
   entityClasses:
   - "surgical_procedure"
@@ -644,7 +635,7 @@ entities:
   definition: "Treatment of persistent hyperparathyroidism using bisphosphonates,\
     \ denosumab, calcimimetics, vitamin D supplementation, and active management of\
     \ serum calcium concentrations and bone density."
-  uplinksToCore: "schema:MedicalEntity"
+  uplinksToCore: "schema:Bone"
   canonicalSymbol: "pharmacotherapy_management"
   entityClasses:
   - "clinical_strategy"
@@ -663,43 +654,43 @@ entities:
 - id: "eq_5d_utility_instrument"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "AssessmentInstrument"
+  - "MedicalEntity"
   prefLabel: "EQ-5D Utility Instrument"
   altLabels:
   - "EQ-5D"
-  uplinksToCore: "schema:AssessmentInstrument"
+  uplinksToCore: "schema:MedicalEntity"
   canonicalSymbol: "eq_5d_utility_instrument"
   entityClasses:
   - "health_economic_metric"
 - id: "monte_carlo_simulation"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "Method"
+  - "MedicalEntity"
   prefLabel: "Monte Carlo Simulation"
   altLabels:
   - "probabilistic sensitivity analysis"
   - "probabilistic analysis"
-  uplinksToCore: "schema:Method"
+  uplinksToCore: "schema:MedicalEntity"
   canonicalSymbol: "monte_carlo_simulation"
   entityClasses:
   - "analytical_method"
 - id: "cost_effectiveness_plane"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "InformationArtifact"
+  - "CreativeWork"
   prefLabel: "Cost-Effectiveness Plane"
-  uplinksToCore: "schema:InformationArtifact"
+  uplinksToCore: "schema:CreativeWork"
   canonicalSymbol: "cost_effectiveness_plane"
   entityClasses:
   - "analytical_method"
 - id: "cost_effectiveness_acceptability_curve"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "InformationArtifact"
+  - "CreativeWork"
   prefLabel: "Cost-Effectiveness Acceptability Curve"
   altLabels:
   - "CEAC"
-  uplinksToCore: "schema:InformationArtifact"
+  uplinksToCore: "schema:CreativeWork"
   canonicalSymbol: "cost_effectiveness_acceptability_curve"
   entityClasses:
   - "analytical_method"
@@ -718,22 +709,22 @@ entities:
 - id: "net_monetary_benefit_formula"
   ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
-  - "MathematicalFormula"
+  - "MedicalEntity"
   prefLabel: "Net Monetary Benefit Formula"
   altLabels:
   - "NMB formula"
   broader: "incremental_net_monetary_benefit"
-  uplinksToCore: "schema:MathematicalFormula"
+  uplinksToCore: "schema:MedicalEntity"
   canonicalSymbol: "nmb_equals_qalys_times_wtp_minus_costs"
   entityClasses:
   - "health_economic_metric"
 - id: "icer_formula"
   ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
-  - "MathematicalFormula"
+  - "MedicalEntity"
   prefLabel: "ICER Formula"
   broader: "incremental_cost_effectiveness_ratio"
-  uplinksToCore: "schema:MathematicalFormula"
+  uplinksToCore: "schema:MedicalEntity"
   canonicalSymbol: "icer_equals_delta_costs_divided_by_delta_qalys"
   entityClasses:
   - "health_economic_metric"
@@ -760,18 +751,18 @@ entities:
 - id: "age_dependent_background_mortality"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "Concept"
+  - "MedicalEntity"
   prefLabel: "Age-Dependent Background Mortality"
-  uplinksToCore: "schema:Concept"
+  uplinksToCore: "schema:MedicalEntity"
   canonicalSymbol: "age_dependent_background_mortality"
   entityClasses:
   - "clinical_concept"
 - id: "state_residence_time_dependency"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "Concept"
+  - "MedicalEntity"
   prefLabel: "State-Residence Time Dependency"
-  uplinksToCore: "schema:Concept"
+  uplinksToCore: "schema:MedicalEntity"
   canonicalSymbol: "state_residence_time_dependency"
   entityClasses:
   - "modeling_method"
@@ -869,11 +860,11 @@ entities:
 - id: "leiden_university_medical_center_reference_tariffs"
   ontologyKind: "INDIVIDUAL"
   schemaTypes:
-  - "Organization"
+  - "CollegeOrUniversity"
   prefLabel: "Leiden University Medical Center Specific Reference Tariffs"
   altLabels:
   - "LUMC reference tariffs"
-  uplinksToCore: "schema:Organization"
+  uplinksToCore: "schema:CollegeOrUniversity"
   canonicalSymbol: "leiden_university_medical_center_reference_tariffs"
   entityClasses:
   - "health_economic_metric"
@@ -903,7 +894,7 @@ entities:
   ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
   - "QuantitativeValue"
-  - "HealthEconomicParameter"
+  - "Patient"
   prefLabel: "Disutility for Patient Radiation Burden"
   altLabels:
   - "radiation_disutility_fixed_value"
@@ -916,7 +907,7 @@ entities:
   ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
   - "QuantitativeValue"
-  - "HealthEconomicParameter"
+  - "HealthAndBeautyBusiness"
   prefLabel: "Disutility for Challenging Logistics"
   altLabels:
   - "logistics_disutility_fixed_value"
@@ -928,24 +919,24 @@ entities:
 - id: "decision_curve_analysis"
   ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
-  - "AnalyticalMethod"
+  - "MedicalEntity"
   prefLabel: "Decision Curve Analysis"
   altLabels:
   - "threshold_analysis_plot"
   broader: "analytical_method"
-  uplinksToCore: "schema:AnalyticalMethod"
+  uplinksToCore: "schema:MedicalEntity"
   canonicalSymbol: "decision_curve_analysis"
   entityClasses:
   - "analytical_method"
 - id: "one_way_sensitivity_analysis"
   ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
-  - "AnalyticalMethod"
+  - "MedicalEntity"
   prefLabel: "One-Way Sensitivity Analysis"
   altLabels:
   - "tornado_diagram_analysis"
   broader: "analytical_method"
-  uplinksToCore: "schema:AnalyticalMethod"
+  uplinksToCore: "schema:MedicalEntity"
   canonicalSymbol: "one_way_sensitivity_analysis"
   entityClasses:
   - "analytical_method"
@@ -1046,12 +1037,12 @@ entities:
 - id: "degressive_pricing_system_france"
   ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
-  - "HealthcareFinancingModel"
+  - "MedicalEntity"
   prefLabel: "Degressive Pricing System (France)"
   altLabels:
   - "french_degressive_tariff_model"
   broader: "hospital_perspective"
-  uplinksToCore: "schema:HealthcareFinancingModel"
+  uplinksToCore: "schema:MedicalEntity"
   canonicalSymbol: "degressive_pricing_system_france"
   entityClasses:
   - "clinical_concept"
@@ -1114,7 +1105,7 @@ entities:
 - id: "structural_uncertainty_stand_alone_vs_sequential_imaging"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "rdfs:Class"
+  - "ImagingTest"
   prefLabel: "Structural Uncertainty from Stand-Alone vs Sequential Imaging Models"
   altLabels:
   - "imaging_model_structural_uncertainty"
@@ -1122,34 +1113,34 @@ entities:
     \ consideration of sequential imaging pathways, there is a profound source of\
     \ structural uncertainty implying that cost-effectiveness of imaging across the\
     \ PHPT care pathway remains uncertain."
-  uplinksToCore: "schema:rdfs:Class"
+  uplinksToCore: "schema:ImagingTest"
   canonicalSymbol: "structural_uncertainty_stand_alone_vs_sequential_imaging"
   entityClasses:
   - "modeling_method"
 - id: "cochrane_review_surgical_protocol_variability"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "rdfs:Class"
+  - "SurgicalProcedure"
   prefLabel: "Cochrane Review on Surgical Protocol Variability"
   definition: "A recent Cochrane review discussed considerable uncertainty surrounding\
     \ total PHPT care pathway cost estimates, which might be explained by differences\
     \ in hospital charges for surgical procedures as well as differences in surgical\
     \ protocols."
-  uplinksToCore: "schema:rdfs:Class"
+  uplinksToCore: "schema:SurgicalProcedure"
   canonicalSymbol: "cochrane_review_surgical_protocol_variability"
   entityClasses:
   - "study_design"
 - id: "four_dimensional_ct"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "rdfs:Class"
+  - "ImagingTest"
   prefLabel: "4-Dimensional CT"
   altLabels:
   - "4d_ct"
   definition: "Four-dimensional computed tomography used as part of conventional imaging\
     \ in the American cost-effectiveness study comparing stand-alone imaging approaches\
     \ for parathyroid localisation."
-  uplinksToCore: "schema:rdfs:Class"
+  uplinksToCore: "schema:ImagingTest"
   canonicalSymbol: "four_dimensional_ct"
   entityClasses:
   - "imaging_modality"
@@ -1272,14 +1263,14 @@ entities:
 - id: "sequential_imaging_clinical_patterns"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "rdfs:Class"
+  - "ImagingTest"
   prefLabel: "Sequential Imaging Clinical Patterns"
   altLabels:
   - "multiple lines of sequential imaging"
   definition: "Clinical patterns analysing multiple lines of sequential imaging rather\
     \ than stand-alone imaging, required for comprehensive evidence base for guideline\
     \ improvement in parathyroid localisation."
-  uplinksToCore: "schema:rdfs:Class"
+  uplinksToCore: "schema:ImagingTest"
   canonicalSymbol: "sequential_imaging_clinical_patterns"
   entityClasses:
   - "clinical_concept"
@@ -1341,7 +1332,7 @@ entities:
 - id: "health_state_model_phpt"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "ModelComponent"
+  - "Patient"
   prefLabel: "PHPT Health State Model"
   altLabels:
   - "five health states cohort-level state transition model"
@@ -1349,14 +1340,14 @@ entities:
   definition: "State-transition structure comprising five health states representing\
     \ patients' hospital journeys after biochemically diagnosed primary hyperparathyroidism,\
     \ with transition probabilities evaluated at each 12-month cycle length."
-  uplinksToCore: "schema:ModelComponent"
+  uplinksToCore: "schema:Patient"
   canonicalSymbol: "health_state_model_phpt"
   entityClasses:
   - "modeling_method"
 - id: "mip_conversion_pathway"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "ClinicalPathway"
+  - "SurgicalProcedure"
   prefLabel: "MIP Conversion Pathway"
   altLabels:
   - "direct conversion minimally invasive parathyroidectomy explorative neck dissection"
@@ -1364,7 +1355,7 @@ entities:
   definition: "Intraoperative surgical pathway where minimally invasive parathyroidectomy\
     \ is immediately converted to explorative neck dissection based on intraoperative\
     \ parathyroid hormone monitoring results during surgery."
-  uplinksToCore: "schema:ClinicalPathway"
+  uplinksToCore: "schema:SurgicalProcedure"
   canonicalSymbol: "mip_conversion_pathway"
   entityClasses:
   - "surgical_procedure"
@@ -1372,7 +1363,7 @@ entities:
 - id: "secondary_disorders_health_states"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "HealthCondition"
+  - "Bone"
   prefLabel: "Secondary Disorders Health States"
   altLabels:
   - "neurological cardiovascular bone renal events phpt"
@@ -1381,17 +1372,17 @@ entities:
     \ secondary disorders including neurological, cardiovascular, bone, and renal\
     \ events causing increased morbidity and decreased quality of life in patients\
     \ with persistent hyperparathyroidism."
-  uplinksToCore: "schema:HealthCondition"
+  uplinksToCore: "schema:Bone"
   canonicalSymbol: "secondary_disorders_health_states"
   entityClasses:
   - "clinical_concept"
   - "symptom"
 - id: "biochemical_diagnosis_phpt"
-  uplinksToCore: "schema:MedicalEntity"
+  uplinksToCore: "schema:DiagnosticProcedure"
 - id: "mip"
   uplinksToCore: "schema:MedicalEntity"
 - id: "study"
-  uplinksToCore: "schema:MedicalEntity"
+  uplinksToCore: "schema:MedicalStudy"
 - id: "base_case_fch_pet_ct_tariff"
   uplinksToCore: "schema:MedicalEntity"
 - id: "base_case_mibi_spect_ct_sensitivity"
@@ -1452,9 +1443,9 @@ entities:
   - "mesh:D000236"
 - id: "thyroid_and_parathyroid_surgery"
   schemaTypes:
-  - "MedicalEntity"
+  - "SurgicalProcedure"
   prefLabel: "Thyroid and Parathyroid Surgery"
-  uplinksToCore: "schema:MedicalEntity"
+  uplinksToCore: "schema:SurgicalProcedure"
   canonicalSymbol: "thyroid_and_parathyroid_surgery"
   sameAs:
   - "openalex:T11728"
