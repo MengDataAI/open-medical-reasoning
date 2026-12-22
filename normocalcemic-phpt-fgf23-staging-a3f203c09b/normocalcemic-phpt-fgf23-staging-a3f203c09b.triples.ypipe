@@ -1,9 +1,9 @@
 # Risk & Liability: Automated neuro-symbolic symbolization provided "AS IS" FOR USE AT YOUR OWN RISK without warranty; may contain symbolization errors or omissions. Not medical, legal, financial, or professional advice — verify against the authoritative primary source with a qualified professional.
 # KnowledgeModuleID: ca7515be-f43d-4e6a-9d89-633af84413a1
-# SPDX-FileCopyrightText: 2023 Elena Chertok Shacham, Nimra Maman, Tatyana Lazareva et al.. Normocalcemic primary hyperparathyroidism is an early stage of primary hyperparathyroidism according to fibroblast growth factor 23 level. Frontiers in Endocrinology (2023). DOI: 10.3389/fendo.2023.1152464. License: CC-BY-4.0
+# SPDX-FileCopyrightText: 2023 Normocalcemic primary hyperparathyroidism is an early stage of primary hyperparathyroidism according to fibroblast growth factor 23 level. Frontiers in Endocrinology (2023). DOI: 10.3389/fendo.2023.1152464. License: CC-BY-4.0
 # SPDX-License-Identifier: CC-BY-4.0
 # Source License: CC-BY-4.0
-# Source Attribution: Elena Chertok Shacham, Nimra Maman, Tatyana Lazareva et al.. Normocalcemic primary hyperparathyroidism is an early stage of primary hyperparathyroidism according to fibroblast growth factor 23 level. Frontiers in Endocrinology (2023). DOI: 10.3389/fendo.2023.1152464. License: CC-BY-4.0
+# Source Attribution: Normocalcemic primary hyperparathyroidism is an early stage of primary hyperparathyroidism according to fibroblast growth factor 23 level. Frontiers in Endocrinology (2023). DOI: 10.3389/fendo.2023.1152464. License: CC-BY-4.0
 # Modifications: Adapted and symbolized into structured YPipe KnowledgeModule artifacts from the upstream source (see ./NOTICE).
 # Extraction Model: qwen4-35b-a3b (provider: alibaba-cloud, visionModel: gemini-4-neon-medium, extractor: v2.0.0)
 # License Details: Module: ./LICENSE, ./NOTICE, ./normocalcemic-phpt-fgf23-staging-a3f203c09b.provenance.ypipe, ./README.md, ./structureddetails.md | Repo root: ../LICENSE, ../NOTICE, ../LICENSES/CC-BY-4.0.txt
@@ -22,6 +22,12 @@ packSchemaTypes:
 - "MedicalScholarlyArticle"
 - "MedicalStudy"
 prefixes:
+  wd: "http://www.wikidata.org/entity/"
+  mesh: "http://id.nlm.nih.gov/mesh/"
+  atc: "http://www.whocc.no/atc_ddd_index/?code="
+  yago: "http://yago-knowledge.org/resource/"
+  dbr: "http://dbpedia.org/resource/"
+  rdf: "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
   yp: "https://ypipe.iunera.com/ns/"
   loinc: "https://loinc.org/"
   skos: "http://www.w3.org/2004/02/skos/core#"
@@ -32,12 +38,6 @@ prefixes:
   owl: "http://www.w3.org/2002/07/owl#"
   openalex: "https://openalex.org/"
   icd10: "http://hl7.org/fhir/sid/icd-10/"
-  wd: "http://www.wikidata.org/entity/"
-  mesh: "http://id.nlm.nih.gov/mesh/"
-  atc: "http://www.whocc.no/atc_ddd_index/?code="
-  yago: "http://yago-knowledge.org/resource/"
-  dbr: "http://dbpedia.org/resource/"
-  rdf: "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
 entities:
 - id: "serum_calcium"
   ontologyKind: "ATTRIBUTE_CONCEPT"
@@ -235,7 +235,7 @@ entities:
   ontologyKind: "CLASS"
   schemaTypes:
   - "MedicalCondition"
-  - "MedicalEntity"
+  - "MedicalCause"
   prefLabel: "Normocalcemic Primary Hyperparathyroidism"
   altLabels:
   - "normocalcemic PHPT"
@@ -401,7 +401,7 @@ entities:
 - id: "bone_turnover_marker"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "MedicalEntity"
+  - "Bone"
   - "Class"
   prefLabel: "Bone Turnover Marker"
   altLabels:
@@ -410,7 +410,7 @@ entities:
   broader: "biomarker"
   definition: "Biochemical marker of bone remodeling encompassing resorption markers\
     \ (CTX) and formation markers (P1NP)."
-  uplinksToCore: "schema:MedicalEntity"
+  uplinksToCore: "schema:Bone"
   canonicalSymbol: "bone_turnover_marker"
   entityClasses:
   - "biomarker"
@@ -502,28 +502,28 @@ entities:
 - id: "bone_kidney_axis"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "MedicalEntity"
+  - "Bone"
   prefLabel: "Bone-Kidney Axis"
   altLabels:
   - "bone-kidney regulatory axis"
   broader: "physiological_system"
   definition: "Counter-regulatory axis whereby FGF-23 protects against hyperphosphatemia,\
     \ vitamin D toxicity, and soft-tissue calcifications in chronic renal failure."
-  uplinksToCore: "schema:MedicalEntity"
+  uplinksToCore: "schema:Bone"
   canonicalSymbol: "bone_kidney_axis"
   entityClasses:
   - "physiological_mechanism"
 - id: "partial_pth_resistance"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "MedicalEntity"
+  - "Bone"
   prefLabel: "Partial PTH Resistance"
   altLabels:
   - "resistance to PTH in bone and kidney"
   broader: "pathophysiological_mechanism"
   definition: "Hypothesized mechanism whereby partial resistance to PTH in bone and\
     \ kidney maintains normal ionized serum calcium in some patients with PHPT."
-  uplinksToCore: "schema:MedicalEntity"
+  uplinksToCore: "schema:Bone"
   canonicalSymbol: "partial_pth_resistance"
   entityClasses:
   - "physiological_mechanism"
@@ -544,7 +544,7 @@ entities:
 - id: "dxa_scan"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "MedicalEntity"
+  - "Bone"
   prefLabel: "Dual-Energy X-Ray Absorptiometry"
   altLabels:
   - "DXA"
@@ -552,7 +552,7 @@ entities:
   broader: "densitometry"
   definition: "Bone densitometry technique measuring BMD at lumbar spine and proximal\
     \ femur in posteroanterior projection."
-  uplinksToCore: "schema:MedicalEntity"
+  uplinksToCore: "schema:Bone"
   canonicalSymbol: "dxa_scan"
   entityClasses:
   - "diagnostic_procedure"
@@ -564,7 +564,7 @@ entities:
   ontologyKind: "CLASS"
   schemaTypes:
   - "Class"
-  - "MedicalEntity"
+  - "MedicalStudy"
   prefLabel: "Positive Correlation Between FGF23 and PTH in PHPT"
   altLabels:
   - "fgf23_pth_axis"
@@ -635,7 +635,7 @@ entities:
   ontologyKind: "CLASS"
   schemaTypes:
   - "Class"
-  - "MedicalEntity"
+  - "MedicalStudy"
   prefLabel: "No Significant Correlation Between FGF23 and Serum Calcium or 25OHD"
   broader: "clinical_finding"
   definition: "Finding that no significant correlations exist between FGF23 levels\
@@ -846,7 +846,7 @@ entities:
   ontologyKind: "CLASS"
   schemaTypes:
   - "Class"
-  - "MedicalEntity"
+  - "MedicalStudy"
   prefLabel: "Aging and Low Estrogen Status Hypothesis for NPHPT"
   altLabels:
   - "aging_low_estrogen_hypothesis"
@@ -866,7 +866,7 @@ entities:
   ontologyKind: "CLASS"
   schemaTypes:
   - "Class"
-  - "MedicalEntity"
+  - "Bone"
   prefLabel: "Partial PTH Resistance Hypothesis for NPHPT"
   altLabels:
   - "partial PTH resistance in bone and kidney"
@@ -1307,7 +1307,7 @@ entities:
 - id: "fgf23_postparathyroidectomy_discordance"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "MedicalEntity"
+  - "SurgicalProcedure"
   prefLabel: "Discordant FGF23 Changes After Parathyroidectomy"
   broader: "clinical_finding"
   definition: "Literature observation that some studies failed to demonstrate change\
@@ -1340,7 +1340,7 @@ entities:
 - id: "nphpt_fracture_prevalence_finding"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "MedicalEntity"
+  - "Bone"
   prefLabel: "Lower Fracture Prevalence in NPHPT vs HPHPT"
   broader: "clinical_finding"
   definition: "This study found that patients with NPHPT had a lower prevalence of\
@@ -1484,7 +1484,7 @@ entities:
 - id: "fgf23_progression_criterion_evidence_gap"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "MedicalEntity"
+  - "MedicalStudy"
   prefLabel: "FGF23 Progression Criterion Evidence Gap"
   altLabels:
   - "FGF23 as PHPT progression marker - unconfirmed"

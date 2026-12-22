@@ -16,7 +16,7 @@ This repository directory contains the machine-verifiable **neuro-symbolic AI** 
 > [!NOTE]
 > **AI-Generated Content Notice:** All KnowledgeModules, symbolic rules, formulas, ontology triples, summaries, and documentation in this repository are **AI-generated** via automated symbolization of published medical studies and clinical guidelines. Always verify outputs against the authoritative primary publication.
 
-**KnowledgeModuleID:** `ca7515be-f43d-4e6a-9d89-633af84413a1` · **Slug:** `normocalcemic-phpt-fgf23-staging-a3f203c09b` · **Domain:** `medicine` · **Document Type:** `research_article` · **PMID:** [37065752](https://pubmed.ncbi.nlm.nih.gov/37065752/) · **DOI:** [10.3389/fendo.2023.1152464](https://doi.org/10.3389/fendo.2023.1152464) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `draft` · **Extracted:** `2026-12-17T01:42:13.756956947Z` (v2.0.0)
+**KnowledgeModuleID:** `ca7515be-f43d-4e6a-9d89-633af84413a1` · **Slug:** `normocalcemic-phpt-fgf23-staging-a3f203c09b` · **Domain:** `medicine` · **Document Type:** `research_article` · **PMID:** [37065752](https://pubmed.ncbi.nlm.nih.gov/37065752/) · **DOI:** [10.3389/fendo.2023.1152464](https://doi.org/10.3389/fendo.2023.1152464) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `auto_reviewed` · **Extracted:** `2026-12-17T01:42:13.756956947Z` (v2.0.0)
 
 - **Classification Areas:** `endocrinology/hyperparathyroidism`
 - **Keywords:** `FGF-23` · `normocalcemic primary hyperparathyroidism` · `NPHPT` · `HPHPT` · `parathyroid hormone` · `serum calcium` · `phosphate` · `vitamin D` · `bone densitometry` · `osteoporosis` · `eGFR` · `urine calcium/creatinine ratio`
@@ -53,7 +53,8 @@ Attach this module to a YPipe `YAgent` or `SmartPipes` workflow manifest:
 ```yaml
 spec:
   knowledgeModules:
-    - normocalcemic-phpt-fgf23-staging-a3f203c09b/normocalcemic-phpt-fgf23-staging-a3f203c09b.knowledgemodule.ypipe
+    - uri: "./normocalcemic-phpt-fgf23-staging-a3f203c09b/normocalcemic-phpt-fgf23-staging-a3f203c09b.knowledgemodule.ypipe"
+      version: "latest"
 ```
 
 Download **[YPipe Free (macOS, Windows, Linux)](https://ypipe.com/download)** or connect your AI assistant via the **[YPipe MCP Server](https://ypipe.com/mcp/)** (`https://ypipe.com/mcp` → local `http://127.0.0.1:12000/mcp`).
@@ -247,7 +248,7 @@ Evaluate patient with fgf23 level 105.4 pg/mL, pth level 75 pg/mL, serum calcium
 - **Legal & Provenance Files:** [Module `./LICENSE`](./LICENSE) · [Module `./NOTICE`](./NOTICE) · [Module `./normocalcemic-phpt-fgf23-staging-a3f203c09b.provenance.ypipe`](./normocalcemic-phpt-fgf23-staging-a3f203c09b.provenance.ypipe)
 - **No Endorsement:** Attribution is provided solely to credit the original source(s). No endorsement of [YPipe](https://ypipe.com) or this derived KnowledgeModule by the original authors, medical societies, standards bodies, or publishers is implied.
 - **Domain Disclaimer:** USE AT YOUR OWN RISK — NOT MEDICAL ADVICE: Automated neuro-symbolic clinical symbolization provided "AS IS" without warranty of any kind; may contain extraction, formula, or threshold errors. Never use for patient diagnosis or treatment without independent verification against the primary clinical guideline by a qualified, licensed clinician.
-- **Governance & Review Status:** `draft`
+- **Governance & Review Status:** `auto_reviewed`
 - **Automated Extraction Provenance:** YPipe KnowledgeModule Extractor `v2.0.0` — model `qwen4-35b-a3b` (provider: `alibaba-cloud`)
 
 ### Acquisition Sources
