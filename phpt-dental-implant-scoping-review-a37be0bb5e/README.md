@@ -16,7 +16,7 @@ This repository directory contains the machine-verifiable **neuro-symbolic AI** 
 > [!NOTE]
 > **AI-Generated Content Notice:** All KnowledgeModules, symbolic rules, formulas, ontology triples, summaries, and documentation in this repository are **AI-generated** via automated symbolization of published medical studies and clinical guidelines. Always verify outputs against the authoritative primary publication.
 
-**KnowledgeModuleID:** `306834c0-4622-33e0-a124-41f1b341aae5` · **Slug:** `phpt-dental-implant-scoping-review-a37be0bb5e` · **Domain:** `medicine` · **Document Type:** `practice_guideline` · **PMID:** [43195993](https://pubmed.ncbi.nlm.nih.gov/43195993/) · **DOI:** [10.4317/jced.64532](https://doi.org/10.4317/jced.64532) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `draft` · **Extracted:** `2026-12-19T12:24:01.614655090Z` (v2.0.0)
+**KnowledgeModuleID:** `306834c0-4622-33e0-a124-41f1b341aae5` · **Slug:** `phpt-dental-implant-scoping-review-a37be0bb5e` · **Domain:** `medicine` · **Document Type:** `practice_guideline` · **PMID:** [43195993](https://pubmed.ncbi.nlm.nih.gov/43195993/) · **DOI:** [10.4317/jced.64532](https://doi.org/10.4317/jced.64532) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `auto_reviewed` · **Extracted:** `2026-12-19T12:24:01.614655090Z` (v2.0.0)
 
 - **Classification Areas:** `endocrinology/hyperparathyroidism` · `dentistry/implant-dentistry` · `endocrinology/metabolic-bone-disease`
 - **Keywords:** `primary hyperparathyroidism` · `dental implant` · `mandibular bone` · `brown tumor` · `lamina dura` · `parathyroidectomy` · `normocalcemic hyperparathyroidism` · `peri-implantitis` · `cortical thinning` · `bone recovery`
@@ -53,7 +53,8 @@ Attach this module to a YPipe `YAgent` or `SmartPipes` workflow manifest:
 ```yaml
 spec:
   knowledgeModules:
-    - phpt-dental-implant-scoping-review-a37be0bb5e/phpt-dental-implant-scoping-review-a37be0bb5e.knowledgemodule.ypipe
+    - uri: "./phpt-dental-implant-scoping-review-a37be0bb5e/phpt-dental-implant-scoping-review-a37be0bb5e.knowledgemodule.ypipe"
+      version: "latest"
 ```
 
 Download **[YPipe Free (macOS, Windows, Linux)](https://ypipe.com/download)** or connect your AI assistant via the **[YPipe MCP Server](https://ypipe.com/mcp/)** (`https://ypipe.com/mcp` → local `http://127.0.0.1:12000/mcp`).
@@ -395,7 +396,7 @@ A 62-year-old man with confirmed PHPT underwent parathyroidectomy 8 months ago. 
 - **Legal & Provenance Files:** [Module `./LICENSE`](./LICENSE) · [Module `./NOTICE`](./NOTICE) · [Module `./phpt-dental-implant-scoping-review-a37be0bb5e.provenance.ypipe`](./phpt-dental-implant-scoping-review-a37be0bb5e.provenance.ypipe)
 - **No Endorsement:** Attribution is provided solely to credit the original source(s). No endorsement of [YPipe](https://ypipe.com) or this derived KnowledgeModule by the original authors, medical societies, standards bodies, or publishers is implied.
 - **Domain Disclaimer:** USE AT YOUR OWN RISK — NOT MEDICAL ADVICE: Automated neuro-symbolic clinical symbolization provided "AS IS" without warranty of any kind; may contain extraction, formula, or threshold errors. Never use for patient diagnosis or treatment without independent verification against the primary clinical guideline by a qualified, licensed clinician.
-- **Governance & Review Status:** `draft`
+- **Governance & Review Status:** `auto_reviewed`
 - **Automated Extraction Provenance:** YPipe KnowledgeModule Extractor `v2.0.0` — model `qwen4-35b-a3b` (provider: `alibaba-cloud`)
 
 ### Acquisition Sources
