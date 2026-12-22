@@ -16,7 +16,7 @@ This repository directory contains the machine-verifiable **neuro-symbolic AI** 
 > [!NOTE]
 > **AI-Generated Content Notice:** All KnowledgeModules, symbolic rules, formulas, ontology triples, summaries, and documentation in this repository are **AI-generated** via automated symbolization of published medical studies and clinical guidelines. Always verify outputs against the authoritative primary publication.
 
-**KnowledgeModuleID:** `fa802653-f1d9-412d-bc4f-745c28006dd4` · **Slug:** `urinary-stone-formation-recurrence-68a34d0c81` · **Domain:** `medicine` · **Document Type:** `practice_guideline` · **PMID:** [38474319](https://pubmed.ncbi.nlm.nih.gov/38474319/) · **DOI:** [10.3390/ijms25053075](https://doi.org/10.3390/ijms25053075) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `draft` · **Extracted:** `2026-12-12T12:45:27.118510249Z` (v2.0.0)
+**KnowledgeModuleID:** `fa802653-f1d9-412d-bc4f-745c28006dd4` · **Slug:** `urinary-stone-formation-recurrence-68a34d0c81` · **Domain:** `medicine` · **Document Type:** `practice_guideline` · **PMID:** [38474319](https://pubmed.ncbi.nlm.nih.gov/38474319/) · **DOI:** [10.3390/ijms25053075](https://doi.org/10.3390/ijms25053075) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `auto_reviewed` · **Extracted:** `2026-12-12T12:45:27.118510249Z` (v2.0.0)
 
 - **Classification Areas:** `urology/nephrolithiasis` · `nephrology/urolithiasis` · `endocrinology/mineral-metabolism`
 - **Keywords:** `nephrolithiasis` · `kidney stone disease` · `calcium oxalate stones` · `calcium phosphate stones` · `uric acid stones` · `struvite stones` · `cystine stones` · `hypercalciuria` · `hypomagnesuria` · `hyperuricosuria` · `alkaline citrate` · `thiazide diuretics` · `allopurinol` · `Randall's plaque`
@@ -53,7 +53,8 @@ Attach this module to a YPipe `YAgent` or `SmartPipes` workflow manifest:
 ```yaml
 spec:
   knowledgeModules:
-    - urinary-stone-formation-recurrence-68a34d0c81/urinary-stone-formation-recurrence-68a34d0c81.knowledgemodule.ypipe
+    - uri: "./urinary-stone-formation-recurrence-68a34d0c81/urinary-stone-formation-recurrence-68a34d0c81.knowledgemodule.ypipe"
+      version: "latest"
 ```
 
 Download **[YPipe Free (macOS, Windows, Linux)](https://ypipe.com/download)** or connect your AI assistant via the **[YPipe MCP Server](https://ypipe.com/mcp/)** (`https://ypipe.com/mcp` → local `http://127.0.0.1:12000/mcp`).
@@ -326,7 +327,7 @@ A patient with cystine stones and 3 prior symptomatic stone episodes has 24-hour
 - **Legal & Provenance Files:** [Module `./LICENSE`](./LICENSE) · [Module `./NOTICE`](./NOTICE) · [Module `./urinary-stone-formation-recurrence-68a34d0c81.provenance.ypipe`](./urinary-stone-formation-recurrence-68a34d0c81.provenance.ypipe)
 - **No Endorsement:** Attribution is provided solely to credit the original source(s). No endorsement of [YPipe](https://ypipe.com) or this derived KnowledgeModule by the original authors, medical societies, standards bodies, or publishers is implied.
 - **Domain Disclaimer:** USE AT YOUR OWN RISK — NOT MEDICAL ADVICE: Automated neuro-symbolic clinical symbolization provided "AS IS" without warranty of any kind; may contain extraction, formula, or threshold errors. Never use for patient diagnosis or treatment without independent verification against the primary clinical guideline by a qualified, licensed clinician.
-- **Governance & Review Status:** `draft`
+- **Governance & Review Status:** `auto_reviewed`
 - **Automated Extraction Provenance:** YPipe KnowledgeModule Extractor `v2.0.0` — model `internal` (provider: `Test extraction`)
 
 ### Acquisition Sources
