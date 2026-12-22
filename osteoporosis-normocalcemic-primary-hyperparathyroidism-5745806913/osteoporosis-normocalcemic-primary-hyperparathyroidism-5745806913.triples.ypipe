@@ -1,9 +1,8 @@
 # Risk & Liability: Automated neuro-symbolic symbolization provided "AS IS" FOR USE AT YOUR OWN RISK without warranty; may contain symbolization errors or omissions. Not medical, legal, financial, or professional advice — verify against the authoritative primary source with a qualified professional.
 # KnowledgeModuleID: 54cd935f-3631-40aa-b9ba-9b647ec8a98d
-# SPDX-FileCopyrightText: © 2024 by the authors.
+# SPDX-FileCopyrightText: 2024 Ana-Maria Gheorghe, Claudiu Nistor, Aurelian-Emil Ranetti et al.. Osteoporosis and Normocalcemic Primary Hyperparathyroidism (Conservatively or Surgically Managed). Journal of Clinical Medicine (2024). DOI: 10.3390/jcm13216325. License: CC-BY-4.0
 # SPDX-License-Identifier: CC-BY-4.0
 # Source License: CC-BY-4.0
-# Source Copyright: © 2024 by the authors.
 # Source Attribution: Ana-Maria Gheorghe, Claudiu Nistor, Aurelian-Emil Ranetti et al.. Osteoporosis and Normocalcemic Primary Hyperparathyroidism (Conservatively or Surgically Managed). Journal of Clinical Medicine (2024). DOI: 10.3390/jcm13216325. License: CC-BY-4.0
 # Modifications: Adapted and symbolized into structured YPipe KnowledgeModule artifacts from the upstream source (see ./NOTICE).
 # Extraction Model: qwen4-35b-a3b (provider: alibaba-cloud, visionModel: gemini-4-neon-medium, extractor: v2.0.0)
@@ -23,6 +22,7 @@ packSchemaTypes:
 - "MedicalScholarlyArticle"
 - "MedicalStudy"
 prefixes:
+  yp: "https://ypipe.iunera.com/ns/"
   loinc: "https://loinc.org/"
   skos: "http://www.w3.org/2004/02/skos/core#"
   sctid: "http://snomed.info/id/"
@@ -38,7 +38,6 @@ prefixes:
   yago: "http://yago-knowledge.org/resource/"
   dbr: "http://dbpedia.org/resource/"
   rdf: "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
-  yp: "https://ypipe.iunera.com/ns/"
 entities:
 - id: "normocalcemic_phpt_class"
   ontologyKind: "CLASS"
@@ -131,10 +130,12 @@ entities:
   entityClasses:
   - "imaging_metric"
   - "bone_quality"
+  sameAs:
+  - "wd:Q543534"
 - id: "parathyroidectomy_procedure"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "MedicalProcedure"
+  - "SurgicalProcedure"
   - "Class"
   prefLabel: "Parathyroidectomy"
   altLabels:
@@ -146,7 +147,7 @@ entities:
   definition: "Surgical removal of the parathyroid tumor recommended by an endocrinologist,\
     \ leading to improvement in BMD at femoral neck and normalization of bone turnover\
     \ markers in NPHPT patients."
-  uplinksToCore: "schema:MedicalProcedure"
+  uplinksToCore: "schema:SurgicalProcedure"
   evidenceQuote: "Currently, parathyroidectomy is part of the minimal invasive endocrine\
     \ surgery (as seen for thyroid or adrenal glands), and the post-operatory expected\
     \ outcomes are very good."
@@ -156,6 +157,7 @@ entities:
   - "treatment"
   codes:
   - "sctid:53304009"
+  - "mesh:D016105"
   sameAs:
   - "wd:Q7136153"
 - id: "secondary_hyperparathyroidism_class"
@@ -284,9 +286,8 @@ entities:
   canonicalSymbol: "calcium_load_test"
   entityClasses:
   - "research_methodology"
-  cites:
-  - "ref_35"
-  - "ref_13"
+  sameAs:
+  - "wd:Q93691187"
 - id: "calcium_creatinine_ratio_concept"
   ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
@@ -324,7 +325,7 @@ entities:
 - id: "osteoporosis_classification"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "yp:Schenking:DiagnosticClassification"
+  - "MedicalEntity"
   - "Class"
   prefLabel: "WHO Osteoporosis Classification by T-Score"
   altLabels:
@@ -334,7 +335,7 @@ entities:
   definition: "Classification system defining osteoporosis as T-score ≤ −2.5, osteopenia\
     \ as T-score between −1.0 and −2.5, and normal bone density as T-score ≥ −1.0\
     \ at central DXA sites."
-  uplinksToCore: "schema:yp:Schenking:DiagnosticClassification"
+  uplinksToCore: "schema:MedicalEntity"
   evidenceQuote: "Osteoporosis was defined as osteoporotic fracture and/or T-score\
     \ lower than −2.5 SD at central DXA."
   canonicalSymbol: "osteoporosis_classification"
@@ -344,7 +345,7 @@ entities:
 - id: "osteopenia_classification"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "yp:Schenking:DiagnosticClassification"
+  - "MedicalEntity"
   - "Class"
   prefLabel: "Osteopenia / Low Bone Mass Classification"
   altLabels:
@@ -352,7 +353,7 @@ entities:
   broader: "diagnostic_classification"
   definition: "DXA-defined category of T-score between −1.0 and −2.5 SD, representing\
     \ bone density below normal young adult reference but above the osteoporotic threshold."
-  uplinksToCore: "schema:yp:Schenking:DiagnosticClassification"
+  uplinksToCore: "schema:MedicalEntity"
   evidenceQuote: "A lower prevalence of both osteoporosis and osteopenia in subjects\
     \ with NPHPT compared to the hypercalcemic variant (osteoporosis: 42.4% versus\
     \ 50%, osteopenia: 30.3% versus 38.6%, p = 0.008)."
@@ -364,7 +365,7 @@ entities:
   ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
   - "QuantitativeValue"
-  - "ObservationalProcedure"
+  - "MedicalImagingTechnique"
   prefLabel: "Dual-Energy X-Ray Absorptiometry (DXA)"
   altLabels:
   - "DXA"
@@ -427,7 +428,7 @@ entities:
 - id: "selection_bias_surgery_candidates_concept"
   ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
-  - "InformationContentEntity"
+  - "SurgicalProcedure"
   prefLabel: "Selection Bias in Surgery-Candidate NPHPT Cohorts"
   altLabels:
   - "parathyroidectomy indication bias"
@@ -435,7 +436,7 @@ entities:
   definition: "Overestimation of osteoporosis prevalence in NPHPT studies enrolling\
     \ only parathyroidectomy candidates, because osteoporosis is itself a surgical\
     \ indication, creating circular selection toward more advanced disease."
-  uplinksToCore: "schema:InformationContentEntity"
+  uplinksToCore: "schema:SurgicalProcedure"
   evidenceQuote: "In surgery candidates, the prevalence of osteoporosis might be overestimated,\
     \ considering that osteoporosis is one of the parathyroidectomy indications."
   canonicalSymbol: "selection_bias_surgery_candidates_concept"
@@ -499,7 +500,7 @@ entities:
 - id: "hrpqct_methodology"
   ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
-  - "ObservationalProcedure"
+  - "Bone"
   - "Class"
   prefLabel: "High-Resolution Peripheral Quantitative Computed Tomography (HR-pQCT)"
   altLabels:
@@ -509,7 +510,7 @@ entities:
     \ and trabecular bone microarchitecture at radius and tibia; not widely available\
     \ yet but recent data revealed alterations of both trabecular and cortical bone\
     \ in PHPT."
-  uplinksToCore: "schema:ObservationalProcedure"
+  uplinksToCore: "schema:Bone"
   canonicalSymbol: "hrpqct_methodology"
   entityClasses:
   - "imaging_metric"
@@ -675,76 +676,76 @@ entities:
 - id: "calcium_sensing_receptor_polymorphism"
   ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
-  - "PathophysiologyConcept"
+  - "MedicalCause"
   prefLabel: "Calcium Sensing Receptor Polymorphism"
   altLabels:
   - "CaSR polymorphism"
   definition: "Genetic polymorphisms of the calcium sensing receptor hypothesized\
     \ as a possible underlying cause of NPHPT, contributing to altered calcium-PTH\
     \ set point regulation."
-  uplinksToCore: "schema:PathophysiologyConcept"
+  uplinksToCore: "schema:MedicalCause"
   canonicalSymbol: "calcium_sensing_receptor_polymorphism"
   entityClasses:
   - "pathophysiology_concept"
 - id: "pth_assay_discordance_concept"
   ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
-  - "DiagnosticCriteriaConcept"
+  - "DiagnosticProcedure"
   prefLabel: "PTH Assay Discordance Concept"
   altLabels:
   - "intact PTH assay variability"
   definition: "Lack of concordance between different intact parathormone assays that\
     \ might result in inclusion biases for NPHPT diagnosis, representing a diagnostic\
     \ pitfall in confirming the condition."
-  uplinksToCore: "schema:DiagnosticCriteriaConcept"
+  uplinksToCore: "schema:DiagnosticProcedure"
   canonicalSymbol: "pth_assay_discordance_concept"
   entityClasses:
   - "diagnostic_criteria_concept"
 - id: "ph_influence_calcium_determination"
   ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
-  - "PathophysiologyConcept"
+  - "MedicalEntity"
   prefLabel: "pH Influence on Calcium Determination"
   definition: "pH variability affects calcium measurement accuracy, supporting the\
     \ preference for direct ionized calcium determination by analyzer over albumin-adjusted\
     \ total calcium, especially at high PTH levels."
-  uplinksToCore: "schema:PathophysiologyConcept"
+  uplinksToCore: "schema:MedicalEntity"
   canonicalSymbol: "ph_influence_calcium_determination"
   entityClasses:
   - "pathophysiology_concept"
 - id: "intermittent_normocalcemia_hypercalcemia"
   ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
-  - "PathophysiologyConcept"
+  - "Patient"
   prefLabel: "Intermittent Normocalcemia and Hypercalcemia"
   definition: "Potential for intermittent fluctuations between normocalcemic and hypercalcemic\
     \ states in PHPT patients, necessitating multiple assays and a least significant\
     \ change threshold (0.25 mmol/L) to establish meaningful presentation changes."
-  uplinksToCore: "schema:PathophysiologyConcept"
+  uplinksToCore: "schema:Patient"
   canonicalSymbol: "intermittent_normocalcemia_hypercalcemia"
   entityClasses:
   - "pathophysiology_concept"
 - id: "partial_resistance_pth_kidney_bone"
   ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
-  - "PathophysiologyConcept"
+  - "Bone"
   prefLabel: "Partial Resistance to PTH in Kidney and Bones"
   definition: "Hypothesized mechanism for NPHPT involving partial resistance to parathyroid\
     \ hormone effects in target organs (kidney and bones), potentially allowing PTH\
     \ elevation without hypercalcemia."
-  uplinksToCore: "schema:PathophysiologyConcept"
+  uplinksToCore: "schema:Bone"
   canonicalSymbol: "partial_resistance_pth_kidney_bone"
   entityClasses:
   - "pathophysiology_concept"
 - id: "nphpt_early_stage_hypothesis"
   ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
-  - "DiagnosticClassification"
+  - "Patient"
   prefLabel: "NPHPT as Early Stage of PHPT Hypothesis"
   definition: "Initial hypothesis that NPHPT represents an early stage of PHPT that\
     \ later converts to hypercalcemic presentation; however, evidence indicates this\
     \ is not the case for all patients, and NPHPT may be a separate entity."
-  uplinksToCore: "schema:DiagnosticClassification"
+  uplinksToCore: "schema:Patient"
   canonicalSymbol: "nphpt_early_stage_hypothesis"
   entityClasses:
   - "diagnostic_classification"
@@ -763,12 +764,12 @@ entities:
 - id: "schini_age_sex_calcium_reference"
   ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
-  - "DiagnosticCriteriaConcept"
+  - "MedicalStudy"
   prefLabel: "Schini Age- and Sex-Dependent Calcium Reference Ranges"
   definition: "Proposed updated calcium normal ranges based on large cross-sectional\
     \ study (N=502,524): women 55–69y upper limit 2.59 mmol/L, women 40–55y 2.57 mmol/L,\
     \ men 2.55 mmol/L, with least significant change of 0.25 mmol/L."
-  uplinksToCore: "schema:DiagnosticCriteriaConcept"
+  uplinksToCore: "schema:MedicalStudy"
   canonicalSymbol: "schini_age_sex_calcium_reference"
   entityClasses:
   - "diagnostic_criteria_concept"
@@ -1097,7 +1098,7 @@ entities:
 - id: "urolithiasis_nphpt_concept"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "yp:Skos:Concept"
+  - "MedicalEntity"
   prefLabel: "Urolithiasis in NPHPT"
   altLabels:
   - "kidney stones in normocalcemic PHPT"
@@ -1106,7 +1107,7 @@ entities:
   definition: "Formation of kidney stones in patients diagnosed with normocalcemic\
     \ primary hyperparathyroidism, representing one of the classical complications\
     \ of PHPT with a reported prevalence of 14% to 18%."
-  uplinksToCore: "schema:yp:Skos:Concept"
+  uplinksToCore: "schema:MedicalEntity"
   evidenceQuote: "Similar to PHPT, patients with NPHPT develop kidney stones with\
     \ a prevalence of 14% to 18%. The prevalence might however be influenced by the\
     \ selection bias from diagnosing NPHPT following screening in patients with kidney\
@@ -1117,7 +1118,7 @@ entities:
 - id: "cardiovascular_complications_nphpt_expanded"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "yp:Skos:Concept"
+  - "MedicalEntity"
   prefLabel: "Expanded Cardiovascular Complications in NPHPT"
   altLabels:
   - "cardio-metabolic co-morbidities in NPHPT"
@@ -1127,7 +1128,7 @@ entities:
     \ large artery stiffness, coronary calcifications, and atherosclerosis that may\
     \ occur in patients with NPHPT, though cardiovascular risk is not currently part\
     \ of surgical indications for PHPT."
-  uplinksToCore: "schema:yp:Skos:Concept"
+  uplinksToCore: "schema:MedicalEntity"
   evidenceQuote: "Another important topic (which is currently controversial and widely\
     \ discussed) involves secondary hypertension, large artery stiffness, and coronary\
     \ calcifications in PHPT; one patient may present anomalies in the bone and mineral\
@@ -1139,14 +1140,14 @@ entities:
 - id: "metabolic_syndrome_nphpt_concept"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "yp:Skos:Concept"
+  - "MedicalEntity"
   prefLabel: "Metabolic Syndrome in NPHPT"
   altLabels:
   - "metabolic co-morbidity in NPHPT"
   broader: "metabolic_complications_nphpt_concept"
   definition: "Metabolic syndrome observed more frequently in NPHPT patients compared\
     \ to the general population, with a direct causal link remaining debatable."
-  uplinksToCore: "schema:yp:Skos:Concept"
+  uplinksToCore: "schema:MedicalEntity"
   evidenceQuote: "Metabolic syndrome is also a more common finding compared to in\
     \ the general population, but a direct link is debatable."
   canonicalSymbol: "metabolic_syndrome_nphpt_concept"
@@ -1156,13 +1157,13 @@ entities:
 - id: "pth_vasodilation_mechanism"
   ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
-  - "yp:Skos:Concept"
+  - "MedicalEntity"
   prefLabel: "PTH-Mediated Vasodilation Mechanism"
   altLabels:
   - "vasodilatory effect of parathormone"
   definition: "The mechanism by which elevated PTH levels may induce vasodilation,\
     \ contributing to cardiovascular changes in PHPT independent of hypercalcemia."
-  uplinksToCore: "schema:yp:Skos:Concept"
+  uplinksToCore: "schema:MedicalEntity"
   evidenceQuote: "Cardiovascular changes might be caused, not only by hypercalcemia,\
     \ but also by high PTH levels, considering that PTH may induce vasodilation, is\
     \ associated with a positive ionotropic and chronotopic effect, and promotes hypertrophic\
@@ -1173,13 +1174,13 @@ entities:
 - id: "pth_cardiac_hypertrophy_mechanism"
   ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
-  - "yp:Skos:Concept"
+  - "MedicalEntity"
   prefLabel: "PTH-Mediated Cardiac Myocyte Hypertrophy"
   altLabels:
   - "hypertrophic growth promotion by PTH"
   definition: "The mechanism by which elevated PTH levels promote hypertrophic growth\
     \ of cardiac myocytes, contributing to cardiovascular remodeling in PHPT."
-  uplinksToCore: "schema:yp:Skos:Concept"
+  uplinksToCore: "schema:MedicalEntity"
   evidenceQuote: "PTH may induce vasodilation, is associated with a positive ionotropic\
     \ and chronotopic effect, and promotes hypertrophic growth of the cardiac myocytes."
   canonicalSymbol: "pth_cardiac_hypertrophy_mechanism"
@@ -1188,14 +1189,14 @@ entities:
 - id: "cardiovascular_surgical_indication_gap"
   ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
-  - "yp:Skos:Concept"
+  - "MedicalEntity"
   prefLabel: "Evidence Gap for Cardiovascular Surgical Indications in PHPT"
   altLabels:
   - "limited cardiovascular data for surgery eligibility"
   definition: "The current absence of cardiovascular risk as a criterion for parathyroidectomy\
     \ in PHPT guidelines, attributable to limited and conflicting data on cardiovascular\
     \ outcomes following surgery."
-  uplinksToCore: "schema:yp:Skos:Concept"
+  uplinksToCore: "schema:MedicalEntity"
   evidenceQuote: "Due to the limited and conflicting data, cardiovascular risk is\
     \ not part of the surgical indications in PHPT."
   canonicalSymbol: "cardiovascular_surgical_indication_gap"
@@ -1205,13 +1206,13 @@ entities:
 - id: "nphpt_atherosclerosis_risk"
   ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
-  - "yp:Skos:Concept"
+  - "MedicalEntity"
   prefLabel: "Atherosclerosis Risk in NPHPT"
   altLabels:
   - "atherosclerotic potential of normocalcemic PHPT"
   definition: "Evidence suggesting that NPHPT, despite being considered a milder form\
     \ of disease, may lead to atherosclerosis."
-  uplinksToCore: "schema:yp:Skos:Concept"
+  uplinksToCore: "schema:MedicalEntity"
   evidenceQuote: "Even though NPHPT is considered a milder form of disease, there\
     \ is evidence suggesting that NPHPT may also lead to atherosclerosis."
   canonicalSymbol: "nphpt_atherosclerosis_risk"
@@ -1221,14 +1222,14 @@ entities:
 - id: "parathyroidectomy_cardiovascular_benefit_uncertainty"
   ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
-  - "yp:Skos:Concept"
+  - "MedicalEntity"
   prefLabel: "Uncertain Cardiovascular Benefit of Parathyroidectomy"
   altLabels:
   - "unclear pathogenic pathways for post-surgical cardiovascular improvement"
   definition: "The observation that parathyroidectomy may lower cardiovascular morbidity\
     \ and mortality in surgery candidates, but the underlying pathogenic pathways\
     \ remain unclear."
-  uplinksToCore: "schema:yp:Skos:Concept"
+  uplinksToCore: "schema:MedicalEntity"
   evidenceQuote: "Parathyroidectomy may lower cardiovascular morbidity and mortality\
     \ in a group of surgery candidates, but the pathogenic pathways are not yet clear."
   canonicalSymbol: "parathyroidectomy_cardiovascular_benefit_uncertainty"
@@ -1238,13 +1239,13 @@ entities:
 - id: "calcium_screening_diagnostic_gateway"
   ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
-  - "Concept"
+  - "DiagnosticProcedure"
   prefLabel: "Calcium Screening as Diagnostic Gateway for PHPT"
   altLabels:
   - "serum calcium screening"
   definition: "Serum calcium measurement serves as the primary screening tool enabling\
     \ early diagnosis and proper management of PHPT, including its normocalcemic variant."
-  uplinksToCore: "schema:Concept"
+  uplinksToCore: "schema:DiagnosticProcedure"
   evidenceQuote: "Given the wide spectrum of complications associated with PHPT due\
     \ to the influence of high calcium and parathyroid hormone levels on bones and\
     \ kidneys, calcium screening remains the key to an early diagnosis and proper\
@@ -1255,14 +1256,14 @@ entities:
 - id: "nphpt_asymptomatic_but_not_completely_asymptomatic"
   ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
-  - "Concept"
+  - "Patient"
   prefLabel: "NPHPT Asymptomatic Presentation Nuance"
   altLabels:
   - "incomplete asymptomaticity in NPHPT"
   definition: "While 80–90% of PHPT cases are currently asymptomatic, not all patients\
     \ with the normocalcemic variant are completely asymptomatic, necessitating awareness\
     \ and mandatory long-term case management despite normal serum calcium levels."
-  uplinksToCore: "schema:Concept"
+  uplinksToCore: "schema:Patient"
   evidenceQuote: "not all patients with normocalcemic variant are completely asymptomatic\
     \ and awareness is needed under this specific circumstance, particularly with\
     \ respect to the long-term case management that is mandatory despite normal serum\
@@ -1274,14 +1275,14 @@ entities:
 - id: "evolving_phpt_clinical_presentation"
   ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
-  - "Concept"
+  - "DiagnosticProcedure"
   prefLabel: "Evolving Clinical Presentation of PHPT"
   altLabels:
   - "changing PHPT phenotype"
   definition: "With evolving diagnostic methods, PHPT has become a disease with a\
     \ changing clinical presentation that now requires modern evaluation and treatment\
     \ approaches, encompassing both hypercalcemic and normocalcemic phenotypes."
-  uplinksToCore: "schema:Concept"
+  uplinksToCore: "schema:DiagnosticProcedure"
   evidenceQuote: "With the evolving diagnosis methods, primary hyperparathyroidism\
     \ has become a disease with a changing clinical presentation that now requires\
     \ modern evaluation and treatment approaches."
@@ -1291,12 +1292,12 @@ entities:
 - id: "nphpt_early_stage_vs_separate_entity_unresolved"
   ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
-  - "Concept"
+  - "MedicalEntity"
   prefLabel: "Unresolved Nature of NPHPT as Early Stage or Separate Entity"
   definition: "It remains unclear whether normocalcemic primary hyperparathyroidism\
     \ represents an early form of PHPT that may progress to hypercalcemia or constitutes\
     \ a distinct disease entity altogether."
-  uplinksToCore: "schema:Concept"
+  uplinksToCore: "schema:MedicalEntity"
   evidenceQuote: "While it is still unclear whether this disease is an early form\
     \ of primary hyperparathyroidism or a separate entity altogether"
   canonicalSymbol: "nphpt_early_stage_vs_separate_entity_unresolved"
@@ -1306,12 +1307,12 @@ entities:
 - id: "prospective_study_consensus_need_nphpt"
   ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
-  - "Concept"
+  - "MedicalStudy"
   prefLabel: "Prospective Study Consensus Need for NPHPT Management"
   definition: "More extensive prospective studies are crucial to understand the natural\
     \ course of NPHPT, reach consensus regarding parathyroidectomy indications and\
     \ surgery candidate selection, and ensure proper personalized management."
-  uplinksToCore: "schema:Concept"
+  uplinksToCore: "schema:MedicalStudy"
   evidenceQuote: "More extensive prospective studies are crucial to understand the\
     \ natural course of this disease, to reach a consensus regarding parathyroidectomy\
     \ indications and surgery candidates' selection, and to ensure proper personalized\

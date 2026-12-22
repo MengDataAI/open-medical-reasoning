@@ -1,9 +1,8 @@
 # Risk & Liability: Automated neuro-symbolic symbolization provided "AS IS" FOR USE AT YOUR OWN RISK without warranty; may contain symbolization errors or omissions. Not medical, legal, financial, or professional advice — verify against the authoritative primary source with a qualified professional.
 # KnowledgeModuleID: 54cd935f-3631-40aa-b9ba-9b647ec8a98d
-# SPDX-FileCopyrightText: © 2024 by the authors.
+# SPDX-FileCopyrightText: 2024 Ana-Maria Gheorghe, Claudiu Nistor, Aurelian-Emil Ranetti et al.. Osteoporosis and Normocalcemic Primary Hyperparathyroidism (Conservatively or Surgically Managed). Journal of Clinical Medicine (2024). DOI: 10.3390/jcm13216325. License: CC-BY-4.0
 # SPDX-License-Identifier: CC-BY-4.0
 # Source License: CC-BY-4.0
-# Source Copyright: © 2024 by the authors.
 # Source Attribution: Ana-Maria Gheorghe, Claudiu Nistor, Aurelian-Emil Ranetti et al.. Osteoporosis and Normocalcemic Primary Hyperparathyroidism (Conservatively or Surgically Managed). Journal of Clinical Medicine (2024). DOI: 10.3390/jcm13216325. License: CC-BY-4.0
 # Modifications: Adapted and symbolized into structured YPipe KnowledgeModule artifacts from the upstream source (see ./NOTICE).
 # Extraction Model: qwen4-35b-a3b (provider: alibaba-cloud, visionModel: gemini-4-neon-medium, extractor: v2.0.0)
@@ -289,8 +288,7 @@ spec:
     - name: "Florina Ligia Popa"
     - name: "Mara Carsote"
     license: "CC-BY-4.0"
-    attribution: "Ana-Maria Gheorghe, Claudiu Nistor, Aurelian-Emil Ranetti et al..\
-      \ Osteoporosis and Normocalcemic Primary Hyperparathyroidism (Conservatively\
+    attribution: "Osteoporosis and Normocalcemic Primary Hyperparathyroidism (Conservatively\
       \ or Surgically Managed). Journal of Clinical Medicine (2024). DOI: 10.3390/jcm13216325.\
       \ License: CC-BY-4.0"
     location:
@@ -329,13 +327,32 @@ spec:
       countryCode: "RO"
     pmcid: "PMC11545940"
     openAlexWorkId: "W4403690810"
-    canonicalStudyKey: "doi:10.3390/jcm13216325"
+    canonicalStudyKey: "text:osteoporosis and normocalcemic primary hyperparathyroidism\
+      \ conservatively or surgically managed abstract asymptomatic primary hyperparathyroidism\
+      \ phpt involves 80 90 of the parathyroid tumor associated cases of phpt in the\
+      \ modern medical era while normocalcemic phpt nphpt has a prevalence of 0 1\
+      \ 11 we aimed to analyze the bone status and mineral metabolism in nphpt amid\
+      \ conservative or surgical management in this narrative review we searched pubmed\
+      \ between january 2020 and july 2024 via different keywords fourteen studies\
+      \ from the final analysis 388 patients with nphpt 1188 with phpt and 803 controls\
+      \ showed that mean serum calcium levels varied between 2 57 and 2 26 mmol l\
+      \ in nphpt ten studies identified a similar 24 h urinary calcium in nphpt versus\
+      \ hypercalcemic phpt hphpt except for one study a mandatory vitamin d analysis\
+      \ was performed but the 25 hydroxyvitamin d cut offs varied osteoporosis n 6\
+      \ studies n 172 with nphpt was confirmed in 41 7 100 of nphpt subjects in surgery\
+      \ candidates this rate might be overestimated a dxa analysis was performed in\
+      \ eight studies 235 subjects with nphpt and 455 patients with hphpt two studies\
+      \ identified a lower bmd in hphpt nphpt but the results were not homogenous\
+      \ a single"
     identifiers:
       doi: "10.3390/jcm13216325"
       pmid: "39518465"
       pmcid: "PMC11545940"
       openAlexWorkId: "W4403690810"
       url: "https://pubmed.ncbi.nlm.nih.gov/39518465"
+    publicationTypes:
+    - "Review"
+    - "Journal Article"
   sub_intents:
   - name: "diagnose_normocalcemic_phpt"
     description: "Evaluates whether a patient meets biochemical criteria for normocalcemic\
@@ -525,6 +542,13 @@ spec:
         elevated:
         - 65.0
         - 1000.0
+      enum:
+        low:
+          description: "low"
+        normal:
+          description: "normal"
+        elevated:
+          description: "elevated"
     measured_total_calcium:
       type: "number"
       unit: "mmol/L"
@@ -553,6 +577,13 @@ spec:
         elevated:
         - 2.6
         - 4.0
+      enum:
+        low:
+          description: "low"
+        normal:
+          description: "normal"
+        elevated:
+          description: "elevated"
     albumin_adjusted_calcium:
       type: "number"
       unit: "mmol/L"
@@ -583,6 +614,13 @@ spec:
         elevated:
         - 2.6
         - 4.0
+      enum:
+        low:
+          description: "low"
+        normal:
+          description: "normal"
+        elevated:
+          description: "elevated"
     ionized_calcium:
       type: "number"
       unit: "mmol/L"
@@ -612,6 +650,13 @@ spec:
         elevated:
         - 1.32
         - 2.0
+      enum:
+        low:
+          description: "low"
+        normal:
+          description: "normal"
+        elevated:
+          description: "elevated"
     serum_phosphorus:
       type: "number"
       unit: "mmol/L"
@@ -661,6 +706,15 @@ spec:
         sufficient:
         - 30.0
         - 150.0
+      enum:
+        deficient_low_threshold:
+          description: "deficient low threshold"
+        insufficient_mid_threshold:
+          description: "insufficient mid threshold"
+        insufficient_high_threshold:
+          description: "insufficient high threshold"
+        sufficient:
+          description: "sufficient"
     egfr:
       type: "number"
       unit: "mL/min/1.73m2"
@@ -684,6 +738,11 @@ spec:
         normal:
         - 60.0
         - 200.0
+      enum:
+        impaired:
+          description: "impaired"
+        normal:
+          description: "normal"
     albumin_level:
       type: "number"
       unit: "g/dL"
@@ -706,6 +765,13 @@ spec:
         normal:
         - 4.0
         - 5.5
+      enum:
+        low:
+          description: "low"
+        borderline:
+          description: "borderline"
+        normal:
+          description: "normal"
     lumbar_t_score:
       type: "number"
       unit: "SD"
@@ -733,6 +799,13 @@ spec:
         normal:
         - -1.0
         - 10.0
+      enum:
+        osteoporosis:
+          description: "osteoporosis"
+        osteopenia:
+          description: "osteopenia"
+        normal:
+          description: "normal"
     femoral_neck_t_score:
       type: "number"
       unit: "SD"
@@ -758,6 +831,13 @@ spec:
         normal:
         - -1.0
         - 10.0
+      enum:
+        osteoporosis:
+          description: "osteoporosis"
+        osteopenia:
+          description: "osteopenia"
+        normal:
+          description: "normal"
     distal_radius_t_score:
       type: "number"
       unit: "SD"
@@ -785,6 +865,13 @@ spec:
         normal:
         - -1.0
         - 10.0
+      enum:
+        osteoporosis:
+          description: "osteoporosis"
+        osteopenia:
+          description: "osteopenia"
+        normal:
+          description: "normal"
     lowest_bmd_t_score:
       type: "number"
       unit: "SD"
@@ -811,6 +898,13 @@ spec:
         normal:
         - -1.0
         - 10.0
+      enum:
+        osteoporosis:
+          description: "osteoporosis"
+        osteopenia:
+          description: "osteopenia"
+        normal:
+          description: "normal"
     tbs_value:
       type: "number"
       description: "Trabecular Bone Score derived from lumbar spine DXA, reflecting\
@@ -831,6 +925,11 @@ spec:
         normal:
         - 1.2
         - 3.0
+      enum:
+        compromised:
+          description: "compromised"
+        normal:
+          description: "normal"
     bsi_lumbar:
       type: "number"
       description: "Bone Strain Index at the lumbar spine calculated from DXA scans,\
@@ -853,6 +952,11 @@ spec:
         elevated_fracture_risk:
         - 2.2
         - 10.0
+      enum:
+        normal:
+          description: "normal"
+        elevated_fracture_risk:
+          description: "elevated fracture risk"
     bsi_femoral_neck:
       type: "number"
       description: "Bone Strain Index at the femoral neck calculated from DXA scans,\
@@ -996,6 +1100,15 @@ spec:
         elderly:
         - 70.0
         - 120.0
+      enum:
+        adult_young:
+          description: "adult young"
+        adult_mid:
+          description: "adult mid"
+        adult_older:
+          description: "adult older"
+        elderly:
+          description: "elderly"
     sex:
       type: "string"
       description: "Patient biological sex relevant to age-dependent calcium reference\
@@ -1178,7 +1291,7 @@ spec:
         \ in the source studies, introducing potential selection bias toward more\
         \ advanced disease."
       grounding:
-        schemaOrg: "https://schema.org/MedicalProcedure"
+        schemaOrg: "https://schema.org/SurgicalProcedure"
       synonyms:
       - "surgical candidate"
       - "operable patient"
@@ -1204,6 +1317,11 @@ spec:
         at_or_above_threshold:
         - 0.25
         - 10.0
+      enum:
+        below_threshold:
+          description: "below threshold"
+        at_or_above_threshold:
+          description: "at or above threshold"
   outputs:
     diagnostic_verdict:
       type: "string"
@@ -2155,7 +2273,7 @@ spec:
     studyHash: "df4f3a9958"
     knowledgeModuleId: "72a1572e-cf58-3419-b738-1b3b5f7c4286"
   extractedAt: "2026-12-17T03:50:37.495970401Z"
-  updatedAt: "2026-12-17T03:58:23.335939342Z"
+  updatedAt: "2026-12-22T12:27:12.339794419Z"
   extractorVersion: "2.0.0"
   extractionProvider: "alibaba-cloud"
   extractionModel: "qwen4-35b-a3b"
@@ -2176,4 +2294,4 @@ runtime:
   downloadUrl: "https://ypipe.com/download"
   mcpUrl: "https://ypipe.com/mcp"
   localMcpUrl: "http://127.0.0.1:12000/mcp"
-  launchUrl: "https://ypipe.com/reasoning/?knowledgemodule=https://github.com/neurosymbolic-ai/open-medical-reasoning/blob/main/osteoporosis-normocalcemic-primary-hyperparathyroidism-5745806913/osteoporosis-normocalcemic-primary-hyperparathyroidism-5745806913.knowledgemodule.ypipe"
+  launchUrl: "https://ypipe.com/reasoning/?knowledgemodule=https://github.com/schmichri/test-knowledgemodules-v5/blob/main/osteoporosis-normocalcemic-primary-hyperparathyroidism-5745806913/osteoporosis-normocalcemic-primary-hyperparathyroidism-5745806913.knowledgemodule.ypipe"
