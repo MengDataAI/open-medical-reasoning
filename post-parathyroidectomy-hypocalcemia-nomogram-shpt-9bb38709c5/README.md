@@ -16,7 +16,7 @@ This repository directory contains the machine-verifiable **neuro-symbolic AI** 
 > [!NOTE]
 > **AI-Generated Content Notice:** All KnowledgeModules, symbolic rules, formulas, ontology triples, summaries, and documentation in this repository are **AI-generated** via automated symbolization of published medical studies and clinical guidelines. Always verify outputs against the authoritative primary publication.
 
-**KnowledgeModuleID:** `5d7ec6a0-1f7b-35a6-a1d5-19e480d3c029` · **Slug:** `post-parathyroidectomy-hypocalcemia-nomogram-shpt-9bb38709c5` · **Domain:** `medical:endocrinology` · **Document Type:** `research_article` · **PMID:** [41762092](https://pubmed.ncbi.nlm.nih.gov/41762092/) · **DOI:** [10.31083/BJHM50726](https://doi.org/10.31083/BJHM50726) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `draft` · **Extracted:** `2026-12-21T07:04:47.832608891Z` (v2.0.0)
+**KnowledgeModuleID:** `5d7ec6a0-1f7b-35a6-a1d5-19e480d3c029` · **Slug:** `post-parathyroidectomy-hypocalcemia-nomogram-shpt-9bb38709c5` · **Domain:** `medical:endocrinology` · **Document Type:** `research_article` · **PMID:** [41762092](https://pubmed.ncbi.nlm.nih.gov/41762092/) · **DOI:** [10.31083/BJHM50726](https://doi.org/10.31083/BJHM50726) · **License:** `CC-BY-4.0` · **Status:** `active` · **Review:** `auto_reviewed` · **Extracted:** `2026-12-21T07:04:47.832608891Z` (v2.0.0)
 
 - **Classification Areas:** `endocrinology/hyperparathyroidism` · `endocrinology/mineral-metabolism` · `surgery/thyroid-parathyroid`
 - **Keywords:** `secondary hyperparathyroidism` · `parathyroidectomy` · `hypocalcemia` · `nomogram` · `serum calcium` · `PTH` · `CTX` · `alkaline phosphatase` · `hungry bone syndrome` · `risk stratification` · `total parathyroidectomy` · `autotransplantation`
@@ -53,7 +53,8 @@ Attach this module to a YPipe `YAgent` or `SmartPipes` workflow manifest:
 ```yaml
 spec:
   knowledgeModules:
-    - post-parathyroidectomy-hypocalcemia-nomogram-shpt-9bb38709c5/post-parathyroidectomy-hypocalcemia-nomogram-shpt-9bb38709c5.knowledgemodule.ypipe
+    - uri: "./post-parathyroidectomy-hypocalcemia-nomogram-shpt-9bb38709c5/post-parathyroidectomy-hypocalcemia-nomogram-shpt-9bb38709c5.knowledgemodule.ypipe"
+      version: "latest"
 ```
 
 Download **[YPipe Free (macOS, Windows, Linux)](https://ypipe.com/download)** or connect your AI assistant via the **[YPipe MCP Server](https://ypipe.com/mcp/)** (`https://ypipe.com/mcp` → local `http://127.0.0.1:12000/mcp`).
@@ -672,7 +673,7 @@ A 52-year-old male hemodialysis patient with secondary hyperparathyroidism on di
 - **Legal & Provenance Files:** [Module `./LICENSE`](./LICENSE) · [Module `./NOTICE`](./NOTICE) · [Module `./post-parathyroidectomy-hypocalcemia-nomogram-shpt-9bb38709c5.provenance.ypipe`](./post-parathyroidectomy-hypocalcemia-nomogram-shpt-9bb38709c5.provenance.ypipe)
 - **No Endorsement:** Attribution is provided solely to credit the original source(s). No endorsement of [YPipe](https://ypipe.com) or this derived KnowledgeModule by the original authors, medical societies, standards bodies, or publishers is implied.
 - **Domain Disclaimer:** USE AT YOUR OWN RISK — NOT MEDICAL ADVICE: Automated neuro-symbolic clinical symbolization provided "AS IS" without warranty of any kind; may contain extraction, formula, or threshold errors. Never use for patient diagnosis or treatment without independent verification against the primary clinical guideline by a qualified, licensed clinician.
-- **Governance & Review Status:** `draft`
+- **Governance & Review Status:** `auto_reviewed`
 - **Automated Extraction Provenance:** YPipe KnowledgeModule Extractor `v2.0.0` — model `qwen4-35b-a3b` (provider: `alibaba-cloud`)
 
 ### Acquisition Sources
