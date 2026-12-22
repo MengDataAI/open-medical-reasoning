@@ -1,8 +1,8 @@
-<!-- Risk & Liability: Automated neuro-symbolic symbolization provided "AS IS" FOR USE AT YOUR OWN RISK without warranty; not medical, legal, financial, or professional advice. | KnowledgeModuleID: 63a2a741-1cce-41c3-8f47-4b2844714438 | SPDX-FileCopyrightText: 2023 James R Kang, Jacob Burlew, Andrew Paulus et al.. Recurrent Primary Hyperparathyroidism in Hyperparathyroid Jaw Tumor Syndrome: A Case Report. Cureus (2023). DOI: 10.7759/cureus.42732. License: CC-BY-3.0 | SPDX-License-Identifier: CC-BY-4.0 | Source Attribution: James R Kang, Jacob Burlew, Andrew Paulus et al.. Recurrent Primary Hyperparathyroidism in Hyperparathyroid Jaw Tumor Syndrome: A Case Report. Cureus (2023). DOI: 10.7759/cureus.42732. License: CC-BY-3.0 | License Details: Module: ./LICENSE, ./NOTICE, ./hpt-jt-cdc73-recurrent-phpt-1012654130.provenance.ypipe -->
+<!-- Risk & Liability: Automated neuro-symbolic symbolization provided "AS IS" FOR USE AT YOUR OWN RISK without warranty; not medical, legal, financial, or professional advice. | KnowledgeModuleID: 63a2a741-1cce-41c3-8f47-4b2844714438 | SPDX-FileCopyrightText: 2023 Recurrent Primary Hyperparathyroidism in Hyperparathyroid Jaw Tumor Syndrome: A Case Report. Cureus (2023). DOI: 10.7759/cureus.42732. License: CC-BY-3.0 | SPDX-License-Identifier: CC-BY-4.0 | Source Attribution: Recurrent Primary Hyperparathyroidism in Hyperparathyroid Jaw Tumor Syndrome: A Case Report. Cureus (2023). DOI: 10.7759/cureus.42732. License: CC-BY-3.0 | License Details: Module: ./LICENSE, ./NOTICE, ./hpt-jt-cdc73-recurrent-phpt-1012654130.provenance.ypipe -->
 
 # Recurrent Primary Hyperparathyroidism in Hyperparathyroid Jaw Tumor Syndrome: A Case Report — Neuro-Symbolic AI KnowledgeModule for YPipe
 
-[![Run Recurrent Primary Hyperparathyroidism in Hyperparathyroid Jaw Tumor Syndrome: A Case Report locally in YPipe](https://img.shields.io/badge/Run_Locally_in_YPipe-Launch_YAgent-0F62FE?style=for-the-badge&logo=rocket&logoColor=white)](https://ypipe.com/reasoning/?knowledgemodule=https://github.com/neurosymbolic-ai/open-medical-reasoning/blob/main/hpt-jt-cdc73-recurrent-phpt-1012654130/hpt-jt-cdc73-recurrent-phpt-1012654130.knowledgemodule.ypipe) [![Recurrent Primary Hyperparathyroidism in Hyperparathyroid Jaw Tumor Syndrome: A Case Report — Study Detail Page on ypipe.com](https://img.shields.io/badge/Study_Detail_Page-ypipe.com%2Freasoning-1F2937?style=for-the-badge&logo=bookstack&logoColor=white)](https://ypipe.com/reasoning/open-medical-reasoning/hpt-jt-cdc73-recurrent-phpt-1012654130/) [![Download YPipe Free for macOS, Windows, and Linux](https://img.shields.io/badge/Download_YPipe-macOS_%C2%B7_Win_%C2%B7_Linux-C7123A?style=for-the-badge&logo=download&logoColor=white)](https://ypipe.com/download)
+[![Run Recurrent Primary Hyperparathyroidism in Hyperparathyroid Jaw Tumor Syndrome: A Case Report locally in YPipe](https://img.shields.io/badge/Run_Locally_in_YPipe-Launch_YAgent-0F62FE?style=for-the-badge&logo=rocket&logoColor=white)](https://ypipe.com/reasoning/?knowledgemodule=https://github.com/schmichri/test-knowledgemodules-v5/blob/main/hpt-jt-cdc73-recurrent-phpt-1012654130/hpt-jt-cdc73-recurrent-phpt-1012654130.knowledgemodule.ypipe) [![Recurrent Primary Hyperparathyroidism in Hyperparathyroid Jaw Tumor Syndrome: A Case Report — Study Detail Page on ypipe.com](https://img.shields.io/badge/Study_Detail_Page-ypipe.com%2Freasoning-1F2937?style=for-the-badge&logo=bookstack&logoColor=white)](https://ypipe.com/reasoning/test-knowledgemodules-v5/hpt-jt-cdc73-recurrent-phpt-1012654130/) [![Download YPipe Free for macOS, Windows, and Linux](https://img.shields.io/badge/Download_YPipe-macOS_%C2%B7_Win_%C2%B7_Linux-C7123A?style=for-the-badge&logo=download&logoColor=white)](https://ypipe.com/download)
 
 This repository directory contains the machine-verifiable **neuro-symbolic AI** symbolization of **Recurrent Primary Hyperparathyroidism in Hyperparathyroid Jaw Tumor Syndrome: A Case Report** (_Cureus_, 2023, PMID: [37654924](https://pubmed.ncbi.nlm.nih.gov/37654924/), DOI: [10.7759/cureus.42732](https://doi.org/10.7759/cureus.42732)), packaged as an executable KnowledgeModule for **[YPipe](https://ypipe.com)** — **The Sovereign AI Platform**. Built for the **neuro-symbolic YPipe Manifold Engine**, this module combines local and on-premise **800M–32B** language models with deterministic symbolic rules, half-open parameter ranges, algebraic formulas, and RDF/SKOS ontology triples so domain thresholds execute with zero arithmetic or threshold hallucination.
 
@@ -27,16 +27,16 @@ Case report of a 60-year-old male diagnosed with HPT-JT via CDC73 mutation testi
 
 ## Run & Reproduce Locally
 
-This neuro-symbolic AI study and its underlying knowledge module are indexed on the **[YPipe Reasoning Hub](https://ypipe.com/reasoning/open-medical-reasoning/hpt-jt-cdc73-recurrent-phpt-1012654130/)**.
+This neuro-symbolic AI study and its underlying knowledge module are indexed on the **[YPipe Reasoning Hub](https://ypipe.com/reasoning/test-knowledgemodules-v5/hpt-jt-cdc73-recurrent-phpt-1012654130/)**.
 
-- **Study Detail Page & Reasoning Trace:** Browse **[Recurrent Primary Hyperparathyroidism in Hyperparathyroid Jaw Tumor Syndrome: A Case Report on ypipe.com/reasoning](https://ypipe.com/reasoning/open-medical-reasoning/hpt-jt-cdc73-recurrent-phpt-1012654130/)** to inspect the hosted study overview, neuro-symbolic reasoning trace, and benchmark reproducibility notes.
-- **Direct Launch & Local Execution:** **[Run Recurrent Primary Hyperparathyroidism in Hyperparathyroid Jaw Tumor Syndrome: A Case Report locally in YPipe / YAgent](https://ypipe.com/reasoning/?knowledgemodule=https://github.com/neurosymbolic-ai/open-medical-reasoning/blob/main/hpt-jt-cdc73-recurrent-phpt-1012654130/hpt-jt-cdc73-recurrent-phpt-1012654130.knowledgemodule.ypipe)** to pre-load and execute this module directly in the local YPipe desktop runtime (`llama.cpp` + deterministic symbolic verification) without sending data to external cloud APIs.
+- **Study Detail Page & Reasoning Trace:** Browse **[Recurrent Primary Hyperparathyroidism in Hyperparathyroid Jaw Tumor Syndrome: A Case Report on ypipe.com/reasoning](https://ypipe.com/reasoning/test-knowledgemodules-v5/hpt-jt-cdc73-recurrent-phpt-1012654130/)** to inspect the hosted study overview, neuro-symbolic reasoning trace, and benchmark reproducibility notes.
+- **Direct Launch & Local Execution:** **[Run Recurrent Primary Hyperparathyroidism in Hyperparathyroid Jaw Tumor Syndrome: A Case Report locally in YPipe / YAgent](https://ypipe.com/reasoning/?knowledgemodule=https://github.com/schmichri/test-knowledgemodules-v5/blob/main/hpt-jt-cdc73-recurrent-phpt-1012654130/hpt-jt-cdc73-recurrent-phpt-1012654130.knowledgemodule.ypipe)** to pre-load and execute this module directly in the local YPipe desktop runtime (`llama.cpp` + deterministic symbolic verification) without sending data to external cloud APIs.
 - **Download YPipe (Free Community Edition):** Install **[YPipe for macOS, Windows, or Linux](https://ypipe.com/download)** to evaluate inputs 100% locally.
 - **Connect Claude, ChatGPT, Cursor & AI Agents (MCP):** Inspect `knowledgemodule: "hpt-jt-cdc73-recurrent-phpt-1012654130"` via **[YPipe MCP Server (`https://ypipe.com/mcp`)](https://ypipe.com/mcp/)** (`ypipe_inspect_module`), and upgrade your `"ypipe"` MCP URL in-place to `http://127.0.0.1:12000/mcp` once YPipe is running locally for full deterministic `ypipe_evaluate` execution.
 
 ### Verification Summary
 
-- **Verification Gate:** **VERIFIED** (`28/28` simulation tests passed · `887` ontology triples · `40` symbolic rules)
+- **Verification Gate:** **VERIFIED** (`28/28` simulation tests passed · `890` ontology triples · `40` symbolic rules)
 
 ## Neuro-Symbolic AI Execution in YPipe
 
@@ -110,16 +110,16 @@ Evaluate patient with serum calcium 18.1 mg/dL, gfr 70 mL/min, bmd t score 4.5.
 
 | Parameter | Type & Unit | Ranges / Enum / Formula | Description |
 | --- | --- | --- | --- |
-| `pth_level` | number (pg/mL) | `low`: [0.0, 7.5), `normal`: [7.5, 53.5), `elevated`: [53.5, 1000.0) | Serum intact parathyroid hormone concentration measured by immunoassay. |
-| `serum_calcium` | number (mg/dL) | `low`: [0.0, 8.4), `normal`: [8.4, 10.2), `elevated`: [10.2, 14.0), `surgical_threshold`: [11.2, 25.0) | Total serum calcium concentration measured in mg/dL. |
-| `gfr` | number (mL/min) | `impaired`: [0.0, 60.0), `normal`: [60.0, 200.0) | Estimated glomerular filtration rate reflecting renal function. |
-| `serum_vitamin_d` | number (ng/mL) | `deficient`: [0.0, 30.0), `sufficient`: [30.0, 100.0), `toxic`: [100.0, 200.0) | Serum 25-hydroxyvitamin D concentration. |
-| `urine_calcium_24hr` | number (mg/24 hr) | `low`: [0.0, 100.0), `normal`: [100.0, 300.0), `elevated`: [300.0, 1000.0) | 24-hour urinary calcium excretion measured in milligrams per 24 hours. |
-| `age_at_diagnosis` | number (years) | `genetic_screening_indication`: [0.0, 30.0), `intermediate`: [30.0, 50.0), `surgical_criterion_age`: [50.0, 120.0) | Patient age at time of hyperparathyroidism diagnosis. |
+| `pth_level` | number (pg/mL) | `low`: [0.0, 7.5), `normal`: [7.5, 53.5), `elevated`: [53.5, 1000.0); Enum: `low`, `normal`, `elevated` | Serum intact parathyroid hormone concentration measured by immunoassay. |
+| `serum_calcium` | number (mg/dL) | `low`: [0.0, 8.4), `normal`: [8.4, 10.2), `elevated`: [10.2, 14.0), `surgical_threshold`: [11.2, 25.0); Enum: `low`, `normal`, `elevated`, `surgical_threshold` | Total serum calcium concentration measured in mg/dL. |
+| `gfr` | number (mL/min) | `impaired`: [0.0, 60.0), `normal`: [60.0, 200.0); Enum: `impaired`, `normal` | Estimated glomerular filtration rate reflecting renal function. |
+| `serum_vitamin_d` | number (ng/mL) | `deficient`: [0.0, 30.0), `sufficient`: [30.0, 100.0), `toxic`: [100.0, 200.0); Enum: `deficient`, `sufficient`, `toxic` | Serum 25-hydroxyvitamin D concentration. |
+| `urine_calcium_24hr` | number (mg/24 hr) | `low`: [0.0, 100.0), `normal`: [100.0, 300.0), `elevated`: [300.0, 1000.0); Enum: `low`, `normal`, `elevated` | 24-hour urinary calcium excretion measured in milligrams per 24 hours. |
+| `age_at_diagnosis` | number (years) | `genetic_screening_indication`: [0.0, 30.0), `intermediate`: [30.0, 50.0), `surgical_criterion_age`: [50.0, 120.0); Enum: `genetic_screening_indication`, `intermediate`, `surgical_criterion_age` | Patient age at time of hyperparathyroidism diagnosis. |
 | `family_history_phpt` | boolean | — | Presence of primary hyperparathyroidism in first-degree relatives. |
 | `pathology_findings` | string | Enum: `typical_adenoma`, `atypical_adenoma`, `parathyroid_carcinoma`, `hypercellular_tissue`, `not_available` | Histopathologic classification of resected parathyroid tissue. |
 | `multiglandular_disease` | boolean | — | Involvement of more than one parathyroid gland confirmed by imaging or pathology. |
-| `bmd_t_score` | number | `osteoporosis`: [-10.0, -2.5), `osteopenia`: [-2.5, -1.0), `normal`: [-1.0, 10.0) | Lowest bone mineral density T-score from DEXA scan across measured sites. |
+| `bmd_t_score` | number | `osteoporosis`: [-10.0, -2.5), `osteopenia`: [-2.5, -1.0), `normal`: [-1.0, 10.0); Enum: `osteoporosis`, `osteopenia`, `normal` | Lowest bone mineral density T-score from DEXA scan across measured sites. |
 | `nephrolithiasis` | boolean | — | History of kidney stones confirmed by imaging or clinical diagnosis. |
 | `nephrocalcinosis` | boolean | — | Calcium deposition in renal parenchyma identified on imaging. |
 | `vertebral_fracture` | boolean | — | Presence of vertebral compression fracture on imaging. |
@@ -302,11 +302,11 @@ Evaluate patient with serum calcium 18.1 mg/dL, gfr 70 mL/min, bmd t score 4.5.
 
 ## Attribution, License & Acquisition Sources
 
-- **Required Source Attribution:** James R Kang, Jacob Burlew, Andrew Paulus et al.. Recurrent Primary Hyperparathyroidism in Hyperparathyroid Jaw Tumor Syndrome: A Case Report. Cureus (2023). DOI: 10.7759/cureus.42732. License: CC-BY-3.0
+- **Required Source Attribution:** Recurrent Primary Hyperparathyroidism in Hyperparathyroid Jaw Tumor Syndrome: A Case Report. Cureus (2023). DOI: 10.7759/cureus.42732. License: CC-BY-3.0
 - **Source Institutions:** [Wright State University](https://ror.org/04qk6pt94) (Dayton, Ohio, United States) · [Wright-Patterson Air Force Base](https://ror.org/0097e1k27) (Wright-Patterson AFB, Ohio, United States)
 - **Study Location:** Dayton, Ohio, United States
 - **Origin Study Language:** `en`
-- **Module Output License (`SPDX-License-Identifier`):** `CC-BY-4.0` (Upstream source license: `CC-BY-3.0`) — [License Terms](https://creativecommons.org/licenses/by/3.0/)
+- **Module Output License (`SPDX-License-Identifier`):** `CC-BY-4.0` (Upstream source license: `CC-BY-3.0`)
 - **Legal & Provenance Files:** [Module `./LICENSE`](./LICENSE) · [Module `./NOTICE`](./NOTICE) · [Module `./hpt-jt-cdc73-recurrent-phpt-1012654130.provenance.ypipe`](./hpt-jt-cdc73-recurrent-phpt-1012654130.provenance.ypipe)
 - **No Endorsement:** Attribution is provided solely to credit the original source(s). No endorsement of [YPipe](https://ypipe.com) or this derived KnowledgeModule by the original authors, medical societies, standards bodies, or publishers is implied.
 - **Domain Disclaimer:** USE AT YOUR OWN RISK — NOT MEDICAL ADVICE: Automated neuro-symbolic clinical symbolization provided "AS IS" without warranty of any kind; may contain extraction, formula, or threshold errors. Never use for patient diagnosis or treatment without independent verification against the primary clinical guideline by a qualified, licensed clinician.

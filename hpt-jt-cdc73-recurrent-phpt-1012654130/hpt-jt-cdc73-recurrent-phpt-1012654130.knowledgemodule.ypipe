@@ -1,9 +1,8 @@
 # Risk & Liability: Automated neuro-symbolic symbolization provided "AS IS" FOR USE AT YOUR OWN RISK without warranty; may contain symbolization errors or omissions. Not medical, legal, financial, or professional advice — verify against the authoritative primary source with a qualified professional.
 # KnowledgeModuleID: 63a2a741-1cce-41c3-8f47-4b2844714438
-# SPDX-FileCopyrightText: Copyright © 2023, Kang et al.
+# SPDX-FileCopyrightText: 2023 James R Kang, Jacob Burlew, Andrew Paulus et al.. Recurrent Primary Hyperparathyroidism in Hyperparathyroid Jaw Tumor Syndrome: A Case Report. Cureus (2023). DOI: 10.7759/cureus.42732. License: CC-BY-3.0
 # SPDX-License-Identifier: CC-BY-4.0
 # Source License: CC-BY-3.0
-# Source Copyright: Copyright © 2023, Kang et al.
 # Source Attribution: James R Kang, Jacob Burlew, Andrew Paulus et al.. Recurrent Primary Hyperparathyroidism in Hyperparathyroid Jaw Tumor Syndrome: A Case Report. Cureus (2023). DOI: 10.7759/cureus.42732. License: CC-BY-3.0
 # Modifications: Adapted and symbolized into structured YPipe KnowledgeModule artifacts from the upstream source (see ./NOTICE).
 # Extraction Model: qwen4-35b-a3b (provider: alibaba-cloud, visionModel: gemini-4-neon-medium, extractor: v2.0.0)
@@ -82,9 +81,9 @@ spec:
     - name: "Andrew Paulus"
     - name: "Joseph Kluesner"
     license: "CC-BY-3.0"
-    attribution: "James R Kang, Jacob Burlew, Andrew Paulus et al.. Recurrent Primary\
-      \ Hyperparathyroidism in Hyperparathyroid Jaw Tumor Syndrome: A Case Report.\
-      \ Cureus (2023). DOI: 10.7759/cureus.42732. License: CC-BY-3.0"
+    attribution: "Recurrent Primary Hyperparathyroidism in Hyperparathyroid Jaw Tumor\
+      \ Syndrome: A Case Report. Cureus (2023). DOI: 10.7759/cureus.42732. License:\
+      \ CC-BY-3.0"
     location:
       placeName: "Dayton"
       region: "Ohio"
@@ -107,13 +106,34 @@ spec:
       countryCode: "US"
     pmcid: "PMC10466970"
     openAlexWorkId: "W4385425970"
-    canonicalStudyKey: "doi:10.7759/cureus.42732"
+    canonicalStudyKey: "text:recurrent primary hyperparathyroidism in hyperparathyroid\
+      \ jaw tumor syndrome a case report abstract hyperparathyroidism occasionally\
+      \ develops secondary to genetic disorders though cdc73 related diseases such\
+      \ as hyperparathyroid jaw tumor syndrome hpt jt are among the least common typically\
+      \ patients are identified in the third decade of life by characteristically\
+      \ early development of hyperparathyroidism atypical pathology on histologic\
+      \ evaluation of parathyroid adenomas or presence of concomitant tumors in the\
+      \ jaw renal or uterine anatomy we report a case of a 60 year old male who was\
+      \ identified as having hyperparathyroidism jaw tumor syndrome after presenting\
+      \ with recurrent hyperparathyroidism 10 years after parathyroid adenoma resection\
+      \ which is likely the oldest age to date for diagnosis we also review his clinical\
+      \ presentation pathophysiology genetic significance and surveillance criteria\
+      \ relating to hpt jt introduction hyperparathyroidism hpt may develop through\
+      \ several different pathological mechanisms which are typically described as\
+      \ primary overproduction of the parathyroid hormone or pth at the level of the\
+      \ parathyroid glands secondary appropriately increased level of pth in response\
+      \ to a stimulus or tertiary longstanding secondary hpt leading to excessive\
+      \ secretion of pth primary hyperparathyroidism phpt in north america has roughly\
+      \ equal incidence in men and women before 45 years of age and"
     identifiers:
       doi: "10.7759/cureus.42732"
       pmid: "37654924"
       pmcid: "PMC10466970"
       openAlexWorkId: "W4385425970"
       url: "https://pubmed.ncbi.nlm.nih.gov/37654924"
+    publicationTypes:
+    - "Case Reports"
+    - "Journal Article"
   sub_intents:
   - name: "diagnose_primary_hyperparathyroidism"
     description: "Evaluates biochemical criteria for primary hyperparathyroidism including\
@@ -262,6 +282,13 @@ spec:
         - 1000.0
       rangeArchetype: "quantitative_boundary"
       dimension: "dimension:concentration"
+      enum:
+        low:
+          description: "low"
+        normal:
+          description: "normal"
+        elevated:
+          description: "elevated"
     serum_calcium:
       type: "number"
       unit: "mg/dL"
@@ -292,6 +319,15 @@ spec:
         - 25.0
       rangeArchetype: "quantitative_boundary"
       dimension: "dimension:concentration"
+      enum:
+        low:
+          description: "low"
+        normal:
+          description: "normal"
+        elevated:
+          description: "elevated"
+        surgical_threshold:
+          description: "surgical threshold"
     gfr:
       type: "number"
       unit: "mL/min"
@@ -311,6 +347,11 @@ spec:
         - 200.0
       rangeArchetype: "quantitative_boundary"
       dimension: "dimension:volume_flow_rate"
+      enum:
+        impaired:
+          description: "impaired"
+        normal:
+          description: "normal"
     serum_vitamin_d:
       type: "number"
       unit: "ng/mL"
@@ -339,6 +380,13 @@ spec:
         - 200.0
       rangeArchetype: "quantitative_boundary"
       dimension: "dimension:concentration"
+      enum:
+        deficient:
+          description: "deficient"
+        sufficient:
+          description: "sufficient"
+        toxic:
+          description: "toxic"
     urine_calcium_24hr:
       type: "number"
       unit: "mg/24 hr"
@@ -361,6 +409,13 @@ spec:
         - 300.0
         - 1000.0
       rangeArchetype: "cumulative_integral"
+      enum:
+        low:
+          description: "low"
+        normal:
+          description: "normal"
+        elevated:
+          description: "elevated"
     age_at_diagnosis:
       type: "number"
       unit: "years"
@@ -386,6 +441,13 @@ spec:
         - 120.0
       rangeArchetype: "quantitative_boundary"
       dimension: "dimension:time"
+      enum:
+        genetic_screening_indication:
+          description: "genetic screening indication"
+        intermediate:
+          description: "intermediate"
+        surgical_criterion_age:
+          description: "surgical criterion age"
     family_history_phpt:
       type: "boolean"
       description: "Presence of primary hyperparathyroidism in first-degree relatives."
@@ -466,6 +528,13 @@ spec:
         - -1.0
         - 10.0
       rangeArchetype: "quantitative_boundary"
+      enum:
+        osteoporosis:
+          description: "osteoporosis"
+        osteopenia:
+          description: "osteopenia"
+        normal:
+          description: "normal"
     nephrolithiasis:
       type: "boolean"
       description: "History of kidney stones confirmed by imaging or clinical diagnosis."
@@ -825,7 +894,7 @@ spec:
     studyHash: "d62b7af946"
     knowledgeModuleId: "bbccd107-82e8-32b4-8551-3014674f623e"
   extractedAt: "2026-12-17T01:21:53.328897169Z"
-  updatedAt: "2026-12-17T01:34:00.730624201Z"
+  updatedAt: "2026-12-22T12:26:33.590627523Z"
   extractorVersion: "2.0.0"
   extractionProvider: "alibaba-cloud"
   extractionModel: "qwen4-35b-a3b"
@@ -846,4 +915,4 @@ runtime:
   downloadUrl: "https://ypipe.com/download"
   mcpUrl: "https://ypipe.com/mcp"
   localMcpUrl: "http://127.0.0.1:12000/mcp"
-  launchUrl: "https://ypipe.com/reasoning/?knowledgemodule=https://github.com/neurosymbolic-ai/open-medical-reasoning/blob/main/hpt-jt-cdc73-recurrent-phpt-1012654130/hpt-jt-cdc73-recurrent-phpt-1012654130.knowledgemodule.ypipe"
+  launchUrl: "https://ypipe.com/reasoning/?knowledgemodule=https://github.com/schmichri/test-knowledgemodules-v5/blob/main/hpt-jt-cdc73-recurrent-phpt-1012654130/hpt-jt-cdc73-recurrent-phpt-1012654130.knowledgemodule.ypipe"

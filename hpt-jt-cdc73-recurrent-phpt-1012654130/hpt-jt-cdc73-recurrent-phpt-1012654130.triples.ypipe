@@ -1,9 +1,8 @@
 # Risk & Liability: Automated neuro-symbolic symbolization provided "AS IS" FOR USE AT YOUR OWN RISK without warranty; may contain symbolization errors or omissions. Not medical, legal, financial, or professional advice — verify against the authoritative primary source with a qualified professional.
 # KnowledgeModuleID: 63a2a741-1cce-41c3-8f47-4b2844714438
-# SPDX-FileCopyrightText: Copyright © 2023, Kang et al.
+# SPDX-FileCopyrightText: 2023 James R Kang, Jacob Burlew, Andrew Paulus et al.. Recurrent Primary Hyperparathyroidism in Hyperparathyroid Jaw Tumor Syndrome: A Case Report. Cureus (2023). DOI: 10.7759/cureus.42732. License: CC-BY-3.0
 # SPDX-License-Identifier: CC-BY-4.0
 # Source License: CC-BY-3.0
-# Source Copyright: Copyright © 2023, Kang et al.
 # Source Attribution: James R Kang, Jacob Burlew, Andrew Paulus et al.. Recurrent Primary Hyperparathyroidism in Hyperparathyroid Jaw Tumor Syndrome: A Case Report. Cureus (2023). DOI: 10.7759/cureus.42732. License: CC-BY-3.0
 # Modifications: Adapted and symbolized into structured YPipe KnowledgeModule artifacts from the upstream source (see ./NOTICE).
 # Extraction Model: qwen4-35b-a3b (provider: alibaba-cloud, visionModel: gemini-4-neon-medium, extractor: v2.0.0)
@@ -23,22 +22,22 @@ packSchemaTypes:
 - "MedicalScholarlyArticle"
 - "MedicalStudy"
 prefixes:
-  owl: "http://www.w3.org/2002/07/owl#"
-  rdfs: "http://www.w3.org/2000/01/rdf-schema#"
-  schema: "https://schema.org/"
-  dc: "http://purl.org/dc/terms/"
-  sctid: "http://snomed.info/id/"
-  skos: "http://www.w3.org/2004/02/skos/core#"
-  loinc: "https://loinc.org/"
   yp: "https://ypipe.iunera.com/ns/"
-  rdf: "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
-  dbr: "http://dbpedia.org/resource/"
-  yago: "http://yago-knowledge.org/resource/"
-  atc: "http://www.whocc.no/atc_ddd_index/?code="
-  mesh: "http://id.nlm.nih.gov/mesh/"
-  wd: "http://www.wikidata.org/entity/"
-  icd10: "http://hl7.org/fhir/sid/icd-10/"
+  loinc: "https://loinc.org/"
+  skos: "http://www.w3.org/2004/02/skos/core#"
+  sctid: "http://snomed.info/id/"
+  dc: "http://purl.org/dc/terms/"
+  schema: "https://schema.org/"
+  rdfs: "http://www.w3.org/2000/01/rdf-schema#"
+  owl: "http://www.w3.org/2002/07/owl#"
   openalex: "https://openalex.org/"
+  icd10: "http://hl7.org/fhir/sid/icd-10/"
+  wd: "http://www.wikidata.org/entity/"
+  mesh: "http://id.nlm.nih.gov/mesh/"
+  atc: "http://www.whocc.no/atc_ddd_index/?code="
+  yago: "http://yago-knowledge.org/resource/"
+  dbr: "http://dbpedia.org/resource/"
+  rdf: "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
 entities:
 - id: "hpt_jt_syndrome"
   ontologyKind: "CLASS"
@@ -239,7 +238,7 @@ entities:
 - id: "hpt_jt_syndrome_entity"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "DiseaseOrMedicalCondition"
+  - "MedicalCondition"
   prefLabel: "Hyperparathyroid Jaw Tumor Syndrome"
   altLabels:
   - "HPT-JT"
@@ -247,7 +246,7 @@ entities:
   broader: "autosomal_dominant_disorder"
   subclassOf:
   - "hyperparathyroidism"
-  uplinksToCore: "schema:DiseaseOrMedicalCondition"
+  uplinksToCore: "schema:MedicalCondition"
   canonicalSymbol: "hpt_jt_syndrome"
   entityClasses:
   - "genetic_syndrome"
@@ -292,7 +291,7 @@ entities:
   altLabels:
   - "total serum calcium"
   - "blood calcium"
-  uplinksToCore: "schema:MedicalEntity"
+  uplinksToCore: "schema:BloodTest"
   canonicalSymbol: "serum_calcium_concept"
   entityClasses:
   - "biomarker"
@@ -330,7 +329,7 @@ entities:
 - id: "jaw_tumor_hpt_jt_entity"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "DiseaseOrMedicalCondition"
+  - "MedicalCondition"
   prefLabel: "Fibro-Osseous Jaw Lesions in HPT-JT"
   altLabels:
   - "fibro-osseous jaw lesion"
@@ -339,7 +338,7 @@ entities:
   - "jaw tumor"
   - "mandibular ossifying fibroma"
   broader: "bone_lesion"
-  uplinksToCore: "schema:DiseaseOrMedicalCondition"
+  uplinksToCore: "schema:MedicalCondition"
   canonicalSymbol: "jaw_tumor_hpt_jt"
   entityClasses:
   - "neoplasm"
@@ -351,7 +350,7 @@ entities:
 - id: "renal_cyst_hpt_jt_entity"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "DiseaseOrMedicalCondition"
+  - "MedicalCondition"
   prefLabel: "Renal Cysts in HPT-JT"
   altLabels:
   - "kidney cyst associated with CDC73"
@@ -359,7 +358,7 @@ entities:
   - "renal cystic disease"
   - "kidney cysts"
   broader: "cystic_lesion"
-  uplinksToCore: "schema:DiseaseOrMedicalCondition"
+  uplinksToCore: "schema:MedicalCondition"
   canonicalSymbol: "renal_cyst_hpt_jt"
   entityClasses:
   - "clinical_finding"
@@ -367,14 +366,14 @@ entities:
 - id: "uterine_tumor_hpt_jt_entity"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "DiseaseOrMedicalCondition"
+  - "PathologyTest"
   prefLabel: "Uterine Tumors in HPT-JT"
   altLabels:
   - "uterine pathology associated with CDC73"
   - "adenomyosis"
   - "uterine neoplasm"
   broader: "neoplasm"
-  uplinksToCore: "schema:DiseaseOrMedicalCondition"
+  uplinksToCore: "schema:PathologyTest"
   canonicalSymbol: "uterine_tumor_hpt_jt"
   entityClasses:
   - "neoplasm"
@@ -382,13 +381,13 @@ entities:
 - id: "parathyroid_adenoma_entity"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "DiseaseOrMedicalCondition"
+  - "MedicalCondition"
   prefLabel: "Parathyroid Adenoma"
   altLabels:
   - "parathyroid tumor"
   - "parathyroid neoplasm"
   broader: "hyperparathyroidism"
-  uplinksToCore: "schema:DiseaseOrMedicalCondition"
+  uplinksToCore: "schema:MedicalCondition"
   canonicalSymbol: "parathyroid_adenoma"
   entityClasses:
   - "neoplasm"
@@ -428,13 +427,13 @@ entities:
 - id: "parathyroidectomy_procedure"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "MedicalProcedure"
+  - "SurgicalProcedure"
   prefLabel: "Parathyroidectomy"
   altLabels:
   - "parathyroid gland resection"
   - "surgical parathyroidectomy"
   broader: "surgical_procedure"
-  uplinksToCore: "schema:MedicalProcedure"
+  uplinksToCore: "schema:SurgicalProcedure"
   canonicalSymbol: "parathyroidectomy_procedure"
   entityClasses:
   - "surgical_procedure"
@@ -469,12 +468,14 @@ entities:
   prefLabel: "Bone Resorption"
   altLabels:
   - "osseous resorption"
-  uplinksToCore: "schema:MedicalEntity"
+  uplinksToCore: "schema:Bone"
   canonicalSymbol: "bone_resorption"
   entityClasses:
   - "physiological_process"
   codes:
   - "sctid:22200009"
+  sameAs:
+  - "wd:Q4941581"
 - id: "calcium_reabsorption_kidney"
   ontologyKind: "CLASS"
   prefLabel: "Renal Calcium Reabsorption"
@@ -512,12 +513,12 @@ entities:
 - id: "atypical_parathyroid_pathology_entity"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "DiseaseOrMedicalCondition"
+  - "PathologyTest"
   prefLabel: "Atypical Parathyroid Adenoma"
   altLabels:
   - "hypercellular parathyroid tissue with atypical features"
   broader: "parathyroid_adenoma_entity"
-  uplinksToCore: "schema:DiseaseOrMedicalCondition"
+  uplinksToCore: "schema:PathologyTest"
   canonicalSymbol: "atypical_parathyroid_pathology"
   entityClasses:
   - "benign_tumor"
@@ -527,12 +528,12 @@ entities:
 - id: "brown_tumor_entity"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "DiseaseOrMedicalCondition"
+  - "MedicalCondition"
   prefLabel: "Brown Tumor"
   altLabels:
   - "osteitis fibrosa cystica"
   - "brown tumor of hyperparathyroidism"
-  uplinksToCore: "schema:DiseaseOrMedicalCondition"
+  uplinksToCore: "schema:MedicalCondition"
   canonicalSymbol: "brown_tumor"
   entityClasses:
   - "bone_lesion"
@@ -542,13 +543,13 @@ entities:
 - id: "multiple_endocrine_neoplasia_entity"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "DiseaseOrMedicalCondition"
+  - "MedicalCondition"
   prefLabel: "Multiple Endocrine Neoplasia"
   altLabels:
   - "MEN"
   - "MEN1"
   - "MEN2"
-  uplinksToCore: "schema:DiseaseOrMedicalCondition"
+  uplinksToCore: "schema:MedicalCondition"
   canonicalSymbol: "multiple_endocrine_neoplasia"
   entityClasses:
   - "genetic_syndrome"
@@ -561,7 +562,7 @@ entities:
   altLabels:
   - "parathyroid gland resection"
   - "surgical parathyroidectomy"
-  uplinksToCore: "schema:MedicalEntity"
+  uplinksToCore: "schema:SurgicalProcedure"
   canonicalSymbol: "parathyroidectomy_procedure"
   entityClasses:
   - "surgical_procedure"
@@ -577,7 +578,7 @@ entities:
   - "DEXA scan"
   - "DXA scan"
   - "bone density scan"
-  uplinksToCore: "schema:MedicalEntity"
+  uplinksToCore: "schema:Bone"
   canonicalSymbol: "dexa_scan"
   entityClasses:
   - "diagnostic_imaging"
@@ -672,6 +673,8 @@ entities:
   canonicalSymbol: "alpha_1_hydroxylase"
   entityClasses:
   - "enzyme"
+  sameAs:
+  - "wd:Q1149122"
 - id: "negative_feedback_loop_ptx_calcium_entity"
   ontologyKind: "CLASS"
   prefLabel: "Negative Feedback Loop of PTH and Serum Calcium"
@@ -686,12 +689,12 @@ entities:
 - id: "primary_hpt_entity"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "DiseaseOrMedicalCondition"
+  - "MedicalCondition"
   prefLabel: "Primary Hyperparathyroidism"
   altLabels:
   - "PHPT"
   - "primary HPT"
-  uplinksToCore: "schema:DiseaseOrMedicalCondition"
+  uplinksToCore: "schema:MedicalCondition"
   canonicalSymbol: "primary_hpt"
   entityClasses:
   - "endocrine_disorder"
@@ -704,11 +707,11 @@ entities:
 - id: "secondary_hpt_entity"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "DiseaseOrMedicalCondition"
+  - "MedicalCondition"
   prefLabel: "Secondary Hyperparathyroidism"
   altLabels:
   - "secondary HPT"
-  uplinksToCore: "schema:DiseaseOrMedicalCondition"
+  uplinksToCore: "schema:MedicalCondition"
   canonicalSymbol: "secondary_hpt"
   entityClasses:
   - "endocrine_disorder"
@@ -721,11 +724,11 @@ entities:
 - id: "tertiary_hpt_entity"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "DiseaseOrMedicalCondition"
+  - "MedicalCondition"
   prefLabel: "Tertiary Hyperparathyroidism"
   altLabels:
   - "tertiary HPT"
-  uplinksToCore: "schema:DiseaseOrMedicalCondition"
+  uplinksToCore: "schema:MedicalCondition"
   canonicalSymbol: "tertiary_hpt"
   entityClasses:
   - "endocrine_disorder"
@@ -737,11 +740,11 @@ entities:
 - id: "hyperparathyroidism_entity"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "DiseaseOrMedicalCondition"
+  - "MedicalCondition"
   prefLabel: "Hyperparathyroidism"
   altLabels:
   - "HPT"
-  uplinksToCore: "schema:DiseaseOrMedicalCondition"
+  uplinksToCore: "schema:MedicalCondition"
   canonicalSymbol: "hyperparathyroidism"
   entityClasses:
   - "endocrine_disorder"
@@ -766,23 +769,23 @@ entities:
 - id: "mixed_epithelial_stromal_tumor_entity"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "DiseaseOrMedicalCondition"
+  - "MedicalCondition"
   prefLabel: "Mixed Epithelial and Stromal Tumor"
   altLabels:
   - "MEST"
   - "renal mixed epithelial and stromal tumor"
-  uplinksToCore: "schema:DiseaseOrMedicalCondition"
+  uplinksToCore: "schema:MedicalCondition"
   canonicalSymbol: "mixed_epithelial_stromal_tumor"
   entityClasses:
   - "neoplasm"
 - id: "ovarian_tumor_hpt_jt_entity"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "DiseaseOrMedicalCondition"
+  - "MedicalCondition"
   prefLabel: "Ovarian Tumor in HPT-JT"
   altLabels:
   - "ovarian neoplasm"
-  uplinksToCore: "schema:DiseaseOrMedicalCondition"
+  uplinksToCore: "schema:MedicalCondition"
   canonicalSymbol: "ovarian_tumor_hpt_jt"
   entityClasses:
   - "neoplasm"
@@ -790,9 +793,9 @@ entities:
 - id: "adenomyosis_entity"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "DiseaseOrMedicalCondition"
+  - "MedicalCondition"
   prefLabel: "Adenomyosis"
-  uplinksToCore: "schema:DiseaseOrMedicalCondition"
+  uplinksToCore: "schema:MedicalCondition"
   canonicalSymbol: "adenomyosis"
   entityClasses:
   - "clinical_finding"
@@ -801,12 +804,14 @@ entities:
   prefLabel: "Bone Resorption"
   altLabels:
   - "osteoclastic resorption"
-  uplinksToCore: "schema:MedicalEntity"
+  uplinksToCore: "schema:Bone"
   canonicalSymbol: "bone_resorption"
   entityClasses:
   - "physiological_process"
   codes:
   - "sctid:22200009"
+  sameAs:
+  - "wd:Q4941581"
 - id: "calcium_reabsorption_kidney_entity"
   ontologyKind: "CLASS"
   prefLabel: "Renal Calcium Reabsorption"
@@ -839,25 +844,25 @@ entities:
 - id: "panoramic_dental_xray"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "MedicalImaging"
+  - "ImagingTest"
   prefLabel: "Panoramic Dental X-Ray"
   altLabels:
   - "dental panoramic radiograph"
   - "orthopantomogram"
   broader: "diagnostic_imaging"
-  uplinksToCore: "schema:MedicalImaging"
+  uplinksToCore: "schema:ImagingTest"
   canonicalSymbol: "panoramic_dental_xray"
   entityClasses:
   - "diagnostic_imaging"
 - id: "renal_ultrasound"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "MedicalImaging"
+  - "ImagingTest"
   prefLabel: "Renal Ultrasound"
   altLabels:
   - "kidney ultrasound"
   broader: "diagnostic_imaging"
-  uplinksToCore: "schema:MedicalImaging"
+  uplinksToCore: "schema:ImagingTest"
   canonicalSymbol: "renal_ultrasound"
   entityClasses:
   - "diagnostic_imaging"
@@ -878,12 +883,12 @@ entities:
 - id: "cdc73_mutation_arg126"
   ontologyKind: "INDIVIDUAL"
   schemaTypes:
-  - "GeneticVariant"
+  - "MedicalEntity"
   prefLabel: "CDC73 c.376C>T (p.Arg126) Mutation"
   altLabels:
   - "Arg126 mutation"
   - "R126 variant"
-  uplinksToCore: "schema:GeneticVariant"
+  uplinksToCore: "schema:MedicalEntity"
   canonicalSymbol: "cdc73_arg126"
   entityClasses:
   - "genetic_concept"
