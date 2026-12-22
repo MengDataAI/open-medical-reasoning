@@ -1,9 +1,8 @@
 # Risk & Liability: Automated neuro-symbolic symbolization provided "AS IS" FOR USE AT YOUR OWN RISK without warranty; may contain symbolization errors or omissions. Not medical, legal, financial, or professional advice — verify against the authoritative primary source with a qualified professional.
 # KnowledgeModuleID: 0ac043ca-f5c4-4ada-bac9-7cf2da3089cf
-# SPDX-FileCopyrightText: Copyright © 2026 Wang and Yu.
+# SPDX-FileCopyrightText: 2026 Zhiyuan Wang, Xianqiang Yu. Hyperparathyroidism: current concepts in diagnosis and surgical treatment. Frontiers in Endocrinology (2026). DOI: 10.3389/fendo.2026.1809252. License: CC-BY-4.0
 # SPDX-License-Identifier: CC-BY-4.0
 # Source License: CC-BY-4.0
-# Source Copyright: Copyright © 2026 Wang and Yu.
 # Source Attribution: Zhiyuan Wang, Xianqiang Yu. Hyperparathyroidism: current concepts in diagnosis and surgical treatment. Frontiers in Endocrinology (2026). DOI: 10.3389/fendo.2026.1809252. License: CC-BY-4.0
 # Modifications: Adapted and symbolized into structured YPipe KnowledgeModule artifacts from the upstream source (see ./NOTICE).
 # Extraction Model: qwen4-35b-a3b (provider: alibaba-cloud, visionModel: gemini-4-neon-medium, extractor: v2.0.0)
@@ -23,6 +22,7 @@ packSchemaTypes:
 - "MedicalScholarlyArticle"
 - "MedicalStudy"
 prefixes:
+  yp: "https://ypipe.iunera.com/ns/"
   loinc: "https://loinc.org/"
   skos: "http://www.w3.org/2004/02/skos/core#"
   sctid: "http://snomed.info/id/"
@@ -38,13 +38,11 @@ prefixes:
   yago: "http://yago-knowledge.org/resource/"
   dbr: "http://dbpedia.org/resource/"
   rdf: "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
-  yp: "https://ypipe.iunera.com/ns/"
 entities:
 - id: "hyperparathyroidism"
   ontologyKind: "CLASS"
   schemaTypes:
   - "MedicalCondition"
-  - "DiseaseOrSyndrome"
   prefLabel: "Hyperparathyroidism"
   altLabels:
   - "HPT"
@@ -82,13 +80,13 @@ entities:
 - id: "parathyroidectomy"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "MedicalProcedure"
+  - "SurgicalProcedure"
   prefLabel: "Parathyroidectomy"
   altLabels:
   - "surgical parathyroidectomy"
   - "parathyroid gland excision"
   broader: "endocrine_surgery"
-  uplinksToCore: "schema:MedicalProcedure"
+  uplinksToCore: "schema:SurgicalProcedure"
   canonicalSymbol: "parathyroidectomy"
   entityClasses:
   - "procedure"
@@ -145,13 +143,13 @@ entities:
 - id: "calcium_homeostasis"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "PhysiologicalProcess"
+  - "MedicalEntity"
   prefLabel: "Calcium Homeostasis"
   altLabels:
   - "calcium balance"
   - "calcium_balance"
   broader: "mineral_metabolism"
-  uplinksToCore: "schema:PhysiologicalProcess"
+  uplinksToCore: "schema:MedicalEntity"
   canonicalSymbol: "calcium_homeostasis"
   entityClasses:
   - "physiological_process"
@@ -185,7 +183,6 @@ entities:
   ontologyKind: "CLASS"
   schemaTypes:
   - "MedicalCondition"
-  - "DiseaseOrSyndrome"
   prefLabel: "Parathyroid Adenoma"
   altLabels:
   - "solitary adenoma"
@@ -236,7 +233,6 @@ entities:
   ontologyKind: "CLASS"
   schemaTypes:
   - "MedicalCondition"
-  - "DiseaseOrSyndrome"
   prefLabel: "Chronic Kidney Disease"
   altLabels:
   - "CKD"
@@ -255,7 +251,6 @@ entities:
   ontologyKind: "CLASS"
   schemaTypes:
   - "MedicalCondition"
-  - "DiseaseOrSyndrome"
   prefLabel: "Vitamin D Deficiency"
   altLabels:
   - "hypovitaminosis D"
@@ -323,7 +318,7 @@ entities:
   ontologyKind: "CLASS"
   prefLabel: "Bone Resorption"
   broader: "bone_metabolism"
-  uplinksToCore: "schema:MedicalEntity"
+  uplinksToCore: "schema:Bone"
   canonicalSymbol: "bone_resorption"
   entityClasses:
   - "physiological_process"
@@ -365,7 +360,6 @@ entities:
   ontologyKind: "CLASS"
   schemaTypes:
   - "MedicalCondition"
-  - "DiseaseOrSyndrome"
   prefLabel: "Primary Hyperparathyroidism"
   altLabels:
   - "PHPT"
@@ -385,7 +379,6 @@ entities:
   ontologyKind: "CLASS"
   schemaTypes:
   - "MedicalCondition"
-  - "DiseaseOrSyndrome"
   prefLabel: "Secondary Hyperparathyroidism"
   altLabels:
   - "SHPT"
@@ -404,7 +397,6 @@ entities:
   ontologyKind: "CLASS"
   schemaTypes:
   - "MedicalCondition"
-  - "DiseaseOrSyndrome"
   prefLabel: "Tertiary Hyperparathyroidism"
   altLabels:
   - "THPT"
@@ -422,7 +414,6 @@ entities:
   ontologyKind: "CLASS"
   schemaTypes:
   - "MedicalCondition"
-  - "DiseaseOrSyndrome"
   prefLabel: "Normocalcemic Primary Hyperparathyroidism"
   altLabels:
   - "NPHPT"
@@ -437,7 +428,6 @@ entities:
   ontologyKind: "CLASS"
   schemaTypes:
   - "MedicalCondition"
-  - "DiseaseOrSyndrome"
   prefLabel: "Familial Hypocalciuric Hypercalcemia"
   altLabels:
   - "FHH"
@@ -452,7 +442,6 @@ entities:
   ontologyKind: "CLASS"
   schemaTypes:
   - "MedicalCondition"
-  - "DiseaseOrSyndrome"
   prefLabel: "Nephrolithiasis"
   altLabels:
   - "kidney stones"
@@ -474,7 +463,6 @@ entities:
   ontologyKind: "CLASS"
   schemaTypes:
   - "MedicalCondition"
-  - "DiseaseOrSyndrome"
   prefLabel: "Nephrocalcinosis"
   altLabels:
   - "renal calcification"
@@ -510,7 +498,6 @@ entities:
   ontologyKind: "CLASS"
   schemaTypes:
   - "MedicalCondition"
-  - "DiseaseOrSyndrome"
   prefLabel: "Osteoporosis"
   broader: "metabolic_bone_disease"
   uplinksToCore: "schema:MedicalCondition"
@@ -526,7 +513,6 @@ entities:
   ontologyKind: "CLASS"
   schemaTypes:
   - "MedicalCondition"
-  - "DiseaseOrSyndrome"
   prefLabel: "Peptic Ulcer Disease"
   altLabels:
   - "PUD"
@@ -555,7 +541,6 @@ entities:
   ontologyKind: "CLASS"
   schemaTypes:
   - "MedicalCondition"
-  - "DiseaseOrSyndrome"
   prefLabel: "Vascular Calcification"
   altLabels:
   - "vascular_calcinosis"
@@ -572,7 +557,7 @@ entities:
   ontologyKind: "CLASS"
   schemaTypes:
   - "MedicalSignOrSymptom"
-  - "Symptom"
+  - "MedicalSymptom"
   prefLabel: "Pruritus"
   altLabels:
   - "itching"
@@ -698,12 +683,12 @@ entities:
 - id: "calciphylaxis"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "DiseaseOrSyndrome"
+  - "MedicalCondition"
   prefLabel: "Calciphylaxis"
   altLabels:
   - "calcific uremic arteriolopathy"
   - "calcific_uremia"
-  uplinksToCore: "schema:DiseaseOrSyndrome"
+  uplinksToCore: "schema:MedicalCondition"
   canonicalSymbol: "calciphylaxis"
   entityClasses:
   - "disease"
@@ -716,15 +701,17 @@ entities:
 - id: "neurocognitive_dysfunction"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "DiseaseOrSyndrome"
+  - "MedicalSignOrSymptom"
   prefLabel: "Neurocognitive Dysfunction"
   altLabels:
   - "cognitive dysfunction"
   - "neuropsychiatric symptoms"
-  uplinksToCore: "schema:DiseaseOrSyndrome"
+  uplinksToCore: "schema:MedicalSignOrSymptom"
   canonicalSymbol: "neurocognitive_dysfunction"
   entityClasses:
   - "symptom"
+  sameAs:
+  - "wd:Q57859955"
 - id: "glandular_enlargement"
   ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
@@ -763,26 +750,26 @@ entities:
 - id: "sporadic_phpt_single_adenoma"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "DiseaseOrSyndrome"
+  - "MedicalCondition"
   prefLabel: "Sporadic PHPT with Single Adenoma"
   altLabels:
   - "solitary adenoma PHPT"
   - "sporadic primary hyperparathyroidism"
   broader: "primary_hyperparathyroidism"
-  uplinksToCore: "schema:DiseaseOrSyndrome"
+  uplinksToCore: "schema:MedicalCondition"
   canonicalSymbol: "sporadic_phpt_single_adenoma"
   entityClasses:
   - "disease"
 - id: "multiglandular_hyperplasia"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "DiseaseOrSyndrome"
+  - "MedicalCondition"
   prefLabel: "Multiglandular Hyperplasia"
   altLabels:
   - "parathyroid hyperplasia"
   - "multigland disease"
   broader: "parathyroid_hyperplasia"
-  uplinksToCore: "schema:DiseaseOrSyndrome"
+  uplinksToCore: "schema:MedicalCondition"
   canonicalSymbol: "multiglandular_hyperplasia"
   entityClasses:
   - "disease"
@@ -793,17 +780,19 @@ entities:
 - id: "progressive_skeletal_pain"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "DiseaseOrSyndrome"
+  - "MedicalCondition"
   prefLabel: "Progressive Skeletal Pain"
   altLabels:
   - "bone pain"
   - "severe bone pain"
-  uplinksToCore: "schema:DiseaseOrSyndrome"
+  uplinksToCore: "schema:MedicalCondition"
   canonicalSymbol: "progressive_skeletal_pain"
   entityClasses:
   - "symptom"
   codes:
   - "sctid:12584003"
+  sameAs:
+  - "wd:Q3480107"
 - id: "pth_level"
   ontologyKind: "ATTRIBUTE_CONCEPT"
   schemaTypes:
@@ -894,12 +883,12 @@ entities:
 - id: "strap_muscles"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "AnatomicalStructure"
+  - "Muscle"
   prefLabel: "Strap Muscles"
   altLabels:
   - "infrahyoid muscles"
   broader: "neck_musculature"
-  uplinksToCore: "schema:AnatomicalStructure"
+  uplinksToCore: "schema:Muscle"
   canonicalSymbol: "strap_muscles"
   entityClasses:
   - "anatomical_structure"
@@ -916,12 +905,12 @@ entities:
 - id: "retro_esophageal_adenoma"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "DiseaseOrSyndrome"
+  - "MedicalCondition"
   prefLabel: "Retro-Esophageal Adenoma"
   altLabels:
   - "posterior mediastinal parathyroid adenoma"
   broader: "parathyroid_adenoma"
-  uplinksToCore: "schema:DiseaseOrSyndrome"
+  uplinksToCore: "schema:MedicalCondition"
   canonicalSymbol: "retro_esophageal_adenoma"
   entityClasses:
   - "disease"
@@ -952,12 +941,12 @@ entities:
 - id: "end_stage_renal_disease"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "DiseaseOrSyndrome"
+  - "MedicalCondition"
   prefLabel: "End-Stage Renal Disease"
   altLabels:
   - "ESRD"
   broader: "chronic_kidney_disease"
-  uplinksToCore: "schema:DiseaseOrSyndrome"
+  uplinksToCore: "schema:MedicalCondition"
   canonicalSymbol: "end_stage_renal_disease"
   entityClasses:
   - "disease"
@@ -976,61 +965,60 @@ entities:
 - id: "allograft_dysfunction"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "DiseaseOrSyndrome"
+  - "MedicalCondition"
   prefLabel: "Allograft Dysfunction"
   altLabels:
   - "transplant_dysfunction"
   - "graft_dysfunction"
-  uplinksToCore: "schema:DiseaseOrSyndrome"
+  uplinksToCore: "schema:MedicalCondition"
   canonicalSymbol: "allograft_dysfunction"
   entityClasses:
   - "disease"
 - id: "hypophosphatemia"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "DiseaseOrSyndrome"
   - "MedicalCondition"
   prefLabel: "Hypophosphatemia"
   altLabels:
   - "low_serum_phosphate"
   - "low serum phosphate"
-  uplinksToCore: "schema:DiseaseOrSyndrome"
+  uplinksToCore: "schema:MedicalCondition"
   canonicalSymbol: "hypophosphatemia"
   entityClasses:
   - "disease"
 - id: "severe_osteopenia"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "DiseaseOrSyndrome"
+  - "MedicalCondition"
   prefLabel: "Severe Osteopenia"
   altLabels:
   - "marked_osteopenia"
   broader: "osteopenia"
-  uplinksToCore: "schema:DiseaseOrSyndrome"
+  uplinksToCore: "schema:MedicalCondition"
   canonicalSymbol: "severe_osteopenia"
   entityClasses:
   - "disease"
 - id: "fatigue"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "Symptom"
+  - "MedicalSymptom"
   prefLabel: "Fatigue"
   altLabels:
   - "tiredness"
   - "lassitude"
-  uplinksToCore: "schema:Symptom"
+  uplinksToCore: "schema:MedicalSymptom"
   canonicalSymbol: "fatigue"
   entityClasses:
   - "symptom"
 - id: "bone_pain"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "Symptom"
+  - "MedicalSymptom"
   prefLabel: "Bone Pain"
   altLabels:
   - "skeletal_pain"
   - "osseous_pain"
-  uplinksToCore: "schema:Symptom"
+  uplinksToCore: "schema:MedicalSymptom"
   canonicalSymbol: "bone_pain"
   entityClasses:
   - "symptom"
@@ -1048,46 +1036,46 @@ entities:
 - id: "autonomous_parathyroid_hyperfunction"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "PhysiologicalProcess"
+  - "MedicalEntity"
   prefLabel: "Autonomous Parathyroid Hyperfunction"
   altLabels:
   - "autonomous_PTH_secretion"
   - "irreversible_parathyroid_autonomy"
-  uplinksToCore: "schema:PhysiologicalProcess"
+  uplinksToCore: "schema:MedicalEntity"
   canonicalSymbol: "autonomous_parathyroid_hyperfunction"
   entityClasses:
   - "physiological_process"
 - id: "skeletal_resistance_to_pth"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "PhysiologicalProcess"
+  - "Bone"
   prefLabel: "Skeletal Resistance to PTH"
   altLabels:
   - "bone_pth_resistance"
-  uplinksToCore: "schema:PhysiologicalProcess"
+  uplinksToCore: "schema:Bone"
   canonicalSymbol: "skeletal_resistance_to_pth"
   entityClasses:
   - "physiological_process"
 - id: "malabsorption_related_hypocalcemia"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "DiseaseOrSyndrome"
+  - "MedicalCondition"
   prefLabel: "Malabsorption-Related Hypocalcemia"
   altLabels:
   - "malabsorption_hypocalcemia"
-  uplinksToCore: "schema:DiseaseOrSyndrome"
+  uplinksToCore: "schema:MedicalCondition"
   canonicalSymbol: "malabsorption_related_hypocalcemia"
   entityClasses:
   - "disease"
 - id: "hypovitaminosis_d"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "DiseaseOrSyndrome"
+  - "MedicalCondition"
   prefLabel: "Hypovitaminosis D"
   altLabels:
   - "vitamin_d_deficiency"
   - "low_vitamin_d"
-  uplinksToCore: "schema:DiseaseOrSyndrome"
+  uplinksToCore: "schema:MedicalCondition"
   canonicalSymbol: "hypovitaminosis_d"
   entityClasses:
   - "disease"
@@ -1106,23 +1094,23 @@ entities:
 - id: "progressive_bone_loss"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "PhysiologicalProcess"
+  - "Bone"
   prefLabel: "Progressive Bone Loss"
   altLabels:
   - "ongoing_bone_demineralization"
-  uplinksToCore: "schema:PhysiologicalProcess"
+  uplinksToCore: "schema:Bone"
   canonicalSymbol: "progressive_bone_loss"
   entityClasses:
   - "physiological_process"
 - id: "conservative_management_framework"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "TherapeuticProcedure"
+  - "MedicalTherapy"
   prefLabel: "Conservative Management Framework"
   altLabels:
   - "non_surgical_management"
   - "medical_management_framework"
-  uplinksToCore: "schema:TherapeuticProcedure"
+  uplinksToCore: "schema:MedicalTherapy"
   canonicalSymbol: "conservative_management_framework"
   entityClasses:
   - "clinical_concept"
@@ -1274,9 +1262,9 @@ entities:
 - id: "recurrent_laryngeal_nerve"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "AnatomicalStructure"
+  - "Nerve"
   prefLabel: "Recurrent Laryngeal Nerve"
-  uplinksToCore: "schema:AnatomicalStructure"
+  uplinksToCore: "schema:Nerve"
   canonicalSymbol: "recurrent_laryngeal_nerve"
   entityClasses:
   - "anatomical_structure"
@@ -1303,12 +1291,12 @@ entities:
 - id: "artificial_intelligence_diagnostics"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "MedicalEntity"
+  - "ImagingTest"
   prefLabel: "AI-Assisted Diagnostics for Parathyroid Imaging"
   altLabels:
   - "AI diagnostics"
   - "artificial intelligence applied to parathyroid imaging"
-  uplinksToCore: "schema:MedicalEntity"
+  uplinksToCore: "schema:ImagingTest"
   canonicalSymbol: "artificial_intelligence_diagnostics"
   entityClasses:
   - "clinical_concept"
@@ -1327,35 +1315,35 @@ entities:
 - id: "image_guided_thermal_ablation"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "MedicalEntity"
+  - "ImagingTest"
   prefLabel: "Image-Guided Thermal Ablation for Hyperparathyroidism"
   altLabels:
   - "thermal ablation"
   - "image-guided ablation"
-  uplinksToCore: "schema:MedicalEntity"
+  uplinksToCore: "schema:ImagingTest"
   canonicalSymbol: "image_guided_thermal_ablation"
   entityClasses:
   - "procedure"
 - id: "robotic_platforms_remote_access"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "MedicalEntity"
+  - "SurgicalProcedure"
   prefLabel: "Next-Generation Robotic Platforms for Remote-Access Parathyroid Surgery"
   altLabels:
   - "robotic platforms"
   - "next-generation robotic surgery"
-  uplinksToCore: "schema:MedicalEntity"
+  uplinksToCore: "schema:SurgicalProcedure"
   canonicalSymbol: "robotic_platforms_remote_access"
   entityClasses:
   - "procedure"
 - id: "precision_medicine_endocrine_surgery"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "MedicalEntity"
+  - "SurgicalProcedure"
   prefLabel: "Precision Medicine in Endocrine Surgery"
   altLabels:
   - "precision endocrine surgery"
-  uplinksToCore: "schema:MedicalEntity"
+  uplinksToCore: "schema:SurgicalProcedure"
   canonicalSymbol: "precision_medicine_endocrine_surgery"
   entityClasses:
   - "clinical_concept"
@@ -1373,56 +1361,56 @@ entities:
 - id: "advanced_imaging_analytics"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "MedicalEntity"
+  - "ImagingTest"
   prefLabel: "Advanced Imaging Analytics for Preoperative Localization"
   altLabels:
   - "imaging analytics"
-  uplinksToCore: "schema:MedicalEntity"
+  uplinksToCore: "schema:ImagingTest"
   canonicalSymbol: "advanced_imaging_analytics"
   entityClasses:
   - "clinical_concept"
 - id: "tertiary_hyperparathyroidism_surgical_indication"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "MedicalEntity"
+  - "SurgicalProcedure"
   prefLabel: "Tertiary Hyperparathyroidism Surgical Indication"
-  uplinksToCore: "schema:MedicalEntity"
+  uplinksToCore: "schema:SurgicalProcedure"
   canonicalSymbol: "tertiary_hyperparathyroidism_surgical_indication"
   entityClasses:
   - "clinical_concept"
 - id: "secondary_hyperparathyroidism_surgical_indication"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "MedicalEntity"
+  - "SurgicalProcedure"
   prefLabel: "Secondary Hyperparathyroidism Surgical Indication"
-  uplinksToCore: "schema:MedicalEntity"
+  uplinksToCore: "schema:SurgicalProcedure"
   canonicalSymbol: "secondary_hyperparathyroidism_surgical_indication"
   entityClasses:
   - "clinical_concept"
 - id: "thpt_vs_phpt_differential"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "MedicalEntity"
+  - "DiagnosticProcedure"
   prefLabel: "THPT vs PHPT Differential Diagnosis"
-  uplinksToCore: "schema:MedicalEntity"
+  uplinksToCore: "schema:DiagnosticProcedure"
   canonicalSymbol: "thpt_vs_phpt_differential"
   entityClasses:
   - "clinical_concept"
 - id: "surgical_cure_phpt"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "MedicalEntity"
+  - "SurgicalProcedure"
   prefLabel: "Surgical Cure of PHPT"
-  uplinksToCore: "schema:MedicalEntity"
+  uplinksToCore: "schema:SurgicalProcedure"
   canonicalSymbol: "surgical_cure_phpt"
   entityClasses:
   - "clinical_concept"
 - id: "permanent_recurrent_laryngeal_nerve_injury"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "MedicalEntity"
+  - "Nerve"
   prefLabel: "Permanent Recurrent Laryngeal Nerve Injury"
-  uplinksToCore: "schema:MedicalEntity"
+  uplinksToCore: "schema:Nerve"
   canonicalSymbol: "permanent_recurrent_laryngeal_nerve_injury"
   entityClasses:
   - "disease"
@@ -1447,9 +1435,9 @@ entities:
 - id: "thyroid_and_parathyroid_surgery"
   ontologyKind: "CLASS"
   schemaTypes:
-  - "MedicalEntity"
+  - "SurgicalProcedure"
   prefLabel: "Thyroid and Parathyroid Surgery"
-  uplinksToCore: "schema:MedicalEntity"
+  uplinksToCore: "schema:SurgicalProcedure"
   canonicalSymbol: "thyroid_and_parathyroid_surgery"
   sameAs:
   - "openalex:T11728"

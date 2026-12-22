@@ -1,9 +1,8 @@
 # Risk & Liability: Automated neuro-symbolic symbolization provided "AS IS" FOR USE AT YOUR OWN RISK without warranty; may contain symbolization errors or omissions. Not medical, legal, financial, or professional advice — verify against the authoritative primary source with a qualified professional.
 # KnowledgeModuleID: 0ac043ca-f5c4-4ada-bac9-7cf2da3089cf
-# SPDX-FileCopyrightText: Copyright © 2026 Wang and Yu.
+# SPDX-FileCopyrightText: 2026 Zhiyuan Wang, Xianqiang Yu. Hyperparathyroidism: current concepts in diagnosis and surgical treatment. Frontiers in Endocrinology (2026). DOI: 10.3389/fendo.2026.1809252. License: CC-BY-4.0
 # SPDX-License-Identifier: CC-BY-4.0
 # Source License: CC-BY-4.0
-# Source Copyright: Copyright © 2026 Wang and Yu.
 # Source Attribution: Zhiyuan Wang, Xianqiang Yu. Hyperparathyroidism: current concepts in diagnosis and surgical treatment. Frontiers in Endocrinology (2026). DOI: 10.3389/fendo.2026.1809252. License: CC-BY-4.0
 # Modifications: Adapted and symbolized into structured YPipe KnowledgeModule artifacts from the upstream source (see ./NOTICE).
 # Extraction Model: qwen4-35b-a3b (provider: alibaba-cloud, visionModel: gemini-4-neon-medium, extractor: v2.0.0)
@@ -88,9 +87,9 @@ spec:
     - name: "Zhiyuan Wang"
     - name: "Xianqiang Yu"
     license: "CC-BY-4.0"
-    attribution: "Zhiyuan Wang, Xianqiang Yu. Hyperparathyroidism: current concepts\
-      \ in diagnosis and surgical treatment. Frontiers in Endocrinology (2026). DOI:\
-      \ 10.3389/fendo.2026.1809252. License: CC-BY-4.0"
+    attribution: "Hyperparathyroidism: current concepts in diagnosis and surgical\
+      \ treatment. Frontiers in Endocrinology (2026). DOI: 10.3389/fendo.2026.1809252.\
+      \ License: CC-BY-4.0"
     location:
       placeName: "Qingdao"
       region: "Shandong"
@@ -106,13 +105,35 @@ spec:
       countryCode: "CN"
     pmcid: "PMC13350269"
     openAlexWorkId: "W7166190872"
-    canonicalStudyKey: "doi:10.3389/fendo.2026.1809252"
+    canonicalStudyKey: "text:hyperparathyroidism current concepts in diagnosis and\
+      \ surgical treatment abstract hyperparathyroidism hpt is a complex endocrine\
+      \ disorder characterized by the dysregulated secretion of parathyroid hormone\
+      \ pth leading to significant disruptions in calcium and phosphate homeostasis\
+      \ this review provides a comprehensive analysis of the condition beginning with\
+      \ the distinct clinical and biochemical profiles of its primary secondary and\
+      \ tertiary forms it critically examines the evolving diagnostic pathways and\
+      \ the refined indications for surgical intervention which remains the only curative\
+      \ treatment for primary hpt and a crucial therapy for advanced secondary and\
+      \ tertiary disease central to the discussion is a detailed exploration of modern\
+      \ surgical strategies highlighting the paradigm shift from traditional bilateral\
+      \ neck exploration to precision focused minimally invasive parathyroidectomy\
+      \ enabled by advanced preoperative localization and intraoperative pth monitoring\
+      \ the review further considers outcomes postoperative management and emerging\
+      \ techniques including remote access endoscopic approaches by synthesizing current\
+      \ evidence and guidelines this work aims to delineate a holistic framework for\
+      \ the effective management of hpt from accurate diagnosis through to the selection\
+      \ and execution of the optimal surgical treatment strategy introduction hyperparathyroidism\
+      \ hpt is a complex endocrine disorder characterized by the inappropriate and\
+      \ excessive secretion of parathyroid hormone pth which disrupts the critical"
     identifiers:
       doi: "10.3389/fendo.2026.1809252"
       pmid: "42434307"
       pmcid: "PMC13350269"
       openAlexWorkId: "W7166190872"
       url: "https://pubmed.ncbi.nlm.nih.gov/42434307"
+    publicationTypes:
+    - "Review"
+    - "Journal Article"
   sub_intents:
   - name: "exclude_differential_mimics"
     description: "Screens for and excludes familial hypocalciuric hypercalcemia (FHH),\
@@ -324,6 +345,13 @@ spec:
         - 25.0
       rangeArchetype: "quantitative_boundary"
       dimension: "dimension:concentration"
+      enum:
+        hypocalcemic:
+          description: "hypocalcemic"
+        normal:
+          description: "normal"
+        hypercalcemic:
+          description: "hypercalcemic"
     pth_level:
       type: "number"
       unit: "pg/mL"
@@ -351,6 +379,13 @@ spec:
         - 1000.0
       rangeArchetype: "quantitative_boundary"
       dimension: "dimension:concentration"
+      enum:
+        low:
+          description: "low"
+        normal:
+          description: "normal"
+        elevated:
+          description: "elevated"
     phosphate:
       type: "number"
       unit: "mg/dL"
@@ -377,6 +412,13 @@ spec:
         - 15.0
       rangeArchetype: "quantitative_boundary"
       dimension: "dimension:concentration"
+      enum:
+        low:
+          description: "low"
+        normal:
+          description: "normal"
+        high:
+          description: "high"
     egfr:
       type: "number"
       unit: "mL/min"
@@ -400,13 +442,18 @@ spec:
         - 200.0
       rangeArchetype: "quantitative_boundary"
       dimension: "dimension:volume_flow_rate"
+      enum:
+        impaired:
+          description: "impaired"
+        normal:
+          description: "normal"
     creatinine:
       type: "number"
       unit: "mg/dL"
       description: "Serum creatinine used for eGFR calculation and CCCR computation;\
         \ part of comprehensive diagnostic panel for HPT."
       grounding:
-        schemaOrg: "https://schema.org/MedicalTest"
+        schemaOrg: "https://schema.org/MedicalTestPanel"
       synonyms:
       - "serum creatinine"
       - "SCr"
@@ -419,6 +466,11 @@ spec:
         - 20.0
       rangeArchetype: "quantitative_boundary"
       dimension: "dimension:concentration"
+      enum:
+        normal:
+          description: "normal"
+        elevated:
+          description: "elevated"
     serum_creatinine:
       type: "number"
       unit: "mg/dL"
@@ -440,6 +492,11 @@ spec:
         - 20.0
       rangeArchetype: "quantitative_boundary"
       dimension: "dimension:concentration"
+      enum:
+        normal:
+          description: "normal"
+        elevated:
+          description: "elevated"
     urine_creatinine:
       type: "number"
       unit: "mg/dL"
@@ -464,6 +521,13 @@ spec:
         - 5000.0
       rangeArchetype: "quantitative_boundary"
       dimension: "dimension:concentration"
+      enum:
+        low:
+          description: "low"
+        normal:
+          description: "normal"
+        high:
+          description: "high"
     urine_calcium:
       type: "number"
       unit: "mg/dL"
@@ -488,6 +552,13 @@ spec:
         - 2000.0
       rangeArchetype: "quantitative_boundary"
       dimension: "dimension:concentration"
+      enum:
+        low:
+          description: "low"
+        normal:
+          description: "normal"
+        high:
+          description: "high"
     vitamin_d_25oh:
       type: "number"
       unit: "ng/mL"
@@ -513,6 +584,13 @@ spec:
         - 100.0
       rangeArchetype: "quantitative_boundary"
       dimension: "dimension:concentration"
+      enum:
+        deficient:
+          description: "deficient"
+        insufficient:
+          description: "insufficient"
+        sufficient:
+          description: "sufficient"
     cccr:
       type: "number"
       unit: "ratio"
@@ -533,6 +611,11 @@ spec:
         - 0.01
         - 1.0
       rangeArchetype: "quantitative_boundary"
+      enum:
+        low_fhh_pattern:
+          description: "low fhh pattern"
+        normal_or_elevated_phpt_pattern:
+          description: "normal or elevated phpt pattern"
     lowest_bmd_t_score:
       type: "number"
       unit: "T-score"
@@ -561,6 +644,13 @@ spec:
         - -1.0
         - 10.0
       rangeArchetype: "quantitative_boundary"
+      enum:
+        osteoporosis:
+          description: "osteoporosis"
+        osteopenia:
+          description: "osteopenia"
+        normal:
+          description: "normal"
     patient_age:
       type: "number"
       unit: "years"
@@ -581,6 +671,11 @@ spec:
         - 120.0
       rangeArchetype: "quantitative_boundary"
       dimension: "dimension:time"
+      enum:
+        younger_than_50:
+          description: "younger than 50"
+        age_50_or_older:
+          description: "age 50 or older"
     alkaline_phosphatase:
       type: "number"
       unit: "U/L"
@@ -633,6 +728,11 @@ spec:
         - 100.0
       rangeArchetype: "ratio_fraction"
       dimension: "dimension:ratio"
+      enum:
+        inadequate_drop:
+          description: "inadequate drop"
+        adequate_drop:
+          description: "adequate drop"
     postop_serum_calcium:
       type: "number"
       unit: "mg/dL"
@@ -655,6 +755,13 @@ spec:
         - 25.0
       rangeArchetype: "quantitative_boundary"
       dimension: "dimension:concentration"
+      enum:
+        hypocalcemic:
+          description: "hypocalcemic"
+        normal:
+          description: "normal"
+        hypercalcemic:
+          description: "hypercalcemic"
     postop_pth_level:
       type: "number"
       unit: "pg/mL"
@@ -678,13 +785,20 @@ spec:
         - 1000.0
       rangeArchetype: "quantitative_boundary"
       dimension: "dimension:concentration"
+      enum:
+        low:
+          description: "low"
+        normal:
+          description: "normal"
+        elevated:
+          description: "elevated"
     months_since_surgery:
       type: "number"
       unit: "months"
       description: "Elapsed time since parathyroidectomy; cure is defined as sustained\
         \ normocalcemia at ≥6 months."
       grounding:
-        schemaOrg: "https://schema.org/MedicalProcedure"
+        schemaOrg: "https://schema.org/SurgicalProcedure"
       synonyms:
       - "time since surgery"
       - "postoperative duration"
@@ -699,6 +813,11 @@ spec:
         - 120.0
       rangeArchetype: "quantitative_boundary"
       dimension: "dimension:time"
+      enum:
+        pre_cure_window:
+          description: "pre cure window"
+        cure_assessment_window:
+          description: "cure assessment window"
     post_transplant_duration_years:
       type: "number"
       unit: "years"
@@ -723,6 +842,11 @@ spec:
         - 50.0
       rangeArchetype: "cumulative_integral"
       dimension: "dimension:time"
+      enum:
+        within_observation_window:
+          description: "within observation window"
+        beyond_one_year_autonomy_threshold:
+          description: "beyond one year autonomy threshold"
     symptomatic_status:
       type: "string"
       description: "Clinical symptom categorization for PHPT presentation; over 80%\
@@ -755,7 +879,7 @@ spec:
       description: "Preoperative localization imaging result guiding surgical approach\
         \ selection between MIP and BNE."
       grounding:
-        schemaOrg: "https://schema.org/MedicalProcedure"
+        schemaOrg: "https://schema.org/SurgicalProcedure"
       synonyms:
       - "localization scan"
       - "imaging finding"
@@ -948,7 +1072,7 @@ spec:
       description: "Patient has declined surgery or has contraindications (e.g., severe\
         \ comorbidities, poor surgical candidate), routing to medical management."
       grounding:
-        schemaOrg: "https://schema.org/MedicalProcedure"
+        schemaOrg: "https://schema.org/SurgicalProcedure"
       synonyms:
       - "surgery refused"
       - "poor surgical candidate"
@@ -1041,7 +1165,7 @@ spec:
       \ by features such as hypophosphatemia, low bone mineral density, fatigue, pruritus,\
       \ bone pain, peptic ulcer disease, or nephrocalcinosis."
   extractedAt: "2026-12-17T02:42:56.129788950Z"
-  updatedAt: "2026-12-17T03:19:24.428972221Z"
+  updatedAt: "2026-12-22T12:26:36.585799261Z"
   extractorVersion: "2.0.0"
   extractionProvider: "alibaba-cloud"
   extractionModel: "qwen4-35b-a3b"
@@ -1062,4 +1186,4 @@ runtime:
   downloadUrl: "https://ypipe.com/download"
   mcpUrl: "https://ypipe.com/mcp"
   localMcpUrl: "http://127.0.0.1:12000/mcp"
-  launchUrl: "https://ypipe.com/reasoning/?knowledgemodule=https://github.com/neurosymbolic-ai/open-medical-reasoning/blob/main/hyperparathyroidism-diagnosis-surgical-treatment-7bac5e07c4/hyperparathyroidism-diagnosis-surgical-treatment-7bac5e07c4.knowledgemodule.ypipe"
+  launchUrl: "https://ypipe.com/reasoning/?knowledgemodule=https://github.com/schmichri/test-knowledgemodules-v5/blob/main/hyperparathyroidism-diagnosis-surgical-treatment-7bac5e07c4/hyperparathyroidism-diagnosis-surgical-treatment-7bac5e07c4.knowledgemodule.ypipe"
